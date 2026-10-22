@@ -9,35 +9,35 @@ class PyMuPDFScraper:
 
     def __init__(self, link, session=None):
         """
-        Initialize the scraper with a link and an optional session.
+        使用链接和可选的 session 初始化抓取器。
 
         Args:
-          link (str): The URL or local file path of the PDF document.
-          session (requests.Session, optional): An optional session for making HTTP requests.
+          link (str): PDF 文档的 URL 或本地文件路径。
+          session (requests.Session, optional): 可选的 HTTP 请求会话。
         """
         self.link = link
         self.session = session
 
     def is_url(self) -> bool:
         """
-        Check if the provided `link` is a valid URL.
+        检查 `link` 是否为合法 URL。
 
         Returns:
-          bool: True if the link is a valid URL, False otherwise.
+          bool: 若链接是合法 URL 则为 True，否则为 False。
         """
         try:
             result = urlparse(self.link)
-            return all([result.scheme, result.netloc])  # Check for valid scheme and network location
+            return all([result.scheme, result.netloc])  # 检查合法的 scheme 与网络位置
         except Exception:
             return False
 
     def scrape(self) -> tuple[str, list[str], str]:
         """
-        The `scrape` function uses PyMuPDFLoader to load a document from the provided link (either URL or local file)
-        and returns the document as a string.
+        `scrape` 函数使用 PyMuPDFLoader 从链接（URL 或本地文件）加载文档，
+        并以字符串形式返回文档内容。
 
         Returns:
-          str: A string representation of the loaded document.
+          str: 加载到的文档的字符串表示。
         """
         try:
             if self.is_url():
@@ -47,18 +47,18 @@ class PyMuPDFScraper:
                 except requests.exceptions.SSLError:
                     import logging
                     logging.getLogger(__name__).warning(
-                        f"SSL verification failed for {self.link}, retrying without verification"
+                        f"{self.link} 的 SSL 校验失败，改为不校验证书重试"
                     )
                     response = requests.get(self.link, timeout=(5, 30), stream=True, verify=False)
                     response.raise_for_status()
 
                 with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as temp_file:
-                    temp_filename = temp_file.name  # Get the temporary file name
+                    temp_filename = temp_file.name  # 获取临时文件名
                     for chunk in response.iter_content(chunk_size=8192):
-                        temp_file.write(chunk)  # Write the downloaded content to the temporary file
+                        temp_file.write(chunk)  # 将下载内容写入临时文件
 
-                # Always clean up the downloaded temp file, even if loading fails
-                # (PyMuPDFLoader.load() can raise on a malformed/partial PDF).
+                # 无论加载是否成功，都要清理下载的临时文件
+                # （PyMuPDFLoader.load() 在 PDF 损坏或不完整时会抛异常）。
                 try:
                     loader = PyMuPDFLoader(temp_filename)
                     doc = loader.load()
@@ -71,16 +71,16 @@ class PyMuPDFScraper:
                 loader = PyMuPDFLoader(self.link)
                 doc = loader.load()
 
-            # Extract the content, image (if any), and title from the document.
+            # 从文档中提取内容、图片（若有）和标题。
             image = []
-            # Retrieve content from ALL pages to ensure PDFs with cover pages pass validation.
+            # 从所有页面提取内容，确保带封面的 PDF 也能通过校验。
             content = "\n".join(page.page_content for page in doc)
             title = doc[0].metadata.get("title", "") if doc else ""
             return content, image, title
 
         except requests.exceptions.Timeout:
-            print(f"Download timed out. Please check the link : {self.link}")
+            print(f"下载超时。请检查链接：{self.link}")
             return "", [], ""
         except Exception as e:
-            print(f"Error loading PDF : {self.link} {e}")
+            print(f"加载 PDF 出错：{self.link} {e}")
             return "", [], ""

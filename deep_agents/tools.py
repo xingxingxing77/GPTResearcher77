@@ -7,15 +7,13 @@ from gpt_researcher import GPTResearcher
 
 
 def build_research_tools(task: dict, cost_tracker: dict | None = None):
-    """Build the research tools with the task's source config bound in.
+    """构建研究工具，并把任务的来源配置绑定进去。
 
-    The report source ("web", "local" or "hybrid") is task configuration, not
-    something the agent should decide per call, so it is closed over here
-    rather than exposed as a tool argument. For "local" and "hybrid", set the
-    DOC_PATH env var to your documents directory.
+    报告来源（"web"、"local" 或 "hybrid"）属于任务配置，不应由智能体
+    每次调用时决定，因此在这里以闭包方式绑定，而不是暴露为工具参数。
+    对 "local" 与 "hybrid"，请把 DOC_PATH 环境变量设为你的文档目录。
 
-    Pass a dict as cost_tracker to accumulate GPT Researcher API costs under
-    its "total" key.
+    传入 dict 作为 cost_tracker，即可按 "total" 键累计 GPT Researcher 的 API 成本。
     """
     report_source = task.get("source", "web")
 

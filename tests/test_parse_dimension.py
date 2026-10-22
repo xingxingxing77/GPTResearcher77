@@ -1,10 +1,9 @@
-"""Tests for image dimension parsing.
+"""图片尺寸解析测试。
 
-`parse_dimension` is called for every `<img>` width/height attribute during
-scraping. Non-numeric values like '100%', 'auto', and '50em' are common and
-valid HTML, but used to print an error line to stdout for each one, polluting
-application output. It should parse numeric/px values and silently (debug-log)
-return None for the rest.
+抓取时会对每个 `<img>` 的 width/height 属性调用 `parse_dimension`。
+'100%'、'auto'、'50em' 这类非数值在 HTML 中很常见且合法，
+但过去会为每个值向 stdout 打印一行错误，污染应用输出。
+它应当解析数值/px 值，其余静默（debug 日志）返回 None。
 """
 
 import logging
@@ -28,7 +27,7 @@ class TestParseDimension(unittest.TestCase):
             self.assertIsNone(parse_dimension(value))
 
     def test_non_numeric_does_not_write_to_stdout(self):
-        # Regression: these used to print(...) one line per malformed value.
+        # 回归：过去每个异常值都会 print(...) 一行。
         import contextlib
         import io
 

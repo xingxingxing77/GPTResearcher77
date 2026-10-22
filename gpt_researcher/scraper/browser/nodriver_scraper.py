@@ -59,7 +59,7 @@ class NoDriverScraper:
         async def scroll_page_to_bottom(self, page: "zendriver.Tab"):
             total_scroll_percent = 0
             while True:
-                # in tab mode, we need to bring the tab to front before scrolling to load the page content properly
+                # 在标签页模式下，需先切到前台，才能正确滚动以加载页面内容
                 if self.tab_mode:
                     await page.bring_to_front()
                 scroll_percent = random.randrange(46, 97)
@@ -93,14 +93,14 @@ class NoDriverScraper:
                     await page.wait_for_ready_state(until, timeout=timeout)
             except asyncio.TimeoutError:
                 NoDriverScraper.logger.debug(
-                    f"timeout waiting for {until} after {timeout} seconds"
+                    f"等待 {until} 超时（{timeout} 秒）"
                 )
 
         async def close_page(self, page: "zendriver.Tab"):
             try:
                 await page.close()
             except Exception as e:
-                NoDriverScraper.logger.error(f"Failed to close page: {e}")
+                NoDriverScraper.logger.error(f"关闭页面失败：{e}")
             finally:
                 self.processing_count -= 1
 
@@ -122,9 +122,9 @@ class NoDriverScraper:
                     yield
 
             except Exception as e:
-                # Log error but don't block the request
+                # 记录错误，但不阻断请求
                 NoDriverScraper.logger.warning(
-                    f"Rate limiting error for {url}: {str(e)}"
+                    f"{url} 限流处理出错：{str(e)}"
                 )
 
         async def stop(self):
@@ -141,8 +141,8 @@ class NoDriverScraper:
                 import zendriver
             except ImportError:
                 raise ImportError(
-                    "The zendriver package is required to use NoDriverScraper. "
-                    "Please install it with: pip install zendriver"
+                    "使用 NoDriverScraper 需要 zendriver 包。"
+                    "请使用以下命令安装：pip install zendriver"
                 )
 
             config = zendriver.Config(
@@ -156,13 +156,13 @@ class NoDriverScraper:
 
         async with cls.browsers_lock:
             if len(cls.browsers) == 0:
-                # No browsers available, create new one
+                # 当前没有可用浏览器，创建一个新的
                 return await create_browser()
 
-            # Load balancing: Get browser with lowest number of tabs
+            # 负载均衡：选择标签页数量最少的浏览器
             browser = min(cls.browsers, key=lambda b: b.processing_count)
 
-            # If all browsers are heavily loaded and we can create more
+            # 若所有浏览器负载都很高，且还能继续创建
             if (
                 browser.processing_count >= cls.browser_load_threshold
                 and len(cls.browsers) < cls.max_browsers
@@ -178,7 +178,7 @@ class NoDriverScraper:
                 try:
                     await browser.stop()
                 except Exception as e:
-                    NoDriverScraper.logger.error(f"Failed to release browser: {e}")
+                    NoDriverScraper.logger.error(f"释放浏览器失败：{e}")
                 finally:
                     cls.browsers.discard(browser)
 
@@ -188,10 +188,10 @@ class NoDriverScraper:
         self.debug = False
 
     async def scrape_async(self) -> Tuple[str, list[dict], str]:
-        """Returns tuple of (text, image_urls, title)"""
+        """返回 (text, image_urls, title) 元组"""
         if not self.url:
             return (
-                "A URL was not specified, cancelling request to browse website.",
+                "未指定 URL，已取消浏览网站的请求。",
                 [],
                 "",
             )
@@ -202,18 +202,18 @@ class NoDriverScraper:
             try:
                 browser = await self.get_browser()
             except ImportError as e:
-                self.logger.error(f"Failed to initialize browser: {str(e)}")
+                self.logger.error(f"初始化浏览器失败：{str(e)}")
                 return str(e), [], ""
 
             page = await browser.get(self.url)
             if page is None:
-                # browser.get() increments processing_count before returning;
-                # a None result means the connection timed out. Decrement to
-                # avoid leaking the slot and deadlocking the browser pool.
+                # browser.get() 在返回前会自增 processing_count；
+                # 返回 None 表示连接超时，需要回退计数，
+                # 否则会泄漏槽位并造成浏览器池死锁。
                 browser.processing_count -= 1
-                return "Browser failed to open page (returned None)", [], ""
+                return "浏览器打开页面失败（返回 None）", [], ""
             await browser.wait_or_timeout(page, "complete", 2)
-            # wait for potential redirection
+            # 等待可能发生的重定向
             await page.sleep(random.uniform(0.3, 0.7))
             await browser.wait_or_timeout(page, "idle", 2)
 
@@ -227,8 +227,8 @@ class NoDriverScraper:
 
             if len(text) < 200:
                 self.logger.warning(
-                    f"Content is too short from {self.url}. Title: {title}, Text length: {len(text)},\n"
-                    f"excerpt: {text}."
+                    f"{self.url} 的内容过短。标题：{title}，文本长度：{len(text)}，\n"
+                    f"摘录：{text}。"
                 )
                 if self.debug:
                     screenshot_dir = Path("logs/screenshots")
@@ -239,14 +239,14 @@ class NoDriverScraper:
                     )
                     await page.save_screenshot(screenshot_path)
                     self.logger.warning(
-                        f"check screenshot at [{screenshot_path}] for more details."
+                        f"更多细节请查看截图 [{screenshot_path}]。"
                     )
 
             return text, image_urls, title
         except Exception as e:
             self.logger.error(
-                f"An error occurred during scraping: {str(e)}\n"
-                "Full stack trace:\n"
+                f"抓取过程中出错：{str(e)}\n"
+                "完整堆栈：\n"
                 f"{traceback.format_exc()}"
             )
             return str(e), [], ""

@@ -1,10 +1,10 @@
-"""Regression test for Semantic Scholar sort-criterion casing.
+"""Semantic Scholar 排序条件大小写的回归测试。
 
-``VALID_SORT_CRITERIA`` holds the API's exact camelCase values
-(``citationCount``, ``publicationDate``), and ``__init__`` asserts the
-incoming value is one of them. It then stored ``sort.lower()``, corrupting
-``citationCount`` -> ``citationcount`` before it was sent as the ``sort``
-query parameter. The Semantic Scholar API expects the camelCase form.
+``VALID_SORT_CRITERIA`` 保存的是 API 精确的驼峰值
+（``citationCount``、``publicationDate``），且 ``__init__`` 会断言
+传入值属于其中。但它随后存储的是 ``sort.lower()``，在作为 ``sort``
+查询参数发出前就把 ``citationCount`` 破坏成 ``citationcount``。
+Semantic Scholar API 要求使用驼峰形式。
 """
 
 from gpt_researcher.retrievers.semantic_scholar.semantic_scholar import (
@@ -28,6 +28,6 @@ def test_relevance_default_preserved():
 
 
 def test_stored_sort_is_a_valid_api_value():
-    # Whatever is stored must round-trip as an accepted API criterion.
+    # 无论存储什么，都必须能作為被 API 接受的排序条件往返一致。
     s = SemanticScholarSearch("anything", sort="citationCount")
     assert s.sort in SemanticScholarSearch.VALID_SORT_CRITERIA

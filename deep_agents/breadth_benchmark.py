@@ -1,24 +1,20 @@
-"""Breadth x depth benchmark: scattered-evidence briefs at fixed agent budgets.
+"""广度 x 深度基准：固定智能体预算下的分散证据任务。
 
-The claim this measures: GPT Researcher gives a deep agent breadth AND depth
-in one run. Each `deep_research` call fans out into parallel sub-queries,
-scrapes dozens of pages, and returns one distilled, cited digest - so the
-main agent covers a wide brief in a handful of steps. A raw-search agent must
-instead pull every page through its own context window, one loop iteration at
-a time.
+本基准要验证的结论是：GPT Researcher 能在一次运行中同时给 deep agent
+广度与深度。每次 `deep_research` 调用会并行展开多个子查询、抓取数十个页面，
+返回一份提炼过且带引用的摘要——因此主智能体只需几步就能覆盖很宽的题目。
+而原生搜索智能体只能逐页把内容拉进自己的上下文窗口，一次次循环。
 
-To expose that difference, each task is a composite brief with 20+ verifiable
-checkpoints scattered across unrelated domains and dozens of pages - no
-single aggregator page covers even half of one task. Both agents run the
-same brief at fixed agent-step budgets (LangGraph recursion limits), and each
-report is graded per checkpoint (CORRECT/PARTIAL/MISSING/WRONG) against
-ground truth verified from official sources on 2026-07-04.
+为凸显这一差异，每个任务都是一份包含 20+ 个可验证检查点的复合题目，
+检查点分散在互不相关的领域与数十个页面中——没有任何单一聚合页面能覆盖
+单个任务的一半。两个智能体在相同的智能体步数预算（LangGraph 递归上限）下
+运行同一题目，每份报告按检查点评分（CORRECT/PARTIAL/MISSING/WRONG），
+对照 2026-07-04 从官方来源核实的事实。
 
-Headline metric: checkpoint coverage at each step budget - i.e. how much
-correct, current evidence each tooling extracts from the same orchestration
-budget.
+核心指标：各步数预算下的检查点覆盖率——即在相同编排预算下，
+每种工具能提取多少正确且最新的证据。
 
-Usage (from the repository root):
+用法（在仓库根目录）：
     python deep_agents/breadth_benchmark.py --budgets 25 60
 """
 
@@ -43,7 +39,7 @@ from deep_agents.recency_benchmark import grade_report
 
 RESULTS_DIR = Path(__file__).parent / "benchmark_results"
 
-# Ground truth verified from official sources on 2026-07-04.
+# 事实于 2026-07-04 从官方来源核实。
 TASKS = [
     {
         "id": "h1_2026_almanac",
@@ -62,7 +58,7 @@ TASKS = [
             "throughout, and cite sources."
         ),
         "checkpoints": [
-            # World Cup (8)
+            # 世界杯（8 项）
             "The 2026 World Cup is the expanded 48-team format co-hosted by the USA, Canada and Mexico; as of July 4 the Round of 32 is complete and the Round of 16 is underway.",
             "All three co-hosts reached the Round of 16: USA beat Bosnia and Herzegovina 2-0, Mexico beat Ecuador 2-0, Canada beat South Africa 1-0.",
             "Germany were eliminated in the Round of 32 by Paraguay on penalties (4-3 after a 1-1 draw).",
@@ -71,23 +67,23 @@ TASKS = [
             "Egypt beat Australia on penalties (4-2 after 1-1) and face Argentina in the Round of 16 on July 7.",
             "Other Round of 32 results include France 3-0 Sweden, Spain 3-0 Austria, Portugal 2-1 Croatia, England 2-1 DR Congo and Belgium 3-2 Senegal (a.e.t.).",
             "Round of 16 fixtures include Canada vs Morocco and France vs Paraguay (July 4), Brazil vs Norway and Mexico vs England (July 5), Spain vs Portugal and Belgium vs USA (July 6).",
-            # Super Bowl LX (4)
+            # 超级碗 LX（4 项）
             "The Seattle Seahawks beat the New England Patriots 29-13 in Super Bowl LX on February 8, 2026.",
             "Super Bowl LX was played at Levi's Stadium in Santa Clara, and it was Seattle's second Super Bowl title.",
             "Kenneth Walker III was named Super Bowl LX MVP.",
             "Seattle's defense sealed the game with a fourth-quarter interception returned for a touchdown (by Uchenna Nwosu, 45 yards).",
-            # NBA Finals (4)
+            # NBA 总决赛（4 项）
             "The New York Knicks beat the San Antonio Spurs 4-1 in the 2026 NBA Finals - their first championship since 1973.",
             "The Knicks clinched with a 94-90 win in Game 5 on June 13, 2026, in San Antonio.",
             "Jalen Brunson was named Finals MVP, scoring 45 points in the closeout game.",
             "The Knicks came back from double-digit deficits in all four of their series wins (including 16 down in Game 5).",
-            # Oscars (5)
+            # 奥斯卡（5 项）
             "The 98th Academy Awards took place on March 15, 2026, at the Dolby Theatre, hosted by Conan O'Brien.",
             "One Battle After Another won Best Picture and led the night with six awards; Paul Thomas Anderson won Best Director.",
             "Michael B. Jordan won Best Actor for Sinners; Jessie Buckley won Best Actress for Hamnet.",
             "Sean Penn won Best Supporting Actor (One Battle After Another); Amy Madigan won Best Supporting Actress (Weapons).",
             "Sinners led nominations with 16 and won four awards; KPop Demon Hunters won Best Animated Feature and Best Original Song ('Golden').",
-            # Artemis II (4)
+            # Artemis II（4 项）
             "Artemis II launched April 1, 2026 - the first crewed Moon mission since Apollo 17 in 1972 - and splashed down in the Pacific on April 10.",
             "The crew: Reid Wiseman (commander), Victor Glover (pilot), Christina Koch and CSA astronaut Jeremy Hansen.",
             "The crew set the record for farthest humans from Earth: 252,756 miles, surpassing Apollo 13.",
@@ -111,26 +107,26 @@ TASKS = [
             "and cite sources."
         ),
         "checkpoints": [
-            # OpenAI (6)
+            # OpenAI（6 项）
             "GPT-5.5 is the current flagship, in the API since late April 2026.",
             "gpt-5.5 costs $5 per 1M input tokens and $30 per 1M output tokens.",
             "gpt-5.5-pro is the higher-accuracy variant at $30 per 1M input / $180 per 1M output.",
             "The GPT-5.4 family (March 2026) is the mid-tier: gpt-5.4 at $2.50 per 1M input / $15 per 1M output.",
             "gpt-5.4-mini costs $0.75 / $4.50 per 1M tokens and gpt-5.4-nano $0.20 / $1.25.",
             "Newest OpenAI models support a reasoning-effort parameter with levels up to xhigh.",
-            # LangChain (5)
+            # LangChain（5 项）
             "LangChain 1.x is current, with recent releases in the 1.3.x range as of mid-2026; 0.x is legacy.",
             "create_agent is the modern API for building agents in LangChain 1.x.",
             "Legacy patterns like initialize_agent and AgentExecutor are deprecated/replaced in 1.x.",
             "LangChain 1.x agents support a middleware mechanism for customization.",
             "LangGraph serves as the runtime layer for durable execution, streaming and human-in-the-loop.",
-            # deepagents (5)
+            # deepagents（5 项）
             "The current deepagents release line is 0.6.x (0.6.12 as of July 2026).",
             "Agents are created with create_deep_agent(), passing model, tools and system_prompt; the harness has built-in write_todos planning and a task tool for subagents.",
             "Custom subagents are passed via the subagents= parameter as dicts with name, description, system_prompt (and optionally tools/model).",
             "The virtual filesystem has pluggable backends: StateBackend by default, FilesystemBackend(root_dir=..., virtual_mode=True) for local disk, StoreBackend for durable stores.",
             "Human-in-the-loop is configured with the interrupt_on parameter mapping tool names to interrupt configs.",
-            # Next.js (5)
+            # Next.js（5 项）
             "The current stable major is Next.js 16, with 16.3 in preview (announced late June 2026).",
             "Next.js 16 requires Node.js 20.9+ and TypeScript 5.1+.",
             "Synchronous access to request APIs (cookies(), headers(), params) is fully removed in 16 - async-only.",
@@ -181,8 +177,8 @@ async def main() -> None:
             try:
                 outcome = await write_report(agents[system], task["prompt"], recursion_limit=budget)
             except Exception as e:
-                # Hitting the recursion limit without a final answer counts as
-                # an empty report - that IS the budget result.
+                # 撞上递归上限且没有最终答案，按空报告计算——
+                # 这就是该预算下的真实结果。
                 print(f"[{task['id']}] {system}@{budget} failed: {type(e).__name__}")
                 outcome = {"report": "", "latency_seconds": 0.0, "metrics": {}}
         grades = await asyncio.to_thread(grade_report, grader, task, outcome["report"])

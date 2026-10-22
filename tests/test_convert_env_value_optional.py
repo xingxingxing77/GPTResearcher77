@@ -1,4 +1,4 @@
-"""Regression tests for Optional[str] env coercion (issue #1899)."""
+"""Optional[str] 环境变量转换的回归测试（issue #1899）。"""
 from typing import Optional, Union
 
 import pytest

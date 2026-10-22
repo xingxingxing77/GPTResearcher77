@@ -4,18 +4,18 @@ from gpt_researcher.config.config import Config
 from gpt_researcher.actions.retriever import get_retrievers
 from gpt_researcher.skills.researcher import ResearchConductor
 import pprint
-# Load environment variables from .env file
+# 从 .env 文件加载环境变量
 load_dotenv()
 
 async def test_scrape_data_by_query():
-    # Initialize the Config object
+    # 初始化 Config 对象
     config = Config()
 
-    # Retrieve the retrievers based on the current configuration
+    # 根据当前配置获取检索器
     retrievers = get_retrievers({}, config)
     print("Retrievers:", retrievers)
 
-    # Create a mock researcher object with necessary attributes
+    # 创建带必要属性的 mock researcher 对象
     class MockResearcher:
         def init(self):
             self.retrievers = retrievers
@@ -29,15 +29,15 @@ async def test_scrape_data_by_query():
     research_conductor = ResearchConductor(researcher)
     # print('research_conductor',dir(research_conductor))
     # print('MockResearcher',dir(researcher))
-    # Define a sub-query to test
+    # 定义用于测试的子查询
     sub_query = "design patterns for autonomous ai agents"
 
-    # Iterate through all retrievers
+    # 遍历所有检索器
     for retriever_class in retrievers:
-        # Instantiate the retriever with the sub-query
+        # 用子查询实例化检索器
         retriever = retriever_class(sub_query)
 
-        # Perform the search using the current retriever
+        # 使用当前检索器执行搜索
         search_results = await asyncio.to_thread(
             retriever.search, max_results=10
         )

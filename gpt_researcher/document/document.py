@@ -22,7 +22,7 @@ class DocumentLoader:
         tasks = []
         if isinstance(self.path, list):
             for file_path in self.path:
-                if os.path.isfile(file_path):  # Ensure it's a valid file
+                if os.path.isfile(file_path):  # 确保是有效文件
                     filename = os.path.basename(file_path)
                     file_name, file_extension_with_dot = os.path.splitext(filename)
                     file_extension = file_extension_with_dot.strip(".").lower()
@@ -37,7 +37,7 @@ class DocumentLoader:
                     tasks.append(self._load_document(file_path, file_extension))
                     
         else:
-            raise ValueError("Invalid type for path. Expected str, bytes, os.PathLike, or list thereof.")
+            raise ValueError("path 类型无效。应为 str、bytes、os.PathLike 或其列表。")
 
         # for root, dirs, files in os.walk(self.path):
         #     for file in files:
@@ -56,7 +56,7 @@ class DocumentLoader:
                     })
                     
         if not docs:
-            raise ValueError("🤷 Failed to load any documents!")
+            raise ValueError("🤷 未能加载任何文档！")
 
         return docs
 
@@ -82,11 +82,11 @@ class DocumentLoader:
                 try:
                     ret_data = loader.load()
                 except Exception as e:
-                    print(f"Failed to load HTML document : {file_path}")
+                    print(f"加载 HTML 文档失败：{file_path}")
                     print(e)
 
         except Exception as e:
-            print(f"Failed to load document : {file_path}")
+            print(f"加载文档失败：{file_path}")
             print(e)
 
         return ret_data

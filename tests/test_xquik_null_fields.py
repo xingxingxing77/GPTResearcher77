@@ -1,12 +1,12 @@
-"""Regression tests for XquikSearch null-field handling.
+"""XquikSearch 空字段处理的回归测试。
 
-The Xquik API can return an explicit JSON ``null`` for ``tweets`` (no
-results) or for a tweet's ``author`` / ``text`` fields. ``dict.get(key,
-default)`` only substitutes the default when the key is *absent*, not when
-its value is ``None`` — so ``tweet.get("author", {})`` returns ``None`` for
-``{"author": null}``. The subsequent ``author.get("username")`` /
-``text[:120]`` then raise, and the broad ``except`` in ``search()`` swallows
-the error and silently drops *every* result.
+Xquik API 可能为 ``tweets``（无结果）或推文的 ``author`` / ``text``
+字段返回显式 JSON ``null``。``dict.get(key, default)`` 只在键
+*不存在*时使用默认值，值为 ``None`` 时并不生效——因此对
+``{"author": null}``，``tweet.get("author", {})`` 会返回 ``None``。
+后续的 ``author.get("username")`` / ``text[:120]`` 于是报错，
+而 ``search()`` 中宽泛的 ``except`` 会吞掉该错误，静默丢弃
+*所有*结果。
 """
 
 import io

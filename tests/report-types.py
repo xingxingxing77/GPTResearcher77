@@ -6,10 +6,10 @@ from gpt_researcher.agent import GPTResearcher
 from backend.server.server_utils import CustomLogsHandler
 from typing import List, Dict, Any
 
-# Define the report types to test
+# 定义要测试的报告类型
 report_types = ["research_report", "subtopic_report"]
 
-# Define a common query and sources for testing
+# 定义用于测试的通用查询与来源
 query = "what is gpt-researcher"
 
 
@@ -18,7 +18,7 @@ query = "what is gpt-researcher"
 async def test_gpt_researcher(report_type):
     mock_websocket = AsyncMock()
     custom_logs_handler = CustomLogsHandler(mock_websocket, query)
-    # Create an instance of GPTResearcher
+    # 创建 GPTResearcher 实例
     researcher = GPTResearcher(
         query=query,
         query_domains=["github.com"],
@@ -26,17 +26,17 @@ async def test_gpt_researcher(report_type):
         websocket=custom_logs_handler,
     )
 
-    # Conduct research and write the report
+    # 执行研究并撰写报告
     await researcher.conduct_research()
     report = await researcher.write_report()
 
     print(researcher.visited_urls)
     print(report)
 
-    # Check if the report contains part of the query
+    # 检查报告是否包含查询的一部分
     assert "gpt-researcher" in report
 
-    # test if at least one url starts with "github.com" as it was limited to this domain
+    # 检查是否至少有一个 URL 以 "github.com" 开头（因为已限定该域名）
     matching_urls = [
         url for url in researcher.visited_urls if url.startswith("https://github.com")
     ]

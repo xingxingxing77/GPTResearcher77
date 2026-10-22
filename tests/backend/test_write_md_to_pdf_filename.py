@@ -1,4 +1,4 @@
-"""Filename/directory hygiene for report PDF export (#1718)."""
+"""报告 PDF 导出的文件名/目录卫生测试（#1718）。"""
 
 import asyncio
 import os
@@ -20,7 +20,7 @@ async def test_empty_filename_does_not_write_dot_pdf(tmp_path, monkeypatch):
 
     with patch.dict("sys.modules", {}):
         with patch("md2pdf.core.md2pdf", create=True, side_effect=fake_md2pdf):
-            # Import path used inside function: from md2pdf.core import md2pdf
+            # 函数内部使用的导入路径：from md2pdf.core import md2pdf
             import sys
             import types
             core = types.ModuleType("md2pdf.core")

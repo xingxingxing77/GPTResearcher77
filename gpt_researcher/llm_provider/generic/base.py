@@ -53,7 +53,7 @@ NO_SUPPORT_TEMPERATURE_MODELS = [
     "o3-2025-04-16",
     "o4-mini",
     "o4-mini-2025-04-16",
-    # GPT-5 family: OpenAI enforces default temperature only
+    # GPT-5 系列：OpenAI 仅强制使用默认温度
     "gpt-5",
     "gpt-5-mini",
     "gpt-5-nano",
@@ -63,7 +63,7 @@ NO_SUPPORT_TEMPERATURE_MODELS = [
     "gpt-5.4-pro",
     "gpt-5.5",
     "gpt-5.5-pro",
-    # Claude 4.x family: Anthropic deprecates temperature on these models
+    # Claude 4.x 系列：Anthropic 在这些模型上弃用了 temperature
     "claude-sonnet-4-5",
     "claude-sonnet-4-5-20250929",
     "claude-sonnet-4-6",
@@ -96,8 +96,7 @@ class ReasoningEfforts(Enum):
 
 
 class ChatLogger:
-    """Helper utility to log all chat requests and their corresponding responses
-    plus the stack trace leading to the call.
+    """用于记录所有聊天请求及其对应响应和调用堆栈的辅助工具。
     """
 
     def __init__(self, fname: str):
@@ -148,12 +147,12 @@ class GenericLLMProvider:
             _check_pkg("langchain_openai")
             from langchain_openai import ChatOpenAI
 
-            # Support custom OpenAI-compatible APIs via OPENAI_BASE_URL
+            # 通过 OPENAI_BASE_URL 支持自定义的 OpenAI 兼容 API
             if "openai_api_base" not in kwargs and os.environ.get("OPENAI_BASE_URL"):
                 kwargs["openai_api_base"] = os.environ["OPENAI_BASE_URL"]
 
-            # Report token usage on streamed responses too, so cost
-            # tracking can use real usage instead of tiktoken estimates.
+            # 流式响应也要上报 token 用量，使成本统计能使用真实用量
+            # 而不是 tiktoken 估算。
             kwargs.setdefault("stream_usage", True)
 
             llm = ChatOpenAI(**kwargs)
@@ -206,7 +205,7 @@ class GenericLLMProvider:
             _check_pkg("langchain_mistralai")
             from langchain_mistralai import ChatMistralAI
 
-            # Support custom Mistral-compatible APIs via MISTRAL_BASE_URL
+            # 通过 MISTRAL_BASE_URL 支持自定义的 Mistral 兼容 API
             if "endpoint" not in kwargs and "base_url" not in kwargs and os.environ.get("MISTRAL_BASE_URL"):
                 kwargs["endpoint"] = os.environ["MISTRAL_BASE_URL"]
 
@@ -270,7 +269,7 @@ class GenericLLMProvider:
             _check_pkg("langchain_gigachat")
             from langchain_gigachat.chat_models import GigaChat
 
-            kwargs.pop("model", None) # Use env GIGACHAT_MODEL=GigaChat-Max
+            kwargs.pop("model", None) # 使用环境变量 GIGACHAT_MODEL=GigaChat-Max
             llm = GigaChat(**kwargs)
         elif provider == "openrouter":
             _check_pkg("langchain_openai")
@@ -335,7 +334,7 @@ class GenericLLMProvider:
             _check_pkg("langchain_openai")
             from langchain_openai import ChatOpenAI
 
-            # NEBIUS_BASE_URL overrides the default endpoint (self-hosted / regional)
+            # NEBIUS_BASE_URL 可覆盖默认端点（自托管 / 指定区域）
             llm = ChatOpenAI(openai_api_base=os.getenv("NEBIUS_BASE_URL", 'https://api.tokenfactory.nebius.com/v1'),
                      openai_api_key=os.environ["NEBIUS_API_KEY"],
                      **kwargs
@@ -348,7 +347,7 @@ class GenericLLMProvider:
         else:
             supported = ", ".join(_SUPPORTED_PROVIDERS)
             raise ValueError(
-                f"Unsupported {provider}.\n\nSupported model providers are: {supported}"
+                f"不支持的 {provider}。\n\n支持的模型提供商为：{supported}"
             )
         return cls(llm, chat_log, verbose=verbose)
 
@@ -356,7 +355,7 @@ class GenericLLMProvider:
     async def get_chat_response(self, messages, stream, websocket=None, **kwargs):
         self._reset_last_response_metadata()
         if not stream:
-            # Getting output from the model chain using ainvoke for asynchronous invoking
+            # 使用 ainvoke 异步调用模型链获取输出
             output = await self.llm.ainvoke(messages, **kwargs)
             self._capture_response_metadata(output)
 
@@ -375,7 +374,7 @@ class GenericLLMProvider:
         paragraph = ""
         response = ""
 
-        # Streaming the response using the chain astream method from langchain
+        # 使用 langchain 的 astream 方法流式获取响应
         async for chunk in self.llm.astream(messages, **kwargs):
             self._capture_response_metadata(chunk)
             content = chunk.content
@@ -402,19 +401,19 @@ class GenericLLMProvider:
 def _check_pkg(pkg: str) -> None:
     if not importlib.util.find_spec(pkg):
         pkg_kebab = pkg.replace("_", "-")
-        # Import colorama and initialize it
+        # 导入 colorama 并初始化
         init(autoreset=True)
 
         try:
-            print(f"{Fore.YELLOW}Installing {pkg_kebab}...{Style.RESET_ALL}")
+            print(f"{Fore.YELLOW}正在安装 {pkg_kebab}……{Style.RESET_ALL}")
             subprocess.check_call([sys.executable, "-m", "pip", "install", "-U", pkg_kebab])
-            print(f"{Fore.GREEN}Successfully installed {pkg_kebab}{Style.RESET_ALL}")
+            print(f"{Fore.GREEN}已成功安装 {pkg_kebab}{Style.RESET_ALL}")
 
-            # Try importing again after install
+            # 安装后再次尝试导入
             importlib.import_module(pkg)
 
         except subprocess.CalledProcessError:
             raise ImportError(
-                Fore.RED + f"Failed to install {pkg_kebab}. Please install manually with "
+                Fore.RED + f"安装 {pkg_kebab} 失败。请手动执行 "
                 f"`pip install -U {pkg_kebab}`"
             )

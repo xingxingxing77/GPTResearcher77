@@ -1,4 +1,4 @@
-"""GoogleSearch must tolerate malformed CSE items / response shapes."""
+"""GoogleSearch 必须容忍格式异常的 CSE 条目/响应结构。"""
 
 from __future__ import annotations
 

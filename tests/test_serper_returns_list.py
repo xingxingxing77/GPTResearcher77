@@ -1,15 +1,15 @@
-"""Regression test: SerperSearch.search must always return a list, never None.
+"""回归测试：SerperSearch.search 必须始终返回列表，绝不为 None。
 
-Sibling retrievers (serpapi/brave/bing/searx) return [] on error; callers
-(`get_search_results` -> `len(search_results)`) crash on None.
+同类检索器（serpapi/brave/bing/searx）出错时返回 []；
+调用方（`get_search_results` -> `len(search_results)`）遇到 None 会崩溃。
 """
 
 import sys
 import types
 from unittest.mock import patch
 
-# serper.py only imports os, requests, json — stub requests so import works
-# without the dependency and so we can drive the error paths deterministically.
+# serper.py 只导入 os、requests、json —— 用 stub 替换 requests，使导入
+# 不依赖该包，并能确定性地触发错误路径。
 if "requests" not in sys.modules:
     sys.modules["requests"] = types.ModuleType("requests")
 

@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
 """
-GPT-Researcher Backend Server Startup Script
+GPT-Researcher 后端服务启动脚本
 
-Run this to start the research API server.
+运行本脚本即可启动研究 API 服务。
 """
 
 import uvicorn
 import os
 import sys
 
-# Add the backend directory to Python path
+# 将 backend 目录加入 Python 路径
 backend_dir = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, backend_dir)
 
 if __name__ == "__main__":
-    # Change to backend directory
+    # 切换到 backend 目录
     os.chdir(backend_dir)
     
-    # Start the server
+    # 启动服务
     uvicorn.run(
         "server.app:app",
         host="0.0.0.0", 

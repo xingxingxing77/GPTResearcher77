@@ -1,7 +1,7 @@
-"""Web scraper module for GPT Researcher.
+"""GPT Researcher 的网页抓取模块。
 
-This module provides the Scraper class that extracts content from URLs
-using various scraping backends (BeautifulSoup, PyMuPDF, Browser, etc.).
+本模块提供 Scraper 类，使用多种抓取后端（BeautifulSoup、PyMuPDF、Browser 等）
+从 URL 中提取内容。
 """
 
 import asyncio
@@ -30,17 +30,17 @@ from . import (
 
 class Scraper:
     """
-    Scraper class to extract the content from the links
+    用于从链接中提取内容的抓取器类
     """
 
     def __init__(self, urls, user_agent, scraper, worker_pool: WorkerPool):
         """
-        Initialize the Scraper class.
+        初始化 Scraper 类。
         Args:
-            urls: List of URLs to scrape (duplicates will be removed)
+            urls: 待抓取的 URL 列表（重复项会被去除）
         """
-        # Optimization: Remove duplicate URLs to avoid redundant scraping
-        unique_urls = list(dict.fromkeys(urls))  # Preserves order while removing duplicates
+        # 优化：去除重复 URL，避免重复抓取
+        unique_urls = list(dict.fromkeys(urls))  # 去重的同时保持顺序
         duplicates_removed = len(urls) - len(unique_urls)
 
         self.urls = unique_urls
@@ -54,16 +54,16 @@ class Scraper:
         self.logger = logging.getLogger(__name__)
         self.worker_pool = worker_pool
 
-        # Log deduplication results if duplicates were found
+        # 若存在重复 URL，记录去重结果
         if duplicates_removed > 0:
             self.logger.info(
-                f"Removed {duplicates_removed} duplicate URL(s). "
-                f"Scraping {len(unique_urls)} unique URLs instead of {len(urls)}."
+                f"已移除 {duplicates_removed} 个重复 URL。"
+                f"实际抓取 {len(unique_urls)} 个唯一 URL（原为 {len(urls)} 个）。"
             )
 
     async def run(self):
         """
-        Extracts the content from the links
+        从链接中提取内容
         """
         contents = await asyncio.gather(
             *(self.extract_data_from_url(url, self.session) for url in self.urls)
@@ -74,9 +74,8 @@ class Scraper:
 
     def _check_pkg(self, scrapper_name: str) -> None:
         """
-        Checks and ensures required Python packages are available for scrapers that need
-        dependencies beyond requirements.txt. When adding a new scraper to the repo, update `pkg_map`
-        with its required information and call check_pkg() during initialization.
+        检查并确保需要额外依赖的抓取器可用。新增抓取器时，需在 `pkg_map`
+        中补充其所需信息，并在初始化时调用 check_pkg()。
         """
         pkg_map = {
             "tavily_extract": {
@@ -92,34 +91,34 @@ class Scraper:
         if not importlib.util.find_spec(pkg["import_name"]):
             pkg_inst_name = pkg["package_installation_name"]
             init(autoreset=True)
-            print(Fore.YELLOW + f"{pkg_inst_name} not found. Attempting to install...")
+            print(Fore.YELLOW + f"未找到 {pkg_inst_name}，正在尝试安装……")
             try:
                 subprocess.check_call(
                     [sys.executable, "-m", "pip", "install", pkg_inst_name]
                 )
                 importlib.invalidate_caches()
-                print(Fore.GREEN + f"{pkg_inst_name} installed successfully.")
+                print(Fore.GREEN + f"{pkg_inst_name} 安装成功。")
             except subprocess.CalledProcessError:
                 raise ImportError(
                     Fore.RED
-                    + f"Unable to install {pkg_inst_name}. Please install manually with "
+                    + f"无法安装 {pkg_inst_name}。请手动执行 "
                     f"`pip install -U {pkg_inst_name}`"
                 )
 
     async def extract_data_from_url(self, link, session):
         """
-        Extracts the data from the link with logging
+        从链接中提取数据并记录日志
         """
         async with self.worker_pool.throttle():
             try:
                 Scraper = self.get_scraper(link)
                 scraper = Scraper(link, session)
 
-                # Get scraper name
+                # 获取抓取器名称
                 scraper_name = scraper.__class__.__name__
                 self.logger.info(f"\n=== Using {scraper_name} ===")
 
-                # Get content
+                # 获取内容
                 if hasattr(scraper, "scrape_async"):
                     content, image_urls, title = await scraper.scrape_async()
                 else:
@@ -132,7 +131,7 @@ class Scraper:
                     )
 
                 if len(content) < 100:
-                    self.logger.warning(f"Content too short or empty for {link}")
+                    self.logger.warning(f"{link} 的内容过短或为空")
                     return {
                         "url": link,
                         "raw_content": None,
@@ -140,17 +139,17 @@ class Scraper:
                         "title": title,
                     }
 
-                # Log results
-                self.logger.info(f"\nTitle: {title}")
+                # 记录结果
+                self.logger.info(f"\n标题：{title}")
                 self.logger.info(
-                    f"Content length: {len(content) if content else 0} characters"
+                    f"内容长度：{len(content) if content else 0} 字符"
                 )
-                self.logger.info(f"Number of images: {len(image_urls)}")
-                self.logger.info(f"URL: {link}")
+                self.logger.info(f"图片数量：{len(image_urls)}")
+                self.logger.info(f"URL：{link}")
                 self.logger.info("=" * 50)
 
                 if not content or len(content) < 100:
-                    self.logger.warning(f"Content too short or empty for {link}")
+                    self.logger.warning(f"{link} 的内容过短或为空")
                     return {
                         "url": link,
                         "raw_content": None,
@@ -166,24 +165,21 @@ class Scraper:
                 }
 
             except Exception as e:
-                self.logger.error(f"Error processing {link}: {str(e)}")
+                self.logger.error(f"处理 {link} 时出错：{str(e)}")
                 return {"url": link, "raw_content": None, "image_urls": [], "title": ""}
 
     def get_scraper(self, link):
         """
-        The function `get_scraper` determines the appropriate scraper class based on the provided link
-        or a default scraper if none matches.
+        `get_scraper` 会根据传入的链接选择合适的抓取器类，若无匹配则使用默认抓取器。
 
         Args:
-          link: The `get_scraper` method takes a `link` parameter which is a URL link to a webpage or a
-        PDF file. Based on the type of content the link points to, the method determines the appropriate
-        scraper class to use for extracting data from that content.
+          link: `get_scraper` 的 `link` 参数是网页或 PDF 文件的 URL。
+        方法会根据链接指向的内容类型，决定使用哪个抓取器类来提取数据。
 
         Returns:
-          The `get_scraper` method returns the scraper class based on the provided link. The method
-        checks the link to determine the appropriate scraper class to use based on predefined mappings
-        in the `SCRAPER_CLASSES` dictionary. If the link ends with ".pdf", it selects the
-        `PyMuPDFScraper` class. If the link contains "arxiv.org", it selects the `ArxivScraper
+          `get_scraper` 返回基于传入链接选出的抓取器类。方法会检查链接，
+        依据 `SCRAPER_CLASSES` 中预定义的映射决定合适的抓取器类。若链接以 ".pdf" 结尾，
+        则选择 `PyMuPDFScraper`；若链接包含 "arxiv.org"，则选择 `ArxivScraper`。
         """
 
         SCRAPER_CLASSES = {
@@ -199,9 +195,9 @@ class Scraper:
 
         scraper_key = None
 
-        # Inspect only the path component so query strings / fragments don't
-        # hide the extension (e.g. signed CDN/S3 links like "…/doc.pdf?sig=…").
-        # Match case-insensitively because ".PDF" is a perfectly valid suffix.
+        # 只检查路径部分，避免查询串/锚点掩盖扩展名
+        # （如签名 CDN/S3 链接 "…/doc.pdf?sig=…"）。
+        # 使用不区分大小写的判断，因为 ".PDF" 同样是合法后缀。
         path = urlparse(link).path
         if path.lower().endswith(".pdf"):
             scraper_key = "pdf"
@@ -212,6 +208,6 @@ class Scraper:
 
         scraper_class = SCRAPER_CLASSES.get(scraper_key)
         if scraper_class is None:
-            raise Exception("Scraper not found.")
+            raise Exception("未找到抓取器。")
 
         return scraper_class

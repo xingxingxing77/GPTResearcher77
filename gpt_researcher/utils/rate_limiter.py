@@ -1,9 +1,9 @@
 """
-Global rate limiter for scraper requests.
+抓取请求的全局限流器。
 
-Ensures that SCRAPER_RATE_LIMIT_DELAY is enforced globally across ALL WorkerPools,
-not just per-pool. This prevents multiple concurrent researchers from overwhelming
-rate-limited APIs like Firecrawl.
+确保 SCRAPER_RATE_LIMIT_DELAY 在所有 WorkerPool 之间全局生效，
+而不仅是单个池内。这样多个并发研究者不会压垮 Firecrawl 等
+有限流的 API。
 """
 import asyncio
 import time
@@ -12,10 +12,10 @@ from typing import ClassVar
 
 class GlobalRateLimiter:
     """
-    Singleton global rate limiter.
+    单例全局限流器。
 
-    Ensures minimum delay between ANY scraper requests across the entire application,
-    regardless of how many WorkerPools or GPTResearcher instances are active.
+    保证整个应用中任意两次抓取请求之间都有最小间隔，
+    不论有多少 WorkerPool 或 GPTResearcher 实例在运行。
     """
 
     _instance: ClassVar['GlobalRateLimiter'] = None
@@ -28,7 +28,7 @@ class GlobalRateLimiter:
         return cls._instance
 
     def __init__(self):
-        """Initialize the global rate limiter (only once)."""
+        """初始化全局限流器（仅执行一次）。"""
         if self._initialized:
             return
 
@@ -36,36 +36,36 @@ class GlobalRateLimiter:
         self.rate_limit_delay = 0.0
         self._initialized = True
 
-        # Create lock at class level to ensure it's shared across all instances
+        # 在类级别创建锁，确保所有实例共享
         if GlobalRateLimiter._lock is None:
-            # Note: This will be properly initialized when first accessed in an async context
+            # 注意：首次在异步上下文中访问时才会真正初始化
             GlobalRateLimiter._lock = None
 
     @classmethod
     def get_lock(cls):
-        """Get or create the async lock (must be called from async context)."""
+        """获取或创建异步锁（必须在异步上下文中调用）。"""
         if cls._lock is None:
             cls._lock = asyncio.Lock()
         return cls._lock
 
     def configure(self, rate_limit_delay: float):
         """
-        Configure the global rate limit delay.
+        配置全局限流间隔。
 
         Args:
-            rate_limit_delay: Minimum seconds between requests (0 = no limit)
+            rate_limit_delay: 请求之间的最小间隔秒数（0 = 不限流）
         """
         self.rate_limit_delay = rate_limit_delay
 
     async def wait_if_needed(self):
         """
-        Wait if needed to enforce global rate limiting.
+        按需等待，以执行全局限流。
 
-        This method ensures that regardless of how many WorkerPools are active,
-        the SCRAPER_RATE_LIMIT_DELAY is respected globally.
+        该方法确保无论有多少 WorkerPool 在运行，
+        SCRAPER_RATE_LIMIT_DELAY 都在全局范围内被遵守。
         """
         if self.rate_limit_delay <= 0:
-            return  # No rate limiting
+            return  # 不限流
 
         lock = self.get_lock()
         async with lock:
@@ -79,14 +79,14 @@ class GlobalRateLimiter:
             self.last_request_time = time.time()
 
     def reset(self):
-        """Reset the rate limiter state (useful for testing)."""
+        """重置限流器状态（便于测试）。"""
         self.last_request_time = 0.0
 
 
-# Singleton instance
+# 单例实例
 _global_rate_limiter = GlobalRateLimiter()
 
 
 def get_global_rate_limiter() -> GlobalRateLimiter:
-    """Get the global rate limiter singleton instance."""
+    """获取全局限流器单例实例。"""
     return _global_rate_limiter

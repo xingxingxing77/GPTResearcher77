@@ -1,12 +1,12 @@
 import os
 import asyncio
 import pytest
-# Ensure this path is correct
+# 确保该路径正确
 from gpt_researcher import GPTResearcher
 from dotenv import load_dotenv
 load_dotenv()
 
-# Define the report types to test
+# 定义要测试的报告类型
 report_types = [
     "research_report",
     "custom_report",
@@ -16,37 +16,37 @@ report_types = [
     "quick_report"
 ]
 
-# Define a common query and sources for testing
+# 定义用于测试的通用查询与来源
 query = "What can you tell me about myself based on my documents?"
 
-# Define the output directory
+# 定义输出目录
 output_dir = "./outputs"
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("report_type", report_types)
 async def test_gpt_researcher(report_type):
-    # Ensure the output directory exists
+    # 确保输出目录存在
     if not os.path.exists(output_dir):
         os.makedirs(output_dir)
 
-    # Create an instance of GPTResearcher with report_source set to "documents"
+    # 创建 report_source 为 "documents" 的 GPTResearcher 实例
     researcher = GPTResearcher(
         query=query, report_type=report_type, report_source="documents")
 
-    # Conduct research and write the report
+    # 执行研究并撰写报告
     await researcher.conduct_research()
     report = await researcher.write_report()
 
-    # Define the expected output filenames
+    # 定义预期的输出文件名
     pdf_filename = os.path.join(output_dir, f"{report_type}.pdf")
     docx_filename = os.path.join(output_dir, f"{report_type}.docx")
 
-    # Check if the PDF and DOCX files are created
-    # assert os.path.exists(pdf_filename), f"PDF file not found for report type: {report_type}"
-    # assert os.path.exists(docx_filename), f"DOCX file not found for report type: {report_type}"
+    # 检查 PDF 与 DOCX 文件是否已创建
+    # assert os.path.exists(pdf_filename), f"未找到 {report_type} 的 PDF 文件"
+    # assert os.path.exists(docx_filename), f"未找到 {report_type} 的 DOCX 文件"
 
-    # Clean up the generated files (optional)
+    # 清理生成的文件（可选）
     # os.remove(pdf_filename)
     # os.remove(docx_filename)
 

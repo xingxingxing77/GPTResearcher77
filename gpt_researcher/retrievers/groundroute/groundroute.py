@@ -1,8 +1,8 @@
-"""GroundRoute search retriever for GPT Researcher.
+"""GPT Researcher 的 GroundRoute 搜索检索器。
 
-GroundRoute routes each query across multiple web-search engines (Serper, Brave,
-Exa, Tavily, Firecrawl, Perplexity), picks the cheapest that meets a quality bar,
-caches repeats, and fails over — exposed as one search API.
+GroundRoute 会将每个查询分发到多个网页搜索引擎（Serper、Brave、
+Exa、Tavily、Firecrawl、Perplexity），挑选满足质量要求的最便宜方案，
+缓存重复查询并支持故障转移——对外表现为一个搜索 API。
 """
 
 import os
@@ -11,7 +11,7 @@ import requests
 
 
 class GroundRouteSearch:
-    """GroundRoute multi-engine search retriever."""
+    """GroundRoute 多引擎搜索检索器。"""
 
     def __init__(self, query, headers=None, topic="general", query_domains=None):
         self.query = query
@@ -22,20 +22,20 @@ class GroundRouteSearch:
         self.query_domains = query_domains or None
 
     def get_api_key(self):
-        """Get the GroundRoute API key from headers or the environment."""
+        """从 headers 或环境变量中获取 GroundRoute API key。"""
         api_key = self.headers.get("groundroute_api_key")
         if not api_key:
             try:
                 api_key = os.environ["GROUNDROUTE_API_KEY"]
             except KeyError:
                 raise Exception(
-                    "GroundRoute API key not found. Set the GROUNDROUTE_API_KEY "
-                    "environment variable. Create a key at https://groundroute.ai/overview"
+                    "未找到 GroundRoute API key。请设置 GROUNDROUTE_API_KEY "
+                    "环境变量。可在 https://groundroute.ai/overview 创建密钥"
                 )
         return api_key
 
     def search(self, max_results=7):
-        """Search via GroundRoute. Returns [{"href": url, "body": content}, ...]."""
+        """通过 GroundRoute 搜索。返回 [{"href": url, "body": content}, ...]。"""
         try:
             response = requests.post(
                 self.base_url,
@@ -49,7 +49,7 @@ class GroundRouteSearch:
             response.raise_for_status()
             payload = response.json()
         except Exception as e:
-            print(f"Error performing GroundRoute search: {e}")
+            print(f"执行 GroundRoute 搜索时出错：{e}")
             return []
 
         if isinstance(payload, list):

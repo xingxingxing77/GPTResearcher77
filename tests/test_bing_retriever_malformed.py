@@ -1,8 +1,8 @@
-"""Regression tests for BingSearch result normalization.
+"""BingSearch 结果归一化的回归测试。
 
-Without the fix, a single result missing an expected key (``url``/``name``/
-``snippet``) raises a KeyError that aborts the whole ``search()`` call, and a
-response without a ``webPages`` block raises a KeyError instead of returning [].
+修复前，单条结果缺少预期键（``url``/``name``/``snippet``）就会抛 KeyError，
+使整个 ``search()`` 调用中断；响应中没有 ``webPages`` 块时也会抛 KeyError，
+而不是返回 []。
 """
 import importlib.util
 import json
@@ -10,8 +10,8 @@ import os
 import pathlib
 from unittest.mock import patch
 
-# Import the module directly to avoid importing the heavy gpt_researcher package
-# (which pulls optional deps like json_repair at import time).
+# 直接导入模块，避免引入庞大的 gpt_researcher 包
+# （它在导入时会拉起 json_repair 等可选依赖）。
 _BING_PATH = (
     pathlib.Path(__file__).resolve().parent.parent
     / "gpt_researcher" / "retrievers" / "bing" / "bing.py"

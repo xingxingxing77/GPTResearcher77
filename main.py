@@ -2,28 +2,28 @@ from dotenv import load_dotenv
 import logging
 from pathlib import Path
 
-# Create logs directory if it doesn't exist
+# 若 logs 目录不存在则创建
 logs_dir = Path("logs")
 logs_dir.mkdir(exist_ok=True)
 
-# Configure logging
+# 配置日志
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        # File handler for general application logs
+        # 用于常规应用日志的文件 handler
         logging.FileHandler('logs/app.log'),
-        # Stream handler for console output
+        # 用于控制台输出的 stream handler
         logging.StreamHandler()
     ]
 )
 
-# Suppress verbose fontTools logging
+# 抑制 fontTools 的冗长日志
 logging.getLogger('fontTools').setLevel(logging.WARNING)
 logging.getLogger('fontTools.subset').setLevel(logging.WARNING)
 logging.getLogger('fontTools.ttLib').setLevel(logging.WARNING)
 
-# Create logger instance
+# 创建 logger 实例
 logger = logging.getLogger(__name__)
 
 load_dotenv()

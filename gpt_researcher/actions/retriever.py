@@ -1,39 +1,38 @@
-"""Retriever factory and utilities for GPT Researcher.
+"""GPT Researcher 的检索器工厂与工具。
 
-This module provides functions to instantiate and manage various
-search retriever implementations.
+本模块提供用于实例化和管理各类搜索检索器实现的函数。
 """
 
 
 def get_retriever(retriever: str):
-    """Get a retriever class by name.
+    """按名称获取检索器类。
 
     Args:
-        retriever: The name of the retriever to get (e.g., 'google', 'tavily', 'duckduckgo').
+        retriever: 要获取的检索器名称（如 'google'、'tavily'、'duckduckgo'）。
 
     Returns:
-        The retriever class if found, None otherwise.
+        找到时返回检索器类，否则返回 None。
 
     Supported retrievers:
-        - google: Google Custom Search
-        - searx: SearX search engine
-        - searchapi: SearchAPI service
-        - serpapi: SerpAPI service
+        - google: Google 自定义搜索
+        - searx: SearX 搜索引擎
+        - searchapi: SearchAPI 服务
+        - serpapi: SerpAPI 服务
         - serper: Serper API
-        - duckduckgo: DuckDuckGo search
-        - bing: Bing search
+        - duckduckgo: DuckDuckGo 搜索
+        - bing: Bing 搜索
         - brave: Brave Search API
-        - arxiv: arXiv academic search
-        - tavily: Tavily search API
-        - exa: Exa search
-        - crw: fastCRW search (Firecrawl-compatible web scraper)
-        - semantic_scholar: Semantic Scholar academic search
-        - pubmed_central: PubMed Central medical literature
-        - openalex: OpenAlex scholarly works catalog
-        - custom: Custom user-defined retriever
-        - mcp: Model Context Protocol retriever
-        - xquik: Xquik X/Twitter search
-        - getxapi: GetXAPI X/Twitter search
+        - arxiv: arXiv 学术搜索
+        - tavily: Tavily 搜索 API
+        - exa: Exa 搜索
+        - crw: fastCRW 搜索（兼容 Firecrawl 的网页抓取器）
+        - semantic_scholar: Semantic Scholar 学术搜索
+        - pubmed_central: PubMed Central 医学文献
+        - openalex: OpenAlex 学术作品目录
+        - custom: 用户自定义检索器
+        - mcp: Model Context Protocol 检索器
+        - xquik: Xquik X/Twitter 搜索
+        - getxapi: GetXAPI X/Twitter 搜索
     """
     match retriever:
         case "google":
@@ -127,52 +126,52 @@ def get_retriever(retriever: str):
 
 def get_retrievers(headers: dict[str, str], cfg):
     """
-    Determine which retriever(s) to use based on headers, config, or default.
+    根据 headers、配置或默认值确定要使用的检索器。
 
     Args:
-        headers (dict): The headers dictionary
-        cfg: The configuration object
+        headers (dict): 请求头字典
+        cfg: 配置对象
 
     Returns:
-        list: A list of retriever classes to be used for searching.
+        list: 用于搜索的检索器类列表。
     """
-    # Check headers first for multiple retrievers
+    # 先检查 headers 中是否指定了多个检索器
     if headers.get("retrievers"):
         retrievers = headers.get("retrievers").split(",")
-    # If not found, check headers for a single retriever
+    # 若没有，再检查 headers 中的单个检索器
     elif headers.get("retriever"):
         retrievers = [headers.get("retriever")]
-    # If not in headers, check config for multiple retrievers
+    # 若 headers 中也没有，检查配置中的多个检索器
     elif cfg.retrievers:
-        # Handle both list and string formats for config retrievers
+        # 兼容配置中列表和字符串两种写法
         if isinstance(cfg.retrievers, str):
             retrievers = cfg.retrievers.split(",")
         else:
             retrievers = cfg.retrievers
-    # If not found, check config for a single retriever
+    # 若仍未找到，检查配置中的单个检索器
     elif cfg.retriever:
         retrievers = [cfg.retriever]
-    # If still not set, use default retriever
+    # 若仍未设置，使用默认检索器
     else:
         retrievers = [get_default_retriever().__name__]
 
-    # Strip whitespace from each retriever name so comma-separated lists with
-    # spaces (e.g. "tavily, exa" from a header or config) resolve correctly
-    # instead of silently falling back to the default retriever.
+    # 去掉每个检索器名称的空格，使带空格的逗号分隔列表
+    # （如来自请求头或配置的 "tavily, exa"）能正确解析，
+    # 而不是静默回退到默认检索器。
     retrievers = [r.strip() for r in retrievers if r and r.strip()]
 
-    # Convert retriever names to actual retriever classes
-    # Use get_default_retriever() as a fallback for any invalid retriever names
+    # 将检索器名称转换为对应的检索器类
+    # 对任何无效的检索器名称，回退到 get_default_retriever()
     retriever_classes = [get_retriever(r) or get_default_retriever() for r in retrievers]
     
     return retriever_classes
 
 
 def get_default_retriever():
-    """Get the default retriever class.
+    """获取默认检索器类。
 
     Returns:
-        The TavilySearch retriever class as the default search provider.
+        作为默认搜索提供商的 TavilySearch 检索器类。
     """
     from gpt_researcher.retrievers import TavilySearch
 

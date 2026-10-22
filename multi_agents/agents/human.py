@@ -16,7 +16,7 @@ class HumanAgent:
         user_feedback = None
 
         if task.get("include_human_feedback"):
-            # Stream response to the user if a websocket is provided (such as from web app)
+            # 若提供了 websocket（例如来自 Web 应用），则把响应流式发送给用户
             if self.websocket and self.stream_output:
                 try:
                     await self.stream_output(
@@ -25,7 +25,7 @@ class HumanAgent:
                         f"Any feedback on this plan of topics to research? {layout}? If not, please reply with 'no'.",
                         self.websocket,
                     )
-                    # because websocket is wrapped inside a CustomLogsHandler in websocket_manager
+                    # 因为 websocket 在 websocket_manager 中被包裹在 CustomLogsHandler 内
                     response = await self.websocket.websocket.receive_text()
                     print(f"Received response: {response}", flush=True)
                     response_data = json.loads(response)
@@ -38,7 +38,7 @@ class HumanAgent:
                         )
                 except Exception as e:
                     print(f"Error receiving human feedback: {e}", flush=True)
-            # Otherwise, prompt the user for feedback in the console
+            # 否则在控制台提示用户输入反馈
             else:
                 user_feedback = input(
                     f"Any feedback on this plan? {layout}? If not, please reply with 'no'.\n>> "

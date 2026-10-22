@@ -1,26 +1,23 @@
-"""Report-quality benchmark: deep agent + GPT Researcher vs deep agent + raw search.
+"""报告质量基准：deep agent + GPT Researcher 对比 deep agent + 原生搜索。
 
-Short-form QA benchmarks (SimpleQA, FRAMES) measure point-fact lookup, which
-is not what a research-report system is for. This benchmark measures the
-actual deliverable: given the same research topics, both agents write a
-report, and the reports are compared in three ways:
+短问答基准（SimpleQA、FRAMES）衡量的是点状事实查找，而研究型报告系统
+并非为此设计。本基准衡量真正的交付物：给定相同研究主题，两个智能体
+各写一份报告，再从三个角度对比：
 
-1. Hard metrics - unique cited URLs, unique cited domains, word count.
-2. Blind pairwise LLM judging (A/B order randomized per topic and dimension)
-   on the dimensions used by deep-research evaluations such as DeepResearch
-   Bench (https://arxiv.org/abs/2506.11763): comprehensiveness & depth,
-   source & citation quality, factual grounding, and overall usefulness.
-3. Per-dimension win rates aggregated across topics.
+1. 硬指标——去重后的引用 URL 数、去重后的引用域名数、字数。
+2. 盲评两两对比（每个主题、每个维度都随机 A/B 顺序），
+   维度参照 DeepResearch Bench 等深度研究评测
+   （https://arxiv.org/abs/2506.11763）：全面性与深度、
+   来源与引用质量、事实依据、整体有用性。
+3. 跨主题聚合的各维度胜率。
 
-The two systems are identical (model, harness, base prompt) except for their
-research tooling:
+两个系统除研究工具外完全一致（模型、框架、基础提示词）：
 
-- baseline: the deepagents quickstart setup - a raw Tavily `internet_search`
-  tool.
-- gptr: this example's setup - GPT Researcher exposed as `quick_search` and
-  `deep_research` tools.
+- baseline：deepagents 快速开始的配置——直接的 Tavily `internet_search` 工具。
+- gptr：本示例的配置——GPT Researcher 以 `quick_search` 和
+  `deep_research` 工具的形式暴露。
 
-Usage (from the repository root):
+用法（在仓库根目录）：
     python deep_agents/report_benchmark.py --num-topics 8 --concurrency 2
 """
 
@@ -47,8 +44,8 @@ from deep_agents.benchmark import build_baseline_agent, build_gptr_agent, messag
 
 RESULTS_DIR = Path(__file__).parent / "benchmark_results"
 
-# Diverse research topics: analytical questions that warrant a researched,
-# cited report rather than a one-line answer.
+# 多样化研究主题：值得深入研究并附引用的分析型问题，
+# 而不是一句话就能回答的问题。
 TOPICS = [
     "What are the leading approaches to carbon capture and storage, and how do they compare on cost and scalability?",
     "How has the global semiconductor supply chain changed since 2020, and what are the key dependencies and risks?",

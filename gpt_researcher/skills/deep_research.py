@@ -14,7 +14,7 @@ from ..actions.query_processing import get_search_results
 
 logger = logging.getLogger(__name__)
 
-# Maximum words allowed in context (25k words for safety margin)
+# 上下文中允许的最大词数（留出 2.5 万词的安全余量）
 MAX_CONTEXT_WORDS = 25000
 
 JSON_BLOCK_PATTERNS = [
@@ -205,22 +205,22 @@ def parse_research_results_response(response: str, num_learnings: int) -> Dict[s
     }
 
 def count_words(text) -> int:
-    """Count words in a text string. Handles both strings and lists."""
+    """统计文本中的词数。同时支持字符串与列表。"""
     if isinstance(text, list):
         text = " ".join(str(item) for item in text)
     return len(str(text).split())
 
 def trim_context_to_word_limit(context_list: List[str], max_words: int = MAX_CONTEXT_WORDS) -> List[str]:
-    """Trim context list to stay within word limit while preserving most recent/relevant items"""
+    """裁剪上下文列表以控制在词数上限内，同时保留最新/最相关的内容"""
     total_words = 0
     trimmed_context = []
 
-    # Process in reverse to keep most recent items
+    # 逆序处理以保留最新条目
     for item in reversed(context_list):
         text = " ".join(str(part) for part in item) if isinstance(item, list) else str(item)
         words = count_words(item)
         if total_words + words <= max_words:
-            trimmed_context.insert(0, item)  # Insert at start to maintain original order
+            trimmed_context.insert(0, item)  # 插到开头以保持原顺序
             total_words += words
         elif not trimmed_context:
             trimmed_context.insert(0, " ".join(text.split()[:max_words]))
@@ -232,9 +232,9 @@ def trim_context_to_word_limit(context_list: List[str], max_words: int = MAX_CON
 
 class ResearchProgress:
     def __init__(self, total_depth: int, total_breadth: int):
-        self.current_depth = 1  # Start from 1 and increment up to total_depth
+        self.current_depth = 1  # 从 1 开始递增至 total_depth
         self.total_depth = total_depth
-        self.current_breadth = 0  # Start from 0 and count up to total_breadth as queries complete
+        self.current_breadth = 0  # 从 0 开始，随查询完成计数直至 total_breadth
         self.total_breadth = total_breadth
         self.current_query: Optional[str] = None
         self.total_queries = 0
@@ -253,11 +253,11 @@ class DeepResearchSkill:
         self.headers = researcher.headers or {}
         self.visited_urls = researcher.visited_urls
         self.learnings = []
-        self.research_sources = []  # Track all research sources
-        self.context = []  # Track all context
+        self.research_sources = []  # 记录所有研究来源
+        self.context = []  # 记录所有上下文
 
     async def generate_search_queries(self, query: str, num_queries: int = 3) -> List[Dict[str, str]]:
-        """Generate SERP queries for research"""
+        """为研究生成 SERP 查询"""
         messages = [
             {
                 "role": "system",
@@ -289,8 +289,8 @@ class DeepResearchSkill:
         return parse_search_queries_response(response, num_queries)
 
     async def generate_research_plan(self, query: str, num_questions: int = 3) -> List[str]:
-        """Generate follow-up questions to clarify research direction"""
-        # Get initial search results from all retrievers to inform query generation
+        """生成追问问题，以明确研究方向"""
+        # 先从所有检索器获取初始搜索结果，用于引导查询生成
         all_search_results = []
         for retriever in self.researcher.retrievers:
             try:
@@ -301,11 +301,11 @@ class DeepResearchSkill:
                 )
                 all_search_results.extend(results)
             except Exception as e:
-                logger.warning(f"Error with retriever {retriever.__name__}: {e}")
+                logger.warning(f"检索器 {retriever.__name__} 出错：{e}")
         search_results = all_search_results
-        logger.info(f"Initial web knowledge obtained: {len(search_results)} results")
+        logger.info(f"已获得初始网络知识：{len(search_results)} 条结果")
 
-        # Get current time for context
+        # 获取当前时间作为上下文
         current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
         messages = [
@@ -342,7 +342,7 @@ Return ONLY a JSON object using this exact schema:
         return parse_follow_up_questions_response(response, num_questions)
 
     async def process_research_results(self, query: str, context: str, num_learnings: int = 3) -> Dict[str, List[str]]:
-        """Process research results to extract learnings and follow-up questions"""
+        """处理研究结果，提取要点与后续问题"""
         messages = [
             {
                 "role": "system",
@@ -368,7 +368,7 @@ Return ONLY a JSON object using this exact schema:
             model=self.researcher.cfg.strategic_llm_model,
             temperature=0.4,
             reasoning_effort=ReasoningEfforts.High.value,
-            # Needs headroom for reasoning tokens on reasoning models
+            # 推理模型需要为推理 token 留出余量
             max_tokens=4000
         )
 
@@ -384,8 +384,8 @@ Return ONLY a JSON object using this exact schema:
             visited_urls: Set[str] = None,
             on_progress=None
     ) -> Dict[str, Any]:
-        """Conduct deep iterative research"""
-        print(f"\n📊 DEEP RESEARCH: depth={depth}, breadth={breadth}, query={query[:100]}...", flush=True)
+        """执行深度迭代研究"""
+        print(f"\n📊 深度研究：depth={depth}, breadth={breadth}, query={query[:100]}...", flush=True)
         if learnings is None:
             learnings = []
         if citations is None:
@@ -398,7 +398,7 @@ Return ONLY a JSON object using this exact schema:
         if on_progress:
             on_progress(progress)
 
-        # Generate search queries
+        # 生成搜索查询
         print(f"🔎 Generating {breadth} search queries...", flush=True)
         serp_queries = await self.generate_search_queries(query, num_queries=breadth)
         print(f"✅ Generated {len(serp_queries)} queries: {[q['query'] for q in serp_queries]}", flush=True)
@@ -419,7 +419,7 @@ Return ONLY a JSON object using this exact schema:
         all_context = []
         all_sources = []
 
-        # Process queries with concurrency limit
+        # 按并发上限处理查询
         semaphore = asyncio.Semaphore(self.concurrency_limit)
 
         async def process_query(serp_query: Dict[str, str]) -> Optional[Dict[str, Any]]:
@@ -439,25 +439,25 @@ Return ONLY a JSON object using this exact schema:
                         config_path=self.config_path,
                         headers=self.headers,
                         visited_urls=self.visited_urls,
-                        # Propagate MCP configuration to nested researchers
+                        # 将 MCP 配置传递给嵌套研究者
                         mcp_configs=self.researcher.mcp_configs,
                         mcp_strategy=self.researcher.mcp_strategy
                     )
 
-                    # Conduct research
+                    # 执行研究
                     context = await researcher.conduct_research()
 
-                    # Get results and visited URLs
+                    # 获取结果与已访问 URL
                     visited = researcher.visited_urls
                     sources = researcher.research_sources
 
-                    # Process results to extract learnings and citations
+                    # 处理结果，提取要点与引用
                     results = await self.process_research_results(
                         query=serp_query['query'],
                         context=context
                     )
 
-                    # Update progress
+                    # 更新进度
                     progress.completed_queries += 1
                     progress.current_breadth += 1
                     if on_progress:
@@ -480,19 +480,19 @@ Return ONLY a JSON object using this exact schema:
                     print(f"\n❌ DEEP RESEARCH ERROR: {str(e)}\n{error_details}", flush=True)
                     return None
 
-        # Process queries concurrently with limit
+        # 按上限并发处理查询
         tasks = [process_query(query) for query in serp_queries]
         results = await asyncio.gather(*tasks)
         results = [r for r in results if r is not None]
 
-        # Update breadth progress based on successful queries
+        # 根据成功的查询数更新广度进度
         progress.current_breadth = len(results)
         if on_progress:
             on_progress(progress)
 
-        # #1579: if every branch at this level failed (bad API key, offline
-        # retriever, etc.), stop instead of endlessly generating follow-ups
-        # from empty goals / empty learnings.
+        # #1579：若该层所有分支均失败（API key 错误、断网、
+        # 检索器故障等），则直接停止，而不是从空的目标/空要点中
+        # 无限生成后续问题。
         if not results:
             logger.warning(
                 "Deep research produced no successful query results at depth=%s; stopping descent.",
@@ -510,15 +510,15 @@ Return ONLY a JSON object using this exact schema:
                 'sources': all_sources,
             }
 
-        # Collect all results
+        # 汇总所有结果
         for result in results:
             all_learnings.extend(result['learnings'])
             all_visited_urls.update(result['visited_urls'])
             all_citations.update(result['citations'])
             if result['context']:
-                # Use extend, not append: when CURATE_SOURCES=True, result['context'] is
-                # a List[dict]. append() nests it as a single item, which causes
-                # "\n".join() to crash later with "expected str instance, dict found".
+                # 使用 extend 而非 append：CURATE_SOURCES=True 时 result['context'] 是
+                # List[dict]。append() 会把它嵌成单个元素，导致后续
+                # "\n".join() 报 "expected str instance, dict found"。
                 ctx = result['context']
                 if isinstance(ctx, list):
                     all_context.extend(ctx)
@@ -527,19 +527,19 @@ Return ONLY a JSON object using this exact schema:
             if result['sources']:
                 all_sources.extend(result['sources'])
 
-            # Continue deeper if needed
+            # 若需要继续深入
             if depth > 1:
                 new_breadth = max(2, breadth // 2)
                 new_depth = depth - 1
                 progress.current_depth += 1
 
-                # Create next query from research goal and follow-up questions
+                # 根据研究目标与追问问题构造下一轮查询
                 next_query = f"""
                 Previous research goal: {result['researchGoal']}
                 Follow-up questions: {' '.join(result['followUpQuestions'])}
                 """
 
-                # Recursive research
+                # 递归研究
                 deeper_results = await self.deep_research(
                     query=next_query,
                     breadth=new_breadth,
@@ -558,11 +558,11 @@ Return ONLY a JSON object using this exact schema:
                 if deeper_results.get('sources'):
                     all_sources.extend(deeper_results['sources'])
 
-        # Update class tracking
+        # 更新类级统计
         self.context.extend(all_context)
         self.research_sources.extend(all_sources)
 
-        # Trim context to stay within word limits
+        # 裁剪上下文以控制在词数上限内
         trimmed_context = trim_context_to_word_limit(all_context)
         logger.info(f"Trimmed context from {len(all_context)} items to {len(trimmed_context)} items to stay within word limit")
 
@@ -575,11 +575,11 @@ Return ONLY a JSON object using this exact schema:
         }
 
     async def run(self, on_progress=None) -> str:
-        """Run the deep research process and generate final report"""
+        """执行深度研究流程并生成最终报告"""
         print(f"\n🔍 DEEP RESEARCH: Starting with breadth={self.breadth}, depth={self.depth}, concurrency={self.concurrency_limit}", flush=True)
         start_time = time.time()
 
-        # Log initial costs
+        # 记录初始成本
         initial_costs = self.researcher.get_costs()
 
         follow_up_questions = await self.generate_research_plan(self.researcher.query)
@@ -597,17 +597,17 @@ Return ONLY a JSON object using this exact schema:
             on_progress=on_progress
         )
 
-        # Get costs after deep research
+        # 深度研究结束后获取成本
         research_costs = self.researcher.get_costs() - initial_costs
 
-        # Log research costs if we have a log handler
+        # 若有日志处理器则记录研究成本
         if self.researcher.log_handler:
             await self.researcher._log_event("research", step="deep_research_costs", details={
                 "research_costs": research_costs,
                 "total_costs": self.researcher.get_costs()
             })
 
-        # Prepare context with citations
+        # 准备带引用的上下文
         context_with_citations = []
         for learning in results['learnings']:
             citation = results['citations'].get(learning, '')
@@ -616,14 +616,14 @@ Return ONLY a JSON object using this exact schema:
             else:
                 context_with_citations.append(learning)
 
-        # Add all research context
+        # 加入所有研究上下文
         if results.get('context'):
             context_with_citations.extend(results['context'])
 
-        # Trim final context to word limit
+        # 按词数上限裁剪最终上下文
         final_context = trim_context_to_word_limit(context_with_citations)
         
-        # Set enhanced context and visited URLs
+        # 设置增强后的上下文与已访问 URL
         self.researcher.context = "\n".join(
             item if isinstance(item, str)
             else item.get("Content", str(item)) if isinstance(item, dict)
@@ -632,15 +632,15 @@ Return ONLY a JSON object using this exact schema:
         )
         self.researcher.visited_urls = results['visited_urls']
 
-        # Set research sources
+        # 设置研究来源
         if results.get('sources'):
             self.researcher.research_sources = results['sources']
 
-        # Log total execution time
+        # 记录总执行时间
         end_time = time.time()
         execution_time = timedelta(seconds=end_time - start_time)
         logger.info(f"Total research execution time: {execution_time}")
         logger.info(f"Total research costs: ${research_costs:.2f}")
 
-        # Return the context - don't generate report here as it will be done by the main agent
+        # 返回上下文——报告不在此生成，交由主智能体完成
         return self.researcher.context

@@ -19,16 +19,16 @@ from .server_utils import CustomLogsHandler
 logger = logging.getLogger(__name__)
 
 class WebSocketManager:
-    """Manage websockets"""
+    """管理 websocket"""
 
     def __init__(self):
-        """Initialize the WebSocketManager class."""
+        """初始化 WebSocketManager 类。"""
         self.active_connections: List[WebSocket] = []
         self.sender_tasks: Dict[WebSocket, asyncio.Task] = {}
         self.message_queues: Dict[WebSocket, asyncio.Queue] = {}
 
     async def start_sender(self, websocket: WebSocket):
-        """Start the sender task."""
+        """启动发送任务。"""
         queue = self.message_queues.get(websocket)
         if not queue:
             return
@@ -51,7 +51,7 @@ class WebSocketManager:
                 break
 
     async def connect(self, websocket: WebSocket):
-        """Connect a websocket."""
+        """连接一个 websocket。"""
         try:
             await websocket.accept()
             self.active_connections.append(websocket)
@@ -64,47 +64,47 @@ class WebSocketManager:
                 await self.disconnect(websocket)
 
     async def disconnect(self, websocket: WebSocket):
-        """Disconnect a websocket."""
+        """断开一个 websocket。"""
         try:
             if websocket in self.active_connections:
                 self.active_connections.remove(websocket)
                 
-                # Cancel sender task if it exists
+                # 若存在发送任务则取消
                 if websocket in self.sender_tasks:
                     try:
                         self.sender_tasks[websocket].cancel()
                         await self.message_queues[websocket].put(None)
                     except Exception as e:
-                        logger.error(f"Error canceling sender task: {e}")
+                        logger.error(f"取消发送任务时出错：{e}")
                     finally:
-                        # Always try to clean up regardless of errors
+                        # 无论是否有错误都尝试清理
                         if websocket in self.sender_tasks:
                             del self.sender_tasks[websocket]
                 
-                # Clean up message queue
+                # 清理消息队列
                 if websocket in self.message_queues:
                     del self.message_queues[websocket]
                 
-                # Finally close the WebSocket
+                # 最后关闭 WebSocket
                 try:
                     await websocket.close()
                 except Exception as e:
-                    logger.info(f"WebSocket already closed: {e}")
+                    logger.info(f"WebSocket 已关闭：{e}")
         except Exception as e:
-            logger.error(f"Error during WebSocket disconnection: {e}")
-            # Still try to close the connection if possible
+            logger.error(f"断开 WebSocket 时出错：{e}")
+            # 仍尽量关闭连接
             try:
                 await websocket.close()
             except Exception:
-                pass  # If this fails too, there's nothing more we can do
+                pass  # 若这里也失败，则无计可施
 
     async def start_streaming(self, task, report_type, report_source, source_urls, document_urls, tone, websocket, headers=None, query_domains=[], mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None):
-        """Start streaming the output."""
+        """开始流式输出。"""
         tone = Tone[tone]
-        # add customized JSON config file path here
+        # 在此加入自定义 JSON 配置文件的路径
         config_path = os.environ.get("CONFIG_PATH", "default")
 
-        # Pass MCP parameters to run_agent
+        # 将 MCP 参数传给 run_agent
         report = await run_agent(
             task, report_type, report_source, source_urls, document_urls, tone, websocket, 
             headers=headers, query_domains=query_domains, config_path=config_path,
@@ -114,14 +114,13 @@ class WebSocketManager:
         return report
 
 async def run_agent(task, report_type, report_source, source_urls, document_urls, tone: Tone, websocket, stream_output=stream_output, headers=None, query_domains=[], config_path="", return_researcher=False, mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None):
-    """Run the agent."""    
-    # Create logs handler for this research task
+    """运行智能体。"""    
+    # 为本次研究任务创建日志处理器
     logs_handler = CustomLogsHandler(websocket, task)
 
-    # Log MCP initialization. Retriever and strategy are configured per-request
-    # inside GPTResearcher via mcp_configs/mcp_strategy params — no os.environ
-    # mutation needed here (mutating os.environ would persist across requests and
-    # affect unrelated sessions, see issue #1676).
+    # 记录 MCP 初始化。检索器与策略是按请求在 GPTResearcher 内部
+    # 通过 mcp_configs/mcp_strategy 参数配置的——这里无需修改 os.environ
+    # （修改 os.environ 会跨请求残留并影响无关会话，见 issue #1676）。
     if mcp_enabled and mcp_configs:
         print(f"🔧 MCP enabled with strategy '{mcp_strategy}' and {len(mcp_configs)} server(s)")
         await logs_handler.send_json({
@@ -130,7 +129,7 @@ async def run_agent(task, report_type, report_source, source_urls, document_urls
             "output": f"🔧 MCP enabled with strategy '{mcp_strategy}' and {len(mcp_configs)} server(s)"
         })
 
-    # Initialize researcher based on report type
+    # 根据报告类型初始化研究者
     if report_type == "multi_agents":
         report = await run_multi_agent_task(
             query=task, 

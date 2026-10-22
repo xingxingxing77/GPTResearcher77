@@ -1,7 +1,7 @@
-"""Source curator skill for GPT Researcher.
+"""GPT Researcher 的来源筛选技能。
 
-This module provides the SourceCurator class that evaluates and ranks
-research sources based on relevance, credibility, and reliability.
+本模块提供 SourceCurator 类，依据相关性、可信度和可靠性
+对研究来源进行评估与排序。
 """
 
 import json
@@ -13,20 +13,19 @@ from ..utils.llm import create_chat_completion
 
 
 class SourceCurator:
-    """Ranks and curates sources based on relevance, credibility and reliability.
+    """基于相关性、可信度和可靠性对来源进行排序与筛选。
 
-    This class uses LLM-based evaluation to assess research sources
-    and select the most appropriate ones for report generation.
+    该类使用 LLM 评估研究来源，为报告生成挑选最合适的来源。
 
     Attributes:
-        researcher: The parent GPTResearcher instance.
+        researcher: 所属的 GPTResearcher 实例。
     """
 
     def __init__(self, researcher):
-        """Initialize the SourceCurator.
+        """初始化 SourceCurator。
 
         Args:
-            researcher: The GPTResearcher instance that owns this curator.
+            researcher: 拥有该筛选器的 GPTResearcher 实例。
         """
         self.researcher = researcher
 
@@ -36,22 +35,22 @@ class SourceCurator:
         max_results: int = 10,
     ) -> List:
         """
-        Rank sources based on research data and guidelines.
+        根据研究数据和准则对来源排序。
 
         Args:
-            query: The research query/task
-            source_data: List of source documents to rank
-            max_results: Maximum number of top sources to return
+            query: 研究查询/任务
+            source_data: 待排序的来源文档列表
+            max_results: 返回的优质来源最大数量
 
         Returns:
-            str: Ranked list of source URLs with reasoning
+            str: 带排序理由的来源 URL 列表
         """
-        print(f"\n\nCurating {len(source_data)} sources: {source_data}")
+        print(f"\n\n正在筛选 {len(source_data)} 个来源：{source_data}")
         if self.researcher.verbose:
             await stream_output(
                 "logs",
                 "research_plan",
-                f"⚖️ Evaluating and curating sources by credibility and relevance...",
+                f"⚖️ 正在按可信度与相关性评估并筛选来源……",
                 self.researcher.websocket,
             )
 
@@ -72,25 +71,25 @@ class SourceCurator:
             )
 
             curated_sources = json.loads(response)
-            print(f"\n\nFinal Curated sources {len(source_data)} sources: {curated_sources}")
+            print(f"\n\n最终筛选结果，共 {len(source_data)} 个来源：{curated_sources}")
 
             if self.researcher.verbose:
                 await stream_output(
                     "logs",
                     "research_plan",
-                    f"🏅 Verified and ranked top {len(curated_sources)} most reliable sources",
+                    f"🏅 已校验并排序出前 {len(curated_sources)} 个最可靠的来源",
                     self.researcher.websocket,
                 )
 
             return curated_sources
 
         except Exception as e:
-            print(f"Error in curate_sources from LLM response: {response}")
+            print(f"curate_sources 处理 LLM 响应时出错：{response}")
             if self.researcher.verbose:
                 await stream_output(
                     "logs",
                     "research_plan",
-                    f"🚫 Source verification failed: {str(e)}",
+                    f"🚫 来源校验失败：{str(e)}",
                     self.researcher.websocket,
                 )
             return source_data

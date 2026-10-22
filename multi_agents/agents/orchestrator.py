@@ -11,7 +11,7 @@ from .plan_review import (
     route_human_feedback,
 )
 
-# Import agent classes
+# 导入智能体类
 from . import \
     WriterAgent, \
     EditorAgent, \
@@ -23,7 +23,7 @@ from . import \
 
 
 class ChiefEditorAgent:
-    """Agent responsible for managing and coordinating editing tasks."""
+    """负责管理与协调编辑任务的智能体。"""
 
     def __init__(self, task: dict, websocket=None, stream_output=None, tone=None, headers=None):
         self.task = task
@@ -35,7 +35,7 @@ class ChiefEditorAgent:
         self.output_dir = self._create_output_directory()
 
     def _generate_task_id(self):
-        # Currently time based, but can be any unique identifier
+        # 目前基于时间，但可以是任意唯一标识
         return int(time.time())
 
     def _create_output_directory(self):
@@ -60,7 +60,7 @@ class ChiefEditorAgent:
     def _create_workflow(self, agents):
         workflow = StateGraph(ResearchState)
 
-        # Add nodes for each agent
+        # 为每个智能体添加节点
         workflow.add_node("browser", agents["research"].run_initial_research)
         workflow.add_node("planner", agents["editor"].plan_research)
         workflow.add_node("researcher", agents["editor"].run_parallel_research)
@@ -70,7 +70,7 @@ class ChiefEditorAgent:
         workflow.add_node("publisher", agents["publisher"].run)
         workflow.add_node("human", agents["human"].review_plan)
 
-        # Add edges
+        # 添加边
         self._add_workflow_edges(workflow)
 
         return workflow
@@ -84,7 +84,7 @@ class ChiefEditorAgent:
         workflow.set_entry_point("browser")
         workflow.add_edge('publisher', END)
 
-        # Add human in the loop
+        # 加入人工审核环节
         MAX_REVISIONS = 5
         workflow.add_conditional_edges(
             'human',
@@ -96,7 +96,7 @@ class ChiefEditorAgent:
             {"accept": "researcher", "force_accept": "researcher", "revise": "planner"}
         )
 
-        # Fact-checker loop — bounded via task.max_fact_check_revisions
+        # 事实核查循环——由 task.max_fact_check_revisions 限制轮数
         workflow.add_conditional_edges(
             'fact_checker',
             self._route_fact_check,
@@ -109,7 +109,7 @@ class ChiefEditorAgent:
         return route_human_feedback(review, max_plan_revisions)
 
     def init_research_team(self):
-        """Initialize and create a workflow for the research team."""
+        """初始化并创建研究团队的工作流。"""
         agents = self._initialize_agents()
         return self._create_workflow(agents)
 
@@ -122,13 +122,13 @@ class ChiefEditorAgent:
 
     async def run_research_task(self, task_id=None):
         """
-        Run a research task with the initialized research team.
+        使用已初始化的研究团队运行研究任务。
 
         Args:
-            task_id (optional): The ID of the task to run.
+            task_id（可选）：要运行的任务 ID。
 
         Returns:
-            The result of the research task.
+            研究任务的结果。
         """
         research_team = self.init_research_team()
         chain = research_team.compile()

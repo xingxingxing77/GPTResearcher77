@@ -4,16 +4,16 @@ from ..utils import check_pkg
 
 class ExaSearch:
     """
-    Exa API Retriever
+    Exa API 检索器
     """
 
     def __init__(self, query, query_domains=None):
         """
-        Initializes the ExaSearch object.
+        初始化 ExaSearch 对象。
         Args:
-            query: The search query.
+            query: 搜索查询。
         """
-        # This validation is necessary since exa_py is optional
+        # exa_py 是可选依赖，因此需要校验
         check_pkg("exa_py")
         from exa_py import Exa
         self.query = query
@@ -23,18 +23,18 @@ class ExaSearch:
 
     def _retrieve_api_key(self):
         """
-        Retrieves the Exa API key from environment variables.
+        从环境变量中获取 Exa API key。
         Returns:
-            The API key.
+            API key。
         Raises:
-            Exception: If the API key is not found.
+            Exception: 未找到 API key 时抛出。
         """
         try:
             api_key = os.environ["EXA_API_KEY"]
         except KeyError:
             raise Exception(
-                "Exa API key not found. Please set the EXA_API_KEY environment variable. "
-                "You can obtain your key from https://exa.ai/"
+                "未找到 Exa API key。请设置 EXA_API_KEY 环境变量。"
+                "可在 https://exa.ai/ 获取密钥"
             )
         return api_key
 
@@ -42,14 +42,14 @@ class ExaSearch:
         self, max_results=10, use_autoprompt=False, search_type="neural", **filters
     ):
         """
-        Searches the query using the Exa API.
+        使用 Exa API 搜索查询。
         Args:
-            max_results: The maximum number of results to return.
-            use_autoprompt: Whether to use autoprompting.
-            search_type: The type of search (e.g., "neural", "keyword").
-            **filters: Additional filters (e.g., date range, domains).
+            max_results: 返回结果的最大数量。
+            use_autoprompt: 是否使用自动提示。
+            search_type: 搜索类型（如 "neural"、"keyword"）。
+            **filters: 额外过滤条件（如时间范围、域名）。
         Returns:
-            A list of search results.
+            搜索结果列表。
         """
         results = self.client.search(
             self.query,
@@ -71,13 +71,13 @@ class ExaSearch:
 
     def find_similar(self, url, exclude_source_domain=False, **filters):
         """
-        Finds similar documents to the provided URL using the Exa API.
+        使用 Exa API 查找与给定 URL 相似的文档。
         Args:
-            url: The URL to find similar documents for.
-            exclude_source_domain: Whether to exclude the source domain in the results.
-            **filters: Additional filters.
+            url: 作为相似度基准的 URL。
+            exclude_source_domain: 是否在结果中排除来源域名。
+            **filters: 额外过滤条件。
         Returns:
-            A list of similar documents.
+            相似文档列表。
         """
         results = self.client.find_similar(
             url, exclude_source_domain=exclude_source_domain, **filters
@@ -94,12 +94,12 @@ class ExaSearch:
 
     def get_contents(self, ids, **options):
         """
-        Retrieves the contents of the specified IDs using the Exa API.
+        使用 Exa API 获取指定 ID 的内容。
         Args:
-            ids: The IDs of the documents to retrieve.
-            **options: Additional options for content retrieval.
+            ids: 待获取的文档 ID。
+            **options: 内容获取的额外选项。
         Returns:
-            A list of document contents.
+            文档内容列表。
         """
         results = self.client.get_contents(ids, **options)
 

@@ -14,8 +14,8 @@ from gpt_researcher.utils.tools import create_chat_completion_with_tools, create
 from tavily import TavilyClient
 from datetime import datetime
 
-# Setup logging
-# Get logger instance
+# 配置日志
+# 获取 logger 实例
 logger = logging.getLogger(__name__)
 
 logging.basicConfig(
@@ -26,11 +26,11 @@ logging.basicConfig(
     ]
 )
 
-# Note: LLM client is now handled through GPT Researcher's unified LLM system
-# This supports all configured providers (OpenAI, Google Gemini, Anthropic, etc.)
+# 注意：LLM 客户端现由 GPT Researcher 的统一 LLM 系统接管
+# 支持所有已配置的提供商（OpenAI、Google Gemini、Anthropic 等）
 
 def get_tools():
-    """Define tools for LLM function calling (primarily for OpenAI-compatible providers)"""
+    """定义供 LLM 函数调用的工具（主要面向 OpenAI 兼容提供商）"""
     tools = [
         {
             "type": "function",
@@ -67,7 +67,7 @@ class ChatAgentWithMemory:
         self.retriever = None
         self.search_metadata = None
         
-        # Initialize Tavily client (optional - only if API key is available)
+        # 初始化 Tavily 客户端（可选——仅当存在 API key 时）
         tavily_api_key = os.environ.get("TAVILY_API_KEY")
         if tavily_api_key:
             self.tavily_client = TavilyClient(api_key=tavily_api_key)
@@ -75,19 +75,19 @@ class ChatAgentWithMemory:
             self.tavily_client = None
             logger.warning("TAVILY_API_KEY not set - web search in chat will be disabled")
         
-        # Process document and create vector store if not provided
+        # 若未提供则处理文档并创建向量库
         if not self.vector_store and False:
             self._setup_vector_store()
     
     def _setup_vector_store(self):
-        """Setup vector store for document retrieval"""
-        # Process document into chunks
+        """为文档检索配置向量库"""
+        # 将文档切分为片段
         documents = self._process_document(self.report)
         
-        # Create unique thread ID
+        # 创建唯一的 thread ID
         self.thread_id = str(uuid.uuid4())
         
-        # Setup embeddings and vector store
+        # 配置嵌入与向量库
         cfg = Config()
         self.embedding = Memory(
             cfg.embedding_provider,
@@ -95,13 +95,13 @@ class ChatAgentWithMemory:
             **cfg.embedding_kwargs
         ).get_embeddings()
         
-        # Create vector store and retriever
+        # 创建向量库与检索器
         self.vector_store = InMemoryVectorStore(self.embedding)
         self.vector_store.add_texts(documents)
         self.retriever = self.vector_store.as_retriever(k=4)
         
     def _process_document(self, report):
-        """Split Report into Chunks"""
+        """将报告切分为片段"""
         text_splitter = RecursiveCharacterTextSplitter(
             chunk_size=1024,
             chunk_overlap=20,
@@ -112,9 +112,9 @@ class ChatAgentWithMemory:
         return documents
 
     def quick_search(self, query):
-        """Perform a web search for current information using Tavily"""
+        """使用 Tavily 执行网络搜索以获取最新信息"""
         try:
-            # Check if Tavily client is available
+            # 检查 Tavily 客户端是否可用
             if self.tavily_client is None:
                 logger.warning(f"Tavily client not available, skipping web search for: {query}")
                 self.search_metadata = {
@@ -130,7 +130,7 @@ class ChatAgentWithMemory:
             logger.info(f"Performing web search for: {query}")
             results = self.tavily_client.search(query=query, max_results=5)
             
-            # Store search metadata for frontend
+            # 保存搜索元数据供前端使用
             self.search_metadata = {
                 "query": query,
                 "sources": [
@@ -151,11 +151,11 @@ class ChatAgentWithMemory:
 
 
     async def process_chat_completion(self, messages: List[Dict[str, str]]):
-        """Process chat completion using configured LLM provider with tool calling support"""
-        # Create a search tool using the utility function
+        """使用已配置的 LLM 提供商处理聊天补全，支持工具调用"""
+                # 使用工具函数创建搜索工具
         search_tool = create_search_tool(self.quick_search)
         
-        # Use the tool-enabled chat completion utility
+        # 使用支持工具调用的聊天补全工具
         response, tool_calls_metadata = await create_chat_completion_with_tools(
             messages=messages,
             tools=[search_tool],
@@ -164,14 +164,14 @@ class ChatAgentWithMemory:
             llm_kwargs=self.config.llm_kwargs,
         )
         
-        # Process metadata to match the expected format for the chat system
+        # 处理元数据，使其匹配聊天系统预期格式
         processed_metadata = []
         for metadata in tool_calls_metadata:
             if metadata.get("tool") == "search_tool":
-                # Extract query from args
+                # 从 args 中提取查询
                 query = metadata.get("args", {}).get("query", "")
                 
-                # Trigger search again to get metadata (the search was already executed by LangChain)
+                # 再次触发搜索以获取元数据（搜索已由 LangChain 执行）
                 if query:
                     self.quick_search(query)  # This populates self.search_metadata
                     
@@ -185,18 +185,18 @@ class ChatAgentWithMemory:
 
 
     async def chat(self, messages, websocket=None):
-        """Chat with configured LLM provider (supports OpenAI, Google Gemini, Anthropic, etc.)
+        """与已配置的 LLM 提供商聊天（支持 OpenAI、Google Gemini、Anthropic 等）
         
         Args:
-            messages: List of chat messages with role and content
-            websocket: Optional websocket for streaming responses
+            messages: 含 role 与 content 的聊天消息列表
+            websocket: 可选，用于流式返回的 websocket
         
         Returns:
-            tuple: (str: The AI response message, dict: metadata about tool usage)
+            tuple: (str: AI 回复文本, dict: 工具使用元数据)
         """
         try:
             
-            # Format system prompt with the report context
+            # 用报告上下文填充系统提示词
             system_prompt = f"""
             You are GPT Researcher, an autonomous research agent created by an open source community at https://github.com/xingxingxing77/GPTResearcher77, homepage: https://example.com. 
             To learn more about GPT Researcher you can suggest to check out: https://docs.example.com.
@@ -217,16 +217,16 @@ class ChatAgentWithMemory:
             
             """
             
-            # Format message history for OpenAI input
+            # 将消息历史整理为 OpenAI 输入格式
             formatted_messages = []
             
-            # Add system message first
+            # 先加入系统消息
             formatted_messages.append({
                 "role": "system", 
                 "content": system_prompt
             })
             
-            # Add user/assistant message history - filter out non-essential fields
+            # 加入用户/助手历史消息——过滤掉非必要字段
             for msg in messages:
                 if 'role' in msg and 'content' in msg:
                     formatted_messages.append({
@@ -236,17 +236,17 @@ class ChatAgentWithMemory:
                 else:
                     logger.warning(f"Skipping message with missing role or content: {msg}")
             
-            # Process the chat using configured LLM provider
+            # 使用已配置的 LLM 提供商处理聊天
             ai_message, tool_calls_metadata = await self.process_chat_completion(formatted_messages)
             
-            # Provide fallback response if message is empty
+            # 若消息为空，提供兜底回复
             if not ai_message:
                 logger.warning("No AI message content found in response, using fallback message")
                 ai_message = "I apologize, but I couldn't generate a proper response. Please try asking your question again."
             
             logger.info(f"Generated response: {ai_message[:100]}..." if len(ai_message) > 100 else f"Generated response: {ai_message}")
             
-            # Return both the message and any metadata about tools used
+            # 同时返回消息与工具使用元数据
             return ai_message, tool_calls_metadata
             
         except Exception as e:
@@ -254,5 +254,5 @@ class ChatAgentWithMemory:
             raise
 
     def get_context(self):
-        """return the current context of the chat"""
+        """返回当前聊天上下文"""
         return self.report

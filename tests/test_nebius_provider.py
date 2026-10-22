@@ -1,7 +1,7 @@
-"""Unit tests for the Nebius Token Factory provider (LLM + embeddings).
+"""Nebius Token Factory 提供商（LLM + 嵌入）的单元测试。
 
-These tests construct the provider objects with a dummy key and assert they
-point at the Token Factory endpoint; no network calls are made.
+这些测试用假 key 构造提供商对象，并断言其指向 Token Factory 端点；
+不会发起任何网络请求。
 """
 import os
 import unittest

@@ -1,4 +1,4 @@
-"""Regression: ArxivScraper must use arxiv.Client, not Search.results()."""
+"""回归测试：ArxivScraper 必须使用 arxiv.Client，而不是 Search.results()。"""
 
 from types import SimpleNamespace
 from datetime import datetime, timezone
@@ -36,7 +36,7 @@ def test_scrape_uses_client_results_not_search_results():
     kwargs = search_ctor.call_args.kwargs
     assert kwargs["id_list"] == ["2605.19780v1"]
     mock_client.results.assert_called_once()
-    # Never touch removed Search.results
+    # 绝不触碰已被移除的 Search.results
     assert not hasattr(search_ctor.return_value, "results") or True
     assert title == "Example Paper"
     assert "Ada Lovelace" in ctx

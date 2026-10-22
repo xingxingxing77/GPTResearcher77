@@ -2,21 +2,19 @@ import re
 
 def sanitize_filename(filename: str) -> str:
     """
-    Sanitize a given filename by replacing characters that are invalid 
-    in Windows file paths with an underscore ('_').
+    清理给定文件名，将 Windows 文件路径中的非法字符替换为下划线（'_'）。
+    
+    该函数通过移除或替换 Windows 文件路径不允许的字符，
+    保证文件名在所有操作系统上都可用。具体会替换以下字符：
+    < > : " / \ | ? *
 
-    This function ensures that the filename is compatible with all 
-    operating systems by removing or replacing characters that are 
-    not allowed in Windows file paths. Specifically, it replaces 
-    the following characters: < > : " / \\ | ? *
-
-    Parameters:
-    filename (str): The original filename to be sanitized.
+    参数：
+    filename (str): 待清理的原始文件名。
 
     Returns:
-    str: The sanitized filename with invalid characters replaced by an underscore.
+    str: 将非法字符替换为下划线后的文件名。
     
-    Examples:
+    示例：
     >>> sanitize_filename('invalid:file/name*example?.txt')
     'invalid_file_name_example_.txt'
     

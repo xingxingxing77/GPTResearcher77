@@ -5,7 +5,7 @@ from gpt_researcher.retrievers.crw.crw import CRWRetriever
 
 
 def make_response(json_data, status_code=200):
-    """Build a fake requests.Response-like object."""
+    """构造一个模拟 requests.Response 的假对象。"""
     response = MagicMock()
     response.status_code = status_code
     response.json.return_value = json_data
@@ -76,10 +76,10 @@ class CRWRetrieverTests(unittest.TestCase):
 
     @patch.dict("os.environ", {}, clear=True)
     def test_missing_api_key_does_not_raise(self):
-        # Constructing without CRW_API_KEY must not raise; key falls back to blank.
+        # 未设置 CRW_API_KEY 时构造对象不得报错；key 回退为空串。
         retriever = CRWRetriever("query")
         self.assertEqual(retriever.api_key, "")
-        # No Authorization header is added when the key is blank (self-host case).
+        # key 为空串时不添加 Authorization 头（自托管场景）。
         self.assertNotIn("Authorization", retriever.headers)
 
     @patch.dict(

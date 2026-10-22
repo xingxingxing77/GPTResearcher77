@@ -1,11 +1,11 @@
-"""Regression test: PyMuPDFScraper must not leak its downloaded temp file.
+"""回归测试：PyMuPDFScraper 不得泄漏下载的临时文件。
 
-When scraping a remote PDF, the scraper downloads it to a
-``NamedTemporaryFile(delete=False, suffix=".pdf")`` and then loads it with
-``PyMuPDFLoader``. The old code called ``os.remove(temp_filename)`` only on the
-success path, so a parse failure (malformed/partial PDF -> ``PyMuPDFLoader.load``
-raises) left the temp file behind on disk every time. The exception is then
-swallowed by the broad ``except``, so the leak was silent.
+抓取远程 PDF 时，抓取器会先下载到
+``NamedTemporaryFile(delete=False, suffix=".pdf")``，再用
+``PyMuPDFLoader`` 加载。旧代码只在成功路径上调用 ``os.remove(temp_filename)``，
+因此解析失败（PDF 损坏/不完整时 ``PyMuPDFLoader.load`` 抛异常）
+每次都会在磁盘上留下临时文件。该异常随后又被宽泛的 ``except`` 吞掉，
+所以这种泄漏是静默的。
 """
 
 import os
@@ -43,8 +43,8 @@ def test_tempfile_removed_when_loader_raises():
 
         content, images, title = scraper.scrape()
 
-    # Broad except still yields the empty-result contract...
+    # 宽泛的 except 仍然返回空结果契约……
     assert (content, images, title) == ("", [], "")
-    # ...but no new *.pdf temp file is left behind.
+    # ……但不会留下新的 *.pdf 临时文件。
     leaked = _temp_pdfs() - before
     assert not leaked, f"PyMuPDFScraper leaked temp file(s): {leaked}"

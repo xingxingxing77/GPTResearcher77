@@ -1,32 +1,32 @@
 """
-MCP Retriever Module
+MCP 检索器模块
 
-This module contains only the MCP retriever implementation.
-The core MCP functionality has been moved to gpt_researcher.mcp module.
+本模块只包含 MCP 检索器的实现。
+核心 MCP 功能已移至 gpt_researcher.mcp 模块。
 """
 import logging
 
 logger = logging.getLogger(__name__)
 
 try:
-    # Check if langchain-mcp-adapters is available
+    # 检查 langchain-mcp-adapters 是否可用
     from langchain_mcp_adapters.client import MultiServerMCPClient
     HAS_MCP_ADAPTERS = True
-    logger.debug("langchain-mcp-adapters is available")
+    logger.debug("langchain-mcp-adapters 可用")
     
-    # Import the retriever
+    # 导入检索器
     from .retriever import MCPRetriever
     __all__ = ["MCPRetriever"]
-    logger.debug("MCPRetriever imported successfully")
+    logger.debug("MCPRetriever 导入成功")
     
 except ImportError as e:
-    # Log the specific import error for debugging
-    logger.warning(f"Failed to import MCPRetriever: {e}")
-    # MCP package not installed or other import error, provide a placeholder
+    # 记录具体导入错误，便于排查
+    logger.warning(f"导入 MCPRetriever 失败：{e}")
+    # MCP 包未安装或其他导入错误时，提供占位值
     MCPRetriever = None
     __all__ = []
 except Exception as e:
-    # Catch any other exception that might occur
-    logger.error(f"Unexpected error importing MCPRetriever: {e}")
+    # 捕获其他可能发生的异常
+    logger.error(f"导入 MCPRetriever 时发生未预期错误：{e}")
     MCPRetriever = None
     __all__ = [] 

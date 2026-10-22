@@ -7,7 +7,7 @@ class ResearchState(TypedDict):
     initial_research: str
     sections: List[str]
     research_data: List[dict]
-    # Report layout
+    # 报告布局
     title: str
     headers: dict
     date: str

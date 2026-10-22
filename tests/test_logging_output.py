@@ -27,28 +27,28 @@ class TestWebSocket(WebSocket):
 
 @pytest.mark.asyncio
 async def test_log_output_file():
-    """Test to verify logs are properly written to output file"""
+    """验证日志是否被正确写入输出文件"""
     from gpt_researcher.agent import GPTResearcher
     from backend.server.server_utils import CustomLogsHandler
     
-    # 1. Setup like the main app
+    # 1. 与主应用一样进行初始化
     websocket = TestWebSocket()
     await websocket.accept()
     
-    # 2. Initialize researcher like main app
+    # 2. 像主应用一样初始化研究者
     query = "What is the capital of France?"
     research_id = f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{hash(query)}"
     logs_handler = CustomLogsHandler(websocket=websocket, task=research_id)
     researcher = GPTResearcher(query=query, websocket=logs_handler)
     
-    # 3. Run research
+    # 3. 执行研究
     await researcher.conduct_research()
     
-    # 4. Verify events were captured
+    # 4. 验证事件已被捕获
     logger.info(f"Events captured: {len(websocket.events)}")
     assert len(websocket.events) > 0, "No events were captured"
     
-    # 5. Check output file
+    # 5. 检查输出文件
     output_dir = Path().joinpath(Path.cwd(), "outputs")
     output_files = list(output_dir.glob(f"task_*{research_id}*.json"))
     assert len(output_files) > 0, "No output file was created"
@@ -57,7 +57,7 @@ async def test_log_output_file():
         data = json.load(f)
         assert len(data.get('events', [])) > 0, "No events in output file" 
 
-    # Clean up the output files
+    # 清理输出文件
     for output_file in output_files:
         output_file.unlink()
         logger.info(f"Deleted output file: {output_file}")

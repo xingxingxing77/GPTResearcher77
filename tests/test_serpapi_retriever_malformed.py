@@ -1,16 +1,16 @@
-"""Regression tests for SerpApiSearch result normalization.
+"""SerpApiSearch 结果归一化的回归测试。
 
-Without the fix, a response missing ``organic_results`` raises a KeyError, and
-a single result missing ``title``/``link``/``snippet`` raises a KeyError that
-aborts the whole ``search()`` call.
+修复前，响应缺少 ``organic_results`` 会抛 KeyError；单条结果缺少
+``title``/``link``/``snippet`` 也会抛 KeyError，使整个 ``search()``
+调用中断。
 """
 import importlib.util
 import os
 import pathlib
 from unittest.mock import patch
 
-# Import the module directly to avoid importing the heavy gpt_researcher package
-# (which pulls optional deps at import time).
+# 直接导入模块，避免引入庞大的 gpt_researcher 包
+# （它在导入时会拉起可选依赖）。
 _SERPAPI_PATH = (
     pathlib.Path(__file__).resolve().parent.parent
     / "gpt_researcher" / "retrievers" / "serpapi" / "serpapi.py"

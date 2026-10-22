@@ -6,19 +6,18 @@ import requests
 
 class OpenAlexSearch:
     """
-    OpenAlex API Retriever.
+    OpenAlex API 检索器。
 
-    OpenAlex (https://openalex.org) is an open catalog of scholarly works.
-    No API key is required for default usage.
+    OpenAlex（https://openalex.org）是一个开放的学术作品目录，
+    默认使用无需 API key。
 
-    Optional environment variables:
-    - OPENALEX_EMAIL: adds the caller to OpenAlex's polite pool for more
-      predictable rate limits (recommended for production use).
-    - OPENALEX_API_KEY: authenticated access with higher rate limits
-      (register for free at https://openalex.org/).
+    可选环境变量：
+    - OPENALEX_EMAIL: 将调用方加入 OpenAlex 的友好池，获得更稳定的
+      限流（生产环境建议设置）。
+    - OPENALEX_API_KEY: 认证访问，拥有更高的限流额度
+      （可在 https://openalex.org/ 免费注册）。
 
-    See https://docs.openalex.org/how-to-use-the-api/rate-limits-and-authentication
-    for current rate limit details.
+    当前限流细节见 https://docs.openalex.org/how-to-use-the-api/rate-limits-and-authentication
     """
 
     BASE_URL = "https://api.openalex.org/works"
@@ -30,23 +29,23 @@ class OpenAlexSearch:
 
     def __init__(self, query: str, sort: str = "relevance_score:desc", query_domains=None):
         """
-        Initialize the OpenAlexSearch class with a query and sort criterion.
+        使用查询和排序条件初始化 OpenAlexSearch 类。
 
-        :param query: Search query string.
-        :param sort: Sort criterion. One of VALID_SORT_CRITERIA.
+        :param query: 搜索查询字符串。
+        :param sort: 排序条件，取值为 VALID_SORT_CRITERIA 之一。
         """
         self.query = query
-        assert sort in self.VALID_SORT_CRITERIA, f"Invalid sort criterion: {sort}"
+        assert sort in self.VALID_SORT_CRITERIA, f"无效的排序条件：{sort}"
         self.sort = sort
         self.email: Optional[str] = os.environ.get("OPENALEX_EMAIL")
         self.api_key: Optional[str] = os.environ.get("OPENALEX_API_KEY")
 
     def search(self, max_results: int = 20) -> List[Dict[str, str]]:
         """
-        Perform the search on OpenAlex and return results.
+        在 OpenAlex 上执行搜索并返回结果。
 
-        :param max_results: Maximum number of results to retrieve (capped at 25 per request).
-        :return: List of dictionaries containing title, href, and body of each work.
+        :param max_results: 最多返回的结果数量（单次请求上限 25）。
+        :return: 包含每项作品 title、href 和 body 的字典列表。
         """
         params = {
             "search": self.query,
@@ -62,7 +61,7 @@ class OpenAlexSearch:
             response = requests.get(self.BASE_URL, params=params, timeout=10)
             response.raise_for_status()
         except requests.RequestException as e:
-            print(f"An error occurred while accessing OpenAlex API: {e}")
+            print(f"访问 OpenAlex API 时出错：{e}")
             return []
 
         payload = response.json()
@@ -94,8 +93,8 @@ class OpenAlexSearch:
     @staticmethod
     def _pick_href(result: dict) -> Optional[str]:
         """
-        Prefer the open-access PDF URL, then the landing page URL from
-        primary_location, then the OpenAlex work URL as fallback.
+        优先使用开放获取的 PDF 链接，其次是 primary_location 中的落地页链接，
+        最后回退到 OpenAlex 的作品 URL。
         """
         oa_location = result.get("best_oa_location") or {}
         pdf_url = oa_location.get("pdf_url")
@@ -112,8 +111,8 @@ class OpenAlexSearch:
     @staticmethod
     def _reconstruct_abstract(inverted: Optional[dict]) -> Optional[str]:
         """
-        OpenAlex returns abstracts as an inverted index (word -> positions).
-        Reconstruct the original text.
+        OpenAlex 以倒排索引（单词 -> 位置）的形式返回摘要，
+        这里重建原始文本。
         """
         if not inverted or not isinstance(inverted, dict):
             return None

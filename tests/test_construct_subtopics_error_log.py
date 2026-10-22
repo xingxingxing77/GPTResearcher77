@@ -1,10 +1,9 @@
-"""Tests for construct_subtopics error handling.
+"""construct_subtopics 错误处理测试。
 
-On failure, construct_subtopics returns the original `subtopics` fallback and
-logs the error. The log call previously used a non-f-string
-("...\\n {e}"), so it recorded the literal text "{e}" instead of the actual
-exception, and also printed to stdout. This test pins that the real exception
-text is logged.
+失败时，construct_subtopics 会返回原始的 `subtopics` 兜底值并记录错误。
+过去的日志调用没有使用 f-string
+("...\\n {e}")，于是记录的是字面量 "{e}" 而不是真实异常，同时还打印到了 stdout。
+本测试锁定「记录真实异常文本」这一行为。
 """
 
 import logging
@@ -16,10 +15,10 @@ from gpt_researcher.utils.llm import construct_subtopics
 
 
 class _BrokenConfig:
-    """A config stand-in that raises when its attributes are accessed.
+    """配置替身：访问其属性时抛异常。
 
-    construct_subtopics touches config.smart_llm_model early; raising there
-    drives execution into the except branch deterministically.
+    construct_subtopics 会较早访问 config.smart_llm_model；在那里抛异常
+    可稳定地把执行引入 except 分支。
     """
 
     def __getattr__(self, name):
@@ -37,7 +36,7 @@ async def test_construct_subtopics_logs_real_exception(caplog):
             subtopics=fallback,
         )
 
-    # Returns the fallback list rather than crashing.
+    # 返回兜底列表而不是崩溃。
     assert result == fallback
 
     # The ACTUAL exception text is logged, not the literal "{e}".

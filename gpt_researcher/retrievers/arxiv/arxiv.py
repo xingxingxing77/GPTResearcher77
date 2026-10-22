@@ -3,18 +3,18 @@ import arxiv
 
 class ArxivSearch:
     """
-    Arxiv API Retriever
+    Arxiv API 检索器
     """
     def __init__(self, query, sort='Relevance', query_domains=None):
         self.arxiv = arxiv
         self.query = query
-        assert sort in ['Relevance', 'SubmittedDate'], "Invalid sort criterion"
+        assert sort in ['Relevance', 'SubmittedDate'], "无效的排序条件"
         self.sort = arxiv.SortCriterion.SubmittedDate if sort == 'SubmittedDate' else arxiv.SortCriterion.Relevance
         
 
     def search(self, max_results=5):
         """
-        Performs the search
+        执行搜索
         :param query:
         :param max_results:
         :return:

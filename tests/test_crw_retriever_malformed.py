@@ -1,15 +1,15 @@
-"""Regression tests for CRWRetriever (fastCRW) result normalization.
+"""CRWRetriever（fastCRW）结果归一化的回归测试。
 
-Without the fix, a source missing the ``url`` key raises a KeyError that is
-swallowed by the broad ``except`` in ``search()`` — discarding every other
-(valid) source in the same response and returning an empty list.
+修复前，缺少 ``url`` 键的来源会抛 KeyError，并被 ``search()``
+中宽泛的 ``except`` 吞掉——导致同一响应中其他（有效）来源全部丢弃，
+最终返回空列表。
 """
 import importlib.util
 import os
 import pathlib
 from unittest.mock import patch
 
-# Import the module directly to avoid importing the heavy gpt_researcher package.
+# 直接导入模块，避免引入庞大的 gpt_researcher 包。
 _CRW_PATH = (
     pathlib.Path(__file__).resolve().parent.parent
     / "gpt_researcher" / "retrievers" / "crw" / "crw.py"

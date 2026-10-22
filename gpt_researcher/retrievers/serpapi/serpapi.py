@@ -1,6 +1,6 @@
-# SerpApi Retriever
+# SerpApi 检索器
 
-# libraries
+# 依赖库
 import os
 import requests
 import urllib.parse
@@ -8,11 +8,11 @@ import urllib.parse
 
 class SerpApiSearch():
     """
-    SerpApi Retriever
+    SerpApi 检索器
     """
     def __init__(self, query, query_domains=None):
         """
-        Initializes the SerpApiSearch object
+        初始化 SerpApiSearch 对象
         Args:
             query:
         """
@@ -22,31 +22,31 @@ class SerpApiSearch():
 
     def get_api_key(self):
         """
-        Gets the SerpApi API key
+        获取 SerpApi 的 API key
         Returns:
 
         """
         try:
             api_key = os.environ["SERPAPI_API_KEY"]
         except Exception:
-            raise Exception("SerpApi API key not found. Please set the SERPAPI_API_KEY environment variable. "
-                            "You can get a key at https://serpapi.com/")
+            raise Exception("未找到 SerpApi API key。请设置 SERPAPI_API_KEY 环境变量。"
+                            "可在 https://serpapi.com/ 获取密钥")
         return api_key
 
     def search(self, max_results=7):
         """
-        Searches the query
+        搜索查询
         Returns:
 
         """
-        print("SerpApiSearch: Searching with query {0}...".format(self.query))
-        """Useful for general internet search queries using SerpApi."""
+        print("SerpApiSearch: 正在用查询 {0} 搜索……".format(self.query))
+        """适用于使用 SerpApi 的通用互联网搜索查询。"""
 
         url = "https://serpapi.com/search.json"
 
         search_query = self.query
         if self.query_domains:
-            # Add site:domain1 OR site:domain2 OR ... to the search query
+            # 在搜索查询中追加 site:domain1 OR site:domain2 OR ...
             search_query += " site:" + " OR site:".join(self.query_domains)
 
         params = {
@@ -60,20 +60,20 @@ class SerpApiSearch():
             if response.status_code == 200:
                 search_results = response.json()
                 if search_results:
-                    # A response with no organic results (e.g. an error payload
-                    # or a query that matched nothing) has no "organic_results"
-                    # key; default to [] instead of raising KeyError.
+                    # 若响应中没有 organic 结果（例如错误载荷，
+                    # 或查询无匹配），会没有 "organic_results" 键；
+                    # 此时默认取 []，而不是抛 KeyError。
                     results = search_results.get("organic_results") or []
                     results_processed = 0
                     for result in results:
                         if results_processed >= max_results:
                             break
                         link = result.get("link")
-                        # A result without a link is unusable; skip it rather
-                        # than emitting an entry with href=None.
+                        # 没有链接的结果无法使用，直接跳过，
+                        # 而不是输出 href=None 的条目。
                         if not link:
                             continue
-                        # skip youtube results
+                        # 跳过 youtube 结果
                         if "youtube.com" in link:
                             continue
                         search_result = {
@@ -84,7 +84,7 @@ class SerpApiSearch():
                         search_response.append(search_result)
                         results_processed += 1
         except Exception as e:
-            print(f"Error: {e}. Failed fetching sources. Resulting in empty response.")
+            print(f"错误：{e}。获取来源失败，将返回空结果。")
             search_response = []
 
         return search_response

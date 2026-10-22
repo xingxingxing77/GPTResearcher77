@@ -1,6 +1,6 @@
-# Brave Search Retriever
+# Brave 搜索检索器
 
-# libraries
+# 依赖库
 import logging
 import os
 
@@ -9,12 +9,12 @@ import requests
 
 class BraveSearch:
     """
-    Brave Search API Retriever
+    Brave Search API 检索器
     """
 
     def __init__(self, query, query_domains=None):
         """
-        Initializes the BraveSearch object
+        初始化 BraveSearch 对象
         Args:
             query:
         """
@@ -25,7 +25,7 @@ class BraveSearch:
 
     def get_api_key(self):
         """
-        Gets the Brave Search API key
+        获取 Brave Search 的 API key
         Returns:
 
         """
@@ -33,18 +33,18 @@ class BraveSearch:
             api_key = os.environ["BRAVE_API_KEY"]
         except Exception:
             raise Exception(
-                "Brave Search API key not found. Please set the BRAVE_API_KEY environment variable."
+                "未找到 Brave Search API key。请设置 BRAVE_API_KEY 环境变量。"
             )
         return api_key
 
     def search(self, max_results=7) -> list[dict[str, str]]:
         """
-        Searches the query
+        搜索查询
         Returns:
 
         """
-        print("Searching with query {0}...".format(self.query))
-        """Useful for general internet search queries using the Brave Search API."""
+        print("正在用查询 {0} 搜索……".format(self.query))
+        """适用于使用 Brave Search API 的通用互联网搜索查询。"""
 
         url = "https://api.search.brave.com/res/v1/web/search"
         headers = {
@@ -52,7 +52,7 @@ class BraveSearch:
             "Accept": "application/json",
             "Accept-Encoding": "gzip",
         }
-        # TODO: Add support for query domains
+        # TODO: 增加对查询域名的支持
         params = {
             "q": self.query,
             "count": min(max_results, 20),
@@ -65,13 +65,13 @@ class BraveSearch:
             results = search_results.get("web", {}).get("results", [])
         except Exception as e:
             self.logger.error(
-                f"Error fetching Brave search results: {e}. Resulting in empty response."
+                f"获取 Brave 搜索结果时出错：{e}。将返回空结果。"
             )
             return []
 
         search_results = []
 
-        # Normalize the results to match the format of the other search APIs
+        # 将结果归一化为与其他搜索 API 一致的格式
         for result in results:
             url = result.get("url")
             if not url:

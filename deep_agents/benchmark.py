@@ -1,17 +1,16 @@
-"""Benchmark agents: deep agent + GPT Researcher vs deep agent + raw search.
+"""基准测试：deep agent + GPT Researcher 对比 deep agent + 原生搜索。
 
-Defines two deep agents that differ only in their research tooling:
+定义两个仅在研究工具上不同的 deep agent：
 
-- baseline: the deepagents quickstart setup - a raw Tavily `internet_search`
-  tool (https://docs.langchain.com/oss/python/deepagents/quickstart).
-- gptr: this example's setup - GPT Researcher exposed as `quick_search` and
-  `deep_research` tools.
+- baseline：deepagents 快速开始的配置——直接的 Tavily `internet_search`
+  工具（https://docs.langchain.com/oss/python/deepagents/quickstart）。
+- gptr：本示例的配置——GPT Researcher 以 `quick_search` 和
+  `deep_research` 工具的形式暴露。
 
-Both use the same model, the same system prompt and the same harness, so any
-difference in output quality comes from the research engine alone. Used by
-`drb_generate.py` to produce reports for DeepResearch Bench
-(https://github.com/Ayanami0730/deep_research_bench). See BENCHMARK.md for
-results and reproduction steps.
+两者使用相同模型、相同系统提示词和相同框架，因此输出质量的差异只可能
+来自研究引擎。由 `drb_generate.py` 调用，为 DeepResearch Bench 生成报告
+（https://github.com/Ayanami0730/deep_research_bench）。结果与复现步骤见
+BENCHMARK.md。
 """
 
 from dotenv import load_dotenv
@@ -28,9 +27,9 @@ from deepagents import create_deep_agent
 
 from deep_agents.tools import build_research_tools
 
-# Shared between both systems so the only variable is the research tooling.
-# Each system additionally gets guidance on how to use its own tools, in the
-# spirit of the deepagents quickstart prompt which documents `internet_search`.
+# 两个系统共用，确保唯一变量是研究工具。
+# 每个系统还会额外获得其工具的使用说明，这一点与 deepagents
+# 快速开始中介绍 `internet_search` 的提示词思路一致。
 SYSTEM_PROMPT = f"""You are an expert researcher. Today's date is \
 {datetime.now().strftime('%B %d, %Y')}. Use your tools to research the user's \
 question and answer it accurately. Always ground your answer in researched \
@@ -81,7 +80,7 @@ def message_text(message) -> str:
 
 
 def build_baseline_agent(model: str, system_prompt: str | None = None):
-    """The deepagents quickstart research agent: one raw Tavily search tool."""
+    """deepagents 快速开始的 research agent：仅一个原生 Tavily 搜索工具。"""
     tavily_client = TavilyClient(api_key=os.environ["TAVILY_API_KEY"])
 
     def internet_search(
@@ -112,7 +111,7 @@ def build_baseline_agent(model: str, system_prompt: str | None = None):
 
 
 def build_gptr_agent(model: str, source: str = "web", system_prompt: str | None = None):
-    """This example's research agent: GPT Researcher as the research engine."""
+    """本示例的 research agent：以 GPT Researcher 作为研究引擎。"""
     cost_tracker = {"total": 0.0}
     quick_search, deep_research = build_research_tools({"source": source}, cost_tracker)
     agent = create_deep_agent(

@@ -1,7 +1,6 @@
-"""LLM utilities for GPT Researcher.
+"""GPT Researcher 的 LLM 工具。
 
-This module provides utility functions for interacting with various
-LLM providers through a unified interface.
+本模块提供通过统一接口与各类 LLM 提供商交互的工具函数。
 """
 from __future__ import annotations
 
@@ -25,14 +24,14 @@ from .validators import Subtopics
 
 
 def get_llm(llm_provider: str, **kwargs):
-    """Get an LLM provider instance.
+    """获取一个 LLM 提供商实例。
 
     Args:
-        llm_provider: The name of the LLM provider (e.g., 'openai', 'anthropic').
-        **kwargs: Additional keyword arguments passed to the provider.
+        llm_provider: LLM 提供商名称（如 'openai'、'anthropic'）。
+        **kwargs: 传给提供商的其他关键字参数。
 
     Returns:
-        A GenericLLMProvider instance configured for the specified provider.
+        为指定提供商配置好的 GenericLLMProvider 实例。
     """
     from gpt_researcher.llm_provider import GenericLLMProvider
     return GenericLLMProvider.from_provider(llm_provider, **kwargs)
@@ -51,36 +50,36 @@ async def create_chat_completion(
         reasoning_effort: str | None = ReasoningEfforts.Medium.value,
         **kwargs
 ) -> str:
-    """Create a chat completion using the OpenAI API
+    """通过 OpenAI 接口创建聊天补全
     Args:
-        messages (list[dict[str, str]]): The messages to send to the chat completion.
-        model (str, optional): The model to use. Defaults to None.
-        temperature (float, optional): The temperature to use. Defaults to 0.4.
-        max_tokens (int, optional): The max tokens to use. Defaults to 4000.
-        llm_provider (str, optional): The LLM Provider to use.
-        stream (bool): Whether to stream the response. Defaults to False.
-        webocket (WebSocket): The websocket used in the currect request,
-        llm_kwargs (dict[str, Any], optional): Additional LLM keyword arguments. Defaults to None.
-        cost_callback: Callback function for updating cost.
-        reasoning_effort (str, optional): Reasoning effort for OpenAI's reasoning models. Defaults to 'low'.
-        **kwargs: Additional keyword arguments.
+        messages (list[dict[str, str]]): 发给聊天补全的消息。
+        model (str, optional): 使用的模型，默认为 None。
+        temperature (float, optional): 温度参数，默认为 0.4。
+        max_tokens (int, optional): 最大 token 数，默认为 4000。
+        llm_provider (str, optional): 使用的 LLM 提供商。
+        stream (bool): 是否流式返回，默认为 False。
+        webocket (WebSocket): 当前请求使用的 WebSocket，
+        llm_kwargs (dict[str, Any], optional): 其他 LLM 关键字参数，默认为 None。
+        cost_callback: 用于更新成本的回调函数。
+        reasoning_effort (str, optional): OpenAI 推理模型的推理强度，默认为 'low'。
+        **kwargs: 其他关键字参数。
     Returns:
-        str: The response from the chat completion.
+        str: 聊天补全返回的响应。
     """
-    # validate input
+    # 校验输入
     if model is None:
-        raise ValueError("Model cannot be None")
-    # Sanity guard against absurd values (e.g., env var typos). The actual
-    # per-model output limits are enforced by the upstream provider.
+        raise ValueError("model 不能为 None")
+    # 对荒谬取值（例如环境变量写错）做兜底校验。每个模型实际的
+    # 输出上限由上游提供商强制执行。
     if max_tokens is not None and max_tokens > 200_000:
         raise ValueError(
-            f"max_tokens={max_tokens} exceeds the largest output limit of "
-            "any currently available model (128k as of late 2025). "
-            "Check your FAST_TOKEN_LIMIT / SMART_TOKEN_LIMIT / "
-            "STRATEGIC_TOKEN_LIMIT env vars for typos."
+            f"max_tokens={max_tokens} 超过当前任何可用模型的最大输出上限"
+            "（截至 2025 年底为 128k）。"
+            "请检查 FAST_TOKEN_LIMIT / SMART_TOKEN_LIMIT / "
+            "STRATEGIC_TOKEN_LIMIT 环境变量是否拼写有误。"
         )
 
-    # Get the provider from supported providers
+    # 从支持的提供商中获取实例
     provider_kwargs = {'model': model}
 
     if llm_kwargs:
@@ -92,10 +91,10 @@ async def create_chat_completion(
     if model not in NO_SUPPORT_TEMPERATURE_MODELS:
         provider_kwargs['temperature'] = temperature
     else:
-        # These models enforce their default temperature, but output limits
-        # still apply (langchain-openai maps max_tokens to the API's
-        # max_completion_tokens). Note that for reasoning models the limit
-        # covers reasoning tokens too, so budgets need extra headroom.
+        # 这些模型强制使用默认温度，但输出上限依然生效
+        # （langchain-openai 会把 max_tokens 映射为 API 的
+        # max_completion_tokens）。注意对于推理模型，该上限
+        # 也包含推理 token，因此预算需要额外留余量。
         provider_kwargs['temperature'] = None
     provider_kwargs['max_tokens'] = max_tokens
 
@@ -106,7 +105,7 @@ async def create_chat_completion(
 
     provider = get_llm(llm_provider, **provider_kwargs)
     response = ""
-    # create response
+    # 创建响应
     max_attempts = 1 if (stream and websocket is not None) else 10
     last_exception: Exception | None = None
     for attempt in range(1, max_attempts + 1):
@@ -117,7 +116,7 @@ async def create_chat_completion(
         except Exception as exc:
             last_exception = exc
             logging.getLogger(__name__).warning(
-                f"LLM request failed (attempt {attempt}/{max_attempts}): {exc}"
+                f"LLM 请求失败（第 {attempt}/{max_attempts} 次尝试）：{exc}"
             )
             if attempt < max_attempts:
                 await asyncio.sleep(min(2 ** (attempt - 1), 8))
@@ -125,9 +124,9 @@ async def create_chat_completion(
             break
 
         if not response:
-            last_exception = RuntimeError("Empty response from LLM provider")
+            last_exception = RuntimeError("LLM 提供商返回了空响应")
             logging.getLogger(__name__).warning(
-                f"LLM returned empty response (attempt {attempt}/{max_attempts})"
+                f"LLM 返回空响应（第 {attempt}/{max_attempts} 次尝试）"
             )
             if attempt < max_attempts:
                 await asyncio.sleep(min(2 ** (attempt - 1), 8))
@@ -148,8 +147,8 @@ async def create_chat_completion(
 
         return response
 
-    logging.error(f"Failed to get response from {llm_provider} API")
-    raise RuntimeError(f"Failed to get response from {llm_provider} API") from last_exception
+    logging.error(f"未能从 {llm_provider} API 获取响应")
+    raise RuntimeError(f"未能从 {llm_provider} API 获取响应") from last_exception
 
 
 async def construct_subtopics(
@@ -161,18 +160,18 @@ async def construct_subtopics(
     **kwargs
 ) -> list:
     """
-    Construct subtopics based on the given task and data.
+    基于给定任务和数据构造子主题。
 
     Args:
-        task (str): The main task or topic.
-        data (str): Additional data for context.
-        config: Configuration settings.
-        subtopics (list, optional): Existing subtopics. Defaults to [].
-        prompt_family (PromptFamily): Family of prompts
-        **kwargs: Additional keyword arguments.
+        task (str): 主任务或主题。
+        data (str): 用于提供上下文的附加数据。
+        config: 配置设置。
+        subtopics (list, optional): 已有的子主题，默认为 []。
+        prompt_family (PromptFamily): 提示词家族
+        **kwargs: 其他关键字参数。
 
     Returns:
-        list: A list of constructed subtopics.
+        list: 构造出的子主题列表。
     """
     try:
         parser = PydanticOutputParser(pydantic_object=Subtopics)
@@ -212,6 +211,6 @@ async def construct_subtopics(
 
     except Exception as e:
         logging.getLogger(__name__).error(
-            "Exception in parsing subtopics: %s", e, exc_info=True
+            "解析子主题时发生异常：%s", e, exc_info=True
         )
         return subtopics

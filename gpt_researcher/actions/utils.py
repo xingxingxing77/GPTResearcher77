@@ -8,7 +8,7 @@ async def stream_output(
     type, content, output, websocket=None, output_log=True, metadata=None
 ):
     """
-    Streams output to the websocket
+    将输出流式发送到 websocket
     Args:
         type:
         content:
@@ -21,7 +21,7 @@ async def stream_output(
         try:
             logger.info(f"{output}")
         except UnicodeEncodeError:
-            # Option 1: Replace problematic characters with a placeholder
+            # 方案一：用占位符替换有问题的字符
             logger.error(output.encode(
                 'cp1252', errors='replace').decode('cp1252'))
 
@@ -34,11 +34,11 @@ async def stream_output(
 
 async def safe_send_json(websocket: Any, data: Dict[str, Any]) -> None:
     """
-    Safely send JSON data through a WebSocket connection.
+    通过 WebSocket 连接安全地发送 JSON 数据。
 
     Args:
-        websocket (WebSocket): The WebSocket connection to send data through.
-        data (Dict[str, Any]): The data to send as JSON.
+        websocket (WebSocket): 用于发送数据的 WebSocket 连接。
+        data (Dict[str, Any]): 要作为 JSON 发送的数据。
 
     Returns:
         None
@@ -49,14 +49,14 @@ async def safe_send_json(websocket: Any, data: Dict[str, Any]) -> None:
         error_type = type(e).__name__
         error_msg = str(e)
         logger.error(
-            f"Error sending JSON through WebSocket: {error_type}: {error_msg}",
+            f"通过 WebSocket 发送 JSON 时出错：{error_type}: {error_msg}",
             exc_info=True
         )
-        # Check for common WebSocket errors and provide helpful context
+        # 检查常见的 WebSocket 错误，给出更有帮助的提示
         if "closed" in error_msg.lower() or "connection" in error_msg.lower():
-            logger.warning("WebSocket connection appears to be closed. Client may have disconnected.")
+            logger.warning("WebSocket 连接似乎已关闭，客户端可能已断开。")
         elif "timeout" in error_msg.lower():
-            logger.warning("WebSocket send operation timed out. The client may be unresponsive.")
+            logger.warning("WebSocket 发送操作超时，客户端可能无响应。")
 
 
 def calculate_cost(
@@ -65,17 +65,17 @@ def calculate_cost(
     model: str
 ) -> float:
     """
-    Calculate the cost of API usage based on the number of tokens and the model used.
+    根据 token 数量和使用模型计算 API 使用成本。
 
     Args:
-        prompt_tokens (int): Number of tokens in the prompt.
-        completion_tokens (int): Number of tokens in the completion.
-        model (str): The model used for the API call.
+        prompt_tokens (int): 提示词中的 token 数量。
+        completion_tokens (int): 补全结果中的 token 数量。
+        model (str): API 调用使用的模型。
 
     Returns:
-        float: The calculated cost in USD.
+        float: 计算出的美元成本。
     """
-    # Define cost per 1k tokens for different models
+    # 定义不同模型每 1k token 的成本
     costs = {
         "gpt-3.5-turbo": 0.002,
         "gpt-4": 0.03,
@@ -83,14 +83,14 @@ def calculate_cost(
         "gpt-4o": 0.00001,
         "gpt-4o-mini": 0.000001,
         "o3-mini": 0.0000005,
-        # Add more models and their costs as needed
+        # 按需补充更多模型及其成本
     }
 
     model = model.lower()
     if model not in costs:
         logger.warning(
-            f"Unknown model: {model}. Cost calculation may be inaccurate.")
-        return 0.0001 # Default avg cost if model is unknown
+            f"未知模型：{model}。成本计算可能不准确。")
+        return 0.0001 # 模型未知时的默认平均成本
 
     cost_per_1k = costs[model]
     total_tokens = prompt_tokens + completion_tokens
@@ -99,13 +99,13 @@ def calculate_cost(
 
 def format_token_count(count: int) -> str:
     """
-    Format the token count with commas for better readability.
+    用逗号格式化 token 数量，提升可读性。
 
     Args:
-        count (int): The token count to format.
+        count (int): 待格式化的 token 数量。
 
     Returns:
-        str: The formatted token count.
+        str: 格式化后的 token 数量。
     """
     return f"{count:,}"
 
@@ -117,13 +117,13 @@ async def update_cost(
     websocket: Any
 ) -> None:
     """
-    Update and send the cost information through the WebSocket.
+    更新成本信息并通过 WebSocket 发送。
 
     Args:
-        prompt_tokens (int): Number of tokens in the prompt.
-        completion_tokens (int): Number of tokens in the completion.
-        model (str): The model used for the API call.
-        websocket (WebSocket): The WebSocket connection to send data through.
+        prompt_tokens (int): 提示词中的 token 数量。
+        completion_tokens (int): 补全结果中的 token 数量。
+        model (str): API 调用使用的模型。
+        websocket (WebSocket): 用于发送数据的 WebSocket 连接。
 
     Returns:
         None
@@ -144,13 +144,13 @@ async def update_cost(
 
 def create_cost_callback(websocket: Any) -> Callable:
     """
-    Create a callback function for updating costs.
+    创建一个用于更新成本的回调函数。
 
     Args:
-        websocket (WebSocket): The WebSocket connection to send data through.
+        websocket (WebSocket): 用于发送数据的 WebSocket 连接。
 
     Returns:
-        Callable: A callback function that can be used to update costs.
+        Callable: 可用于更新成本的回调函数。
     """
     async def cost_callback(
         prompt_tokens: int,

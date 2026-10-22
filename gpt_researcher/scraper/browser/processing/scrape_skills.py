@@ -3,13 +3,13 @@ from langchain_community.retrievers import ArxivRetriever
 
 
 def scrape_pdf_with_pymupdf(url) -> str:
-    """Scrape a pdf with pymupdf
+    """使用 pymupdf 抓取 PDF
 
     Args:
-        url (str): The url of the pdf to scrape
+        url (str): 待抓取 PDF 的地址
 
     Returns:
-        str: The text scraped from the pdf
+        str: 从 PDF 中抓取到的文本
     """
     loader = PyMuPDFLoader(url)
     doc = loader.load()
@@ -17,14 +17,14 @@ def scrape_pdf_with_pymupdf(url) -> str:
 
 
 def scrape_pdf_with_arxiv(query) -> str:
-    """Scrape a pdf with arxiv
-    default document length of 70000 about ~15 pages or None for no limit
+    """使用 arxiv 抓取 PDF
+    默认文档长度 70000，约 15 页；传 None 表示不限制
 
     Args:
-        query (str): The query to search for
+        query (str): 待搜索的查询
 
     Returns:
-        str: The text scraped from the pdf
+        str: 从 PDF 中抓取到的文本
     """
     retriever = ArxivRetriever(load_max_docs=2, doc_content_chars_max=None)
     docs = retriever.get_relevant_documents(query=query)

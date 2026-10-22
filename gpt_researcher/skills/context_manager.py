@@ -1,7 +1,6 @@
-"""Context manager skill for GPT Researcher.
+"""GPT Researcher 的上下文管理技能。
 
-This module provides the ContextManager class that handles context
-retrieval, compression, and similarity matching for research queries.
+本模块提供 ContextManager 类，负责研究查询的上下文检索、压缩与相似度匹配。
 """
 
 import asyncio
@@ -16,39 +15,38 @@ from ..context.compression import (
 
 
 class ContextManager:
-    """Manages context retrieval and compression for research.
+    """管理研究过程中的上下文检索与压缩。
 
-    This class handles finding similar content based on queries,
-    managing context from various sources, and compressing content
-    for efficient processing.
+    该类负责根据查询查找相似内容、管理来自各类来源的上下文，
+    并对内容进行压缩以提升处理效率。
 
     Attributes:
-        researcher: The parent GPTResearcher instance.
+        researcher: 所属的 GPTResearcher 实例。
     """
 
     def __init__(self, researcher):
-        """Initialize the ContextManager.
+        """初始化 ContextManager。
 
         Args:
-            researcher: The GPTResearcher instance that owns this manager.
+            researcher: 拥有该管理器的 GPTResearcher 实例。
         """
         self.researcher = researcher
 
     async def get_similar_content_by_query(self, query: str, pages: list) -> str:
-        """Get similar content from pages based on the query.
+        """根据查询从页面列表中获取相似内容。
 
         Args:
-            query: The search query to find similar content for.
-            pages: List of page content to search through.
+            query: 用于查找相似内容的搜索查询。
+            pages: 待检索的页面内容列表。
 
         Returns:
-            Compressed context string of relevant content.
+            压缩后的相关内容上下文字符串。
         """
         if self.researcher.verbose:
             await stream_output(
                 "logs",
                 "fetching_query_content",
-                f"📚 Getting relevant content based on query: {query}...",
+                f"📚 正在根据查询获取相关内容：{query}……",
                 self.researcher.websocket,
             )
 
@@ -64,20 +62,20 @@ class ContextManager:
         )
 
     async def get_similar_content_by_query_with_vectorstore(self, query: str, filter: dict | None) -> str:
-        """Get similar content from vectorstore based on the query.
+        """根据查询从向量库中获取相似内容。
 
         Args:
-            query: The search query to find similar content for.
-            filter: Optional filter dictionary for vectorstore queries.
+            query: 用于查找相似内容的搜索查询。
+            filter: 可选的向量库查询过滤字典。
 
         Returns:
-            Compressed context string of relevant content from vectorstore.
+            从向量库压缩得到的相关内容上下文字符串。
         """
         if self.researcher.verbose:
             await stream_output(
                 "logs",
                 "fetching_query_format",
-                f" Getting relevant content based on query: {query}...",
+                f" 正在根据查询获取相关内容：{query}……",
                 self.researcher.websocket,
                 )
         vectorstore_compressor = VectorstoreCompressor(
@@ -93,19 +91,18 @@ class ContextManager:
         written_contents: List[Dict],
         max_results: int = 10
     ) -> List[str]:
-        """Get similar written contents based on draft section titles.
+        """根据草稿章节标题获取相似的已写内容。
 
-        Searches for relevant previously written content that matches
-        the current subtopic and draft section titles.
+        搜索与当前子主题和草稿章节标题相匹配的、之前已写好的内容。
 
         Args:
-            current_subtopic: The current subtopic being written.
-            draft_section_titles: List of draft section title strings.
-            written_contents: List of previously written content dictionaries.
-            max_results: Maximum number of results to return.
+            current_subtopic: 当前正在撰写的子主题。
+            draft_section_titles: 草稿章节标题字符串列表。
+            written_contents: 之前已写内容的字典列表。
+            max_results: 返回结果的最大数量。
 
         Returns:
-            List of relevant written content strings.
+            相关的已写内容字符串列表。
         """
         all_queries = [current_subtopic] + draft_section_titles
 
@@ -125,22 +122,22 @@ class ContextManager:
         similarity_threshold: float = 0.5,
         max_results: int = 10
     ) -> List[str]:
-        """Get similar written contents for a single query.
+        """获取单个查询对应的相似已写内容。
 
         Args:
-            query: The query to find similar content for.
-            written_contents: List of written content dictionaries.
-            similarity_threshold: Minimum similarity score threshold.
-            max_results: Maximum number of results to return.
+            query: 用于查找相似内容的查询。
+            written_contents: 已写内容的字典列表。
+            similarity_threshold: 最低相似度分数阈值。
+            max_results: 返回结果的最大数量。
 
         Returns:
-            List of similar written content strings.
+            相似已写内容的字符串列表。
         """
         if self.researcher.verbose:
             await stream_output(
                 "logs",
                 "fetching_relevant_written_content",
-                f"🔎 Getting relevant written content based on query: {query}...",
+                f"🔎 正在根据查询获取相关已写内容：{query}……",
                 self.researcher.websocket,
             )
 

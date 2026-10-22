@@ -24,7 +24,7 @@ multi_agents.agents.visualizer.call_model = mock_call_model
 load_dotenv()
 
 async def test_agents():
-    # Mock research state
+    # Mock 研究状态
     state = {
         "task": {
             "model": "gpt-4o"

@@ -1,4 +1,4 @@
-"""ExaSearch must skip hits with missing url/id rather than raising."""
+"""ExaSearch 必须跳过缺少 url/id 的结果，而不是抛异常。"""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from gpt_researcher.retrievers.exa.exa import ExaSearch
 
 
 def _searcher():
-    # bypass __init__ pkg/API setup
+    # 绕过 __init__ 中的包/API 初始化
     s = ExaSearch.__new__(ExaSearch)
     s.query = "q"
     s.query_domains = None

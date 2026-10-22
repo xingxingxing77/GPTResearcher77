@@ -1,1 +1,1 @@
-"""AG2-powered multi-agent example for GPT Researcher."""
+"""GPT Researcher 的 AG2 多智能体示例。"""

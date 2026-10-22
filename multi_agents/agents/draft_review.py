@@ -2,17 +2,16 @@ DEFAULT_MAX_DRAFT_REVISIONS = 3
 
 
 class MaxDraftRevisionsExceededError(RuntimeError):
-    """Raised when reviewer/reviser rounds exceed the configured draft limit."""
+    """评审/修订轮数超过配置的草稿上限时抛出。"""
 
 
 def route_draft_review(draft, max_draft_revisions=DEFAULT_MAX_DRAFT_REVISIONS):
-    """Return accept | revise for the editor review loop.
+    """为编辑评审循环返回 accept | revise。
 
-    * ``review is None`` → accept (including after a hard ceiling force-accept
-      where the caller clears review).
-    * ``max_draft_revisions is None`` → never force-accept (operator opt-out).
-    * ``draft_revision_count > max`` → raise so the edge can force-accept
-      gracefully rather than hit LangGraph's recursion_limit.
+    * ``review is None`` → accept（包括调用方在硬性上限后强制通过并清空 review 的情况）。
+    * ``max_draft_revisions is None`` → 永不强制通过（运维方主动关闭）。
+    * ``draft_revision_count > max`` → 抛异常，使该边能平稳地强制通过，
+      而不会撞上 LangGraph 的 recursion_limit。
     """
     if draft.get("review") is None:
         return "accept"

@@ -40,10 +40,10 @@ class DetailedReport:
         self.complement_source_urls = complement_source_urls
         self.max_search_results = max_search_results
         
-        # Generate a unique research ID for this report
+        # 为本次报告生成唯一的研究 ID
         self.research_id = self._generate_research_id(query)
         
-        # Initialize researcher with optional MCP parameters
+        # 初始化研究者，可选传入 MCP 参数
         gpt_researcher_params = {
             "query": self.query,
             "query_domains": self.query_domains,
@@ -58,7 +58,7 @@ class DetailedReport:
             "complement_source_urls": self.complement_source_urls,
         }
 
-        # Add MCP parameters if provided
+        # 若提供了 MCP 参数则加入
         if mcp_configs is not None:
             gpt_researcher_params["mcp_configs"] = mcp_configs
         if mcp_strategy is not None:
@@ -66,7 +66,7 @@ class DetailedReport:
 
         self.gpt_researcher = GPTResearcher(**gpt_researcher_params)
 
-        # Override max_search_results_per_query if provided by user
+        # 若用户指定，则覆盖 max_search_results_per_query
         if max_search_results is not None:
             self.gpt_researcher.cfg.max_search_results_per_query = int(max_search_results)
         self.existing_headers: List[Dict] = []
@@ -76,7 +76,7 @@ class DetailedReport:
             self.source_urls) if self.source_urls else set()
 
     def _generate_research_id(self, query: str) -> str:
-        """Generate a unique research ID from query and timestamp."""
+        """根据查询与时间戳生成唯一的研究 ID。"""
         timestamp = str(int(time.time()))
         query_hash = hashlib.md5(query.encode()).hexdigest()[:8]
         return f"detailed_{timestamp}_{query_hash}"
@@ -120,12 +120,12 @@ class DetailedReport:
         return subtopic_reports, subtopics_report_body
 
     def _hashable_context(self, input_context: List[str] | List[dict]):
-        # Convert context to strings to ensure hashability (handle both strings and dicts from MCP)
+        # 将上下文转为字符串，确保可哈希（兼容来自 MCP 的字符串与字典）
         context_items = []
         
         for item in input_context:
             if isinstance(item, dict):
-                # Convert dict context to string format
+                # 将字典上下文转为字符串格式
                 title = item.get("title", "No title")
                 content = item.get("body", item.get("content", ""))
                 context_str = f"Title: {title}\nContent: {content}"
@@ -152,12 +152,12 @@ class DetailedReport:
             tone=self.tone,
             complement_source_urls=self.complement_source_urls,
             source_urls=self.source_urls,
-            # Propagate MCP configuration so follow-up researchers can use MCP
+            # 传递 MCP 配置，使后续研究者也能使用 MCP
             mcp_configs=self.gpt_researcher.mcp_configs,
             mcp_strategy=self.gpt_researcher.mcp_strategy
         )
 
-        # Propagate max_search_results override to subtopic researcher
+        # 将 max_search_results 覆盖传递到子主题研究者
         if self.max_search_results is not None:
             subtopic_assistant.cfg.max_search_results_per_query = int(self.max_search_results)
 
@@ -177,7 +177,7 @@ class DetailedReport:
             current_subtopic_task, parse_draft_section_titles_text, self.global_written_sections
         )
 
-        # Write subtopic report (images are pre-generated at the main research level)
+        # 撰写子主题报告（图片已在主研究阶段预生成）
         subtopic_report = await subtopic_assistant.write_report(
             existing_headers=self.existing_headers,
             relevant_written_contents=relevant_contents,
@@ -201,5 +201,5 @@ class DetailedReport:
             conclusion, self.gpt_researcher.visited_urls)
         report = f"{introduction}\n\n{toc}\n\n{report_body}\n\n{conclusion_with_references}"
         
-        # Note: Images are now pre-generated during conduct_research() and embedded during write_report()
+        # 注意：图片现已在 conduct_research() 中预生成，并在 write_report() 中嵌入
         return report

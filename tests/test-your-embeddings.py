@@ -13,12 +13,12 @@ async def main():
     print(f"EMBEDDING_PROVIDER env var: {os.getenv('EMBEDDING_PROVIDER', 'Not set')}")
     
     try:
-        # Check if embedding attributes are set
+        # 检查嵌入相关属性是否已设置
         print(f"cfg.embedding: {getattr(cfg, 'embedding', 'Not set')}")
         print(f"cfg.embedding_provider: {getattr(cfg, 'embedding_provider', 'Not set')}")
         print(f"cfg.embedding_model: {getattr(cfg, 'embedding_model', 'Not set')}")
         
-        # If embedding_provider and embedding_model are not set, use defaults
+        # 若未设置 embedding_provider 与 embedding_model，则使用默认值
         if not hasattr(cfg, 'embedding_provider') or not cfg.embedding_provider:
             print("Setting default embedding provider: openai")
             cfg.embedding_provider = "openai"
@@ -27,21 +27,21 @@ async def main():
             print("Setting default embedding model: text-embedding-3-small")
             cfg.embedding_model = "text-embedding-3-small"
         
-        # Create a Memory instance using the configuration
-        # Note: We're not passing embedding_kwargs since it's not properly initialized
+        # 使用该配置创建 Memory 实例
+        # 注意：不传 embedding_kwargs，因为它尚未被正确初始化
         memory = Memory(
             embedding_provider=cfg.embedding_provider,
             model=cfg.embedding_model
         )
         
-        # Get the embeddings object
+        # 获取嵌入对象
         embeddings = memory.get_embeddings()
         
-        # Test the embeddings with a simple text
+        # 用一段简单文本测试嵌入
         test_text = "This is a test sentence to verify embeddings are working correctly."
         embedding_vector = embeddings.embed_query(test_text)
         
-        # Print information about the embedding
+        # 打印嵌入相关信息
         print(f"\nSuccess! Generated embeddings using provider: {cfg.embedding_provider}")
         print(f"Model: {cfg.embedding_model}")
         print(f"Embedding vector length: {len(embedding_vector)}")

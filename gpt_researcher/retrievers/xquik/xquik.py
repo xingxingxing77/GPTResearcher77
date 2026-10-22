@@ -1,8 +1,8 @@
-# Xquik X/Twitter Retriever
+# Xquik X/Twitter 检索器
 #
-# Searches X (Twitter) for real-time perspectives, dev discussions,
-# product feedback, breaking news, and expert opinions.
-# $0.00015 per tweet — 33x cheaper than the official X API.
+# 在 X（Twitter）上搜索实时观点、开发讨论、
+# 产品反馈、突发新闻和专家意见。
+# 每条推文 $0.00015 —— 比官方 X API 便宜 33 倍。
 
 import json
 import os
@@ -12,12 +12,12 @@ import urllib.request
 
 class XquikSearch:
     """
-    Xquik X/Twitter search retriever.
+    Xquik X/Twitter 搜索检索器。
 
-    Searches tweets via the Xquik REST API and returns results in the
-    standard {title, href, body} format used by all GPT Researcher retrievers.
+    通过 Xquik REST API 搜索推文，并以所有 GPT Researcher 检索器
+    通用的 {title, href, body} 格式返回结果。
 
-    Set XQUIK_API_KEY in your environment. Get one at https://xquik.com
+    请在环境变量中设置 XQUIK_API_KEY。可在 https://xquik.com 获取。
     """
 
     def __init__(self, query, query_domains=None, **kwargs):
@@ -30,25 +30,25 @@ class XquikSearch:
             api_key = os.environ["XQUIK_API_KEY"]
         except KeyError:
             raise Exception(
-                "Xquik API key not found. Please set the XQUIK_API_KEY "
-                "environment variable. Get a key at https://xquik.com"
+                "未找到 Xquik API key。请设置 XQUIK_API_KEY "
+                "环境变量。可在 https://xquik.com 获取密钥"
             )
         return api_key
 
     def search(self, max_results=10):
         """
-        Search X/Twitter via Xquik API.
+        通过 Xquik API 搜索 X/Twitter。
 
         Returns:
-            list: Search results as [{title, href, body}, ...]
+            list: 搜索结果，格式为 [{title, href, body}, ...]
         """
-        print(f"Searching X/Twitter with query: {self.query}...")
+        print(f"正在用查询搜索 X/Twitter：{self.query}……")
 
         try:
             results = self._search_tweets(max_results)
             return results
         except Exception as e:
-            print(f"Error: {e}. Failed fetching X/Twitter sources. Resulting in empty response.")
+            print(f"错误：{e}。获取 X/Twitter 来源失败，将返回空结果。")
             return []
 
     def _search_tweets(self, max_results):
@@ -68,11 +68,10 @@ class XquikSearch:
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
 
-        # Use `or` fallbacks so an explicit JSON null ("tweets": null,
-        # "author": null, "text": null) does not slip a None past `.get()`'s
-        # default and crash slicing / attribute access below — which the
-        # broad except in search() would swallow, silently dropping every
-        # result. Mirrors the sibling GetXAPI retriever.
+        # 使用 `or` 兼容声明为 JSON null 的字段（"tweets": null、
+        # "author": null、"text": null），避免 None 绕过 `.get()` 的默认值，
+        # 在下方切片/属性访问时崩溃——这种异常会被 search() 的宽泛 except
+        # 吞掉，导致所有结果被静默丢弃。与同类的 GetXAPI 检索器保持一致。
         tweets = data.get("tweets") or []
         search_results = []
 

@@ -20,19 +20,19 @@ async def write_report_introduction(
     **kwargs
 ) -> str:
     """
-    Generate an introduction for the report.
+    为报告生成引言。
 
     Args:
-        query (str): The research query.
-        context (str): Context for the report.
-        role (str): The role of the agent.
-        config (Config): Configuration object.
-        websocket: WebSocket connection for streaming output.
-        cost_callback (callable, optional): Callback for calculating LLM costs.
-        prompt_family: Family of prompts
+        query (str): 研究查询。
+        context (str): 报告上下文。
+        role (str): 智能体角色。
+        config (Config): 配置对象。
+        websocket: 用于流式输出的 WebSocket 连接。
+        cost_callback (callable, optional): 用于统计 LLM 成本的回调。
+        prompt_family: 提示词家族
 
     Returns:
-        str: The generated introduction.
+        str: 生成的引言。
     """
     try:
         introduction = await create_chat_completion(
@@ -56,7 +56,7 @@ async def write_report_introduction(
         )
         return introduction
     except Exception as e:
-        logger.error(f"Error in generating report introduction: {e}")
+        logger.error(f"生成报告引言时出错：{e}")
     return ""
 
 
@@ -71,19 +71,19 @@ async def write_conclusion(
     **kwargs
 ) -> str:
     """
-    Write a conclusion for the report.
+    为报告撰写结论。
 
     Args:
-        query (str): The research query.
-        context (str): Context for the report.
-        role (str): The role of the agent.
-        config (Config): Configuration object.
-        websocket: WebSocket connection for streaming output.
-        cost_callback (callable, optional): Callback for calculating LLM costs.
-        prompt_family: Family of prompts
+        query (str): 研究查询。
+        context (str): 报告上下文。
+        role (str): 智能体角色。
+        config (Config): 配置对象。
+        websocket: 用于流式输出的 WebSocket 连接。
+        cost_callback (callable, optional): 用于统计 LLM 成本的回调。
+        prompt_family: 提示词家族
 
     Returns:
-        str: The generated conclusion.
+        str: 生成的结论。
     """
     try:
         conclusion = await create_chat_completion(
@@ -108,7 +108,7 @@ async def write_conclusion(
         )
         return conclusion
     except Exception as e:
-        logger.error(f"Error in writing conclusion: {e}")
+        logger.error(f"撰写结论时出错：{e}")
     return ""
 
 
@@ -122,18 +122,18 @@ async def summarize_url(
     **kwargs
 ) -> str:
     """
-    Summarize the content of a URL.
+    对某个 URL 的内容生成摘要。
 
     Args:
-        url (str): The URL to summarize.
-        content (str): The content of the URL.
-        role (str): The role of the agent.
-        config (Config): Configuration object.
-        websocket: WebSocket connection for streaming output.
-        cost_callback (callable, optional): Callback for calculating LLM costs.
+        url (str): 待总结的 URL。
+        content (str): 该 URL 的内容。
+        role (str): 智能体角色。
+        config (Config): 配置对象。
+        websocket: 用于流式输出的 WebSocket 连接。
+        cost_callback (callable, optional): 用于统计 LLM 成本的回调。
 
     Returns:
-        str: The summarized content.
+        str: 摘要后的内容。
     """
     try:
         summary = await create_chat_completion(
@@ -153,7 +153,7 @@ async def summarize_url(
         )
         return summary
     except Exception as e:
-        logger.error(f"Error in summarizing URL: {e}")
+        logger.error(f"总结 URL 时出错：{e}")
     return ""
 
 
@@ -169,19 +169,19 @@ async def generate_draft_section_titles(
     **kwargs
 ) -> List[str]:
     """
-    Generate draft section titles for the report.
+    为报告生成草稿章节标题。
 
     Args:
-        query (str): The research query.
-        context (str): Context for the report.
-        role (str): The role of the agent.
-        config (Config): Configuration object.
-        websocket: WebSocket connection for streaming output.
-        cost_callback (callable, optional): Callback for calculating LLM costs.
-        prompt_family: Family of prompts
+        query (str): 研究查询。
+        context (str): 报告上下文。
+        role (str): 智能体角色。
+        config (Config): 配置对象。
+        websocket: 用于流式输出的 WebSocket 连接。
+        cost_callback (callable, optional): 用于统计 LLM 成本的回调。
+        prompt_family: 提示词家族
 
     Returns:
-        List[str]: A list of generated section titles.
+        List[str]: 生成的章节标题列表。
     """
     try:
         section_titles = await create_chat_completion(
@@ -202,7 +202,7 @@ async def generate_draft_section_titles(
         )
         return section_titles.split("\n")
     except Exception as e:
-        logger.error(f"Error in generating draft section titles: {e}")
+        logger.error(f"生成草稿章节标题时出错：{e}")
     return []
 
 
@@ -219,14 +219,14 @@ async def generate_report(
     existing_headers: list = [],
     relevant_written_contents: list = [],
     cost_callback: callable = None,
-    custom_prompt: str = "", # This can be any prompt the user chooses with the context
+    custom_prompt: str = "", # 可以是用户自选的、与上下文配合使用的任意提示词
     headers=None,
     prompt_family: type[PromptFamily] | PromptFamily = PromptFamily,
     available_images: list = None,
     **kwargs
 ):
     """
-    generates the final report
+    生成最终报告
     Args:
         query:
         context:
@@ -239,8 +239,8 @@ async def generate_report(
         existing_headers:
         relevant_written_contents:
         cost_callback:
-        prompt_family: Family of prompts
-        available_images: Pre-generated images to embed in the report
+        prompt_family: 提示词家族
+        available_images: 预先生成好、待嵌入报告的图片
 
     Returns:
         report:
@@ -257,7 +257,7 @@ async def generate_report(
     else:
         content = f"{generate_prompt(query, context, report_source, report_format=cfg.report_format, tone=tone, total_words=cfg.total_words, language=cfg.language)}"
     
-    # Add available images instruction if images were pre-generated
+    # 若有预生成图片，则追加图片使用说明
     if available_images:
         images_info = "\n".join([
             f"- Image {i+1}: ![{img.get('title', img.get('alt_text', 'Illustration'))}]({img['url']}) - {img.get('section_hint', 'General')}"
@@ -304,6 +304,6 @@ Place each image on its own line after the relevant section header or paragraph.
                 **kwargs
             )
         except Exception as e:
-            print(f"Error in generate_report: {e}")
+            print(f"生成报告时出错：{e}")
 
     return report

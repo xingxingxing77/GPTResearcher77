@@ -18,7 +18,7 @@ import hashlib
 
 from .multi_agent_runner import run_multi_agent_task
 
-# Import chat agent
+# 导入聊天智能体
 try:
     import sys
     backend_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,14 +31,14 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 class CustomLogsHandler:
-    """Custom handler to capture streaming logs from the research process"""
+    """自定义处理器，用于捕获研究过程中的流式日志"""
     def __init__(self, websocket, task: str):
         self.logs = []
         self.websocket = websocket
         sanitized_filename = sanitize_filename(f"task_{int(time.time())}_{task}")
         self.log_file = os.path.join("outputs", f"{sanitized_filename}.json")
         self.timestamp = datetime.now().isoformat()
-        # Initialize log file with metadata
+        # 使用元数据初始化日志文件
         os.makedirs("outputs", exist_ok=True)
         with open(self.log_file, 'w') as f:
             json.dump({
@@ -54,16 +54,16 @@ class CustomLogsHandler:
             }, f, indent=2)
 
     async def send_json(self, data: Dict[str, Any]) -> None:
-        """Store log data and send to websocket"""
-        # Send to websocket for real-time display
+        """保存日志数据并发送到 websocket"""
+        # 发送到 websocket 以实时展示
         if self.websocket:
             await self.websocket.send_json(data)
             
-        # Read current log file
+        # 读取当前日志文件
         with open(self.log_file, 'r') as f:
             log_data = json.load(f)
             
-        # Update appropriate section based on data type
+        # 根据数据类型更新对应部分
         if data.get('type') == 'logs':
             log_data['events'].append({
                 "timestamp": datetime.now().isoformat(),
@@ -71,10 +71,10 @@ class CustomLogsHandler:
                 "data": data
             })
         else:
-            # Update content section for other types of data
+            # 其他类型的数据更新到 content 部分
             log_data['content'].update(data)
             
-        # Save updated log file
+        # 保存更新后的日志文件
         with open(self.log_file, 'w') as f:
             json.dump(log_data, f, indent=2)
 
@@ -83,9 +83,9 @@ class Researcher:
     def __init__(self, query: str, report_type: str = "research_report"):
         self.query = query
         self.report_type = report_type
-        # Generate unique ID for this research task
+        # 为本次研究任务生成唯一 ID
         self.research_id = f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{hash(query)}"
-        # Initialize logs handler with research ID
+        # 使用研究 ID 初始化日志处理器
         self.logs_handler = CustomLogsHandler(None, self.research_id)
         self.researcher = GPTResearcher(
             query=query,
@@ -94,15 +94,15 @@ class Researcher:
         )
 
     async def research(self) -> dict:
-        """Conduct research and return paths to generated files"""
+        """执行研究并返回生成文件的路径"""
         await self.researcher.conduct_research()
         report = await self.researcher.write_report()
         
-        # Generate the files
+        # 生成文件
         sanitized_filename = sanitize_filename(f"task_{int(time.time())}_{self.query}")
         file_paths = await generate_report_files(report, sanitized_filename)
         
-        # Get the JSON log path that was created by CustomLogsHandler
+        # 获取 CustomLogsHandler 创建的 JSON 日志路径
         json_relative_path = os.path.relpath(self.logs_handler.log_file)
         
         return {
@@ -113,12 +113,12 @@ class Researcher:
         }
 
 def sanitize_filename(filename: str) -> str:
-    # Split into components
+    # 拆分为各部分
     prefix, timestamp, *task_parts = filename.split('_')
     task = '_'.join(task_parts)
     task_hash = hashlib.md5(task.encode('utf-8', errors='ignore')).hexdigest()[:10]
             
-    # Reassemble and clean the filename
+    # 重新拼接并清理文件名
     sanitized = f"{prefix}_{timestamp}_{task_hash}"
     return re.sub(r"[^\w\s-]", "", sanitized).strip()
 
@@ -144,9 +144,9 @@ async def handle_start_command(websocket, data: str, manager):
         print("Error: Missing task or report_type")
         return
 
-    # Create logs handler with websocket and task
+    # 创建带 websocket 与 task 的日志处理器
     logs_handler = CustomLogsHandler(websocket, task)
-    # Initialize log content with query
+    # 用查询初始化日志内容
     await logs_handler.send_json({
         "query": task,
         "sources": [],
@@ -173,7 +173,7 @@ async def handle_start_command(websocket, data: str, manager):
     )
     report = str(report)
     file_paths = await generate_report_files(report, sanitized_filename)
-    # Add JSON log path to file_paths
+    # 将 JSON 日志路径加入 file_paths
     file_paths["json"] = os.path.relpath(logs_handler.log_file)
     await send_file_paths(websocket, file_paths)
 
@@ -181,13 +181,13 @@ async def handle_start_command(websocket, data: str, manager):
 async def handle_human_feedback(data: str):
     feedback_data = json.loads(data[14:])  # Remove "human_feedback" prefix
     print(f"Received human feedback: {feedback_data}")
-    # TODO: Add logic to forward the feedback to the appropriate agent or update the research state
+    # TODO: 增加将反馈转发给相应智能体或更新研究状态的逻辑
 
 
 async def handle_chat_command(websocket, data: str):
-    """Handle chat command from WebSocket."""
+    """处理来自 WebSocket 的聊天指令。"""
     try:
-        # Parse chat data - format is "chat {json_data}"
+        # 解析聊天数据——格式为 "chat {json_data}"
         json_str = data[5:].strip()  # Remove "chat " prefix
         chat_data = json.loads(json_str)
         
@@ -195,7 +195,7 @@ async def handle_chat_command(websocket, data: str):
         report = chat_data.get("report", "")
         messages = chat_data.get("messages", [])
         
-        # If only message is provided, convert to messages format
+        # 若只提供了 message，则转换为 messages 格式
         if message and not messages:
             messages = [{"role": "user", "content": message}]
         
@@ -207,7 +207,7 @@ async def handle_chat_command(websocket, data: str):
             })
             return
         
-        # Check if ChatAgentWithMemory is available
+        # 检查 ChatAgentWithMemory 是否可用
         if ChatAgentWithMemory is None:
             await websocket.send_json({
                 "type": "chat",
@@ -216,17 +216,17 @@ async def handle_chat_command(websocket, data: str):
             })
             return
         
-        # Create chat agent with the report context
+        # 基于报告上下文创建聊天智能体
         chat_agent = ChatAgentWithMemory(
             report=report,
             config_path="default",
             headers=None
         )
         
-        # Process the chat
+        # 处理聊天
         response_content, tool_calls_metadata = await chat_agent.chat(messages, websocket)
         
-        # Send response back via WebSocket
+        # 通过 WebSocket 回传响应
         await websocket.send_json({
             "type": "chat",
             "content": response_content,
@@ -355,7 +355,7 @@ async def handle_websocket_communication(websocket, manager):
                 if data == "ping":
                     await websocket.send_text("pong")
                 elif running_task and not running_task.done():
-                    # discard any new request if a task is already running
+                    # 若已有任务在运行，则丢弃新请求
                     logger.warning(
                         f"Received request while task is already running. Request data preview: {data[: min(20, len(data))]}..."
                     )
@@ -366,7 +366,7 @@ async def handle_websocket_communication(websocket, manager):
                             "output": "Task already running. Please wait.",
                         }
                     )
-                # Normalize command detection by checking startswith after stripping whitespace
+                # 先去空白再判断前缀，使指令识别更统一
                 elif data.strip().startswith("start"):
                     logger.info(f"Processing start command")
                     running_task = run_long_running_task(

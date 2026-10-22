@@ -1,15 +1,14 @@
-"""Regression test: quick_search aggregated summary must include real result data.
+"""回归测试：quick_search 的聚合摘要必须包含真实结果数据。
 
-All GPT-Researcher search retrievers return records keyed by ``href`` (URL)
-and ``body`` (content) — never ``title``/``content``/``url``. The aggregated
-summary path in ``quick_search`` built its context with
-``result.get('content')`` / ``result.get('url')``, so for real retriever
-output every field was empty and the LLM was summarizing
-``[1] :  ()`` with no source data. The existing test masked this by feeding
-fake ``title``/``content``/``url`` records that no retriever produces.
+所有 GPT-Researcher 搜索检索器返回的记录都以 ``href``（URL）
+和 ``body``（内容）为键——从不使用 ``title``/``content``/``url``。
+``quick_search`` 的聚合摘要路径过去用
+``result.get('content')`` / ``result.get('url')`` 构造上下文，
+导致对真实检索器输出而言所有字段都是空，LLM 实际在总结
+``[1] :  ()``，完全没有来源数据。既有测试因为喂入了任何检索器都不会
+产生的假 ``title``/``content``/``url`` 记录而掩盖了该问题。
 
-This test feeds the REAL retriever contract and asserts the body/URL reach
-the summarization prompt.
+本测试按真实检索器契约喂入数据，并断言 body/URL 确实进入了摘要提示词。
 """
 
 import asyncio
@@ -26,7 +25,7 @@ class QuickSearchSummaryContextTests(unittest.TestCase):
     def test_summary_prompt_contains_real_retriever_fields(
         self, _mock_embeddings, mock_create_chat, mock_search
     ):
-        # Real retriever output shape: href + body.
+        # 真实检索器的输出结构：href + body。
         mock_search.return_value = [
             {"href": "https://example.com/a", "body": "Alpha finding about rust."},
             {"href": "https://example.com/b", "body": "Beta finding about async."},
@@ -48,7 +47,7 @@ class QuickSearchSummaryContextTests(unittest.TestCase):
 
         self.assertEqual(result, "summary")
         ctx = captured["context"]
-        # The bug produced an empty context ("[1] :  ()"); these must appear now.
+        # 有缺陷的旧行为会产生空上下文（"[1] :  () ]"）；现在这些内容必须出现。
         self.assertIn("Alpha finding about rust.", ctx)
         self.assertIn("Beta finding about async.", ctx)
         self.assertIn("https://example.com/a", ctx)

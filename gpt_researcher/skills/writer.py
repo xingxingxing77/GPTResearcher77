@@ -1,7 +1,6 @@
-"""Report generator skill for GPT Researcher.
+"""GPT Researcher 的报告生成技能。
 
-This module provides the ReportGenerator class that handles report
-writing, including introductions, conclusions, and subtopic management.
+本模块提供 ReportGenerator 类，负责报告撰写，包括引言、结论与子主题管理。
 """
 
 import json
@@ -18,21 +17,20 @@ from ..utils.llm import construct_subtopics
 
 
 class ReportGenerator:
-    """Generates reports based on research data.
+    """基于研究数据生成报告。
 
-    This class handles all aspects of report generation including
-    writing introductions, conclusions, and managing report structure.
+    该类负责报告生成的各个方面，包括撰写引言、结论以及管理报告结构。
 
     Attributes:
-        researcher: The parent GPTResearcher instance.
-        research_params: Dictionary of parameters for report generation.
+        researcher: 所属的 GPTResearcher 实例。
+        research_params: 用于报告生成的参数字典。
     """
 
     def __init__(self, researcher):
-        """Initialize the ReportGenerator.
+        """初始化 ReportGenerator。
 
         Args:
-            researcher: The GPTResearcher instance that owns this generator.
+            researcher: 拥有该生成器的 GPTResearcher 实例。
         """
         self.researcher = researcher
         self.research_params = {
@@ -48,21 +46,21 @@ class ReportGenerator:
 
     async def write_report(self, existing_headers: list = [], relevant_written_contents: list = [], ext_context=None, custom_prompt="", available_images: list = None) -> str:
         """
-        Write a report based on existing headers and relevant contents.
+        根据已有标题和相关内容撰写报告。
 
         Args:
-            existing_headers (list): List of existing headers.
-            relevant_written_contents (list): List of relevant written contents.
-            ext_context (Optional): External context, if any.
-            custom_prompt (str): Custom prompt for the report.
-            available_images (list): Pre-generated images available for embedding.
+            existing_headers (list): 已有标题列表。
+            relevant_written_contents (list): 相关已写内容列表。
+            ext_context (Optional): 外部上下文（如果有）。
+            custom_prompt (str): 报告的自定义提示词。
+            available_images (list): 可嵌入的预生成图片。
 
         Returns:
-            str: The generated report.
+            str: 生成的报告。
         """
         available_images = available_images or []
         
-        # send the selected images prior to writing report
+        # 在写报告之前先发送已选图片
         research_images = self.researcher.get_research_images()
         if research_images:
             await stream_output(
@@ -76,23 +74,23 @@ class ReportGenerator:
 
         context = ext_context or self.researcher.context
 
-        # Guard against fabricating a report from nothing: if no research content was
-        # gathered (every retriever returned empty / was blocked / rate-limited), don't
-        # silently write a confident, sourced-looking report - abstain so it is visible.
+        # 避免凭空编造报告：若未采集到任何研究内容
+        # （所有检索器都返回空/被拦截/被限流），不要默默写出一份看似有据可查的报告，
+        # 而是明确拒答，让问题可见。
         _ctx = "\n".join(context) if isinstance(context, list) else str(context or "")
         if not _ctx.strip():
             return (
-                f'I could not gather any source material for "{self.researcher.query}". '
-                "No sources were retrieved (searches may have returned nothing or been "
-                "blocked), so I am not able to produce a reliable, sourced report."
+                f'未能为“{self.researcher.query}”收集到任何来源材料。'
+                "没有检索到任何来源（搜索可能没有结果，或请求被拦截），"
+                "因此无法生成一份可靠、有出处的研究报告。"
             )
         
-        # Log image availability
+        # 记录图片可用情况
         if available_images and self.researcher.verbose:
             await stream_output(
                 "logs",
                 "images_available",
-                f"🖼️ {len(available_images)} pre-generated images available for embedding",
+                f"🖼️ 有 {len(available_images)} 张预生成图片可嵌入报告",
                 self.researcher.websocket,
             )
         
@@ -100,7 +98,7 @@ class ReportGenerator:
             await stream_output(
                 "logs",
                 "writing_report",
-                f"✍️ Writing report for '{self.researcher.query}'...",
+                f"✍️ 正在为《{self.researcher.query}》撰写报告……",
                 self.researcher.websocket,
             )
 
@@ -109,7 +107,7 @@ class ReportGenerator:
             report_params["agent_role_prompt"] = self.researcher.cfg.agent_role or self.researcher.role
         report_params["context"] = context
         report_params["custom_prompt"] = custom_prompt
-        report_params["available_images"] = available_images  # Pass pre-generated images
+        report_params["available_images"] = available_images  # 传入预生成的图片
 
         if self.researcher.report_type == "subtopic_report":
             report_params.update({
@@ -127,7 +125,7 @@ class ReportGenerator:
             await stream_output(
                 "logs",
                 "report_written",
-                f"📝 Report written for '{self.researcher.query}'",
+                f"📝 已完成《{self.researcher.query}》的报告撰写",
                 self.researcher.websocket,
             )
 
@@ -135,19 +133,19 @@ class ReportGenerator:
 
     async def write_report_conclusion(self, report_content: str) -> str:
         """
-        Write the conclusion for the report.
+        为报告撰写结论。
 
         Args:
-            report_content (str): The content of the report.
+            report_content (str): 报告内容。
 
         Returns:
-            str: The generated conclusion.
+            str: 生成的结论。
         """
         if self.researcher.verbose:
             await stream_output(
                 "logs",
                 "writing_conclusion",
-                f"✍️ Writing conclusion for '{self.researcher.query}'...",
+                f"✍️ 正在为《{self.researcher.query}》撰写结论……",
                 self.researcher.websocket,
             )
 
@@ -166,19 +164,19 @@ class ReportGenerator:
             await stream_output(
                 "logs",
                 "conclusion_written",
-                f"📝 Conclusion written for '{self.researcher.query}'",
+                f"📝 已完成《{self.researcher.query}》的结论撰写",
                 self.researcher.websocket,
             )
 
         return conclusion
 
     async def write_introduction(self):
-        """Write the introduction section of the report."""
+        """撰写报告的引言部分。"""
         if self.researcher.verbose:
             await stream_output(
                 "logs",
                 "writing_introduction",
-                f"✍️ Writing introduction for '{self.researcher.query}'...",
+                f"✍️ 正在为《{self.researcher.query}》撰写引言……",
                 self.researcher.websocket,
             )
 
@@ -197,19 +195,19 @@ class ReportGenerator:
             await stream_output(
                 "logs",
                 "introduction_written",
-                f"📝 Introduction written for '{self.researcher.query}'",
+                f"📝 已完成《{self.researcher.query}》的引言撰写",
                 self.researcher.websocket,
             )
 
         return introduction
 
     async def get_subtopics(self):
-        """Retrieve subtopics for the research."""
+        """获取研究的子主题。"""
         if self.researcher.verbose:
             await stream_output(
                 "logs",
                 "generating_subtopics",
-                f"🌳 Generating subtopics for '{self.researcher.query}'...",
+                f"🌳 正在为《{self.researcher.query}》生成子主题……",
                 self.researcher.websocket,
             )
 
@@ -226,19 +224,19 @@ class ReportGenerator:
             await stream_output(
                 "logs",
                 "subtopics_generated",
-                f"📊 Subtopics generated for '{self.researcher.query}'",
+                f"📊 已完成《{self.researcher.query}》的子主题生成",
                 self.researcher.websocket,
             )
 
         return subtopics
 
     async def get_draft_section_titles(self, current_subtopic: str):
-        """Generate draft section titles for the report."""
+        """为报告生成草稿章节标题。"""
         if self.researcher.verbose:
             await stream_output(
                 "logs",
                 "generating_draft_sections",
-                f"📑 Generating draft section titles for '{self.researcher.query}'...",
+                f"📑 正在为《{self.researcher.query}》生成草稿章节标题……",
                 self.researcher.websocket,
             )
 
@@ -258,7 +256,7 @@ class ReportGenerator:
             await stream_output(
                 "logs",
                 "draft_sections_generated",
-                f"🗂️ Draft section titles generated for '{self.researcher.query}'",
+                f"🗂️ 已完成《{self.researcher.query}》的草稿章节标题生成",
                 self.researcher.websocket,
             )
 

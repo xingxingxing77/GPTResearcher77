@@ -1,22 +1,21 @@
-"""Enumeration types for GPT Researcher configuration."""
+"""GPT Researcher 配置使用的枚举类型。"""
 
 from enum import Enum
 
 
 class ReportType(Enum):
-    """Enumeration of available report types for research output.
+    """可用报告类型的枚举。
 
-    Defines the different types of reports that can be generated
-    by the GPT Researcher agent.
+    定义 GPT Researcher 智能体可生成的各类报告。
 
     Attributes:
-        ResearchReport: Standard research report with comprehensive analysis.
-        ResourceReport: Report focused on listing and describing resources.
-        OutlineReport: Report providing a structured outline of the topic.
-        CustomReport: User-defined custom report format.
-        DetailedReport: In-depth detailed analysis report.
-        SubtopicReport: Report focused on a specific subtopic.
-        DeepResearch: Deep research mode with extensive analysis.
+        ResearchReport: 标准研究报告，包含综合分析。
+        ResourceReport: 侧重资源罗列与说明的报告。
+        OutlineReport: 提供主题结构化大纲的报告。
+        CustomReport: 用户自定义的报告格式。
+        DetailedReport: 深入详细的分析报告。
+        SubtopicReport: 聚焦特定子主题的报告。
+        DeepResearch: 深度研究模式，分析更为充分。
     """
     ResearchReport = "research_report"
     ResourceReport = "resource_report"
@@ -28,19 +27,18 @@ class ReportType(Enum):
 
 
 class ReportSource(Enum):
-    """Enumeration of available data sources for research.
+    """可用研究数据来源的枚举。
 
-    Defines the different sources from which the researcher
-    can gather information for generating reports.
+    定义研究者可用于生成报告的信息来源。
 
     Attributes:
-        Web: Search and scrape content from the web.
-        Local: Use local documents and files.
-        Azure: Use Azure blob storage documents.
-        LangChainDocuments: Use LangChain document objects.
-        LangChainVectorStore: Use LangChain vector store for retrieval.
-        Static: Use pre-defined static content.
-        Hybrid: Combine multiple source types.
+        Web: 搜索并抓取网络内容。
+        Local: 使用本地文档与文件。
+        Azure: 使用 Azure blob 存储中的文档。
+        LangChainDocuments: 使用 LangChain 文档对象。
+        LangChainVectorStore: 使用 LangChain 向量库进行检索。
+        Static: 使用预定义的静态内容。
+        Hybrid: 组合多种来源类型。
     """
     Web = "web"
     Local = "local"
@@ -52,13 +50,12 @@ class ReportSource(Enum):
 
 
 class Tone(Enum):
-    """Enumeration of available writing tones for reports.
+    """报告写作语气的枚举。
 
-    Defines the different tones that can be used when generating
-    research reports to match the desired style and audience.
+    定义生成研究报告时可选用的语气，以匹配期望的风格与读者。
 
-    Each tone value includes a description of the writing style
-    it represents.
+    每个语气值都包含其所代表写作风格的描述（该描述会作为提示词传给 LLM，
+    因此保持英文原文）。
     """
     Objective = "Objective (impartial and unbiased presentation of facts and findings)"
     Formal = "Formal (adheres to academic standards with sophisticated language and structure)"
@@ -92,7 +89,7 @@ class Tone(Enum):
 
 
 class PromptFamily(Enum):
-    """Supported prompt families by name"""
+    """受支持的提示词家族名称"""
     Default = "default"
     Granite = "granite"
     Granite3 = "granite3"

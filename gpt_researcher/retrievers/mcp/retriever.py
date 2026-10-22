@@ -1,10 +1,10 @@
 """
-MCP-Based Research Retriever
+基于 MCP 的研究检索器
 
-A retriever that uses Model Context Protocol (MCP) tools for intelligent research.
-This retriever implements a two-stage approach:
-1. Tool Selection: LLM selects 2-3 most relevant tools from all available MCP tools
-2. Research Execution: LLM uses the selected tools to conduct intelligent research
+使用 Model Context Protocol (MCP) 工具开展智能研究的检索器。
+该检索器采用两阶段流程：
+1. 工具选择：LLM 从所有可用 MCP 工具中选出 2-3 个最相关的工具
+2. 研究执行：LLM 使用选中的工具开展智能研究
 """
 import asyncio
 import logging
@@ -26,19 +26,18 @@ logger = logging.getLogger(__name__)
 
 class MCPRetriever:
     """
-    Model Context Protocol (MCP) Retriever for GPT Researcher.
+    GPT Researcher 的 Model Context Protocol (MCP) 检索器。
     
-    This retriever implements a two-stage approach:
-    1. Tool Selection: LLM selects 2-3 most relevant tools from all available MCP tools
-    2. Research Execution: LLM with bound tools conducts intelligent research
+    该检索器采用两阶段流程：
+    1. 工具选择：LLM 从所有可用 MCP 工具中选出 2-3 个最相关的工具
+    2. 研究执行：绑定工具后的 LLM 开展智能研究
     
-    This approach is more efficient than calling all tools and provides better, 
-    more targeted research results.
+    相比调用全部工具，这种方式更高效，研究结果也更精准。
     
-    The retriever requires a researcher instance to access:
-    - mcp_configs: List of MCP server configurations
-    - cfg: Configuration object with LLM settings and parameters
-    - add_costs: Method for tracking research costs
+    检索器需要一个 researcher 实例，以访问：
+    - mcp_configs: MCP 服务器配置列表
+    - cfg: 包含 LLM 设置与参数的配置对象
+    - add_costs: 用于统计研究成本的方法
     """
 
     def __init__(
@@ -51,15 +50,15 @@ class MCPRetriever:
         **kwargs
     ):
         """
-        Initialize the MCP Retriever.
+        初始化 MCP 检索器。
         
         Args:
-            query (str): The search query string.
-            headers (dict, optional): Headers containing MCP configuration.
-            query_domains (list, optional): List of domains to search (not used in MCP).
-            websocket: WebSocket for stream logging.
-            researcher: Researcher instance containing mcp_configs and cfg.
-            **kwargs: Additional arguments (for compatibility).
+            query (str): 搜索查询字符串。
+            headers (dict, optional): 包含 MCP 配置的请求头。
+            query_domains (list, optional): 搜索域名列表（MCP 中不使用）。
+            websocket: 用于流式日志的 WebSocket。
+            researcher: 含 mcp_configs 与 cfg 的研究者实例。
+            **kwargs: 其他参数（仅作兼容）。
         """
         self.query = query
         self.headers = headers or {}
@@ -67,33 +66,33 @@ class MCPRetriever:
         self.websocket = websocket
         self.researcher = researcher
         
-        # Extract mcp_configs and config from the researcher instance
+        # 从 researcher 实例中提取 mcp_configs 与配置
         self.mcp_configs = self._get_mcp_configs()
         self.cfg = self._get_config()
         
-        # Initialize modular components
+        # 初始化各模块化组件
         self.client_manager = MCPClientManager(self.mcp_configs)
         self.tool_selector = MCPToolSelector(self.cfg, self.researcher)
         self.mcp_researcher = MCPResearchSkill(self.cfg, self.researcher)
         self.streamer = MCPStreamer(self.websocket)
         
-        # Initialize caching
+        # 初始化缓存
         self._all_tools_cache = None
         
-        # Log initialization
+        # 记录初始化信息
         if self.mcp_configs:
-            self.streamer.stream_log_sync(f"🔧 Initializing MCP retriever for query: {self.query}")
-            self.streamer.stream_log_sync(f"🔧 Found {len(self.mcp_configs)} MCP server configurations")
+            self.streamer.stream_log_sync(f"🔧 正在为查询初始化 MCP 检索器：{self.query}")
+            self.streamer.stream_log_sync(f"🔧 找到 {len(self.mcp_configs)} 个 MCP 服务器配置")
         else:
-            logger.error("No MCP server configurations found. The retriever will fail during search.")
-            self.streamer.stream_log_sync("❌ CRITICAL: No MCP server configurations found. Please check documentation.")
+            logger.error("未找到任何 MCP 服务器配置。检索器在搜索时会失败。")
+            self.streamer.stream_log_sync("❌ 严重：未找到任何 MCP 服务器配置，请查阅文档。")
 
     def _get_mcp_configs(self) -> List[Dict[str, Any]]:
         """
-        Get MCP configurations from the researcher instance.
+        从 researcher 实例中获取 MCP 配置。
         
         Returns:
-            List[Dict[str, Any]]: List of MCP server configurations.
+            List[Dict[str, Any]]: MCP 服务器配置列表。
         """
         if self.researcher and hasattr(self.researcher, 'mcp_configs'):
             return self.researcher.mcp_configs or []
@@ -101,137 +100,136 @@ class MCPRetriever:
 
     def _get_config(self):
         """
-        Get configuration from the researcher instance.
+        从 researcher 实例中获取配置。
         
         Returns:
-            Config: Configuration object with LLM settings.
+            Config: 包含 LLM 设置的配置对象。
         """
         if self.researcher and hasattr(self.researcher, 'cfg'):
             return self.researcher.cfg
         
-        # If no config available, this is a critical error
-        logger.error("No config found in researcher instance. MCPRetriever requires a researcher instance with cfg attribute.")
-        raise ValueError("MCPRetriever requires a researcher instance with cfg attribute containing LLM configuration")
+        # 拿不到配置属于严重错误
+        logger.error("researcher 实例中未找到配置。MCPRetriever 需要带 cfg 属性的 researcher 实例。")
+        raise ValueError("MCPRetriever 需要带 cfg 属性（含 LLM 配置）的 researcher 实例")
 
     async def search_async(self, max_results: int = 10) -> List[Dict[str, str]]:
         """
-        Perform an async search using MCP tools with intelligent two-stage approach.
+        使用 MCP 工具与智能两阶段流程执行异步搜索。
         
         Args:
-            max_results: Maximum number of results to return.
+            max_results: 返回结果的最大数量。
             
         Returns:
-            List[Dict[str, str]]: The search results.
+            List[Dict[str, str]]: 搜索结果。
         """
-        # Check if we have any server configurations
+        # 检查是否有服务器配置
         if not self.mcp_configs:
-            error_msg = "No MCP server configurations available. Please provide mcp_configs parameter to GPTResearcher."
+            error_msg = "没有可用的 MCP 服务器配置。请向 GPTResearcher 传入 mcp_configs 参数。"
             logger.error(error_msg)
-            await self.streamer.stream_error("MCP retriever cannot proceed without server configurations.")
-            return []  # Return empty instead of raising to allow research to continue
+            await self.streamer.stream_error("缺少服务器配置，MCP 检索器无法继续。")
+            return []  # 返回空而不是抛异常，以便研究流程继续
             
-        # Log to help debug the integration flow
-        logger.info(f"MCPRetriever.search_async called for query: {self.query}")
+        # 记录日志，便于调试集成流程
+        logger.info(f"MCPRetriever.search_async 被调用，查询：{self.query}")
             
         try:
-            # Stage 1: Get all available tools
-            await self.streamer.stream_stage_start("Stage 1", "Getting all available MCP tools")
+            # 阶段 1：获取所有可用工具
+            await self.streamer.stream_stage_start("阶段 1", "获取所有可用 MCP 工具")
             all_tools = await self._get_all_tools()
             
             if not all_tools:
-                await self.streamer.stream_warning("No MCP tools available, skipping MCP research")
+                await self.streamer.stream_warning("没有可用的 MCP 工具，跳过 MCP 研究")
                 return []
             
-            # Stage 2: Select most relevant tools
-            await self.streamer.stream_stage_start("Stage 2", "Selecting most relevant tools")
+            # 阶段 2：选出最相关的工具
+            await self.streamer.stream_stage_start("阶段 2", "挑选最相关的工具")
             selected_tools = await self.tool_selector.select_relevant_tools(self.query, all_tools, max_tools=3)
             
             if not selected_tools:
-                await self.streamer.stream_warning("No relevant tools selected, skipping MCP research")
+                await self.streamer.stream_warning("未选出相关工具，跳过 MCP 研究")
                 return []
             
-            # Stage 3: Conduct research with selected tools
-            await self.streamer.stream_stage_start("Stage 3", "Conducting research with selected tools")
+            # 阶段 3：用选中的工具开展研究
+            await self.streamer.stream_stage_start("阶段 3", "使用选中的工具开展研究")
             results = await self.mcp_researcher.conduct_research_with_tools(self.query, selected_tools)
             
-            # Limit the number of results
+            # 限制结果数量
             if len(results) > max_results:
-                logger.info(f"Limiting {len(results)} MCP results to {max_results}")
+                logger.info(f"将 {len(results)} 条 MCP 结果限制为 {max_results} 条")
                 results = results[:max_results]
             
-            # Log result summary with actual content samples
-            logger.info(f"MCPRetriever returning {len(results)} results")
+            # 记录结果摘要及实际内容样例
+            logger.info(f"MCPRetriever 返回 {len(results)} 条结果")
             
-            # Calculate total content length for summary
+            # 统计总内容长度用于摘要
             total_content_length = sum(len(result.get("body", "")) for result in results)
             await self.streamer.stream_research_results(len(results), total_content_length)
             
-            # Log detailed content samples for debugging
+            # 记录详细内容样例，便于排查
             if results:
-                # Show samples of the first few results
-                for i, result in enumerate(results[:3]):  # Show first 3 results
-                    title = result.get("title", "No title")
-                    url = result.get("href", "No URL")
+                # 展示前几条结果的样例
+                for i, result in enumerate(results[:3]):  # 展示前 3 条结果
+                    title = result.get("title", "无标题")
+                    url = result.get("href", "无 URL")
                     content = result.get("body", "")
                     content_length = len(content)
                     content_sample = content[:400] + "..." if len(content) > 400 else content
                     
-                    logger.debug(f"Result {i+1}/{len(results)}: '{title}'")
-                    logger.debug(f"URL: {url}")
-                    logger.debug(f"Content ({content_length:,} chars): {content_sample}")
+                    logger.debug(f"结果 {i+1}/{len(results)}：'{title}'")
+                    logger.debug(f"URL：{url}")
+                    logger.debug(f"内容（{content_length:,} 字符）：{content_sample}")
                     
                 if len(results) > 3:
                     remaining_results = len(results) - 3
                     remaining_content = sum(len(result.get("body", "")) for result in results[3:])
-                    logger.debug(f"... and {remaining_results} more results ({remaining_content:,} chars)")
+                    logger.debug(f"…… 另有 {remaining_results} 条结果（{remaining_content:,} 字符）")
                     
             return results
             
         except Exception as e:
-            logger.error(f"Error in MCP search: {e}")
-            await self.streamer.stream_error(f"Error in MCP search: {str(e)}")
+            logger.error(f"MCP 搜索出错：{e}")
+            await self.streamer.stream_error(f"MCP 搜索出错：{str(e)}")
             return []
         finally:
-            # Ensure client cleanup after search completes
+            # 搜索结束后确保清理客户端
             try:
                 await self.client_manager.close_client()
             except Exception as e:
-                logger.error(f"Error during client cleanup: {e}")
+                logger.error(f"清理客户端时出错：{e}")
 
     def search(self, max_results: int = 10) -> List[Dict[str, str]]:
         """
-        Perform a search using MCP tools with intelligent two-stage approach.
+        使用 MCP 工具与智能两阶段流程执行搜索。
         
-        This is the synchronous interface required by GPT Researcher.
-        It wraps the async search_async method.
+        这是 GPT Researcher 所需的同步接口，内部封装 search_async。
         
         Args:
-            max_results: Maximum number of results to return.
+            max_results: 返回结果的最大数量。
             
         Returns:
-            List[Dict[str, str]]: The search results.
+            List[Dict[str, str]]: 搜索结果。
         """
-        # Check if we have any server configurations
+        # 检查是否有服务器配置
         if not self.mcp_configs:
-            error_msg = "No MCP server configurations available. Please provide mcp_configs parameter to GPTResearcher."
+            error_msg = "没有可用的 MCP 服务器配置。请向 GPTResearcher 传入 mcp_configs 参数。"
             logger.error(error_msg)
-            self.streamer.stream_log_sync("❌ MCP retriever cannot proceed without server configurations.")
-            return []  # Return empty instead of raising to allow research to continue
+            self.streamer.stream_log_sync("❌ 缺少服务器配置，MCP 检索器无法继续。")
+            return []  # 返回空而不是抛异常，以便研究流程继续
             
-        # Log to help debug the integration flow
-        logger.info(f"MCPRetriever.search called for query: {self.query}")
+        # 记录日志，便于调试集成流程
+        logger.info(f"MCPRetriever.search 被调用，查询：{self.query}")
         
         try:
-            # Handle the async/sync boundary properly
+            # 正确处理异步/同步边界
             try:
-                # Try to get the current event loop
+                # 尝试获取当前事件循环
                 loop = asyncio.get_running_loop()
-                # If we're in an async context, we need to schedule the coroutine
-                # This is a bit tricky - we'll create a task and let it run
+                # 处于异步上下文时，需要调度该协程
+                # 这里稍作变通：创建任务并让它运行
                 import concurrent.futures
                 import threading
                 
-                # Create a new event loop in a separate thread
+                # 在单独线程中创建新的事件循环
                 def run_in_thread():
                     new_loop = asyncio.new_event_loop()
                     asyncio.set_event_loop(new_loop)
@@ -239,70 +237,70 @@ class MCPRetriever:
                         result = new_loop.run_until_complete(self.search_async(max_results))
                         return result
                     finally:
-                        # Enhanced cleanup procedure for MCP connections
+                        # 加强 MCP 连接的清理流程
                         try:
-                            # Cancel all pending tasks with a timeout
+                            # 取消所有待处理任务（带超时）
                             pending = asyncio.all_tasks(new_loop)
                             for task in pending:
                                 task.cancel()
                             
-                            # Wait for cancelled tasks to complete with timeout
+                            # 等待被取消的任务完成（带超时）
                             if pending:
                                 try:
                                     new_loop.run_until_complete(
                                         asyncio.wait_for(
                                             asyncio.gather(*pending, return_exceptions=True),
-                                            timeout=5.0  # 5 second timeout for cleanup
+                                            timeout=5.0  # 清理超时 5 秒
                                         )
                                     )
                                 except asyncio.TimeoutError:
-                                    logger.debug("Timeout during task cleanup, continuing...")
+                                    logger.debug("清理任务时超时，继续……")
                                 except Exception:
-                                    pass  # Ignore other cleanup errors
+                                    pass  # 忽略其他清理错误
                         except Exception:
-                            pass  # Ignore cleanup errors
+                            pass  # 忽略清理错误
                         finally:
                             try:
-                                # Give the loop a moment to finish any final cleanup
+                                # 给事件循环一点时间完成最后的清理
                                 import time
                                 time.sleep(0.1)
                                 
-                                # Force garbage collection to clean up any remaining references
+                                # 强制垃圾回收，清理残余引用
                                 import gc
                                 gc.collect()
                                 
-                                # Additional time for HTTP clients to finish their cleanup
+                                # 再给 HTTP 客户端一点时间完成清理
                                 time.sleep(0.2)
                                 
-                                # Close the loop
+                                # 关闭事件循环
                                 if not new_loop.is_closed():
                                     new_loop.close()
                             except Exception:
-                                pass  # Ignore close errors
+                                pass  # 忽略关闭错误
                 
-                # Run in a thread pool to avoid blocking the main event loop
+                # 在线程池中执行，避免阻塞主事件循环
                 with concurrent.futures.ThreadPoolExecutor() as executor:
                     future = executor.submit(run_in_thread)
-                    results = future.result(timeout=300)  # 5 minute timeout
+                    results = future.result(timeout=300)  # 超时 5 分钟
                     
             except RuntimeError:
-                # No event loop is running, we can run directly
+                # 没有运行中的事件循环，可以直接执行
                 results = asyncio.run(self.search_async(max_results))
             
             return results
             
         except Exception as e:
-            logger.error(f"Error in MCP search: {e}")
-            self.streamer.stream_log_sync(f"❌ Error in MCP search: {str(e)}")
-            # Return empty results instead of raising to allow research to continue
+            logger.error(f"MCP 搜索出错：{e}")
+            self.streamer.stream_log_sync(f"❌ MCP 搜索出错：{str(e)}")
+            # 返回空结果而不是抛异常，以便研究流程继续
             return []
 
     async def _get_all_tools(self) -> List:
         """
-        Get all available tools from MCP servers.
+        获取 MCP 服务器上所有可用工具。
         
         Returns:
-            List: All available MCP tools
+            List: 所有可用的 MCP 工具
         """
         if self._all_tools_cache is not None:
             return self._all_tools_cache
@@ -311,14 +309,14 @@ class MCPRetriever:
             all_tools = await self.client_manager.get_all_tools()
             
             if all_tools:
-                await self.streamer.stream_log(f"📋 Loaded {len(all_tools)} total tools from MCP servers")
+                await self.streamer.stream_log(f"📋 已从 MCP 服务器加载 {len(all_tools)} 个工具")
                 self._all_tools_cache = all_tools
                 return all_tools
             else:
-                await self.streamer.stream_warning("No tools available from MCP servers")
+                await self.streamer.stream_warning("MCP 服务器没有可用工具")
                 return []
                 
         except Exception as e:
-            logger.error(f"Error getting MCP tools: {e}")
-            await self.streamer.stream_error(f"Error getting MCP tools: {str(e)}")
+            logger.error(f"获取 MCP 工具时出错：{e}")
+            await self.streamer.stream_error(f"获取 MCP 工具时出错：{str(e)}")
             return [] 

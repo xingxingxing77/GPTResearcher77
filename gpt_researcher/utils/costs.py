@@ -1,4 +1,4 @@
-"""Cost estimation utilities for LLM API usage."""
+"""LLM API 成本估算工具。"""
 
 from __future__ import annotations
 
@@ -8,18 +8,18 @@ from typing import Any
 
 import tiktoken
 
-# Per OpenAI Pricing Page: https://openai.com/api/pricing/
+# 参见 OpenAI 价格页：https://openai.com/api/pricing/
 ENCODING_MODEL = "o200k_base"
 INPUT_COST_PER_TOKEN = 0.000005
 OUTPUT_COST_PER_TOKEN = 0.000015
 IMAGE_INFERENCE_COST = 0.003825
-EMBEDDING_COST = 0.02 / 1000000  # Assumes new ada-3-small
+EMBEDDING_COST = 0.02 / 1000000  # 按新版 ada-3-small 估算
 
 logger = logging.getLogger(__name__)
 
-# (patterns, input $/MTok, output $/MTok) - first match wins, so more
-# specific patterns (e.g. "-mini") must come before their base model.
-# Prices as of July 2026: https://openai.com/api/pricing/
+# (匹配模式, 输入 $/MTok, 输出 $/MTok) —— 首个匹配优先，因此更具体的
+# 模式（如 "-mini"）必须排在其基础模型之前。
+# 价格截至 2026 年 7 月：https://openai.com/api/pricing/
 OPENAI_MODEL_PRICING = (
     (("gpt-5.5-pro",), 30.0, 180.0),
     (("gpt-5.5",), 5.0, 30.0),
@@ -61,16 +61,16 @@ ANTHROPIC_US_INFERENCE_GEO_MODELS = (
 
 
 def estimate_llm_cost(input_content: str, output_content: str) -> float:
-    """Estimate the cost of an LLM API call based on input and output content.
+    """根据输入与输出内容估算一次 LLM API 调用的成本。
 
-    Cost estimation is based on OpenAI pricing and may vary for other models.
+    成本估算基于 OpenAI 的定价，其他模型可能不同。
 
     Args:
-        input_content: The input text sent to the LLM.
-        output_content: The output text received from the LLM.
+        input_content: 发给 LLM 的输入文本。
+        output_content: LLM 返回的输出文本。
 
     Returns:
-        The estimated cost in USD.
+        估算的美元成本。
     """
     encoding = tiktoken.get_encoding(ENCODING_MODEL)
     input_tokens = encoding.encode(input_content)
@@ -170,7 +170,7 @@ def calculate_anthropic_cost(
     pricing = _get_anthropic_pricing(model_name)
     if pricing is None:
         logger.warning(
-            "Missing Anthropic pricing rule for model '%s'; falling back to token estimator.",
+            "缺少模型 '%s' 的 Anthropic 价格规则；回退到 token 估算器。",
             model_name or model,
         )
         return None
@@ -220,9 +220,8 @@ def calculate_llm_cost(
         if anthropic_cost is not None:
             return anthropic_cost
 
-    # Prefer the API-reported token usage over tiktoken estimates on
-    # serialized message dicts; the latter overcounts input and misses
-    # reasoning tokens entirely.
+    # 优先使用 API 返回的 token 用量，而不是对序列化后的消息字典做 tiktoken 估算；
+    # 后者会高估输入，并且完全漏算推理 token。
     usage_tokens = _extract_usage_tokens(usage_metadata)
     if usage_tokens is not None:
         input_tokens, output_tokens = usage_tokens
@@ -242,22 +241,22 @@ def calculate_llm_cost(
 
 
 def estimate_embedding_cost(model: str, docs: list) -> float:
-    """Estimate the cost of embedding documents.
+    """估算文档嵌入的成本。
 
     Args:
-        model: The embedding model name.
-        docs: List of documents to embed.
+        model: 嵌入模型名称。
+        docs: 待嵌入的文档列表。
 
     Returns:
-        The estimated embedding cost in USD.
+        估算的美元嵌入成本。
     """
     try:
         encoding = tiktoken.encoding_for_model(model)
     except KeyError:
-        # tiktoken only knows OpenAI model names. Non-OpenAI embedding
-        # providers (Ollama, Cohere, Nomic, HuggingFace, ...) raise KeyError
-        # here, which would otherwise abort cost tracking mid-research. Fall
-        # back to the default OpenAI encoding for a best-effort token estimate.
+        # tiktoken 只认识 OpenAI 的模型名。非 OpenAI 的嵌入提供商
+        # （Ollama、Cohere、Nomic、HuggingFace 等）会在这里抛 KeyError，
+        # 否则会中断研究过程中的成本统计。这里回退到默认的 OpenAI 编码，
+        # 做一次尽力而为的 token 估算。
         encoding = tiktoken.get_encoding(ENCODING_MODEL)
     total_tokens = sum(len(encoding.encode(str(doc))) for doc in docs)
     return total_tokens * EMBEDDING_COST

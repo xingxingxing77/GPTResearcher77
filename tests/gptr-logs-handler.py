@@ -5,7 +5,7 @@ from gpt_researcher import GPTResearcher
 from backend.server.server_utils import CustomLogsHandler  # Update import
 
 async def run() -> None:
-    """Run the research process and generate a report."""
+    """执行研究流程并生成报告。"""
     query = "What happened in the latest burning man floods?"
     report_type = "research_report"
     report_source = "online"
@@ -29,6 +29,6 @@ async def run() -> None:
 
     return report
 
-# Run the asynchronous function using asyncio
+# 使用 asyncio 运行该异步函数
 if __name__ == "__main__":
     asyncio.run(run())

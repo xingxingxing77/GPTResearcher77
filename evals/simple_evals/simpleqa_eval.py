@@ -1,6 +1,6 @@
 """
-SimpleQA: Measuring short-form factuality in large language models
-Adapted for GPT-Researcher from OpenAI's simple-evals
+SimpleQA：衡量大语言模型的短问答事实性
+基于 OpenAI 的 simple-evals 适配 GPT-Researcher
 """
 
 import os
@@ -100,15 +100,15 @@ CHOICE_LETTER_TO_STRING = dict(zip(CHOICE_LETTERS, CHOICE_STRINGS))
 
 class SimpleQAEval:
     def __init__(self, grader_model, num_examples=1):
-        """Initialize the evaluator with a grader model and number of examples."""
+        """使用评分模型与样本数量初始化评估器。"""
         self.grader_model = grader_model
         
-        # Load all examples from CSV
+        # 从 CSV 加载全部样本
         csv_url = "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv"
         df = pandas.read_csv(csv_url)
         all_examples = df.to_dict('records')
         
-        # Randomly select num_examples without replacement
+        # 随机挑选 num_examples 个样本（不重复）
         if num_examples > len(all_examples):
             print(f"Warning: Requested {num_examples} examples but only {len(all_examples)} available")
             num_examples = len(all_examples)
@@ -117,14 +117,14 @@ class SimpleQAEval:
         print(f"Selected {num_examples} random examples for evaluation")
 
     def evaluate_example(self, example: dict) -> dict:
-        """Evaluate a single example."""
+        """评估单个样本。"""
         problem = example.get("problem") or example.get("question")
         correct_answer = example["answer"]
         predicted_answer = example["predicted"]
         
         grade = self.grade_response(problem, correct_answer, predicted_answer)
         
-        # Calculate metrics based on grade
+        # 根据评级计算指标
         metrics = {
             "grade": grade,
             "is_correct": 1.0 if grade == "CORRECT" else 0.0,
@@ -142,7 +142,7 @@ class SimpleQAEval:
         }
 
     def grade_response(self, question: str, correct_answer: str, model_answer: str) -> str:
-        """Grade a single response using the grader model."""
+        """使用评分模型对单条回复评级。"""
         print("\n=== Grading Details ===")
         print(f"Question: {question}")
         print(f"Gold target: {correct_answer}")
@@ -158,11 +158,11 @@ class SimpleQAEval:
         response = self.grader_model.invoke(messages)
         response_text = response.content.strip()
         
-        # Convert letter response to grade string
+        # 将字母回答转为评级字符串
         if response_text in CHOICE_LETTERS:
             grade = CHOICE_LETTER_TO_STRING[response_text]
         else:
-            # Fallback for direct string responses
+            # 直接返回字符串时的兜底处理
             for grade in CHOICE_STRINGS:
                 if grade in response_text:
                     return grade

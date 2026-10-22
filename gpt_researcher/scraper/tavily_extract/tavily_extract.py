@@ -12,7 +12,7 @@ class TavilyExtract:
 
     def get_api_key(self) -> str:
         """
-        Gets the Tavily API key
+        获取 Tavily 的 API key
         Returns:
         Api key (str)
         """
@@ -20,19 +20,18 @@ class TavilyExtract:
             api_key = os.environ["TAVILY_API_KEY"]
         except KeyError:
             raise Exception(
-                "Tavily API key not found. Please set the TAVILY_API_KEY environment variable.")
+                "未找到 Tavily API key。请设置 TAVILY_API_KEY 环境变量。")
         return api_key
 
     def scrape(self) -> tuple:
         """
-        This function extracts content from a specified link using the Tavily Python SDK, the title and
-        images from the link are extracted using the functions from `gpt_researcher/scraper/utils.py`.
+        该函数使用 Tavily Python SDK 从指定链接提取内容，
+        链接中的标题和图片则使用 `gpt_researcher/scraper/utils.py` 中的函数提取。
 
         Returns:
-          The `scrape` method returns a tuple containing the extracted content, a list of image URLs, and
-        the title of the webpage specified by the `self.link` attribute. It uses the Tavily Python SDK to
-        extract and clean content from the webpage. If any exception occurs during the process, an error
-        message is printed and an empty result is returned.
+          `scrape` 方法返回一个元组，包含提取到的内容、图片 URL 列表，
+        以及 `self.link` 指向网页的标题。它使用 Tavily Python SDK
+        提取并清洗网页内容。若过程中出现异常，则打印错误信息并返回空结果。
         """
 
         try:
@@ -40,23 +39,23 @@ class TavilyExtract:
             if response['failed_results']:
                 return "", [], ""
 
-            # Parse the HTML content of the response to create a BeautifulSoup object for the utility functions
+            # 解析响应 HTML，构造 BeautifulSoup 对象供工具函数使用
             response_bs = self.session.get(self.link, timeout=4)
             soup = BeautifulSoup(
                 response_bs.content, "lxml", from_encoding=response_bs.encoding
             )
 
-            # Since only a single link is provided to tavily_client, the results will contain only one entry.
+            # 传给 tavily_client 的只有一个链接，因此结果中只有一条记录。
             content = response['results'][0]['raw_content']
 
-            # Get relevant images using the utility function
+            # 使用工具函数获取相关图片
             image_urls = get_relevant_images(soup, self.link)
 
-            # Extract the title using the utility function
+            # 使用工具函数提取标题
             title = extract_title(soup)
 
             return content, image_urls, title
 
         except Exception as e:
-            print("Error! : " + str(e))
+            print("错误！：" + str(e))
             return "", [], ""

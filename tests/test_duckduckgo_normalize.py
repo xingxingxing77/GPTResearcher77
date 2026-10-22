@@ -11,8 +11,8 @@ MODULE_PATH = ROOT / "gpt_researcher" / "retrievers" / "duckduckgo" / "duckduckg
 
 
 def _load_duckduckgo_module():
-    # Load the module file directly so we never import gpt_researcher package
-    # (pulling json_repair and other heavy deps is unrelated to this unit).
+    # 直接加载模块文件，避免引入 gpt_researcher 包
+    # （拉起 json_repair 等重量级依赖与本单测无关）。
     utils_mod = types.ModuleType("gpt_researcher.retrievers.utils")
     utils_mod.check_pkg = lambda *a, **k: None
     pkg = types.ModuleType("gpt_researcher")

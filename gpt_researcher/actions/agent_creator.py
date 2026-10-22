@@ -1,7 +1,6 @@
-"""Agent creation and selection utilities for GPT Researcher.
+"""GPT Researcher 的智能体创建与选择工具。
 
-This module provides functions to automatically select and configure
-the appropriate research agent based on the query type.
+本模块提供根据查询类型自动选择并配置合适研究智能体的函数。
 """
 
 import json
@@ -25,21 +24,21 @@ async def choose_agent(
     **kwargs
 ):
     """
-    Chooses the agent automatically
+    自动选择智能体
     Args:
-        parent_query: In some cases the research is conducted on a subtopic from the main query.
-            The parent query allows the agent to know the main context for better reasoning.
-        query: original query
-        cfg: Config
-        cost_callback: callback for calculating llm costs
-        prompt_family: Family of prompts
+        parent_query: 某些情况下研究是针对主查询的某个子主题开展的。
+            父查询能让智能体了解主上下文，以便更好地推理。
+        query: 原始查询
+        cfg: 配置
+        cost_callback: 用于统计 LLM 成本的回调
+        prompt_family: 提示词家族
 
     Returns:
-        agent: Agent name
-        agent_role_prompt: Agent role prompt
+        agent: 智能体名称
+        agent_role_prompt: 智能体角色提示词
     """
     query = f"{parent_query} - {query}" if parent_query else f"{query}"
-    response = None  # Initialize response to ensure it's defined
+    response = None  # 初始化 response，确保其已定义
 
     try:
         response = await create_chat_completion(
@@ -63,17 +62,17 @@ async def choose_agent(
 
 
 async def handle_json_error(response: str | None):
-    """Handle JSON parsing errors from LLM responses.
+    """处理 LLM 响应中的 JSON 解析错误。
 
-    Attempts to recover agent information from malformed JSON responses
-    using json_repair and regex extraction as fallbacks.
+    当 JSON 格式异常时，使用 json_repair 和正则提取作为兜底，
+    尽量恢复出智能体信息。
 
     Args:
-        response: The LLM response string that failed initial JSON parsing.
+        response: 初次 JSON 解析失败的 LLM 响应字符串。
 
     Returns:
-        A tuple of (agent_name, agent_role_prompt). Returns default agent
-        if all parsing attempts fail.
+        (agent_name, agent_role_prompt) 元组。若所有解析尝试都失败，
+        则返回默认智能体。
     """
     try:
         agent_dict = json_repair.loads(response)
@@ -83,11 +82,11 @@ async def handle_json_error(response: str | None):
         error_type = type(e).__name__
         error_msg = str(e)
         logger.warning(
-            f"Failed to parse agent JSON with json_repair: {error_type}: {error_msg}",
+            f"使用 json_repair 解析智能体 JSON 失败：{error_type}: {error_msg}",
             exc_info=True
         )
         if response:
-            logger.debug(f"LLM response that failed to parse: {response[:500]}...")
+            logger.debug(f"解析失败的 LLM 响应：{response[:500]}...")
 
     json_string = extract_json_with_regex(response)
     if json_string:
@@ -96,11 +95,11 @@ async def handle_json_error(response: str | None):
             return json_data["server"], json_data["agent_role_prompt"]
         except json.JSONDecodeError as e:
             logger.warning(
-                f"Failed to decode JSON from regex extraction: {str(e)}",
+                f"从正则提取结果中解析 JSON 失败：{str(e)}",
                 exc_info=True
             )
 
-    logger.info("No valid JSON found in LLM response. Falling back to default agent.")
+    logger.info("LLM 响应中未找到有效 JSON，回退到默认智能体。")
     return "Default Agent", (
         "You are an AI critical thinker research assistant. Your sole purpose is to write well written, "
         "critically acclaimed, objective and structured reports on given text."
@@ -108,23 +107,22 @@ async def handle_json_error(response: str | None):
 
 
 def extract_json_with_regex(response: str | None) -> str | None:
-    """Extract JSON object from a string using regex.
+    """使用正则从字符串中提取 JSON 对象。
 
-    Attempts to find the first JSON object pattern in the response string.
+    尝试在响应字符串中找到第一个 JSON 对象。
 
     Args:
-        response: The string to search for JSON content.
+        response: 待搜索 JSON 内容的字符串。
 
     Returns:
-        The extracted JSON string if found, None otherwise.
+        找到时返回提取出的 JSON 字符串，否则返回 None。
     """
     if not response:
         return None
-    # Greedy ``{.*}`` so the match spans from the first ``{`` to the LAST ``}``
-    # in the response, capturing the whole object. A non-greedy ``{.*?}``
-    # stopped at the first ``}``, truncating any object with more than one
-    # key or with a ``}`` inside a string value (e.g. an agent_role_prompt
-    # mentioning "{markets}") into invalid JSON.
+    # 贪婪匹配 ``{.*}``，使匹配范围从第一个 ``{`` 一直到响应中最后一个 ``}``，
+    # 从而捕获完整对象。非贪婪的 ``{.*?}`` 会在第一个 ``}`` 处停止，
+    # 导致多字段对象，或字符串值中包含 ``}``（例如 agent_role_prompt 里
+    # 提到 "{markets}"）时被截断成非法 JSON。
     json_match = re.search(r"{.*}", response, re.DOTALL)
     if json_match:
         return json_match.group(0)

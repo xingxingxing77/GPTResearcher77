@@ -1,7 +1,6 @@
-"""Tavily API search retriever for GPT Researcher.
+"""GPT Researcher 的 Tavily API 搜索检索器。
 
-This module provides the TavilySearch class for performing web searches
-using the Tavily API.
+本模块提供 TavilySearch 类，用于通过 Tavily API 执行网络搜索。
 """
 
 import json
@@ -11,24 +10,24 @@ from typing import Literal, Optional, Sequence
 
 import requests
 
-# Google-style site:domain operators, which the Tavily API does not support.
+# Google 风格的 site:域名 运算符，Tavily API 不支持。
 _SITE_OPERATOR_PATTERN = re.compile(r"site:(\S+)", re.IGNORECASE)
 
 
 class TavilySearch:
     """
-    Tavily API Retriever
+    Tavily API 检索器
     """
 
     def __init__(self, query, headers=None, topic="general", query_domains=None):
         """
-        Initializes the TavilySearch object.
+        初始化 TavilySearch 对象。
 
         Args:
-            query (str): The search query string.
-            headers (dict, optional): Additional headers to include in the request. Defaults to None.
-            topic (str, optional): The topic for the search. Defaults to "general".
-            query_domains (list, optional): List of domains to include in the search. Defaults to None.
+            query (str): 搜索查询字符串。
+            headers (dict, optional): 请求中附带的额外请求头，默认为 None。
+            topic (str, optional): 搜索主题，默认为 "general"。
+            query_domains (list, optional): 搜索限定的域名列表，默认为 None。
         """
         self.query = query
         self.headers = headers or {}
@@ -42,7 +41,7 @@ class TavilySearch:
 
     def get_api_key(self):
         """
-        Gets the Tavily API key
+        获取 Tavily 的 API key
         Returns:
 
         """
@@ -52,7 +51,7 @@ class TavilySearch:
                 api_key = os.environ["TAVILY_API_KEY"]
             except KeyError:
                 print(
-                    "Tavily API key not found, set to blank. If you need a retriver, please set the TAVILY_API_KEY environment variable."
+                    "未找到 Tavily API key，已置空。若需要检索器，请设置 TAVILY_API_KEY 环境变量。"
                 )
                 return ""
         return api_key
@@ -73,7 +72,7 @@ class TavilySearch:
         use_cache: bool = True,
     ) -> dict:
         """
-        Internal search method to send the request to the API.
+        内部搜索方法，负责向 API 发送请求。
         """
 
         data = {
@@ -98,29 +97,29 @@ class TavilySearch:
         if response.status_code == 200:
             return response.json()
         else:
-            # Raises a HTTPError if the HTTP request returned an unsuccessful status code
+            # 若 HTTP 请求返回非成功状态码，这里会抛出 HTTPError
             response.raise_for_status()
 
     def search(self, max_results=10):
         """
-        Searches the query
+        搜索查询
         Returns:
 
         """
         try:
-            # LLM-generated queries often use Google-style site: operators,
-            # which Tavily rejects (returning zero results). Translate them
-            # into Tavily's include_domains parameter instead.
+            # LLM 生成的查询常用 Google 风格的 site: 运算符，
+            # 而 Tavily 会拒绝这类查询（返回零结果）。这里将其
+            # 转换为 Tavily 的 include_domains 参数。
             query = self.query
             include_domains = self.query_domains
             site_domains = _SITE_OPERATOR_PATTERN.findall(query)
             if site_domains:
                 query = _SITE_OPERATOR_PATTERN.sub("", query).strip()
-                # Keep only the domain part (Tavily matches domains, not paths)
+                # 只保留域名部分（Tavily 匹配域名而非路径）
                 site_domains = [d.strip(",").split("/")[0] for d in site_domains]
                 include_domains = list(dict.fromkeys(site_domains + (include_domains or [])))
 
-            # Search the query (Tavily rejects queries longer than 400 chars)
+            # 搜索查询（Tavily 会拒绝超过 400 字符的查询）
             results = self._search(
                 query[:400],
                 search_depth="basic",
@@ -130,9 +129,9 @@ class TavilySearch:
             )
             sources = results.get("results", [])
             if not sources:
-                raise Exception("No results found with Tavily API search.")
-            # Return the results. Guard each source against missing/None
-            # fields so a single malformed hit does not drop the whole page.
+                raise Exception("Tavily API 搜索未找到任何结果。")
+            # 返回结果。对每个来源都做缺失/None 字段的防护，
+            # 避免单条格式异常的结果拖垮整页数据。
             search_response = []
             for obj in sources:
                 if not isinstance(obj, dict):
@@ -143,6 +142,6 @@ class TavilySearch:
                 body = obj.get("content") or obj.get("snippet") or ""
                 search_response.append({"href": href, "body": body})
         except Exception as e:
-            print(f"Error: {e}. Failed fetching sources. Resulting in empty response.")
+            print(f"错误：{e}。获取来源失败，将返回空结果。")
             search_response = []
         return search_response

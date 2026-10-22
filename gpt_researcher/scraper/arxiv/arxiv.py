@@ -1,7 +1,7 @@
-"""ArXiv paper scraper using the maintained `arxiv` Client API.
+"""使用仍在维护的 `arxiv` Client API 抓取 ArXiv 论文。
 
-Avoids langchain_community.ArxivRetriever, which still calls the removed
-`arxiv.Search.results()` method (broken for arxiv>=2.2).
+避免使用 langchain_community.ArxivRetriever，它仍在调用已被移除的
+`arxiv.Search.results()` 方法（arxiv>=2.2 下会报错）。
 """
 
 from __future__ import annotations
@@ -17,13 +17,13 @@ _ID_RE = re.compile(
 
 
 def _paper_id_from_link(link: str) -> str:
-    """Extract an arXiv id from a URL or bare id string."""
+    """从 URL 或裸 id 字符串中提取 arXiv id。"""
     if not link:
         return ""
     m = _ID_RE.search(link.strip())
     if m:
         return m.group("id")
-    # last path segment fallback (legacy behavior)
+    # 回退到最后一个路径段（旧行为）
     return link.rstrip("/").split("/")[-1].removesuffix(".pdf")
 
 
@@ -33,10 +33,10 @@ class ArxivScraper:
         self.session = session
 
     def scrape(self):
-        """Fetch paper abstract/content via arxiv.Client.
+        """通过 arxiv.Client 获取论文摘要/内容。
 
         Returns:
-            (context, images, title) matching other scrapers.
+            (context, images, title)，与其他抓取器的返回保持一致。
         """
         import arxiv
 
@@ -46,7 +46,7 @@ class ArxivScraper:
         try:
             paper = next(client.results(search))
         except StopIteration as exc:
-            raise ValueError(f"No arXiv paper found for id {paper_id!r}") from exc
+            raise ValueError(f"未找到 id 为 {paper_id!r} 的 arXiv 论文") from exc
 
         authors = ", ".join(a.name for a in (paper.authors or []))
         published = paper.published.date().isoformat() if paper.published else ""

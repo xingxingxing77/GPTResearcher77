@@ -1,5 +1,5 @@
 """
-Provides a command line interface for the GPTResearcher class.
+为 GPTResearcher 类提供命令行界面。
 
 Usage:
 
@@ -25,26 +25,26 @@ from gpt_researcher.utils.enum import ReportSource, ReportType, Tone
 from gpt_researcher.utils.llm import create_chat_completion
 
 # =============================================================================
-# CLI
+# 命令行接口
 # =============================================================================
 
 cli = argparse.ArgumentParser(
     description="Generate a research report.",
-    # Enables the use of newlines in the help message
+    # 允许在帮助信息中使用换行
     formatter_class=RawTextHelpFormatter)
 
 # =====================================
-# Arg: Query
+# 参数：查询
 # =====================================
 
 cli.add_argument(
-    # Position 0 argument
+    # 第 0 个位置参数
     "query",
     type=str,
     help="The query to conduct research on.")
 
 # =====================================
-# Arg: Report Type
+# 参数：报告类型
 # =====================================
 
 choices = [report_type.value for report_type in ReportType]
@@ -65,12 +65,12 @@ cli.add_argument(
     help="The type of report to generate. Options:\n" + "\n".join(
         f"  {choice}: {report_type_descriptions[choice]}" for choice in choices
     ),
-    # Deserialize ReportType as a List of strings:
+    # 将 ReportType 反序列化为字符串列表：
     choices=choices,
     required=True)
 
 # =====================================
-# Arg: Tone
+# 参数：语气
 # =====================================
 
 cli.add_argument(
@@ -84,7 +84,7 @@ cli.add_argument(
 )
 
 # =====================================
-# Arg: Encoding
+# 参数：编码
 # =====================================
 
 cli.add_argument(
@@ -95,7 +95,7 @@ cli.add_argument(
 )
 
 # =====================================
-# Arg: Query Domains
+# 参数：限定域名
 # =====================================
 
 cli.add_argument(
@@ -106,7 +106,7 @@ cli.add_argument(
 )
 
 # =====================================
-# Arg: Report Source
+# 参数：报告来源
 # =====================================
 
 cli.add_argument(
@@ -119,7 +119,7 @@ cli.add_argument(
 )
 
 # =====================================
-# Arg: Output Format Flags
+# 参数：输出格式开关
 # =====================================
 
 cli.add_argument(
@@ -135,21 +135,21 @@ cli.add_argument(
 )
 
 # =============================================================================
-# Output helpers: LLM-based filename + sanitization + YAML frontmatter
+# 输出辅助：基于 LLM 的文件名 + 清理 + YAML frontmatter
 # =============================================================================
 
-# Characters that are invalid in filenames on Windows and *nix.
+# 在 Windows 与 *nix 下文件名非法的字符。
 _INVALID_FILENAME_CHARS = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
 
 
 def _sanitize_filename(name: str, max_len: int = 60) -> str:
-    """Turn an arbitrary string into a safe filename stem.
+    """将任意字符串转换为安全的文件名主体。
 
-    - Strips characters that are illegal on Windows/Linux filesystems.
-    - Collapses runs of whitespace into a single underscore.
-    - Trims leading/trailing dots and spaces (Windows rejects them).
-    - Truncates to ``max_len`` characters (counted as unicode code points,
-      so CJK characters count as 1).
+    - 去除 Windows/Linux 文件系统中非法的字符。
+    - 将连续空白折叠为单个下划线。
+    - 去掉首尾的点和空格（Windows 会拒绝）。
+    - 截断到 ``max_len`` 个字符（按 Unicode 码点计数，
+      因此 CJK 字符计为 1）。
     """
     cleaned = _INVALID_FILENAME_CHARS.sub("", name).strip()
     cleaned = re.sub(r"\s+", "_", cleaned)
@@ -164,13 +164,12 @@ async def _generate_task_title(
     report: str,
     researcher: GPTResearcher | None,
 ) -> str:
-    """Ask the configured fast LLM to produce a concise title for the report.
+    """让已配置的 fast LLM 为报告生成一个简洁标题。
 
-    The title is used as the filename stem, so it is kept short (<= 20 chars)
-    and free of punctuation. If the LLM call fails for any reason we fall
-    back to the raw query so the overall flow is never broken.
+    标题会作为文件名主体，因此保持简短（<= 20 字符）且不含标点。
+    若 LLM 调用因任何原因失败，则回退到原始查询，确保整体流程不中断。
     """
-    # Keep only a short preview of the report to bound prompt size.
+    # 只保留报告的简短预览，以限制提示词体积。
     report_preview = (report or "")[:600]
     prompt = (
         "You are a librarian. Produce a concise title (at most 20 characters, "
@@ -198,11 +197,11 @@ async def _generate_task_title(
             llm_kwargs=(cfg.llm_kwargs if cfg else None),
             cost_callback=(researcher.add_costs if researcher else None),
         )
-        # LLMs sometimes wrap output in quotes or add trailing whitespace.
+        # LLM 有时会给输出加引号或尾部空白。
         title = title.strip().strip('"').strip("'").strip("《》").splitlines()[0].strip()
         return title or query
     except Exception as e:
-        print(f"Warning: LLM title generation failed ({e}); falling back to query.")
+        print(f"警告：LLM 标题生成失败（{e}）；回退到查询原文。")
         return query
 
 
@@ -212,13 +211,13 @@ def _build_frontmatter(
     args: argparse.Namespace,
     researcher: GPTResearcher | None,
 ) -> str:
-    """Build a YAML frontmatter block prepended to the markdown report.
+    """构造加在 markdown 报告前的 YAML frontmatter 块。
 
-    Fields: task_id, title, query, report_type, report_source, tone,
-    query_domains (when non-empty), created_at, sources_count, total_cost_usd.
+    字段：task_id、title、query、report_type、report_source、tone、
+    query_domains（非空时）、created_at、sources_count、total_cost_usd。
     """
     def _yaml_quote(v: str) -> str:
-        # Double-quoted YAML string with backslash/quote escaping.
+        # 双引号 YAML 字符串，需转义反斜杠与引号。
         return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
     query_domains = [d for d in (args.query_domains.split(",") if args.query_domains else []) if d]
@@ -246,7 +245,7 @@ def _build_frontmatter(
 
 
 def _resolve_unique_path(output_dir: Path, stem: str, ext: str = ".md") -> Path:
-    """Return ``output_dir/stem.ext``, suffixing ``_2``, ``_3``... on collisions."""
+    """返回 ``output_dir/stem.ext``；重名时追加 ``_2``、``_3``……"""
     candidate = output_dir / f"{stem}{ext}"
     if not candidate.exists():
         return candidate
@@ -259,13 +258,13 @@ def _resolve_unique_path(output_dir: Path, stem: str, ext: str = ".md") -> Path:
 
 
 # =============================================================================
-# Main
+# 主流程
 # =============================================================================
 
 async def main(args):
     """
-    Conduct research on the given query, generate the report, and write
-    it as a markdown file to the output directory.
+    针对给定查询执行研究、生成报告，
+    并作为 markdown 文件写入输出目录。
     """
     query_domains = args.query_domains.split(",") if args.query_domains else []
 
@@ -280,11 +279,11 @@ async def main(args):
         )
 
         report = await detailed_report.run()
-        # DetailedReport owns an internal GPTResearcher; reuse it so we can
-        # surface sources_count / total_cost and reuse the fast LLM for the title.
+        # DetailedReport 内部自带 GPTResearcher；复用它以便获取
+        # sources_count / total_cost，并复用 fast LLM 生成标题。
         researcher = getattr(detailed_report, "gpt_researcher", None)
     else:
-        # Convert the simple keyword to the full Tone enum value
+        # 将简单关键字转换为完整的 Tone 枚举值
         tone_map = {
             "objective": Tone.Objective,
             "formal": Tone.Formal,
@@ -317,8 +316,8 @@ async def main(args):
         report = await researcher.write_report()
 
     # ------------------------------------------------------------------
-    # Write the report: LLM-generated title -> safe filename stem,
-    # prepended with a YAML frontmatter block describing the run.
+    # 写入报告：LLM 生成的标题 -> 安全文件名主体，
+    # 并在前面加上描述本次运行的 YAML frontmatter 块。
     # ------------------------------------------------------------------
     task_id = str(uuid4())
 
@@ -335,10 +334,10 @@ async def main(args):
     md_path.write_text(final_markdown, encoding="utf-8")
     print(f"Report written to '{md_path}'")
 
-    # PDF/DOCX share the same stem so the three files stay grouped together.
+    # PDF/DOCX 共用同一文件名主体，使三个文件保持归组。
     shared_stem = md_path.stem
 
-    # Generate PDF if not disabled
+    # 未禁用时生成 PDF
     if not args.no_pdf:
         try:
             pdf_path = await write_md_to_pdf(final_markdown, shared_stem)
@@ -347,7 +346,7 @@ async def main(args):
         except Exception as e:
             print(f"Warning: PDF generation failed: {e}")
 
-    # Generate DOCX if not disabled
+    # 未禁用时生成 DOCX
     if not args.no_docx:
         try:
             docx_path = await write_md_to_word(final_markdown, shared_stem)

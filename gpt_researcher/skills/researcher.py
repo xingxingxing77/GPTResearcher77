@@ -1,8 +1,7 @@
-"""Research conductor skill for GPT Researcher.
+"""GPT Researcher 的研究执行技能。
 
-This module provides the ResearchConductor class that manages and
-coordinates the research process including query planning, web searching,
-and context gathering.
+本模块提供 ResearchConductor 类，负责管理与协调研究流程，
+包括查询规划、网络搜索与上下文汇聚。
 """
 
 import asyncio
@@ -19,40 +18,39 @@ from ..utils.logging_config import get_json_handler
 
 
 class ResearchConductor:
-    """Manages and coordinates the research process.
+    """管理与协调研究流程。
 
-    This class handles the main research workflow including planning
-    research queries, conducting web searches, managing MCP retrievers,
-    and gathering context from various sources.
+    该类负责主要研究工作流，包括规划研究查询、执行网络搜索、
+    管理 MCP 检索器，以及从各类来源汇聚上下文。
 
     Attributes:
-        researcher: The parent GPTResearcher instance.
-        logger: Logger for research events.
-        json_handler: Handler for JSON logging.
+        researcher: 所属的 GPTResearcher 实例。
+        logger: 用于记录研究事件的 logger。
+        json_handler: JSON 日志处理器。
     """
 
     def __init__(self, researcher):
-        """Initialize the ResearchConductor.
+        """初始化 ResearchConductor。
 
         Args:
-            researcher: The GPTResearcher instance that owns this conductor.
+            researcher: 拥有该执行器的 GPTResearcher 实例。
         """
         self.researcher = researcher
         self.logger = logging.getLogger('research')
         self.json_handler = get_json_handler()
-        # Add cache for MCP results to avoid redundant calls
+        # 为 MCP 结果添加缓存，避免重复调用
         self._mcp_results_cache = None
-        # Guards cache population when research passes run concurrently
+        # 在并发研究时保护缓存写入
         self._mcp_cache_lock = asyncio.Lock()
-        # Track MCP query count for balanced mode
+        # 记录 MCP 查询次数，用于平衡模式
         self._mcp_query_count = 0
 
     async def plan_research(self, query, query_domains=None):
-        """Gets the sub-queries from the query
+        """获取查询对应的子查询
         Args:
-            query: original query
+            query: 原始查询
         Returns:
-            List of queries
+            查询列表
         """
         await stream_output(
             "logs",
@@ -78,7 +76,7 @@ class ResearchConductor:
         )
 
         retriever_names = [r.__name__ for r in self.researcher.retrievers]
-        # Remove duplicate logging - this will be logged once in conduct_research instead
+        # 去掉重复日志——该信息将统一在 conduct_research 中记录一次
 
         outline = await plan_research_outline(
             query=query,
@@ -95,20 +93,19 @@ class ResearchConductor:
         return outline
 
     async def conduct_research(self):
-        """Runs the GPT Researcher to conduct research"""
+        """运行 GPT Researcher 执行研究"""
         if self.json_handler:
             self.json_handler.update_content("query", self.researcher.query)
         
         self.logger.info(f"Starting research for query: {self.researcher.query}")
         
-        # Log active retrievers once at the start of research
+        # 在研究开始时记录当前启用的检索器
         retriever_names = [r.__name__ for r in self.researcher.retrievers]
         self.logger.info(f"Active retrievers: {retriever_names}")
         
-        # Note: visited_urls is deliberately NOT cleared here. It may be
-        # shared with a parent researcher (e.g. detailed reports pass their
-        # accumulated URLs into each subtopic researcher) so that already
-        # scraped URLs are not fetched again.
+        # 注意：这里刻意不清空 visited_urls。它可能由父研究者共享
+        # （例如详细报告会把已积累的 URL 传给每个子主题研究者），
+        # 以免已经抓取过的 URL 被重复拉取。
         research_data = []
 
         if self.researcher.verbose:
@@ -125,7 +122,7 @@ class ResearchConductor:
                 self.researcher.websocket
             )
 
-        # Choose agent and role if not already defined
+        # 若尚未确定，则选择智能体与角色
         if not (self.researcher.agent and self.researcher.role):
             self.researcher.agent, self.researcher.role = await choose_agent(
                 query=self.researcher.query,
@@ -136,12 +133,12 @@ class ResearchConductor:
                 prompt_family=self.researcher.prompt_family
             )
                 
-        # Check if MCP retrievers are configured
+        # 检查是否配置了 MCP 检索器
         has_mcp_retriever = any("mcpretriever" in r.__name__.lower() for r in self.researcher.retrievers)
         if has_mcp_retriever:
             self.logger.info("MCP retrievers configured and will be used with standard research flow")
 
-        # Conduct research based on the source type
+        # 根据来源类型执行研究
         if self.researcher.source_urls:
             self.logger.info("Using provided source URLs")
             research_data = await self._get_context_by_urls(self.researcher.source_urls)
@@ -167,7 +164,7 @@ class ResearchConductor:
                 self.researcher.vector_store.load(document_data)
 
             research_data = await self._get_context_by_web_search(self.researcher.query, document_data, self.researcher.query_domains)
-        # Hybrid search including both local documents and web sources
+        # 混合搜索：同时包含本地文档与网络来源
         elif self.researcher.report_source == ReportSource.Hybrid.value:
             if self.researcher.document_urls:
                 document_data = await OnlineDocumentLoader(self.researcher.document_urls).load()
@@ -175,8 +172,8 @@ class ResearchConductor:
                 document_data = await DocumentLoader(self.researcher.cfg.doc_path).load()
             if self.researcher.vector_store:
                 self.researcher.vector_store.load(document_data)
-            # The local-docs pass and the web pass are independent, so run
-            # them concurrently; visited_urls still dedupes across both.
+            # 本地文档与网络两条链路互相独立，因此并发执行；
+            # visited_urls 仍会在两者间去重。
             docs_context, web_context = await asyncio.gather(
                 self._get_context_by_web_search(self.researcher.query, document_data, self.researcher.query_domains),
                 self._get_context_by_web_search(self.researcher.query, [], self.researcher.query_domains),
@@ -204,14 +201,14 @@ class ResearchConductor:
         elif self.researcher.report_source == ReportSource.LangChainVectorStore.value:
             research_data = await self._get_context_by_vectorstore(self.researcher.query, self.researcher.vector_store_filter)
 
-        # Rank and curate the sources
+        # 对来源进行排序与筛选
         self.researcher.context = research_data
         if self.researcher.cfg.curate_sources:
             self.logger.info("Curating sources")
             curated = await self.researcher.source_curator.curate_sources(research_data)
-            # curate_sources() returns List[dict] with Title/Content/Source keys.
-            # Normalize to str so downstream code that expects researcher.context
-            # to be a string (e.g. "\n".join, .split(), len()) doesn't crash.
+            # curate_sources() 返回带 Title/Content/Source 键的 List[dict]。
+            # 统一转为 str，避免下游代码（如 "\n".join、.split()、len()）
+            # 因 researcher.context 不是字符串而报错。
             if isinstance(curated, list):
                 self.researcher.context = "\n\n".join(
                     "Title: {title}\nContent: {content}\nSource: {source}".format(
@@ -239,7 +236,7 @@ class ResearchConductor:
         return self.researcher.context
 
     async def _get_context_by_urls(self, urls):
-        """Scrapes and compresses the context from the given urls"""
+        """抓取并压缩给定 URL 的上下文"""
         self.logger.info(f"Getting context from URLs: {urls}")
         
         new_search_urls = await self._get_new_urls(urls)
@@ -256,19 +253,19 @@ class ResearchConductor:
         )
         return context
 
-    # Add logging to other methods similarly...
+    # 其他方法可参照此方式补充日志……
 
     async def _get_context_by_vectorstore(self, query, filter: dict | None = None):
         """
-        Generates the context for the research task by searching the vectorstore
+        通过向量库检索生成研究任务的上下文
         Returns:
-            context: List of context
+            context: 上下文列表
         """
         self.logger.info(f"Starting vectorstore search for query: {query}")
         context = []
-        # Generate Sub-Queries including original query
+        # 生成子查询（包含原始查询）
         sub_queries = await self.plan_research(query)
-        # If this is not part of a sub researcher, add original query to research for better results
+        # 若非子研究者，则把原始查询也加入研究，以获得更好结果
         if self.researcher.report_type != "subtopic_report":
             sub_queries.append(query)
 
@@ -282,7 +279,7 @@ class ResearchConductor:
                 sub_queries,
             )
 
-        # Using asyncio.gather to process the sub_queries asynchronously
+        # 使用 asyncio.gather 异步处理各子查询
         context = await asyncio.gather(
             *[
                 self._process_sub_query_with_vectorstore(sub_query, filter)
@@ -293,9 +290,9 @@ class ResearchConductor:
 
     async def _get_context_by_web_search(self, query, scraped_data: list | None = None, query_domains: list | None = None):
         """
-        Generates the context for the research task by searching the query and scraping the results
+        通过搜索查询并抓取结果来生成研究任务的上下文
         Returns:
-            context: List of context
+            context: 上下文列表
         """
         self.logger.info(f"Starting web search for query: {query}")
         
@@ -304,18 +301,18 @@ class ResearchConductor:
         if query_domains is None:
             query_domains = []
 
-        # **CONFIGURABLE MCP OPTIMIZATION: Control MCP strategy**
+        # **可配置的 MCP 优化：控制 MCP 策略**
         mcp_retrievers = [r for r in self.researcher.retrievers if "mcpretriever" in r.__name__.lower()]
         
-        # Get MCP strategy configuration
+        # 获取 MCP 策略配置
         mcp_strategy = self._get_mcp_strategy()
         
-        # Lock so concurrent research passes (e.g. hybrid mode) populate the
-        # MCP cache once instead of racing to run the same MCP research twice.
+        # 加锁，使并发的研究轮次（如混合模式）只填充一次
+        # MCP 缓存，而不是同时跑两次相同的 MCP 研究。
         async with self._mcp_cache_lock:
             if mcp_retrievers and self._mcp_results_cache is None:
                 if mcp_strategy == "disabled":
-                    # MCP disabled - skip MCP research entirely
+                    # MCP 已禁用——完全跳过 MCP 研究
                     self.logger.info("MCP disabled by strategy, skipping MCP research")
                     if self.researcher.verbose:
                         await stream_output(
@@ -325,7 +322,7 @@ class ResearchConductor:
                             self.researcher.websocket,
                         )
                 elif mcp_strategy == "fast":
-                    # Fast: Run MCP once with original query
+                    # 快速：用原始查询执行一次 MCP
                     self.logger.info("MCP fast strategy: Running once with original query")
                     if self.researcher.verbose:
                         await stream_output(
@@ -335,12 +332,12 @@ class ResearchConductor:
                             self.researcher.websocket,
                         )
 
-                    # Execute MCP research once with the original query
+                    # 用原始查询执行一次 MCP 研究
                     mcp_context = await self._execute_mcp_research_for_queries([query], mcp_retrievers)
                     self._mcp_results_cache = mcp_context
                     self.logger.info(f"MCP results cached: {len(mcp_context)} total context entries")
                 elif mcp_strategy == "deep":
-                    # Deep: Will run MCP for all queries (original behavior) - defer to per-query execution
+                    # 深度：对所有查询都执行 MCP（原有行为）——交给逐查询执行
                     self.logger.info("MCP deep strategy: Will run for all queries")
                     if self.researcher.verbose:
                         await stream_output(
@@ -349,19 +346,19 @@ class ResearchConductor:
                             f"🔍 MCP Deep: Will run for each sub-query (thorough mode)",
                             self.researcher.websocket,
                         )
-                    # Don't cache - let each sub-query run MCP individually
+                    # 不缓存——让每个子查询单独执行 MCP
                 else:
-                    # Unknown strategy - default to fast
+                    # 未知策略——默认按快速模式处理
                     self.logger.warning(f"Unknown MCP strategy '{mcp_strategy}', defaulting to fast")
                     mcp_context = await self._execute_mcp_research_for_queries([query], mcp_retrievers)
                     self._mcp_results_cache = mcp_context
                     self.logger.info(f"MCP results cached: {len(mcp_context)} total context entries")
 
-        # Generate Sub-Queries including original query
+        # 生成子查询（包含原始查询）
         sub_queries = await self.plan_research(query, query_domains)
         self.logger.info(f"Generated sub-queries: {sub_queries}")
         
-        # If this is not part of a sub researcher, add original query to research for better results
+        # 若非子研究者，则把原始查询也加入研究，以获得更好结果
         if self.researcher.report_type != "subtopic_report":
             sub_queries.append(query)
 
@@ -375,7 +372,7 @@ class ResearchConductor:
                 sub_queries,
             )
 
-        # Using asyncio.gather to process the sub_queries asynchronously
+        # 使用 asyncio.gather 异步处理各子查询
         try:
             context = await asyncio.gather(
                 *[
@@ -384,7 +381,7 @@ class ResearchConductor:
                 ]
             )
             self.logger.info(f"Gathered context from {len(context)} sub-queries")
-            # Filter out empty results and join the context
+            # 过滤空结果并拼接上下文
             context = [c for c in context if c]
             if context:
                 combined_context = " ".join(context)
@@ -397,40 +394,40 @@ class ResearchConductor:
 
     def _get_mcp_strategy(self) -> str:
         """
-        Get the MCP strategy configuration.
+        获取 MCP 策略配置。
         
-        Priority:
-        1. Instance-level setting (self.researcher.mcp_strategy)
-        2. Config file setting (self.researcher.cfg.mcp_strategy) 
-        3. Default value ("fast")
+        优先级：
+        1. 实例级设置（self.researcher.mcp_strategy）
+        2. 配置文件设置（self.researcher.cfg.mcp_strategy）
+        3. 默认值（"fast"）
         
         Returns:
-            str: MCP strategy
-                "disabled" = Skip MCP entirely
-                "fast" = Run MCP once with original query (default)
-                "deep" = Run MCP for all sub-queries
+            str: MCP 策略
+                "disabled" = 完全跳过 MCP
+                "fast" = 仅用原始查询执行一次 MCP（默认）
+                "deep" = 对所有子查询都执行 MCP
         """
-        # Check instance-level setting first
+        # 先检查实例级设置
         if hasattr(self.researcher, 'mcp_strategy') and self.researcher.mcp_strategy is not None:
             return self.researcher.mcp_strategy
         
-        # Check config setting
+        # 检查配置项
         if hasattr(self.researcher.cfg, 'mcp_strategy'):
             return self.researcher.cfg.mcp_strategy
         
-        # Default to fast mode
+        # 默认使用快速模式
         return "fast"
 
     async def _execute_mcp_research_for_queries(self, queries: list, mcp_retrievers: list) -> list:
         """
-        Execute MCP research for a list of queries.
+        对一组查询执行 MCP 研究。
         
         Args:
-            queries: List of queries to research
-            mcp_retrievers: List of MCP retriever classes
-            
+            queries: 需要研究的查询列表
+            mcp_retrievers: MCP 检索器类列表
+        
         Returns:
-            list: Combined MCP context entries from all queries
+            list: 所有查询合并后的 MCP 上下文条目
         """
         all_mcp_context = []
         
@@ -478,11 +475,10 @@ class ResearchConductor:
         return all_mcp_context
 
     def _tavily_mcp_redundant_with_direct(self, mcp_retrievers, non_mcp_retrievers) -> bool:
-        """True when MCP would only re-query Tavily while direct Tavily is active.
+        """当直接使用 Tavily 时，判断 MCP 是否只会重复查询 Tavily。
 
-        The frontend Tavily Web Search MCP preset hits the same API as
-        `TavilySearch` and adds extra LLM tool-selection cost for no new data
-        when both run together (#1875).
+        前端的 Tavily Web Search MCP 预设与 `TavilySearch` 命中同一个 API，
+        两者同时运行时会多花 LLM 工具选择成本，却拿不到新数据（#1875）。
         """
         if not mcp_retrievers or not non_mcp_retrievers:
             return False
@@ -494,7 +490,7 @@ class ResearchConductor:
         configs = getattr(self.researcher, "mcp_configs", None) or []
         if not configs:
             return False
-        # If every configured MCP server is a Tavily MCP package, treat as redundant.
+        # 若配置的 MCP 服务器全为 Tavily MCP 包，则视为冗余。
         def _is_tavily_mcp(cfg: dict) -> bool:
             name = str(cfg.get("name", "")).lower()
             args = " ".join(str(a) for a in (cfg.get("args") or [])).lower()
@@ -506,7 +502,7 @@ class ResearchConductor:
 
 
     async def _process_sub_query(self, sub_query: str, scraped_data: list = [], query_domains: list = []):
-        """Takes in a sub query and scrapes urls based on it and gathers context."""
+        """接收一个子查询，据此抓取 URL 并汇总上下文。"""
         if self.json_handler:
             self.json_handler.log_event("sub_query", {
                 "query": sub_query,
@@ -522,11 +518,11 @@ class ResearchConductor:
             )
 
         try:
-            # Identify MCP retrievers
+            # 识别 MCP 检索器
             mcp_retrievers = [r for r in self.researcher.retrievers if "mcpretriever" in r.__name__.lower()]
             non_mcp_retrievers = [r for r in self.researcher.retrievers if "mcpretriever" not in r.__name__.lower()]
 
-            # Avoid dual Tavily path (direct retriever + tavily-mcp) under default RETRIEVER=tavily.
+            # 在默认 RETRIEVER=tavily 时，避免双 Tavily 路径（直接检索器 + tavily-mcp）。
             if self._tavily_mcp_redundant_with_direct(mcp_retrievers, non_mcp_retrievers):
                 self.logger.warning(
                     "Skipping LLM MCP Tavily path because TavilySearch is already configured as a direct retriever; set RETRIEVER without tavily or use non-Tavily MCP servers to keep MCP."
@@ -540,20 +536,20 @@ class ResearchConductor:
                     )
                 mcp_retrievers = []
             
-            # Initialize context components
+            # 初始化上下文相关组件
             mcp_context = []
             web_context = ""
             
-            # Get MCP strategy configuration
+            # 获取 MCP 策略配置
             mcp_strategy = self._get_mcp_strategy()
             
-            # **CONFIGURABLE MCP PROCESSING**
+            # **可配置的 MCP 处理流程**
             if mcp_retrievers:
                 if mcp_strategy == "disabled":
-                    # MCP disabled - skip entirely
+                    # MCP 已禁用——完全跳过
                     self.logger.info(f"MCP disabled for sub-query: {sub_query}")
                 elif mcp_strategy == "fast" and self._mcp_results_cache is not None:
-                    # Fast: Use cached results
+                    # 快速：使用缓存结果
                     mcp_context = self._mcp_results_cache.copy()
                     
                     if self.researcher.verbose:
@@ -566,7 +562,7 @@ class ResearchConductor:
                     
                     self.logger.info(f"Reused {len(mcp_context)} cached MCP results for sub-query: {sub_query}")
                 elif mcp_strategy == "deep":
-                    # Deep: Run MCP for every sub-query
+                    # 深度：对每个子查询都执行 MCP
                     self.logger.info(f"Running deep MCP research for: {sub_query}")
                     if self.researcher.verbose:
                         await stream_output(
@@ -578,7 +574,7 @@ class ResearchConductor:
                     
                     mcp_context = await self._execute_mcp_research_for_queries([sub_query], mcp_retrievers)
                 else:
-                    # Fallback: if no cache and not deep mode, run MCP for this query
+                    # 回退：无缓存且非深度模式时，为该查询执行 MCP
                     self.logger.warning("MCP cache not available, falling back to per-sub-query execution")
                     if self.researcher.verbose:
                         await stream_output(
@@ -590,20 +586,20 @@ class ResearchConductor:
                     
                     mcp_context = await self._execute_mcp_research_for_queries([sub_query], mcp_retrievers)
             
-            # Get web search context using non-MCP retrievers (if no scraped data provided)
+            # 使用非 MCP 检索器获取网络搜索上下文（若未提供抓取数据）
             if not scraped_data:
                 scraped_data = await self._scrape_data_by_urls(sub_query, query_domains)
                 self.logger.info(f"Scraped data size: {len(scraped_data)}")
 
-            # Get similar content based on scraped data
+            # 基于抓取数据获取相似内容
             if scraped_data:
                 web_context = await self.researcher.context_manager.get_similar_content_by_query(sub_query, scraped_data)
                 self.logger.info(f"Web content found for sub-query: {len(str(web_context)) if web_context else 0} chars")
 
-            # Combine MCP context with web context intelligently
+            # 将 MCP 上下文与网络上下文智能合并
             combined_context = self._combine_mcp_and_web_context(mcp_context, web_context, sub_query)
             
-            # Log context combination results
+            # 记录上下文合并结果
             if combined_context:
                 context_length = len(str(combined_context))
                 self.logger.info(f"Combined context for '{sub_query}': {context_length} chars")
@@ -652,22 +648,22 @@ class ResearchConductor:
 
     async def _execute_mcp_research(self, retriever, query):
         """
-        Execute MCP research using the new two-stage approach.
+        使用新的两阶段方式执行 MCP 研究。
         
         Args:
-            retriever: The MCP retriever class
-            query: The search query
-            
+            retriever: MCP 检索器类
+            query: 搜索查询
+        
         Returns:
-            list: MCP research results
+            list: MCP 研究结果
         """
         retriever_name = retriever.__name__
         
         self.logger.info(f"Executing MCP research with {retriever_name} for query: {query}")
         
         try:
-            # Instantiate the MCP retriever with proper parameters
-            # Pass the researcher instance (self.researcher) which contains both cfg and mcp_configs
+            # 使用正确参数实例化 MCP 检索器
+            # 传入 researcher 实例（self.researcher），其中包含 cfg 与 mcp_configs
             retriever_instance = retriever(
                 query=query, 
                 headers=self.researcher.headers,
@@ -684,7 +680,7 @@ class ResearchConductor:
                     self.researcher.websocket,
                 )
             
-            # Execute the two-stage MCP search
+            # 执行两阶段 MCP 搜索
             results = retriever_instance.search(
                 max_results=self.researcher.cfg.max_search_results_per_query
             )
@@ -726,34 +722,34 @@ class ResearchConductor:
 
     def _combine_mcp_and_web_context(self, mcp_context: list, web_context: str, sub_query: str) -> str:
         """
-        Intelligently combine MCP and web research context.
+        智能合并 MCP 与网络研究上下文。
         
         Args:
-            mcp_context: List of MCP context entries
-            web_context: Web research context string  
-            sub_query: The sub-query being processed
+            mcp_context: MCP 上下文条目列表
+            web_context: 网络研究上下文字符串  
+            sub_query: 当前处理的子查询
             
         Returns:
-            str: Combined context string
+            str: 合并后的上下文字符串
         """
         combined_parts = []
         
-        # Add web context first if available
+        # 若有网络上下文，优先加入
         if web_context and web_context.strip():
             combined_parts.append(web_context.strip())
             self.logger.debug(f"Added web context: {len(web_context)} chars")
         
-        # Add MCP context with proper formatting
+        # 按要求格式加入 MCP 上下文
         if mcp_context:
             mcp_formatted = []
             
             for i, item in enumerate(mcp_context):
                 content = item.get("content", "")
                 url = item.get("url", "")
-                title = item.get("title", f"MCP Result {i+1}")
+                title = item.get("title", f"MCP 结果 {i+1}")
                 
                 if content and content.strip():
-                    # Create a well-formatted context entry
+                    # 构造格式良好的上下文条目
                     if url and url != f"mcp://llm_analysis":
                         citation = f"\n\n*Source: {title} ({url})*"
                     else:
@@ -763,12 +759,12 @@ class ResearchConductor:
                     mcp_formatted.append(formatted_content)
             
             if mcp_formatted:
-                # Join MCP results with clear separation
+                # 用清晰的分隔符拼接 MCP 结果
                 mcp_section = "\n\n---\n\n".join(mcp_formatted)
                 combined_parts.append(mcp_section)
                 self.logger.debug(f"Added {len(mcp_context)} MCP context entries")
         
-        # Combine all parts
+        # 合并所有部分
         if combined_parts:
             final_context = "\n\n".join(combined_parts)
             self.logger.info(f"Combined context for '{sub_query}': {len(final_context)} total chars")
@@ -778,13 +774,13 @@ class ResearchConductor:
             return ""
 
     async def _process_sub_query_with_vectorstore(self, sub_query: str, filter: dict | None = None):
-        """Takes in a sub query and gathers context from the user provided vector store
+        """接收一个子查询，并从用户提供的向量库中汇总上下文
 
         Args:
-            sub_query (str): The sub-query generated from the original query
+            sub_query (str): 从原始查询生成的子查询
 
         Returns:
-            str: The context gathered from search
+            str: 从搜索中得到的上下文
         """
         if self.researcher.verbose:
             await stream_output(
@@ -799,9 +795,9 @@ class ResearchConductor:
         return context
 
     async def _get_new_urls(self, url_set_input):
-        """Gets the new urls from the given url set.
-        Args: url_set_input (set[str]): The url set to get the new urls from
-        Returns: list[str]: The new urls from the given url set
+        """从给定 URL 集合中获取新 URL。
+        Args: url_set_input (set[str]): 要从中获取新 URL 的集合
+        Returns: list[str]: 该集合中新增的 URL
         """
 
         new_urls = []
@@ -813,7 +809,7 @@ class ResearchConductor:
                     await stream_output(
                         "logs",
                         "added_source_url",
-                        f"✅ Added source url to research: {url}\n",
+                        f"✅ 已将来源 URL 加入研究：{url}\n",
                         self.researcher.websocket,
                         True,
                         url,
@@ -827,18 +823,18 @@ class ResearchConductor:
         if query_domains is None:
             query_domains = []
 
-        # Iterate through the currently set retrievers
-        # This allows the method to work when retrievers are temporarily modified
+        # 遍历当前设置的检索器
+        # 这样在检索器被临时修改时该方法仍可用
         for retriever_class in self.researcher.retrievers:
-            # Skip MCP retrievers as they don't provide URLs for scraping
+            # 跳过 MCP 检索器，因为它们不提供可供抓取的 URL
             if "mcpretriever" in retriever_class.__name__.lower():
                 continue
 
             try:
-                # Instantiate the retriever with the sub-query
+                # 用子查询实例化检索器
                 retriever = retriever_class(query, query_domains=query_domains)
 
-                # Perform the search using the current retriever
+                # 使用当前检索器执行搜索
                 search_results = await asyncio.to_thread(
                     retriever.search, max_results=self.researcher.cfg.max_search_results_per_query
                 )
@@ -846,13 +842,13 @@ class ResearchConductor:
                 if not search_results:
                     continue
 
-                # Separate results that already have content from those needing scraping
+                # 区分已带内容的结果与需要抓取的结果
                 for result in search_results:
                     url = result.get("href") or result.get("url")
                     raw_content = result.get("raw_content")
                     if url and raw_content and len(raw_content) > 100:
-                        # Only raw_content signals that a retriever already fetched the full page.
-                        # body is snippet-sized text for most web retrievers and still needs scraping.
+                        # 只有 raw_content 才说明检索器已获取完整页面。
+                        # 对多数网页检索器而言 body 只是摘要级文本，仍需要抓取。
                         prefetched_content.append({
                             "url": url,
                             "raw_content": raw_content,
@@ -861,9 +857,9 @@ class ResearchConductor:
                     elif url:
                         new_search_urls.append(url)
             except Exception as e:
-                self.logger.error(f"Error searching with {retriever_class.__name__}: {e}")
+                self.logger.error(f"使用 {retriever_class.__name__} 搜索时出错：{e}")
 
-        # Get unique URLs
+        # 获取去重后的 URL
         new_search_urls = await self._get_new_urls(new_search_urls)
         random.shuffle(new_search_urls)
 
@@ -871,34 +867,34 @@ class ResearchConductor:
 
     async def _scrape_data_by_urls(self, sub_query, query_domains: list | None = None):
         """
-        Runs a sub-query across multiple retrievers and scrapes the resulting URLs.
-        Retrievers that already provide full content (e.g. PubMed Central) have their
-        content passed through directly without re-scraping.
+        对子查询并发调用多个检索器，并抓取结果中的 URL。
+        已直接提供全文的检索器（如 PubMed Central）内容会直接透传，
+        不再重复抓取。
 
         Args:
-            sub_query (str): The sub-query to search for.
+            sub_query (str): 要搜索的子查询。
 
         Returns:
-            list: A list of scraped content results.
+            list: 抓取内容结果列表。
         """
         if query_domains is None:
             query_domains = []
 
         new_search_urls, prefetched_content = await self._search_relevant_source_urls(sub_query, query_domains)
 
-        # Log the research process if verbose mode is on
+        # 若开启详细模式，则记录研究过程
         if self.researcher.verbose:
             await stream_output(
                 "logs",
                 "researching",
-                f"🤔 Researching for relevant information across multiple sources...\n",
+                f"🤔 正在多个来源中检索相关信息……\n",
                 self.researcher.websocket,
             )
 
-        # Scrape URLs that need fetching (skip those already provided by retrievers)
+        # 抓取需要拉取的 URL（跳过检索器已提供的内容）
         scraped_content = await self.researcher.scraper_manager.browse_urls(new_search_urls)
 
-        # Merge pre-fetched content from retrievers that already provide full text
+        # 合并已提供全文的检索器内容
         scraped_content.extend(prefetched_content)
 
         if self.researcher.vector_store:
@@ -908,22 +904,22 @@ class ResearchConductor:
 
     async def _search(self, retriever, query):
         """
-        Perform a search using the specified retriever.
+        使用指定的检索器执行搜索。
         
         Args:
-            retriever: The retriever class to use
-            query: The search query
+            retriever: 要使用的检索器类
+            query: 搜索查询
             
         Returns:
-            list: Search results
+            list: 搜索结果
         """
         retriever_name = retriever.__name__
         is_mcp_retriever = "mcpretriever" in retriever_name.lower()
         
-        self.logger.info(f"Searching with {retriever_name} for query: {query}")
+        self.logger.info(f"正在用 {retriever_name} 搜索查询：{query}")
         
         try:
-            # Instantiate the retriever
+            # 实例化检索器
             retriever_instance = retriever(
                 query=query, 
                 headers=self.researcher.headers,
@@ -932,125 +928,125 @@ class ResearchConductor:
                 researcher=self.researcher if is_mcp_retriever else None
             )
             
-            # Log MCP server configurations if using MCP retriever
+            # 使用 MCP 检索器时记录其服务器配置
             if is_mcp_retriever and self.researcher.verbose:
                 await stream_output(
                     "logs",
                     "mcp_retrieval",
-                    f"🔌 Consulting MCP server(s) for information on: {query}",
+                    f"🔌 正在向 MCP 服务器查询：{query}",
                     self.researcher.websocket,
                 )
             
-            # Perform the search
+            # 执行搜索
             if hasattr(retriever_instance, 'search'):
                 results = retriever_instance.search(
                     max_results=self.researcher.cfg.max_search_results_per_query
                 )
                 
-                # Log result information
+                # 记录结果信息
                 if results:
                     result_count = len(results)
-                    self.logger.info(f"Received {result_count} results from {retriever_name}")
+                    self.logger.info(f"从 {retriever_name} 获得 {result_count} 条结果")
                     
-                    # Special logging for MCP retriever
+                    # MCP 检索器的特殊日志
                     if is_mcp_retriever:
                         if self.researcher.verbose:
                             await stream_output(
                                 "logs",
                                 "mcp_results",
-                                f"✓ Retrieved {result_count} results from MCP server",
+                                f"✓ 从 MCP 服务器检索到 {result_count} 条结果",
                                 self.researcher.websocket,
                             )
                         
-                        # Log result details
-                        for i, result in enumerate(results[:3]):  # Log first 3 results
-                            title = result.get("title", "No title")
-                            url = result.get("href", "No URL")
+                        # 记录结果细节
+                        for i, result in enumerate(results[:3]):  # 记录前 3 条结果
+                            title = result.get("title", "无标题")
+                            url = result.get("href", "无 URL")
                             content_length = len(result.get("body", "")) if result.get("body") else 0
-                            self.logger.info(f"MCP result {i+1}: '{title}' from {url} ({content_length} chars)")
+                            self.logger.info(f"MCP 结果 {i+1}：'{title}'（来自 {url}，{content_length} 字符）")
                             
                         if result_count > 3:
-                            self.logger.info(f"... and {result_count - 3} more MCP results")
+                            self.logger.info(f"…… 另有 {result_count - 3} 条 MCP 结果")
                 else:
-                    self.logger.info(f"No results returned from {retriever_name}")
+                    self.logger.info(f"{retriever_name} 未返回任何结果")
                     if is_mcp_retriever and self.researcher.verbose:
                         await stream_output(
                             "logs",
                             "mcp_no_results",
-                            f"ℹ️ No relevant information found from MCP server for: {query}",
+                            f"ℹ️ 未从 MCP 服务器找到与该查询相关的信息：{query}",
                             self.researcher.websocket,
                         )
                 
                 return results
             else:
-                self.logger.error(f"Retriever {retriever_name} does not have a search method")
+                self.logger.error(f"检索器 {retriever_name} 没有 search 方法")
                 return []
         except Exception as e:
-            self.logger.error(f"Error searching with {retriever_name}: {str(e)}")
+            self.logger.error(f"使用 {retriever_name} 搜索时出错：{str(e)}")
             if is_mcp_retriever and self.researcher.verbose:
                 await stream_output(
                     "logs",
                     "mcp_error",
-                    f"❌ Error retrieving information from MCP server: {str(e)}",
+                    f"❌ 从 MCP 服务器检索信息时出错：{str(e)}",
                     self.researcher.websocket,
                 )
             return []
             
     async def _extract_content(self, results):
         """
-        Extract content from search results using the browser manager.
+        使用浏览器管理器从搜索结果中提取内容。
         
         Args:
-            results: Search results
+            results: 搜索结果
             
         Returns:
-            list: Extracted content
+            list: 提取到的内容
         """
-        self.logger.info(f"Extracting content from {len(results)} search results")
+        self.logger.info(f"正在从 {len(results)} 条搜索结果中提取内容")
         
-        # Get the URLs from the search results
+        # 从搜索结果中取出 URL
         urls = []
         for result in results:
             if isinstance(result, dict) and "href" in result:
                 urls.append(result["href"])
         
-        # Skip if no URLs found
+        # 未找到 URL 则直接跳过
         if not urls:
             return []
             
-        # Make sure we don't visit URLs we've already visited
+        # 确保不重复访问已访问过的 URL
         new_urls = [url for url in urls if url not in self.researcher.visited_urls]
         
-        # Return empty if no new URLs
+        # 没有新 URL 则返回空
         if not new_urls:
             return []
             
-        # Scrape the content from the URLs
+        # 抓取这些 URL 的内容
         scraped_content = await self.researcher.scraper_manager.browse_urls(new_urls)
         
-        # Add the URLs to visited_urls
+        # 将 URL 加入 visited_urls
         self.researcher.visited_urls.update(new_urls)
         
         return scraped_content
         
     async def _summarize_content(self, query, content):
         """
-        Summarize the extracted content.
+        对提取到的内容生成摘要。
         
         Args:
-            query: The search query
-            content: The extracted content
+            query: 搜索查询
+            content: 提取到的内容
             
         Returns:
-            str: Summarized content
+            str: 摘要后的内容
         """
-        self.logger.info(f"Summarizing content for query: {query}")
+        self.logger.info(f"正在为查询生成内容摘要：{query}")
         
-        # Skip if no content
+        # 无内容则跳过
         if not content:
             return ""
             
-        # Summarize the content using the context manager
+        # 使用上下文管理器对内容生成摘要
         summary = await self.researcher.context_manager.get_similar_content_by_query(
             query, content
         )
@@ -1059,18 +1055,18 @@ class ResearchConductor:
         
     async def _update_search_progress(self, current, total):
         """
-        Update the search progress.
+        更新搜索进度。
         
         Args:
-            current: Current number of sub-queries processed
-            total: Total number of sub-queries
+            current: 已处理的子查询数量
+            total: 子查询总数
         """
         if self.researcher.verbose and self.researcher.websocket:
             progress = int((current / total) * 100)
             await stream_output(
                 "logs",
                 "research_progress",
-                f"📊 Research Progress: {progress}%",
+                f"📊 研究进度：{progress}%",
                 self.researcher.websocket,
                 True,
                 {

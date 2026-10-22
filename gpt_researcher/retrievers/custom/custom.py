@@ -5,20 +5,20 @@ import os
 
 class CustomRetriever:
     """
-    Custom API Retriever
+    自定义 API 检索器
     """
 
     def __init__(self, query: str, query_domains=None):
         self.endpoint = os.getenv('RETRIEVER_ENDPOINT')
         if not self.endpoint:
-            raise ValueError("RETRIEVER_ENDPOINT environment variable not set")
+            raise ValueError("未设置 RETRIEVER_ENDPOINT 环境变量")
 
         self.params = self._populate_params()
         self.query = query
 
     def _populate_params(self) -> Dict[str, Any]:
         """
-        Populates parameters from environment variables prefixed with 'RETRIEVER_ARG_'
+        从以 'RETRIEVER_ARG_' 为前缀的环境变量中填充参数
         """
         return {
             key[len('RETRIEVER_ARG_'):].lower(): value
@@ -28,18 +28,18 @@ class CustomRetriever:
 
     def search(self, max_results: int = 5) -> List[Dict[str, Any]]:
         """
-        Performs the search using the custom retriever endpoint.
+        使用自定义检索器端点执行搜索。
 
-        :param max_results: Maximum number of results to return (not currently used)
-        :return: JSON response in the format:
+        :param max_results: 返回结果的最大数量（目前未使用）
+        :return: 如下格式的 JSON 响应：
             [
               {
                 "url": "http://example.com/page1",
-                "raw_content": "Content of page 1"
+                "raw_content": "第 1 页内容"
               },
               {
                 "url": "http://example.com/page2",
-                "raw_content": "Content of page 2"
+                "raw_content": "第 2 页内容"
               }
             ]
         """
@@ -52,19 +52,19 @@ class CustomRetriever:
             response.raise_for_status()
             payload = response.json()
         except (requests.RequestException, ValueError) as e:
-            # ValueError covers JSONDecodeError (subclass) and other parse fails.
-            print(f"Failed to retrieve search results: {e}")
+            # ValueError 涵盖 JSONDecodeError（其子类）及其他解析失败。
+            print(f"获取搜索结果失败：{e}")
             return []
 
-        # Contract: callers iterate the return value. A null JSON body or a
-        # non-list payload used to surface as TypeError later (or as the
-        # documented but surprising Optional). Always hand back a list.
+        # 约定：调用方会迭代返回值。JSON 主体为 null 或载荷不是列表时，
+        # 以前会在后续流程中表现为 TypeError（或曾文档化的 Optional）。
+        # 这里始终返回列表。
         if payload is None:
             return []
         if not isinstance(payload, list):
             print(
-                "Custom retriever response must be a JSON list of "
-                "{url, raw_content} objects; got "
+                "自定义检索器的响应必须是包含 "
+                "{url, raw_content} 对象的 JSON 列表；实际得到 "
                 f"{type(payload).__name__}"
             )
             return []

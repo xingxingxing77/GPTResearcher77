@@ -9,7 +9,7 @@ from langchain_community.vectorstores import FAISS, InMemoryVectorStore
 from langchain_core.documents import Document
 
 
-# taken from https://paulgraham.com/persistence.html
+# 摘自 https://paulgraham.com/persistence.html
 essay = """
 The right kind of Stubborn
 
@@ -124,7 +124,7 @@ async def test_gpt_researcher_with_vector_store():
     """
 
 
-    # Create an instance of GPTResearcher
+    # 创建 GPTResearcher 实例
     researcher = GPTResearcher(
         query=query,
         report_type="research_report",
@@ -132,7 +132,7 @@ async def test_gpt_researcher_with_vector_store():
         vector_store=vectorstore,
     )
 
-    # Conduct research and write the report
+    # 执行研究并撰写报告
     await researcher.conduct_research()
     report = await researcher.write_report()
 
@@ -155,7 +155,7 @@ async def test_store_in_vector_store_web():
     related_contexts = await vector_store.asimilarity_search("GPT-4", k=2)
 
     assert len(related_contexts) == 2
-    # Add more assertions as needed to verify the results
+    # 按需补充更多断言以验证结果
 
 
 @pytest.mark.asyncio

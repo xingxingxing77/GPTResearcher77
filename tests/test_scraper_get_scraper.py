@@ -1,13 +1,13 @@
-"""Regression tests for PDF detection in Scraper.get_scraper.
+"""Scraper.get_scraper 中 PDF 识别的回归测试。
 
-PDF links were detected with ``link.endswith(".pdf")``, which:
-  * missed query strings / fragments (signed CDN/S3 links such as
-    ``https://host/doc.pdf?sig=...`` are extremely common), and
-  * was case-sensitive, so ``.PDF`` was not recognized.
+过去用 ``link.endswith(".pdf")`` 识别 PDF 链接，它：
+  * 会漏掉带查询串/锚点的链接（形如
+    ``https://host/doc.pdf?sig=...`` 的签名 CDN/S3 链接非常常见），且
+  * 区分大小写，因此 ``.PDF`` 无法被识别。
 
-In both cases a real PDF was routed to the configured HTML scraper
-(e.g. BeautifulSoup) instead of PyMuPDFScraper, producing garbage or
-empty content. These tests pin correct routing.
+这两种情况下，真实 PDF 会被路由到配置的 HTML 抓取器
+（如 BeautifulSoup）而不是 PyMuPDFScraper，产生垃圾或空内容。
+这些测试锁定正确的路由。
 """
 
 import unittest
@@ -17,7 +17,7 @@ from gpt_researcher.scraper import PyMuPDFScraper, BeautifulSoupScraper
 
 
 def _scraper():
-    # worker_pool is unused by get_scraper; default scraper is "bs".
+    # get_scraper 不使用 worker_pool；默认抓取器为 "bs"。
     return Scraper(urls=["https://example.com"], user_agent="ua", scraper="bs", worker_pool=None)
 
 
@@ -46,7 +46,7 @@ class GetScraperPdfDetectionTests(unittest.TestCase):
         self.assertIs(s.get_scraper("https://example.com/article"), BeautifulSoupScraper)
 
     def test_pdf_substring_in_query_is_not_treated_as_pdf(self):
-        # "pdf" only in the query, not the path extension -> NOT a pdf.
+        # 只有查询参数中含 "pdf"，路径扩展名并非 pdf -> 不应识别为 PDF。
         s = _scraper()
         self.assertIs(
             s.get_scraper("https://example.com/article?format=pdf"),

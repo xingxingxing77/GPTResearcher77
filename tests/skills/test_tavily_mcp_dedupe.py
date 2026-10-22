@@ -1,4 +1,4 @@
-"""Skip redundant Tavily MCP when direct Tavily retriever is active (#1875)."""
+"""直接使用 Tavily 检索器时，跳过冗余的 Tavily MCP（#1875）。"""
 
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock

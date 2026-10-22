@@ -1,9 +1,9 @@
-"""Tests for scraper title extraction.
+"""抓取器标题提取测试。
 
-`extract_title` is annotated `-> str` and its result flows into image alt-text
-and document metadata across every scraper backend. A `<title></title>` with no
-text node made `soup.title.string` return `None`, breaking the string contract
-and propagating `None` downstream.
+`extract_title` 的返回标注为 `-> str`，其结果会进入所有抓取后端的
+图片 alt 文本与文档元数据。空的 `<title></title>` 没有文本节点，
+会使 `soup.title.string` 返回 `None`，破坏字符串契约并把 `None`
+传播到下游。
 """
 
 import unittest

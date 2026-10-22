@@ -1,4 +1,4 @@
-"""CustomRetriever.search must always return a list, never None."""
+"""CustomRetriever.search 必须始终返回列表，绝不返回 None。"""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ def test_custom_returns_empty_list_on_http_error():
     c = _make()
     resp = MagicMock()
     resp.raise_for_status.side_effect = Exception("boom")
-    # Use requests.RequestException path
+    # 走 requests.RequestException 分支
     import requests
 
     resp.raise_for_status.side_effect = requests.HTTPError("boom")
@@ -54,5 +54,5 @@ def test_custom_returns_list_payload():
     with patch("gpt_researcher.retrievers.custom.custom.requests.get", return_value=resp) as get:
         out = c.search()
     assert out == payload
-    # timeout is passed so the retriever cannot hang forever
+    # 传入 timeout，确保检索器不会永久挂起
     assert get.call_args.kwargs.get("timeout") == 20

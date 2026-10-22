@@ -1,10 +1,10 @@
-"""Regression tests for BoChaSearch robustness.
+"""BoChaSearch 健壮性的回归测试。
 
-Unlike every sibling retriever (which returns ``[]`` and uses ``.get()`` on a
-bad/empty payload), BoChaSearch indexed ``json_response["data"]["webPages"]
-["value"]`` directly and had no error handling. A non-200 response, a body
-that doesn't decode as JSON, or a payload missing those keys crashed the whole
-research run with an unhandled ``KeyError`` / ``JSONDecodeError``.
+与同类检索器（返回 ``[]`` 并对异常/空载荷使用 ``.get()``）不同，
+BoChaSearch 直接索引 ``json_response["data"]["webPages"]
+["value"]`` 且没有错误处理。非 200 响应、无法解析为 JSON 的响应体，
+或缺这些键的载荷，都会以未捕获的 ``KeyError`` / ``JSONDecodeError``
+让整轮研究崩溃。
 """
 
 import os

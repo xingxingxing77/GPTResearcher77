@@ -1,21 +1,18 @@
-"""Build the realistic internal-documents corpus for the hybrid benchmark.
+"""为混合基准构建贴近真实的内部文档语料。
 
-Takes the four ground-truth documents in ``internal_docs_src/`` and produces
-``internal_docs/``, a corpus shaped like a real company document share:
+取 ``internal_docs_src/`` 中的四份基准事实文档，生成
+``internal_docs/``——一个形似真实公司文档共享盘的语料：
 
-- The fact documents are converted to the formats such documents actually
-  ship in: PDF (board memo, ops report), DOCX (product brief) and markdown
-  (company overview).
-- Distractor documents (HR policies, IT runbooks, meeting notes, marketing
-  copy) are added across subdirectories, none of which contain checkpoint
-  facts.
-- Stale near-miss documents (2024/2025 ops reports and an outdated product
-  one-pager) contain earlier versions of the same metrics, so answering with
-  the wrong vintage of a fact is penalized by the grader.
+- 事实文档会转换为这类文档实际使用的格式：PDF（董事会备忘、运维报告）、
+  DOCX（产品简要）和 markdown（公司概览）。
+- 干扰文档（HR 政策、IT 运维手册、会议纪要、营销文案）分布在各子目录，
+  均不包含检查点事实。
+- 过期的近似文档（2024/2025 年运维报告与一份过时产品单页）包含同一批指标的
+  早期版本，因此用错误年份版本作答会被评分器扣分。
 
-Deterministic: running it twice produces the same corpus.
+确定性：运行两次得到相同语料。
 
-Usage: python deep_agents/benchmark_data/build_corpus.py
+用法：python deep_agents/benchmark_data/build_corpus.py
 """
 
 import shutil
@@ -59,8 +56,8 @@ def write_md(text: str, path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Stale near-miss documents: earlier vintages of the fact documents. Their
-# numbers are deliberately different from the 2026 ground truth.
+# 过期的近似文档：事实文档的早期版本。其
+# 数字刻意与 2026 年基准事实不同。
 # ---------------------------------------------------------------------------
 
 STALE_OPS_2024 = """# Q1 2024 Operations Report - Veltrix Dynamics
@@ -122,7 +119,7 @@ NOTE: early concept figures - superseded by the 2026 product brief.
 """
 
 # ---------------------------------------------------------------------------
-# Distractor documents: realistic internal noise, no checkpoint facts.
+# 干扰文档：真实感的内部噪声，不含任何检查点事实。
 # ---------------------------------------------------------------------------
 
 DISTRACTORS = {
@@ -348,18 +345,18 @@ def main() -> None:
 
     src = {p.name: p.read_text(encoding="utf-8") for p in SRC.glob("*.md")}
 
-    # Fact documents in realistic formats.
+    # 真实格式的事实文档。
     write_pdf(src["board_memo_2026_strategy.md"], OUT / "board" / "board_memo_2026_strategy.pdf")
     write_pdf(src["q1_2026_ops_report.md"], OUT / "ops" / "q1_2026_ops_report.pdf")
     write_docx(src["vlx500_product_brief.md"], OUT / "product" / "vlx500_product_brief.docx")
     write_md(src["company_overview.md"], OUT / "company_overview.md")
 
-    # Stale near-miss vintages.
+    # 过期的近似版本。
     write_pdf(STALE_OPS_2024, OUT / "ops" / "archive" / "q1_2024_ops_report.pdf")
     write_pdf(STALE_OPS_2025, OUT / "ops" / "archive" / "q1_2025_ops_report.pdf")
     write_md(STALE_PRODUCT_2025, OUT / "product" / "archive" / "vlx500_concept_2025_superseded.md")
 
-    # Distractors.
+    # 干扰项。
     for rel, text in DISTRACTORS.items():
         write_md(text, OUT / rel)
 

@@ -1,14 +1,12 @@
-"""Regression test: GoogleSearch must URL-encode the query.
+"""回归测试：GoogleSearch 必须对查询做 URL 编码。
 
-The Custom Search request URL was built by f-string interpolating the raw
-query: ``...&q={search_query}&start=1``. Any reserved character in the
-query corrupted the request:
-  * ``&`` (e.g. "AT&T") injected a spurious query parameter,
-  * ``#`` truncated everything after it (fragment),
-  * spaces produced an invalid URL.
+Custom Search 请求 URL 过去用 f-string 直接拼入原始查询：
+``...&q={search_query}&start=1``。查询中任何保留字符都会破坏请求：
+  * ``&``（如 "AT&T"）会注入一个多余参数，
+  * ``#`` 会截断其后的内容（锚点），
+  * 空格会产生非法 URL。
 
-These tests pin proper percent-encoding by inspecting the URL handed to
-``requests.get``.
+这些测试通过检查交给 ``requests.get`` 的 URL，锁定正确的百分号编码。
 """
 
 import os
@@ -39,9 +37,9 @@ class GoogleSearchUrlEncodingTests(unittest.TestCase):
     def test_ampersand_in_query_is_encoded_not_split(self):
         url = self._search("AT&T market share")
         parsed = parse_qs(urlparse(url).query)
-        # The whole query must survive as a single q param.
+        # 整个查询必须作为一个 q 参数完整保留。
         self.assertEqual(parsed["q"], ["AT&T market share"])
-        # No spurious top-level param leaked from the "&T".
+        # "&T" 部分不得泄漏出多余顶层参数。
         self.assertNotIn("T", parsed)
 
     def test_hash_in_query_is_not_treated_as_fragment(self):
@@ -49,7 +47,7 @@ class GoogleSearchUrlEncodingTests(unittest.TestCase):
         self.assertEqual(urlparse(url).fragment, "")
         parsed = parse_qs(urlparse(url).query)
         self.assertEqual(parsed["q"], ["python #1 framework"])
-        # start must still be present (the bug dropped it after the #).
+        # start 仍必须存在（旧的 bug 在 # 之后把它丢了）。
         self.assertEqual(parsed["start"], ["1"])
 
     def test_spaces_are_encoded(self):

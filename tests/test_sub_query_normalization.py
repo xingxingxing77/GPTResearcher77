@@ -1,10 +1,10 @@
-"""Tests for sub-query response normalization.
+"""子查询响应归一化测试。
 
-`generate_sub_queries` returns the raw output of `json_repair.loads`, which can
-be a list, a dict, a bare string, or None depending on what the LLM emits.
-Downstream callers (researcher.plan_research) treat the result as a `list[str]`
-and call `.append(...)` / iterate over it, so a non-list response crashes the
-whole research run. `_normalize_sub_queries` guarantees a flat `list[str]`.
+`generate_sub_queries` 返回 `json_repair.loads` 的原始输出，它可能是
+列表、字典、裸字符串或 None，取决于 LLM 的输出。下游调用方
+（researcher.plan_research）把它当作 `list[str]`，会调用 `.append(...)`
+或迭代，因此非列表响应会让整轮研究崩溃。
+`_normalize_sub_queries` 保证返回扁平的 `list[str]`。
 """
 
 import unittest
@@ -38,7 +38,7 @@ class TestNormalizeSubQueries(unittest.TestCase):
         )
 
     def test_empty_string_falls_back_to_original_query(self):
-        # json_repair returns "" for unparseable output.
+        # 无法解析的输出下，json_repair 返回 ""。
         self.assertEqual(
             _normalize_sub_queries("", "original query"),
             ["original query"],

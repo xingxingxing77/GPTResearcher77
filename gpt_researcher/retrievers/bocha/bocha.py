@@ -1,6 +1,6 @@
-# BoCha Search Retriever
+# BoCha 搜索检索器
 
-# libraries
+# 依赖库
 import os
 import requests
 import json
@@ -9,12 +9,12 @@ import logging
 
 class BoChaSearch():
     """
-    BoCha Search Retriever
+    BoCha 搜索检索器
     """
 
     def __init__(self, query, query_domains=None):
         """
-        Initializes the BoChaSearch object
+        初始化 BoChaSearch 对象
         Args:
             query:
         """
@@ -24,7 +24,7 @@ class BoChaSearch():
 
     def search(self, max_results=7) -> list[dict[str]]:
         """
-        Searches the query
+        搜索查询
         Returns:
 
         """
@@ -46,19 +46,18 @@ class BoChaSearch():
             json_response = response.json()
         except (requests.RequestException, ValueError) as e:
             logging.getLogger(__name__).warning(
-                f"Error: {e}. Failed fetching sources. Resulting in empty response."
+                f"错误：{e}。获取来源失败，将返回空结果。"
             )
             return []
 
-        # The BoCha response shape is data.webPages.value; any of these may be
-        # missing on an error/empty payload, so walk it defensively rather than
-        # KeyError-ing the whole research run.
+        # BoCha 响应结构为 data.webPages.value；出错或返回空载荷时其中任一层
+        # 都可能缺失，因此逐层防御性取值，避免整轮研究因 KeyError 中断。
         results = (
             ((json_response or {}).get("data") or {}).get("webPages") or {}
         ).get("value") or []
         search_results = []
 
-        # Normalize the results to match the format of the other search APIs
+        # 将结果归一化为与其他搜索 API 一致的格式
         for result in results:
             search_results.append(
                 {

@@ -1,4 +1,4 @@
-"""GetXAPI X/Twitter retriever for GPT Researcher."""
+"""GPT Researcher 的 GetXAPI X/Twitter 检索器。"""
 
 import json
 import os
@@ -8,12 +8,12 @@ import urllib.request
 
 class GetXAPISearch:
     """
-    GetXAPI X/Twitter search retriever.
+    GetXAPI X/Twitter 搜索检索器。
 
-    Searches tweets via the GetXAPI REST API and returns results in the
-    standard {title, href, body} format used by all GPT Researcher retrievers.
+    通过 GetXAPI REST API 搜索推文，并以所有 GPT Researcher 检索器
+    通用的 {title, href, body} 格式返回结果。
 
-    Set GETXAPI_API_KEY in your environment. Get one at https://getxapi.com
+    请在环境变量中设置 GETXAPI_API_KEY。可在 https://getxapi.com 获取。
     """
 
     def __init__(self, query, query_domains=None, **kwargs):
@@ -26,25 +26,25 @@ class GetXAPISearch:
             api_key = os.environ["GETXAPI_API_KEY"]
         except KeyError:
             raise Exception(
-                "GetXAPI API key not found. Please set the GETXAPI_API_KEY "
-                "environment variable. Get a key at https://getxapi.com"
+                "未找到 GetXAPI API key。请设置 GETXAPI_API_KEY "
+                "环境变量。可在 https://getxapi.com 获取密钥"
             )
         return api_key
 
     def search(self, max_results=10):
         """
-        Search X/Twitter via GetXAPI advanced search.
+        通过 GetXAPI 高级搜索查询 X/Twitter。
 
         Returns:
-            list: Search results as [{title, href, body}, ...]
+            list: 搜索结果，格式为 [{title, href, body}, ...]
         """
-        print(f"Searching X/Twitter with query: {self.query}...")
+        print(f"正在用查询搜索 X/Twitter：{self.query}……")
 
         try:
             results = self._search_tweets(max_results)
             return results
         except Exception as e:
-            print(f"Error: {e}. Failed fetching X/Twitter sources. Resulting in empty response.")
+            print(f"错误：{e}。获取 X/Twitter 来源失败，将返回空结果。")
             return []
 
     def _search_tweets(self, max_results):

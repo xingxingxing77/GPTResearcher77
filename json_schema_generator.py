@@ -11,24 +11,24 @@ class UserSchema(BaseModel):
 
 def generate_structured_json(schema: BaseModel, data: Dict[str, Any]) -> str:
     """
-    Generate structured JSON output based on provided schema
+    基于给定 schema 生成结构化的 JSON 输出
     
     Args:
-        schema: Pydantic model defining the schema structure
-        data: Dictionary containing the data to be structured
+        schema: 定义 schema 结构的 Pydantic 模型
+        data: 包含待结构化数据的字典
     
     Returns:
-        str: JSON string with structured data
+        str: 包含结构化数据的 JSON 字符串
     """
     try:
-        # Create instance of schema with provided data
+        # 用提供的数据创建 schema 实例
         structured_data = schema(**data)
-        # Convert to JSON string
+        # 转为 JSON 字符串
         return json.dumps(structured_data.dict(), indent=2)
     except Exception as e:
         return f"Error generating JSON: {str(e)}"
 
-# Example usage
+# 示例用法
 if __name__ == "__main__":
     sample_data = {
         "id": 1,

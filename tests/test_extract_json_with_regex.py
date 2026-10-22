@@ -1,10 +1,10 @@
-"""Regression tests for extract_json_with_regex (agent JSON recovery).
+"""extract_json_with_regex（智能体 JSON 恢复）的回归测试。
 
-The helper used a non-greedy ``{.*?}`` pattern, which stopped at the FIRST
-closing brace. That truncated any JSON object that had more than one key or
-a ``}`` inside a string value (e.g. an agent_role_prompt mentioning
-"{markets}"), producing an invalid fragment that json.loads could not parse.
-A greedy ``{.*}`` spans to the last ``}`` and captures the whole object.
+该辅助函数过去使用非贪婪的 ``{.*?}``，会在第一个 ``}`` 处停止。
+这样会截断包含多个键、或字符串值中含 ``}`` 的 JSON 对象
+（例如 agent_role_prompt 里提到 "{markets}"），产生 json.loads
+无法解析的非法片段。贪婪的 ``{.*}`` 会一直匹配到最后一个 ``}``，
+从而捕获完整对象。
 """
 
 import json

@@ -1,8 +1,7 @@
-"""Configuration management for GPT Researcher.
+"""GPT Researcher 的配置管理。
 
-This module provides the Config class that manages all configuration
-settings for GPT Researcher including LLM providers, embeddings,
-retrievers, and various operational parameters.
+本模块提供 Config 类，统一管理 GPT Researcher 的全部配置项，
+包括 LLM 提供商、嵌入模型、检索器以及各类运行参数。
 """
 
 import json
@@ -17,25 +16,24 @@ from .variables.default import DEFAULT_CONFIG
 
 
 class Config:
-    """Configuration manager for GPT Researcher.
+    """GPT Researcher 的配置管理器。
 
-    Handles loading, parsing, and managing all configuration settings
-    from files, environment variables, and defaults.
+    负责从文件、环境变量和默认值中加载、解析并管理所有配置项。
 
     Attributes:
-        CONFIG_DIR: Directory containing configuration files.
-        config_path: Path to the configuration file.
-        llm_kwargs: Additional keyword arguments for LLM.
-        embedding_kwargs: Additional keyword arguments for embeddings.
+        CONFIG_DIR: 存放配置文件的目录。
+        config_path: 配置文件路径。
+        llm_kwargs: LLM 的附加关键字参数。
+        embedding_kwargs: 嵌入模型的附加关键字参数。
     """
 
     CONFIG_DIR = os.path.join(os.path.dirname(__file__), "variables")
 
     def __init__(self, config_path: str | None = None):
-        """Initialize the config class.
+        """初始化配置类。
 
         Args:
-            config_path: Optional path to a JSON configuration file.
+            config_path: 可选的 JSON 配置文件路径。
         """
         self.config_path = config_path
         self.llm_kwargs: Dict[str, Any] = {}
@@ -49,24 +47,23 @@ class Config:
         if config_to_use['REPORT_SOURCE'] != 'web':
           self._set_doc_path(config_to_use)
 
-        # MCP support configuration
-        self.mcp_servers = []  # List of MCP server configurations
-        self.mcp_allowed_root_paths = []  # Allowed root paths for MCP servers
+        # MCP 支持相关配置
+        self.mcp_servers = []  # MCP 服务器配置列表
+        self.mcp_allowed_root_paths = []  # MCP 服务器允许的根路径
 
-        # Read from config
+        # 从配置中读取
         if hasattr(self, 'mcp_servers'):
             self.mcp_servers = self.mcp_servers
         if hasattr(self, 'mcp_allowed_root_paths'):
             self.mcp_allowed_root_paths = self.mcp_allowed_root_paths
 
     def _set_attributes(self, config: Dict[str, Any]) -> None:
-        """Set configuration attributes from config dictionary.
+        """从配置字典中设置配置属性。
 
-        Merges environment variables with config file values, with
-        environment variables taking precedence.
+        先合并环境变量与配置文件的值，环境变量优先。
 
         Args:
-            config: Dictionary of configuration key-value pairs.
+            config: 配置键值对字典。
         """
         for key, value in config.items():
             env_value = os.getenv(key)
@@ -74,32 +71,32 @@ class Config:
                 value = self.convert_env_value(key, env_value, BaseConfig.__annotations__[key])
             setattr(self, key.lower(), value)
 
-        # Handle RETRIEVER with default value
+        # 处理带默认值的 RETRIEVER
         retriever_env = os.environ.get("RETRIEVER", config.get("RETRIEVER", "tavily"))
         try:
             self.retrievers = self.parse_retrievers(retriever_env)
         except ValueError as e:
-            print(f"Warning: {str(e)}. Defaulting to 'tavily' retriever.")
+            print(f"警告：{str(e)}。将默认使用 'tavily' 检索器。")
             self.retrievers = ["tavily"]
 
     def _set_embedding_attributes(self) -> None:
-        """Parse and set embedding provider and model attributes."""
+        """解析并设置嵌入提供商与模型属性。"""
         self.embedding_provider, self.embedding_model = self.parse_embedding(
             self.embedding
         )
 
     def _set_llm_attributes(self) -> None:
-        """Parse and set LLM provider and model attributes for all LLM types."""
+        """解析并设置全部 LLM 类型的提供商与模型属性。"""
         self.fast_llm_provider, self.fast_llm_model = self.parse_llm(self.fast_llm)
         self.smart_llm_provider, self.smart_llm_model = self.parse_llm(self.smart_llm)
         self.strategic_llm_provider, self.strategic_llm_model = self.parse_llm(self.strategic_llm)
         self.reasoning_effort = self.parse_reasoning_effort(os.getenv("REASONING_EFFORT"))
 
     def _handle_deprecated_attributes(self) -> None:
-        """Handle deprecated configuration attributes with warnings."""
+        """处理已弃用的配置项并给出警告。"""
         if os.getenv("EMBEDDING_PROVIDER") is not None:
             warnings.warn(
-                "EMBEDDING_PROVIDER is deprecated and will be removed soon. Use EMBEDDING instead.",
+                "EMBEDDING_PROVIDER 已弃用，即将被移除。请改用 EMBEDDING。",
                 FutureWarning,
                 stacklevel=2,
             )
@@ -123,11 +120,11 @@ class Config:
             elif embedding_provider == "google_genai":
                 self.embedding_model = "text-embedding-004"
             else:
-                raise Exception("Embedding provider not found.")
+                raise Exception("未找到嵌入提供商。")
 
         _deprecation_warning = (
-            "LLM_PROVIDER, FAST_LLM_MODEL and SMART_LLM_MODEL are deprecated and "
-            "will be removed soon. Use FAST_LLM and SMART_LLM instead."
+            "LLM_PROVIDER、FAST_LLM_MODEL 和 SMART_LLM_MODEL 已弃用，"
+            "即将被移除。请改用 FAST_LLM 和 SMART_LLM。"
         )
         if os.getenv("LLM_PROVIDER") is not None:
             warnings.warn(_deprecation_warning, FutureWarning, stacklevel=2)
@@ -150,12 +147,12 @@ class Config:
             try:
                 self.validate_doc_path()
             except Exception as e:
-                print(f"Warning: Error validating doc_path: {str(e)}. Using default doc_path.")
+                print(f"警告：校验 doc_path 时出错：{str(e)}。将使用默认 doc_path。")
                 self.doc_path = DEFAULT_CONFIG['DOC_PATH']
 
     @classmethod
     def load_config(cls, config_path: str | None) -> Dict[str, Any]:
-        """Load a configuration by name."""
+        """按名称加载配置。"""
         config_path = config_path or os.environ.get("CONFIG_PATH")
         if not config_path:
             return DEFAULT_CONFIG
@@ -163,30 +160,30 @@ class Config:
         # config_path = os.path.join(cls.CONFIG_DIR, config_path)
         if not os.path.exists(config_path):
             if config_path and config_path != "default":
-                print(f"Warning: Configuration not found at '{config_path}'. Using default configuration.")
+                print(f"警告：未在 '{config_path}' 找到配置。将使用默认配置。")
                 if not config_path.endswith(".json"):
-                    print(f"Do you mean '{config_path}.json'?")
+                    print(f"您是指 '{config_path}.json' 吗？")
             return DEFAULT_CONFIG
 
         with open(config_path, "r") as f:
             custom_config = json.load(f)
 
-        # Merge with default config to ensure all keys are present
+        # 与默认配置合并，确保所有键都存在
         merged_config = DEFAULT_CONFIG.copy()
         merged_config.update(custom_config)
         return merged_config
 
     @classmethod
     def list_available_configs(cls) -> List[str]:
-        """List all available configuration names."""
+        """列出所有可用配置名称。"""
         configs = ["default"]
         for file in os.listdir(cls.CONFIG_DIR):
             if file.endswith(".json"):
-                configs.append(file[:-5])  # Remove .json extension
+                configs.append(file[:-5])  # 去掉 .json 后缀
         return configs
 
     def parse_retrievers(self, retriever_str: str) -> List[str]:
-        """Parse the retriever string into a list of retrievers and validate them."""
+        """将检索器字符串解析为检索器列表并进行校验。"""
         from ..retrievers.utils import get_all_retriever_names
         
         retrievers = [retriever.strip()
@@ -195,14 +192,14 @@ class Config:
         invalid_retrievers = [r for r in retrievers if r not in valid_retrievers]
         if invalid_retrievers:
             raise ValueError(
-                f"Invalid retriever(s) found: {', '.join(invalid_retrievers)}. "
-                f"Valid options are: {', '.join(valid_retrievers)}."
+                f"发现无效的检索器：{', '.join(invalid_retrievers)}。"
+                f"有效选项为：{', '.join(valid_retrievers)}。"
             )
         return retrievers
 
     @staticmethod
     def parse_llm(llm_str: str | None) -> tuple[str | None, str | None]:
-        """Parse llm string into (llm_provider, llm_model)."""
+        """将 llm 字符串解析为 (llm_provider, llm_model)。"""
         from gpt_researcher.llm_provider.generic.base import _SUPPORTED_PROVIDERS
 
         if llm_str is None:
@@ -210,28 +207,28 @@ class Config:
         try:
             llm_provider, llm_model = llm_str.split(":", 1)
             assert llm_provider in _SUPPORTED_PROVIDERS, (
-                f"Unsupported {llm_provider}.\nSupported llm providers are: "
+                f"不支持的 {llm_provider}。\n支持的 LLM 提供商为："
                 + ", ".join(_SUPPORTED_PROVIDERS)
             )
             return llm_provider, llm_model
         except ValueError:
             raise ValueError(
-                "Set SMART_LLM or FAST_LLM = '<llm_provider>:<llm_model>' "
-                "Eg 'openai:gpt-4o-mini'"
+                "请设置 SMART_LLM 或 FAST_LLM = '<llm_provider>:<llm_model>' "
+                "例如 'openai:gpt-4o-mini'"
             )
 
     @staticmethod
     def parse_reasoning_effort(reasoning_effort_str: str | None) -> str | None:
-        """Parse reasoning effort string into (reasoning_effort)."""
+        """将推理强度字符串解析为 reasoning_effort。"""
         if reasoning_effort_str is None:
             return ReasoningEfforts.Medium.value
         if reasoning_effort_str not in [effort.value for effort in ReasoningEfforts]:
-            raise ValueError(f"Invalid reasoning effort: {reasoning_effort_str}. Valid options are: {', '.join([effort.value for effort in ReasoningEfforts])}")
+            raise ValueError(f"无效的推理强度：{reasoning_effort_str}。有效选项为：{', '.join([effort.value for effort in ReasoningEfforts])}")
         return reasoning_effort_str
 
     @staticmethod
     def parse_embedding(embedding_str: str | None) -> tuple[str | None, str | None]:
-        """Parse embedding string into (embedding_provider, embedding_model)."""
+        """将嵌入字符串解析为 (embedding_provider, embedding_model)。"""
         from gpt_researcher.memory.embeddings import _SUPPORTED_PROVIDERS
 
         if embedding_str is None:
@@ -239,31 +236,31 @@ class Config:
         try:
             embedding_provider, embedding_model = embedding_str.split(":", 1)
             assert embedding_provider in _SUPPORTED_PROVIDERS, (
-                f"Unsupported {embedding_provider}.\nSupported embedding providers are: "
+                f"不支持的 {embedding_provider}。\n支持的嵌入提供商为："
                 + ", ".join(_SUPPORTED_PROVIDERS)
             )
             return embedding_provider, embedding_model
         except ValueError:
             raise ValueError(
-                "Set EMBEDDING = '<embedding_provider>:<embedding_model>' "
-                "Eg 'openai:text-embedding-3-large'"
+                "请设置 EMBEDDING = '<embedding_provider>:<embedding_model>' "
+                "例如 'openai:text-embedding-3-large'"
             )
 
     def validate_doc_path(self):
-        """Ensure that the folder exists at the doc path"""
+        """确保 doc_path 对应的目录存在"""
         os.makedirs(self.doc_path, exist_ok=True)
 
     @staticmethod
     def convert_env_value(key: str, env_value: str, type_hint: Type) -> Any:
-        """Convert environment variable to the appropriate type based on the type hint."""
+        """根据类型提示将环境变量转换为对应类型。"""
         origin = get_origin(type_hint)
         args = get_args(type_hint)
 
         if origin is Union:
-            # Handle Union types (e.g., Union[str, None] / Optional[str]).
-            # Check the None sentinel BEFORE non-None args: for Optional[str],
-            # str conversion never raises, so looping str-first permanently
-            # shadowed the none/null/"" → None branch (see issue #1899).
+            # 处理 Union 类型（如 Union[str, None] / Optional[str]）。
+            # 必须在非 None 参数之前检查 None 哨兵值：对 Optional[str] 而言，
+            # str 转换永远不会抛错，若先循环 str 就会永久遮蔽
+            # none/null/"" → None 这个分支（见 issue #1899）。
             if type(None) in args and env_value.lower() in ("none", "null", ""):
                 return None
             for arg in args:
@@ -273,7 +270,7 @@ class Config:
                     return Config.convert_env_value(key, env_value, arg)
                 except ValueError:
                     continue
-            raise ValueError(f"Cannot convert {env_value} to any of {args}")
+            raise ValueError(f"无法将 {env_value} 转换为 {args} 中的任一类型")
 
         if type_hint is bool:
             return env_value.lower() in ("true", "1", "yes", "on")
@@ -288,22 +285,22 @@ class Config:
         elif type_hint is dict:
             return json.loads(env_value)
         else:
-            raise ValueError(f"Unsupported type {type_hint} for key {key}")
+            raise ValueError(f"键 {key} 的类型 {type_hint} 不受支持")
 
 
     def set_verbose(self, verbose: bool) -> None:
-        """Set the verbosity level."""
+        """设置详细输出级别。"""
         self.llm_kwargs["verbose"] = verbose
 
     def get_mcp_server_config(self, name: str) -> dict:
         """
-        Get the configuration for an MCP server.
+        获取某个 MCP 服务器的配置。
         
         Args:
-            name (str): The name of the MCP server to get the config for.
+            name (str): 要获取配置的 MCP 服务器名称。
                 
         Returns:
-            dict: The server configuration, or an empty dict if the server is not found.
+            dict: 服务器配置；若未找到则返回空字典。
         """
         if not name or not self.mcp_servers:
             return {}

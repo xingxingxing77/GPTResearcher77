@@ -1,4 +1,4 @@
-"""Deep research terminates when a level yields no results (#1579)."""
+"""当某层没有结果时，深度研究应终止（#1579）。"""
 
 import asyncio
 from types import SimpleNamespace
@@ -36,7 +36,7 @@ async def test_stops_when_all_query_processors_return_none():
             {"query": "q2", "researchGoal": "g2"},
         ]
 
-    # Force every process_query path to fail by making nested research raise
+    # 让嵌套研究抛错，使所有 process_query 路径都失败
     async def boom(*a, **k):
         raise RuntimeError("retriever misconfigured")
 
@@ -51,5 +51,5 @@ async def test_stops_when_all_query_processors_return_none():
 
     assert out["learnings"] == []
     assert out["context"] == []
-    # No recursion into deeper layers with empty goals
+    # 目标为空时不再递归进入更深层
     assert MockR.call_count == 2  # one per top-level query only

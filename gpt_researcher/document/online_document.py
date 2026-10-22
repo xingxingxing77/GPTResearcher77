@@ -29,7 +29,7 @@ class OnlineDocumentLoader:
                     })
 
         if not docs:
-            raise ValueError("🤷 Failed to load any documents!")
+            raise ValueError("🤷 未能加载任何文档！")
 
         return docs
 
@@ -41,7 +41,7 @@ class OnlineDocumentLoader:
             async with aiohttp.ClientSession() as session:
                 async with session.get(url, headers=headers, timeout=6) as response:
                     if response.status != 200:
-                        print(f"Failed to download {url}: HTTP {response.status}")
+                        print(f"下载 {url} 失败：HTTP {response.status}")
                         return []
 
                     content = await response.read()
@@ -51,11 +51,11 @@ class OnlineDocumentLoader:
 
                     return await self._load_document(tmp_file_path, self._get_extension(url).strip('.'))
         except aiohttp.ClientError as e:
-            print(f"Failed to process {url}")
+            print(f"处理 {url} 失败")
             print(e)
             return []
         except Exception as e:
-            print(f"Unexpected error processing {url}")
+            print(f"处理 {url} 时发生未预期错误")
             print(e)
             return []
 
@@ -79,7 +79,7 @@ class OnlineDocumentLoader:
                 ret_data = loader.load()
 
         except Exception as e:
-            print(f"Failed to load document : {file_path}")
+            print(f"加载文档失败：{file_path}")
             print(e)
         finally:
             os.remove(file_path)  # 删除临时文件
@@ -88,8 +88,7 @@ class OnlineDocumentLoader:
 
     @staticmethod
     def _get_extension(url: str) -> str:
-        # Lower-case the extension so loader lookup (whose keys are lower-case,
-        # e.g. "pdf"/"docx") matches URLs that use upper-case extensions like
-        # "report.PDF" or "doc.DOCX". The leading "?" split drops query strings
-        # (signed CDN/S3 URLs) before extracting the suffix.
+        # 将扩展名统一转为小写，使小写的 loader 键（如 "pdf"/"docx"）
+        # 能匹配使用大写扩展名的 URL（如 "report.PDF"）。
+        # 先按 "?" 截断可去掉 CDN/S3 签名 URL 上的查询串，再提取后缀。
         return os.path.splitext(url.split("?")[0])[1].lower()

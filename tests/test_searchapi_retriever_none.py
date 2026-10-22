@@ -1,8 +1,8 @@
-"""Regression: SearchAPIRetriever must tolerate raw_content=None.
+"""回归测试：SearchAPIRetriever 必须容忍 raw_content=None。
 
-The scraper sets ``raw_content`` to ``None`` for pages that failed to scrape.
-Slicing ``None`` raises ``TypeError``, so the retriever must coerce a missing
-or None ``raw_content`` to an empty string.
+抓取器会把抓取失败页面的 ``raw_content`` 置为 ``None``。
+对 ``None`` 切片会抛 ``TypeError``，因此检索器必须把缺失或为 None 的
+``raw_content`` 转为空字符串。
 """
 
 from gpt_researcher.context.retriever import SearchAPIRetriever

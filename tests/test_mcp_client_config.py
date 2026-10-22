@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Unit tests for MCPClientManager.convert_configs_to_langchain_format.
+MCPClientManager.convert_configs_to_langchain_format 的单元测试。
 
-Regression coverage for the dead-branch bug where connection_headers were
-silently dropped for HTTP/websocket transports because the guard checked
-server_config["connection_type"] (never set) instead of the transport.
+覆盖一个死分支 bug 的回归：HTTP/websocket 传输的 connection_headers
+被静默丢弃，因为判断处检查的是从未设置的
+server_config["connection_type"]，而不是 transport。
 """
 
 import unittest

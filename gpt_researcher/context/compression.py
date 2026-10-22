@@ -1,17 +1,16 @@
-"""Context compression utilities for GPT Researcher.
+"""GPT Researcher 的上下文压缩工具。
 
-This module provides classes for compressing and retrieving relevant
-context from documents using embeddings and similarity filtering.
+本模块提供使用嵌入向量与相似度过滤来压缩文档、提取相关上下文的类。
 
-The compression pipeline:
-1. Splits documents into chunks
-2. Filters chunks by embedding similarity to the query
-3. Returns the most relevant chunks as context
+压缩流程：
+1. 将文档切分为片段
+2. 按与查询的嵌入相似度过滤片段
+3. 返回最相关的片段作为上下文
 
 Classes:
-    VectorstoreCompressor: Retrieves context from a vector store.
-    ContextCompressor: Compresses raw documents using embedding similarity.
-    WrittenContentCompressor: Compresses previously written content sections.
+    VectorstoreCompressor: 从向量库中检索上下文。
+    ContextCompressor: 基于嵌入相似度压缩原始文档。
+    WrittenContentCompressor: 压缩已写内容的章节。
 """
 
 import asyncio
@@ -34,15 +33,14 @@ from .retriever import SearchAPIRetriever, SectionRetriever
 
 
 class VectorstoreCompressor:
-    """Retrieves and compresses context from a vector store.
+    """从向量库中检索并压缩上下文。
 
-    Uses similarity search on an existing vector store to find
-    relevant documents for a given query.
+    在已有向量库上做相似度搜索，找出与给定查询相关的文档。
 
     Attributes:
-        vector_store: The vector store wrapper to search.
-        max_results: Maximum number of results to return.
-        filter: Optional filter for vector store queries.
+        vector_store: 待搜索的向量库封装。
+        max_results: 返回结果的最大数量。
+        filter: 向量库查询的可选过滤条件。
     """
 
     def __init__(
@@ -53,14 +51,14 @@ class VectorstoreCompressor:
         prompt_family: type[PromptFamily] | PromptFamily = PromptFamily,
         **kwargs,
     ):
-        """Initialize the VectorstoreCompressor.
+        """初始化 VectorstoreCompressor。
 
         Args:
-            vector_store: The vector store to search.
-            max_results: Maximum number of results to return.
-            filter: Optional filter dictionary for queries.
-            prompt_family: Prompt family for formatting output.
-            **kwargs: Additional keyword arguments.
+            vector_store: 待搜索的向量库。
+            max_results: 返回结果的最大数量。
+            filter: 查询的可选过滤条件字典。
+            prompt_family: 用于格式化输出的提示词家族。
+            **kwargs: 其他关键字参数。
         """
         self.vector_store = vector_store
         self.max_results = max_results
@@ -69,30 +67,29 @@ class VectorstoreCompressor:
         self.prompt_family = prompt_family
 
     async def async_get_context(self, query: str, max_results: int = 5) -> str:
-        """Get relevant context from the vector store.
+        """从向量库中获取相关上下文。
 
         Args:
-            query: The search query.
-            max_results: Maximum number of results to return.
+            query: 搜索查询。
+            max_results: 返回结果的最大数量。
 
         Returns:
-            Formatted string of relevant document content.
+            格式化后的相关文档内容字符串。
         """
         results = await self.vector_store.asimilarity_search(query=query, k=max_results, filter=self.filter)
         return self.prompt_family.pretty_print_docs(results)
 
 
 class ContextCompressor:
-    """Compresses raw documents to extract relevant context.
+    """压缩原始文档以提取相关上下文。
 
-    Uses embedding similarity to filter document chunks and return
-    only the most relevant content for a given query.
+    使用嵌入相似度过滤文档片段，只返回与给定查询最相关的内容。
 
     Attributes:
-        documents: List of documents to compress.
-        embeddings: Embedding model for similarity calculation.
-        max_results: Maximum number of results to return.
-        similarity_threshold: Minimum similarity score for inclusion.
+        documents: 待压缩的文档列表。
+        embeddings: 用于计算相似度的嵌入模型。
+        max_results: 返回结果的最大数量。
+        similarity_threshold: 入选所需的最低相似度分数。
     """
 
     def __init__(
@@ -104,16 +101,16 @@ class ContextCompressor:
         prompt_family: type[PromptFamily] | PromptFamily = PromptFamily,
         **kwargs,
     ):
-        """Initialize the ContextCompressor.
+        """初始化 ContextCompressor。
 
         Args:
-            documents: List of documents to compress.
-            embeddings: Embedding model instance.
-            max_results: Maximum number of results to return.
-            similarity_threshold: Minimum similarity score for inclusion.
-                Falls back to the SIMILARITY_THRESHOLD env var when not given.
-            prompt_family: Prompt family for formatting output.
-            **kwargs: Additional keyword arguments.
+            documents: 待压缩的文档列表。
+            embeddings: 嵌入模型实例。
+            max_results: 返回结果的最大数量。
+            similarity_threshold: 入选所需的最低相似度分数。
+                未传入时回退到环境变量 SIMILARITY_THRESHOLD。
+            prompt_family: 用于格式化输出的提示词家族。
+            **kwargs: 其他关键字参数。
         """
         self.max_results = max_results
         self.documents = documents
@@ -125,11 +122,10 @@ class ContextCompressor:
         self.prompt_family = prompt_family
 
     def __get_contextual_retriever(self):
-        """Build the contextual compression retriever pipeline.
+        """构建上下文压缩检索器流水线。
 
         Returns:
-            A ContextualCompressionRetriever configured with text splitting
-            and embedding-based filtering.
+            配置了文本切分与嵌入过滤的 ContextualCompressionRetriever。
         """
         splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
         relevance_filter = EmbeddingsFilter(embeddings=self.embeddings,
@@ -146,28 +142,28 @@ class ContextCompressor:
         return contextual_retriever
 
     async def async_get_context(self, query: str, max_results: int = 5, cost_callback=None) -> str:
-        """Get relevant context from documents asynchronously.
+        """异步地从文档中获取相关上下文。
 
-        Optimization: Skip expensive compression pipeline for small document sets.
-        When documents are already concise, directly use them without embedding-based filtering.
+        优化点：文档较少时跳过昂贵的压缩流水线。
+        当文档本身已足够精炼时，直接使用而不再做嵌入过滤。
 
         Args:
-            query: The search query.
-            max_results: Maximum number of results to return.
-            cost_callback: Optional callback for tracking embedding costs.
+            query: 搜索查询。
+            max_results: 返回结果的最大数量。
+            cost_callback: 可选回调，用于统计嵌入成本。
 
         Returns:
-            Formatted string of relevant document content.
+            格式化后的相关文档内容字符串。
         """
-        # Optimization: Calculate total content size
+        # 优化：计算内容总长度
         total_chars = sum(len(str(doc.get('raw_content', ''))) for doc in self.documents)
         chunk_threshold = int(os.environ.get("COMPRESSION_THRESHOLD", "8000"))
 
-        # If total content is small, skip expensive compression and return directly
+        # 内容较少时跳过昂贵的压缩，直接返回
         if total_chars < chunk_threshold and len(self.documents) <= max_results:
-            # Fast path: no compression needed
-            # Map scraper/retriever dict keys into metadata that pretty_print_docs expects.
-            # Raw dicts use `url`; SearchAPIRetriever / pretty_print use `source`.
+            # 快速路径：无需压缩
+            # 把抓取器/检索器字典的键映射为 pretty_print_docs 期望的元数据。
+            # 原始字典用 `url`；SearchAPIRetriever / pretty_print 用 `source`。
             direct_docs = [
                 Document(
                     page_content=doc.get('raw_content', '') or '',
@@ -180,7 +176,7 @@ class ContextCompressor:
             ]
             return self.prompt_family.pretty_print_docs(direct_docs, max_results)
 
-        # Standard path: use compression for large content
+        # 标准路径：内容较大时使用压缩
         compressed_docs = self.__get_contextual_retriever()
         if cost_callback:
             cost_callback(estimate_embedding_cost(model=OPENAI_EMBEDDING_MODEL, docs=self.documents))
@@ -189,26 +185,25 @@ class ContextCompressor:
 
 
 class WrittenContentCompressor:
-    """Compresses previously written content sections.
+    """压缩之前已写好的内容章节。
 
-    Specialized compressor for finding relevant sections from
-    previously written report content, preserving section titles
-    and structure.
+    专用于从已写好的报告内容中找出相关章节，
+    并保留章节标题与结构。
 
     Attributes:
-        documents: List of written content sections.
-        embeddings: Embedding model for similarity calculation.
-        similarity_threshold: Minimum similarity score for inclusion.
+        documents: 已写内容的章节列表。
+        embeddings: 用于计算相似度的嵌入模型。
+        similarity_threshold: 入选所需的最低相似度分数。
     """
 
     def __init__(self, documents, embeddings, similarity_threshold: float, **kwargs):
-        """Initialize the WrittenContentCompressor.
+        """初始化 WrittenContentCompressor。
 
         Args:
-            documents: List of written content sections.
-            embeddings: Embedding model instance.
-            similarity_threshold: Minimum similarity score for inclusion.
-            **kwargs: Additional keyword arguments.
+            documents: 已写内容的章节列表。
+            embeddings: 嵌入模型实例。
+            similarity_threshold: 入选所需的最低相似度分数。
+            **kwargs: 其他关键字参数。
         """
         self.documents = documents
         self.kwargs = kwargs
@@ -216,10 +211,10 @@ class WrittenContentCompressor:
         self.similarity_threshold = similarity_threshold
 
     def __get_contextual_retriever(self):
-        """Build the contextual compression retriever for sections.
+        """构建用于章节的上下文压缩检索器。
 
         Returns:
-            A ContextualCompressionRetriever configured for section retrieval.
+            配置为章节检索的 ContextualCompressionRetriever。
         """
         splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
         relevance_filter = EmbeddingsFilter(embeddings=self.embeddings,
@@ -236,27 +231,27 @@ class WrittenContentCompressor:
         return contextual_retriever
 
     def __pretty_docs_list(self, docs, top_n: int) -> list[str]:
-        """Format documents as a list of title/content strings.
+        """将文档格式化为标题/内容字符串列表。
 
         Args:
-            docs: List of documents to format.
-            top_n: Maximum number of documents to include.
+            docs: 待格式化的文档列表。
+            top_n: 最多包含的文档数量。
 
         Returns:
-            List of formatted document strings.
+            格式化后的文档字符串列表。
         """
         return [f"Title: {d.metadata.get('section_title')}\nContent: {d.page_content}\n" for i, d in enumerate(docs) if i < top_n]
 
     async def async_get_context(self, query: str, max_results: int = 5, cost_callback=None) -> list[str]:
-        """Get relevant written content sections asynchronously.
+        """异步地获取相关的已写内容章节。
 
         Args:
-            query: The search query.
-            max_results: Maximum number of results to return.
-            cost_callback: Optional callback for tracking embedding costs.
+            query: 搜索查询。
+            max_results: 返回结果的最大数量。
+            cost_callback: 可选回调，用于统计嵌入成本。
 
         Returns:
-            List of formatted section strings.
+            格式化后的章节字符串列表。
         """
         compressed_docs = self.__get_contextual_retriever()
         if cost_callback:

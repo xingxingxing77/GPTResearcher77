@@ -1,4 +1,4 @@
-"""TavilySearch must skip malformed sources instead of raising KeyError."""
+"""TavilySearch 必须跳过异常来源，而不是抛 KeyError。"""
 
 from __future__ import annotations
 

@@ -11,7 +11,7 @@ from . import ResearchAgent, ReviewerAgent, ReviserAgent
 
 
 class EditorAgent:
-    """Agent responsible for editing and managing code."""
+    """负责编辑与管理代码的智能体。"""
 
     def __init__(self, websocket=None, stream_output=None, tone=None, headers=None):
         self.websocket = websocket
@@ -21,10 +21,10 @@ class EditorAgent:
 
     async def plan_research(self, research_state: Dict[str, any]) -> Dict[str, any]:
         """
-        Plan the research outline based on initial research and task parameters.
+        根据初步研究与任务参数规划研究大纲。
 
-        :param research_state: Dictionary containing research state information
-        :return: Dictionary with title, date, and planned sections
+        :param research_state: 包含研究状态信息的字典
+        :return: 包含标题、日期与规划章节的字典
         """
         initial_research = research_state.get("initial_research")
         task = research_state.get("task")
@@ -51,10 +51,10 @@ class EditorAgent:
 
     async def run_parallel_research(self, research_state: Dict[str, any]) -> Dict[str, List[str]]:
         """
-        Execute parallel research tasks for each section.
+        为每个章节并行执行研究任务。
 
-        :param research_state: Dictionary containing research state information
-        :return: Dictionary with research results
+        :param research_state: 包含研究状态信息的字典
+        :return: 包含研究结果的字典
         """
         agents = self._initialize_agents()
         workflow = self._create_workflow()
@@ -78,7 +78,7 @@ class EditorAgent:
 
     def _create_planning_prompt(self, initial_research: str, include_human_feedback: bool,
                                 human_feedback: Optional[str], max_sections: int) -> List[Dict[str, str]]:
-        """Create the prompt for research planning."""
+        """创建用于研究规划的提示词。"""
         return [
             {
                 "role": "system",
@@ -95,7 +95,7 @@ class EditorAgent:
 
     def _format_planning_instructions(self, initial_research: str, include_human_feedback: bool,
                                       human_feedback: Optional[str], max_sections: int) -> str:
-        """Format the instructions for research planning."""
+        """格式化研究规划的说明文本。"""
         today = datetime.now().strftime('%d/%m/%Y')
         feedback_instruction = (
             f"Human feedback: {human_feedback}. You must plan the sections based on the human feedback."
@@ -116,7 +116,7 @@ class EditorAgent:
                    sections: ['section header 1', 'section header 2', 'section header 3' ...]}}'."""
 
     def _initialize_agents(self) -> Dict[str, any]:
-        """Initialize the research, reviewer, and reviser skills."""
+        """初始化研究、评审与修订技能。"""
         return {
             "research": ResearchAgent(self.websocket, self.stream_output, self.tone, self.headers),
             "reviewer": ReviewerAgent(self.websocket, self.stream_output, self.headers),
@@ -124,7 +124,7 @@ class EditorAgent:
         }
 
     def _create_workflow(self) -> StateGraph:
-        """Create the workflow for the research process."""
+        """创建工作流。"""
         agents = self._initialize_agents()
         workflow = StateGraph(DraftState)
 
@@ -144,7 +144,7 @@ class EditorAgent:
         return workflow
 
     def _log_parallel_research(self, queries: List[str]) -> None:
-        """Log the start of parallel research tasks."""
+        """记录并行研究任务的开始。"""
         if self.websocket and self.stream_output:
             asyncio.create_task(self.stream_output(
                 "logs",
@@ -159,7 +159,7 @@ class EditorAgent:
             )
 
     def _create_task_input(self, research_state: Dict[str, any], query: str, title: str) -> Dict[str, any]:
-        """Create the input for a single research task."""
+        """构造单个研究任务的输入。"""
         return {
             "task": research_state.get("task"),
             "topic": query,
