@@ -3,6 +3,7 @@ import html from 'remark-html';
 import remarkGfm from 'remark-gfm';
 import { Compatible } from "vfile";
 import DOMPurify from 'isomorphic-dompurify';
+import { resolveBackendHost, rewriteLocalOutputUrls } from './backendUrl';
 
 /**
  * Adds target="_blank" and rel="noopener noreferrer" attributes to all links in HTML content
@@ -55,6 +56,9 @@ export const markdownToHtml = async (markdown: Compatible | string): Promise<str
     // untrusted sources (scraped web pages and LLM output) and is rendered via
     // dangerouslySetInnerHTML, so it must be sanitized before being returned.
     htmlString = DOMPurify.sanitize(htmlString, { ADD_ATTR: ['target'] });
+
+    const { host } = resolveBackendHost();
+    htmlString = rewriteLocalOutputUrls(htmlString, host);
 
     return htmlString;
   } catch (error) {

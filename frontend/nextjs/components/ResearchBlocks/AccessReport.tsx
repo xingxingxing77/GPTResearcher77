@@ -1,5 +1,5 @@
 import React from 'react';
-import {getHost} from '../../helpers/getHost'
+import {resolveBackendHost} from '../../helpers/backendUrl'
 
 interface AccessReportProps {
   accessData: {
@@ -15,7 +15,7 @@ interface AccessReportProps {
 }
 
 const AccessReport: React.FC<AccessReportProps> = ({ accessData, chatBoxSettings, report, onShareClick }) => {
-  const host = getHost();
+  const { host, error: hostError } = resolveBackendHost();
 
   const getReportLink = (dataType: 'pdf' | 'docx' | 'json'): string => {
     // Early return if path is not available
@@ -42,6 +42,14 @@ const AccessReport: React.FC<AccessReportProps> = ({ accessData, chatBoxSettings
   // Safety check for accessData
   if (!accessData || typeof accessData !== 'object') {
     return null;
+  }
+
+  if (hostError) {
+    return (
+      <div className="container rounded-lg border border-solid border-gray-700/30 bg-black/30 backdrop-blur-md shadow-lg p-5 my-5">
+        <p className="text-sm text-red-200">下载不可用：{hostError}</p>
+      </div>
+    );
   }
 
   return (

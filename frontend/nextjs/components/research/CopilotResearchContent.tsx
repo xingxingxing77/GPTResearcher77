@@ -1,6 +1,7 @@
 import { useRef, Dispatch, SetStateAction, useState, useCallback, useEffect } from "react";
 import ResearchPanel from "@/components/research/ResearchPanel";
 import CopilotPanel from "@/components/research/CopilotPanel";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { ChatBoxSettings, Data } from "@/types/data";
 
 interface CopilotResearchContentProps {
@@ -55,28 +56,12 @@ export default function CopilotResearchContent({
   // State for split pane resizing
   const [resizingActive, setResizingActive] = useState(false);
   const [researchPanelWidth, setResearchPanelWidth] = useState(58); // percentage
-  const [isMobile, setIsMobile] = useState(false);
+  const isMobile = useIsMobile();
   const containerRef = useRef<HTMLDivElement>(null);
   const widthRef = useRef(researchPanelWidth);
   const researchPanelRef = useRef<HTMLDivElement>(null);
   const chatPanelRef = useRef<HTMLDivElement>(null);
   const lastUpdateTimeRef = useRef(0);
-  
-  // Check if we're on mobile
-  useEffect(() => {
-    const checkIfMobile = () => {
-      setIsMobile(window.innerWidth < 1024);
-    };
-    
-    // Initial check
-    checkIfMobile();
-    
-    // Add event listener for window resize
-    window.addEventListener('resize', checkIfMobile);
-    
-    // Cleanup
-    return () => window.removeEventListener('resize', checkIfMobile);
-  }, []);
   
   // Create a memoized toggle function that's compatible with Dispatch<SetStateAction<boolean>>
   const toggleCopilotVisibility: Dispatch<SetStateAction<boolean>> = useCallback((value) => {

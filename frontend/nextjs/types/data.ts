@@ -29,7 +29,13 @@ export interface ChatData extends BaseData {
   metadata?: any; // For storing search results and other contextual information
 }
 
-export type Data = BasicData | LanggraphButtonData | DifferencesData | QuestionData | ChatData;
+export interface ErrorData extends BaseData {
+  type: 'error';
+  content: string;
+  output: string;
+}
+
+export type Data = BasicData | LanggraphButtonData | DifferencesData | QuestionData | ChatData | ErrorData;
 
 export interface MCPConfig {
   name: string;
@@ -68,4 +74,5 @@ export interface ResearchHistoryItem {
   timestamp: number;
   orderedData: Data[];
   chatMessages?: ChatMessage[];
+  report_type?: string;
 } 

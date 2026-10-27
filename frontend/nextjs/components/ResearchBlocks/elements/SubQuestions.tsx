@@ -1,11 +1,11 @@
 import Image from "next/image";
 
 interface SubQuestionsProps {
-  metadata: string[];
+  metadata?: string[];
   handleClickSuggestion: (value: string) => void;
 }
 
-const SubQuestions: React.FC<SubQuestionsProps> = ({ metadata, handleClickSuggestion }) => {
+const SubQuestions: React.FC<SubQuestionsProps> = ({ metadata = [], handleClickSuggestion }) => {
   return (
     <div className="container flex w-full items-start gap-3 pt-5 pb-2">
       <div className="flex w-fit items-center gap-4">

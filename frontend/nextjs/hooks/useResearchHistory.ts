@@ -2,6 +2,15 @@ import { useState, useEffect, useRef } from 'react';
 import { toast } from 'react-hot-toast';
 import { v4 as uuidv4 } from 'uuid';
 import { ResearchHistoryItem, Data, ChatMessage } from '../types/data';
+import { buildBackendUrl, resolveBackendHost } from '../helpers/backendUrl';
+
+const backendUrl = (path: string): string => {
+  const resolution = resolveBackendHost();
+  if (resolution.error) {
+    throw new Error(resolution.error);
+  }
+  return buildBackendUrl(resolution.host, path);
+};
 
 export const useResearchHistory = () => {
   const [history, setHistory] = useState<ResearchHistoryItem[]>([]);
@@ -32,7 +41,7 @@ export const useResearchHistory = () => {
           const localIds = localHistory.map((item: ResearchHistoryItem) => item.id).join(',');
           console.log(`Sending ${localHistory.length} local IDs to server for filtering`);
           
-          const response = await fetch(`/api/reports?report_ids=${localIds}`);
+          const response = await fetch(backendUrl(`/api/reports?report_ids=${encodeURIComponent(localIds)}`));
           if (response.ok) {
             const data = await response.json();
             
@@ -103,7 +112,7 @@ export const useResearchHistory = () => {
           
           console.log(`Uploading local report to server: ${report.id}`);
           
-          const response = await fetch('/api/reports', {
+          const response = await fetch(backendUrl('/api/reports'), {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -113,7 +122,8 @@ export const useResearchHistory = () => {
               question: report.question,
               answer: report.answer,
               orderedData: report.orderedData || [],
-              chatMessages: report.chatMessages || []
+              chatMessages: report.chatMessages || [],
+              ...(report.report_type ? { report_type: report.report_type } : {}),
             }),
           });
           
@@ -154,13 +164,12 @@ export const useResearchHistory = () => {
   }, []); // Empty dependency array - only run once on mount
   
   // Save new research
-  const saveResearch = async (question: string, answer: string, orderedData: Data[]) => {
+  const saveResearch = async (question: string, answer: string, orderedData: Data[], reportType?: string): Promise<{ id: string; storedOnServer: boolean }> => {
+    const id = uuidv4();
+
     try {
-      // Generate a unique ID
-      const id = uuidv4();
-      
       // Save to backend
-      const response = await fetch('/api/reports', {
+      const response = await fetch(backendUrl('/api/reports'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -170,13 +179,14 @@ export const useResearchHistory = () => {
           question,
           answer,
           orderedData,
-          chatMessages: []
+          chatMessages: [],
+          ...(reportType ? { report_type: reportType } : {}),
         }),
       });
       
       if (response.ok) {
         const data = await response.json();
-        const newId = data.id;
+        const newId = typeof data.id === 'string' && data.id ? data.id : id;
         
         // Update local state
         const newResearch = {
@@ -186,6 +196,7 @@ export const useResearchHistory = () => {
           orderedData,
           chatMessages: [],
           timestamp: Date.now(),
+          ...(reportType ? { report_type: reportType } : {}),
         };
         
         setHistory(prev => [newResearch, ...prev]);
@@ -198,22 +209,23 @@ export const useResearchHistory = () => {
           JSON.stringify([newResearch, ...parsedHistory])
         );
         
-        return newId;
+        return { id: newId, storedOnServer: true };
       } else {
         throw new Error(`API error: ${response.status}`);
       }
     } catch (error) {
       console.error('Error saving research:', error);
-      toast.error('Failed to save research to server. Saved locally only.');
+      toast.error('保存到服务器失败，报告仅保存在本机。');
       
-      // Fallback: save to localStorage only
+      // Fallback: keep the same id so local and attempted server identity match.
       const newResearch = {
-        id: uuidv4(),
+        id,
         question,
         answer,
         orderedData,
         chatMessages: [],
         timestamp: Date.now(),
+        ...(reportType ? { report_type: reportType } : {}),
       };
       
       // Update local state
@@ -227,7 +239,7 @@ export const useResearchHistory = () => {
         JSON.stringify([newResearch, ...parsedHistory])
       );
       
-      return newResearch.id;
+      return { id, storedOnServer: false };
     }
   };
   
@@ -235,7 +247,7 @@ export const useResearchHistory = () => {
   const updateResearch = async (id: string, answer: string, orderedData: Data[]) => {
     try {
       // Update in backend
-      const response = await fetch(`/api/reports/${id}`, {
+      const response = await fetch(backendUrl(`/api/reports/${id}`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -295,7 +307,7 @@ export const useResearchHistory = () => {
   // Get research by ID
   const getResearchById = async (id: string) => {
     try {
-      const response = await fetch(`/api/reports/${id}`);
+      const response = await fetch(backendUrl(`/api/reports/${id}`));
       if (response.ok) {
         const data = await response.json();
         return data.report;
@@ -326,7 +338,7 @@ export const useResearchHistory = () => {
   // Delete research
   const deleteResearch = async (id: string) => {
     try {
-      const response = await fetch(`/api/reports/${id}`, {
+      const response = await fetch(backendUrl(`/api/reports/${id}`), {
         method: 'DELETE',
       });
       
@@ -367,7 +379,7 @@ export const useResearchHistory = () => {
   // Add chat message
   const addChatMessage = async (id: string, message: ChatMessage) => {
     try {
-      const response = await fetch(`/api/reports/${id}/chat`, {
+      const response = await fetch(backendUrl(`/api/reports/${id}/chat`), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

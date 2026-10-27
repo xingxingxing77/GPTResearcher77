@@ -4,20 +4,28 @@ import React, { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useResearchHistoryContext } from "@/hooks/ResearchHistoryContext";
 import { preprocessOrderedData } from "@/utils/dataProcessing";
+import { buildBackendUrl, resolveBackendHost } from "@/helpers/backendUrl";
+import { DEFAULT_CHAT_BOX_SETTINGS, normalizeChatBoxSettings } from "@/config/researchOptions";
 import { ChatBoxSettings, Data, ChatData, ChatMessage, QuestionData } from "@/types/data";
 import { toast } from "react-hot-toast";
-import { getAppropriateLayout } from "@/utils/getLayout";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
-import ResearchPageLayout from "@/components/layouts/ResearchPageLayout";
-import CopilotLayout from "@/components/layouts/CopilotLayout";
-import ResearchContent from "@/components/research/ResearchContent";
-import CopilotResearchContent from "@/components/research/CopilotResearchContent";
 import NotFoundContent from "@/components/research/NotFoundContent";
 import LoadingDots from "@/components/LoadingDots";
-import ResearchSidebar from "@/components/ResearchSidebar";
+import DesktopShell from "@/components/desktop/DesktopShell";
+import DesktopReport from "@/components/desktop/DesktopReport";
 
 // Import mobile components
-import MobileResearchContent from "@/components/mobile/MobileResearchContent";
+import MobileShell from "@/components/mobile/MobileShell";
+import MobileReport from "@/components/mobile/MobileReport";
+
+const resolveApiUrl = (path: string): string => {
+  const resolution = resolveBackendHost();
+  if (resolution.error) {
+    throw new Error(resolution.error);
+  }
+  return buildBackendUrl(resolution.host, path);
+};
 
 export default function ResearchPage({ params }: { params: { id: string } }) {
   const router = useRouter();
@@ -25,6 +33,9 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
   const [loading, setLoading] = useState(true);
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
+  const [reportType, setReportType] = useState("");
+  const [serverChatMessages, setServerChatMessages] = useState<ChatMessage[]>([]);
+  const [storedOnServer, setStoredOnServer] = useState(false);
   const [chatPromptValue, setChatPromptValue] = useState("");
   const [orderedData, setOrderedData] = useState<Data[]>([]);
   const [allLogs, setAllLogs] = useState<any[]>([]);
@@ -32,38 +43,24 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
   const [currentResearchId, setCurrentResearchId] = useState<string | null>(null);
   const [isProcessingChat, setIsProcessingChat] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [chatBoxSettings, setChatBoxSettings] = useState<ChatBoxSettings>(() => {
-    // Default settings
-    const defaultSettings = {
-      report_source: "web",
-      report_type: "research_report",
-      tone: "Objective",
-      domains: [],
-      defaultReportType: "research_report",
-      layoutType: 'copilot',
-      mcp_enabled: false,
-      mcp_configs: [],
-      mcp_strategy: "fast",
-    };
+  const isMobile = useIsMobile();
+  const [chatBoxSettings, setChatBoxSettings] = useState<ChatBoxSettings>(DEFAULT_CHAT_BOX_SETTINGS);
+  const settingsLoadedRef = useRef(false);
+  const skipNextSettingsSaveRef = useRef(false);
 
-    // Try to load all settings from localStorage
-    if (typeof window !== 'undefined') {
-      const savedSettings = localStorage.getItem('chatBoxSettings');
-      if (savedSettings) {
-        try {
-          const parsedSettings = JSON.parse(savedSettings);
-          return {
-            ...defaultSettings,
-            ...parsedSettings, // Override defaults with saved settings
-          };
-        } catch (e) {
-          console.error('Error parsing saved settings:', e);
-        }
+  useEffect(() => {
+    const savedSettings = localStorage.getItem('chatBoxSettings');
+    if (savedSettings) {
+      try {
+        setChatBoxSettings(normalizeChatBoxSettings(JSON.parse(savedSettings)));
+        skipNextSettingsSaveRef.current = true;
+      } catch (error) {
+        console.error('Error parsing saved settings:', error);
+        toast.error('本地研究设置已损坏，已改用默认设置；历史记录未受影响。');
       }
     }
-    return defaultSettings;
-  });
+    settingsLoadedRef.current = true;
+  }, []);
   const [notFound, setNotFound] = useState(false);
   const [fetchAttempted, setFetchAttempted] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -91,8 +88,13 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
     setSidebarOpen(false);
   };
 
-  // Save chatBoxSettings to localStorage when they change
+  // Save chatBoxSettings to localStorage after the initial load
   useEffect(() => {
+    if (!settingsLoadedRef.current) return;
+    if (skipNextSettingsSaveRef.current) {
+      skipNextSettingsSaveRef.current = false;
+      return;
+    }
     localStorage.setItem('chatBoxSettings', JSON.stringify(chatBoxSettings));
   }, [chatBoxSettings]);
 
@@ -135,7 +137,7 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
       let foundInBackend = false;
       try {
         console.log(`Checking backend for research ${id}...`);
-        const response = await fetch(`/api/reports/${id}`);
+        const response = await fetch(resolveApiUrl(`/api/reports/${id}`));
         
         if (response.ok) {
           console.log(`Found research ${id} in backend!`);
@@ -152,8 +154,19 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
             // Use the backend data, ensuring orderedData and chatMessages are arrays
             setQuestion(data.report.question);
             setAnswer(data.report.answer || '');
+            setReportType(typeof data.report.report_type === 'string' ? data.report.report_type : '');
             setOrderedData(Array.isArray(data.report.orderedData) ? data.report.orderedData : []);
+            setStoredOnServer(true);
             setCurrentResearchId(id);
+            try {
+              const chatResponse = await fetch(resolveApiUrl(`/api/reports/${id}/chat`));
+              if (chatResponse.ok) {
+                const chatData = await chatResponse.json();
+                setServerChatMessages(Array.isArray(chatData.chatMessages) ? chatData.chatMessages : []);
+              }
+            } catch (chatError) {
+              console.warn('Failed to load chat messages:', chatError);
+            }
             setLoading(false);
           }
         } else if (response.status === 500) {
@@ -173,7 +186,10 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
           if (localItem) {
             setQuestion(localItem.question);
             setAnswer(localItem.answer || '');
+            setReportType(typeof localItem.report_type === 'string' ? localItem.report_type : '');
             setOrderedData(Array.isArray(localItem.orderedData) ? localItem.orderedData : []);
+            setServerChatMessages(Array.isArray(localItem.chatMessages) ? localItem.chatMessages : []);
+            setStoredOnServer(false);
             setCurrentResearchId(id);
             setLoading(false);
             return;
@@ -201,7 +217,10 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
         if (localItem) {
           setQuestion(localItem.question);
           setAnswer(localItem.answer || '');
+          setReportType(typeof localItem.report_type === 'string' ? localItem.report_type : '');
           setOrderedData(Array.isArray(localItem.orderedData) ? localItem.orderedData : []);
+          setServerChatMessages(Array.isArray(localItem.chatMessages) ? localItem.chatMessages : []);
+          setStoredOnServer(false);
           setCurrentResearchId(id);
           setLoading(false);
           return;
@@ -219,9 +238,10 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
             answer: localItem.answer || '',
             orderedData: Array.isArray(localItem.orderedData) ? JSON.parse(JSON.stringify(localItem.orderedData)) : [],
             chatMessages: Array.isArray(localItem.chatMessages) ? JSON.parse(JSON.stringify(localItem.chatMessages)) : [],
+            ...(localItem.report_type ? { report_type: localItem.report_type } : {}),
           };
           
-          const saveResponse = await fetch('/api/reports', {
+          const saveResponse = await fetch(resolveApiUrl('/api/reports'), {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -238,7 +258,10 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
           // Use the localStorage data
           setQuestion(localItem.question);
           setAnswer(localItem.answer || '');
+          setReportType(typeof localItem.report_type === 'string' ? localItem.report_type : '');
           setOrderedData(Array.isArray(localItem.orderedData) ? localItem.orderedData : []);
+          setServerChatMessages(Array.isArray(localItem.chatMessages) ? localItem.chatMessages : []);
+          setStoredOnServer(saveResponse.ok);
           setCurrentResearchId(id);
           setLoading(false);
         } catch (error) {
@@ -247,7 +270,10 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
           // Still use the localStorage data even if save fails
           setQuestion(localItem.question);
           setAnswer(localItem.answer || '');
+          setReportType(typeof localItem.report_type === 'string' ? localItem.report_type : '');
           setOrderedData(Array.isArray(localItem.orderedData) ? localItem.orderedData : []);
+          setServerChatMessages(Array.isArray(localItem.chatMessages) ? localItem.chatMessages : []);
+          setStoredOnServer(false);
           setCurrentResearchId(id);
           setLoading(false);
         }
@@ -307,24 +333,8 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
     }
   }, [orderedData, isProcessingChat]);
 
-  // Check if on mobile
-  useEffect(() => {
-    const checkIfMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    // Initial check
-    checkIfMobile();
-    
-    // Add event listener for window resize
-    window.addEventListener('resize', checkIfMobile);
-    
-    // Cleanup
-    return () => window.removeEventListener('resize', checkIfMobile);
-  }, []);
-
   const handleChat = async (message: string) => {
-    if (!currentResearchId || !answer) return;
+    if (isProcessingChat || !currentResearchId || !answer) return;
     
     setIsProcessingChat(true);
     setChatPromptValue("");
@@ -343,13 +353,16 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
     setOrderedData(prevOrder => [...prevOrder, questionData]);
     
     // Then add to history asynchronously
-    addChatMessage(currentResearchId, userMessage).catch(error => {
+    try {
+      await addChatMessage(currentResearchId, userMessage);
+    } catch (error) {
       console.error('Error adding chat message to history:', error);
-    });
+    }
+    setServerChatMessages(prev => [...prev, userMessage]);
     
     try {
       // Get all chat messages for this research
-      const chatMessages = getChatMessages(currentResearchId);
+      const chatMessages = serverChatMessages.length > 0 ? serverChatMessages : getChatMessages(currentResearchId);
       
       // Format messages to ensure they only contain role and content properties
       const formattedMessages = [...chatMessages, userMessage].map(msg => ({
@@ -358,7 +371,7 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
       }));
       
       // Call the chat API
-      const response = await fetch(`/api/chat`, {
+      const response = await fetch(resolveApiUrl('/api/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -367,17 +380,19 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
         }),
       });
       
-      if (!response.ok) {
-        throw new Error(`Failed to get chat response: ${response.status}`);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.error) {
+        throw new Error(data.error || `Failed to get chat response: ${response.status}`);
       }
-      
-      const data = await response.json();
       
       if (data.response) {
         // Add AI response to chat history asynchronously
-        addChatMessage(currentResearchId, data.response).catch(error => {
+        try {
+          await addChatMessage(currentResearchId, data.response);
+        } catch (error) {
           console.error('Error adding AI response to history:', error);
-        });
+        }
+        setServerChatMessages(prev => [...prev, data.response]);
         
         // Add response to the UI with any metadata
         const chatData: ChatData = { 
@@ -403,12 +418,18 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
       }
     } catch (error) {
       console.error('Error during chat:', error);
+      toast.error(error instanceof Error ? error.message : '追问失败，请重试');
       
       // Add error message
       const errorChatData: ChatData = { 
         type: 'chat', 
         content: 'Sorry, there was an error processing your request. Please try again.' 
       };
+      setServerChatMessages(prev => [...prev, {
+        role: 'assistant',
+        content: '追问失败，请检查服务配置后重试。报告内容未受影响。',
+        timestamp: Date.now(),
+      }]);
       setOrderedData(prevOrder => [...prevOrder, errorChatData]);
     } finally {
       setIsProcessingChat(false);
@@ -452,7 +473,7 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
     
     if (loading) {
       return (
-        <div className="min-h-[100vh] flex items-center justify-center">
+        <div className="min-h-[100dvh] flex items-center justify-center">
           <LoadingDots />
         </div>
       );
@@ -462,133 +483,109 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
     const chatMessages = currentResearchId ? getChatMessages(currentResearchId) : [];
     
     return (
-      <MobileResearchContent
-        orderedData={orderedData}
+      <MobileReport
+        question={question}
         answer={answer}
+        orderedData={orderedData}
+        allLogs={allLogs}
+        chatMessages={chatMessages}
         loading={false}
-        isStopped={isStopped}
-        chatPromptValue={chatPromptValue}
-        setChatPromptValue={setChatPromptValue}
-        handleChat={handleChat}
         isProcessingChat={isProcessingChat}
-        onNewResearch={handleNewResearch}
-        currentResearchId={currentResearchId || undefined}
-        onShareClick={handleCopyUrl}
+        handleChat={handleChat}
       />
     );
   };
 
-  // Loading state
-  if (loading && !isMobile) {
-    return getAppropriateLayout({
-      loading,
-      isStopped,
-      showResult: true,
-      onNewResearch: handleNewResearch,
-      chatBoxSettings,
-      setChatBoxSettings,
-      toastOptions,
-      children: (
-        <div className="min-h-[100vh] pt-[120px] flex items-center justify-center">
-          <LoadingDots />
-        </div>
-      )
-    });
-  }
-
-  // Not found state for desktop
-  if (notFound && !isMobile) {
-    return getAppropriateLayout({
-      loading: false,
-      isStopped: false,
-      showResult: false,
-      onNewResearch: handleNewResearch,
-      chatBoxSettings,
-      setChatBoxSettings,
-      toastOptions,
-      children: <NotFoundContent onNewResearch={handleNewResearch} />
-    });
-  }
-
   // Mobile layout
   if (isMobile) {
-    return getAppropriateLayout({
-      loading,
-      isStopped,
-      showResult: true,
-      onNewResearch: handleNewResearch,
-      chatBoxSettings,
-      setChatBoxSettings,
-      toastOptions,
-      toggleSidebar,
-      isProcessingChat,
-      children: renderMobileContent()
-    });
+    return (
+      <MobileShell
+        history={history}
+        active="report"
+        breadcrumb="报告阅读"
+        title={question || "研究报告"}
+        onNewResearch={handleNewResearch}
+        onGoHome={() => router.push("/")}
+        onSelectResearch={handleSelectResearch}
+        onDeleteResearch={deleteResearch}
+        chatBoxSettings={chatBoxSettings}
+        setChatBoxSettings={setChatBoxSettings}
+        actions={
+          <button className="wm-chip" type="button" onClick={handleCopyUrl}>
+            分享
+          </button>
+        }
+        scroll={false}
+      >
+        {renderMobileContent()}
+      </MobileShell>
+    );
   }
 
-  // Normal state - research found on desktop
-  return getAppropriateLayout({
-    loading: false,
-    isStopped,
-    showResult: true,
+  const shellCommon = {
+    history,
+    active: "report" as const,
+    breadcrumb: "报告阅读",
     onNewResearch: handleNewResearch,
+    onGoHome: () => router.push("/"),
+    onSelectResearch: handleSelectResearch,
+    onOpenHistory: () => router.push("/"),
     chatBoxSettings,
     setChatBoxSettings,
-    toastOptions,
-    children: (
-      <div className="relative">
-        <ResearchSidebar
-          history={history}
-          onSelectResearch={handleSelectResearch}
-          onNewResearch={handleNewResearch}
-          onDeleteResearch={deleteResearch}
-          isOpen={sidebarOpen}
-          toggleSidebar={toggleSidebar}
-        />
-        
-        {chatBoxSettings.layoutType === 'copilot' ? (
-          <CopilotResearchContent
-            orderedData={orderedData}
-            answer={answer}
-            allLogs={allLogs}
-            chatBoxSettings={chatBoxSettings}
-            loading={false}
-            isStopped={isStopped}
-            promptValue=""
-            chatPromptValue={chatPromptValue}
-            setPromptValue={() => {}}
-            setChatPromptValue={setChatPromptValue}
-            handleDisplayResult={() => {}}
-            handleChat={handleChat}
-            handleClickSuggestion={() => {}}
-            currentResearchId={currentResearchId || undefined}
-            onShareClick={handleCopyUrl}
-            isProcessingChat={isProcessingChat}
-            onNewResearch={handleNewResearch}
-          />
-        ) : (
-          <ResearchContent
-            showResult={true}
-            orderedData={orderedData}
-            answer={answer}
-            allLogs={allLogs}
-            chatBoxSettings={chatBoxSettings}
-            loading={false}
-            isInChatMode={true}
-            isStopped={isStopped}
-            promptValue=""
-            chatPromptValue={chatPromptValue}
-            setPromptValue={() => {}}
-            setChatPromptValue={setChatPromptValue}
-            handleDisplayResult={() => {}}
-            handleChat={handleChat}
-            handleClickSuggestion={() => {}}
-            currentResearchId={currentResearchId || undefined}
-            onShareClick={handleCopyUrl}
-            isProcessingChat={isProcessingChat}
-          />
-        )}
-      </div>
+  };
+
+  const desktopActions = currentResearchId ? (
+    storedOnServer ? (
+      <button className="wd-pill" type="button" onClick={handleCopyUrl}>
+        分享
+      </button>
+    ) : (
+      <span className="wd-pill" aria-disabled="true" title="服务器保存失败，报告仅保存在本机">
+        仅保存在本机
+      </span>
     )
-  });
+  ) : null;
+
+  if (loading) {
+    return (
+      <DesktopShell {...shellCommon} variant="report" actions={desktopActions}>
+        <div className="wd-loading-block">正在读取报告…</div>
+      </DesktopShell>
+    );
+  }
+
+  if (notFound) {
+    return (
+      <DesktopShell {...shellCommon} variant="report">
+        <div className="wd-empty">
+          找不到这份报告。它可能已被删除，或仍只保存在另一台设备的本地历史中。
+        </div>
+      </DesktopShell>
+    );
+  }
+
+  const chatMessages = serverChatMessages.length > 0
+    ? serverChatMessages
+    : currentResearchId
+      ? getChatMessages(currentResearchId)
+      : [];
+
+  return (
+    <DesktopShell {...shellCommon} variant="report" actions={desktopActions}>
+      <DesktopReport
+        question={question}
+        answer={answer}
+        orderedData={orderedData}
+        allLogs={allLogs}
+        chatMessages={chatMessages}
+        chatBoxSettings={chatBoxSettings}
+        loading={false}
+        status="idle"
+        reportType={reportType}
+        isProcessingChat={isProcessingChat}
+        onBack={handleNewResearch}
+        handleChat={handleChat}
+      />
+    </DesktopShell>
+  );
 } 

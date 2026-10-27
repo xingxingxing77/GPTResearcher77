@@ -6,6 +6,8 @@ import LayoutSelector from "../Settings/LayoutSelector";
 import DomainFilter from "./DomainFilter";
 import { useAnalytics } from "../../hooks/useAnalytics";
 import { ChatBoxSettings, Domain, MCPConfig } from '@/types/data';
+import OptionSelect from '@/components/common/OptionSelect';
+import { REPORT_SOURCE_OPTIONS, REPORT_TYPE_OPTIONS } from '@/config/researchOptions';
 
 interface ResearchFormProps {
   chatBoxSettings: ChatBoxSettings;
@@ -33,7 +35,14 @@ export default function ResearchForm({
   const [domains, setDomains] = useState<Domain[]>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('domainFilters');
-      return saved ? JSON.parse(saved) : [];
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          localStorage.removeItem('domainFilters');
+        }
+      }
     }
     return [];
   });
@@ -58,28 +67,8 @@ export default function ResearchForm({
     setDomains(domains.filter(domain => domain.value !== domainToRemove));
   };
 
-  const onFormChange = (e: { target: { name: any; value: any } }) => {
-    const { name, value } = e.target;
-    setChatBoxSettings((prevSettings: any) => ({
-      ...prevSettings,
-      [name]: value,
-    }));
-  };
-
-  const onToneChange = (e: { target: { value: any } }) => {
-    const { value } = e.target;
-    setChatBoxSettings((prevSettings: any) => ({
-      ...prevSettings,
-      tone: value,
-    }));
-  };
-
-  const onLayoutChange = (e: { target: { value: any } }) => {
-    const { value } = e.target;
-    setChatBoxSettings((prevSettings: any) => ({
-      ...prevSettings,
-      layoutType: value,
-    }));
+  const updateSettings = (patch: Partial<ChatBoxSettings>) => {
+    setChatBoxSettings((prevSettings) => ({ ...prevSettings, ...patch }));
   };
 
   const onMCPChange = (enabled: boolean, configs: MCPConfig[]) => {
@@ -112,39 +101,28 @@ export default function ResearchForm({
         <label htmlFor="report_type" className="agent_question">
           Report Type{" "}
         </label>
-        <select
-          name="report_type"
+        <OptionSelect
+          label="Report Type"
           value={report_type}
-          onChange={onFormChange}
-          className="form-control-static"
-          required
-        >
-          <option value="research_report">
-            Summary - Short and fast (~2 min)
-          </option>
-          <option value="deep">Deep Research Report</option>
-          <option value="multi_agents">Multi Agents Report</option>
-          <option value="detailed_report">
-            Detailed - In depth and longer (~5 min)
-          </option>
-        </select>
+          options={REPORT_TYPE_OPTIONS}
+          onChange={(value) => updateSettings({ report_type: value })}
+          className="wd-select--block"
+          withDescription
+        />
       </div>
 
       <div className="form-group">
         <label htmlFor="report_source" className="agent_question">
           Report Source{" "}
         </label>
-        <select
-          name="report_source"
+        <OptionSelect
+          label="Report Source"
           value={report_source}
-          onChange={onFormChange}
-          className="form-control-static"
-          required
-        >
-          <option value="web">The Internet</option>
-          <option value="local">My Documents</option>
-          <option value="hybrid">Hybrid</option>
-        </select>
+          options={REPORT_SOURCE_OPTIONS}
+          onChange={(value) => updateSettings({ report_source: value })}
+          className="wd-select--block"
+          withDescription
+        />
       </div>
 
       
@@ -153,7 +131,7 @@ export default function ResearchForm({
         <FileUpload />
       ) : null}
       
-      <ToneSelector tone={tone} onToneChange={onToneChange} />
+      <ToneSelector tone={tone} onToneChange={(value) => updateSettings({ tone: value })} />
 
       <MCPSelector 
         mcpEnabled={chatBoxSettings.mcp_enabled || false}
@@ -161,7 +139,10 @@ export default function ResearchForm({
         onMCPChange={onMCPChange}
       />
       
-      <LayoutSelector layoutType={layoutType || 'copilot'} onLayoutChange={onLayoutChange} />
+      <LayoutSelector
+        layoutType={layoutType || 'copilot'}
+        onLayoutChange={(value) => updateSettings({ layoutType: value })}
+      />
 
       {/** TODO: move the below to its own component */}
       {(chatBoxSettings.report_source === "web" || chatBoxSettings.report_source === "hybrid") && (

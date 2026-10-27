@@ -3,27 +3,25 @@
 import { useRef, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useWebSocket } from '@/hooks/useWebSocket';
+import type { ResearchSnapshot } from '@/hooks/useWebSocket';
 import { useResearchHistoryContext } from '@/hooks/ResearchHistoryContext';
-import { useScrollHandler } from '@/hooks/useScrollHandler';
 import { startLanggraphResearch } from '../components/Langgraph/Langgraph';
+import { buildBackendUrl, resolveBackendHost } from '../helpers/backendUrl';
 import findDifferences from '../helpers/findDifferences';
 import { Data, ChatBoxSettings, QuestionData, ChatMessage, ChatData } from '../types/data';
 import { preprocessOrderedData } from '../utils/dataProcessing';
 import { toast } from "react-hot-toast";
-import { v4 as uuidv4 } from 'uuid';
+import { DEFAULT_CHAT_BOX_SETTINGS, normalizeChatBoxSettings } from "@/config/researchOptions";
 
-import Hero from "@/components/Hero";
-import ResearchPageLayout from "@/components/layouts/ResearchPageLayout";
-import CopilotLayout from "@/components/layouts/CopilotLayout";
-import ResearchContent from "@/components/research/ResearchContent";
-import CopilotResearchContent from "@/components/research/CopilotResearchContent";
-import HumanFeedback from "@/components/HumanFeedback";
-import ResearchSidebar from "@/components/ResearchSidebar";
-import { getAppropriateLayout } from "@/utils/getLayout";
+import { useIsMobile } from "@/hooks/useIsMobile";
+import DesktopShell from "@/components/desktop/DesktopShell";
+import DesktopHome, { DesktopRecent } from "@/components/desktop/DesktopHome";
+import DesktopReport from "@/components/desktop/DesktopReport";
 
 // Import the mobile components
-import MobileHomeScreen from "@/components/mobile/MobileHomeScreen";
-import MobileResearchContent from "@/components/mobile/MobileResearchContent";
+import MobileShell from "@/components/mobile/MobileShell";
+import MobileHome from "@/components/mobile/MobileHome";
+import MobileReport from "@/components/mobile/MobileReport";
 
 export default function Home() {
   const router = useRouter();
@@ -33,67 +31,36 @@ export default function Home() {
   const [answer, setAnswer] = useState("");
   const [loading, setLoading] = useState(false);
   const [isInChatMode, setIsInChatMode] = useState(false);
-  const [chatBoxSettings, setChatBoxSettings] = useState<ChatBoxSettings>(() => {
-    // Default settings
-    const defaultSettings = {
-      report_type: "research_report",
-      report_source: "web",
-      tone: "Objective",
-      domains: [],
-      defaultReportType: "research_report",
-      layoutType: 'copilot',
-      mcp_enabled: false,
-      mcp_configs: [],
-      mcp_strategy: "fast",
-    };
+  const [chatBoxSettings, setChatBoxSettings] = useState<ChatBoxSettings>(DEFAULT_CHAT_BOX_SETTINGS);
+  const settingsLoadedRef = useRef(false);
+  const skipNextSettingsSaveRef = useRef(false);
 
-    // Try to load all settings from localStorage
-    if (typeof window !== 'undefined') {
-      const savedSettings = localStorage.getItem('chatBoxSettings');
-      if (savedSettings) {
-        try {
-          const parsedSettings = JSON.parse(savedSettings);
-          return {
-            ...defaultSettings,
-            ...parsedSettings, // Override defaults with saved settings
-          };
-        } catch (e) {
-          console.error('Error parsing saved settings:', e);
-        }
+  useEffect(() => {
+    const savedSettings = localStorage.getItem('chatBoxSettings');
+    if (savedSettings) {
+      try {
+        setChatBoxSettings(normalizeChatBoxSettings(JSON.parse(savedSettings)));
+        skipNextSettingsSaveRef.current = true;
+      } catch (error) {
+        console.error('Error parsing saved settings:', error);
+        toast.error('本地研究设置已损坏，已改用默认设置；历史记录未受影响。');
       }
     }
-    return defaultSettings;
-  });
+    settingsLoadedRef.current = true;
+  }, []);
   const [question, setQuestion] = useState("");
   const [orderedData, setOrderedData] = useState<Data[]>([]);
-  const [showHumanFeedback, setShowHumanFeedback] = useState(false);
-  const [questionForHuman, setQuestionForHuman] = useState<true | false>(false);
+  const [, setShowHumanFeedback] = useState(false);
+  const [, setQuestionForHuman] = useState<true | false>(false);
   const [allLogs, setAllLogs] = useState<any[]>([]);
   const [isStopped, setIsStopped] = useState(false);
   const mainContentRef = useRef<HTMLDivElement>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [currentResearchId, setCurrentResearchId] = useState<string | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const [currentReportType, setCurrentReportType] = useState("");
+  const [currentResearchStored, setCurrentResearchStored] = useState(false);
   const [isProcessingChat, setIsProcessingChat] = useState(false);
-
-  // Use our custom scroll handler
-  const { showScrollButton, scrollToBottom } = useScrollHandler(mainContentRef);
-
-  // Check if we're on mobile
-  useEffect(() => {
-    const checkIfMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    // Initial check
-    checkIfMobile();
-    
-    // Add event listener for window resize
-    window.addEventListener('resize', checkIfMobile);
-    
-    // Cleanup
-    return () => window.removeEventListener('resize', checkIfMobile);
-  }, []);
+  const isMobile = useIsMobile();
 
   const { 
     history, 
@@ -105,39 +72,81 @@ export default function Home() {
     getChatMessages
   } = useResearchHistoryContext();
 
-  // Only initialize the WebSocket hook reference, don't connect automatically
-  const websocketRef = useRef(useWebSocket(
+  const startingRef = useRef(false);
+  const completedRunIdsRef = useRef<Set<string | number>>(new Set());
+  const langgraphStopRef = useRef(false);
+  const chatAbortRef = useRef<AbortController | null>(null);
+
+  const handleResearchComplete = async (snapshot: ResearchSnapshot) => {
+    startingRef.current = false;
+    if (completedRunIdsRef.current.has(snapshot.runId)) {
+      return;
+    }
+    completedRunIdsRef.current.add(snapshot.runId);
+
+    if (!snapshot.answer.trim()) {
+      toast.error('研究已结束，但没有收到报告正文');
+      return;
+    }
+
+    try {
+      const saved = await saveResearch(snapshot.question, snapshot.answer, snapshot.orderedData, snapshot.reportType);
+      setCurrentResearchId(saved.id);
+      setCurrentResearchStored(saved.storedOnServer);
+      setCurrentReportType(snapshot.reportType || "");
+      setIsInChatMode(true);
+    } catch (error) {
+      console.error('Error saving completed research:', error);
+      toast.error('报告保存失败，当前内容仍保留在页面中');
+    }
+  };
+
+  const handleResearchError = (message: string) => {
+    startingRef.current = false;
+    toast.error(message);
+  };
+
+  const handleResearchWarning = (message: string) => {
+    toast(message);
+  };
+
+  const {
+    initializeWebSocket,
+    stopResearch,
+    status: researchStatus,
+  } = useWebSocket(
     setOrderedData,
     setAnswer,
     setLoading,
     setShowHumanFeedback,
-    setQuestionForHuman
-  ));
-  
-  // Use the reference to access websocket functions
-  const { socket, initializeWebSocket } = websocketRef.current;
-
-  const handleFeedbackSubmit = (feedback: string | null) => {
-    if (socket) {
-      socket.send(JSON.stringify({ type: 'human_feedback', content: feedback }));
+    setQuestionForHuman,
+    {
+      onComplete: handleResearchComplete,
+      onError: handleResearchError,
+      onWarning: handleResearchWarning,
     }
-    setShowHumanFeedback(false);
-  };
+  );
+
+  useEffect(() => {
+    if (
+      researchStatus === 'completed' ||
+      researchStatus === 'failed' ||
+      researchStatus === 'disconnected' ||
+      researchStatus === 'stopped'
+    ) {
+      startingRef.current = false;
+    }
+  }, [researchStatus]);
 
   const handleChat = async (message: string) => {
-    if (!currentResearchId && !answer) {
-      // On mobile, if there's no research yet, treat this as a new research request
-      if (isMobile) {
-        // Show immediate feedback for better UX
-        setShowResult(true);
-        setPromptValue(message); // Keep the message visible
-        
-        // Start the research with the chat message
-        handleDisplayResult(message);
-        return;
-      }
+    if (isProcessingChat) return;
+    const resolution = resolveBackendHost();
+    if (resolution.error) {
+      toast.error(resolution.error);
+      return;
     }
-    
+    const chatUrl = buildBackendUrl(resolution.host, '/api/chat');
+
     setShowResult(true);
     setIsProcessingChat(true);
     setChatPromptValue("");
@@ -153,93 +162,16 @@ export default function Home() {
     const questionData: QuestionData = { type: 'question', content: message };
     setOrderedData(prevOrder => [...prevOrder, questionData]);
     
-    // Add user message to history asynchronously
+    // Store the user message before inference so message order is deterministic.
     if (currentResearchId) {
-      addChatMessage(currentResearchId, userMessage).catch(error => {
-        console.error('Error adding chat message to history:', error);
-      });
-    }
-    
-    // Mobile implementation - simplified for chat only
-    if (isMobile) {
       try {
-        // Direct API call instead of websockets
-        const response = await fetch('/api/chat', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            messages: [{ role: 'user', content: message }],
-            report: answer || '',
-          }),
-        });
-        
-        if (!response.ok) {
-          throw new Error(`API error: ${response.status}`);
-        }
-        
-        const data = await response.json();
-        
-        if (data.response && data.response.content) {
-          // Add AI response to chat history asynchronously
-          if (currentResearchId) {
-            addChatMessage(currentResearchId, data.response).catch(error => {
-              console.error('Error adding AI response to history:', error);
-            });
-            
-            // Also update the research with the new messages
-            const chatData: ChatData = { 
-              type: 'chat', 
-              content: data.response.content,
-              metadata: data.response.metadata 
-            };
-            
-            setOrderedData(prevOrder => [...prevOrder, chatData]);
-            
-            // Get current ordered data and add new messages
-            const updatedOrderedData = [...orderedData, questionData, chatData];
-            
-            // Update research in history
-            updateResearch(
-              currentResearchId, 
-              answer, 
-              updatedOrderedData
-            ).catch(error => {
-              console.error('Error updating research:', error);
-            });
-          } else {
-            // If no research ID, just update the UI
-            setOrderedData(prevOrder => [...prevOrder, { 
-              type: 'chat', 
-              content: data.response.content,
-              metadata: data.response.metadata
-            } as ChatData]);
-          }
-        } else {
-          // Show error message
-          setOrderedData(prevOrder => [...prevOrder, { 
-            type: 'chat', 
-            content: 'Sorry, something went wrong. Please try again.' 
-          } as ChatData]);
-        }
+        await addChatMessage(currentResearchId, userMessage);
       } catch (error) {
-        console.error('Error during chat:', error);
-        
-        // Add error message
-        setOrderedData(prevOrder => [...prevOrder, { 
-          type: 'chat', 
-          content: 'Sorry, there was an error processing your request. Please try again.' 
-        } as ChatData]);
-      } finally {
-        setIsProcessingChat(false);
+        console.error('Error adding chat message to history:', error);
       }
-      return;
     }
     
-    // Desktop implementation (unchanged)
     try {
-      // Fetch all chat messages for this research
       let chatMessages: { role: string; content: string }[] = [];
       
       if (currentResearchId) {
@@ -254,20 +186,23 @@ export default function Home() {
       }));
       
       // Call the chat API
-      const response = await fetch(`/api/chat`, {
+      // 停止时必须能真正中断在途追问，否则响应回来还会覆盖已停止的内容
+      const controller = new AbortController();
+      chatAbortRef.current = controller;
+      const response = await fetch(chatUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           report: answer || "",
           messages: formattedMessages
         }),
+        signal: controller.signal,
       });
       
-      if (!response.ok) {
-        throw new Error(`Failed to get chat response: ${response.status}`);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.error) {
+        throw new Error(data.error || `Failed to get chat response: ${response.status}`);
       }
-      
-      const data = await response.json();
       
       if (data.response) {
         // Check if response contains valid content
@@ -281,9 +216,11 @@ export default function Home() {
         } else {
           // Add AI response to chat history asynchronously
           if (currentResearchId) {
-            addChatMessage(currentResearchId, data.response).catch(error => {
+            try {
+              await addChatMessage(currentResearchId, data.response);
+            } catch (error) {
               console.error('Error adding AI response to history:', error);
-            });
+            }
           }
           
           // Add response to display in research results
@@ -308,7 +245,12 @@ export default function Home() {
         }]);
       }
     } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        // 用户主动停止，不算失败，也不往对话里塞错误气泡
+        return;
+      }
       console.error('Error during chat:', error);
+      toast.error(error instanceof Error ? error.message : '追问失败，请重试');
       
       // Add error message to display
       setOrderedData(prevOrder => [...prevOrder, { 
@@ -316,350 +258,164 @@ export default function Home() {
         content: 'Sorry, there was an error processing your request. Please try again.' 
       }]);
     } finally {
+      chatAbortRef.current = null;
       setLoading(false);
       setIsProcessingChat(false);
     }
   };
 
   const handleDisplayResult = async (newQuestion: string) => {
+    const questionText = newQuestion.trim();
+    if (!questionText || startingRef.current || loading) {
+      return;
+    }
+    startingRef.current = true;
+
+    let apiVariables: Record<string, unknown> = {};
+    try {
+      apiVariables = JSON.parse(localStorage.getItem('apiVariables') || '{}');
+    } catch (error) {
+      console.warn('Failed to parse apiVariables:', error);
+    }
+    const langgraphHostUrl = typeof apiVariables.LANGGRAPH_HOST_URL === 'string'
+      ? apiVariables.LANGGRAPH_HOST_URL
+      : '';
+    const willUseLanggraph = chatBoxSettings.report_type === 'multi_agents' && Boolean(langgraphHostUrl);
+
+    if (!willUseLanggraph) {
+      const resolution = resolveBackendHost();
+      if (resolution.error) {
+        startingRef.current = false;
+        toast.error(resolution.error);
+        return;
+      }
+
+      const source = chatBoxSettings.report_source;
+      if (source === 'local' || source === 'hybrid') {
+        try {
+          const response = await fetch(buildBackendUrl(resolution.host, '/files/'), { cache: 'no-store' });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(data.detail || data.message || `HTTP ${response.status}`);
+          }
+          const documents = Array.isArray(data.files) ? data.files : [];
+          if (documents.length === 0) {
+            startingRef.current = false;
+            toast.error(
+              source === 'local'
+                ? '文档库为空：请先上传至少一份文档，再开始本地研究。'
+                : '文档库为空：混合研究需要至少一份文档，请先上传。'
+            );
+            return;
+          }
+        } catch (error) {
+          startingRef.current = false;
+          toast.error(`无法读取文档库：${error instanceof Error ? error.message : '未知错误'}`);
+          return;
+        }
+      }
+    }
+
     // Exit chat mode when starting a new research
     setIsInChatMode(false);
     setShowResult(true);
     setLoading(true);
-    setQuestion(newQuestion);
+    setQuestion(questionText);
     setPromptValue("");
     setAnswer("");
     setCurrentResearchId(null); // Reset current research ID for new research
-    setOrderedData((prevOrder) => [...prevOrder, { type: 'question', content: newQuestion }]);
+    setCurrentResearchStored(false);
+    setCurrentReportType(chatBoxSettings.report_type);
+    setIsStopped(false);
+    setOrderedData([{ type: 'question', content: questionText } as QuestionData]);
 
-    // For mobile, use a simplified approach without websockets
-    if (isMobile) {
+    const settingsSnapshot: ChatBoxSettings = {
+      ...chatBoxSettings,
+      domains: [...(chatBoxSettings.domains || [])],
+    };
+
+    if (willUseLanggraph) {
+      langgraphStopRef.current = false;
+      const langgraphRunId = `langgraph-${Date.now()}`;
       try {
-        // Create a new unique ID for this research
-        const newResearchId = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
-        
-        // First save the initial question to history - with proper parameters
-        const initialOrderedData: Data[] = [{ type: 'question', content: newQuestion } as QuestionData];
-        await saveResearch(
-          newQuestion,  // question
-          '',           // empty answer initially
-          initialOrderedData  // ordered data
+        const { streamResponse, host, thread_id } = await startLanggraphResearch(
+          questionText,
+          chatBoxSettings.report_source,
+          langgraphHostUrl
         );
-        
-        // Make direct API call to get response
-        const response = await fetch('/api/chat', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            messages: [{ role: 'user', content: newQuestion }],
-            // No report since this is a new research
-          }),
-        });
-        
-        if (!response.ok) {
-          throw new Error(`API error: ${response.status}`);
+        const langsmithGuiLink = `https://smith.langchain.com/studio/thread/${thread_id}?baseUrl=${host}`;
+        const collectedData: Data[] = [
+          { type: 'question', content: questionText } as QuestionData,
+          { type: 'langgraphButton', link: langsmithGuiLink },
+        ];
+        setOrderedData([...collectedData]);
+
+        let previousChunk = null;
+        let finalReport = '';
+        for await (const chunk of streamResponse) {
+          if (langgraphStopRef.current) break;
+          if (chunk.data.report != null && chunk.data.report != "Full report content here") {
+            finalReport = chunk.data.report;
+            collectedData.push({ ...chunk.data, output: chunk.data.report, type: 'report' } as unknown as Data);
+            setOrderedData([...collectedData]);
+            setAnswer(finalReport);
+          } else if (previousChunk) {
+            const differences = findDifferences(previousChunk, chunk);
+            collectedData.push({
+              type: 'differences',
+              content: 'differences',
+              output: JSON.stringify(differences),
+            });
+            setOrderedData([...collectedData]);
+          }
+          previousChunk = chunk;
         }
-        
-        const data = await response.json();
-        
-        if (data.response && data.response.content) {
-          // Add the AI response to the ordered data
-          const chatData: ChatData = { 
-            type: 'chat', 
-            content: data.response.content,
-            metadata: data.response.metadata 
-          };
-          
-          // Set the answer
-          const chatAnswer = data.response.content;
-          setAnswer(chatAnswer);
-          setOrderedData(prevOrder => [...prevOrder, chatData]);
-          
-          // Update the research with the answer
-          const updatedOrderedData: Data[] = [
-            { type: 'question', content: newQuestion } as QuestionData,
-            chatData
-          ];
-          
-          // Save the completed research with proper parameters
-          await updateResearch(
-            newResearchId,    // id
-            chatAnswer,       // answer
-            updatedOrderedData // ordered data
-          );
-          
-          // Set current research ID so we can continue the conversation
-          setCurrentResearchId(newResearchId);
-        } else {
-          // Handle error
-          setOrderedData(prevOrder => [...prevOrder, { 
-            type: 'chat', 
-            content: 'Sorry, I couldn\'t generate a research response. Please try again.' 
-          } as ChatData]);
+
+        if (langgraphStopRef.current) {
+          setIsStopped(true);
+          return;
+        }
+
+        if (!finalReport.trim()) {
+          toast.error('LangGraph 研究结束，但没有返回报告正文');
+          return;
+        }
+
+        if (!completedRunIdsRef.current.has(langgraphRunId)) {
+          completedRunIdsRef.current.add(langgraphRunId);
+          const saved = await saveResearch(questionText, finalReport, collectedData, chatBoxSettings.report_type);
+          setCurrentResearchId(saved.id);
+          setCurrentResearchStored(saved.storedOnServer);
+          setCurrentReportType(chatBoxSettings.report_type);
+          setIsInChatMode(true);
         }
       } catch (error) {
-        console.error('Error in mobile research:', error);
-        // Show error message
-        setOrderedData(prevOrder => [...prevOrder, { 
-          type: 'chat', 
-          content: 'Sorry, there was an error processing your request. Please try again.' 
-        } as ChatData]);
+        console.error('Error in LangGraph research:', error);
+        toast.error(error instanceof Error ? error.message : 'LangGraph 研究失败');
       } finally {
         setLoading(false);
-      }
-      return;
-    }
-
-    const storedConfig = localStorage.getItem('apiVariables');
-    const apiVariables = storedConfig ? JSON.parse(storedConfig) : {};
-    const langgraphHostUrl = apiVariables.LANGGRAPH_HOST_URL;
-
-    // Starting new research - tracking for redirection once complete
-    const newResearchStarted = Date.now().toString();
-    // We'll use this as a temporary ID to keep track of this research
-    const tempResearchId = `temp-${newResearchStarted}`;
-
-    if (chatBoxSettings.report_type === 'multi_agents' && langgraphHostUrl) {
-      let { streamResponse, host, thread_id } = await startLanggraphResearch(newQuestion, chatBoxSettings.report_source, langgraphHostUrl);
-      const langsmithGuiLink = `https://smith.langchain.com/studio/thread/${thread_id}?baseUrl=${host}`;
-      setOrderedData((prevOrder) => [...prevOrder, { type: 'langgraphButton', link: langsmithGuiLink }]);
-
-      let previousChunk = null;
-      for await (const chunk of streamResponse) {
-        if (chunk.data.report != null && chunk.data.report != "Full report content here") {
-          setOrderedData((prevOrder) => [...prevOrder, { ...chunk.data, output: chunk.data.report, type: 'report' }]);
-          setLoading(false);
-        
-          // Save research and navigate to its unique URL once it's complete
-          setAnswer(chunk.data.report);
-        } else if (previousChunk) {
-          const differences = findDifferences(previousChunk, chunk);
-          setOrderedData((prevOrder) => [...prevOrder, { type: 'differences', content: 'differences', output: JSON.stringify(differences) }]);
-        }
-        previousChunk = chunk;
+        startingRef.current = false;
       }
     } else {
-      initializeWebSocket(newQuestion, chatBoxSettings);
-    }
-  };
-
-  // Mobile-specific implementation for research
-  const handleMobileDisplayResult = async (newQuestion: string) => {
-    // Update UI state
-    setIsInChatMode(false);
-    setShowResult(true);
-    setLoading(true);
-    setQuestion(newQuestion);
-    setPromptValue("");
-    setAnswer("");
-    setCurrentResearchId(null);
-    
-    // Start with just the question
-    setOrderedData([{ type: 'question', content: newQuestion } as QuestionData]);
-    
-    try {
-      // Generate unique ID for this research
-      const mobileResearchId = `mobile-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
-      
-      // Save initial research with just the question
-      const initialOrderedData: Data[] = [{ type: 'question', content: newQuestion } as QuestionData];
-      
-      // Save to research history
-      await saveResearch(
-        newQuestion,  // question
-        '',           // empty answer initially
-        initialOrderedData  // ordered data
-      );
-      
-      // Make direct API call instead of using websockets
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          messages: [{ role: 'user', content: newQuestion }],
-          // Include the required parameters
-          report: '',  // No report since this is a new research
-          report_source: chatBoxSettings.report_source || 'web',
-          tone: chatBoxSettings.tone || 'Objective'
-        }),
-        // Set reasonable timeout
-        signal: AbortSignal.timeout(30000) // 30-second timeout
-      });
-      
-      if (!response.ok) {
-        throw new Error(`API error: ${response.status}`);
-      }
-      
-      const data = await response.json();
-      
-      if (data.response && data.response.content) {
-        // Extract the response
-        const responseContent = data.response.content;
-        
-        // Update UI with the answer
-        setAnswer(responseContent);
-        
-        // Create chat data object
-        const chatData: ChatData = { 
-          type: 'chat', 
-          content: responseContent,
-          metadata: data.response.metadata 
-        };
-        
-        // Update ordered data to include the response
-        setOrderedData(prevData => [...prevData, chatData]);
-        
-        // Update the complete research
-        const updatedOrderedData: Data[] = [
-          { type: 'question', content: newQuestion } as QuestionData,
-          chatData
-        ];
-        
-        // Update research history with the answer
-        await updateResearch(
-          mobileResearchId,
-          responseContent,
-          updatedOrderedData
-        );
-        
-        // Set current research ID for future interactions
-        setCurrentResearchId(mobileResearchId);
-      } else {
-        // Handle error in response
-        setOrderedData(prevData => [
-          ...prevData, 
-          { 
-            type: 'chat', 
-            content: "I'm sorry, I couldn't generate a complete response. Please try rephrasing your question." 
-          } as ChatData
-        ]);
-      }
-    } catch (error) {
-      console.error('Mobile research error:', error);
-      
-      // Show error in UI
-      setOrderedData(prevData => [
-        ...prevData, 
-        { 
-          type: 'chat', 
-          content: "Sorry, there was an error processing your request. Please try again." 
-        } as ChatData
-      ]);
-    } finally {
-      // Always finish loading state
-      setLoading(false);
-    }
-  };
-
-  // Mobile-specific chat handler
-  const handleMobileChat = async (message: string) => {
-    // Set states for UI feedback
-    setIsProcessingChat(true);
-    
-    // Format user message
-    const userMessage = {
-      role: 'user',
-      content: message
-    };
-    
-    // Add question to UI immediately
-    const questionData: QuestionData = { 
-      type: 'question', 
-      content: message 
-    };
-    
-    setOrderedData(prevOrder => [...prevOrder, questionData]);
-    
-    try {
-      // Direct API call instead of websockets
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          messages: [userMessage],
-          report: answer || '',
-          report_source: chatBoxSettings.report_source || 'web',
-          tone: chatBoxSettings.tone || 'Objective'
-        }),
-        // Set reasonable timeout
-        signal: AbortSignal.timeout(20000) // 20-second timeout
-      });
-      
-      if (!response.ok) {
-        throw new Error(`API error: ${response.status}`);
-      }
-      
-      const data = await response.json();
-      
-      if (data.response && data.response.content) {
-        // Add AI response to chat history asynchronously
-        if (currentResearchId) {
-          addChatMessage(currentResearchId, data.response).catch(error => {
-            console.error('Error adding AI response to history:', error);
-          });
-          
-          // Also update the research with the new messages
-          const chatData: ChatData = { 
-            type: 'chat', 
-            content: data.response.content,
-            metadata: data.response.metadata 
-          };
-          
-          setOrderedData(prevOrder => [...prevOrder, chatData]);
-          
-          // Get current ordered data and add new messages
-          const updatedOrderedData = [...orderedData, questionData, chatData];
-          
-          // Update research in history
-          updateResearch(
-            currentResearchId, 
-            answer, 
-            updatedOrderedData
-          ).catch(error => {
-            console.error('Error updating research:', error);
-          });
-        } else {
-          // If no research ID, just update the UI
-          setOrderedData(prevOrder => [...prevOrder, { 
-            type: 'chat', 
-            content: data.response.content,
-            metadata: data.response.metadata
-          } as ChatData]);
-        }
-      } else {
-        // Show error message
-        setOrderedData(prevOrder => [...prevOrder, { 
-          type: 'chat', 
-          content: 'Sorry, something went wrong. Please try again.' 
-        } as ChatData]);
-      }
-    } catch (error) {
-      console.error('Error during mobile chat:', error);
-      
-      // Add error message
-      setOrderedData(prevOrder => [...prevOrder, { 
-        type: 'chat', 
-        content: 'Sorry, there was an error processing your request. Please try again.' 
-      } as ChatData]);
-    } finally {
-      setIsProcessingChat(false);
-      setChatPromptValue('');
+      initializeWebSocket(questionText, settingsSnapshot);
     }
   };
 
   const reset = () => {
+    stopResearch();
+    langgraphStopRef.current = true;
+    chatAbortRef.current?.abort();
+    chatAbortRef.current = null;
+    startingRef.current = false;
+
     // Reset UI states
     setShowResult(false);
     setPromptValue("");
     setIsStopped(false);
     setIsInChatMode(false);
     setCurrentResearchId(null); // Reset research ID
+    setCurrentResearchStored(false);
+    setCurrentReportType("");
     setIsProcessingChat(false);
     
     // Clear previous research data
@@ -671,39 +427,22 @@ export default function Home() {
     // Reset feedback states
     setShowHumanFeedback(false);
     setQuestionForHuman(false);
-    
-    // Clean up connections
-    if (socket) {
-      socket.close();
-    }
     setLoading(false);
-  };
-
-  const handleClickSuggestion = (value: string) => {
-    setPromptValue(value);
-    const element = document.getElementById('input-area');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   /**
-   * Handles stopping the current research
-   * - Closes WebSocket connection
-   * - Stops loading state
-   * - Marks research as stopped
-   * - Preserves current results
-   * - Reloads the page to fully reset the connection
+   * Stops receiving the current research while keeping already received content.
+   * The backend has no cancel confirmation, so this must not be presented as a server-side stop.
    */
   const handleStopResearch = () => {
-    if (socket) {
-      socket.close();
-    }
+    langgraphStopRef.current = true;
+    chatAbortRef.current?.abort();
+    chatAbortRef.current = null;
+    stopResearch();
     setLoading(false);
     setIsStopped(true);
-    
-    // Reload the page to completely reset the socket connection
-    window.location.reload();
+    setIsProcessingChat(false);
+    startingRef.current = false;
   };
 
   /**
@@ -729,65 +468,6 @@ export default function Home() {
         toast.error("Failed to copy URL");
       });
   };
-
-  // Add a ref to track if an update is in progress to prevent infinite loops
-  const isUpdatingRef = useRef(false);
-
-  // Save or update research in history based on mode
-  useEffect(() => {
-    // Define an async function inside the effect
-    const saveOrUpdateResearch = async () => {
-      // Prevent infinite loops by checking if we're already updating
-      if (isUpdatingRef.current) return;
-      
-      if (showResult && !loading && answer && question && orderedData.length > 0) {
-        if (isInChatMode && currentResearchId) {
-          // Prevent redundant updates by checking if data has changed
-          try {
-            const currentResearch = await getResearchById(currentResearchId);
-            if (currentResearch && (currentResearch.answer !== answer || JSON.stringify(currentResearch.orderedData) !== JSON.stringify(orderedData))) {
-              isUpdatingRef.current = true;
-              await updateResearch(currentResearchId, answer, orderedData);
-              // Reset the flag after a short delay to allow state updates to complete
-              setTimeout(() => {
-                isUpdatingRef.current = false;
-              }, 100);
-            }
-          } catch (error) {
-            console.error('Error updating research:', error);
-            isUpdatingRef.current = false;
-          }
-        } else if (!isInChatMode) {
-          // Check if this is a new research (not loaded from history)
-          const isNewResearch = !history.some(item => 
-            item.question === question && item.answer === answer
-          );
-          
-          if (isNewResearch) {
-            isUpdatingRef.current = true;
-            try {
-              const newId = await saveResearch(question, answer, orderedData);
-              setCurrentResearchId(newId);
-              
-              // Don't navigate to the research page URL anymore
-              // Just save the ID for sharing purposes
-              
-            } catch (error) {
-              console.error('Error saving research:', error);
-            } finally {
-              // Reset the flag after a short delay to allow state updates to complete
-              setTimeout(() => {
-                isUpdatingRef.current = false;
-              }, 100);
-            }
-          }
-        }
-      }
-    };
-    
-    // Call the async function
-    saveOrUpdateResearch();
-  }, [showResult, loading, answer, question, orderedData, history, saveResearch, updateResearch, isInChatMode, currentResearchId, getResearchById]);
 
   // Handle selecting a research from history
   const handleSelectResearch = async (id: string) => {
@@ -842,176 +522,174 @@ export default function Home() {
     setAllLogs(newLogs);
   }, [orderedData]);
 
-  // Save chatBoxSettings to localStorage when they change
+  // Save chatBoxSettings to localStorage after the initial load
   useEffect(() => {
+    if (!settingsLoadedRef.current) return;
+    if (skipNextSettingsSaveRef.current) {
+      skipNextSettingsSaveRef.current = false;
+      return;
+    }
     localStorage.setItem('chatBoxSettings', JSON.stringify(chatBoxSettings));
   }, [chatBoxSettings]);
 
-  // Set chat mode when a report is complete
-  useEffect(() => {
-    if (showResult && !loading && answer && !isInChatMode) {
-      setIsInChatMode(true);
-    }
-  }, [showResult, loading, answer, isInChatMode]);
+  // 手机与桌面共用同一套处理函数：研究走 WS/LangGraph，追问走 /api/chat
+  const mobileContent = showResult ? (
+    <MobileReport
+      question={question}
+      answer={answer}
+      orderedData={orderedData}
+      allLogs={allLogs}
+      chatMessages={currentResearchId ? getChatMessages(currentResearchId) : []}
+      loading={loading}
+      status={researchStatus}
+      reportType={currentReportType}
+      isProcessingChat={isProcessingChat}
+      onStop={handleStopResearch}
+      handleChat={handleChat}
+    />
+  ) : (
+    <MobileHome
+      promptValue={promptValue}
+      setPromptValue={setPromptValue}
+      onStart={handleDisplayResult}
+      loading={loading}
+      chatBoxSettings={chatBoxSettings}
+      setChatBoxSettings={setChatBoxSettings}
+      history={history}
+      onSelectResearch={handleSelectResearch}
+    />
+  );
 
-  // Update the renderMobileContent function to use both mobile-specific functions
-  const renderMobileContent = () => {
-    if (!showResult) {
-      return (
-        <MobileHomeScreen
-          promptValue={promptValue}
-          setPromptValue={setPromptValue}
-          handleDisplayResult={handleMobileDisplayResult}
-          isLoading={loading}
-        />
-      );
-    } else {
-      return (
-        <MobileResearchContent
-          orderedData={orderedData}
-          answer={answer}
-          loading={loading}
-          isStopped={isStopped}
-          chatPromptValue={chatPromptValue}
-          setChatPromptValue={setChatPromptValue}
-          handleChat={handleMobileChat} // Use mobile-specific chat handler
-          isProcessingChat={isProcessingChat}
-          onNewResearch={handleStartNewResearch}
-          currentResearchId={currentResearchId || undefined}
-          onShareClick={currentResearchId ? handleCopyUrl : undefined}
-        />
-      );
-    }
-  };
-
-  return (
+  const mobileActions = (
     <>
-      {isMobile ? (
-        // Mobile view - simplified layout with focus on chat
-        getAppropriateLayout({
-          loading,
-          isStopped,
-          showResult,
-          onStop: handleStopResearch,
-          onNewResearch: handleStartNewResearch,
-          chatBoxSettings,
-          setChatBoxSettings,
-          mainContentRef,
-          toggleSidebar,
-          isProcessingChat,
-          children: renderMobileContent()
-        })
-      ) : !showResult ? (
-        // Desktop view - home page
-        getAppropriateLayout({
-          loading,
-          isStopped,
-          showResult,
-          onStop: handleStopResearch,
-          onNewResearch: handleStartNewResearch,
-          chatBoxSettings,
-          setChatBoxSettings,
-          mainContentRef,
-          showScrollButton,
-          onScrollToBottom: scrollToBottom,
-          children: (
-            <>
-              <ResearchSidebar
-                history={history}
-                onSelectResearch={handleSelectResearch}
-                onNewResearch={handleStartNewResearch}
-                onDeleteResearch={deleteResearch}
-                isOpen={sidebarOpen}
-                toggleSidebar={toggleSidebar}
-              />
-              
-              <Hero
-                promptValue={promptValue}
-                setPromptValue={setPromptValue}
-                handleDisplayResult={handleDisplayResult}
-              />
-            </>
-          )
-        })
-      ) : (
-        // Desktop view - research results
-        getAppropriateLayout({
-          loading,
-          isStopped,
-          showResult,
-          onStop: handleStopResearch,
-          onNewResearch: handleStartNewResearch,
-          chatBoxSettings,
-          setChatBoxSettings,
-          mainContentRef,
-          children: (
-            <div className="relative">
-              <ResearchSidebar
-                history={history}
-                onSelectResearch={handleSelectResearch}
-                onNewResearch={handleStartNewResearch}
-                onDeleteResearch={deleteResearch}
-                isOpen={sidebarOpen}
-                toggleSidebar={toggleSidebar}
-              />
-              
-              {chatBoxSettings.layoutType === 'copilot' ? (
-                <CopilotResearchContent
-                  orderedData={orderedData}
-                  answer={answer}
-                  allLogs={allLogs}
-                  chatBoxSettings={chatBoxSettings}
-                  loading={loading}
-                  isStopped={isStopped}
-                  promptValue={promptValue}
-                  chatPromptValue={chatPromptValue}
-                  setPromptValue={setPromptValue}
-                  setChatPromptValue={setChatPromptValue}
-                  handleDisplayResult={handleDisplayResult}
-                  handleChat={handleChat}
-                  handleClickSuggestion={handleClickSuggestion}
-                  currentResearchId={currentResearchId || undefined}
-                  onShareClick={currentResearchId ? handleCopyUrl : undefined}
-                  reset={reset}
-                  isProcessingChat={isProcessingChat}
-                  onNewResearch={handleStartNewResearch}
-                  toggleSidebar={toggleSidebar}
-                />
-              ) : (
-                <ResearchContent
-                  showResult={showResult}
-                  orderedData={orderedData}
-                  answer={answer}
-                  allLogs={allLogs}
-                  chatBoxSettings={chatBoxSettings}
-                  loading={loading}
-                  isInChatMode={isInChatMode}
-                  isStopped={isStopped}
-                  promptValue={promptValue}
-                  chatPromptValue={chatPromptValue}
-                  setPromptValue={setPromptValue}
-                  setChatPromptValue={setChatPromptValue}
-                  handleDisplayResult={handleDisplayResult}
-                  handleChat={handleChat}
-                  handleClickSuggestion={handleClickSuggestion}
-                  currentResearchId={currentResearchId || undefined}
-                  onShareClick={currentResearchId ? handleCopyUrl : undefined}
-                  reset={reset}
-                  isProcessingChat={isProcessingChat}
-                />
-              )}
-              
-              {showHumanFeedback && false && (
-                <HumanFeedback
-                  questionForHuman={questionForHuman}
-                  websocket={socket}
-                  onFeedbackSubmit={handleFeedbackSubmit}
-                />
-              )}
-            </div>
-          )
-        })
+      {currentResearchId &&
+        (currentResearchStored ? (
+          <button className="wm-chip" type="button" onClick={handleCopyUrl}>
+            分享
+          </button>
+        ) : (
+          <span className="wm-chip" aria-disabled="true" title="服务器保存失败，报告仅保存在本机">
+            仅本机
+          </span>
+        ))}
+      {showResult && !loading && (
+        <button className="wm-chip" type="button" onClick={handleStartNewResearch}>
+          新建
+        </button>
       )}
     </>
+  );
+
+  if (isMobile) {
+    return (
+      <MobileShell
+        history={history}
+        active={showResult ? "report" : "home"}
+        breadcrumb={showResult ? "报告阅读" : "研究工作台"}
+        title={showResult ? question || "研究报告" : "研究工作台"}
+        onNewResearch={handleStartNewResearch}
+        onGoHome={handleStartNewResearch}
+        onSelectResearch={handleSelectResearch}
+        onDeleteResearch={deleteResearch}
+        chatBoxSettings={chatBoxSettings}
+        setChatBoxSettings={setChatBoxSettings}
+        actions={mobileActions}
+        scroll={!showResult}
+      >
+        {mobileContent}
+      </MobileShell>
+    );
+  }
+
+  const desktopActions = (
+    <>
+      {loading && (
+        <button className="wd-pill" data-tone="danger" type="button" onClick={handleStopResearch}>
+          停止接收
+        </button>
+      )}
+      {currentResearchId && (
+        currentResearchStored ? (
+          <button className="wd-pill" type="button" onClick={handleCopyUrl}>
+            分享
+          </button>
+        ) : (
+          <span className="wd-pill" aria-disabled="true" title="服务器保存失败，报告仅保存在本机">
+            仅保存在本机
+          </span>
+        )
+      )}
+      {showResult && !loading && (
+        <button className="wd-pill" data-tone="solid" type="button" onClick={handleStartNewResearch}>
+          新建研究
+        </button>
+      )}
+    </>
+  );
+
+  const chatMessages = currentResearchId ? getChatMessages(currentResearchId) : [];
+
+  return (
+    <DesktopShell
+      history={history}
+      active={showResult ? "report" : "home"}
+      breadcrumb={showResult ? "报告阅读" : "研究工作台"}
+      onNewResearch={handleStartNewResearch}
+      onGoHome={() => {
+        if (showResult) {
+          handleStartNewResearch();
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }}
+      onSelectResearch={handleSelectResearch}
+      onOpenHistory={() => {
+        if (showResult) {
+          router.push("/");
+          return;
+        }
+        document.getElementById("wd-recent")?.scrollIntoView({ behavior: "smooth" });
+      }}
+      chatBoxSettings={chatBoxSettings}
+      setChatBoxSettings={setChatBoxSettings}
+      actions={desktopActions}
+      variant={showResult ? "report" : "home"}
+      footer={
+        !showResult ? (
+          <DesktopRecent
+            history={history}
+            onSelectResearch={handleSelectResearch}
+            onDeleteResearch={deleteResearch}
+          />
+        ) : undefined
+      }
+    >
+      {!showResult ? (
+        <DesktopHome
+          promptValue={promptValue}
+          setPromptValue={setPromptValue}
+          onStart={handleDisplayResult}
+          loading={loading}
+          chatBoxSettings={chatBoxSettings}
+          setChatBoxSettings={setChatBoxSettings}
+        />
+      ) : (
+        <DesktopReport
+          question={question}
+          answer={answer}
+          orderedData={orderedData}
+          allLogs={allLogs}
+          chatMessages={chatMessages}
+          chatBoxSettings={chatBoxSettings}
+          loading={loading}
+          status={researchStatus}
+          reportType={currentReportType}
+          isProcessingChat={isProcessingChat}
+          onBack={handleStartNewResearch}
+          onStop={handleStopResearch}
+          handleChat={handleChat}
+        />
+      )}
+    </DesktopShell>
   );
 }

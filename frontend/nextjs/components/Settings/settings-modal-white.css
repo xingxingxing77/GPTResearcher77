@@ -1,0 +1,138 @@
+/* 白域设置弹层：覆盖旧表单的深色样式 */
+.settings-modal-body .static-container,
+.settings-modal-body .report_settings_static {
+  background: #ffffff !important;
+  padding: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.settings-modal-body .modal-content,
+.settings-modal-body .App,
+.settings-modal-body .App-header {
+  background: #ffffff !important;
+  color: #454545 !important;
+}
+
+.settings-modal-body .agent_question {
+  color: #454545 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.settings-modal-body .form-group {
+  margin-bottom: 18px !important;
+}
+
+.settings-modal-body .form-group label {
+  color: #454545 !important;
+}
+
+.settings-modal-body .form-control-static {
+  background-color: #ffffff !important;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236F6F6F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+  border: 1px solid #e2e2e2 !important;
+  color: #454545 !important;
+  box-shadow: none !important;
+}
+
+.settings-modal-body .form-control-static:hover,
+.settings-modal-body .form-control-static:focus {
+  border-color: #bdbdbd !important;
+  box-shadow: 0 0 0 2px rgba(70, 70, 70, 0.08) !important;
+}
+
+.settings-modal-body .form-control-static option {
+  background: #ffffff !important;
+  color: #454545 !important;
+}
+
+.settings-modal-body .input-static {
+  background: #ffffff !important;
+  border: 1px solid #e2e2e2 !important;
+  color: #454545 !important;
+}
+
+.settings-modal-body .input-static::placeholder {
+  color: #757575 !important;
+}
+
+.settings-modal-body .button-static {
+  background: #4a4a4a !important;
+  color: #ffffff !important;
+}
+
+.settings-modal-body .domain-tag-static {
+  background: #f2f2f2 !important;
+}
+
+.settings-modal-body .domain-text-static {
+  color: #454545 !important;
+}
+
+.settings-modal-body .domain-button-static {
+  color: #8c3b3b !important;
+}
+
+.settings-modal-body .mcp-section small {
+  color: #6f6f6f !important;
+}
+
+.settings-modal-body .mcp-config-textarea {
+  background: #ffffff !important;
+  border: 1px solid #e2e2e2 !important;
+  color: #454545 !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-size: 12px !important;
+}
+
+.settings-modal-body .mcp-config-textarea:focus {
+  outline: none !important;
+  border-color: #bdbdbd !important;
+  box-shadow: 0 0 0 2px rgba(70, 70, 70, 0.08) !important;
+}
+
+.settings-modal-body .mcp-section code {
+  background: #f2f2f2 !important;
+  color: #3f3f3f !important;
+}
+
+.settings-modal-body .mcp-section a {
+  color: #2f5f8f !important;
+}
+
+.settings-modal-body .preset-btn {
+  background: #f7f7f7 !important;
+  border: 1px solid #e5e5e5 !important;
+  color: #454545 !important;
+}
+
+.settings-modal-body .preset-btn:hover,
+.settings-modal-body .preset-btn.selected {
+  background: #ededed !important;
+  border-color: #cfcfcf !important;
+}
+
+.settings-modal-body .mcp-status-text.valid {
+  color: #2f6b4f !important;
+}
+
+.settings-modal-body .mcp-status-text.invalid {
+  color: #8c3b3b !important;
+}
+
+.settings-modal-body .mcp-format-btn {
+  background: #f2f2f2 !important;
+  color: #454545 !important;
+  border: 1px solid #e5e5e5 !important;
+}
+
+.settings-modal-body .mcp-info-btn {
+  background: #f2f2f2 !important;
+  color: #454545 !important;
+  border: 1px solid #e5e5e5 !important;
+  border-radius: 6px !important;
+  padding: 2px 6px !important;
+}

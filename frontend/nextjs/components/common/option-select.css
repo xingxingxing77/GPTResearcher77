@@ -1,0 +1,124 @@
+/* OptionSelect 自带样式：组件在桌面、偏好弹层与手机面板共用，不依赖某个页面样式表是否加载 */
+
+.wd-select {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+
+.wd-select-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 104px;
+  padding: 0 14px;
+  border: 1px solid var(--wd-input-border, #e2e2e2);
+  border-radius: var(--wd-radius-pill, 999px);
+  background: var(--wd-white, #ffffff);
+  color: var(--wd-text, #454545);
+  font-family: inherit;
+  font-size: 13.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.wd-select-btn:hover {
+  border-color: #cfcfcf;
+}
+
+.wd-select-btn[aria-expanded='true'] {
+  border-color: #8e8e8e;
+}
+
+.wd-select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wd-select-caret {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid #6e6e6e;
+  border-bottom: 1.5px solid #6e6e6e;
+  transform: rotate(45deg);
+}
+
+.wd-select-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  min-width: 100%;
+  max-height: 216px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  overflow-y: auto;
+  background: var(--wd-white, #ffffff);
+  border: 1px solid var(--wd-line, #e5e5e5);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(60, 60, 60, 0.14);
+}
+
+.wd-select-option {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: #4e4e4e;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.wd-select-option[aria-selected='true'] {
+  background: #f1f1f1;
+  color: #2e2e2e;
+}
+
+.wd-select-option:hover,
+.wd-select-option:focus {
+  background: #f6f6f6;
+  outline: none;
+}
+
+.wd-select-option:focus-visible {
+  outline: 2px solid #6e6e6e;
+  outline-offset: -2px;
+}
+
+/* 表单里占满一行的形态（偏好弹层、手机设置面板） */
+.wd-select--block {
+  display: block;
+  width: 100%;
+}
+
+.wd-select--block .wd-select-btn,
+.wd-select--block .wd-select-list {
+  width: 100%;
+  border-radius: 14px;
+}
+
+/* 深底（石墨区工具条）上的形态 */
+.wd-select--dark .wd-select-btn {
+  background: var(--wd-card, #4a4a4a);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.wd-select--dark .wd-select-caret {
+  border-right-color: #e2e2e2;
+  border-bottom-color: #e2e2e2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wd-select-list {
+    animation: none;
+    transition: none;
+  }
+}

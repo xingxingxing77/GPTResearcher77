@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Lexend } from "next/font/google";
 import PlausibleProvider from "next-plausible";
 import { GoogleAnalytics } from '@next/third-parties/google'
@@ -44,13 +44,15 @@ export const metadata: Metadata = {
     title,
     description,
   },
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
-    userScalable: false,
-  },
-  themeColor: '#111827',
+};
+
+// Next 14 要求 viewport/themeColor 独立导出；此前它们写在 metadata 里，
+// 因此从未生效（实测渲染出的只有 Next 默认的 width=device-width, initial-scale=1）。
+// 这里刻意不设 maximumScale/userScalable：限制双指缩放是 WCAG 1.4.4 缺陷。
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#FFFFFF',
 };
 
 export default function RootLayout({

@@ -1,153 +1,319 @@
-import { useRef, useState, useEffect, useCallback } from 'react';
-import { Data, ChatBoxSettings, QuestionData } from '../types/data';
-import { getHost } from '../helpers/getHost';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Data, ChatBoxSettings } from '../types/data';
+import { buildWebSocketUrl, resolveBackendHost } from '../helpers/backendUrl';
+import {
+  ResearchEffect,
+  ResearchState,
+  ResearchStatus,
+  createConnectingState,
+  markConnected,
+  markConnectionClosed,
+  markStopped,
+  markTransportError,
+  reduceServerMessage,
+} from './researchState';
+
+export interface ResearchSnapshot {
+  runId: number;
+  question: string;
+  answer: string;
+  orderedData: Data[];
+  paths: Record<string, string>;
+  reportType: string;
+}
+
+export interface WebSocketCallbacks {
+  onComplete?: (snapshot: ResearchSnapshot) => void;
+  onError?: (message: string) => void;
+  onWarning?: (message: string) => void;
+}
+
+interface ActiveRun {
+  id: number;
+  question: string;
+  reportType: string;
+  state: ResearchState;
+  socket: WebSocket | null;
+  closedByClient: boolean;
+}
 
 export const useWebSocket = (
   setOrderedData: React.Dispatch<React.SetStateAction<Data[]>>,
-  setAnswer: React.Dispatch<React.SetStateAction<string>>, 
+  setAnswer: React.Dispatch<React.SetStateAction<string>>,
   setLoading: React.Dispatch<React.SetStateAction<boolean>>,
   setShowHumanFeedback: React.Dispatch<React.SetStateAction<boolean>>,
-  setQuestionForHuman: React.Dispatch<React.SetStateAction<boolean | true>>
+  setQuestionForHuman: React.Dispatch<React.SetStateAction<boolean | true>>,
+  callbacks?: WebSocketCallbacks
 ) => {
   const [socket, setSocket] = useState<WebSocket | null>(null);
-  const heartbeatInterval = useRef<number>();
+  const [status, setStatus] = useState<ResearchStatus>('idle');
+  const runRef = useRef<ActiveRun | null>(null);
+  const runCounterRef = useRef(0);
+  const heartbeatInterval = useRef<number | null>(null);
+  const callbacksRef = useRef<WebSocketCallbacks | undefined>(callbacks);
 
-  // Cleanup function for heartbeat and socket on unmount
   useEffect(() => {
-    return () => {
-      // Clear heartbeat interval
-      if (heartbeatInterval.current) {
-        clearInterval(heartbeatInterval.current);
-      }
-      
-      // Close socket on unmount if it exists and is open
-      if (socket && socket.readyState === WebSocket.OPEN) {
-        console.log('Closing WebSocket due to component unmount');
-        socket.close(1000, "Component unmounted");
-      }
-    };
-  }, [socket]);
+    callbacksRef.current = callbacks;
+  });
 
-  const startHeartbeat = (ws: WebSocket) => {
-    // Clear any existing heartbeat
-    if (heartbeatInterval.current) {
-      clearInterval(heartbeatInterval.current);
+  const clearHeartbeat = useCallback(() => {
+    if (heartbeatInterval.current !== null) {
+      window.clearInterval(heartbeatInterval.current);
+      heartbeatInterval.current = null;
     }
-    
-    // Start new heartbeat
-    heartbeatInterval.current = window.setInterval(() => {
-      if (ws.readyState === WebSocket.OPEN) {
-        ws.send('ping');
+  }, []);
+
+  const publish = useCallback((run: ActiveRun) => {
+    setAnswer(run.state.answer);
+    setOrderedData(run.state.orderedData);
+    setStatus(run.state.status);
+  }, [setAnswer, setOrderedData]);
+
+  const applyEffects = useCallback((run: ActiveRun, effects: ResearchEffect[]) => {
+    for (const effect of effects) {
+      if (effect.type === 'complete') {
+        setLoading(false);
+        callbacksRef.current?.onComplete?.({
+          runId: run.id,
+          question: run.question,
+          answer: run.state.answer,
+          orderedData: run.state.orderedData,
+          paths: effect.paths,
+          reportType: run.reportType,
+        });
+      } else if (effect.type === 'failed') {
+        setLoading(false);
+        callbacksRef.current?.onError?.(effect.message);
+      } else if (effect.type === 'warning') {
+        callbacksRef.current?.onWarning?.(effect.message);
+      } else if (effect.type === 'parse_error') {
+        callbacksRef.current?.onWarning?.('收到无法解析的研究消息，已保留当前内容');
+      } else if (effect.type === 'human_feedback') {
+        setQuestionForHuman(effect.question as unknown as true);
+        setShowHumanFeedback(true);
       }
-    }, 30000); // Send ping every 30 seconds
-  };
+    }
+  }, [setLoading, setQuestionForHuman, setShowHumanFeedback]);
+
+  const applyReduction = useCallback((run: ActiveRun, reduction: ReturnType<typeof reduceServerMessage>) => {
+    run.state = reduction.state;
+    publish(run);
+    applyEffects(run, reduction.effects);
+  }, [applyEffects, publish]);
+
+  const endRun = useCallback((run: ActiveRun) => {
+    clearHeartbeat();
+    try {
+      if (run.socket && run.socket.readyState <= WebSocket.OPEN) {
+        run.socket.close(1000, 'run finished');
+      }
+    } catch (error) {
+      console.warn('Failed to close finished WebSocket:', error);
+    }
+  }, [clearHeartbeat]);
+
+  const startHeartbeat = useCallback((run: ActiveRun) => {
+    clearHeartbeat();
+    heartbeatInterval.current = window.setInterval(() => {
+      if (runRef.current !== run) {
+        clearHeartbeat();
+        return;
+      }
+      if (run.socket?.readyState === WebSocket.OPEN) {
+        run.socket.send('ping');
+      }
+    }, 30000);
+  }, [clearHeartbeat]);
 
   const initializeWebSocket = useCallback((
-    promptValue: string, 
+    promptValue: string,
     chatBoxSettings: ChatBoxSettings
   ) => {
-    // Close existing socket if any
-    if (socket && socket.readyState === WebSocket.OPEN) {
-      console.log('Closing existing WebSocket connection');
-      socket.close(1000, "New connection requested");
+    const question = promptValue.trim();
+    if (!question) {
+      callbacksRef.current?.onError?.('请输入研究问题');
+      return;
     }
 
-    const storedConfig = localStorage.getItem('apiVariables');
-    const apiVariables = storedConfig ? JSON.parse(storedConfig) : {};
-
-    if (typeof window !== 'undefined') {
-      
-      let fullHost = getHost()
-      const protocol = fullHost.includes('https') ? 'wss:' : 'ws:'
-      const cleanHost = fullHost.replace('http://', '').replace('https://', '')
-      const ws_uri = `${protocol}//${cleanHost}/ws`
-
-      console.log(`Creating new WebSocket connection to ${ws_uri}`);
-      const newSocket = new WebSocket(ws_uri);
-      setSocket(newSocket);
-
-      // WebSocket connection opened handler
-      newSocket.onopen = () => {
-        console.log('WebSocket connection opened');
-        
-        const domainFilters = JSON.parse(localStorage.getItem('domainFilters') || '[]');
-        const domains = domainFilters ? domainFilters.map((domain: any) => domain.value) : [];
-        const { report_type, report_source, tone, mcp_enabled, mcp_configs, mcp_strategy } = chatBoxSettings;
-        
-        // Start a new research
-        try {
-          console.log(`Starting new research for: ${promptValue}`);
-          const dataToSend = { 
-            task: promptValue,
-            report_type, 
-            report_source, 
-            tone,
-            query_domains: domains,
-            mcp_enabled: mcp_enabled || false,
-            mcp_strategy: mcp_strategy || "fast",
-            mcp_configs: mcp_configs || []
-          };
-          
-          // Make sure we have a properly formatted command with a space after start
-          const message = `start ${JSON.stringify(dataToSend)}`;
-          console.log(`Sending start message, length: ${message.length}`);
-          newSocket.send(message);
-        } catch (error) {
-          console.error("Error preparing start message:", error);
+    const previousRun = runRef.current;
+    if (previousRun) {
+      previousRun.closedByClient = true;
+      clearHeartbeat();
+      try {
+        if (previousRun.socket && previousRun.socket.readyState <= WebSocket.OPEN) {
+          previousRun.socket.close(1000, 'new research requested');
         }
-        
-        startHeartbeat(newSocket);
-      };
-
-      newSocket.onmessage = (event) => {
-        try {
-          // Handle ping response
-          if (event.data === 'pong') return;
-
-          // Try to parse JSON data
-          console.log(`Received WebSocket message: ${event.data.substring(0, 100)}...`);
-          const data = JSON.parse(event.data);
-          
-          if (data.type === 'error') {
-            console.error(`Server error: ${data.output}`);
-          } else if (data.type === 'human_feedback' && data.content === 'request') {
-            setQuestionForHuman(data.output);
-            setShowHumanFeedback(true);
-          } else {
-            const contentAndType = `${data.content}-${data.type}`;
-            setOrderedData((prevOrder) => [...prevOrder, { ...data, contentAndType }]);
-
-            if (data.type === 'report') {
-              setAnswer((prev: string) => prev + data.output);
-            } else if (data.type === 'report_complete') {
-              // Replace entire report with the complete version (includes images)
-              console.log('Received complete report with images');
-              setAnswer(data.output);
-            } else if (data.type === 'path') {
-              setLoading(false);
-            }
-          }
-        } catch (error) {
-          console.error('Error parsing WebSocket message:', error, event.data);
-        }
-      };
-
-      newSocket.onclose = (event) => {
-        console.log(`WebSocket connection closed: code=${event.code}, reason=${event.reason}`);
-        if (heartbeatInterval.current) {
-          clearInterval(heartbeatInterval.current);
-        }
-        setSocket(null);
-      };
-
-      newSocket.onerror = (error) => {
-        console.error('WebSocket error:', error);
-        if (heartbeatInterval.current) {
-          clearInterval(heartbeatInterval.current);
-        }
-      };
+      } catch (error) {
+        console.warn('Failed to close previous WebSocket:', error);
+      }
     }
-  }, [socket, setOrderedData, setAnswer, setLoading, setShowHumanFeedback, setQuestionForHuman]);
 
-  return { socket, setSocket, initializeWebSocket };
+    const resolution = resolveBackendHost();
+    if (resolution.error) {
+      runRef.current = null;
+      setSocket(null);
+      setStatus('failed');
+      setLoading(false);
+      callbacksRef.current?.onError?.(resolution.error);
+      return;
+    }
+
+    const wsUrl = buildWebSocketUrl(resolution.host);
+    if ('error' in wsUrl) {
+      runRef.current = null;
+      setSocket(null);
+      setStatus('failed');
+      setLoading(false);
+      callbacksRef.current?.onError?.(wsUrl.error);
+      return;
+    }
+
+    const run: ActiveRun = {
+      id: ++runCounterRef.current,
+      question,
+      reportType: chatBoxSettings.report_type,
+      state: createConnectingState(question),
+      socket: null,
+      closedByClient: false,
+    };
+    runRef.current = run;
+    setStatus('connecting');
+    setLoading(true);
+
+    let newSocket: WebSocket;
+    try {
+      newSocket = new WebSocket(wsUrl.url);
+    } catch (error) {
+      const reduction = markTransportError(run.state);
+      run.state = reduction.state;
+      publish(run);
+      applyEffects(run, reduction.effects);
+      return;
+    }
+
+    run.socket = newSocket;
+    setSocket(newSocket);
+
+    newSocket.onopen = () => {
+      if (runRef.current !== run || run.closedByClient) return;
+
+      run.state = markConnected(run.state);
+      publish(run);
+
+      let domains: string[] = [];
+      try {
+        const storedDomains = JSON.parse(localStorage.getItem('domainFilters') || '[]');
+        if (Array.isArray(storedDomains)) {
+          domains = storedDomains
+            .map((domain: unknown) => {
+              if (typeof domain === 'string') return domain;
+              if (domain && typeof domain === 'object' && 'value' in domain) {
+                return String((domain as { value: unknown }).value);
+              }
+              return '';
+            })
+            .filter((domain: string) => domain.length > 0);
+        }
+      } catch (error) {
+        console.warn('Failed to parse domain filters:', error);
+      }
+
+      const { report_type, report_source, tone, mcp_enabled, mcp_configs, mcp_strategy } = chatBoxSettings;
+      const dataToSend = {
+        task: question,
+        report_type,
+        report_source,
+        tone,
+        query_domains: domains,
+        mcp_enabled: mcp_enabled || false,
+        mcp_strategy: mcp_strategy || 'fast',
+        mcp_configs: mcp_configs || [],
+      };
+
+      try {
+        newSocket.send(`start ${JSON.stringify(dataToSend)}`);
+        startHeartbeat(run);
+      } catch (error) {
+        console.error('Failed to send research start message:', error);
+        const reduction = markTransportError(run.state);
+        run.state = reduction.state;
+        publish(run);
+        applyEffects(run, reduction.effects);
+      }
+    };
+
+    newSocket.onmessage = (event) => {
+      if (runRef.current !== run || run.closedByClient) return;
+      if (typeof event.data !== 'string') {
+        callbacksRef.current?.onWarning?.('收到无法解析的研究消息，已保留当前内容');
+        return;
+      }
+
+      const reduction = reduceServerMessage(run.state, event.data);
+      applyReduction(run, reduction);
+      if (run.state.finished) {
+        endRun(run);
+      }
+    };
+
+    newSocket.onclose = () => {
+      if (runRef.current !== run) return;
+      clearHeartbeat();
+      setSocket(null);
+      if (run.closedByClient) return;
+
+      const reduction = markConnectionClosed(run.state);
+      applyReduction(run, reduction);
+    };
+
+    newSocket.onerror = () => {
+      if (runRef.current !== run || run.closedByClient) return;
+      const reduction = markTransportError(run.state);
+      applyReduction(run, reduction);
+    };
+  }, [applyEffects, applyReduction, clearHeartbeat, endRun, publish, setLoading, startHeartbeat]);
+
+  const stopResearch = useCallback(() => {
+    const run = runRef.current;
+    if (!run) {
+      setLoading(false);
+      return;
+    }
+
+    if (!run.state.finished) {
+      run.state = markStopped(run.state);
+      publish(run);
+    }
+
+    run.closedByClient = true;
+    clearHeartbeat();
+    try {
+      if (run.socket && run.socket.readyState <= WebSocket.OPEN) {
+        run.socket.close(1000, 'stopped by user');
+      }
+    } catch (error) {
+      console.warn('Failed to close stopped WebSocket:', error);
+    }
+    setSocket(null);
+    setLoading(false);
+  }, [clearHeartbeat, publish, setLoading]);
+
+  useEffect(() => {
+    return () => {
+      const run = runRef.current;
+      if (!run) return;
+      run.closedByClient = true;
+      clearHeartbeat();
+      try {
+        if (run.socket && run.socket.readyState <= WebSocket.OPEN) {
+          run.socket.close(1000, 'component unmounted');
+        }
+      } catch (error) {
+        console.warn('Failed to close WebSocket on unmount:', error);
+      }
+      runRef.current = null;
+    };
+  }, [clearHeartbeat]);
+
+  return { socket, setSocket, initializeWebSocket, stopResearch, status };
 };
