@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import os
 from typing import List, Union
 from langchain_community.document_loaders import (
@@ -11,6 +12,8 @@ from langchain_community.document_loaders import (
     UnstructuredWordDocumentLoader
 )
 from langchain_community.document_loaders import BSHTMLLoader
+
+logger = logging.getLogger(__name__)
 
 
 class DocumentLoader:
@@ -60,12 +63,16 @@ class DocumentLoader:
 
         return docs
 
+    async def load_file(self, file_path: str) -> list:
+        file_name, file_extension_with_dot = os.path.splitext(os.path.basename(file_path))
+        return await self._load_document(file_path, file_extension_with_dot.strip(".").lower())
+
     async def _load_document(self, file_path: str, file_extension: str) -> list:
         ret_data = []
         try:
             loader_dict = {
                 "pdf": PyMuPDFLoader(file_path),
-                "txt": TextLoader(file_path),
+                "txt": TextLoader(file_path, encoding="utf-8"),
                 "doc": UnstructuredWordDocumentLoader(file_path),
                 "docx": UnstructuredWordDocumentLoader(file_path),
                 "pptx": UnstructuredPowerPointLoader(file_path),
@@ -82,11 +89,15 @@ class DocumentLoader:
                 try:
                     ret_data = loader.load()
                 except Exception as e:
-                    print(f"加载 HTML 文档失败：{file_path}")
-                    print(e)
+                    if file_extension == "txt":
+                        try:
+                            ret_data = TextLoader(file_path, encoding="gbk").load()
+                        except Exception as fallback_error:
+                            logger.warning("加载文本文档失败：%s (%s)", file_path, fallback_error)
+                    else:
+                        logger.warning("加载文档失败：%s (%s)", file_path, e)
 
         except Exception as e:
-            print(f"加载文档失败：{file_path}")
-            print(e)
+            logger.warning("加载文档失败：%s (%s)", file_path, e)
 
         return ret_data

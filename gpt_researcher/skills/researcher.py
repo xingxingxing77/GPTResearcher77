@@ -78,6 +78,7 @@ class ResearchConductor:
         retriever_names = [r.__name__ for r in self.researcher.retrievers]
         # 去掉重复日志——该信息将统一在 conduct_research 中记录一次
 
+        # 生成大纲，同时传入原始查询，预热搜索结果，角色提示词，配置
         outline = await plan_research_outline(
             query=query,
             search_results=search_results,
@@ -85,7 +86,9 @@ class ResearchConductor:
             cfg=self.researcher.cfg,
             parent_query=self.researcher.parent_query,
             report_type=self.researcher.report_type,
+            # 调用花费记账
             cost_callback=self.researcher.add_costs,
+            # 检索器类名列表
             retriever_names=retriever_names,  # Pass retriever names for MCP optimization
             **self.researcher.kwargs
         )

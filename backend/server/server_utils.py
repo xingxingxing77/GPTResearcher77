@@ -292,26 +292,40 @@ def update_environment_variables(config: Dict[str, str]):
         os.environ[key] = value
 
 
+def normalize_upload_filename(filename: str) -> str:
+    """将 multipart 头里按 latin-1 解码的 UTF-8 文件名还原。"""
+    try:
+        return filename.encode("latin-1").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return filename
+
+
 async def handle_file_upload(file, DOC_PATH: str) -> Dict[str, str]:
-    file_path = os.path.join(DOC_PATH, os.path.basename(file.filename))
+    filename = normalize_upload_filename(os.path.basename(file.filename))
+    file_path = os.path.join(DOC_PATH, filename)
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
-    print(f"File uploaded to {file_path}")
+    logger.info("File uploaded to %s", file_path)
 
     document_loader = DocumentLoader(DOC_PATH)
-    await document_loader.load()
+    parsed = await document_loader.load_file(file_path)
 
-    return {"filename": file.filename, "path": file_path}
+    return {
+        "filename": filename,
+        "path": file_path,
+        "parsed": bool(parsed),
+        "message": "" if parsed else "文件已保存，但未能解析出文本",
+    }
 
 
 async def handle_file_deletion(filename: str, DOC_PATH: str) -> JSONResponse:
     file_path = os.path.join(DOC_PATH, os.path.basename(filename))
     if os.path.exists(file_path):
         os.remove(file_path)
-        print(f"File deleted: {file_path}")
+        logger.info("File deleted: %s", file_path)
         return JSONResponse(content={"message": "File deleted successfully"})
     else:
-        print(f"File not found: {file_path}")
+        logger.warning("File not found: %s", file_path)
         return JSONResponse(status_code=404, content={"message": "File not found"})
 
 

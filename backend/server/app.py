@@ -216,6 +216,8 @@ async def create_or_update_report(request: Request):
             "chatMessages": data.get("chatMessages") or [],
             "timestamp": timestamp,
         }
+        if data.get("report_type") is not None:
+            report["report_type"] = data["report_type"]
 
         await report_store.upsert_report(research_id, report)
         return {"success": True, "id": research_id}
@@ -340,7 +342,7 @@ async def list_files():
     if not os.path.exists(DOC_PATH):
         os.makedirs(DOC_PATH, exist_ok=True)
     files = os.listdir(DOC_PATH)
-    print(f"Files in {DOC_PATH}: {files}")
+    logger.info("Files in %s: %s", DOC_PATH, files)
     return {"files": files}
 
 
@@ -416,52 +418,3 @@ async def chat(chat_request: ChatRequest):
     except Exception as e:
         logger.error(f"Error processing chat request: {str(e)}", exc_info=True)
         return {"error": str(e)}
-
-@app.post("/api/reports/{research_id}/chat")
-async def research_report_chat(research_id: str, request: Request):
-    """处理针对某份研究报告的聊天请求。
-    直接处理原始请求数据，以避免校验错误。
-    """
-    try:
-        # 从请求中获取原始 JSON 数据
-        data = await request.json()
-        
-        # 基于报告创建聊天智能体
-        chat_agent = ChatAgentWithMemory(
-            report=data.get("report", ""),
-            config_path="default",
-            headers=None
-        )
-
-        # 处理聊天并获取带元数据的响应
-        response_content, tool_calls_metadata = await chat_agent.chat(data.get("messages", []), None)
-        
-        if tool_calls_metadata:
-            logger.info(f"Tool calls used: {json.dumps(tool_calls_metadata)}")
-
-        # 将响应格式化为 ChatMessage 对象
-        response_message = {
-            "role": "assistant",
-            "content": response_content,
-            "timestamp": int(time.time() * 1000),
-            "metadata": {
-                "tool_calls": tool_calls_metadata
-            } if tool_calls_metadata else None
-        }
-
-        return {"response": response_message}
-    except Exception as e:
-        logger.error(f"Error in research report chat: {str(e)}", exc_info=True)
-        return {"error": str(e)}
-
-@app.put("/api/reports/{research_id}")
-async def update_report(research_id: str, request: Request):
-    """按 ID 更新研究报告——未配置数据库。"""
-    logger.debug(f"Update requested for report {research_id} - no database configured, not persisted")
-    return {"success": True, "id": research_id}
-
-@app.delete("/api/reports/{research_id}")
-async def delete_report(research_id: str):
-    """按 ID 删除研究报告——未配置数据库。"""
-    logger.debug(f"Delete requested for report {research_id} - no database configured, nothing to delete")
-    return {"success": True, "id": research_id}
