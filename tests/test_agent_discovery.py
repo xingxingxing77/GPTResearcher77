@@ -45,7 +45,7 @@ def test_build_agent_discovery_document_omits_empty_contact():
 
 
 def test_app_exposes_agent_discovery_route():
-    source = (ROOT / "backend" / "server" / "app.py").read_text()
+    source = (ROOT / "backend" / "server" / "app.py").read_text(encoding="utf-8")
 
     assert '@app.get("/.well-known/agent-discovery.json")' in source
     assert 'build_agent_discovery_document(origin=origin, domain=domain, contact=contact)' in source

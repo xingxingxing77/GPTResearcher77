@@ -5,7 +5,6 @@
 
 [![Website](https://img.shields.io/badge/Official%20Website-example.com-teal?style=for-the-badge&logo=world&logoColor=white&color=0891b2)](https://example.com)
 [![Documentation](https://img.shields.io/badge/Documentation-DOCS-f472b6?logo=googledocs&logoColor=white&style=for-the-badge)](https://docs.example.com)
-[![Discord](https://img.shields.io/badge/discord-disabled-grey?logo=discord&logoColor=white&label=Discord&color=34b76a&style=for-the-badge)](https://github.com/xingxingxing77/GPTResearcher77/issues)
 
 
 [![PyPI version](https://img.shields.io/pypi/v/gpt-researcher?logo=pypi&logoColor=white&style=flat)](https://badge.fury.io/py/gpt-researcher)

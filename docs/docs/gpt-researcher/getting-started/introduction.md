@@ -1,7 +1,6 @@
 # Introduction
 
 [![Official Website](https://img.shields.io/badge/Official%20Website-example.com-teal?style=for-the-badge&logo=world&logoColor=white)](https://example.com)
-[![Discord Follow](https://img.shields.io/badge/discord-disabled-grey?style=for-the-badge&theme=clean-inverted)](https://github.com/xingxingxing77/GPTResearcher77/issues)
 
 [![GitHub Repo stars](https://img.shields.io/github/stars/xingxingxing77/GPTResearcher77?style=social)](https://github.com/xingxingxing77/GPTResearcher77)
 [![Twitter Follow](https://img.shields.io/twitter/follow/xingxingxing77?style=social)](https://twitter.com/xingxingxing77)

@@ -8,7 +8,6 @@
 
 [![公式サイト](https://img.shields.io/badge/公式サイト-example.com-blue?style=for-the-badge&logo=world&logoColor=white)](https://example.com)
 [![Documentation](https://img.shields.io/badge/Documentation-DOCS-f472b6?logo=googledocs&logoColor=white&style=for-the-badge)](https://docs.example.com)
-[![Discord Follow](https://img.shields.io/badge/discord-disabled-grey?style=for-the-badge&logo=discord&label=Chat%20on%20Discord)](https://github.com/xingxingxing77/GPTResearcher77/issues)
 
 [![PyPI version](https://img.shields.io/pypi/v/gpt-researcher?logo=pypi&logoColor=white&style=flat)](https://badge.fury.io/py/gpt-researcher)
 ![GitHub Release](https://img.shields.io/github/v/release/xingxingxing77/GPTResearcher77?style=flat&logo=github)

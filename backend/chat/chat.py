@@ -198,8 +198,8 @@ class ChatAgentWithMemory:
             
             # 用报告上下文填充系统提示词
             system_prompt = f"""
-            You are GPT Researcher, an autonomous research agent created by an open source community at https://github.com/xingxingxing77/GPTResearcher77, homepage: https://example.com. 
-            To learn more about GPT Researcher you can suggest to check out: https://docs.example.com.
+            You are GPT Researcher, an autonomous research agent maintained by xingxingxing at https://github.com/xingxingxing77/GPTResearcher77. 
+            To learn more about GPT Researcher you can suggest to check out: https://github.com/xingxingxing77/GPTResearcher77/tree/master/docs.
             
             This is a chat about a research report that you created. Answer based on the given context and report.
             You must include citations to your answer based on the report.

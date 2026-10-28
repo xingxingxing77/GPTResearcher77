@@ -9,7 +9,6 @@ A React component library for integrating the GPT Researcher interface into your
 
 [![Website](https://img.shields.io/badge/Official%20Website-example.com-teal?style=for-the-badge&logo=world&logoColor=white&color=0891b2)](https://example.com)
 [![Documentation](https://img.shields.io/badge/Documentation-DOCS-f472b6?logo=googledocs&logoColor=white&style=for-the-badge)](https://docs.example.com)
-[![Discord Follow](https://img.shields.io/badge/discord-disabled-grey?style=for-the-badge&theme=clean-inverted&?compact=true)](https://github.com/xingxingxing77/GPTResearcher77/issues)
 
 [![PyPI version](https://img.shields.io/pypi/v/gpt-researcher?logo=pypi&logoColor=white&style=flat)](https://badge.fury.io/py/gpt-researcher)
 ![GitHub Release](https://img.shields.io/github/v/release/xingxingxing77/GPTResearcher77?style=flat&logo=github)
