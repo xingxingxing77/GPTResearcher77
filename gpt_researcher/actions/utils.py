@@ -11,7 +11,6 @@ logger = get_formatted_logger()
 
 
 # 推送日志，向前端流式输出
-
 async def stream_output(
     type, content, output, websocket=None, output_log=True, metadata=None
 ):

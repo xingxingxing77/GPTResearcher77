@@ -820,8 +820,13 @@ class ResearchConductor:
 
         return new_urls
 
+
+    # 遍历所有检索器，把搜索结果分流成"已预取内容的 URL"和"待抓取的 URL"两类，最终返回去重、打乱后的待抓取 URL 列表和预取内容列表。
     async def _search_relevant_source_urls(self, query, query_domains: list | None = None):
+
+        # 待抓取的 URL 列表
         new_search_urls = []
+        # 已预取完整内容的列表
         prefetched_content = []
         if query_domains is None:
             query_domains = []
