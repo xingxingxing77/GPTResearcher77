@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "GPT Researcher 报告任务生命周期",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "docs/gpt-researcher-lifecycle.html",
+    "viewBox": [
+      1080,
+      660
+    ],
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "主流程"
+    },
+    {
+      "id": "exceptions",
+      "label": "失败恢复"
+    },
+    {
+      "id": "terminal",
+      "label": "终止退出"
+    }
+  ],
+  "states": [
+    {
+      "id": "connected",
+      "type": "start",
+      "label": "WS 连接",
+      "sublabel": "接收 start 命令",
+      "lane": "main",
+      "col": 0,
+      "step": "01"
+    },
+    {
+      "id": "researching",
+      "type": "active",
+      "label": "研究执行",
+      "sublabel": "检索 · 抓取 · 压缩",
+      "lane": "main",
+      "col": 1,
+      "step": "02"
+    },
+    {
+      "id": "writing",
+      "type": "active",
+      "label": "撰写报告",
+      "sublabel": "流式生成",
+      "lane": "main",
+      "col": 2,
+      "step": "03"
+    },
+    {
+      "id": "exporting",
+      "type": "active",
+      "label": "导出文件",
+      "sublabel": "PDF · DOCX · MD",
+      "lane": "main",
+      "col": 3,
+      "step": "04"
+    },
+    {
+      "id": "finished",
+      "type": "success",
+      "label": "已交付",
+      "sublabel": "前端渲染",
+      "lane": "main",
+      "col": 4,
+      "step": "05"
+    },
+    {
+      "id": "error",
+      "type": "failure",
+      "label": "任务失败",
+      "sublabel": "WS error 消息",
+      "lane": "exceptions",
+      "col": 0,
+      "yOffset": 78
+    },
+    {
+      "id": "cancelled",
+      "type": "failure",
+      "label": "已取消",
+      "sublabel": "WS 连接断开",
+      "lane": "terminal",
+      "col": 1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "connected-to-researching",
+      "from": "connected",
+      "to": "researching",
+      "label": "start 受理",
+      "labelAt": [
+        171,
+        206
+      ]
+    },
+    {
+      "id": "researching-to-writing",
+      "from": "researching",
+      "to": "writing",
+      "label": "上下文就绪",
+      "labelAt": [
+        325,
+        206
+      ]
+    },
+    {
+      "id": "writing-to-exporting",
+      "from": "writing",
+      "to": "exporting",
+      "label": "报告完成",
+      "labelAt": [
+        479,
+        206
+      ]
+    },
+    {
+      "id": "exporting-to-finished",
+      "from": "exporting",
+      "to": "finished",
+      "label": "path 消息",
+      "labelAt": [
+        633,
+        206
+      ]
+    },
+    {
+      "id": "researching-to-error",
+      "from": "researching",
+      "to": "error",
+      "label": "研究异常",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "via": [
+        [
+          248,
+          320
+        ],
+        [
+          402,
+          320
+        ]
+      ]
+    },
+    {
+      "id": "error-to-connected",
+      "from": "error",
+      "to": "connected",
+      "label": "重新发起",
+      "fromSide": "left",
+      "toSide": "left",
+      "via": [
+        [
+          20,
+          385
+        ],
+        [
+          20,
+          157
+        ]
+      ]
+    },
+    {
+      "id": "researching-to-cancelled",
+      "from": "researching",
+      "to": "cancelled",
+      "label": "WS 断开",
+      "fromSide": "top",
+      "toSide": "right",
+      "via": [
+        [
+          248,
+          80
+        ],
+        [
+          1000,
+          80
+        ],
+        [
+          1000,
+          479
+        ]
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "主生命周期",
+      "items": [
+        "一次 start 命令历经研究、写作、导出三段执行态",
+        "每阶段经 stream_output 推送 logs / report / path 消息"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "冲突与终止",
+      "items": [
+        "同一连接任务进行中收到的新 start 会被拒绝并提示等待",
+        "任一阶段异常推送 WS error；连接断开会取消运行中的任务"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "GPT Researcher 系统架构",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "docs/gpt-researcher-architecture.html",
+    "repository": {
+      "url": "https://github.com/assafelovic/gpt-researcher.git",
+      "revision": "5d84d2f5553e70a2765a8ff3a0d2672d60437ce8"
+    },
+    "views": [
+      {
+        "id": "request-path",
+        "label": "请求主路径",
+        "focus": [
+          "user",
+          "nextjs",
+          "fastapi",
+          "researcher",
+          "skills",
+          "retrievers"
+        ],
+        "note": "跟随一次研究请求从浏览器到检索引擎的完整链路。"
+      },
+      {
+        "id": "context-pipeline",
+        "label": "上下文管线",
+        "focus": [
+          "skills",
+          "pipeline",
+          "llm"
+        ],
+        "note": "原始页面如何经抓取与嵌入相似度压缩为可用上下文。"
+      },
+      {
+        "id": "delivery-and-extensions",
+        "label": "交付与扩展",
+        "focus": [
+          "fastapi",
+          "reportstore",
+          "exports",
+          "multiagents"
+        ],
+        "note": "报告持久化、文件导出与 LangGraph 多智能体分支。"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "用户",
+      "sublabel": "浏览器",
+      "pos": [
+        20,
+        380
+      ],
+      "size": [
+        110,
+        60
+      ]
+    },
+    {
+      "id": "nextjs",
+      "type": "frontend",
+      "label": "Next.js 前端",
+      "sublabel": "frontend/nextjs :3000",
+      "tag": "useWebSocket",
+      "pos": [
+        230,
+        372
+      ],
+      "size": [
+        160,
+        76
+      ],
+      "sources": [
+        {
+          "path": "frontend/nextjs/hooks/useWebSocket.ts",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "id": "fastapi",
+      "type": "backend",
+      "label": "FastAPI 服务",
+      "sublabel": "backend/server/app.py :8000",
+      "tag": "REST + /ws",
+      "pos": [
+        510,
+        372
+      ],
+      "size": [
+        170,
+        76
+      ],
+      "sources": [
+        {
+          "path": "backend/server/app.py",
+          "line": 362
+        },
+        {
+          "path": "backend/server/server_utils.py",
+          "line": 126
+        }
+      ]
+    },
+    {
+      "id": "multiagents",
+      "type": "backend",
+      "label": "LangGraph 多智能体",
+      "sublabel": "multi_agents/",
+      "tag": "multi_agents 类型",
+      "pos": [
+        510,
+        200
+      ],
+      "size": [
+        170,
+        64
+      ],
+      "sources": [
+        {
+          "path": "multi_agents/agents/orchestrator.py",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "id": "reportstore",
+      "type": "database",
+      "label": "ReportStore",
+      "sublabel": "data/reports.json",
+      "pos": [
+        510,
+        550
+      ],
+      "size": [
+        170,
+        64
+      ],
+      "sources": [
+        {
+          "path": "backend/server/report_store.py",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "researcher",
+      "type": "backend",
+      "label": "GPTResearcher",
+      "sublabel": "gpt_researcher/agent.py",
+      "tag": "conduct_research → write_report",
+      "pos": [
+        830,
+        366
+      ],
+      "size": [
+        180,
+        88
+      ],
+      "sources": [
+        {
+          "path": "gpt_researcher/agent.py",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "cloud",
+      "label": "LLM Provider",
+      "sublabel": "llm_provider/generic",
+      "tag": "OpenAI 等多家",
+      "pos": [
+        830,
+        200
+      ],
+      "size": [
+        180,
+        64
+      ],
+      "sources": [
+        {
+          "path": "gpt_researcher/utils/llm.py",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "exports",
+      "type": "database",
+      "label": "导出与日志",
+      "sublabel": "outputs/",
+      "tag": "PDF · DOCX · MD · JSON",
+      "pos": [
+        830,
+        550
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "skills",
+      "type": "backend",
+      "label": "研究技能",
+      "sublabel": "skills/ · actions/",
+      "tag": "规划 · 检索 · 抓取 · 写作",
+      "pos": [
+        1150,
+        366
+      ],
+      "size": [
+        170,
+        88
+      ],
+      "sources": [
+        {
+          "path": "gpt_researcher/skills/researcher.py",
+          "line": 97
+        },
+        {
+          "path": "gpt_researcher/skills/writer.py",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "id": "retrievers",
+      "type": "cloud",
+      "label": "检索引擎",
+      "sublabel": "retrievers/ · 20+",
+      "tag": "Tavily 默认",
+      "pos": [
+        1150,
+        200
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "pipeline",
+      "type": "backend",
+      "label": "抓取与压缩",
+      "sublabel": "scraper/ · compression.py",
+      "tag": "嵌入相似度过滤",
+      "pos": [
+        1150,
+        550
+      ],
+      "size": [
+        170,
+        64
+      ],
+      "sources": [
+        {
+          "path": "gpt_researcher/scraper/scraper.py",
+          "line": 25
+        },
+        {
+          "path": "gpt_researcher/context/compression.py",
+          "line": 85
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "前端 frontend/",
+      "wraps": [
+        "nextjs"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "多智能体 multi_agents/",
+      "wraps": [
+        "multiagents"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "后端服务 backend/",
+      "wraps": [
+        "fastapi",
+        "reportstore",
+        "exports"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-to-nextjs",
+      "from": "user",
+      "to": "nextjs",
+      "label": "发起研究",
+      "variant": "emphasis"
+    },
+    {
+      "id": "nextjs-to-fastapi",
+      "from": "nextjs",
+      "to": "fastapi",
+      "label": "WS start · REST",
+      "variant": "emphasis"
+    },
+    {
+      "id": "fastapi-to-multiagents",
+      "from": "fastapi",
+      "to": "multiagents",
+      "label": "multi_agents 任务",
+      "labelAt": [
+        595,
+        300
+      ]
+    },
+    {
+      "id": "fastapi-to-researcher",
+      "from": "fastapi",
+      "to": "researcher",
+      "label": "run_agent",
+      "variant": "emphasis"
+    },
+    {
+      "id": "fastapi-to-reportstore",
+      "from": "fastapi",
+      "to": "reportstore",
+      "label": "报告 CRUD",
+      "labelDy": 24
+    },
+    {
+      "id": "researcher-to-llm",
+      "from": "researcher",
+      "to": "llm",
+      "label": "流式补全"
+    },
+    {
+      "id": "researcher-to-exports",
+      "from": "researcher",
+      "to": "exports",
+      "label": "报告 markdown",
+      "labelDy": 24
+    },
+    {
+      "id": "researcher-to-skills",
+      "from": "researcher",
+      "to": "skills",
+      "label": "调度技能",
+      "variant": "emphasis"
+    },
+    {
+      "id": "skills-to-retrievers",
+      "from": "skills",
+      "to": "retrievers",
+      "label": "子查询搜索"
+    },
+    {
+      "id": "skills-to-pipeline",
+      "from": "skills",
+      "to": "pipeline",
+      "label": "抓取并压缩",
+      "labelDy": 24
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "接入与接口",
+      "items": [
+        "Next.js 前端通过 /ws 发送 start · chat 命令并接收流式日志",
+        "FastAPI 同层提供 REST：报告 CRUD、文件上传、后台生成"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "研究核心",
+      "items": [
+        "GPTResearcher 调度 skills/ 与 actions/ 中的研究技能",
+        "技能层经 scraper/ 抓取页面，Memory 嵌入支撑相似度压缩",
+        "LLM Provider 抽象多家模型，报告写作全程流式"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "数据与扩展",
+      "items": [
+        "ReportStore 以 JSON 文件持久化报告，outputs/ 存放导出与日志",
+        "report_type=multi_agents 时改走 LangGraph 多智能体编排"
+      ]
+    }
+  ]
+}

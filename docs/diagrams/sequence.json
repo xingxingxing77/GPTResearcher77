@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "GPT Researcher 报告生成调用链",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "docs/gpt-researcher-sequence.html",
+    "viewBox": [
+      1070,
+      688
+    ],
+    "column_fit": "spread"
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "用户",
+      "sublabel": "浏览器"
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Next.js 前端",
+      "sublabel": "useWebSocket"
+    },
+    {
+      "id": "ws",
+      "type": "backend",
+      "label": "FastAPI /ws",
+      "sublabel": "WebSocketManager"
+    },
+    {
+      "id": "agent",
+      "type": "backend",
+      "label": "GPTResearcher",
+      "sublabel": "BasicReport"
+    },
+    {
+      "id": "llm",
+      "type": "cloud",
+      "label": "LLM Provider",
+      "sublabel": "choose_agent · 写作"
+    },
+    {
+      "id": "conductor",
+      "type": "backend",
+      "label": "研究编排",
+      "sublabel": "ResearchConductor"
+    },
+    {
+      "id": "datasrc",
+      "type": "cloud",
+      "label": "搜索与网页",
+      "sublabel": "Tavily 等"
+    },
+    {
+      "id": "comp",
+      "type": "backend",
+      "label": "上下文压缩",
+      "sublabel": "Memory 嵌入"
+    }
+  ],
+  "segments": [
+    {
+      "from": 165,
+      "to": 250,
+      "label": "任务接入"
+    },
+    {
+      "from": 257,
+      "to": 500,
+      "label": "研究执行"
+    },
+    {
+      "from": 508,
+      "to": 640,
+      "label": "报告生成与交付"
+    }
+  ],
+  "messages": [
+    {
+      "id": "input-task",
+      "from": "user",
+      "to": "ui",
+      "y": 178,
+      "label": "输入任务并开始"
+    },
+    {
+      "id": "ws-start",
+      "from": "ui",
+      "to": "ws",
+      "y": 206,
+      "label": "start {task, report_type…}",
+      "variant": "emphasis"
+    },
+    {
+      "id": "run-agent",
+      "from": "ws",
+      "to": "agent",
+      "y": 234,
+      "label": "run_agent → BasicReport"
+    },
+    {
+      "id": "conduct",
+      "from": "agent",
+      "to": "conductor",
+      "y": 262,
+      "label": "conduct_research()（含 choose_agent）"
+    },
+    {
+      "id": "plan-outline",
+      "from": "conductor",
+      "to": "llm",
+      "y": 290,
+      "label": "plan_research_outline 子查询"
+    },
+    {
+      "id": "search",
+      "from": "conductor",
+      "to": "datasrc",
+      "y": 318,
+      "label": "各子查询并发检索",
+      "variant": "emphasis"
+    },
+    {
+      "id": "search-result",
+      "from": "datasrc",
+      "to": "conductor",
+      "y": 346,
+      "label": "URL + 摘要",
+      "variant": "return"
+    },
+    {
+      "id": "scrape",
+      "from": "conductor",
+      "to": "datasrc",
+      "y": 374,
+      "label": "browse_urls 抓取正文图片"
+    },
+    {
+      "id": "scrape-result",
+      "from": "datasrc",
+      "to": "conductor",
+      "y": 402,
+      "label": "页面内容",
+      "variant": "return"
+    },
+    {
+      "id": "compress",
+      "from": "conductor",
+      "to": "comp",
+      "y": 430,
+      "label": "嵌入相似度过滤"
+    },
+    {
+      "id": "compress-result",
+      "from": "comp",
+      "to": "conductor",
+      "y": 458,
+      "label": "压缩后上下文",
+      "variant": "return"
+    },
+    {
+      "id": "context-ready",
+      "from": "conductor",
+      "to": "agent",
+      "y": 486,
+      "label": "context 就绪",
+      "variant": "return"
+    },
+    {
+      "id": "generate",
+      "from": "agent",
+      "to": "llm",
+      "y": 514,
+      "label": "generate_report (stream=True)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "stream-report",
+      "from": "llm",
+      "to": "ws",
+      "y": 542,
+      "label": "流式 type:report 块",
+      "variant": "emphasis"
+    },
+    {
+      "id": "send-path",
+      "from": "ws",
+      "to": "ui",
+      "y": 570,
+      "label": "type:path 导出文件",
+      "variant": "return"
+    },
+    {
+      "id": "render",
+      "from": "ui",
+      "to": "user",
+      "y": 598,
+      "label": "渲染报告 + 下载链接",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "ui",
+      "from": 173,
+      "to": 603,
+      "type": "frontend"
+    },
+    {
+      "participant": "ws",
+      "from": 201,
+      "to": 575,
+      "type": "backend"
+    },
+    {
+      "participant": "agent",
+      "from": 229,
+      "to": 519,
+      "type": "backend"
+    },
+    {
+      "participant": "llm",
+      "from": 285,
+      "to": 307,
+      "type": "cloud"
+    },
+    {
+      "participant": "llm",
+      "from": 509,
+      "to": 547,
+      "type": "cloud"
+    },
+    {
+      "participant": "conductor",
+      "from": 257,
+      "to": 491,
+      "type": "backend"
+    },
+    {
+      "participant": "datasrc",
+      "from": 313,
+      "to": 407,
+      "type": "cloud"
+    },
+    {
+      "participant": "comp",
+      "from": 425,
+      "to": 463,
+      "type": "backend"
+    }
+  ]
+}

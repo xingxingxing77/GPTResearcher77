@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "GPT Researcher 研究数据流",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "docs/gpt-researcher-dataflow.html",
+    "viewBox": [
+      1080,
+      602
+    ]
+  },
+  "stages": [
+    {
+      "label": "来源"
+    },
+    {
+      "label": "检索"
+    },
+    {
+      "label": "抓取"
+    },
+    {
+      "label": "压缩与存储"
+    },
+    {
+      "label": "生成与消费"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "webpages",
+      "type": "external",
+      "label": "互联网网页",
+      "sublabel": "正文 + 图片",
+      "stage": 0,
+      "row": 0
+    },
+    {
+      "id": "localdocs",
+      "type": "database",
+      "label": "本地文档",
+      "sublabel": "DOC_PATH",
+      "stage": 0,
+      "row": 2
+    },
+    {
+      "id": "retriever",
+      "type": "cloud",
+      "label": "检索引擎",
+      "sublabel": "retrievers/",
+      "stage": 1,
+      "row": 1
+    },
+    {
+      "id": "scraper",
+      "type": "backend",
+      "label": "抓取器",
+      "sublabel": "scraper/",
+      "stage": 2,
+      "row": 1
+    },
+    {
+      "id": "memory",
+      "type": "database",
+      "label": "Memory 嵌入",
+      "sublabel": "embeddings.py",
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "compressor",
+      "type": "backend",
+      "label": "ContextCompressor",
+      "sublabel": "compression.py",
+      "stage": 3,
+      "row": 1
+    },
+    {
+      "id": "context",
+      "type": "backend",
+      "label": "研究上下文",
+      "sublabel": "GPTResearcher.context",
+      "stage": 3,
+      "row": 3
+    },
+    {
+      "id": "frontend",
+      "type": "frontend",
+      "label": "报告 UI",
+      "sublabel": "Next.js",
+      "stage": 4,
+      "row": 0
+    },
+    {
+      "id": "llm",
+      "type": "cloud",
+      "label": "LLM 生成",
+      "sublabel": "generate_report",
+      "stage": 4,
+      "row": 1
+    },
+    {
+      "id": "exports",
+      "type": "database",
+      "label": "导出文件",
+      "sublabel": "outputs/",
+      "stage": 4,
+      "row": 2
+    },
+    {
+      "id": "reportstore",
+      "type": "database",
+      "label": "ReportStore",
+      "sublabel": "reports.json",
+      "stage": 4,
+      "row": 3
+    }
+  ],
+  "flows": [
+    {
+      "id": "webpages-to-scraper",
+      "from": "webpages",
+      "to": "scraper",
+      "label": "页面正文",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "top",
+      "via": [
+        [
+          530,
+          157
+        ]
+      ]
+    },
+    {
+      "id": "retriever-to-scraper",
+      "from": "retriever",
+      "to": "scraper",
+      "label": "URL + 摘要",
+      "variant": "emphasis",
+      "route": "straight",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "localdocs-to-compressor",
+      "from": "localdocs",
+      "to": "compressor",
+      "label": "文档块",
+      "fromSide": "right",
+      "toSide": "bottom",
+      "via": [
+        [
+          640,
+          385
+        ],
+        [
+          640,
+          330
+        ],
+        [
+          745,
+          330
+        ]
+      ]
+    },
+    {
+      "id": "scraper-to-compressor",
+      "from": "scraper",
+      "to": "compressor",
+      "label": "原始文档",
+      "route": "straight",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "memory-to-compressor",
+      "from": "memory",
+      "to": "compressor",
+      "label": "嵌入相似度",
+      "variant": "dashed",
+      "route": "straight",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [
+        745,
+        200
+      ]
+    },
+    {
+      "id": "compressor-to-context",
+      "from": "compressor",
+      "to": "context",
+      "label": "压缩后上下文",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "top",
+      "via": [
+        [
+          830,
+          271
+        ],
+        [
+          830,
+          450
+        ],
+        [
+          745,
+          450
+        ]
+      ],
+      "labelAt": [
+        788,
+        450
+      ]
+    },
+    {
+      "id": "context-to-llm",
+      "from": "context",
+      "to": "llm",
+      "label": "上下文 + 提示词",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left",
+      "via": [
+        [
+          850,
+          499
+        ],
+        [
+          850,
+          271
+        ]
+      ],
+      "labelAt": [
+        850,
+        240
+      ]
+    },
+    {
+      "id": "llm-to-frontend",
+      "from": "llm",
+      "to": "frontend",
+      "label": "流式 report + path",
+      "route": "straight",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "llm-to-exports",
+      "from": "llm",
+      "to": "exports",
+      "label": "markdown 导出",
+      "route": "straight",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [
+        960,
+        314
+      ]
+    },
+    {
+      "id": "frontend-to-reportstore",
+      "from": "frontend",
+      "to": "reportstore",
+      "label": "REST 保存",
+      "variant": "dashed",
+      "route": "vertical-channel",
+      "channelX": 1032,
+      "fromSide": "right",
+      "toSide": "right"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "主数据路径",
+      "items": [
+        "检索得 URL → 抓取正文 → 嵌入压缩 → LLM 流式生成"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "持久化与消费",
+      "items": [
+        "报告导出 outputs/，前端实时渲染并写入 ReportStore；MCP 结果亦可并入上下文"
+      ]
+    }
+  ]
+}

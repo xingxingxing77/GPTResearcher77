@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "GPT Researcher 研究工作流",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "docs/gpt-researcher-workflow.html",
+    "viewBox": [
+      860,
+      470
+    ],
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "ui",
+      "label": "前端界面"
+    },
+    {
+      "id": "agent",
+      "label": "代理编排"
+    },
+    {
+      "id": "research",
+      "label": "检索与上下文"
+    }
+  ],
+  "mainPath": [
+    "task",
+    "dispatch",
+    "plan",
+    "search",
+    "scrape",
+    "compress",
+    "write",
+    "deliver"
+  ],
+  "nodes": [
+    {
+      "id": "task",
+      "lane": "ui",
+      "col": 0,
+      "type": "external",
+      "label": "研究任务",
+      "sublabel": "WS start"
+    },
+    {
+      "id": "error",
+      "lane": "ui",
+      "col": 3,
+      "type": "security",
+      "label": "任务异常",
+      "sublabel": "WS error 消息"
+    },
+    {
+      "id": "deliver",
+      "lane": "ui",
+      "col": 5,
+      "type": "frontend",
+      "label": "实时呈现",
+      "sublabel": "report 块 + path"
+    },
+    {
+      "id": "dispatch",
+      "lane": "agent",
+      "col": 0,
+      "type": "backend",
+      "label": "运行代理",
+      "sublabel": "run_agent"
+    },
+    {
+      "id": "plan",
+      "lane": "agent",
+      "col": 2,
+      "type": "backend",
+      "label": "规划子查询",
+      "sublabel": "拆分研究任务"
+    },
+    {
+      "id": "write",
+      "lane": "agent",
+      "col": 5,
+      "type": "backend",
+      "label": "撰写报告",
+      "sublabel": "generate_report"
+    },
+    {
+      "id": "search",
+      "lane": "research",
+      "col": 2,
+      "type": "cloud",
+      "label": "多引擎检索",
+      "sublabel": "retrievers/"
+    },
+    {
+      "id": "scrape",
+      "lane": "research",
+      "col": 3,
+      "type": "backend",
+      "label": "抓取页面",
+      "sublabel": "browse_urls"
+    },
+    {
+      "id": "compress",
+      "lane": "research",
+      "col": 5,
+      "type": "backend",
+      "label": "压缩上下文",
+      "sublabel": "ContextCompressor"
+    }
+  ],
+  "edges": [
+    {
+      "id": "task-to-dispatch",
+      "from": "task",
+      "to": "dispatch",
+      "label": "start 命令"
+    },
+    {
+      "id": "dispatch-to-plan",
+      "from": "dispatch",
+      "to": "plan",
+      "label": "选定角色"
+    },
+    {
+      "id": "plan-to-search",
+      "from": "plan",
+      "to": "search",
+      "label": "子查询",
+      "variant": "emphasis"
+    },
+    {
+      "id": "search-to-scrape",
+      "from": "search",
+      "to": "scrape",
+      "label": "URL 列表",
+      "labelAt": [
+        365,
+        403
+      ]
+    },
+    {
+      "id": "scrape-to-compress",
+      "from": "scrape",
+      "to": "compress",
+      "label": "原始页面"
+    },
+    {
+      "id": "compress-to-write",
+      "from": "compress",
+      "to": "write",
+      "label": "上下文就绪",
+      "variant": "emphasis"
+    },
+    {
+      "id": "write-to-deliver",
+      "from": "write",
+      "to": "deliver",
+      "label": "report 块 + path",
+      "variant": "emphasis"
+    },
+    {
+      "id": "scrape-to-error",
+      "from": "scrape",
+      "to": "error",
+      "label": "检索 / 抓取异常",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "主流程",
+      "items": [
+        "start 命令触发 run_agent；choose_agent 选定角色后拆分子查询",
+        "子查询经 asyncio.gather 并发执行检索与抓取"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "上下文与交付",
+      "items": [
+        "Memory 嵌入支撑 ContextCompressor 相似度压缩，MCP 策略可并入",
+        "报告流式写出后导出 PDF / DOCX / MD，异常经 WS error 推送"
+      ]
+    }
+  ]
+}
