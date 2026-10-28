@@ -52,3 +52,15 @@ server_log.txt
 .cursorrules
 CURSOR_RULES.md
 /.history
+
+# 架构图表的自动视觉核验产物（截图/回执），不入库
+docs/*.visual-check.*
+
+# 联调证据产物（日志/截图/存储快照）不入库，仅保留工装脚本
+plan/联调产物/**
+!plan/联调产物/**/
+!plan/联调产物/**/*.py
+!plan/联调产物/**/*.js
+
+# 前端 UI 截图存档（大体积二进制），不入库
+前端图/
