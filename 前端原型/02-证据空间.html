@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>证据空间 · GPT Researcher</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23192237'/%3E%3Cpath d='M6 11h15v16H6zM13 5h13v16H13z' fill='none' stroke='%23b9acf2' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root {
+  --base:#192237; --panel:#232f47; --secondary:#2f3d58; --accent:#b9acf2;
+  --text:#eff2fb; --muted:#a7b3c9; --line:#3b4862; --soft-line:#303d56;
+  --font:Bahnschrift,"Segoe UI","Microsoft YaHei",sans-serif;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--base); color:var(--text); font:14px/1.6 var(--font); }
+button,input,textarea,select { font:inherit; }
+button,a,input,textarea,select { -webkit-tap-highlight-color:transparent; }
+button { cursor:pointer; color:inherit; }
+button:disabled { cursor:wait; opacity:.6; }
+a { color:inherit; text-decoration:none; }
+button { background:none; border:0; }
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+button,input,textarea,select { border-radius:5px; }
+button:hover:not(:disabled) { background-color:var(--secondary); }
+[hidden] { display:none!important; }
+svg { flex-shrink:0; }
+.icon { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.topbar { min-height:72px; padding:0 28px; display:flex; align-items:center; gap:24px; border-bottom:1px solid var(--line); }
+.brand { display:flex; align-items:center; gap:11px; white-space:nowrap; }
+.brand-mark { width:38px; height:38px; color:var(--accent); }
+.brand-name { font-size:17px; letter-spacing:.2px; line-height:1.25; }
+.brand-sub { display:block; color:var(--muted); font-size:10px; letter-spacing:1.1px; margin-top:4px; }
+.top-separator { height:25px; width:1px; background:var(--line); }
+.workspace-name { font-size:13px; color:var(--muted); }
+.top-actions { margin-left:auto; display:flex; align-items:center; gap:10px; }
+.compare { color:var(--muted); font-size:12px; padding:8px; white-space:nowrap; }
+.compare:hover { color:var(--text); }
+.button { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 13px; font-size:12px; line-height:1.5; white-space:nowrap; }
+.button.outline { border:1px solid var(--line); }
+.button.primary { background:var(--accent); color:var(--base); font-weight:600; }
+.button.primary:hover:not(:disabled) { background:#c9bff7; }
+.prototype-banner { position:sticky; top:0; z-index:5; display:flex; justify-content:center; align-items:center; gap:8px; height:29px; background:var(--panel); border-bottom:1px solid var(--soft-line); color:var(--muted); font-size:11px; letter-spacing:.4px; }
+.prototype-banner::before { content:""; width:5px; height:5px; background:var(--accent); border-radius:50%; }
+.workspace { display:grid; grid-template-columns:188px minmax(0,1fr) 306px; min-height:calc(100vh - 101px); }
+.chapter-rail { padding:31px 16px 22px; border-right:1px solid var(--line); display:flex; flex-direction:column; gap:28px; min-width:0; }
+.rail-caption { margin:0 12px 12px; color:var(--muted); font-size:11px; font-weight:400; }
+.chapter-nav { display:grid; gap:5px; }
+.chapter-link { display:flex; align-items:center; gap:11px; width:100%; padding:11px 12px; text-align:left; font-size:12px; }
+.chapter-link .icon { width:16px; height:16px; color:var(--muted); }
+.chapter-link.active { background:var(--panel); color:var(--accent); }
+.chapter-link.active .icon { color:var(--accent); }
+.rail-count { margin-left:auto; color:var(--muted); font-size:11px; }
+.history { border-top:1px solid var(--soft-line); padding-top:23px; }
+.history-list { display:grid; gap:6px; max-height:270px; overflow:auto; }
+.history-item { text-align:left; font-size:11px; line-height:1.7; padding:10px 11px; border-left:2px solid transparent; border-radius:0 4px 4px 0; }
+.history-item[aria-current="true"] { border-left-color:var(--accent); background:var(--panel); }
+.history-item span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.history-item small { display:block; font-size:10px; color:var(--muted); margin-top:3px; }
+.rail-note { margin:9px 12px 0; font-size:10px; color:var(--muted); }
+.rail-bottom { margin-top:auto; padding:20px 12px 2px; color:var(--muted); font-size:11px; }
+.rail-bottom svg { display:block; margin-bottom:10px; color:var(--accent); }
+.rail-bottom strong { color:var(--text); display:block; font-size:12px; font-weight:400; margin-bottom:3px; }
+.research-main { padding:30px 30px 40px; min-width:0; }
+.breadcrumb { display:flex; gap:9px; align-items:center; color:var(--muted); font-size:11px; margin-bottom:21px; }
+.breadcrumb svg { width:13px; height:13px; }
+.hero-meta { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:11px; margin-bottom:12px; }
+.sample-badge { color:var(--accent); background:var(--panel); border:1px solid #514b70; padding:2px 7px; border-radius:3px; font-size:10px; }
+h1 { font-size:clamp(25px,2.2vw,34px); letter-spacing:-.7px; font-weight:500; line-height:1.4; margin:0 0 11px; overflow-wrap:anywhere; }
+.question-context { margin:0; font-size:12px; color:var(--muted); overflow-wrap:anywhere; }
+.demo-result { margin:13px 0 0; padding:8px 10px; border-left:2px solid var(--accent); background:var(--panel); color:var(--accent); font-size:11px; }
+.lifecycle { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:20px 0 21px; }
+.lifecycle ol { display:flex; align-items:center; list-style:none; margin:0; padding:0; gap:9px; }
+.lifecycle li { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:10px; }
+.lifecycle li:not(:last-child)::after { content:""; height:1px; width:15px; background:var(--line); margin-left:3px; }
+.step-mark { width:13px; height:13px; display:inline-flex; justify-content:center; align-items:center; border:1px solid #6c648a; color:var(--accent); border-radius:50%; font-size:9px; }
+.lifecycle li.pending .step-mark { color:transparent; border-color:var(--line); }
+.lifecycle li.current { color:var(--text); }
+.lifecycle li.current .step-mark { background:var(--accent); color:var(--base); }
+.lifecycle-status { margin-left:auto; font-size:10px; color:var(--accent); }
+.view-tabs { display:flex; gap:26px; border-bottom:1px solid var(--line); margin-bottom:25px; }
+.view-tab { padding:12px 0; color:var(--muted); border-radius:0; position:relative; font-size:12px; }
+.view-tab[aria-selected="true"] { color:var(--text); }
+.view-tab[aria-selected="true"]::after { content:""; position:absolute; bottom:-1px; left:0; right:0; height:2px; background:var(--accent); }
+.view-tab .tab-count { font-size:10px; color:var(--muted); margin-left:6px; }
+.section-heading { display:flex; align-items:center; gap:10px; margin-bottom:7px; }
+h2 { margin:0; font-size:16px; font-weight:500; letter-spacing:.1px; }
+.section-heading .annotation { margin-left:auto; color:var(--muted); font-size:10px; }
+.section-description { color:var(--muted); font-size:11px; margin:0 0 18px; line-height:1.8; }
+.matrix-shell { overflow-x:auto; border:1px solid var(--line); border-radius:5px; scrollbar-color:var(--line) var(--panel); }
+.matrix { width:100%; min-width:585px; border-collapse:collapse; table-layout:fixed; font-size:11px; }
+.matrix th,.matrix td { border-right:1px solid var(--soft-line); border-bottom:1px solid var(--soft-line); }
+.matrix th:last-child,.matrix td:last-child { border-right:0; }
+.matrix tr:last-child th,.matrix tr:last-child td { border-bottom:0; }
+.matrix thead th { background:var(--panel); padding:13px 8px 11px; text-align:center; vertical-align:top; font-weight:400; }
+.matrix thead th:first-child { width:29%; padding-left:16px; text-align:left; vertical-align:middle; color:var(--muted); }
+.source-heading { display:flex; flex-direction:column; align-items:center; gap:5px; width:100%; padding:0; font-size:10px; color:var(--muted); }
+.source-heading b { color:var(--accent); font-size:12px; font-weight:500; }
+.matrix tbody th { text-align:left; padding:18px 15px; font-weight:400; line-height:1.8; }
+.matrix tbody td { text-align:center; padding:7px; }
+.matrix td.selected-column { background:#202b42; }
+.citation-link { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-width:55px; padding:6px 7px; font-size:10px; }
+.citation-link .cite-code { font-size:10px; color:var(--accent); }
+.citation-link.support { background:#363951; color:#e1d9fb; }
+.citation-link.supplement { background:var(--panel); color:var(--muted); }
+.citation-link.verify { border:1px dashed #58627c; color:var(--muted); }
+.no-evidence { color:#8491aa; }
+.matrix-legend { display:flex; flex-wrap:wrap; gap:16px; margin:11px 0 25px; color:var(--muted); font-size:10px; }
+.matrix-legend span { display:flex; align-items:center; gap:6px; }
+.legend-dot { width:7px; height:7px; background:#8981aa; border-radius:2px; }
+.legend-dot.secondary { background:#64738e; }
+.legend-dot.outlined { background:none; border:1px dashed var(--muted); }
+.synthesis { display:grid; grid-template-columns:33px minmax(0,1fr); gap:10px; background:var(--panel); border-left:2px solid var(--accent); padding:18px 20px 18px 15px; margin-bottom:26px; }
+.synthesis .icon { color:var(--accent); width:23px; height:23px; margin-top:3px; }
+.synthesis h3 { margin:0 0 6px; font-size:13px; font-weight:500; }
+.synthesis p { margin:0; color:var(--muted); font-size:12px; line-height:1.95; }
+.inline-cite { color:var(--accent); padding:0 4px; margin:0 2px; font-size:11px; vertical-align:baseline; }
+.read-report { padding:0; margin-top:10px; color:var(--accent); font-size:11px; display:inline-flex; align-items:center; gap:5px; }
+.read-report .icon { width:13px; height:13px; margin:0; }
+.evidence-notes { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); margin-top:15px; }
+.evidence-note { padding:17px 20px 0 0; }
+.evidence-note+ .evidence-note { border-left:1px solid var(--soft-line); padding-left:20px; }
+.evidence-note h3 { font-size:12px; font-weight:400; margin:0 0 7px; }
+.evidence-note p { margin:0; color:var(--muted); font-size:11px; line-height:1.9; }
+.source-workbench { margin-top:21px; }
+.search-wrap { display:flex; align-items:center; gap:9px; border:1px solid var(--line); background:var(--panel); padding:9px 12px; border-radius:5px; }
+.search-wrap .icon { color:var(--muted); width:16px; height:16px; }
+.search-wrap input { background:none; border:0; outline-offset:7px; color:var(--text); width:100%; min-width:0; font-size:12px; }
+input::placeholder,textarea::placeholder { color:var(--muted); opacity:1; }
+.filter-row { display:flex; gap:7px; flex-wrap:wrap; margin:14px 0 18px; }
+.filter-button { padding:5px 9px; font-size:11px; color:var(--muted); border:1px solid transparent; }
+.filter-button[aria-pressed="true"] { background:var(--secondary); color:var(--text); border-color:var(--line); }
+.results-label { color:var(--muted); font-size:11px; margin:0 0 10px; }
+.source-row { display:grid; grid-template-columns:32px minmax(0,1fr) 22px; gap:12px; padding:19px 0; border-top:1px solid var(--line); align-items:start; }
+.source-index { color:var(--accent); font-size:12px; padding-top:2px; }
+.source-title { text-align:left; padding:0; font-size:14px; font-weight:500; }
+.source-row p { margin:6px 0; color:var(--muted); font-size:12px; line-height:1.85; }
+.source-row small { color:var(--muted); font-size:10px; }
+.source-open { padding:4px; color:var(--muted); }
+.empty-state { text-align:center; padding:40px 15px; border-top:1px solid var(--line); color:var(--muted); }
+.empty-state strong { display:block; color:var(--text); font-size:14px; margin-bottom:5px; font-weight:400; }
+.report-toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.report-toolbar span { font-size:11px; color:var(--muted); }
+.report-article { max-width:760px; margin:auto; }
+.report-article h2 { font-size:21px; line-height:1.6; margin:25px 0 11px; }
+.report-article h3 { font-size:16px; font-weight:500; margin:27px 0 11px; padding-top:22px; border-top:1px solid var(--line); }
+.report-article p { color:#c5cee0; font-size:13px; line-height:2.1; margin:11px 0; }
+.report-article strong { font-weight:500; color:var(--text); }
+.report-disclaimer { background:var(--panel); border-left:2px solid var(--accent); padding:13px 15px; font-size:11px; color:var(--muted); line-height:1.9; }
+.report-article ul { padding-left:20px; color:#c5cee0; font-size:13px; line-height:2; }
+.report-article li { padding-left:3px; margin-bottom:7px; }
+.report-end { color:var(--muted); font-size:11px; border-top:1px solid var(--line); padding-top:20px; margin-top:27px; }
+.context-pane { min-width:0; background:var(--panel); border-left:1px solid var(--line); padding:28px 22px 22px; }
+.context-head { display:flex; align-items:center; gap:8px; padding-bottom:18px; border-bottom:1px solid var(--line); }
+.context-head .icon { color:var(--accent); }
+.context-head h2 { font-size:13px; }
+.context-head span { color:var(--muted); font-size:10px; margin-left:auto; }
+.selected-meta { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:10px; margin:21px 0 9px; }
+.source-number { background:var(--secondary); color:var(--accent); padding:2px 7px; font-size:11px; border-radius:3px; }
+.context-pane h3 { font-size:16px; font-weight:500; line-height:1.7; margin:0 0 5px; }
+.source-origin { margin:0 0 18px; color:var(--muted); font-size:10px; }
+.excerpt { margin:0 0 20px; padding:14px 15px; background:var(--base); border-radius:4px; font-size:12px; line-height:1.95; color:#d2d9e9; position:relative; }
+.excerpt::before { content:"“"; display:block; font-size:28px; line-height:1; color:var(--accent); margin-bottom:3px; }
+.context-detail { margin:0 0 16px; }
+.context-detail dt { color:var(--muted); font-size:10px; margin-bottom:5px; }
+.context-detail dd { margin:0; font-size:11px; line-height:1.9; color:#ccd4e5; }
+.context-detail.limitation dd { color:var(--muted); }
+.context-full { width:100%; margin:2px 0 24px; font-size:11px; }
+.chat-section { border-top:1px solid var(--line); padding-top:21px; }
+.chat-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+.chat-heading h2 { font-size:13px; }
+.chat-heading .icon { color:var(--accent); width:17px; height:17px; }
+.chat-subtitle { margin:0 0 15px; font-size:10px; color:var(--muted); }
+.chat-log { max-height:290px; overflow-y:auto; padding-right:2px; scrollbar-color:var(--line) var(--panel); }
+.chat-message { border-left:2px solid var(--line); padding:0 0 0 12px; margin-bottom:18px; }
+.chat-message.user { border-left-color:var(--accent); }
+.chat-message .message-label { font-size:10px; color:var(--accent); display:block; margin-bottom:6px; }
+.chat-message p { margin:0; font-size:11px; line-height:1.9; color:#cdd5e5; overflow-wrap:anywhere; white-space:pre-wrap; }
+.suggestion { text-align:left; border:1px solid var(--line); padding:7px 10px; font-size:10px; color:var(--muted); margin:0 0 14px; }
+.chat-input-wrap { background:var(--base); border:1px solid #52617c; border-radius:5px; padding:11px; }
+.chat-input-wrap textarea { background:none; border:0; width:100%; min-height:52px; resize:vertical; color:var(--text); font-size:11px; padding:0; display:block; }
+.chat-input-footer { display:flex; justify-content:space-between; align-items:center; margin-top:9px; }
+.chat-input-footer span { color:var(--muted); font-size:9px; }
+.chat-send { background:var(--accent); color:var(--base); padding:5px 7px; display:flex; align-items:center; }
+.chat-send:hover { color:var(--text); }
+.chat-send .icon { width:15px; height:15px; }
+.error { color:#efbdc4; font-size:11px; margin:7px 0 0; min-height:0; }
+.settings-summary { color:var(--muted); font-size:10px; margin:15px 0 0; overflow-wrap:anywhere; }
+dialog { width:min(560px,calc(100% - 32px)); max-height:calc(100dvh - 40px); padding:0; border:1px solid #5d6680; border-radius:9px; background:var(--panel); color:var(--text); box-shadow:0 24px 80px #10182780; }
+dialog::backdrop { background:#0c1324b8; }
+.dialog-content { padding:27px; }
+.dialog-heading { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-bottom:12px; }
+.dialog-heading h2 { font-size:20px; }
+.close-button { display:flex; align-items:center; justify-content:center; padding:6px; color:var(--muted); }
+.dialog-intro { font-size:12px; line-height:1.9; color:var(--muted); margin:0 0 23px; }
+.field { margin-bottom:19px; }
+.field label { display:block; font-size:12px; margin-bottom:8px; }
+.field input,.field textarea,.field select { display:block; width:100%; min-width:0; border:1px solid #58647d; background:var(--base); color:var(--text); padding:11px 12px; }
+.field textarea { resize:vertical; min-height:115px; }
+.field input[type="file"] { font-size:11px; padding:10px; }
+.field-hint { color:var(--muted); font-size:11px; margin:7px 0 0; overflow-wrap:anywhere; }
+.dialog-actions { display:flex; justify-content:flex-end; gap:9px; padding-top:5px; }
+.source-dialog-title { font-size:21px; font-weight:500; line-height:1.5; margin:16px 0; }
+.dialog-source-label { margin:19px 0 6px; font-size:11px; color:var(--accent); }
+.dialog-source-text { margin:0; font-size:13px; line-height:2; color:#ccd4e5; }
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:20; max-width:calc(100% - 32px); background:var(--secondary); border:1px solid #6c688c; padding:10px 18px; border-radius:5px; font-size:12px; box-shadow:0 8px 28px #111a2d66; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media (min-width:1550px) { .research-main { padding-left:45px; padding-right:45px; } .workspace { grid-template-columns:200px minmax(0,1fr) 330px; } .context-pane { padding-left:26px; padding-right:26px; } }
+@media (max-width:1180px) { .workspace { grid-template-columns:160px minmax(0,1fr) 275px; } .research-main { padding:25px 22px; } .context-pane { padding:25px 17px; } .chapter-rail { padding-left:10px; padding-right:10px; } .workspace-name,.top-separator { display:none; } .lifecycle-status { margin-left:0; } }
+@media (max-width:980px) { .workspace { grid-template-columns:160px minmax(0,1fr); } .context-pane { grid-column:2; border-top:1px solid var(--line); border-left:0; display:grid; grid-template-columns:1fr 1fr; gap:24px; } .chapter-rail { grid-row:1 / 3; } .chat-section { border-top:0; border-left:1px solid var(--line); padding:0 0 0 23px; } .context-full { margin-bottom:0; } }
+@media (max-width:680px) {
+  .topbar { padding:14px 16px; gap:12px; flex-wrap:wrap; min-height:unset; }
+  .brand-mark { width:32px; height:32px; } .brand-name { font-size:16px; } .brand-sub { font-size:9px; }
+  .top-actions { gap:5px; flex-wrap:wrap; flex:1; justify-content:flex-end; } .top-actions .button { padding:8px; }
+  .top-actions .settings-label { display:none; } .top-actions .compare { font-size:11px; padding:5px; }
+  .top-actions .new-label { display:none; } .prototype-banner { font-size:10px; }
+  .workspace { display:block; } .chapter-rail { padding:0 16px; border-right:0; border-bottom:1px solid var(--line); gap:0; }
+  .chapter-nav { display:flex; justify-content:space-between; gap:3px; } .chapter-link { width:auto; gap:7px; padding:13px 10px; font-size:11px; border-radius:0; }
+  .chapter-rail .rail-caption,.history,.rail-bottom { display:none; } .rail-count { margin-left:1px; }
+  .research-main { padding:23px 18px 30px; } .breadcrumb { margin-bottom:18px; } h1 { font-size:27px; letter-spacing:-.4px; }
+  .hero-meta { gap:8px; } .question-context { font-size:11px; } .lifecycle { gap:9px; padding:18px 0; }
+  .lifecycle ol { gap:5px; } .lifecycle li { gap:4px; font-size:9px; } .lifecycle li:not(:last-child)::after { width:8px; margin-left:0; }
+  .view-tabs { gap:26px; margin-bottom:23px; } .view-tab { font-size:12px; } .section-heading { flex-wrap:wrap; }
+  .section-heading .annotation { font-size:9px; } .synthesis { padding:16px 14px 16px 11px; gap:5px; grid-template-columns:28px minmax(0,1fr); }
+  .matrix-legend { gap:12px; } .evidence-note { padding-right:13px; } .evidence-note+ .evidence-note { padding-left:13px; }
+  .context-pane { display:block; padding:25px 20px; } .chat-section { border-left:0; padding:23px 0 0; margin-top:25px; border-top:1px solid var(--line); }
+  .chat-log { max-height:330px; } .dialog-content { padding:22px; } .dialog-heading h2 { font-size:18px; }
+  .dialog-actions { flex-wrap:wrap; } .report-toolbar { gap:10px; } .report-article h2 { font-size:20px; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+</style>
+</head>
+<body>
+<svg class="sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--base)"/><circle cx="16" cy="17" r="3" fill="var(--base)"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8zM14 3v5h5M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-sources" viewBox="0 0 24 24"><rect x="8" y="3" width="12" height="15" rx="2"/><path d="M15 21H4V7M12 8h4M12 12h4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M18 8c0 6-12 2-12 8"/></symbol>
+</defs></svg>
+<header class="topbar">
+  <a class="brand" href="./index.html" aria-label="GPT Researcher，返回方案对比">
+    <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 11h18v23H5z" stroke="currentColor" stroke-width="1.7"/><path d="M17 5h12l6 6v18H17z" fill="#192237" stroke="currentColor" stroke-width="1.7"/><path d="M29 5v6h6M22 17h8M22 22h5M10 18h7M10 24h7" stroke="currentColor" stroke-width="1.7"/><path d="M17 13v16h6" stroke="#eff2fb" stroke-width="1.7"/></svg>
+    <span class="brand-name">证据空间<span class="brand-sub">GPT Researcher</span></span>
+  </a>
+  <span class="top-separator"></span><span class="workspace-name">研究，不止于答案。</span>
+  <nav class="top-actions" aria-label="工作区操作">
+    <a class="compare" href="./index.html">方案对比</a>
+    <button class="button" type="button" data-action="settings" aria-label="研究设置"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span class="settings-label">研究设置</span></button>
+    <button class="button primary" type="button" data-action="new" aria-label="新建研究"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="new-label">新建研究</span></button>
+  </nav>
+</header>
+<div class="prototype-banner">交互原型 · 示例数据 · 未连接后端</div>
+<div class="workspace">
+  <aside class="chapter-rail" aria-label="研究章节与会话历史">
+    <div><p class="rail-caption">研究目录</p><nav class="chapter-nav" aria-label="章节导航">
+      <button class="chapter-link active" data-section="overview" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>研究概览</button>
+      <button class="chapter-link" data-section="sources"><svg class="icon" aria-hidden="true"><use href="#i-sources"/></svg>证据来源<span class="rail-count" data-total-sources></span></button>
+      <button class="chapter-link" data-section="report"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>完整报告</button>
+    </nav></div>
+    <section class="history"><h2 class="rail-caption">本次会话 <span id="history-count"></span></h2><div class="history-list" id="history-list"></div><p class="rail-note">仅保留到页面刷新</p></section>
+    <div class="rail-bottom"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg><strong>每个判断，都有来处。</strong>先看依据，再形成结论。<p>离线工作区 / 方案 B</p></div>
+  </aside>
+  <main class="research-main" id="main-content">
+    <div class="breadcrumb"><span>我的研究</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span>企业知识库选型</span></div>
+    <section aria-labelledby="research-title">
+      <div class="hero-meta"><span class="sample-badge">示例报告</span><span>技术选型研究</span><span>可追溯的阅读视图</span></div>
+      <h1 id="research-title">RAG 与长上下文，如何选择？</h1>
+      <p class="question-context" id="question-context">研究主题：企业知识库中，RAG 与长上下文如何选择？</p>
+      <p class="demo-result" id="demo-result" hidden>演示结果：正文为固定示例，不对应实时检索</p>
+      <div class="lifecycle" aria-label="研究生命周期">
+        <ol id="lifecycle"><li><span class="step-mark">✓</span>拆解问题</li><li><span class="step-mark">✓</span>整理来源</li><li><span class="step-mark">✓</span>关联证据</li><li><span class="step-mark">✓</span>形成报告</li></ol>
+        <span class="lifecycle-status" id="lifecycle-status" role="status">本地示例已完成</span>
+      </div>
+    </section>
+    <nav class="view-tabs" role="tablist" aria-label="研究视图">
+      <button class="view-tab" id="tab-overview" role="tab" data-view="overview" aria-selected="true" aria-controls="view-overview">研究概览</button>
+      <button class="view-tab" id="tab-sources" role="tab" data-view="sources" aria-selected="false" aria-controls="view-sources" tabindex="-1">证据来源<span class="tab-count" data-total-sources></span></button>
+      <button class="view-tab" id="tab-report" role="tab" data-view="report" aria-selected="false" aria-controls="view-report" tabindex="-1">完整报告</button>
+    </nav>
+    <section id="view-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+      <div class="section-heading"><h2>问题与证据的交点</h2><span class="annotation"><span id="question-count"></span> 个研究问题 / <span data-total-sources></span> 份示例来源</span></div>
+      <p class="section-description">沿着问题阅读，点击引用核对依据。关联强弱只表达这份示例的写作关系。</p>
+      <div class="matrix-shell" role="region" aria-label="可横向滚动的证据关系矩阵" tabindex="0"><table class="matrix" id="evidence-matrix"><caption class="sr-only">研究问题与四份示例资料的关联矩阵，点击引用查看来源</caption></table></div>
+      <p class="matrix-scroll-hint" style="color:var(--muted);font-size:10px;margin:8px 0" hidden>左右滑动，查看全部 4 份示例来源。</p>
+      <div class="matrix-legend"><span><i class="legend-dot"></i>支撑判断</span><span><i class="legend-dot secondary"></i>补充视角</span><span><i class="legend-dot outlined"></i>待验证</span><span>— 未覆盖</span></div>
+      <section class="synthesis" aria-labelledby="synthesis-title"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg><div>
+        <h3 id="synthesis-title">不是二选一，而是先分清知识的边界。</h3>
+        <p>频繁更新、需要权限与出处的知识，先考虑检索组织；边界清晰、需要跨段理解的材料，可评估长上下文。混合方案是否值得，仍要回到实际任务验证。<button class="inline-cite" data-source="s1" aria-label="查看来源 S1">[S1]</button><button class="inline-cite" data-source="s3" aria-label="查看来源 S3">[S3]</button></p>
+        <button class="read-report" data-section="report">阅读完整的决策思路<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div></section>
+      <div class="section-heading"><h2>结论之外，保留什么？</h2></div>
+      <div class="evidence-notes">
+        <section class="evidence-note"><h3>决策前提</h3><p>示例场景是企业内部知识问答。权限、更新频率与可追溯性应先进入需求清单，而不是在模型选定后补上。<button class="inline-cite" data-source="s2" aria-label="查看来源 S2">[S2]</button></p></section>
+        <section class="evidence-note"><h3>尚未验证</h3><p>本原型没有运行评测，不给出胜率、价格或性能排名。质量与成本的取舍，需要用自己的问题集检验。<button class="inline-cite" data-source="s4" aria-label="查看来源 S4">[S4]</button></p></section>
+      </div>
+    </section>
+    <section id="view-sources" role="tabpanel" aria-labelledby="tab-sources" tabindex="0" hidden>
+      <div class="section-heading"><h2>把来源放回上下文</h2><span class="annotation">全部为内置示例资料</span></div>
+      <p class="section-description">这些资料为演示编写，不是检索结果，也不指向真实出版物。</p>
+      <div class="source-workbench">
+        <label class="search-wrap" for="source-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">搜索来源标题或内容</span><input id="source-search" type="search" placeholder="搜索来源标题或内容" autocomplete="off"></label>
+        <div class="filter-row" role="group" aria-label="按来源类别筛选"><button class="filter-button" data-category="all" aria-pressed="true">全部</button><button class="filter-button" data-category="architecture" aria-pressed="false">架构笔记</button><button class="filter-button" data-category="requirements" aria-pressed="false">需求与场景</button><button class="filter-button" data-category="evaluation" aria-pressed="false">评估方案</button></div>
+        <p class="results-label" id="results-label" role="status"></p><div id="source-list"></div>
+        <div class="empty-state" id="source-empty" hidden><strong>没有匹配的示例来源</strong><span>换个关键词，或清除筛选重新查看。</span><div><button class="button outline" id="clear-filters" style="margin-top:16px">清除筛选</button></div></div>
+      </div>
+    </section>
+    <section id="view-report" role="tabpanel" aria-labelledby="tab-report" tabindex="0" hidden>
+      <div class="report-toolbar"><span>阅读稿 / 固定示例内容</span><button class="button outline" data-action="export"><svg class="icon" aria-hidden="true"><use href="#i-export"/></svg>导出 Markdown</button></div>
+      <article class="report-article" id="report-article">
+        <div class="report-disclaimer">示例说明：以下分析为交互设计编写，未执行文献检索或模型评测。引用指向本页内置示例资料，不构成真实研究证据；不应直接作为采购或架构决策依据。</div>
+        <h2>企业知识库中，RAG 与长上下文如何选择？</h2>
+        <p>这个问题可以先从“怎样提供足够且允许访问的资料”来理解，而不是只比较上下文窗口的长度。本示例把企业知识库拆成三个环节：知识如何更新、材料如何进入模型，以及回答如何被核验。RAG 与长上下文更适合被看作材料组织的不同手段，而不是天然互斥的产品类别。</p>
+        <h3>一、先描述任务，再讨论技术路线</h3>
+        <p>员工查询最新制度、分析一份完整合同、比较多个版本的项目方案，虽然都叫知识问答，实际需要的资料边界并不相同。选型前应列出问题类型、文档范围、访问角色、更新频率与引用要求。如果一个问题只能访问某个部门的文件，权限约束应先于上下文组装生效，而不能只依靠提示词要求模型忽略不该读取的材料。<button class="inline-cite" data-source="s2">[S2]</button></p>
+        <p><strong>本示例的首要建议是建立任务清单。</strong>为每种任务明确“什么材料可以被使用”“怎样算答对”“找不到时怎样回答”。这让后续比较围绕工作结果展开，而不是围绕某个技术名称展开。</p>
+        <h3>二、RAG：把知识选择过程显式化</h3>
+        <p>在这里，RAG 指先从知识集合中检索相关片段，再把片段与问题一起交给生成环节。它提供了一条可以检查的资料选择路径：某段内容为什么被找到，来自哪个版本，是否符合当前用户权限。对持续变化的知识，更新索引、保留文档版本与维护出处，可能比把更多文本一次性塞入上下文更贴近治理需要。<button class="inline-cite" data-source="s1">[S1]</button><button class="inline-cite" data-source="s2">[S2]</button></p>
+        <p>但“可以检查”不等于“已经可靠”。检索遗漏、切分破坏语义、排序偏差，都会让模型拿不到必要的信息。一个回答附带引用，也不意味着引用真的支持这句话。因此评估既要看检索到什么，也要逐句检查最终回答与原文的关系。</p>
+        <h3>三、长上下文：保留材料之间的连续性</h3>
+        <p>对于边界清楚的一组材料，例如需要一起阅读的主合同与附件，可以考虑在权限校验后将相关全文纳入上下文。这个思路减少了对预先切分的依赖，也使跨章节比较、前后定义核对成为可以尝试的任务。这里描述的是候选设计，不是已经验证的效果提升。<button class="inline-cite" data-source="s3">[S3]</button></p>
+        <p>更长的窗口不保证模型稳定使用所有信息。材料冗余、版本冲突、关键内容的位置，以及问题本身是否清楚，都应进入测试。仍需要保留文档标识与定位信息，让读者能够从结论返回原文；也需要测量实际使用场景下的延迟与成本，而非只看窗口上限。</p>
+        <h3>四、用同一组任务比较，也允许混合</h3>
+        <p>可以设置检索后生成、相关全文输入、检索定位后扩展上下文三条候选路径，在同一组有授权的样本上比较。混合方案可能带来额外的实现与维护工作，只有收益在实际任务中被观察到时，才值得保留。<button class="inline-cite" data-source="s4">[S4]</button></p>
+        <ul><li><strong>质量：</strong>答案是否正确、引用是否支持结论、资料不足时是否明确拒答。</li><li><strong>治理：</strong>是否遵守权限，更新与删除能否传播到实际回答使用的资料。</li><li><strong>使用成本：</strong>记录请求开销、响应时间与维护工作，明确样本与计算口径。</li></ul>
+        <p>如果问题主要围绕不断变化的分散知识，可把 RAG 作为候选起点；如果任务是阅读边界明确的完整材料，可把长上下文加入对照。最终决定应来自自己的任务集和约束条件。本页没有测量结果，以上方向只用于展示一个可追溯、可继续验证的分析过程。</p>
+        <footer class="report-end">报告结束 · 引用均可点击查看 · <span data-total-sources></span> 份内置示例资料</footer>
+      </article>
+    </section>
+  </main>
+  <aside class="context-pane" aria-label="来源上下文与示例对话">
+    <section aria-labelledby="context-title">
+      <div class="context-head"><svg class="icon" aria-hidden="true"><use href="#i-sources"/></svg><h2 id="context-title">来源上下文</h2><span>选中资料</span></div>
+      <div class="selected-meta"><span class="source-number" id="selected-code"></span><span id="selected-category"></span></div>
+      <h3 id="selected-title"></h3><p class="source-origin">内置示例 / 非真实出版物</p>
+      <blockquote class="excerpt" id="selected-excerpt"></blockquote>
+      <dl class="context-detail"><dt>在报告中如何使用</dt><dd id="selected-use"></dd></dl>
+      <dl class="context-detail limitation"><dt>这份资料的边界</dt><dd id="selected-limitation"></dd></dl>
+      <button class="button outline context-full" id="selected-open" data-source="s1">查看完整来源<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </section>
+    <section class="chat-section" aria-labelledby="chat-title">
+      <div class="chat-heading"><h2 id="chat-title">围绕证据继续问</h2><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></div>
+      <p class="chat-subtitle">基于固定示例资料，不调用模型</p>
+      <div class="chat-log" id="chat-log" role="log" aria-label="示例对话" aria-live="polite"><div class="chat-message"><span class="message-label">示例回答 · 阅读提示</span><p>可以从“什么情况下需要混合方案”开始。这里的回复只用于演示对话与引用的关联。</p></div></div>
+      <button class="suggestion" id="chat-suggestion">什么情况下需要混合方案？</button>
+      <form id="chat-form" novalidate><label class="sr-only" for="chat-input">向示例证据提问</label><div class="chat-input-wrap"><textarea id="chat-input" rows="2" maxlength="600" required aria-describedby="chat-error" placeholder="针对这些证据，继续提问…"></textarea><div class="chat-input-footer"><span>仅本次会话 · 不发送数据</span><button class="chat-send" type="submit" aria-label="发送问题"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div><p class="error" id="chat-error" role="alert"></p></form>
+      <p class="settings-summary" id="settings-summary"></p>
+    </section>
+  </aside>
+</div>
+<dialog id="research-dialog" aria-labelledby="new-title"><div class="dialog-content">
+  <div class="dialog-heading"><h2 id="new-title">从一个好问题开始</h2><button class="close-button" data-close aria-label="关闭新建研究"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <p class="dialog-intro">输入你想研究的问题，体验问题拆解到报告的本地流程。不会检索网络；完成后仍展示固定示例正文。</p>
+  <form id="research-form" novalidate><div class="field"><label for="research-input">研究问题</label><textarea id="research-input" maxlength="160" required aria-describedby="research-error research-hint" placeholder="你希望研究什么？"></textarea><p class="field-hint" id="research-hint">最多 160 字。标题随问题更新，正文不会重新生成。</p><p class="error" id="research-error" role="alert"></p></div><div class="dialog-actions"><button class="button outline" type="button" data-close>取消</button><button class="button primary" type="submit">开始本地演示</button></div></form>
+</div></dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-content">
+  <div class="dialog-heading"><h2 id="settings-title">研究设置</h2><button class="close-button" data-close aria-label="关闭研究设置"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <p class="dialog-intro">设置只保存于本次页面会话，用于演示界面状态，不改变固定示例内容。</p>
+  <form id="settings-form"><div class="field"><label for="setting-type">报告类型</label><select id="setting-type"><option>综合比较</option><option>决策备忘录</option><option>资料综述</option></select></div>
+    <div class="field"><label for="setting-source">资料来源</label><select id="setting-source"><option value="sample">内置示例资料</option><option value="local">本地文档（仅展示文件名）</option></select></div>
+    <div class="field" id="local-file-field" hidden><label for="local-file">选择本地文档</label><input type="file" id="local-file" accept=".pdf,.txt,.md,.docx" aria-describedby="file-description file-name"><p class="field-hint" id="file-description">只展示文件名，不读取文件内容、不上传、不参与研究。</p><p class="field-hint" id="file-name">尚未选择文件</p></div>
+    <div class="field"><label for="setting-tone">写作语气</label><select id="setting-tone"><option>客观分析</option><option>简洁摘要</option><option>技术详解</option></select></div>
+    <div class="dialog-actions"><button class="button outline" type="button" data-close>取消</button><button class="button primary" type="submit">保存设置</button></div>
+  </form>
+</div></dialog>
+<dialog id="source-dialog" aria-labelledby="source-dialog-title"><div class="dialog-content">
+  <div class="dialog-heading"><h2>来源详情</h2><button class="close-button" data-close aria-label="关闭来源详情"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <span class="sample-badge" id="source-dialog-meta"></span><h3 class="source-dialog-title" id="source-dialog-title"></h3>
+  <p class="dialog-intro">为本原型撰写的示例资料，不是真实论文或网络检索结果。无外部链接。</p>
+  <h4 class="dialog-source-label">资料正文</h4><p class="dialog-source-text" id="source-dialog-body"></p>
+  <h4 class="dialog-source-label">如何用于报告</h4><p class="dialog-source-text" id="source-dialog-use"></p>
+  <h4 class="dialog-source-label">局限与待验证事项</h4><p class="dialog-source-text" id="source-dialog-limitation"></p>
+  <div class="dialog-actions" style="margin-top:24px"><button class="button outline" data-close>返回研究</button></div>
+</div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const topic = '企业知识库中，RAG 与长上下文如何选择？';
+const sources = [
+  { id:'s1', code:'S1', short:'架构决策', title:'检索与上下文的架构决策备忘录', category:'architecture', label:'架构笔记',
+    excerpt:'检索负责缩小材料范围，上下文负责承载已选材料。二者可以配合，但都不能替代权限校验与答案核验。',
+    body:'本示例将知识问答分为资料选择、上下文组装与回答核验三个环节。RAG 通过检索选择相关片段，长上下文允许纳入更多连续材料。设计时可先依据任务确定资料边界，再讨论片段、全文或混合输入。每段材料应携带文档标识、版本和授权信息，方便将回答定位回原文。这里没有比较任何模型的实际效果。',
+    use:'支撑“先界定知识范围，再选材料组织方式”的分析；补充检索与全文输入可组合的设计思路。',
+    limitation:'这是架构思路，不是评测结果。没有成本、延迟或准确率数据，不能据此判断某种方案更优。' },
+  { id:'s2', code:'S2', short:'知识治理', title:'知识更新、权限与引用需求清单', category:'requirements', label:'需求与场景',
+    excerpt:'资料可被找到，不代表当前用户有权读取。更新、删除与访问范围需要在材料进入上下文前被检查。',
+    body:'示例需求清单包含文档归属、访问角色、版本有效期、更新频率、删除传播和出处定位。使用内部知识前应核验当前用户权限，并明确模型可看到的资料范围。回答中保留文档与段落定位，方便读者复核。权限控制不是 RAG 独有的能力，也不能因使用长上下文而省略。',
+    use:'用于说明企业知识库的治理前提，以及来源版本和引用定位应进入选型需求。',
+    limitation:'清单未覆盖具体公司的安全规范，也未验证任一权限实现。实际系统仍需独立安全评审。' },
+  { id:'s3', code:'S3', short:'连续阅读', title:'合同与附件的长文档阅读场景', category:'requirements', label:'需求与场景',
+    excerpt:'当问题依赖主合同和附件之间的定义与例外时，连续材料值得纳入对照测试；完整输入并不保证完整理解。',
+    body:'示例任务要求核对主合同定义、附件适用范围和前后版本差异。可以尝试在授权后输入相关全文，也可以先检索定位，再扩展相邻章节。需要观察关键条款位置、无关材料和矛盾版本是否改变回答。本文只是任务说明，没有使用真实合同或运行模型，因此不包含效果结论。',
+    use:'补充边界明确、跨段理解任务的长上下文候选思路，提醒保留原文连续性和引用定位。',
+    limitation:'未测量上下文长度、位置敏感性或回答质量。场景假设不能外推为长上下文的普遍优势。' },
+  { id:'s4', code:'S4', short:'评估设计', title:'企业问答的小规模对照评估方案', category:'evaluation', label:'评估方案',
+    excerpt:'用同一组有授权的问题比较候选路径，同时记录答案、引用、拒答、权限边界和使用成本。',
+    body:'为每类任务准备可核验答案与允许访问的资料。比较检索后生成、相关全文输入、检索加上下文扩展三种候选路径。人工检查答案是否正确、出处是否支持结论、资料不足时是否拒答。记录响应时间、请求成本和维护工作，并说明样本与计算口径。本方案未执行，没有实验结果。',
+    use:'支撑报告中的验证计划，同时把未测试的质量、成本与延迟明确标记为待验证。',
+    limitation:'仅提供评估设计。未给出样本规模或统计结果，不能当作任何产品或架构的排名依据。' }
+];
+const questions = [
+  { text:'事实更新与权限如何处理？', links:['support','support',null,'verify'] },
+  { text:'资料能否一次完整读入？', links:['supplement',null,'support','verify'] },
+  { text:'如何定位与复核答案？', links:['support','supplement','supplement','verify'] },
+  { text:'如何验证成本与质量？', links:['supplement',null,'supplement','support'] }
+];
+const relationLabels = { support:'支撑', supplement:'补充', verify:'待验证' };
+const state = { selected:'s1', category:'all', view:'overview', running:false, activeSession:0,
+  sessions:[{ id:0, question:topic, title:'RAG 与长上下文，如何选择？', demo:false }],
+  settings:{ type:'综合比较', source:'sample', tone:'客观分析', filename:'' }, draftFilename:'' };
+function node(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+function sourceButton(source, className, text) {
+  const button = node('button', className, text);
+  button.type = 'button'; button.dataset.source = source.id;
+  button.setAttribute('aria-label', '查看示例来源 ' + source.code + '：' + source.title);
+  return button;
+}
+function renderMatrix() {
+  const table = $('#evidence-matrix'), thead = node('thead'), header = node('tr');
+  const label = node('th', '', '研究问题'); label.scope = 'col'; header.append(label);
+  sources.forEach(source => {
+    const th = node('th'); th.scope = 'col';
+    const button = sourceButton(source, 'source-heading');
+    button.append(node('b', '', source.code), node('span', '', source.short)); th.append(button); header.append(th);
+  });
+  thead.append(header); const tbody = node('tbody');
+  questions.forEach(question => {
+    const row = node('tr'), title = node('th', '', question.text); title.scope = 'row'; row.append(title);
+    question.links.forEach((relation, index) => {
+      const cell = node('td'); cell.dataset.column = sources[index].id;
+      if (relation) {
+        const button = sourceButton(sources[index], 'citation-link ' + relation);
+        button.setAttribute('aria-label', question.text + ' ' + relationLabels[relation] + '，查看 ' + sources[index].code);
+        button.append(node('span', '', relationLabels[relation]), node('span', 'cite-code', '[' + sources[index].code + ']'));
+        cell.append(button);
+      } else { cell.append(node('span', 'no-evidence', '—')); cell.setAttribute('aria-label', '未覆盖'); }
+      row.append(cell);
+    }); tbody.append(row);
+  }); table.append(thead, tbody);
+}
+function selectSource(id) {
+  const source = sources.find(item => item.id === id); if (!source) return;
+  state.selected = id;
+  const values = { code:source.code, category:source.label, title:source.title, excerpt:source.excerpt, use:source.use, limitation:source.limitation };
+  Object.entries(values).forEach(([key, value]) => { $('#selected-' + key).textContent = value; });
+  $('#selected-open').dataset.source = id;
+  $$('[data-column]').forEach(cell => cell.classList.toggle('selected-column', cell.dataset.column === id));
+}
+function openSource(id) {
+  const source = sources.find(item => item.id === id); if (!source) return;
+  selectSource(id);
+  $('#source-dialog-meta').textContent = source.code + ' / ' + source.label + ' / 示例资料';
+  ['title','body','use','limitation'].forEach(key => { $('#source-dialog-' + key).textContent = source[key]; });
+  $('#source-dialog').showModal();
+}
+function showView(view, focus = false) {
+  state.view = view;
+  $$('[data-view]').forEach(tab => {
+    const active = tab.dataset.view === view;
+    tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
+    $('#view-' + tab.dataset.view).hidden = !active;
+    if (active && focus) tab.focus();
+  });
+  $$('.chapter-link').forEach(button => {
+    const active = button.dataset.section === view; button.classList.toggle('active', active);
+    if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
+  });
+}
+function renderSources() {
+  const term = $('#source-search').value.trim().toLocaleLowerCase();
+  const filtered = sources.filter(source => (state.category === 'all' || source.category === state.category) &&
+    [source.title, source.body, source.code, source.label].join(' ').toLocaleLowerCase().includes(term));
+  $('#source-list').replaceChildren();
+  filtered.forEach(source => {
+    const row = node('article', 'source-row'), content = node('div');
+    content.append(sourceButton(source, 'source-title', source.title), node('p', '', source.excerpt), node('small', '', source.label + ' / 内置示例 / 非真实出版物'));
+    row.append(node('span', 'source-index', source.code), content, sourceButton(source, 'source-open', '↗'));
+    $('#source-list').append(row);
+  });
+  $('#results-label').textContent = '显示 ' + filtered.length + ' / ' + sources.length + ' 份示例来源';
+  $('#source-empty').hidden = filtered.length !== 0;
+  $$('[data-category]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === state.category)));
+}
+let toastTimer;
+function toast(message) {
+  clearTimeout(toastTimer); $('#toast').textContent = message; $('#toast').hidden = false;
+  toastTimer = setTimeout(() => { $('#toast').hidden = true; }, 3200);
+}
+function renderHistory() {
+  $('#history-count').textContent = '(' + state.sessions.length + ')'; $('#history-list').replaceChildren();
+  [...state.sessions].reverse().forEach(session => {
+    const button = node('button', 'history-item'); button.dataset.session = String(session.id);
+    button.setAttribute('aria-current', String(state.activeSession === session.id)); button.title = session.question;
+    button.append(node('span', '', session.question), node('small', '', session.demo ? '本地演示 · 固定示例正文' : '预置示例研究'));
+    $('#history-list').append(button);
+  });
+}
+function displaySession(session) {
+  state.activeSession = session.id; $('#research-title').textContent = session.title;
+  $('#question-context').textContent = '研究主题：' + session.question;
+  $('#demo-result').hidden = !session.demo; renderHistory();
+}
+function updateSettingsSummary() {
+  const setting = state.settings;
+  $('#settings-summary').textContent = setting.type + ' · ' + (setting.source === 'local' ? '本地文档（未读取）' : '示例资料') + ' · ' + setting.tone;
+}
+function updateFileField() { $('#local-file-field').hidden = $('#setting-source').value !== 'local'; }
+document.addEventListener('click', event => {
+  const source = event.target.closest('[data-source]'); if (source) { openSource(source.dataset.source); return; }
+  const close = event.target.closest('[data-close]'); if (close) { close.closest('dialog').close(); return; }
+  const tab = event.target.closest('[data-view]'); if (tab) { showView(tab.dataset.view); return; }
+  const section = event.target.closest('[data-section]');
+  if (section) { showView(section.dataset.section, true); return; }
+  const category = event.target.closest('[data-category]'); if (category) { state.category = category.dataset.category; renderSources(); return; }
+  const sessionButton = event.target.closest('[data-session]');
+  if (sessionButton) {
+    if (state.running) { toast('本地演示进行中，请完成后切换研究。'); return; }
+    displaySession(state.sessions.find(item => item.id === Number(sessionButton.dataset.session))); showView('overview');
+  }
+});
+$('.view-tabs').addEventListener('keydown', event => {
+  const tabs = $$('[data-view]'); const index = tabs.indexOf(document.activeElement);
+  if (index < 0 || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+  event.preventDefault();
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+  showView(tabs[next].dataset.view, true);
+});
+$('#source-search').addEventListener('input', renderSources);
+$('#clear-filters').addEventListener('click', () => { $('#source-search').value = ''; state.category = 'all'; renderSources(); $('#source-search').focus(); });
+$('[data-action="new"]').addEventListener('click', () => {
+  $('#research-input').value = topic; $('#research-error').textContent = ''; $('#research-input').removeAttribute('aria-invalid');
+  $('#research-dialog').showModal(); $('#research-input').focus();
+});
+$('#research-form').addEventListener('submit', async event => {
+  event.preventDefault(); const input = $('#research-input'), question = input.value.trim();
+  if (!question) { $('#research-error').textContent = '请输入研究问题，不能只填写空格。'; input.setAttribute('aria-invalid','true'); input.focus(); return; }
+  if (state.running) return;
+  state.running = true; $('[data-action="new"]').disabled = true; $('#research-dialog').close(); showView('overview');
+  $('#research-title').textContent = question; $('#question-context').textContent = '研究主题：' + question; $('#demo-result').hidden = false;
+  const steps = $$('#lifecycle li');
+  for (let index = 0; index < steps.length; index++) {
+    steps.forEach((step, stepIndex) => { step.classList.toggle('pending', stepIndex > index); step.classList.toggle('current', stepIndex === index); $('.step-mark', step).textContent = stepIndex < index ? '✓' : '·'; });
+    $('#lifecycle-status').textContent = '本地演示 ' + (index + 1) + '/' + steps.length + '：' + ['拆解问题','整理示例来源','关联示例证据','载入固定报告'][index];
+    await new Promise(resolve => setTimeout(resolve, 300));
+  }
+  steps.forEach(step => { step.classList.remove('pending','current'); $('.step-mark', step).textContent = '✓'; });
+  const session = { id:state.sessions.length, question, title:question, demo:true }; state.sessions.push(session); displaySession(session);
+  $('#lifecycle-status').textContent = '本地示例已完成'; state.running = false; $('[data-action="new"]').disabled = false;
+  toast('演示完成，已加入本次会话。正文仍为固定示例。');
+});
+$('#research-input').addEventListener('input', () => { $('#research-error').textContent = ''; $('#research-input').removeAttribute('aria-invalid'); });
+$('[data-action="settings"]').addEventListener('click', () => {
+  const setting = state.settings; $('#setting-type').value = setting.type; $('#setting-source').value = setting.source; $('#setting-tone').value = setting.tone;
+  state.draftFilename = setting.filename; $('#local-file').value = ''; $('#file-name').textContent = setting.filename ? '已选择：' + setting.filename + '（仅文件名）' : '尚未选择文件';
+  updateFileField(); $('#settings-dialog').showModal();
+});
+$('#setting-source').addEventListener('change', updateFileField);
+$('#local-file').addEventListener('change', event => {
+  state.draftFilename = event.target.files[0]?.name || '';
+  $('#file-name').textContent = state.draftFilename ? '已选择：' + state.draftFilename + '（仅文件名，不上传）' : '尚未选择文件';
+});
+$('#settings-form').addEventListener('submit', event => {
+  event.preventDefault(); state.settings = { type:$('#setting-type').value, source:$('#setting-source').value, tone:$('#setting-tone').value, filename:state.draftFilename };
+  updateSettingsSummary(); $('#settings-dialog').close(); toast('设置已保存于本次会话；示例正文保持不变。');
+});
+$('#chat-suggestion').addEventListener('click', () => { $('#chat-input').value = '什么情况下需要混合方案？'; $('#chat-input').focus(); });
+$('#chat-form').addEventListener('submit', event => {
+  event.preventDefault(); const input = $('#chat-input'), question = input.value.trim();
+  if (!question) { $('#chat-error').textContent = '请输入问题，不能只填写空格。'; input.setAttribute('aria-invalid','true'); input.focus(); return; }
+  $('#chat-error').textContent = ''; input.removeAttribute('aria-invalid');
+  const userMessage = node('div', 'chat-message user'); userMessage.append(node('span', 'message-label', '你'), node('p', '', question)); $('#chat-log').append(userMessage);
+  const source = sources.find(item => item.id === state.selected), answer = node('div', 'chat-message');
+  answer.append(node('span', 'message-label', '示例回答 · 未调用模型'), node('p', '', '这是基于当前选中示例资料的固定摘录，并非针对问题生成的答案：' + source.excerpt + '\n\n需要结合实际任务验证，不能据此判断哪种方案更优。'), sourceButton(source, 'inline-cite', '[' + source.code + ']'));
+  $('#chat-log').append(answer); input.value = ''; $('#chat-suggestion').hidden = true; $('#chat-log').scrollTop = $('#chat-log').scrollHeight; input.focus();
+});
+$('#chat-input').addEventListener('input', () => { $('#chat-error').textContent = ''; $('#chat-input').removeAttribute('aria-invalid'); });
+$('[data-action="export"]').addEventListener('click', () => {
+  const question = $('#research-title').textContent;
+  const blocks = ['# 企业知识库中，RAG 与长上下文如何选择？', '> 交互原型 · 示例数据 · 未连接后端\n> 演示结果：正文为固定示例，不对应实时检索。资料为原型编写，不是真实研究证据。', '当前界面问题：' + question + '\n（仅为用户输入标签；以下固定正文不对应实时研究。）'];
+  $$('#report-article > h2, #report-article > h3, #report-article > p, #report-article > ul').forEach(element => {
+    const prefix = element.tagName === 'H2' ? '## ' : element.tagName === 'H3' ? '### ' : '';
+    blocks.push(element.tagName === 'UL' ? $$('li', element).map(item => '- ' + item.textContent).join('\n') : prefix + element.textContent);
+  });
+  blocks.push('## 内置示例来源（非真实出版物）');
+  sources.forEach(source => blocks.push('### [' + source.code + '] ' + source.title + '\n\n' + source.body + '\n\n局限：' + source.limitation));
+  const blob = new Blob(['\uFEFF' + blocks.join('\n\n')], { type:'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob), link = node('a'); link.href = url; link.download = '证据空间-固定示例报告.md'; document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000); toast('已导出固定示例报告，文件包含示例免责声明。');
+});
+$$('[data-total-sources]').forEach(element => { element.textContent = sources.length; });
+$('#question-count').textContent = questions.length;
+renderMatrix(); selectSource('s1'); renderSources(); renderHistory(); updateSettingsSummary();
+const matrixObserver = new ResizeObserver(() => {
+  const shell = $('.matrix-shell');
+  $('.matrix-scroll-hint').hidden = shell.scrollWidth <= shell.clientWidth;
+});
+matrixObserver.observe($('.matrix-shell'));
+</script>
+</body>
+</html>

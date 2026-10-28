@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>阅研书房 · GPT Researcher</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23214e42'/%3E%3Cpath d='M5 7h10v20L5 23zM17 7h10v16l-10 4z' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f5f7f3;--white:#fff;--pine:#214e42;--sage:#dfe9d9;--muted:#737568;--ochre:#bf9554;--ink:#293b33;--line:#dde3d9;--serif:Georgia,'Noto Serif SC','Songti SC',SimSun,serif;--sans:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;--reading-size:17px;--reading-leading:2;--masthead:76px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:104px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6}button,input,textarea,select{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button{cursor:pointer}a{color:inherit;text-decoration:none}button{color:inherit}button:disabled{cursor:wait;opacity:.58}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ochre);outline-offset:4px}button{border:0;background:transparent}svg{display:block;flex-shrink:0}h1,h2,h3,p{margin:0}button,a{transition:background .15s,color .15s}button:hover{background:#e7ece3}::selection{background:var(--sage);color:var(--pine)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip{position:fixed;left:245px;top:-60px;z-index:99;background:white;padding:10px 18px}.skip:focus{top:8px}.icon{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.masthead{height:var(--masthead);position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;background:white;padding:0 32px;border-bottom:1px solid #e7ece3}.brand{display:flex;align-items:center;gap:13px;white-space:nowrap}.brand-mark{color:var(--pine);width:29px;height:29px}.brand-name{font-family:Georgia,serif;font-size:23px;letter-spacing:-.7px}.brand-slash{color:#adb7a9;font-size:21px;font-weight:300}.brand-cn{font-family:var(--serif);font-size:21px;letter-spacing:3px}.masthead-right{display:flex;align-items:center;gap:13px}.compare-link{font-size:12px;color:var(--muted);margin-right:15px}.compare-link:hover{color:var(--pine);text-decoration:underline}.action{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;padding:9px 13px;white-space:nowrap;font-size:13px}.action.outline{border:1px solid var(--line);background:white}.action.outline:hover{background:var(--paper)}.action.primary{color:white;background:var(--pine);border:1px solid var(--pine)}.action.primary:hover{background:#173e33}
+.book-spine{position:fixed;top:var(--masthead);bottom:30px;left:0;width:230px;padding:37px 24px 24px;color:#f1f5ee;background:var(--pine);display:flex;flex-direction:column;z-index:10}.shelf-label{font-size:11px;letter-spacing:2px;color:#c0d1bf;display:flex;align-items:center;gap:10px}.shelf-label::before{content:'';height:18px;width:3px;background:var(--sage)}.spine-title{font-family:var(--serif);font-size:23px;line-height:1.75;font-weight:400;margin:23px 0 12px;overflow-wrap:anywhere}.spine-meta{font-size:11px;color:#bdcfbe}.toc-label{margin:36px 0 13px;font-size:11px;color:#b5c8b7;letter-spacing:2px}.chapter-nav{display:flex;flex-direction:column;gap:5px;margin:0 -10px}.chapter-nav a{display:flex;align-items:center;gap:14px;padding:11px 12px;border-radius:4px;color:#d1dfcf;font-size:13px;position:relative}.chapter-nav a .chapter-number{font-family:Georgia,serif;font-size:12px;opacity:.65}.chapter-nav a[aria-current='location']{color:white;background:#376151}.chapter-nav a[aria-current='location']::after{content:'';position:absolute;right:13px;width:5px;height:5px;border-radius:50%;background:#dfe9d9}.chapter-nav a:hover{background:#315d4e}.spine-bottom{margin-top:auto;padding-top:35px}.book-art{width:94px;height:79px;color:#a8c0a6;margin-bottom:20px;opacity:.8}.spine-bottom p{font-family:var(--serif);font-size:15px;color:#d4e1ce;line-height:1.9}.reading-progress{height:2px;background:#52725f;margin-top:23px;overflow:hidden}.reading-progress span{display:block;width:0;height:100%;background:#cfddc5}.progress-caption{font-size:10px;color:#c1d1bd;margin-top:8px;display:flex;justify-content:space-between}
+.reading-room{margin-left:230px;display:grid;grid-template-columns:minmax(0,1fr) 286px;align-items:start;min-height:calc(100vh - 76px)}.reading-sheet{min-width:0;padding:29px clamp(32px,4.5vw,68px) 105px}.report{max-width:720px;margin:0 auto}.reading-toolbar{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:34px;gap:10px}.reading-toolbar .path{display:flex;align-items:center;gap:9px}.reading-toolbar .path svg{width:14px;height:14px}.reading-indicator{display:flex;align-items:center;gap:6px;white-space:nowrap}.reading-indicator::before{content:'';width:5px;height:5px;background:var(--pine);border-radius:50%}.cover{position:relative;padding-bottom:27px}.cover-label{color:var(--pine);display:flex;align-items:center;gap:10px;font-size:12px}.cover-label .small-rule{width:23px;height:1px;background:#a6b49f}.sample-stamp{color:#876734;font-size:10px;border:1px solid #ddd1b9;padding:1px 6px;border-radius:3px;margin-left:auto;white-space:nowrap}h1{font-family:var(--serif);font-size:clamp(36px,3.8vw,55px);font-weight:500;line-height:1.42;letter-spacing:-1.5px;margin:18px 0 21px;color:#244638;overflow-wrap:anywhere;text-wrap:balance}.cover-summary{font-size:14px;line-height:2.05;color:#596458}.cover-summary p{margin:0}.cite{color:var(--pine);font-family:Georgia,serif;font-size:12px;border-bottom:1px solid #b1c3a8;padding:0 3px;line-height:1.6;vertical-align:super;margin-left:3px;border-radius:0}.cite:hover{background:var(--sage)}.cover-details{display:flex;align-items:center;flex-wrap:wrap;gap:7px 16px;font-size:11px;color:var(--muted);margin-top:24px}.cover-details span{display:inline-flex;align-items:center;gap:5px}.cover-details .icon{width:14px;height:14px}.preference-line{font-size:10px;color:var(--muted);margin-top:9px}.demo-result{padding:11px 14px;background:var(--sage);font-size:12px;color:var(--pine);border-radius:4px;margin-top:16px}.chapter{padding-top:26px;margin-top:9px;scroll-margin-top:0}.chapter-heading{display:flex;align-items:baseline;gap:13px;margin-bottom:15px}.section-number{font-family:Georgia,serif;font-size:13px;color:#86947f;min-width:21px}.chapter h2{font-family:var(--serif);font-size:25px;font-weight:500;letter-spacing:.5px}.prose{font-family:var(--serif);font-size:var(--reading-size);line-height:var(--reading-leading);color:#414e42;overflow-wrap:anywhere}.prose p+p{margin-top:14px}.prose strong{font-weight:600;color:#254d3d}.line-target{scroll-margin-top:0}.line-target:target{background:#e7eddf;outline:8px solid #e7eddf}.takeaway{display:flex;gap:13px;background:#e7eee1;border-radius:3px;padding:14px 18px;margin-top:18px;font-size:13px;line-height:1.85;color:#3e5644}.takeaway .icon{margin-top:3px;color:var(--pine)}.takeaway b{font-weight:500;color:var(--pine)}.comparison{width:100%;border-collapse:collapse;font-size:12px;line-height:1.8;text-align:left;table-layout:fixed}.comparison caption{text-align:left;color:var(--muted);font-size:11px;padding-bottom:12px}.comparison th{padding:10px 12px;background:#e9eee4;font-weight:500;color:var(--pine)}.comparison th:first-child{width:22%;border-radius:4px 0 0 4px}.comparison th:last-child{border-radius:0 4px 4px 0}.comparison td{vertical-align:top;padding:12px;border-bottom:1px solid #e0e6db;color:#52604e;overflow-wrap:anywhere}.comparison td:first-child{color:var(--ink);font-weight:500}.table-note{margin-top:10px;color:var(--muted);font-size:11px}.flow{display:flex;align-items:stretch;gap:10px;margin:20px 0 17px}.flow-stage{padding:15px 13px;background:#edf1e9;border-radius:4px;flex:1;min-width:0}.flow-stage b{display:block;color:var(--pine);font-size:13px;font-weight:500}.flow-stage small{display:block;font-size:11px;color:var(--muted);margin-top:5px}.flow-arrow{align-self:center;color:#899782}.checklist{padding:0;margin:18px 0;list-style:none}.checklist li{padding:13px 0;display:flex;gap:13px;align-items:start;font-size:14px;border-bottom:1px solid #e2e7df}.checklist .icon{margin-top:4px;color:var(--pine)}.checklist small{display:block;font-size:12px;color:var(--muted);margin-top:4px}.report-end{margin-top:42px;padding-top:21px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;gap:15px}.report-end .end-mark{font-family:var(--serif);font-size:23px;color:#93a78b}
+.margins{position:sticky;top:var(--masthead);padding:30px 24px 50px 22px;border-left:1px solid #e2e8dc;min-width:0;max-height:calc(100vh - 106px);overflow-y:auto;scrollbar-width:thin}.margin-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}.margin-heading h2{font-family:var(--serif);font-size:17px;font-weight:500}.margin-heading span{font-size:10px;color:var(--muted)}.tabs{display:flex;gap:21px;border-bottom:1px solid var(--line);margin-bottom:24px}.tab{position:relative;font-size:12px;padding:0 0 10px;color:var(--muted);border-radius:0}.tab:hover{background:transparent;color:var(--pine)}.tab[aria-selected='true']{color:var(--pine);font-weight:600}.tab[aria-selected='true']::after{position:absolute;bottom:-1px;left:0;right:0;content:'';height:2px;background:var(--pine)}.notes-intro{color:var(--muted);font-size:11px;line-height:1.8;margin-bottom:23px}.margin-note{margin-bottom:28px;padding-left:13px;border-left:2px solid #ccd9c3}.note-anchor{font-size:10px;color:var(--muted);display:inline-block;margin-bottom:9px}.note-anchor:hover{color:var(--pine);text-decoration:underline}.margin-note h3{font-size:13px;font-weight:500;margin-bottom:6px}.margin-note p{font-size:12px;line-height:1.9;color:#65705f}.note-source{display:flex;align-items:center;gap:7px;color:var(--pine);font-size:10px;text-align:left;padding:0;margin-top:10px;line-height:1.8}.note-source:hover{background:transparent;text-decoration:underline}.source-index{font-family:Georgia,serif;font-size:11px;background:#e2eadb;min-width:21px;text-align:center;border-radius:3px;padding:1px 4px}.margin-foot{color:var(--muted);font-size:10px;line-height:1.9;padding-top:17px;border-top:1px solid var(--line)}.source-list{display:flex;flex-direction:column;gap:0}.source-item{border-bottom:1px solid var(--line);padding:16px 0;display:flex;align-items:start;gap:9px;text-align:left;width:100%}.source-item:first-child{padding-top:0}.source-item:hover{background:transparent}.source-item:hover strong{text-decoration:underline}.source-item strong{display:block;font-size:12px;font-weight:500;line-height:1.8}.source-item small{display:block;font-size:10px;color:var(--muted);margin-top:6px}.chat-log{display:flex;flex-direction:column;gap:16px;max-height:400px;overflow:auto;scrollbar-width:thin;margin-bottom:19px}.chat-message{font-size:12px;line-height:1.9;overflow-wrap:anywhere}.chat-message b{display:block;font-size:10px;margin-bottom:5px;color:var(--muted);font-weight:400}.chat-message p{white-space:pre-wrap}.chat-message.user{background:#e4ecde;padding:10px 12px;border-radius:5px}.chat-message.assistant{padding:0 2px}.suggestion{display:block;text-align:left;border:1px solid #d6dfcf;width:100%;border-radius:4px;font-size:11px;padding:9px;margin:6px 0}.chat-compose{margin-top:18px;border:1px solid #bdcdb5;background:white;border-radius:6px;padding:10px}.chat-compose textarea{resize:vertical;width:100%;min-height:63px;max-height:180px;border:none;background:transparent;font-size:12px;outline-offset:1px;display:block;line-height:1.8}.chat-submit{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:7px}.chat-submit small{font-size:9px;color:var(--muted)}.chat-submit button{padding:6px 9px;color:white;background:var(--pine);border-radius:4px;font-size:11px}.error{font-size:12px;color:#974333;margin-top:8px}.prototype-bar{position:fixed;bottom:0;left:0;right:0;min-height:30px;z-index:30;background:white;border-top:1px solid #e1e6dd;display:flex;align-items:center;justify-content:space-between;padding:5px 24px;font-size:10px;color:var(--muted);gap:10px}.prototype-bar .disclaimer{display:flex;gap:7px;align-items:center}.prototype-bar .status-dot{width:5px;height:5px;border-radius:50%;background:var(--ochre)}.prototype-bar .edition{font-family:var(--serif);color:#63755f}.toast{position:fixed;bottom:46px;left:50%;transform:translateX(-50%);z-index:70;max-width:calc(100vw - 32px);padding:11px 19px;background:var(--pine);color:white;font-size:12px;border-radius:6px;box-shadow:0 5px 20px #214e421a}
+dialog{border:1px solid #d6ded0;border-radius:12px;padding:0;color:var(--ink);background:var(--paper);width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 48px);box-shadow:0 24px 80px #16271f29}dialog::backdrop{background:#203c3263}.dialog-inner{padding:30px}.dialog-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:16px}.dialog-heading h2{font-family:var(--serif);font-weight:500;font-size:26px}.close{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;flex-shrink:0}.dialog-description{font-size:12px;line-height:1.85;color:var(--muted);margin-bottom:23px}.field{display:block;margin:17px 0}.field>span,.field-label{display:block;font-size:12px;margin-bottom:8px}.field input:not([type='range']),.field textarea,.field select{width:100%;border:1px solid #cbd5c3;background:white;color:var(--ink);padding:11px 12px;border-radius:5px;min-width:0}.field textarea{line-height:1.9;resize:vertical;min-height:120px}.field input[type='range']{width:100%;accent-color:var(--pine)}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px;align-items:center}.local-hint{font-size:10px;color:var(--muted);margin-top:12px}.lifecycle{padding:14px;background:var(--sage);font-size:12px;border-radius:5px;margin-top:15px}.life-track{height:3px;margin-top:10px;background:#c0d0b7;overflow:hidden}.life-track span{display:block;height:100%;background:var(--pine);width:15%;transition:width .3s}.source-kicker{font-size:11px;color:#876734;margin-bottom:12px}.source-quote{font-family:var(--serif);font-size:18px;line-height:2;background:white;border-left:3px solid #a9bea0;padding:19px 22px;margin:20px 0}.source-limits{font-size:12px;line-height:1.9;color:var(--muted)}.source-limits b{display:block;font-weight:500;color:var(--ink);margin-bottom:4px}.range-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.type-preview{font-family:var(--serif);font-size:var(--reading-size);line-height:var(--reading-leading);background:white;padding:16px;border-radius:5px;margin:16px 0;color:var(--pine)}
+@media(min-width:1600px){.reading-sheet{padding-top:35px}.reading-room{grid-template-columns:minmax(0,1fr) 320px}.margins{padding-left:30px;padding-right:32px}.report{max-width:760px}}
+@media(max-width:1150px){.book-spine{width:195px;padding:30px 21px}.reading-room{margin-left:195px;grid-template-columns:minmax(0,1fr) 248px}.reading-sheet{padding-left:30px;padding-right:30px}.margins{padding-left:18px;padding-right:18px}.masthead{padding:0 24px}.masthead-right{gap:5px}.compare-link{margin-right:8px}.brand-name{font-size:20px}.cover-summary{font-size:13px}.spine-title{font-size:21px}h1{font-size:41px}.cover-details{gap:7px 11px}}
+@media(min-width:700px) and (max-width:960px){.book-spine{width:174px;padding:25px 19px}.reading-room{margin-left:174px;grid-template-columns:minmax(0,1fr)}.reading-sheet{padding:26px 42px 45px}.margins{position:static;max-height:none;border-left:0;border-top:1px solid var(--line);margin:0 42px 65px;padding:24px 0}.notes-layout{display:grid;grid-template-columns:1fr 1fr;gap:12px 25px}.brand-cn,.brand-slash{display:none}.masthead-right{gap:4px}.action{padding:8px 10px}.spine-title{font-size:19px}.chapter-nav a{font-size:12px;gap:10px}.reading-toolbar{margin-bottom:28px}.book-art{width:74px}h1{font-size:44px}.skip{left:185px}}
+@media(max-width:699px){:root{--masthead:112px}.masthead{height:112px;padding:13px 18px 11px;flex-wrap:wrap;gap:9px}.brand{gap:9px}.brand-name{font-size:21px}.brand-cn{font-size:19px}.brand-mark{width:25px;height:25px}.masthead-right{width:100%;gap:6px;justify-content:space-between}.compare-link{font-size:11px;margin:0}.action{font-size:11px;padding:7px 8px;gap:5px}.action .icon{width:14px;height:14px}.book-spine{position:sticky;top:112px;bottom:auto;width:100%;padding:0 12px;display:block;z-index:18}.shelf-label,.spine-title,.spine-meta,.toc-label,.spine-bottom{display:none}.chapter-nav{flex-direction:row;justify-content:space-between;gap:0;margin:0}.chapter-nav a{padding:12px 6px;font-size:11px;border-radius:0;white-space:nowrap;gap:0}.chapter-number{display:none}.chapter-nav a[aria-current='location']::after{left:7px;right:7px;bottom:4px;top:auto;width:auto;height:2px;border-radius:0}.reading-room{margin:0;display:block}.reading-sheet{padding:22px 24px 35px}.reading-toolbar{font-size:10px;margin-bottom:28px}.reading-toolbar .path{gap:6px}.cover-label{font-size:11px;gap:7px}h1{font-size:38px;letter-spacing:-1px;margin:18px 0 20px}.cover-summary{font-size:13px}.cover-summary p+p{margin-top:5px}.cover-details{margin-top:20px;font-size:10px;gap:7px 12px}.preference-line{line-height:1.8}.chapter h2{font-size:23px}.chapter{padding-top:22px;margin-top:8px}.prose{font-size:var(--reading-size)}.takeaway{padding:13px;font-size:12px}.comparison{font-size:11px}.comparison td,.comparison th{padding:10px 7px}.comparison th:first-child{width:24%}.flow{gap:5px}.flow-stage{padding:12px 9px}.flow-stage b{font-size:12px}.flow-stage small{font-size:10px}.flow-arrow{font-size:11px}.margins{position:static;max-height:none;padding:25px 24px 75px;border-left:0;border-top:1px solid var(--line);background:#eef3e9}.tabs{gap:35px}.margin-note{margin-bottom:23px}.margin-note p{font-size:13px}.margin-heading h2{font-size:21px}.chat-log{max-height:360px}.prototype-bar{padding:6px 12px;font-size:9px}.prototype-bar .edition{display:none}.dialog-inner{padding:23px}.dialog-heading h2{font-size:24px}.field-row{gap:10px}.skip{left:8px}html{scroll-padding-top:178px}.chapter,.line-target{scroll-margin-top:0}.report-end{margin-top:30px}.source-quote{padding:15px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true"><defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v15M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 17h10m4 0h2"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 12h8M8 16h6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12 4 4 8-9"/><path d="M20 13v7H4V4h11"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c-4-9 2-15 14-14 1 12-5 18-14 14Zm0 0 9-9"/></symbol>
+</defs></svg>
+<a class="skip" href="#report">跳至研究正文</a>
+<header class="masthead">
+  <a class="brand" href="#overview" data-view="report" aria-label="GPT Researcher 阅研，返回报告开篇">
+    <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 5h10v22L5 23V5Zm12 0h10v18l-10 4V5Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 10h3M9 14h3m8-4h3m-3 4h3" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span class="brand-name">GPT Researcher</span><span class="brand-slash">/</span><span class="brand-cn">阅研</span>
+  </a>
+  <div class="masthead-right">
+    <a href="./index.html" class="compare-link">方案对比</a>
+    <button class="action" data-action="new"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>新研究</button>
+    <button class="action outline" data-action="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>阅读设置</button>
+    <button class="action primary" data-action="export"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>导出报告</button>
+  </div>
+</header>
+<aside class="book-spine" aria-label="报告章节目录">
+  <div class="shelf-label">阅研书房</div>
+  <h2 class="spine-title" id="spine-title">企业知识库中，<br>RAG 与长上下文<br>如何选择？</h2>
+  <div class="spine-meta">选型研究 <span aria-hidden="true"> / </span> 示例报告</div>
+  <div class="toc-label">本册目录</div>
+  <nav class="chapter-nav" aria-label="章节导航">
+    <a href="#overview" aria-current="location" data-view="report"><span class="chapter-number">00</span>研究概要</a>
+    <a href="#decision"><span class="chapter-number">01</span>判断与选择</a>
+    <a href="#comparison"><span class="chapter-number">02</span>方案对照</a>
+    <a href="#hybrid"><span class="chapter-number">03</span>混合路径</a>
+    <a href="#validation"><span class="chapter-number">04</span>落地验证</a>
+  </nav>
+  <div class="spine-bottom">
+    <svg class="book-art" viewBox="0 0 105 85" fill="none" aria-hidden="true"><path d="M9 22 46 9l47 17-37 14L9 22Z" stroke="currentColor"/><path d="M9 22v35l47 19 37-15V26M56 40v36M13 29v23l36 14M62 45l24-9m-24 16 24-9m-24 16 16-6" stroke="currentColor"/><path d="m35 13 47 17v18l-7-3-5 7V34L24 17" fill="#214e42" stroke="currentColor"/><path d="m15 62 41 17 37-15" stroke="currentColor"/></svg>
+    <p>慢一点阅读，<br>多一分确信。</p>
+    <div class="reading-progress" role="progressbar" aria-label="报告阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+    <div class="progress-caption"><span>阅读进度</span><span id="progress-label">0%</span></div>
+  </div>
+</aside>
+<main class="reading-room">
+  <div class="reading-sheet">
+    <article class="report" id="report" aria-labelledby="report-title">
+      <div class="reading-toolbar"><div class="path"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>我的书房</span><span aria-hidden="true">/</span><span>研究报告</span></div><span class="reading-indicator">阅读视图</span></div>
+      <section class="cover" id="overview" aria-labelledby="report-title">
+        <div class="cover-label"><span class="small-rule" aria-hidden="true"></span><span>企业知识库 / 技术选型研究</span><span class="sample-stamp">示例报告</span></div>
+        <h1 id="report-title">RAG 与长上下文，<br>如何选择？</h1>
+        <div class="cover-summary">
+          <p>知识持续变化，优先考虑可更新、可追溯的 RAG。<button class="cite" data-source="1" aria-label="查看来源 1：企业知识库检索评估笔记">[1]</button></p>
+          <p>材料范围明确，长上下文更便于跨文档整体比较。<button class="cite" data-source="2" aria-label="查看来源 2：长文档任务设计说明">[2]</button></p>
+          <p>不急于二选一，让准确性、时延与成本决定组合方式。</p>
+        </div>
+        <div class="cover-details"><span><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span id="report-type">选型研究</span></span><span>4 份示例资料</span><span id="report-tone">客观分析</span><span>固定示例正文</span></div>
+        <p class="preference-line" id="source-preference">来源偏好：全部示例资料</p>
+        <p class="demo-result" id="demo-result" role="status" hidden>演示结果：正文为固定示例，不对应实时检索</p>
+      </section>
+      <section class="chapter" id="decision" aria-labelledby="heading-decision">
+        <div class="chapter-heading"><span class="section-number">01</span><h2 id="heading-decision">先看知识如何被使用</h2></div>
+        <div class="prose"><p id="line-rag" class="line-target">企业知识库的难点，不只是“放得下多少文字”。当制度、产品与流程频繁更新时，<strong>RAG 更便于按需检索最新片段，并保留答案的来源路径</strong>；但检索遗漏仍会影响最终回答。<button class="cite" data-source="1" aria-label="查看来源 1">[1]</button></p></div>
+        <div class="takeaway"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><p><b>本册判断</b>　先定义任务，再选择架构。知识持续变化时从 RAG 起步；材料边界清晰时评估长上下文；复杂任务可组合两者。</p></div>
+      </section>
+      <section class="chapter" id="comparison" aria-labelledby="heading-comparison">
+        <div class="chapter-heading"><span class="section-number">02</span><h2 id="heading-comparison">两种方案，各有所长</h2></div>
+        <table class="comparison" id="line-comparison">
+          <caption>按任务条件比较，不预设统一赢家</caption>
+          <thead><tr><th scope="col">观察维度</th><th scope="col">RAG 检索增强</th><th scope="col">长上下文</th></tr></thead>
+          <tbody>
+            <tr><td>知识更新</td><td>更新索引，按需取用新片段</td><td>重新组织并输入相关材料</td></tr>
+            <tr><td>任务适配</td><td>大知识库中的定位与问答</td><td>有界材料的整体比较与归纳</td></tr>
+            <tr><td>来源追溯</td><td>可保留片段与文档的映射</td><td>需额外保留位置与引用映射</td></tr>
+            <tr><td>主要约束</td><td>召回质量、切分与重排</td><td>上下文容量、注意力与输入成本</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note">定性示例，非实测结论。参照示例资料<button class="cite" data-source="2" aria-label="查看来源 2">[2]</button><button class="cite" data-source="3" aria-label="查看来源 3">[3]</button></p>
+        <div class="prose" style="margin-top:19px"><p id="line-context" class="line-target">当任务是比较一组已知合同、串联完整项目记录时，长上下文可减少过早切分造成的信息割裂。但“全部放入”不等于“全部理解”，仍需检查遗漏、干扰与引用准确性。<button class="cite" data-source="2" aria-label="查看来源 2">[2]</button></p></div>
+      </section>
+      <section class="chapter" id="hybrid" aria-labelledby="heading-hybrid">
+        <div class="chapter-heading"><span class="section-number">03</span><h2 id="heading-hybrid">让检索与长阅读协作</h2></div>
+        <div class="prose"><p id="line-hybrid" class="line-target">一个可行的混合路径是：先按权限检索候选文档，再重排并扩展必要的上下文，最后综合作答。保留文档版本、段落位置与引用映射，才能沿着答案回到原文。<button class="cite" data-source="4" aria-label="查看来源 4">[4]</button></p></div>
+        <div class="flow" aria-label="混合研究流程：权限过滤与检索、重排与上下文扩展、生成与引用核查">
+          <div class="flow-stage"><b>权限内检索</b><small>缩小候选材料范围</small></div><span class="flow-arrow" aria-hidden="true">›</span>
+          <div class="flow-stage"><b>扩展上下文</b><small>补齐相关段落与全文</small></div><span class="flow-arrow" aria-hidden="true">›</span>
+          <div class="flow-stage"><b>作答并核查</b><small>保留可回溯的引用</small></div>
+        </div>
+        <p class="table-note">架构示意，不代表本原型执行了上述流程。</p>
+      </section>
+      <section class="chapter" id="validation" aria-labelledby="heading-validation">
+        <div class="chapter-heading"><span class="section-number">04</span><h2 id="heading-validation">用自己的问题集做决定</h2></div>
+        <div class="prose"><p id="line-permission" class="line-target">先建立有参考答案、引用位置与访问权限的真实任务集，再在同等材料条件下对照评估。权限控制不能依赖模型自觉，应在材料进入上下文前完成过滤。<button class="cite" data-source="3" aria-label="查看来源 3">[3]</button></p></div>
+        <ul class="checklist">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div>准确性与引用是否可靠<small>检查关键事实、遗漏、引用支持程度，以及无答案时是否正确拒答。</small></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div>端到端时延是否可接受<small>包含检索、重排、材料准备与生成，不只比较模型响应。</small></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div>完整成本是否可持续<small>共同考虑输入消耗、索引维护、更新频率与人工核查。</small></div></li>
+        </ul>
+        <p class="table-note">本报告不提供虚构跑分或采购建议；最终选择需要在实际业务中验证。</p>
+      </section>
+      <footer class="report-end"><span>本册完<br>示例资料仅用于演示引用与阅读交互。</span><span class="end-mark" aria-hidden="true">阅研</span><a href="#overview">回到开篇 ↑</a></footer>
+    </article>
+  </div>
+  <aside class="margins" aria-label="报告页边栏">
+    <div class="margin-heading"><h2>页边手记</h2><span>与原文对照阅读</span></div>
+    <div class="tabs" role="tablist" aria-label="页边栏内容">
+      <button class="tab" id="tab-notes" role="tab" aria-selected="true" aria-controls="panel-notes" data-tab="notes">批注</button>
+      <button class="tab" id="tab-chat" role="tab" aria-selected="false" aria-controls="panel-chat" tabindex="-1" data-tab="chat">对话</button>
+      <button class="tab" id="tab-sources" role="tab" aria-selected="false" aria-controls="panel-sources" tabindex="-1" data-tab="sources">来源 <span aria-hidden="true">4</span></button>
+    </div>
+    <section id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0">
+      <p class="notes-intro">把判断放回证据里。<br>点击引用，查看示例原文与适用边界。</p>
+      <div class="notes-layout">
+        <div class="margin-note"><a class="note-anchor" href="#line-rag">§ 01 · 第 1 段</a><h3>更新能力，不等于回答质量</h3><p>索引可以及时更新，但相关内容能否被召回，仍需单独验证。</p><button class="note-source" data-source="1"><span class="source-index">1</span>企业知识库检索评估笔记</button></div>
+        <div class="margin-note"><a class="note-anchor" href="#line-context">§ 02 · 表后第 1 段</a><h3>完整材料，也需要核查</h3><p>长上下文适合有界材料的整体阅读；仍要留意关键信息遗漏。</p><button class="note-source" data-source="2"><span class="source-index">2</span>长文档任务设计说明</button></div>
+        <div class="margin-note"><a class="note-anchor" href="#line-hybrid">§ 03 · 第 1 段</a><h3>不必把架构做成单选题</h3><p>检索负责找到材料，扩展上下文保留整体语境，引用负责回溯。</p><button class="note-source" data-source="4"><span class="source-index">4</span>混合检索架构说明</button></div>
+        <div class="margin-note"><a class="note-anchor" href="#line-permission">§ 04 · 第 1 段</a><h3>权限先于生成</h3><p>能回答与有权回答，是两个问题。两种架构都不能省略访问控制。</p><button class="note-source" data-source="3"><span class="source-index">3</span>权限与来源追踪清单</button></div>
+      </div>
+      <p class="margin-foot">4 条批注对应 4 份示例资料。<br>这些资料由原型编写者虚构，不是外部出版物或真实研究证据。</p>
+    </section>
+    <section id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" tabindex="0" hidden>
+      <p class="notes-intro">围绕这份报告提问。<br>仅演示对话，未连接 AI 或实时检索。</p>
+      <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="示例对话记录"><div class="chat-message assistant"><b>阅研 · 示例提示</b><p>可以从一个具体任务出发：你的知识经常更新，还是材料范围已经确定？</p></div></div>
+      <button class="suggestion" data-question="知识库每天更新，应优先考虑什么？">知识库每天更新，应优先考虑什么？</button>
+      <button class="suggestion" data-question="混合方案该如何验证？">混合方案该如何验证？</button>
+      <form id="chat-form" novalidate><div class="chat-compose"><label for="chat-input" class="sr-only">向报告提问</label><textarea id="chat-input" placeholder="写下阅读时的问题…" maxlength="1000" required></textarea><div class="chat-submit"><small>本地示例，不发送数据</small><button type="submit">发送</button></div></div><p class="error" id="chat-error" role="alert" hidden></p></form>
+    </section>
+    <section id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" tabindex="0" hidden><p class="notes-intro">4 份示例资料，均为原型虚构内容。<br>点击条目查看摘录与局限。</p><div class="source-list" id="source-list"></div></section>
+  </aside>
+</main>
+<footer class="prototype-bar"><span class="disclaimer"><span class="status-dot" aria-hidden="true"></span>交互原型 · 示例数据 · 未连接后端</span><span class="edition">阅研书房 / 方案 C</span><span id="reading-status">17 px · 舒展阅读</span></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="research-dialog" aria-labelledby="research-heading" aria-describedby="research-description">
+  <div class="dialog-inner">
+    <div class="dialog-heading"><h2 id="research-heading">开启一项新研究</h2><button class="close" data-close aria-label="关闭新研究窗口"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="dialog-description" id="research-description">从一个值得追问的问题开始。本地演示会更新报告标题，正文仍为固定示例，不执行实时检索。</p>
+    <form id="research-form" novalidate>
+      <label class="field" for="research-input"><span>你想研究什么？</span><textarea id="research-input" name="topic" placeholder="例如：企业知识库中，RAG 与长上下文如何选择？" maxlength="180" required autofocus></textarea></label>
+      <p class="error" id="research-error" role="alert" hidden></p>
+      <p class="local-hint">仅在当前页面保留，不上传、不请求外部服务。</p>
+      <div class="lifecycle" id="lifecycle" role="status" hidden><span id="lifecycle-label">正在整理研究问题（本地模拟）…</span><div class="life-track" aria-hidden="true"><span id="life-fill"></span></div></div>
+      <div class="dialog-actions"><button class="action outline" type="button" data-close>取消</button><button class="action primary" id="research-submit" type="submit">开始演示研究</button></div>
+    </form>
+  </div>
+</dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-heading">
+  <div class="dialog-inner">
+    <div class="dialog-heading"><h2 id="settings-heading">为阅读留一点余地</h2><button class="close" data-close aria-label="关闭阅读设置"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="dialog-description">字号与行距会应用到正文。报告偏好保存为可见标记，不改写固定正文，也不改变示例资料。</p>
+    <form id="settings-form">
+      <div class="field-row"><label class="field" for="setting-type"><span>报告类型</span><select id="setting-type"><option>选型研究</option><option>研究简报</option><option>深度报告</option></select></label><label class="field" for="setting-tone"><span>表达语气</span><select id="setting-tone"><option>客观分析</option><option>简明易读</option><option>学术严谨</option></select></label></div>
+      <label class="field" for="setting-source"><span>来源偏好</span><select id="setting-source"><option>全部示例资料</option><option>内部知识库（示例）</option><option>长文档集合（示例）</option></select></label>
+      <div class="field-row"><label class="field" for="setting-size"><span>正文字号 <output id="font-output" for="setting-size">17 px</output></span><input type="range" id="setting-size" min="15" max="21" value="17" step="1"><span class="range-caption"><span>小</span><span>大</span></span></label><label class="field" for="setting-density"><span>阅读密度</span><select id="setting-density"><option value="2">舒展阅读</option><option value="1.75">紧凑阅读</option><option value="2.25">宽松阅读</option></select></label></div>
+      <div class="type-preview" id="type-preview">让知识，有据可循。<br>先定义问题，再沿着证据慢慢阅读。</div>
+      <div class="dialog-actions"><button class="action outline" type="button" data-close>取消</button><button class="action primary" type="submit">保存阅读设置</button></div>
+    </form>
+  </div>
+</dialog>
+<dialog id="source-dialog" aria-labelledby="source-title" aria-describedby="source-warning">
+  <div class="dialog-inner">
+    <div class="source-kicker" id="source-kicker">示例资料 1 / 4</div>
+    <div class="dialog-heading"><h2 id="source-title">示例资料</h2><button class="close" data-close aria-label="关闭来源详情"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="dialog-description" id="source-warning">由原型编写者虚构，仅用于展示引用交互；并非真实出版物，不可作为研究证据。</p>
+    <blockquote class="source-quote" id="source-quote"></blockquote>
+    <div class="source-limits"><b>适用边界与局限</b><p id="source-limit"></p></div>
+    <div class="dialog-actions"><button class="action outline" id="source-locate">定位正文引用</button><button class="action primary" data-close>继续阅读</button></div>
+  </div>
+</dialog>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const sources = [
+  {id:1,title:'企业知识库检索评估笔记',kind:'检索策略',quote:'对于持续更新的知识库，可通过更新索引并按需检索片段，为答案保留来源路径。应把召回遗漏与最终回答错误分开检查。',limit:'示例观点，不包含实测数据。更新索引并不保证召回正确，也不保证模型忠实引用；需结合切分、重排和业务问题集验证。',anchor:'line-rag'},
+  {id:2,title:'长文档任务设计说明',kind:'任务设计',quote:'当材料范围确定，且任务依赖跨段落、跨文档比较时，可评估将相关材料整体纳入上下文。仍应检查信息遗漏、无关内容干扰和引用位置。',limit:'仅讨论有界材料；不意味着任意规模知识库都能直接放入上下文。可用容量、模型行为和输入成本需独立测量。',anchor:'line-context'},
+  {id:3,title:'权限与来源追踪清单',kind:'权限与治理',quote:'在材料进入上下文之前执行访问权限过滤，并为引用保留文档版本、段落位置与访问记录。使用长上下文同样不能省略权限控制。',limit:'这是示例核查清单，不是安全审计结果。真实系统还需测试权限继承、撤权、隔离、日志与敏感信息泄露。',anchor:'line-permission'},
+  {id:4,title:'混合检索架构说明',kind:'架构路径',quote:'先检索候选文档并重排，再按任务扩展相关上下文，最后生成带引用的回答。混合路径应与单一路径在相同任务集上对照。',limit:'仅为概念架构，未执行或测量。增加步骤可能提高复杂度与时延，是否值得需以真实任务的准确性和成本共同判断。',anchor:'line-hybrid'}
+];
+let currentTitle = '企业知识库中，RAG 与长上下文如何选择？';
+let settings = {type:'选型研究',tone:'客观分析',source:'全部示例资料',size:'17',density:'2'};
+let newResult = false;
+let toastTimer;
+function notify(message){ clearTimeout(toastTimer); $('#toast').textContent=message; $('#toast').hidden=false; toastTimer=setTimeout(()=>$('#toast').hidden=true,3200); }
+function showDialog(id){const dialog=$(id); if(!dialog.open)dialog.showModal();}
+$$('[data-close]').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
+$$('[data-action="new"]').forEach(button=>button.addEventListener('click',()=>{ $('#research-error').hidden=true;showDialog('#research-dialog');$('#research-input').focus(); }));
+let researchTimers=[];
+function resetResearch(){researchTimers.forEach(clearTimeout);researchTimers=[];$('#research-submit').disabled=false;$('#research-input').disabled=false;$('#lifecycle').hidden=true;$('#life-fill').style.width='15%';}
+$('#research-dialog').addEventListener('close',resetResearch);
+$('#research-input').addEventListener('input',()=>{ $('#research-error').hidden=true;$('#research-input').removeAttribute('aria-invalid'); });
+$('#research-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const title=$('#research-input').value.trim();
+  if(!title){$('#research-error').textContent='请输入研究问题，不能只填写空格。';$('#research-error').hidden=false;$('#research-input').setAttribute('aria-invalid','true');$('#research-input').focus();return;}
+  if($('#research-submit').disabled)return;
+  $('#research-error').hidden=true;$('#research-submit').disabled=true;$('#research-input').disabled=true;$('#lifecycle').hidden=false;
+  $('#lifecycle-label').textContent='正在整理研究问题（本地模拟）…';
+  researchTimers.push(setTimeout(()=>{ $('#lifecycle-label').textContent='正在整理示例资料（未联网）…';$('#life-fill').style.width='50%'; },400));
+  researchTimers.push(setTimeout(()=>{ $('#lifecycle-label').textContent='正在排版固定示例正文…';$('#life-fill').style.width='85%'; },800));
+  researchTimers.push(setTimeout(()=>{
+    currentTitle=title;newResult=true;
+    $('#report-title').textContent=title;$('#spine-title').textContent=title;document.title=title+' · 阅研书房';$('#demo-result').hidden=false;
+    $('#research-dialog').close();$('#overview').scrollIntoView({block:'start'});notify('演示完成：标题已更新，正文仍为固定示例。');
+  },1200));
+});
+function previewTypography(){const size=$('#setting-size').value;$('#font-output').textContent=size+' px';$('#type-preview').style.fontSize=size+'px';$('#type-preview').style.lineHeight=$('#setting-density').value;}
+$$('[data-action="settings"]').forEach(button=>button.addEventListener('click',()=>{
+  $('#setting-type').value=settings.type;$('#setting-tone').value=settings.tone;$('#setting-source').value=settings.source;$('#setting-size').value=settings.size;$('#setting-density').value=settings.density;
+  previewTypography();showDialog('#settings-dialog');
+}));
+$('#setting-size').addEventListener('input',previewTypography);$('#setting-density').addEventListener('change',previewTypography);
+$('#settings-form').addEventListener('submit',event=>{
+  event.preventDefault();settings={type:$('#setting-type').value,tone:$('#setting-tone').value,source:$('#setting-source').value,size:$('#setting-size').value,density:$('#setting-density').value};
+  document.documentElement.style.setProperty('--reading-size',settings.size+'px');document.documentElement.style.setProperty('--reading-leading',settings.density);
+  $('#report-type').textContent=settings.type;$('#report-tone').textContent=settings.tone;$('#source-preference').textContent='来源偏好：'+settings.source+'（仅偏好标记，示例资料不变）';
+  $('#reading-status').textContent=settings.size+' px · '+$('#setting-density').selectedOptions[0].textContent;
+  $('#settings-dialog').close();notify('阅读设置已保存，正文排版已更新。');updateReading();
+});
+let activeSource=sources[0];
+function openSource(id){
+  const source=sources.find(item=>String(item.id)===String(id));if(!source)return;activeSource=source;
+  $('#source-title').textContent=source.title;$('#source-kicker').textContent='示例资料 '+source.id+' / '+sources.length+' · '+source.kind;
+  $('#source-quote').textContent='“'+source.quote+'”';$('#source-limit').textContent=source.limit;showDialog('#source-dialog');
+}
+sources.forEach(source=>{
+  const button=document.createElement('button');button.className='source-item';button.dataset.source=source.id;
+  const number=document.createElement('span');number.className='source-index';number.textContent=source.id;
+  const content=document.createElement('span');const title=document.createElement('strong');title.textContent=source.title;
+  const detail=document.createElement('small');detail.textContent='示例资料 / '+source.kind;content.append(title,detail);button.append(number,content);$('#source-list').append(button);
+});
+document.addEventListener('click',event=>{const button=event.target.closest('[data-source]');if(button)openSource(button.dataset.source);});
+$('#source-locate').addEventListener('click',()=>{ $('#source-dialog').close();const target=document.getElementById(activeSource.anchor);target.scrollIntoView({block:'center'});target.tabIndex=-1;target.focus({preventScroll:true}); });
+const tabs=$$('[data-tab]');
+function selectTab(name,focus=false){tabs.forEach(tab=>{const selected=tab.dataset.tab===name;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;$('#panel-'+tab.dataset.tab).hidden=!selected;if(selected&&focus)tab.focus();});}
+tabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>selectTab(tab.dataset.tab));
+  tab.addEventListener('keydown',event=>{let next=index;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();selectTab(tabs[next].dataset.tab,true);});
+});
+$$('[data-question]').forEach(button=>button.addEventListener('click',()=>{ $('#chat-input').value=button.dataset.question;$('#chat-input').focus();$('#chat-error').hidden=true; }));
+function appendMessage(role,text){const message=document.createElement('div');message.className='chat-message '+role;const label=document.createElement('b');label.textContent=role==='user'?'你':'阅研 · 示例回答';const paragraph=document.createElement('p');paragraph.textContent=text;message.append(label,paragraph);$('#chat-log').append(message);return message;}
+$('#chat-input').addEventListener('input',()=>{$('#chat-error').hidden=true;$('#chat-input').removeAttribute('aria-invalid');});
+$('#chat-form').addEventListener('submit',event=>{
+  event.preventDefault();const input=$('#chat-input');const text=input.value.trim();
+  if(!text){$('#chat-error').textContent='请写下问题，不能只填写空格。';$('#chat-error').hidden=false;input.setAttribute('aria-invalid','true');input.focus();return;}
+  $('#chat-error').hidden=true;input.removeAttribute('aria-invalid');appendMessage('user',text);input.value='';
+  const answer=appendMessage('assistant','示例回答：这不是实时 AI 分析。固定报告建议：频繁更新与来源追溯可先评估 RAG；有界材料的整体比较可评估长上下文；混合路径也应在相同任务集上比较准确性、时延与成本。此回答不会随问题改变。');
+  const citation=document.createElement('button');citation.className='note-source';citation.dataset.source='4';citation.textContent='查看示例资料：混合检索架构说明';answer.append(citation);
+  $('#chat-log').scrollTop=$('#chat-log').scrollHeight;input.focus();
+});
+const chapterLinks=$$('.chapter-nav a');
+const sections=chapterLinks.map(link=>document.querySelector(link.getAttribute('href')));
+function updateReading(){
+  const offset=window.innerWidth<700?195:130;let active=0;
+  sections.forEach((section,index)=>{if(section.getBoundingClientRect().top<=offset)active=index;});
+  chapterLinks.forEach((link,index)=>{if(index===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+  const start=$('#report').getBoundingClientRect().top+window.scrollY;
+  const end=$('#report').getBoundingClientRect().bottom+window.scrollY-window.innerHeight+42;
+  const percent=Math.round(Math.max(0,Math.min(1,(window.scrollY-start+76)/Math.max(1,end-start+76)))*100);
+  $('#progress-fill').style.width=percent+'%';$('#progress-label').textContent=percent+'%';$('.reading-progress').setAttribute('aria-valuenow',percent);
+}
+let scrollQueued=false;
+window.addEventListener('scroll',()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{updateReading();scrollQueued=false;});}},{passive:true});
+window.addEventListener('resize',updateReading);updateReading();
+function markdownReport(){
+  const text=element=>element.textContent.replace(/\s+/g,' ').trim();
+  const lines=['# '+currentTitle,'','> 交互原型 · 示例数据 · 未连接后端','> 演示结果：正文为固定示例，不对应实时检索。所有资料均为虚构示例，不可作为研究证据。','',
+    '报告偏好：'+settings.type+' / '+settings.tone+' / '+settings.source+'（仅展示标记，不改写正文）','',
+    '## 研究概要','',...$$('.cover-summary p').map(text),''];
+  $$('.chapter').forEach(section=>{
+    lines.push('## '+text(section.querySelector('h2')),'');
+    [...section.children].forEach(element=>{
+      if(element.classList.contains('chapter-heading'))return;
+      if(element.tagName==='TABLE'){
+        const rows=[...element.querySelectorAll('tr')].map(row=>'| '+[...row.children].map(cell=>text(cell).replace(/\|/g,'\\|')).join(' | ')+' |');
+        rows.splice(1,0,'| --- | --- | --- |');lines.push(text(element.querySelector('caption')),'',...rows,'');
+      }else if(element.classList.contains('flow')){lines.push('流程：权限内检索 → 扩展上下文 → 作答并核查','');}
+      else if(element.tagName==='UL'){lines.push(...[...element.children].map(item=>'- '+text(item)),'');}
+      else{lines.push(text(element),'');}
+    });
+  });
+  lines.push('## 示例资料与引用边界','');
+  sources.forEach(source=>lines.push('### ['+source.id+'] '+source.title,'','**虚构示例资料，非真实出版物。**','', '> '+source.quote,'','适用边界与局限：'+source.limit,''));
+  if(newResult)lines.push('说明：标题由本地演示更新，正文不对应此题目的实时检索。','');
+  return lines.join('\n');
+}
+$$('[data-action="export"]').forEach(button=>button.addEventListener('click',()=>{
+  const blob=new Blob(['\uFEFF'+markdownReport()],{type:'text/markdown;charset=utf-8'});const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');link.href=url;link.download='阅研报告-'+currentTitle.replace(/[<>:"/\\|?*\u0000-\u001F]/g,'').slice(0,60)+'.md';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  notify('已触发 Markdown 下载，文件包含示例免责声明。');
+}));
+</script>
+</body>
+</html>

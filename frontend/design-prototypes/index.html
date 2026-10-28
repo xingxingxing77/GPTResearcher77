@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT Researcher — 5 套前端界面原型对比</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0D; --panel:#121215; --panel-2:#17171B; --line:rgba(255,255,255,.085);
+  --line-2:rgba(255,255,255,.16); --text:#EDEDEF; --muted:#9A9AA5; --faint:#6A6A76;
+  --acc:#6E72FF;
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14.5px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;padding-bottom:80px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:none;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+::selection{background:rgba(110,114,255,.3)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+header{padding:52px 0 34px;border-bottom:1px solid var(--line);margin-bottom:34px}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+h1{font-size:clamp(28px,4vw,40px);font-weight:650;letter-spacing:-.034em;line-height:1.14;margin-bottom:14px}
+p.lede{color:var(--muted);max-width:74ch;font-size:15.5px}
+p.lede code{font-family:var(--mono);font-size:13px;background:var(--panel-2);border:1px solid var(--line);
+  padding:1px 5px;border-radius:4px;color:var(--text)}
+
+h2{font-size:12px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+  font-weight:500;margin:0 0 16px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+section{margin-bottom:46px}
+
+/* baseline */
+.base{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.base div{background:var(--panel);padding:14px 16px}
+.base .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.base .v{font-size:13.4px;color:var(--text);line-height:1.5}
+.base .v b{font-weight:600}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;
+  display:flex;flex-direction:column;transition:border-color .18s,transform .18s,box-shadow .18s}
+.card:hover{border-color:var(--line-2);transform:translateY(-3px);box-shadow:0 22px 48px -28px #000}
+.prev{height:168px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);flex:none}
+.prev .mock{position:absolute;inset:14px 14px 0;border-radius:8px 8px 0 0;overflow:hidden;
+  box-shadow:0 -2px 20px -8px rgba(0,0,0,.9)}
+/* per-style mock chrome */
+.mk-bar{height:20px;display:flex;align-items:center;gap:4px;padding:0 8px}
+.mk-bar i{width:5px;height:5px;border-radius:99px;display:block}
+.mk-body{padding:9px 10px 12px;display:flex;flex-direction:column;gap:6px}
+.mk-line{height:5px;border-radius:2px}
+.mk-row{display:flex;gap:5px}
+.mk-chip{height:14px;border-radius:3px;flex:1}
+
+.cbody{padding:17px 18px 18px;display:flex;flex-direction:column;flex:1}
+.ctop{display:flex;align-items:baseline;gap:9px;margin-bottom:5px}
+.cnum{font-family:var(--mono);font-size:11px;color:var(--acc);font-weight:500}
+.ctop h3{font-size:17.5px;font-weight:620;letter-spacing:-.024em}
+.ctag{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  padding:2px 7px;border-radius:99px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+.cdesc{font-size:13.4px;color:var(--muted);line-height:1.6;margin-bottom:15px}
+.swatches{display:flex;gap:5px;margin-bottom:14px}
+.sw{width:26px;height:26px;border-radius:6px;border:1px solid rgba(255,255,255,.14);position:relative}
+.sw span{position:absolute;inset:auto 0 -15px 0;font-family:var(--mono);font-size:8px;color:var(--faint);text-align:center}
+.meta{border-top:1px solid var(--line);padding-top:13px;margin-top:auto;display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:66px 1fr;gap:10px;font-size:12.4px;align-items:baseline}
+.mrow .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.mrow .v{color:var(--text);line-height:1.5}
+.mrow .v.mut{color:var(--muted)}
+.effort{display:inline-flex;gap:3px;align-items:center;vertical-align:-1px;margin-right:6px}
+.effort i{width:14px;height:4px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line);display:block}
+.effort i.on{background:var(--acc);border-color:var(--acc)}
+.open{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:15px;height:38px;border-radius:9px;
+  border:1px solid var(--line-2);background:var(--panel-2);font-size:13px;font-weight:550;transition:.18s}
+.open:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.open svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9}
+
+/* comparison table */
+.tblwrap{border:1px solid var(--line);border-radius:12px;overflow-x:auto;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+  font-weight:500;background:var(--panel-2);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--panel-2)}
+td.nm{font-weight:600;white-space:nowrap}
+td.nm a{color:var(--acc)}
+td.nm a:hover{text-decoration:underline}
+td.mono{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10px;padding:1px 7px;border-radius:99px;
+  border:1px solid var(--line-2);color:var(--muted)}
+.pill.g{color:#3DD68C;border-color:rgba(61,214,140,.35);background:rgba(61,214,140,.09)}
+.pill.a{color:#F5A524;border-color:rgba(245,165,36,.35);background:rgba(245,165,36,.09)}
+.pill.r{color:#FF7B7B;border-color:rgba(255,123,123,.35);background:rgba(255,123,123,.09)}
+
+/* review guide */
+.guide{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:22px 24px}
+.guide ol{list-style:none;counter-reset:g;display:grid;gap:14px}
+.guide li{counter-increment:g;display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:13.8px;color:var(--muted);line-height:1.62}
+.guide li::before{content:counter(g,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--acc);padding-top:2px}
+.guide li b{color:var(--text);font-weight:600}
+.note{margin-top:20px;padding:14px 16px;border-radius:9px;border:1px solid rgba(245,165,36,.28);
+  background:rgba(245,165,36,.07);font-size:13px;color:#E8D3A8;line-height:1.62}
+.note b{color:#F5C76A}
+footer{border-top:1px solid var(--line);padding-top:22px;font-family:var(--mono);font-size:11px;color:var(--faint);
+  display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  header{padding:34px 0 26px}
+  .mrow{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kick">GPT Researcher · UI redesign exploration</div>
+  <h1>5 套界面原型，供审查选型</h1>
+  <p class="lede">5 个文件都是<b>独立的单文件 HTML</b>，直接双击用浏览器打开即可，不需要装依赖、不需要跑 <code>npm run dev</code>。
+  每个原型都覆盖同样的内容（提问页 → agent 执行日志 → 子问题 → 来源 → 报告正文 → 右侧 Copilot 对话），
+  日志是<b>自动流式播放</b>的，所以能直接看到"智能体正在工作"这个核心场景的效果。
+  顶栏可以在 <b>New / Results</b> 两个视图之间切换。</p>
+</header>
+
+<section>
+  <h2>当前线上的样子（基线）</h2>
+  <div class="base">
+    <div><div class="k">主前端</div><div class="v"><b>frontend/nextjs/</b><br>Next.js 14 + Tailwind 3 + framer-motion</div></div>
+    <div><div class="k">背景</div><div class="v"><b>#0C111F</b> + 3 个 teal/cyan/blue 模糊光球</div></div>
+    <div><div class="k">主色</div><div class="v">teal 色阶 <b>#2DD4BF → #0D9488</b><br>渐变到 #0891B2 / #2563EB</div></div>
+    <div><div class="k">字体</div><div class="v">Lexend（布局）/ Geist（正文）/ Georgia（报告）</div></div>
+    <div><div class="k">风格</div><div class="v">深色 + 玻璃拟态 + 发光</div></div>
+    <div><div class="k">主要问题</div><div class="v">teal 硬编码在 <b>23 个组件</b>里；无 CSS 变量、无主题抽象、无亮色模式</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>5 个方向</h2>
+  <div class="grid">
+
+    <!-- P1 -->
+    <article class="card">
+      <div class="prev" style="background:#09090B">
+        <div class="mock" style="background:#0E0E12;border:1px solid rgba(255,255,255,.09)">
+          <div class="mk-bar" style="border-bottom:1px solid rgba(255,255,255,.08)"><i style="background:#6E72FF"></i><i style="background:#2A2A32"></i><i style="background:#2A2A32"></i></div>
+          <div class="mk-body">
+            <div class="mk-line" style="width:62%;background:#EDEDEF;opacity:.85;height:7px"></div>
+            <div class="mk-line" style="width:38%;background:#8E8E99;opacity:.5"></div>
+            <div class="mk-row" style="margin-top:4px"><div class="mk-chip" style="background:#6E72FF;opacity:.22"></div><div class="mk-chip" style="background:rgba(255,255,255,.05)"></div><div class="mk-chip" style="background:rgba(255,255,255,.05)"></div></div>
+            <div class="mk-line" style="width:88%;background:rgba(255,255,255,.09)"></div>
+            <div class="mk-line" style="width:74%;background:rgba(255,255,255,.06)"></div>
+            <div class="mk-row" style="margin-top:3px"><div class="mk-chip" style="background:rgba(110,114,255,.14);height:20px"></div><div class="mk-chip" style="background:rgba(255,255,255,.04);height:20px"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cbody">
+        <div class="ctop"><span class="cnum">P1</span><h3>Obsidian Console</h3><span class="ctag">Linear / Vercel 风</span></div>
+        <p class="cdesc">近黑底 + 发丝级边框 + 单一克制强调色。所有机器产出的内容（时间戳、tag、指标）走等宽字体，人读的内容走 Inter。密度高、装饰少。</p>
+        <div class="swatches">
+          <span class="sw" style="background:#09090B"><span>#09090B</span></span>
+          <span class="sw" style="background:#16161B"><span>#16161B</span></span>
+          <span class="sw" style="background:#6E72FF"><span>#6E72FF</span></span>
+          <span class="sw" style="background:#3DD68C"><span>#3DD68C</span></span>
+          <span class="sw" style="background:#EDEDEF"><span>#EDEDEF</span></span>
+        </div>
+        <div class="meta">
+          <div class="mrow"><span class="k">字体</span><span class="v">Inter + JetBrains Mono</span></div>
+          <div class="mrow"><span class="k">适合</span><span class="v">开发者 / 高级用户；长时间深色阅读</span></div>
+          <div class="mrow"><span class="k">对比度</span><span class="v"><span class="pill g">WCAG AA+</span></span></div>
+          <div class="mrow"><span class="k">改造量</span><span class="v"><span class="effort"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="mut">中 · 换配色 + 收紧间距</span></span></div>
+        </div>
+        <a class="open" href="p1-obsidian-console.html">打开原型<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+
+    <!-- P2 -->
+    <article class="card">
+      <div class="prev" style="background:radial-gradient(circle at 22% 28%,rgba(13,148,136,.62),transparent 58%),radial-gradient(circle at 78% 22%,rgba(37,99,235,.58),transparent 58%),radial-gradient(circle at 55% 88%,rgba(139,124,246,.45),transparent 60%),#03080F">
+        <div class="mock" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)">
+          <div class="mk-bar" style="border-bottom:1px solid rgba(255,255,255,.13)"><i style="background:#2DD4BF"></i><i style="background:rgba(255,255,255,.3)"></i><i style="background:rgba(255,255,255,.3)"></i></div>
+          <div class="mk-body">
+            <div class="mk-line" style="width:70%;background:#EAF4F6;opacity:.9;height:8px"></div>
+            <div class="mk-line" style="width:44%;background:rgba(255,255,255,.42)"></div>
+            <div class="mk-line" style="width:96%;height:22px;border:1.5px solid #2DD4BF;border-radius:99px;background:rgba(3,8,15,.6)"></div>
+            <div class="mk-row" style="margin-top:3px"><div class="mk-chip" style="background:rgba(45,212,191,.2);border-radius:99px"></div><div class="mk-chip" style="background:rgba(255,255,255,.1);border-radius:99px"></div><div class="mk-chip" style="background:rgba(255,255,255,.1);border-radius:99px"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cbody">
+        <div class="ctop"><span class="cnum">P2</span><h3>Aurora Glass</h3><span class="ctag">现有风格的升级版</span></div>
+        <p class="cdesc">保留产品现有的 teal/cyan 基因，但把它做扎实：真正流动的极光背景、有厚度的磨砂玻璃、输入框用旋转渐变描边当视觉焦点。Agent 日志改成带发光节点的竖向时间线。</p>
+        <div class="swatches">
+          <span class="sw" style="background:#03080F"><span>#03080F</span></span>
+          <span class="sw" style="background:#2DD4BF"><span>#2DD4BF</span></span>
+          <span class="sw" style="background:#22D3EE"><span>#22D3EE</span></span>
+          <span class="sw" style="background:#3B82F6"><span>#3B82F6</span></span>
+          <span class="sw" style="background:#8B7CF6"><span>#8B7CF6</span></span>
+        </div>
+        <div class="meta">
+          <div class="mrow"><span class="k">字体</span><span class="v">Space Grotesk + Inter</span></div>
+          <div class="mrow"><span class="k">适合</span><span class="v">想保留品牌识别、只做质感升级</span></div>
+          <div class="mrow"><span class="k">对比度</span><span class="v"><span class="pill g">AA</span> <span class="pill a">玻璃层需注意</span></span></div>
+          <div class="mrow"><span class="k">改造量</span><span class="v"><span class="effort"><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="mut">最小 · 色板已存在</span></span></div>
+        </div>
+        <a class="open" href="p2-aurora-glass.html">打开原型<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+
+    <!-- P3 -->
+    <article class="card">
+      <div class="prev" style="background:#F1EFE9">
+        <div class="mock" style="background:#FFFDF8;border:1px solid #C9BFA9">
+          <div class="mk-bar" style="border-bottom:2px solid #1B1A17"><i style="background:#9C3D1E"></i><i style="background:#DED6C6"></i><i style="background:#DED6C6"></i></div>
+          <div class="mk-body">
+            <div class="mk-line" style="width:16%;background:#9C3D1E;height:3px"></div>
+            <div class="mk-line" style="width:82%;background:#1B1A17;opacity:.85;height:9px"></div>
+            <div class="mk-line" style="width:64%;background:#1B1A17;opacity:.85;height:9px"></div>
+            <div style="display:flex;gap:8px;margin-top:5px">
+              <div style="flex:1;display:flex;flex-direction:column;gap:4px">
+                <div class="mk-line" style="width:100%;background:#6E695D;opacity:.42;height:3px"></div>
+                <div class="mk-line" style="width:92%;background:#6E695D;opacity:.42;height:3px"></div>
+                <div class="mk-line" style="width:97%;background:#6E695D;opacity:.42;height:3px"></div>
+                <div class="mk-line" style="width:58%;background:#6E695D;opacity:.42;height:3px"></div>
+              </div>
+              <div style="width:26%;border-left:2px solid #9C3D1E;padding-left:6px">
+                <div class="mk-line" style="width:100%;background:#9C3D1E;opacity:.3;height:3px"></div>
+                <div class="mk-line" style="width:80%;background:#9C3D1E;opacity:.3;height:3px;margin-top:3px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cbody">
+        <div class="ctop"><span class="cnum">P3</span><h3>Paper Scholar</h3><span class="ctag">浅色 · 阅读优先</span></div>
+        <p class="cdesc">这个产品的真实产出是一篇研究报告，所以整套设计围绕"读"来做。纸感底色、衬线正文、期刊式报头、左侧目录 + 右侧边注（margin notes）、来源以编号参考文献呈现，日志变成"证据台账"。首字下沉。</p>
+        <div class="swatches">
+          <span class="sw" style="background:#FBF8F2"><span>#FBF8F2</span></span>
+          <span class="sw" style="background:#1B1A17"><span>#1B1A17</span></span>
+          <span class="sw" style="background:#9C3D1E"><span>#9C3D1E</span></span>
+          <span class="sw" style="background:#4A6741"><span>#4A6741</span></span>
+          <span class="sw" style="background:#DED6C6"><span>#DED6C6</span></span>
+        </div>
+        <div class="meta">
+          <div class="mrow"><span class="k">字体</span><span class="v">Crimson Pro + Inter + IBM Plex Mono</span></div>
+          <div class="mrow"><span class="k">适合</span><span class="v">报告要打印 / 分享 / 长文精读的场景</span></div>
+          <div class="mrow"><span class="k">对比度</span><span class="v"><span class="pill g">WCAG AAA</span></span></div>
+          <div class="mrow"><span class="k">改造量</span><span class="v"><span class="effort"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="mut">较大 · 布局结构变了</span></span></div>
+        </div>
+        <a class="open" href="p3-paper-scholar.html">打开原型<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+
+    <!-- P4 -->
+    <article class="card">
+      <div class="prev" style="background:#F1EFE9;background-image:linear-gradient(rgba(10,10,10,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,10,.07) 1px,transparent 1px);background-size:16px 16px">
+        <div class="mock" style="background:#FFFFFF;border:2px solid #0A0A0A;box-shadow:6px 6px 0 #0A0A0A;margin-bottom:6px">
+          <div class="mk-bar" style="background:#0A0A0A"><i style="background:#FF3B14"></i><i style="background:#D9FF3D"></i></div>
+          <div class="mk-body">
+            <div class="mk-line" style="width:76%;background:#0A0A0A;height:11px"></div>
+            <div class="mk-line" style="width:40%;background:#D9FF3D;height:8px"></div>
+            <div class="mk-row" style="margin-top:4px"><div class="mk-chip" style="background:#FF3B14;border:2px solid #0A0A0A;height:18px"></div><div class="mk-chip" style="background:#fff;border:2px solid #0A0A0A;height:18px"></div></div>
+            <div class="mk-line" style="width:94%;background:#E4E1D8;height:4px"></div>
+            <div class="mk-line" style="width:80%;background:#E4E1D8;height:4px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cbody">
+        <div class="ctop"><span class="cnum">P4</span><h3>Brutalist Lab</h3><span class="ctag">新粗野主义</span></div>
+        <p class="cdesc">反精致：2px 硬边框、零圆角、实色偏移阴影、悬停直接反色、全站等宽字体、无过渡动画。Agent 日志当作原始机器输出直接摊开，顶栏带 LIVE 滚动条。辨识度最高、也最两极。</p>
+        <div class="swatches">
+          <span class="sw" style="background:#F1EFE9"><span>#F1EFE9</span></span>
+          <span class="sw" style="background:#0A0A0A"><span>#0A0A0A</span></span>
+          <span class="sw" style="background:#FF3B14"><span>#FF3B14</span></span>
+          <span class="sw" style="background:#D9FF3D"><span>#D9FF3D</span></span>
+          <span class="sw" style="background:#FFD400"><span>#FFD400</span></span>
+        </div>
+        <div class="meta">
+          <div class="mrow"><span class="k">字体</span><span class="v">Archivo Black + Space Grotesk + Space Mono</span></div>
+          <div class="mrow"><span class="k">适合</span><span class="v">想要强品牌态度、面向技术圈传播</span></div>
+          <div class="mrow"><span class="k">对比度</span><span class="v"><span class="pill g">AAA</span> <span class="pill r">长文易疲劳</span></span></div>
+          <div class="mrow"><span class="k">改造量</span><span class="v"><span class="effort"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="mut">中 · 组件重写但结构简单</span></span></div>
+        </div>
+        <a class="open" href="p4-brutalist-lab.html">打开原型<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+
+    <!-- P5 -->
+    <article class="card">
+      <div class="prev" style="background:#04070A;background-image:linear-gradient(rgba(0,229,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.06) 1px,transparent 1px);background-size:14px 14px">
+        <div class="mock" style="background:#080E13;border:1px solid rgba(0,255,170,.3)">
+          <div class="mk-bar" style="border-bottom:1px solid rgba(0,255,170,.2)"><i style="background:#00FFAA;box-shadow:0 0 6px #00FFAA"></i><i style="background:#00D9F5"></i><i style="background:#FFB020"></i></div>
+          <div class="mk-body" style="gap:5px">
+            <div style="display:flex;gap:5px;align-items:center"><div style="width:30%;height:4px;background:rgba(255,95,210,.5)"></div><div style="flex:1;height:7px;background:rgba(0,255,170,.08);position:relative"><div style="position:absolute;left:8%;top:1px;bottom:1px;width:34%;background:#FF5FD2"></div></div></div>
+            <div style="display:flex;gap:5px;align-items:center"><div style="width:30%;height:4px;background:rgba(0,217,245,.5)"></div><div style="flex:1;height:7px;background:rgba(0,255,170,.08);position:relative"><div style="position:absolute;left:20%;top:1px;bottom:1px;width:42%;background:#00D9F5"></div></div></div>
+            <div style="display:flex;gap:5px;align-items:center"><div style="width:30%;height:4px;background:rgba(0,255,170,.5)"></div><div style="flex:1;height:7px;background:rgba(0,255,170,.08);position:relative"><div style="position:absolute;left:56%;top:1px;bottom:1px;width:40%;background:#00FFAA;box-shadow:0 0 8px #00FFAA"></div></div></div>
+            <div class="mk-line" style="width:88%;background:rgba(0,255,170,.16);height:3px;margin-top:3px"></div>
+            <div class="mk-line" style="width:66%;background:rgba(0,255,170,.1);height:3px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cbody">
+        <div class="ctop"><span class="cnum">P5</span><h3>Terminal HUD</h3><span class="ctag">任务控制台</span></div>
+        <p class="cdesc">彻底押注"看智能体干活"这件事。顶部是 <b>4 条 agent 泳道的甘特图</b>（planner / searcher / scraper / writer，带扫描播放头），下面是终端式日志流，来源显示为"信号强度"，顶栏是实时遥测（耗时 / token / 花费）。带扫描线和磷光辉光。</p>
+        <div class="swatches">
+          <span class="sw" style="background:#04070A"><span>#04070A</span></span>
+          <span class="sw" style="background:#00FFAA"><span>#00FFAA</span></span>
+          <span class="sw" style="background:#00D9F5"><span>#00D9F5</span></span>
+          <span class="sw" style="background:#FF5FD2"><span>#FF5FD2</span></span>
+          <span class="sw" style="background:#FFB020"><span>#FFB020</span></span>
+        </div>
+        <div class="meta">
+          <div class="mrow"><span class="k">字体</span><span class="v">Share Tech Mono + IBM Plex Sans/Mono</span></div>
+          <div class="mrow"><span class="k">适合</span><span class="v">演示 / 直播 / 强调 agent 过程可信度</span></div>
+          <div class="mrow"><span class="k">对比度</span><span class="v"><span class="pill r">扫描线 + 辉光伤眼</span> <span class="pill a">长文可读性最差</span></span></div>
+          <div class="mrow"><span class="k">改造量</span><span class="v"><span class="effort"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="mut">较大 · 需新增泳道组件</span></span></div>
+        </div>
+        <a class="open" href="p5-terminal-hud.html">打开原型<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>横向对比</h2>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>方向</th><th>底色</th><th>强调色</th><th>字体</th><th>信息密度</th><th>可读性</th><th>改造成本</th><th>最大风险</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="nm"><a href="p1-obsidian-console.html">P1 Obsidian Console</a></td>
+          <td class="mono">#09090B 深黑</td><td class="mono">#6E72FF 靛蓝</td><td class="mono">Inter / JetBrains Mono</td>
+          <td><span class="pill a">高</span></td><td><span class="pill g">好</span></td><td><span class="pill">中</span></td>
+          <td class="mono">偏"工具"，缺少品牌记忆点</td>
+        </tr>
+        <tr>
+          <td class="nm"><a href="p2-aurora-glass.html">P2 Aurora Glass</a></td>
+          <td class="mono">#03080F + 极光</td><td class="mono">#2DD4BF teal</td><td class="mono">Space Grotesk / Inter</td>
+          <td><span class="pill">中</span></td><td><span class="pill g">好</span></td><td><span class="pill g">最低</span></td>
+          <td class="mono">与现有版本区分度小；模糊层性能开销</td>
+        </tr>
+        <tr>
+          <td class="nm"><a href="p3-paper-scholar.html">P3 Paper Scholar</a></td>
+          <td class="mono">#FBF8F2 纸白</td><td class="mono">#9C3D1E 赭红</td><td class="mono">Crimson Pro / Inter</td>
+          <td><span class="pill">中</span></td><td><span class="pill g">最佳</span></td><td><span class="pill r">高</span></td>
+          <td class="mono">浅色与现有深色品牌反差大；三栏在窄屏要重排</td>
+        </tr>
+        <tr>
+          <td class="nm"><a href="p4-brutalist-lab.html">P4 Brutalist Lab</a></td>
+          <td class="mono">#F1EFE9 灰纸</td><td class="mono">#FF3B14 + #D9FF3D</td><td class="mono">Archivo Black / Space Mono</td>
+          <td><span class="pill a">高</span></td><td><span class="pill a">中</span></td><td><span class="pill">中</span></td>
+          <td class="mono">长报告读起来累；商务/企业场景不吃这套</td>
+        </tr>
+        <tr>
+          <td class="nm"><a href="p5-terminal-hud.html">P5 Terminal HUD</a></td>
+          <td class="mono">#04070A 极黑</td><td class="mono">#00FFAA 磷光绿</td><td class="mono">Share Tech Mono / IBM Plex</td>
+          <td><span class="pill a">最高</span></td><td><span class="pill r">差</span></td><td><span class="pill r">高</span></td>
+          <td class="mono">扫描线+辉光不适合长时间阅读；无障碍风险</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>审查时建议重点看这几处</h2>
+  <div class="guide">
+    <ol>
+      <li><b>Agent 执行日志</b> —— 这是本产品最独特的界面元素（流式、多 agent、边跑边出）。5 个方向分别用了紧凑表格行 / 发光时间线 / 证据台账 / 原始机器输出 / 泳道甘特图。先决定这块的信息形态，配色反而是次要的。</li>
+      <li><b>报告正文的可读性</b> —— 用户最终要读的是一篇 1800 字带引用、表格、代码块的文章。把每个原型的报告区从头滚到尾，看段落密度、行宽、标题层级、引用角标是否舒服。</li>
+      <li><b>来源卡片</b> —— 8 个来源在 5 个方向里分别是网格卡 / 横向玻璃轨道 / 编号参考文献 / 贴纸网格 / 信号强度格。决定了"可信度"该怎么被表达。</li>
+      <li><b>提问页（New 视图）</b> —— 顶栏切到 New，看输入框是否足够有吸引力、建议问题是否好点。</li>
+      <li><b>窄屏表现</b> —— 把窗口拉窄到手机宽度，5 个原型都做了响应式，但降级方式不同（P1 用底部 Tab，P2/P5 改成单列，P3 收起左栏，P4 直接堆叠）。</li>
+    </ol>
+    <div class="note">
+      <b>关于落地：</b>这 5 个文件是<b>视觉方向探索</b>，不是可直接合并的代码。现在 <code>frontend/nextjs/</code> 里 teal 色是硬编码在 <b>23 个组件</b>中的，没有 CSS 变量也没有主题抽象。
+      所以无论选哪个方向，第一步都是<b>先抽出 design token 层</b>（CSS 自定义属性 + 扩展 Tailwind 的 <code>colors</code>），再逐个组件替换。
+      如果你选中某个方向，我可以先做这一步，然后把该方向的样式落进真实组件里跑 <code>npm run dev</code> 验证。
+      <br><br>另外：这几个文件写在 <code>frontend/design-prototypes/</code>，属于评审用的临时产物，<b>没有 git commit</b>，选完型可以直接删掉。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>design intelligence: ui-ux-pro-max skill (67 styles / 96 palettes / 57 font pairings)</span>
+  <span>·</span>
+  <span>baseline: frontend/nextjs @ dev</span>
+  <span>·</span>
+  <span>2026-10-12</span>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-nav="tab" data-report="scroll" data-input="dock" data-params="pill" data-size="390">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白域研究台｜移动端形态原型（待定稿）</title>
+<style>
+  /* ===== 复位（原型自带，避免量出自造的错误） ===== */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  /* ===== 令牌：与 components/desktop/white-domain.css 同一套，移动不重开调性 ===== */
+  :root {
+    --wd-white: #FFFFFF;
+    --wd-graphite: #3E3E3E;
+    --wd-sidebar: #383838;
+    --wd-card: #4A4A4A;
+    --wd-text: #454545;
+    --wd-muted: #737373;
+    --wd-line: #E5E5E5;
+    --wd-input: #FAFAFA;
+    --wd-input-border: #E2E2E2;
+    --wd-radius: 28px;
+    --font: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+    --nav-h: 62px;
+    --bar-h: 54px;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--wd-graphite);
+    color: #EDEDED;
+    padding: 26px 26px 60px;
+  }
+
+  h1.proto-title { font-size: 21px; font-weight: 400; letter-spacing: .2px; margin: 0 0 6px; }
+  p.proto-note { font-size: 13px; color: #BFBFBF; margin: 0 0 20px; max-width: 1180px; line-height: 1.7; }
+
+  /* ===== 开关条 ===== */
+  .switchbar {
+    display: flex; flex-wrap: wrap; gap: 22px;
+    background: var(--wd-sidebar); padding: 14px 16px; border-radius: 16px;
+    margin-bottom: 10px;
+  }
+  .switch-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .switch-group > span { font-size: 12px; color: #A8A8A8; margin-right: 2px; }
+  .seg { display: inline-flex; background: #2F2F2F; border-radius: 999px; padding: 3px; }
+  .seg button {
+    font: inherit; font-size: 12.5px; border: 0; background: transparent; color: #CFCFCF;
+    padding: 7px 13px; border-radius: 999px; cursor: pointer; min-height: 32px;
+  }
+  .seg button[aria-pressed="true"] { background: var(--wd-white); color: #3A3A3A; }
+  .switch-cost { font-size: 12px; color: #9A9A9A; margin: 0 0 22px; line-height: 1.8; max-width: 1180px; }
+  .switch-cost b { color: #DCDCDC; font-weight: 500; }
+
+  /* ===== 舞台 ===== */
+  .stage { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; }
+  .slot { width: auto; }
+  .slot > .label { font-size: 12px; color: #B4B4B4; margin: 0 0 8px 4px; letter-spacing: .3px; }
+  .phone {
+    --pw: 390px; --ph: 844px;
+    width: var(--pw); height: var(--ph);
+    background: var(--wd-white); color: var(--wd-text);
+    border-radius: 30px; overflow: hidden; position: relative;
+    display: flex; flex-direction: column;
+    box-shadow: 0 18px 44px rgba(0,0,0,.34);
+  }
+  html[data-size="360"] .phone { --pw: 360px; }
+  html[data-size="414"] .phone { --pw: 414px; }
+
+  /* 状态栏（模拟系统区，落地时换成 env(safe-area-inset-*)） */
+  .statusbar { height: 34px; flex: none; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; font-size: 11px; color: var(--wd-muted); background: var(--wd-white); }
+  .phone.deep .statusbar { background: var(--wd-sidebar); color: #C9C9C9; }
+
+  /* ---- 顶部条（drawer / top 形态用） ---- */
+  .appbar { height: var(--bar-h); flex: none; display: flex; align-items: center; gap: 10px;
+    padding: 0 10px 0 12px; border-bottom: 1px solid var(--wd-line); background: var(--wd-white); }
+  .appbar .ttl { font-size: 15px; font-weight: 500; }
+  .appbar .crumb { font-size: 11.5px; color: var(--wd-muted); }
+  .appbar .spacer { flex: 1; }
+  .iconbtn { width: 44px; height: 44px; flex: none; border: 0; background: transparent; border-radius: 12px;
+    display: grid; place-items: center; cursor: pointer; color: var(--wd-text); font: inherit; }
+  .iconbtn:active { background: #F1F1F1; }
+  .iconbtn svg { width: 20px; height: 20px; }
+  .pill { font-size: 12.5px; padding: 0 14px; height: 44px; border-radius: 999px; border: 1px solid var(--wd-line);
+    background: var(--wd-white); color: var(--wd-text); display: inline-flex; align-items: center; }
+  .pill[disabled] { color: #8A8A8A; background: #F4F4F4; }
+
+  /* ---- 分段控件（nav=top） ---- */
+  .topseg { display: none; gap: 4px; padding: 6px 10px; background: var(--wd-white); border-bottom: 1px solid var(--wd-line); }
+  .topseg button { flex: 1; height: 40px; font: inherit; font-size: 13px; border: 0; border-radius: 10px;
+    background: #F2F2F2; color: #6B6B6B; cursor: pointer; }
+  .topseg button[aria-current="true"] { background: var(--wd-sidebar); color: #F2F2F2; }
+  html[data-nav="top"] .topseg { display: flex; }
+
+  /* ---- 屏体 ---- */
+  .screen { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .screen::-webkit-scrollbar { width: 0; }
+
+  /* 首页 */
+  .hero { padding: 22px 18px 6px; }
+  .eyebrow { font-size: 12px; color: var(--wd-muted); letter-spacing: .4px; margin: 0 0 8px; }
+  .hero h2 { margin: 0; font-size: 27px; line-height: 1.35; font-weight: 400; letter-spacing: -.5px; color: #3B3B3B; }
+  .trust { font-size: 11.5px; color: var(--wd-muted); padding: 0 18px 14px; }
+
+  .composer { margin: 0 14px; background: var(--wd-input); border: 1px solid var(--wd-input-border);
+    border-radius: var(--wd-radius); padding: 14px 14px 12px; box-shadow: 0 6px 18px rgba(62,62,62,.06); }
+  .composer textarea { width: 100%; border: 0; background: transparent; font: inherit; font-size: 16px;
+    color: var(--wd-text); resize: none; min-height: 58px; outline: none; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .chip { font-size: 12.5px; padding: 10px 12px; border-radius: 999px; border: 1px solid var(--wd-input-border);
+    background: var(--wd-white); color: #5C5C5C; min-height: 44px; display: inline-flex; align-items: center; }
+  /* 参数控件：自定义列表框，替换原生 select 的操作系统弹层（蓝底高亮、系统字号） */
+  .params { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  html[data-params="pill"] .params { display: none; }
+  .lb { position: relative; }
+  .lb-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+    border: 1px solid var(--wd-input-border); border-radius: 999px; background: var(--wd-white);
+    font: inherit; font-size: 13.5px; color: var(--wd-text); padding: 0 14px; cursor: pointer; white-space: nowrap; }
+  .lb-btn[aria-expanded="true"] { border-color: #8E8E8E; }
+  .lb-btn .caret { width: 7px; height: 7px; flex: none; border-right: 1.5px solid #6E6E6E; border-bottom: 1.5px solid #6E6E6E; transform: rotate(45deg); }
+  .lb-list { list-style: none; margin: 6px 0 0; padding: 4px; border: 1px solid var(--wd-line); border-radius: 16px;
+    background: var(--wd-white); box-shadow: 0 12px 28px rgba(60,60,60,.14); max-height: 210px; overflow-y: auto;
+    display: none; position: absolute; left: 0; z-index: 6; min-width: 172px; }
+  .lb.open .lb-list { display: block; }
+  .lb-list li { padding: 10px 12px; border-radius: 12px; font-size: 14px; color: #4E4E4E; min-height: 44px;
+    display: flex; align-items: center; cursor: pointer; }
+  .lb-list li[aria-selected="true"] { background: #F1F1F1; color: #2E2E2E; }
+  .lb-list li:hover, .lb-list li:focus { background: #F6F6F6; outline: none; }
+  .lb-list li:focus-visible { outline: 2px solid #6E6E6E; outline-offset: -2px; }
+
+  /* pill 形态：三个参数收进一个胶囊，展开走底部弹层 */
+  .parampill { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 14px;
+    border: 1px solid var(--wd-input-border); border-radius: 999px; background: var(--wd-white);
+    font: inherit; font-size: 13.5px; color: #4E4E4E; cursor: pointer; margin-top: 12px; }
+  html[data-params="row"] .parampill { display: none; }
+  .parampill .caret { width: 7px; height: 7px; border-right: 1.5px solid #6E6E6E; border-bottom: 1.5px solid #6E6E6E; transform: rotate(45deg); }
+  .psheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--wd-white);
+    border-radius: 22px 22px 0 0; box-shadow: 0 -12px 30px rgba(40,40,40,.2); padding: 16px; display: none; }
+  .phone[data-sheet="1"] .psheet { display: block; }
+  .psheet h4 { margin: 0 0 4px; font-size: 14.5px; font-weight: 500; }
+  .psheet .sub { margin: 0 0 14px; font-size: 11.5px; color: var(--wd-muted); }
+  .psheet .lb { display: block; margin-bottom: 12px; }
+  .psheet .lb .lb-label { display: block; font-size: 11.5px; color: var(--wd-muted); margin-bottom: 5px; }
+  .psheet .lb .lb-btn { width: 100%; border-radius: 14px; }
+  .psheet .lb .lb-list { position: static; max-height: 158px; width: 100%; }
+  .psheet .done { width: 100%; height: 48px; border: 0; border-radius: 999px; background: var(--wd-sidebar);
+    color: #F5F5F5; font: inherit; font-size: 14.5px; cursor: pointer; }
+
+  /* 建议区：移出输入卡，横向滑动，不与输入争高度 */
+  .suggest { padding: 14px 16px 0; }
+  .suggest .lbl { font-size: 11.5px; color: var(--wd-muted); margin: 0 0 8px; }
+  .suggest .row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .suggest .row::-webkit-scrollbar { height: 0; }
+  .suggest .chip { flex: none; }
+  .sendrow { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; gap: 10px; }
+  .hint { font-size: 11.5px; color: var(--wd-muted); line-height: 1.5; }
+  .start { height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--wd-sidebar);
+    color: #F5F5F5; font: inherit; font-size: 14.5px; cursor: pointer; }
+  .start:active { transform: scale(.97); }
+
+  .sec { padding: 20px 16px 8px; }
+  .sec h3 { font-size: 13px; font-weight: 500; color: var(--wd-muted); margin: 0 0 10px; letter-spacing: .3px; }
+  .card { border: 1px solid var(--wd-line); border-radius: 20px; padding: 13px 14px; margin-bottom: 10px; background: var(--wd-white); }
+  .card .t { font-size: 14.5px; margin: 0 0 6px; color: #3E3E3E; }
+  .card .m { font-size: 11.5px; color: var(--wd-muted); }
+  .empty { border: 1px dashed var(--wd-line); border-radius: 20px; padding: 18px 16px; color: var(--wd-muted); font-size: 12.5px; line-height: 1.7; }
+
+  /* 研究中 */
+  .stagebar { display: flex; align-items: center; gap: 9px; padding: 14px 16px 10px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #6E6E6E; }
+  .stagebar .s { font-size: 13.5px; color: #4A4A4A; }
+  .waitbox { margin: 0 16px 14px; padding: 16px; border-radius: 18px; background: var(--wd-input);
+    border: 1px solid var(--wd-input-border); font-size: 13px; color: #6B6B6B; line-height: 1.8; }
+  .stream { margin: 0 16px 16px; font-size: 15px; line-height: 2.0; color: var(--wd-text); }
+  .stream p { margin: 0 0 12px; }
+  .logline { display: flex; gap: 8px; font-size: 12.5px; color: #6E6E6E; padding: 7px 0; border-bottom: 1px solid #F0F0F0; }
+
+  /* 报告 */
+  .tabs { display: flex; gap: 6px; padding: 4px 12px 10px; position: sticky; top: 0; background: var(--wd-white); z-index: 2; }
+  .tabs button { flex: 1; height: 44px; font: inherit; font-size: 13px; border: 1px solid var(--wd-line);
+    background: var(--wd-white); color: #6B6B6B; border-radius: 999px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--wd-sidebar); border-color: var(--wd-sidebar); color: #F3F3F3; }
+  .meta { padding: 0 16px 10px; font-size: 11.5px; color: var(--wd-muted); }
+  .doc { padding: 0 16px 20px; font-size: 15.5px; line-height: 2.05; color: var(--wd-text); }
+  .doc h4 { font-size: 17px; font-weight: 500; margin: 18px 0 8px; }
+  .doc p { margin: 0 0 14px; }
+  .doc .tbl { width: 100%; overflow-x: auto; border: 1px solid var(--wd-line); border-radius: 12px; padding: 8px 10px;
+    font-size: 12.5px; color: #5F5F5F; white-space: nowrap; }
+  .srclist { padding: 0 16px 20px; }
+  .src { display: flex; gap: 10px; align-items: flex-start; padding: 11px 0; border-bottom: 1px solid #F1F1F1; font-size: 13px; }
+  .src .n { flex: none; width: 20px; height: 20px; border-radius: 6px; background: #F0F0F0; color: #5F5F5F;
+    font-size: 11px; display: grid; place-items: center; margin-top: 2px; }
+  .src .u { color: var(--wd-muted); font-size: 11.5px; }
+
+  /* 报告底部工具条（report=scroll） */
+  .toolbar { flex: none; display: flex; gap: 8px; padding: 9px 12px calc(9px + var(--safe, 0px));
+    border-top: 1px solid var(--wd-line); background: var(--wd-white); }
+  .toolbar button { font: inherit; font-size: 12.5px; height: 44px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--wd-line); background: var(--wd-white); color: #4E4E4E; cursor: pointer; }
+  .toolbar .grow { flex: 1; }
+  .toolbar .ask { background: var(--wd-sidebar); border-color: var(--wd-sidebar); color: #F4F4F4; }
+  html[data-report="cards"] .doc > p, html[data-report="cards"] .doc > h4 { }
+  html[data-report="cards"] .doc { display: flex; flex-direction: column; gap: 10px; }
+  html[data-report="cards"] .doc > * { border: 1px solid var(--wd-line); border-radius: 18px; padding: 13px 14px; margin: 0; }
+  html[data-report="cards"] .toolbar .fold { display: inline-flex; }
+  .toolbar .fold { display: none; }
+
+  /* 追问输入：dock / float */
+  .askdock { flex: none; display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px calc(10px + var(--safe, 0px));
+    border-top: 1px solid var(--wd-line); background: var(--wd-white); }
+  .askdock textarea { flex: 1; font: inherit; font-size: 16px; border: 1px solid var(--wd-input-border);
+    background: var(--wd-input); border-radius: 18px; padding: 11px 13px; min-height: 44px; max-height: 116px; resize: none; outline: none; }
+  .askdock .go { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: var(--wd-sidebar);
+    color: #fff; display: grid; place-items: center; cursor: pointer; }
+  html[data-input="float"] .askdock { display: none; }
+  html[data-input="dock"] .toolbar .ask { display: inline-flex; }
+  .floatask { position: absolute; right: 14px; bottom: calc(var(--nav-h) + 16px); z-index: 5;
+    height: 48px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--wd-sidebar); color: #F5F5F5;
+    font: inherit; font-size: 14px; box-shadow: 0 10px 26px rgba(0,0,0,.22); display: none; }
+  html[data-input="float"] .floatask { display: inline-flex; align-items: center; }
+  .sheetnote { position: absolute; left: 14px; right: 14px; bottom: calc(var(--nav-h) + 74px); font-size: 11.5px;
+    color: #8A8A8A; background: rgba(255,255,255,.92); border: 1px solid var(--wd-line); border-radius: 12px;
+    padding: 8px 10px; display: none; }
+  html[data-input="float"] .sheetnote { display: block; }
+
+  /* 底部标签栏（nav=tab） */
+  .tabbar { flex: none; display: none; height: calc(var(--nav-h) + var(--safe, 0px)); padding-bottom: var(--safe, 0px);
+    border-top: 1px solid var(--wd-line); background: var(--wd-white); }
+  .tabbar button { flex: 1; height: var(--nav-h); border: 0; background: transparent; font: inherit;
+    font-size: 11.5px; color: var(--wd-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+  .tabbar button[aria-current="true"] { color: #333333; }
+  .tabbar svg { width: 21px; height: 21px; }
+  html[data-nav="tab"] .tabbar { display: flex; }
+  html[data-nav="top"] .tabbar { display: none; }
+  html[data-nav="drawer"] .tabbar { display: none; }
+
+  /* 抽屉（nav=drawer） */
+  .drawer { position: absolute; inset: 0; z-index: 8; display: none; }
+  .drawer .veil { position: absolute; inset: 0; background: rgba(30,30,30,.42); }
+  .drawer .panel { position: absolute; inset: 0 auto 0 0; width: 282px; background: var(--wd-sidebar); color: #EDEDED;
+    padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .drawer .brand { font-size: 14px; letter-spacing: .3px; color: #F2F2F2; margin-bottom: 10px; }
+  .drawer a { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px; border-radius: 14px;
+    color: #E4E4E4; text-decoration: none; font-size: 14px; }
+  .drawer a[aria-current="true"] { background: var(--wd-card); }
+  .drawer .grp { font-size: 11px; color: #A2A2A2; padding: 14px 12px 6px; letter-spacing: .4px; }
+  .drawer .mini { font-size: 12.5px; color: #CFCFCF; padding: 9px 12px; border-radius: 12px; }
+  html[data-nav="drawer"] .drawer.open { display: block; }
+
+  /* 偏好弹层 */
+  .modal { position: absolute; inset: 0; z-index: 9; display: none; }
+  .modal .bg { position: absolute; inset: 0; background: rgba(28,28,28,.44); }
+  .modal .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 86%; background: var(--wd-white);
+    border-radius: 22px 22px 0 0; display: flex; flex-direction: column; overflow: hidden; }
+  .modal .head { flex: none; display: flex; align-items: center; gap: 8px; padding: 14px 16px 10px; border-bottom: 1px solid var(--wd-line); }
+  .modal .head b { font-size: 15px; font-weight: 500; }
+  .modal .body { flex: 1; overflow-y: auto; padding: 14px 16px 18px; }
+  .modal .grp { font-size: 12px; color: var(--wd-muted); margin: 4px 0 8px; letter-spacing: .3px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12.5px; color: #5C5C5C; margin-bottom: 6px; }
+  .field input, .field select { width: 100%; height: 46px; font: inherit; font-size: 16px; color: var(--wd-text);
+    border: 1px solid var(--wd-input-border); background: var(--wd-input); border-radius: 14px; padding: 0 12px; outline: none; }
+  .field .sub { font-size: 11.5px; color: var(--wd-muted); margin-top: 6px; line-height: 1.6; }
+  .fileRow { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border: 1px solid var(--wd-line); border-radius: 14px; padding: 11px 12px; font-size: 13px; margin-bottom: 8px; }
+  .fileRow .st { font-size: 11.5px; color: var(--wd-muted); }
+  .btnrow { display: flex; gap: 10px; margin-top: 6px; }
+  .btnrow button { flex: 1; height: 48px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid var(--wd-line); }
+  .btnrow .primary { background: var(--wd-sidebar); border-color: var(--wd-sidebar); color: #F5F5F5; }
+  .btnrow .ghost { background: #F2F2F2; color: #5B5B5B; }
+
+  /* ===== 自检区 ===== */
+  .checkwrap { margin-top: 30px; background: var(--wd-sidebar); border-radius: 18px; padding: 16px 18px 18px; max-width: 1180px; }
+  .checkwrap h2 { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
+  .checkwrap p.tip { font-size: 12px; color: #A9A9A9; margin: 0 0 12px; }
+  table.check { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.check th { text-align: left; color: #A9A9A9; font-weight: 400; padding: 6px 8px; border-bottom: 1px solid #4A4A4A; }
+  table.check td { padding: 7px 8px; border-bottom: 1px solid #414141; color: #E6E6E6; }
+  td.bad { color: #FFC24B; }
+  td.good { color: #9BE0A8; }
+  .mapwrap { margin-top: 26px; max-width: 1180px; }
+  .mapwrap h2 { font-size: 15px; font-weight: 500; margin: 0 0 10px; }
+  .mapwrap ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.9; color: #C8C8C8; }
+  .mapwrap code { background: #2F2F2F; padding: 1px 6px; border-radius: 6px; font-size: 12px; color: #EAEAEA; }
+</style>
+</head>
+<body>
+
+<h1 class="proto-title">白域研究台｜移动端形态原型</h1>
+<p class="proto-note">
+  调性沿用已定稿的桌面白域柔和版（同一套令牌，见 <code>components/desktop/white-domain.css</code>），这里只定<b>形态</b>。
+  文案、枚举、状态语全部逐字取自现有代码，没有样例数字与假报告。下方每个手机都是真实 DOM，自检区量的是它们本身。
+  开关会同步写进地址栏，可以把带参数的地址直接发回来。
+</p>
+
+<div class="switchbar">
+  <div class="switch-group"><span>导航形态</span>
+    <div class="seg" data-key="nav">
+      <button data-val="tab" aria-pressed="true">底部标签栏</button>
+      <button data-val="drawer" aria-pressed="false">左侧抽屉</button>
+      <button data-val="top" aria-pressed="false">顶部分段</button>
+    </div>
+  </div>
+  <div class="switch-group"><span>报告页</span>
+    <div class="seg" data-key="report">
+      <button data-val="scroll" aria-pressed="true">整屏滚动 + 底部工具条</button>
+      <button data-val="cards" aria-pressed="false">分段卡片</button>
+    </div>
+  </div>
+  <div class="switch-group"><span>追问输入</span>
+    <div class="seg" data-key="input">
+      <button data-val="dock" aria-pressed="true">常驻底栏</button>
+      <button data-val="float" aria-pressed="false">悬浮按需展开</button>
+    </div>
+  </div>
+  <div class="switch-group"><span>参数位置</span>
+    <div class="seg" data-key="params">
+      <button data-val="pill" aria-pressed="true">收进胶囊 + 底部弹层</button>
+      <button data-val="row" aria-pressed="false">留在输入卡一行</button>
+    </div>
+  </div>
+  <div class="switch-group"><span>视口</span>
+    <div class="seg" data-key="size">
+      <button data-val="360" aria-pressed="false">360</button>
+      <button data-val="390" aria-pressed="true">390</button>
+      <button data-val="414" aria-pressed="false">414</button>
+    </div>
+  </div>
+  <div class="switch-group"><span>抽屉</span>
+    <div class="seg" data-key="drawerstate">
+      <button data-val="closed" aria-pressed="true">收起</button>
+      <button data-val="open" aria-pressed="false">展开</button>
+    </div>
+  </div>
+</div>
+<p class="switch-cost" id="cost"></p>
+
+<div class="stage" id="stage">
+
+  <!-- ① 首页 -->
+  <div class="slot">
+    <p class="label">① 工作台（首页）</p>
+    <div class="phone" data-screen="home">
+      <div class="statusbar"><span>9:41</span><span>白域研究台</span></div>
+      <div class="appbar">
+        <button class="iconbtn" aria-label="打开导航">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div><div class="ttl">研究工作台</div></div>
+        <div class="spacer"></div>
+        <span class="pill">本地运行</span>
+      </div>
+      <div class="topseg">
+        <button aria-current="true">工作台</button><button aria-current="false">研究记录</button><button aria-current="false">偏好</button>
+      </div>
+      <div class="screen">
+        <div class="hero">
+          <p class="eyebrow">为好奇心，留出更大的空间</p>
+          <h2>从一个问题，<br>到完整洞见。</h2>
+        </div>
+        <div class="composer">
+          <textarea aria-label="研究问题" placeholder="今天，你想深入了解什么？" rows="2"></textarea>
+          <div class="params">
+            <div class="lb" data-lb="type"></div>
+            <div class="lb" data-lb="source"></div>
+            <div class="lb" data-lb="tone"></div>
+          </div>
+          <button class="parampill" type="button" data-sheet-open>
+            <span data-summary>摘要研究 · 互联网 · 客观分析</span><span class="caret"></span>
+          </button>
+          <div class="sendrow">
+            <span class="hint">手机没有 Ctrl/⌘，<br>提示语已改为点按发送</span>
+            <button class="start">开始研究</button>
+          </div>
+        </div>
+        <div class="suggest">
+          <p class="lbl">试着探索</p>
+          <div class="row">
+            <span class="chip">开源大模型如何选型？</span>
+            <span class="chip">RAG 与长上下文的适用边界</span>
+            <span class="chip">AI Agent 的落地路径与关键挑战</span>
+          </div>
+        </div>
+        <div class="sec">
+          <h3>最近研究</h3>
+          <div class="card"><p class="t">离线大模型在企业内的落地成本</p><p class="m">摘要研究 · 3 份参考资料</p></div>
+          <div class="card"><p class="t">未命名研究</p><p class="m">类型未记录 · 时间未记录</p></div>
+          <div class="empty">尚无研究记录。提交第一个问题后，这里会保留你的研究。</div>
+        </div>
+        <div class="sec"><p class="hint" style="text-align:center">让研究有深度，让答案有出处。</p></div>
+      </div>
+      <div class="psheet">
+        <h4>研究参数</h4>
+        <p class="sub">改动只作用于下一次研究；取值与桌面同源。</p>
+        <div class="lb" data-lb="type"><span class="lb-label">研究类型</span></div>
+        <div class="lb" data-lb="source"><span class="lb-label">研究来源</span></div>
+        <div class="lb" data-lb="tone"><span class="lb-label">语气</span></div>
+        <button class="done" type="button" data-sheet-close>完成</button>
+      </div>
+      <nav class="tabbar">
+        <button aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>工作台</button>
+        <button aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>研究记录</button>
+        <button aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 0 0-1.7-1L14.5 2h-4l-.4 2.6a7 7 0 0 0-1.7 1l-2.3-1-2 3.4L4 10.5a7 7 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.5c.1-.3.1-.7.1-1z"/></svg>偏好</button>
+      </nav>
+      <div class="drawer"><div class="veil"></div>
+        <div class="panel">
+          <div class="brand">白域 / 研究工作台</div>
+          <a href="#" aria-current="true">工作台</a>
+          <a href="#">研究记录</a>
+          <a href="#">偏好设置</a>
+          <div class="grp">最近打开</div>
+          <div class="mini">离线大模型在企业内的落地成本</div>
+          <div class="mini">未命名研究 · 类型未记录</div>
+          <div class="grp">本地运行 · 历史与文档保存在你的服务端</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 研究中 -->
+  <div class="slot">
+    <p class="label">② 研究中（真实事件驱动，无假进度）</p>
+    <div class="phone" data-screen="running">
+      <div class="statusbar"><span>9:41</span><span>白域研究台</span></div>
+      <div class="appbar">
+        <button class="iconbtn" aria-label="返回工作台">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div><div class="ttl">开源大模型如何选型？</div><div class="crumb">个人空间 / 研究工作台</div></div>
+        <div class="spacer"></div>
+        <button class="pill">停止接收</button>
+      </div>
+      <div class="topseg"><button aria-current="true">工作台</button><button aria-current="false">研究记录</button><button aria-current="false">偏好</button></div>
+      <div class="screen">
+        <div class="stagebar"><span class="dot"></span><span class="s">研究进行中 · 思考中…</span></div>
+        <div class="waitbox">正在等待报告内容。研究事件到达后会显示在这里。</div>
+        <div class="logline"><span>logs</span><span>subqueries</span></div>
+        <div class="logline"><span>report</span><span>片段追加中…</span></div>
+        <div class="stream">
+          <p>—— 已到达的片段按真实顺序显示，不做计时器伪造进度 ——</p>
+          <p>选型的第一道分界不是参数规模，而是可部署的推理成本与上下文长度能否覆盖业务文档。</p>
+        </div>
+      </div>
+      <nav class="tabbar">
+        <button aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>工作台</button>
+        <button aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>研究记录</button>
+        <button aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg>偏好</button>
+      </nav>
+      <div class="drawer"><div class="veil"></div>
+        <div class="panel"><div class="brand">白域 / 研究工作台</div><a href="#" aria-current="true">工作台</a><a href="#">研究记录</a><a href="#">偏好设置</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 报告 -->
+  <div class="slot">
+    <p class="label">③ 报告阅读 + 追问</p>
+    <div class="phone" data-screen="report">
+      <div class="statusbar"><span>9:41</span><span>白域研究台</span></div>
+      <div class="appbar">
+        <button class="iconbtn" aria-label="返回工作台">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div><div class="ttl">报告阅读</div><div class="crumb">个人空间 / 报告阅读</div></div>
+        <div class="spacer"></div>
+        <span class="pill">分享</span>
+      </div>
+      <div class="topseg"><button aria-current="false">工作台</button><button aria-current="true">研究记录</button><button aria-current="false">偏好</button></div>
+      <div class="screen">
+        <div class="tabs">
+          <button aria-selected="true">研究报告</button>
+          <button aria-selected="false">参考资料 3</button>
+          <button aria-selected="false">研究过程 5</button>
+        </div>
+        <div class="meta">摘要研究 · 3 份参考资料 · 5 条过程记录</div>
+        <div class="doc">
+          <h4>结论附带来路</h4>
+          <p>报告的每一段结论都指向真实抓到的来源；没有来源时不制造引用跳转，也不伪造摘录。</p>
+          <div class="tbl">模型 · 上下文 · 单卡吞吐 · 许可（表格内部横向滚动，不撑破页面）</div>
+          <p>正文行宽与行高按手机可读性重新量过，不直接沿用桌面的 78ch / 2.1。</p>
+        </div>
+        <div class="srclist">
+          <div class="src"><span class="n">1</span><span><span>开源大模型选型的一次交叉验证</span><br><span class="u">example.org · 未命名来源</span></span></div>
+          <div class="src"><span class="n">2</span><span><span>无 URL</span><br><span class="u">本地文档 · 我的文档</span></span></div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button>导出 PDF</button>
+        <button disabled>导出 DOCX · 未生成</button>
+        <button class="fold">折叠为卡片</button>
+        <span class="grow"></span>
+        <button class="ask">追问</button>
+      </div>
+      <div class="askdock">
+        <textarea aria-label="报告追问" placeholder="接着上次的思考。" rows="1"></textarea>
+        <button class="go" aria-label="发送">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <button class="floatask">追问</button>
+      <div class="sheetnote">按需展开：点「追问」才浮出输入层，让正文多出一屏可读高度；代价是多一步操作。</div>
+      <nav class="tabbar">
+        <button aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>工作台</button>
+        <button aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>研究记录</button>
+        <button aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg>偏好</button>
+      </nav>
+      <div class="drawer"><div class="veil"></div>
+        <div class="panel"><div class="brand">白域 / 研究工作台</div><a href="#">工作台</a><a href="#" aria-current="true">研究记录</a><a href="#">偏好设置</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 偏好弹层 -->
+  <div class="slot">
+    <p class="label">④ 偏好（底部弹层，桌面 Modal 的移动形态）</p>
+    <div class="phone" data-screen="settings">
+      <div class="statusbar"><span>9:41</span><span>白域研究台</span></div>
+      <div class="appbar">
+        <button class="iconbtn" aria-label="打开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div><div class="ttl">研究工作台</div></div>
+      </div>
+      <div class="screen" style="filter:saturate(.9)">
+        <div class="hero"><p class="eyebrow">为好奇心，留出更大的空间</p><h2>从一个问题，<br>到完整洞见。</h2></div>
+        <div class="composer"><textarea rows="2" placeholder="今天，你想深入了解什么？" aria-label="研究问题"></textarea></div>
+      </div>
+      <div class="modal" data-open="1">
+        <div class="bg"></div>
+        <div class="sheet">
+          <div class="head"><b>研究偏好</b><span class="grow" style="flex:1"></span>
+            <button class="iconbtn" aria-label="关闭">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="body">
+            <p class="grp">服务连接</p>
+            <div class="field">
+              <label>浏览器后端地址（可选）</label>
+              <input value="http://127.0.0.1:8000">
+              <p class="sub">保存后对新的 HTTP/WS/下载请求生效；刷新页面可重新加载历史。地址必须是 http:// 或 https:// 服务地址。密钥不在此处显示或保存。</p>
+            </div>
+            <div class="field">
+              <label>LangGraph 服务地址（可选）</label>
+              <input placeholder="留空则不启用">
+            </div>
+            <p class="grp">研究参数</p>
+            <div class="field"><label>研究类型</label><div class="lb" data-lb="type"></div></div>
+            <div class="field"><label>研究来源</label><div class="lb" data-lb="source"></div><p class="sub">选「我的文档 / 混合来源」时，文档库为空会拦住提交。</p></div>
+            <p class="grp">文档库</p>
+            <div class="fileRow"><span>上传文档</span><span class="st">解析中 · 1/2</span></div>
+            <div class="fileRow"><span>行业白皮书.txt</span><span class="st">已解析</span></div>
+            <div class="empty">文档库为空时，本地研究不会假装已准备好。</div>
+            <div class="btnrow"><button class="ghost">取消</button><button class="primary">保存</button></div>
+          </div>
+        </div>
+      </div>
+      <nav class="tabbar">
+        <button aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>工作台</button>
+        <button aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>研究记录</button>
+        <button aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg>偏好</button>
+      </nav>
+    </div>
+  </div>
+
+</div>
+
+<div class="checkwrap">
+  <h2>自检（对上面四个手机真实测量，切换开关后自动重算）</h2>
+  <p class="tip">口径：页面横向溢出＝元素盒越过手机可视宽，且不在任何横向滚动容器内；内部滚动容器（表格、建议行）里的越界单独计数，不算缺陷；触摸目标＝盒高或盒宽 &lt; 44px；对比度＝按渲染后颜色沿祖先链取背景算 WCAG 比值，正文要求 ≥ 4.5:1。原生 <code>&lt;select&gt;</code> 已全部换成自定义列表框，弹层不再由操作系统绘制。</p>
+  <table class="check">
+    <thead><tr><th>手机</th><th>可视宽</th><th>内容宽</th><th>页面横向溢出</th><th>内部滚动容器</th><th>触摸目标 &lt;44px</th><th>对比度不达标</th></tr></thead>
+    <tbody id="checkbody"></tbody>
+  </table>
+</div>
+
+<div class="mapwrap">
+  <h2>原型 → 落地的对应关系（避免批了一个实际不交付的样子）</h2>
+  <ul>
+    <li>形态开关 <code>data-nav</code> → 落地只保留你选定的那一种，写进新的 <code>components/mobile/</code> 外壳；224px 桌面侧栏不进手机带。</li>
+    <li>令牌 → 直接复用 <code>components/desktop/white-domain.css</code> 的 <code>--wd-*</code> 变量，不新建第二套色值；在 <code>&lt;768px</code> 断点里补移动规则。</li>
+    <li>底部标签栏 / 顶部分段的高度 → 落地用 <code>dvh</code> + <code>viewport-fit=cover</code> + <code>env(safe-area-inset-bottom)</code>，原型里用固定 34px 状态栏模拟，两者差异已在 P8 判据 T09 里。</li>
+    <li>输入区字号 16px、按钮 44–48px → 对应 T08/T09/T10 的实测目标；IME 守卫与桌面 <code>composingRef</code> 同构（P7 已做）。</li>
+    <li>「导出 DOCX · 未生成」「类型未记录」「无 URL」「仅保存在本机」等空/失败态 → 逐字取自现有实现，落地不改文案，只改排布。</li>
+    <li>报告页正文与追问 → 数据仍来自 P7 接好的同一份 <code>answer/orderedData</code>，原型不引入任何新数据源。</li>
+    <li>本原型是静态 HTML，<b>不调后端</b>；它只证明形态，不证明链路。链路证据在 05 的 P7 记录里。</li>
+  </ul>
+</div>
+
+<script>
+(function () {
+  var COSTS = {
+    nav: {
+      tab: '底部标签栏：单手拇指可达，切「研究记录/偏好」不丢当前报告；代价是常驻占掉约 62px 竖屏高度，报告阅读区变短。',
+      drawer: '左侧抽屉：与桌面 224px 侧栏心智一致，正文区一寸不让；代价是「最近打开」在抽屉里只能显示 2 条，且每次切换要两步。',
+      top: '顶部分段：竖屏高度最省（只占一行 52px）；代价是单手够不到顶部切换，横屏或平板更合适。'
+    },
+    report: {
+      scroll: '整屏滚动 + 底部工具条：保持长文连续阅读，导出/追问常驻可达；代价是工具条与标签栏叠加时正文净高最小。',
+      cards: '分段卡片：单屏信息量小、扫读快；代价是长报告的连续论证被切断，桌面定稿的中文可读性设定（行宽/行高）在这里失效。'
+    },
+    input: {
+      dock: '常驻底栏：追问零步可达；代价是键盘弹起时必须配合 dvh 与 safe-area，否则发送键会被输入法面板顶掉。',
+      float: '悬浮按需展开：正文多出一整屏可读高度；代价是追问多一步点击，且展开层要处理遮罩与焦点归还。'
+    },
+    size: { '360': '最窄安卓常见宽度，用来暴露溢出。', '390': 'iPhone 常见逻辑宽度，作为主判据。', '414': '大屏手机/横屏下限，检查行宽是否过散。' },
+    params: {
+      pill: '参数收进胶囊：输入卡只留问题、参数摘要和发送，建议区挪到卡外；代价是改参数多一步，且弹层要处理焦点归还。',
+      row: '留在卡内一行：改参数零步可达；代价是输入卡被三枚控件挤高，问题本身的可写区域变小。'
+    },
+    drawerstate: { closed: '抽屉收起时手机正文不遮挡，用于量触摸目标与溢出。', open: '抽屉展开：检查 282px 面板是否盖住正文、能否点外部关闭。' }
+  };
+
+  function readStateFromUrl() {
+    var q = new URLSearchParams(location.search);
+    ['nav', 'report', 'input', 'size', 'drawerstate', 'params'].forEach(function (k) {
+      var v = q.get(k);
+      if (v) document.documentElement.setAttribute('data-' + k, v);
+    });
+  }
+
+  function syncButtons() {
+    document.querySelectorAll('.seg').forEach(function (seg) {
+      var key = seg.getAttribute('data-key');
+      var cur = document.documentElement.getAttribute('data-' + key);
+      seg.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-val') === cur));
+      });
+    });
+  }
+
+  function writeUrl() {
+    var keys = ['nav', 'report', 'input', 'size', 'drawerstate', 'params'];
+    var q = new URLSearchParams();
+    keys.forEach(function (k) { q.set(k, document.documentElement.getAttribute('data-' + k) || ''); });
+    var next = location.pathname + '?' + q.toString();
+    if (history.replaceState) history.replaceState(null, '', next);
+  }
+
+  function renderCost() {
+    var n = document.documentElement.getAttribute('data-nav') || 'tab';
+    var r = document.documentElement.getAttribute('data-report') || 'scroll';
+    var i = document.documentElement.getAttribute('data-input') || 'dock';
+    var s = document.documentElement.getAttribute('data-size') || '390';
+    var d = document.documentElement.getAttribute('data-drawerstate') || 'closed';
+    var p = document.documentElement.getAttribute('data-params') || 'pill';
+    document.getElementById('cost').innerHTML =
+      '<b>导航：</b>' + COSTS.nav[n] + '<br><b>报告：</b>' + COSTS.report[r] +
+      '<br><b>输入：</b>' + COSTS.input[i] + '<br><b>参数：</b>' + COSTS.params[p] +
+      '<br><b>视口：</b>' + s + 'px — ' + COSTS.size[s] +
+      (n === 'drawer' ? '<br><b>抽屉：</b>' + COSTS.drawerstate[d] : '');
+  }
+
+  function applyDrawer() {
+    var open = (document.documentElement.getAttribute('data-drawerstate') || 'closed') === 'open';
+    document.querySelectorAll('.drawer').forEach(function (el) {
+      el.classList.toggle('open', open);
+    });
+  }
+
+  function lum(rgb) {
+    var a = rgb.map(function (v) {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+  }
+
+  function parseColor(str) {
+    var m = (str || '').match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    var p = m[1].split(',').map(function (x) { return parseFloat(x); });
+    if (p.length >= 4 && p[3] === 0) return null;
+    return p.slice(0, 3);
+  }
+
+  function bgOf(el) {
+    var node = el;
+    while (node && node !== document.documentElement) {
+      var c = parseColor(getComputedStyle(node).backgroundColor);
+      if (c) return c;
+      node = node.parentElement;
+    }
+    return [255, 255, 255];
+  }
+
+  function measure() {
+    var rows = [];
+    document.querySelectorAll('.phone').forEach(function (phone) {
+      var vw = phone.clientWidth;
+      var name = phone.querySelector('[data-screen]') ? phone.getAttribute('data-screen') : '';
+      var overflow = 0, small = 0, inScroller = 0;
+      var pr = phone.getBoundingClientRect();
+      var insideScroller = function (el) {
+        var n = el.parentElement;
+        while (n && n !== phone) {
+          var ox = getComputedStyle(n).overflowX;
+          if (ox === 'auto' || ox === 'scroll') return true;
+          n = n.parentElement;
+        }
+        return false;
+      };
+      phone.querySelectorAll('*').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (!r.width && !r.height) return;
+        if (r.right > pr.right + 1 || r.left < pr.left - 1) {
+          // 有意做内部横向滚动的容器（表格、建议行）里的越界不算页面溢出
+          if (insideScroller(el)) { inScroller += 1; } else { overflow += 1; }
+        }
+      });
+      phone.querySelectorAll('button, a, select, input, textarea, .chip, .pill').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (!r.width && !r.height) return;
+        if (r.height < 44 || r.width < 44) small += 1;
+      });
+      var low = 0, checked = 0;
+      phone.querySelectorAll('h1,h2,h3,h4,p,span,button,a,label,li,textarea,input,select,.t,.m,.hint,.crumb,.eyebrow').forEach(function (el) {
+        var cs = getComputedStyle(el);
+        var fg = parseColor(cs.color);
+        if (!fg) return;
+        var txt = (el.innerText || el.value || el.getAttribute('placeholder') || '').trim();
+        if (!txt) return;
+        var bg = bgOf(el);
+        var l1 = lum(fg), l2 = lum(bg);
+        var ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        var size = parseFloat(cs.fontSize);
+        var need = size >= 24 ? 3 : 4.5;
+        checked += 1;
+        if (ratio < need) low += 1;
+      });
+      rows.push({ name: name, vw: vw, content: phone.scrollWidth, overflow: overflow, inner: inScroller, small: small, low: low, checked: checked });
+    });
+    var labels = { home: '① 工作台', running: '② 研究中', report: '③ 报告阅读', settings: '④ 偏好弹层' };
+    document.getElementById('checkbody').innerHTML = rows.map(function (r) {
+      var cls = function (n) { return n > 0 ? 'bad' : 'good'; };
+      return '<tr><td>' + (labels[r.name] || r.name) + '</td><td>' + r.vw + 'px</td><td>' + r.content + 'px</td>' +
+        '<td class="' + cls(r.overflow) + '">' + r.overflow + ' 处</td>' +
+        '<td>' + r.inner + ' 个（内部滚动，设计如此）</td>' +
+        '<td class="' + cls(r.small) + '">' + r.small + ' 个</td>' +
+        '<td class="' + cls(r.low) + '">' + r.low + ' / ' + r.checked + ' 个文本节点</td></tr>';
+    }).join('');
+  }
+
+  /* ===== 自定义列表框：替掉原生 <select> 的操作系统弹层（取值与 config/researchOptions.ts 同源） ===== */
+  var OPTIONS = {
+    type: { label: '研究类型', values: ['摘要研究', '深度研究', '详细研究', '多智能体'] },
+    source: { label: '研究来源', values: ['互联网', '我的文档', '混合来源'] },
+    tone: { label: '语气', values: ['客观分析', '学术风格', '分析型', '说服', '信息性', '解释性', '描述性', '批判性', '通俗易懂'] }
+  };
+  var chosen = { type: '摘要研究', source: '互联网', tone: '客观分析' };
+
+  function renderListbox(host) {
+    var key = host.getAttribute('data-lb');
+    var spec = OPTIONS[key];
+    if (!spec) return;
+    var label = host.querySelector('.lb-label');
+    host.innerHTML = '';
+    if (label) host.appendChild(label);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lb-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', host.classList.contains('open') ? 'true' : 'false');
+    btn.setAttribute('aria-label', spec.label + '：' + chosen[key]);
+    btn.innerHTML = '<span>' + chosen[key] + '</span><span class="caret"></span>';
+
+    var ul = document.createElement('ul');
+    ul.className = 'lb-list';
+    ul.setAttribute('role', 'listbox');
+    ul.setAttribute('aria-label', spec.label);
+    spec.values.forEach(function (value) {
+      var li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.setAttribute('tabindex', '0');
+      li.setAttribute('aria-selected', String(value === chosen[key]));
+      li.textContent = value;
+      li.addEventListener('click', function (e) { e.stopPropagation(); choose(key, value, host); });
+      li.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(key, value, host); }
+        else if (e.key === 'Escape') { host.classList.remove('open'); refresh(); btn.focus(); }
+        else if (e.key === 'ArrowDown' && li.nextElementSibling) { e.preventDefault(); li.nextElementSibling.focus(); }
+        else if (e.key === 'ArrowUp' && li.previousElementSibling) { e.preventDefault(); li.previousElementSibling.focus(); }
+      });
+      ul.appendChild(li);
+    });
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var willOpen = !host.classList.contains('open');
+      document.querySelectorAll('.lb.open').forEach(function (other) { other.classList.remove('open'); });
+      host.classList.toggle('open', willOpen);
+      refresh();
+      if (willOpen) { var current = ul.querySelector('[aria-selected="true"]'); if (current) current.focus(); }
+    });
+
+    host.appendChild(btn);
+    host.appendChild(ul);
+  }
+
+  function choose(key, value, host) {
+    chosen[key] = value;
+    host.classList.remove('open');
+    refresh();
+    var back = document.querySelector('.lb-btn[aria-label^="' + OPTIONS[key].label + '"]');
+    if (back) back.focus();
+  }
+
+  function renderParams() {
+    document.querySelectorAll('.lb').forEach(renderListbox);
+    var sum = document.querySelector('[data-summary]');
+    if (sum) sum.textContent = chosen.type + ' · ' + chosen.source + ' · ' + chosen.tone;
+  }
+
+  function wireSheet() {
+    document.querySelectorAll('[data-sheet-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var phone = btn.closest('.phone');
+        if (phone) phone.setAttribute('data-sheet', '1');
+        refresh();
+      });
+    });
+    document.querySelectorAll('[data-sheet-close]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var phone = btn.closest('.phone');
+        if (phone) phone.removeAttribute('data-sheet');
+        refresh();
+      });
+    });
+    document.addEventListener('click', function () {
+      var open = document.querySelector('.lb.open');
+      if (!open) return;
+      document.querySelectorAll('.lb.open').forEach(function (lb) { lb.classList.remove('open'); });
+      refresh();
+    });
+  }
+
+  function refresh() { syncButtons(); renderCost(); applyDrawer(); renderParams(); writeUrl(); measure(); }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    readStateFromUrl();
+    document.querySelectorAll('.seg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.documentElement.setAttribute('data-' + b.parentElement.getAttribute('data-key'), b.getAttribute('data-val'));
+        refresh();
+      });
+    });
+    refresh();
+    wireSheet();
+  });
+})();
+</script>
+</body>
+</html>

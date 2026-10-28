@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-view="results">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P5 · Terminal HUD — GPT Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   P5 · TERMINAL HUD
+   Direction: lean all the way into "watch the agents work".
+   Mission-control swimlanes, phosphor telemetry, console log as
+   the primary artifact. Report reads inside a HUD viewport.
+   Highest personality; flagged contrast/readability trade-offs.
+   ============================================================ */
+:root{
+  --void:#04070A;  --panel:#080E13;  --panel-2:#0C151B;  --panel-3:#111E26;
+  --line:rgba(0,255,170,.13);  --line-2:rgba(0,255,170,.28);
+  --grid:rgba(0,229,255,.045);
+  --green:#00FFAA;  --green-d:#00C483;  --cyan:#00D9F5;  --amber:#FFB020;
+  --mag:#FF5FD2;    --red:#FF5C5C;
+  --text:#C8E6DE;   --bright:#EAFFF8;  --muted:#8AABA2;  --faint:#6B8A82;
+  --disp:'Share Tech Mono',ui-monospace,monospace;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'IBM Plex Sans',-apple-system,sans-serif;
+  --r:2px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--void);color:var(--text);font-size:14px;line-height:1.6;
+  min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+/* grid + scanlines + phosphor bloom */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 110% 90% at 50% 0%,#000 10%,transparent 80%)}
+/* scanlines: kept subtle on purpose — heavier values destroyed body-text legibility */
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.13;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.5) 0 1px,transparent 1px 3px)}
+.sweep{position:fixed;left:0;right:0;height:170px;z-index:89;pointer-events:none;opacity:.5;
+  background:linear-gradient(180deg,transparent,rgba(0,255,170,.045),transparent);animation:sweep 7s linear infinite}
+@keyframes sweep{0%{top:-180px}100%{top:100%}}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+a{color:var(--cyan);text-decoration:none}
+a:hover{color:var(--green);text-shadow:0 0 8px rgba(0,255,170,.55)}
+:focus-visible{outline:1px solid var(--green);outline-offset:2px}
+::selection{background:rgba(0,255,170,.28);color:var(--bright)}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:var(--panel)}
+*::-webkit-scrollbar-thumb{background:#173038;border:1px solid var(--line)}
+*::-webkit-scrollbar-thumb:hover{background:var(--green-d)}
+
+.shell{position:relative;z-index:1}
+
+/* corner-bracket panel primitive */
+.pnl{position:relative;background:var(--panel);border:1px solid var(--line)}
+.pnl::before,.pnl::after{content:"";position:absolute;width:9px;height:9px;pointer-events:none;
+  border-color:var(--green);opacity:.75}
+.pnl::before{top:-1px;left:-1px;border-top:1.5px solid;border-left:1.5px solid}
+.pnl::after{bottom:-1px;right:-1px;border-bottom:1.5px solid;border-right:1.5px solid}
+.ph{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(0,255,170,.07),transparent 60%)}
+.ph h2{font-family:var(--disp);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:400}
+.ph .id{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.1em}
+.ph .sp{flex:1}
+.ph .btn{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);padding:2px 8px;transition:.15s}
+.ph .btn:hover{color:var(--green);border-color:var(--line-2);background:rgba(0,255,170,.08)}
+.led{width:6px;height:6px;border-radius:99px;background:var(--green);box-shadow:0 0 8px var(--green);flex:none}
+.led.amb{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.led.off{background:var(--faint);box-shadow:none}
+.led.blink{animation:blink 1.25s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* ======================= TOP HUD ======================= */
+.hud{position:sticky;top:0;z-index:70;background:rgba(4,7,10,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-2);box-shadow:0 0 30px -12px rgba(0,255,170,.4)}
+.hud-in{max-width:1560px;margin:0 auto;display:flex;align-items:stretch;flex-wrap:wrap}
+.ident{display:flex;align-items:center;gap:11px;padding:9px 16px;border-right:1px solid var(--line)}
+.sigil{width:28px;height:28px;position:relative;flex:none;display:grid;place-items:center}
+.sigil i{position:absolute;inset:0;border:1.5px solid var(--green);border-radius:99px;opacity:.85}
+.sigil i:nth-child(2){inset:5px;border-color:var(--cyan);animation:spin 5.5s linear infinite;border-style:dashed}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sigil b{font-family:var(--disp);font-size:12px;color:var(--green);text-shadow:0 0 10px rgba(0,255,170,.7);z-index:1}
+.ident .txt b{display:block;font-family:var(--disp);font-size:14px;letter-spacing:.1em;color:var(--bright);font-weight:400}
+.ident .txt span{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+.hnav{display:flex;align-items:stretch}
+.hn{padding:0 15px;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--line);transition:.15s;position:relative}
+.hn:hover{color:var(--bright);background:rgba(0,255,170,.06)}
+.hn.on{color:var(--green);background:rgba(0,255,170,.1)}
+.hn.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--green);box-shadow:0 0 10px var(--green)}
+.hn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+.spacer{flex:1}
+/* telemetry readouts */
+.tele{display:flex;align-items:stretch;border-left:1px solid var(--line)}
+.tl{padding:7px 13px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;min-width:78px}
+.tl .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+.tl .v{font-family:var(--disp);font-size:15px;color:var(--cyan);letter-spacing:.03em;line-height:1.25;
+  text-shadow:0 0 12px rgba(0,217,245,.4);font-variant-numeric:tabular-nums}
+.tl.ok .v{color:var(--green);text-shadow:0 0 12px rgba(0,255,170,.45)}
+.tl.warn .v{color:var(--amber);text-shadow:0 0 12px rgba(255,176,32,.4)}
+.halt{padding:0 15px;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--red);border-left:1px solid rgba(255,92,92,.3);
+  background:rgba(255,92,92,.07);transition:.15s}
+.halt:hover{background:rgba(255,92,92,.18);color:#fff}
+.halt svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2}
+
+/* ======================= HOME ======================= */
+.home{display:none;min-height:calc(100vh - 46px);align-items:center;justify-content:center;padding:52px 22px 80px}
+[data-view="home"] .home{display:flex}
+.term{width:min(880px,100%)}
+.term .ph h2{color:var(--cyan)}
+.tbody{padding:34px 34px 30px;position:relative;overflow:hidden}
+.tbody::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(600px circle at 50% 0%,rgba(0,255,170,.09),transparent 65%)}
+.boot{font-family:var(--mono);font-size:11.5px;color:var(--faint);line-height:1.85;margin-bottom:24px;position:relative}
+.boot b{color:var(--green);font-weight:500}
+.boot .ok{color:var(--green)}
+h1{font-family:var(--disp);font-size:clamp(25px,4.1vw,42px);letter-spacing:.012em;line-height:1.18;color:var(--bright);
+  margin-bottom:12px;position:relative;font-weight:400;text-shadow:0 0 26px rgba(0,255,170,.24)}
+h1 .cur{color:var(--green);animation:blink 1.05s steps(2) infinite}
+.lede{font-size:14.5px;color:var(--muted);max-width:60ch;margin-bottom:28px;position:relative;line-height:1.68}
+.prompt{display:flex;gap:11px;align-items:flex-start;position:relative;border:1px solid var(--line-2);
+  background:rgba(0,20,16,.55);padding:14px 16px;transition:.2s}
+.prompt:focus-within{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 0 34px -8px rgba(0,255,170,.5)}
+.prompt .ps{font-family:var(--disp);color:var(--green);font-size:15px;flex:none;padding-top:1px;
+  text-shadow:0 0 10px rgba(0,255,170,.6)}
+.prompt textarea{flex:1;background:none;border:none;outline:none;resize:none;font-family:var(--mono);
+  font-size:14.5px;line-height:1.68;color:var(--bright);min-height:74px}
+.prompt textarea::placeholder{color:var(--faint)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative}
+.op{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:5px 10px;background:rgba(0,255,170,.03);transition:.15s}
+.op:hover{color:var(--green);border-color:var(--line-2);background:rgba(0,255,170,.1)}
+.op svg{width:12px;height:12px;stroke:var(--cyan);fill:none;stroke-width:1.9}
+select.op{appearance:none;cursor:pointer;padding-right:24px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300D9F5' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 7px center;background-size:11px}
+.exec{margin-left:auto;display:inline-flex;align-items:center;gap:9px;font-family:var(--disp);font-size:12.5px;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--void);background:var(--green);padding:6px 18px;
+  box-shadow:0 0 24px -4px var(--green);transition:.15s}
+.exec:hover{background:var(--bright);box-shadow:0 0 34px -2px var(--green)}
+.exec svg{width:15px;height:15px;stroke:var(--void);fill:none;stroke-width:2.4}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;margin-top:26px;
+  background:var(--line);border:1px solid var(--line);position:relative}
+.pre{background:var(--panel);padding:14px 15px;text-align:left;transition:.15s;cursor:pointer}
+.pre:hover{background:var(--panel-3)}
+.pre .k{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase;margin-bottom:7px;display:flex;gap:7px;align-items:center}
+.pre .t{font-size:13.2px;color:var(--text);line-height:1.45}
+.pre:hover .t{color:var(--bright)}
+
+/* ======================= RESULTS ======================= */
+.results{display:none;max-width:1560px;margin:0 auto;padding:22px 20px 46px;gap:16px}
+[data-view="results"] .results{display:grid;grid-template-columns:minmax(0,1fr) 352px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* ---- mission control swimlanes ---- */
+.lanes{padding:14px 14px 10px}
+.lane{display:grid;grid-template-columns:118px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:6px 0}
+.lane+.lane{border-top:1px dashed rgba(0,255,170,.1)}
+.lane .nm{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted)}
+.lane .nm b{color:var(--bright);font-weight:500}
+.track{position:relative;height:22px;background:rgba(255,255,255,.026);border:1px solid rgba(0,255,170,.09);overflow:hidden}
+/* time ruler */
+.track::before{content:"";position:absolute;inset:0;
+  background-image:repeating-linear-gradient(90deg,rgba(0,255,170,.13) 0 1px,transparent 1px 10%)}
+.seg{position:absolute;top:3px;bottom:3px;border-radius:1px;display:flex;align-items:center;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;padding:0 5px;color:var(--void);font-weight:600;
+  white-space:nowrap;overflow:hidden}
+.seg.g{background:var(--green);box-shadow:0 0 12px -2px var(--green)}
+.seg.c{background:var(--cyan);box-shadow:0 0 12px -2px var(--cyan)}
+.seg.m{background:var(--mag);box-shadow:0 0 12px -2px var(--mag)}
+.seg.a{background:var(--amber);box-shadow:0 0 12px -2px var(--amber)}
+.seg.run{animation:pulseSeg 1.3s ease-in-out infinite}
+@keyframes pulseSeg{0%,100%{opacity:1}50%{opacity:.5}}
+.lane .pc{font-family:var(--disp);font-size:12px;color:var(--green);text-align:right;font-variant-numeric:tabular-nums}
+.playhead{position:absolute;top:0;bottom:0;width:1px;background:var(--bright);box-shadow:0 0 10px var(--bright);
+  z-index:3;pointer-events:none;opacity:.75}
+.lscale{display:grid;grid-template-columns:118px minmax(0,1fr) 62px;gap:12px;margin-top:8px;padding-top:7px;
+  border-top:1px solid var(--line)}
+.lscale .s{grid-column:2;display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;color:var(--faint);letter-spacing:.08em}
+
+/* ---- console log ---- */
+.console{background:#030608;font-family:var(--mono);font-size:12.2px}
+.cscroll{max-height:298px;overflow-y:auto;padding:9px 0}
+.cl{display:grid;grid-template-columns:56px 66px 1fr;gap:10px;padding:2.5px 13px;color:var(--muted);transition:background .12s}
+.cl:hover{background:rgba(0,255,170,.055)}
+.cl time{color:var(--faint);font-size:11px}
+.cl .lv{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.lv.plan{color:var(--mag)} .lv.search{color:var(--cyan)} .lv.scrape{color:#8FA8FF}
+.lv.filter{color:var(--amber)} .lv.write{color:var(--green)}
+.cl .msg{color:var(--text)}
+.cl .msg em{font-style:normal;color:var(--green);background:rgba(0,255,170,.1);padding:0 3px}
+.cl.run{background:rgba(0,255,170,.1)}
+.cl.run .msg{color:var(--bright)}
+.cl.run .msg::after{content:" ▊";color:var(--green);animation:blink 1s steps(2) infinite}
+.cfoot2{display:flex;align-items:center;gap:9px;padding:7px 13px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;color:var(--faint)}
+.cfoot2 .ps{color:var(--green)}
+
+/* ---- targets / sources ---- */
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:1px;background:var(--line)}
+.tg .cell{background:var(--panel);padding:13px 14px;cursor:pointer;transition:.15s;position:relative}
+.tg .cell:hover{background:var(--panel-3)}
+.tg .cell:hover .sig{color:var(--green)}
+.tg .hd{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.tg .glyph{width:20px;height:20px;border:1px solid var(--line-2);display:grid;place-items:center;flex:none;
+  font-family:var(--disp);font-size:10px;color:var(--cyan);background:rgba(0,217,245,.07)}
+.tg .dm{font-family:var(--mono);font-size:10px;letter-spacing:.07em;color:var(--faint);text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg .ix{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--green);border:1px solid var(--line-2);padding:0 4px;flex:none}
+.tg h5{font-size:13px;font-weight:500;line-height:1.42;color:var(--bright);margin-bottom:7px;letter-spacing:-.006em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tg p{font-family:var(--mono);font-size:10.8px;color:var(--muted);line-height:1.58;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tg .sig{display:flex;align-items:center;gap:8px;margin-top:11px;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.1em;color:var(--cyan);text-transform:uppercase;transition:.15s}
+.tg .bars{display:flex;gap:2px;align-items:flex-end;height:11px}
+.tg .bars i{width:3px;background:rgba(0,255,170,.16);display:block}
+.tg .bars i.on{background:var(--green);box-shadow:0 0 6px rgba(0,255,170,.6)}
+
+/* ---- report viewport ---- */
+.rbar2{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);
+  background:var(--panel-2);flex-wrap:wrap}
+.rbar2 .fn{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:auto}
+.rbar2 .fn svg{width:14px;height:14px;stroke:var(--green);fill:none;stroke-width:1.8}
+.xb{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 9px;transition:.15s}
+.xb:hover{color:var(--green);border-color:var(--line-2);background:rgba(0,255,170,.08)}
+.xb.pri{color:var(--void);background:var(--green);border-color:var(--green);font-weight:600;
+  box-shadow:0 0 18px -4px var(--green)}
+.xb.pri:hover{background:var(--bright);color:var(--void)}
+.xb svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+.rview{padding:34px 40px 42px;max-width:70ch;position:relative}
+.rview::before{content:"";position:absolute;top:0;left:0;width:2px;height:100%;
+  background:linear-gradient(180deg,var(--green),transparent 70%);opacity:.5}
+.rview h1{font-family:var(--sans);font-size:27px;font-weight:600;letter-spacing:-.026em;line-height:1.24;
+  color:var(--bright);margin-bottom:12px;text-shadow:none}
+.rby{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.rby b{color:var(--cyan);font-weight:500}
+.rview p{margin-bottom:15px;font-size:15px;line-height:1.78;color:var(--text)}
+.rview strong{color:var(--bright);font-weight:600}
+.rview h2{font-family:var(--disp);font-size:14px;letter-spacing:.15em;text-transform:uppercase;color:var(--green);
+  margin:34px 0 14px;display:flex;align-items:center;gap:11px;font-weight:400;text-shadow:0 0 14px rgba(0,255,170,.35)}
+.rview h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+.rview h2 .n{color:var(--cyan);font-size:12px}
+a.cite{font-family:var(--mono);font-size:9.5px;vertical-align:super;color:var(--cyan);border:1px solid rgba(0,217,245,.3);
+  background:rgba(0,217,245,.09);padding:0 3.5px;margin:0 2px;transition:.15s}
+a.cite:hover{background:var(--cyan);color:var(--void);text-shadow:none}
+.rview ul{list-style:none;margin:0 0 17px;padding:0}
+.rview ul li{position:relative;padding-left:22px;margin-bottom:9px;font-size:14.6px;line-height:1.7}
+.rview ul li::before{content:"›";position:absolute;left:5px;color:var(--green);font-family:var(--mono);font-weight:600}
+.rview blockquote{margin:20px 0;padding:14px 18px;border-left:2px solid var(--cyan);background:rgba(0,217,245,.06);
+  color:var(--bright);font-size:14.6px;font-style:italic}
+.rview blockquote cite{display:block;margin-top:9px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  color:var(--faint);font-style:normal;text-transform:uppercase}
+.tbl{width:100%;border-collapse:collapse;margin:20px 0;font-family:var(--mono);font-size:12.2px;border:1px solid var(--line-2)}
+.tbl caption{caption-side:top;text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:9px}
+.tbl th{padding:8px 11px;text-align:left;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--green);
+  font-weight:600;background:rgba(0,255,170,.07);border-bottom:1px solid var(--line-2)}
+.tbl td{padding:8px 11px;border-bottom:1px solid rgba(0,255,170,.08);color:var(--text);font-variant-numeric:tabular-nums}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover td{background:rgba(0,255,170,.055)}
+.tbl td.n{color:var(--cyan)}
+pre.code{margin:20px 0;padding:15px 17px;background:#030608;border:1px solid var(--line);overflow-x:auto;
+  font-family:var(--mono);font-size:12.2px;line-height:1.78;color:var(--text)}
+pre.code .k{color:var(--mag)} pre.code .s{color:var(--green)} pre.code .c{color:var(--faint)}
+.rfoot{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:flex;gap:16px;flex-wrap:wrap}
+
+/* ======================= SIDE: comms ======================= */
+.side{display:flex;flex-direction:column;gap:16px;position:sticky;top:64px;align-self:start}
+.subs{padding:12px}
+.sbq{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid transparent;transition:.15s;cursor:pointer}
+.sbq:hover{border-color:var(--line-2);background:rgba(0,255,170,.055)}
+.sbq+.sbq{margin-top:2px}
+.sbq .n{font-family:var(--disp);font-size:12px;color:var(--cyan);flex:none;padding-top:1px}
+.sbq p{font-size:12.8px;line-height:1.55;color:var(--text)}
+.sbq .st{margin-top:5px;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--green)}
+.comms{display:flex;flex-direction:column;max-height:calc(100vh - 120px)}
+.thread{flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:13px}
+.mm{font-size:13.2px;line-height:1.66}
+.mm .who{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;
+  display:flex;align-items:center;gap:7px;color:var(--faint)}
+.mm .who .led{width:5px;height:5px}
+.mm.u{padding-left:11px;border-left:2px solid var(--line-2);color:var(--muted)}
+.mm.u .who{color:var(--cyan)}
+.mm.ai .bd{padding:12px 13px;border:1px solid var(--line);background:rgba(0,255,170,.045);color:var(--text)}
+.mm.ai .who{color:var(--green)}
+.mm .bd p+p{margin-top:8px}
+.mm .bd strong{color:var(--bright)}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.pill{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;color:var(--muted);border:1px solid var(--line);
+  padding:3px 8px;cursor:pointer;transition:.15s;text-transform:uppercase}
+.pill:hover{color:var(--green);border-color:var(--line-2);background:rgba(0,255,170,.09)}
+.cin{display:flex;gap:9px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line);background:var(--panel-2)}
+.cin .ps{font-family:var(--disp);color:var(--green);font-size:13px;padding-top:3px;flex:none;text-shadow:0 0 9px rgba(0,255,170,.55)}
+.cin textarea{flex:1;background:none;border:none;outline:none;resize:none;font-family:var(--mono);font-size:12.8px;
+  line-height:1.6;color:var(--bright);max-height:88px;min-height:22px}
+.cin textarea::placeholder{color:var(--faint)}
+.cin button{width:30px;height:30px;border:1px solid var(--line-2);display:grid;place-items:center;flex:none;transition:.15s}
+.cin button:hover{background:var(--green);border-color:var(--green)}
+.cin button svg{width:14px;height:14px;stroke:var(--green);fill:none;stroke-width:2.2}
+.cin button:hover svg{stroke:var(--void)}
+
+@media (max-width:1180px){
+  /* must out-specify the [data-view] base rule above, or the breakpoint is dead */
+  [data-view="results"] .results{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+  .comms{max-height:none}
+}
+@media (max-width:760px){
+  .tele .tl:nth-child(n+3){display:none}
+  .lane{grid-template-columns:88px minmax(0,1fr) 44px;gap:8px}
+  .lscale{grid-template-columns:88px minmax(0,1fr) 44px}
+  .rview{padding:24px 20px 30px}
+  .rview p{font-size:14.4px}
+  .cl{grid-template-columns:48px 58px 1fr;gap:7px;font-size:11px}
+  .hn .lbl{display:none}
+  .ident .txt span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  body::after,.sweep{display:none}
+}
+</style>
+</head>
+<body>
+<div class="sweep"></div>
+<div class="shell">
+
+  <!-- ══════════ TOP HUD ══════════ -->
+  <header class="hud">
+    <div class="hud-in">
+      <div class="ident">
+        <span class="sigil"><i></i><i></i><b>R</b></span>
+        <span class="txt"><b>GPT RESEARCHER</b><span>autonomous research unit</span></span>
+      </div>
+      <nav class="hnav">
+        <button class="hn" id="tabHome"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="lbl">New run</span></button>
+        <button class="hn on" id="tabRes"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M7 9h10M7 13h6"/></svg><span class="lbl">Mission</span></button>
+        <button class="hn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span class="lbl">Config</span></button>
+      </nav>
+      <div class="spacer"></div>
+      <div class="tele">
+        <div class="tl ok"><span class="k">Status</span><span class="v" id="tStatus">RUN</span></div>
+        <div class="tl"><span class="k">Elapsed</span><span class="v" id="tTime">00:52</span></div>
+        <div class="tl"><span class="k">Sources</span><span class="v">19/8</span></div>
+        <div class="tl"><span class="k">Tokens</span><span class="v">148.2k</span></div>
+        <div class="tl warn"><span class="k">Cost</span><span class="v">$0.14</span></div>
+      </div>
+      <button class="halt" id="stopBtn"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></svg>Abort</button>
+    </div>
+  </header>
+
+  <!-- ══════════ HOME ══════════ -->
+  <div class="home">
+    <div class="term pnl">
+      <div class="ph"><span class="led blink"></span><h2>Query terminal</h2><span class="id">/dev/researcher0</span><span class="sp"></span><span class="btn">history</span></div>
+      <div class="tbody">
+        <div class="boot">
+          <div>[boot] agent runtime <b>v0.1.74</b> .............. <span class="ok">OK</span></div>
+          <div>[boot] source connectors (8) ................ <span class="ok">OK</span></div>
+          <div>[boot] planner / searcher / scraper / writer  <span class="ok">ARMED</span></div>
+        </div>
+        <h1>What would you like<br>to research next<span class="cur">_</span></h1>
+        <p class="lede">State the objective. The planner decomposes it, fans out across configured sources, and streams every step back to this console before writing a cited report.</p>
+
+        <div class="prompt">
+          <span class="ps">❯</span>
+          <textarea id="q" placeholder="e.g. How is agentic AI changing enterprise data infrastructure in 2026?"></textarea>
+        </div>
+        <div class="opts">
+          <select class="op" aria-label="Report type"><option>research_report</option><option>detailed_report</option><option>short_summary</option><option>resource_report</option></select>
+          <span class="op"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>auto-source</span>
+          <span class="op"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>tone=objective</span>
+          <span class="op"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/></svg>depth=5</span>
+          <button class="exec" id="goHome">Execute<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+
+        <div class="presets">
+          <button class="pre"><span class="k"><span class="led"></span>preset 01</span><span class="t">Compare vector DB pricing at 10TB scale</span></button>
+          <button class="pre"><span class="k"><span class="led"></span>preset 02</span><span class="t">Summarize this quarter's LLM eval papers</span></button>
+          <button class="pre"><span class="k"><span class="led"></span>preset 03</span><span class="t">Timeline of EU AI Act enforcement</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ RESULTS ══════════ -->
+  <div class="results">
+    <div class="col">
+      <!-- mission control -->
+      <div class="pnl">
+        <div class="ph"><span class="led blink"></span><h2>Mission control</h2><span class="id">run r_8f2c41</span><span class="sp"></span>
+          <span class="btn" id="lgT">console</span></div>
+        <div class="lanes">
+          <div class="lane">
+            <span class="nm"><span class="led"></span><b>PLANNER</b></span>
+            <span class="track" style="position:relative">
+              <span class="playhead" id="ph1" style="left:0"></span>
+              <span class="seg m" style="left:0%;width:8%">decompose</span>
+              <span class="seg m" style="left:9%;width:6%">type</span>
+            </span><span class="pc">2/2</span>
+          </div>
+          <div class="lane">
+            <span class="nm"><span class="led"></span><b>SEARCHER</b></span>
+            <span class="track">
+              <span class="playhead" id="ph2" style="left:0"></span>
+              <span class="seg c" style="left:8%;width:12%">tavily q1</span>
+              <span class="seg c" style="left:35%;width:9%">tavily q2</span>
+            </span><span class="pc">3/3</span>
+          </div>
+          <div class="lane">
+            <span class="nm"><span class="led"></span><b>SCRAPER</b></span>
+            <span class="track">
+              <span class="playhead" id="ph3" style="left:0"></span>
+              <span class="seg" style="left:18%;width:7%;background:#8FA8FF">arxiv</span>
+              <span class="seg" style="left:26%;width:7%;background:#8FA8FF">fowler</span>
+              <span class="seg" style="left:44%;width:8%;background:#8FA8FF">spotify</span>
+            </span><span class="pc">3/3</span>
+          </div>
+          <div class="lane">
+            <span class="nm"><span class="led amb"></span><b>FILTER</b></span>
+            <span class="track">
+              <span class="playhead" id="ph4" style="left:0"></span>
+              <span class="seg a" style="left:30%;width:6%">-11</span>
+              <span class="seg a" style="left:52%;width:7%">keep 8</span>
+            </span><span class="pc">2/2</span>
+          </div>
+          <div class="lane">
+            <span class="nm"><span class="led blink"></span><b>WRITER</b></span>
+            <span class="track">
+              <span class="playhead" id="ph5" style="left:0"></span>
+              <span class="seg g run" style="left:58%;width:12%">§1</span>
+              <span class="seg g run" style="left:71%;width:14%">§2</span>
+              <span class="seg g run" style="left:86%;width:13%">table+refs</span>
+            </span><span class="pc">4/4</span>
+          </div>
+          <div class="lscale"><span class="s"><span>00:00</span><span>00:13</span><span>00:26</span><span>00:39</span><span>00:52</span></span></div>
+        </div>
+        <!-- console -->
+        <div class="console" id="consoleWrap" style="border-top:1px solid var(--line)">
+          <div class="cscroll" id="clog"></div>
+          <div class="cfoot2"><span class="ps">❯</span><span>tail -f agent.log</span><span class="sp" style="flex:1"></span><span id="cline">14 lines</span></div>
+        </div>
+      </div>
+
+      <!-- targets -->
+      <div class="pnl">
+        <div class="ph"><span class="led"></span><h2>Acquired targets</h2><span class="id">19 fetched → 8 locked</span><span class="sp"></span><span class="btn">all</span></div>
+        <div class="tg" id="srcs"></div>
+      </div>
+
+      <!-- report -->
+      <div class="pnl">
+        <div class="ph"><span class="led"></span><h2>Report viewport</h2><span class="id">markdown · 1,840 words</span></div>
+        <div class="rbar2">
+          <span class="fn"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg>report_8f2c41.md</span>
+          <button class="xb pri"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 19h16"/></svg>Export PDF</button>
+          <button class="xb">DocX</button><button class="xb">JSON</button>
+          <button class="xb"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Share</button>
+        </div>
+        <div class="rview">
+          <h1>Agentic AI and the Rebuild of Enterprise Data Infrastructure</h1>
+          <div class="rby"><span>generated <b>2026-10-12</b></span><span>citations <b>08</b></span><span>confidence <b>moderate</b></span><span>id <b>r_8f2c41</b></span></div>
+
+          <p>Classic warehouse tooling is organised around a <strong>schedule</strong>: a DAG fires at 02:00, moves rows, and exits. The agentic pattern replaces the trigger with an <strong>intent</strong> — a planner receives <em>reconcile Q3 revenue against the CRM</em>, decides which tables to read, writes the transform, observes the result, and retries on failure.<a class="cite" href="#">1</a></p>
+
+          <h2><span class="n">01</span> Schedule to intent</h2>
+          <p>The pipeline stops being an artifact you author and becomes a decision the system re-makes on every run. Three patterns dominate production deployments in 2026<a class="cite" href="#">2</a><a class="cite" href="#">3</a>:</p>
+          <ul>
+            <li><strong>Orchestrated agents</strong> — a deterministic DAG whose nodes are LLM calls. Bounded blast radius, easiest to audit.</li>
+            <li><strong>Supervisor + workers</strong> — a planner delegates to specialists with individual retry budgets.</li>
+            <li><strong>Fully autonomous</strong> — the agent selects tools and targets with no predefined graph.</li>
+          </ul>
+          <blockquote>The interesting failure mode is not a wrong answer. It is a correct answer derived from a table the agent was never meant to read.<cite>— patterns for autonomous data agents · martinfowler.com</cite></blockquote>
+
+          <h2><span class="n">02</span> Governance became the hard part</h2>
+          <p>Autonomy and access control are in direct tension. The consensus answer is to move policy <strong>out of the agent and into the data layer</strong>: row-level security, column masking, short-lived scoped credentials.<a class="cite" href="#">4</a> Vendors converged on a policy engine in front of a read replica with every action in an append-only audit log.<a class="cite" href="#">5</a></p>
+          <table class="tbl">
+            <caption>Table 1 — cost and latency, 1M-row reconciliation benchmark</caption>
+            <thead><tr><th>Pattern</th><th>p50</th><th>$/1M rows</th><th>Maturity</th></tr></thead>
+            <tbody>
+              <tr><td>Classic scheduled ETL</td><td class="n">6.2 min</td><td class="n">$4.10</td><td>Production</td></tr>
+              <tr><td>Orchestrated agents</td><td class="n">3.8 min</td><td class="n">$7.90</td><td>Early production</td></tr>
+              <tr><td>Supervisor + workers</td><td class="n">2.9 min</td><td class="n">$11.20</td><td>Early production</td></tr>
+              <tr><td>Fully autonomous</td><td class="n">2.1 min</td><td class="n">$14.30</td><td>Pilot</td></tr>
+            </tbody>
+          </table>
+          <p>Latency improves but <strong>unit cost roughly triples</strong> as autonomy increases.<a class="cite" href="#">6</a> Teams with durable success use autonomy selectively — agent-planned for exploratory work, deterministic DAGs for the nightly path.</p>
+
+          <h2><span class="n">03</span> What the stack looks like now</h2>
+<pre class="code"><span class="c"># intent in, governed execution out</span>
+<span class="k">from</span> gpt_researcher <span class="k">import</span> Agent, Policy
+
+agent = Agent(
+    planner=<span class="s">"supervisor"</span>,
+    tools=[sql_runner, schema_mapper, quality_checker],
+    policy=Policy.read_replica(<span class="s">"analytics_ro"</span>, ttl=<span class="s">"15m"</span>),
+    audit=<span class="s">"append_only://logs/agents"</span>,
+)
+result = agent.run(<span class="s">"reconcile Q3 revenue against CRM"</span>)</pre>
+
+          <h2><span class="n">04</span> Open questions</h2>
+          <ul>
+            <li>Benchmark suites still measure single-step tool use, not multi-hour pipeline ownership.<a class="cite" href="#">7</a></li>
+            <li>Cost attribution across a supervisor tree is unsolved.</li>
+            <li>Rollback semantics for an agent that mutated production data are hand-rolled.</li>
+          </ul>
+          <div class="rfoot"><span>model gpt-5-mini / o3-planner</span><span>148.2k in · 12.4k out</span><span>EOF ■</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDE -->
+    <aside class="side">
+      <div class="pnl">
+        <div class="ph"><span class="led"></span><h2>Objectives</h2><span class="id">4 sub-questions</span></div>
+        <div class="subs">
+          <div class="sbq"><span class="n">01</span><div><p>What architectural patterns define agentic data pipelines versus classic ETL?</p><span class="st"><span class="led"></span>resolved · 3 src</span></div></div>
+          <div class="sbq"><span class="n">02</span><div><p>How do enterprises govern autonomous agent access to production data?</p><span class="st"><span class="led"></span>resolved · 2 src</span></div></div>
+          <div class="sbq"><span class="n">03</span><div><p>Which vendors shipped production agent frameworks in 2025–2026?</p><span class="st"><span class="led"></span>resolved · 2 src</span></div></div>
+          <div class="sbq"><span class="n">04</span><div><p>What is the measured latency and cost impact versus scheduled pipelines?</p><span class="st"><span class="led amb"></span>partial · 1 src</span></div></div>
+        </div>
+      </div>
+
+      <div class="pnl comms">
+        <div class="ph"><span class="led blink"></span><h2>Comms</h2><span class="id">grounded · 8 src</span></div>
+        <div class="thread">
+          <div class="mm u"><div class="who"><span class="led off"></span>operator · 00:54</div>Is the 3× cost claim robust, or an artifact of the benchmark?</div>
+          <div class="mm ai"><div class="who"><span class="led"></span>copilot · 00:55</div><div class="bd">
+            <p>Partly artifact. The benchmark holds the reconciliation task constant and varies only the execution pattern, so it charges the agent for <strong>planning tokens it would not spend twice</strong> where the plan is cached.</p>
+            <p>Source 6 reports $7.90 → $5.40 per 1M rows with caching — about 1.3× classic ETL, not 3×.</p>
+            <div class="pills"><span class="pill">dbreunig.com ↗</span><span class="pill">arxiv 2509.1183 ↗</span><span class="pill">replay table 1</span></div>
+          </div></div>
+        </div>
+        <div class="cin"><span class="ps">❯</span><textarea rows="1" placeholder="query the report…"></textarea>
+          <button aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const SOURCES=[
+  {d:'arxiv.org',t:'Agentic Orchestration for Lakehouse Workloads',s:'Three orchestration topologies evaluated on a 1M-row reconciliation benchmark across four warehouse engines.',r:96,n:1},
+  {d:'martinfowler.com',t:'Patterns for Autonomous Data Agents',s:'A pattern language for agent-driven pipelines: supervisor, retry budget, blast-radius containment.',r:93,n:2},
+  {d:'cloud.google.com',t:'Dataform + Gemini: pipeline autonomy in practice',s:'Telemetry from 40 internal teams; plan caching cut per-run token cost 32% over eight weeks.',r:88,n:3},
+  {d:'atspotify.com',t:'The Backstage Agent Mesh and Data Access',s:'Policy enforcement moved out of the agent runtime into the catalog so autonomy cannot outrun entitlement.',r:85,n:4},
+  {d:'aws.amazon.com',t:'Short-lived scoped credentials for LLM data agents',s:'Reference architecture for 15-minute read-replica credentials with append-only action logging.',r:81,n:5},
+  {d:'dbreunig.com',t:'The Cost Curve of Agent-Driven ETL',s:'Measured $4.10 → $14.30 per million rows as autonomy increases; planning tokens charged per run.',r:90,n:6},
+  {d:'nature.com',t:'Benchmarking LLM planners on data-engineering tasks',s:'Current suites measure single-step tool selection; multi-hour ownership and rollback untested.',r:76,n:7},
+  {d:'theregister.com',t:'Warehouses are becoming agent toolboxes',s:'Survey: 22% of data teams run at least one agent in production, up from 4% in 2024.',r:68,n:8},
+];
+const LOG=[
+  ['00:00','plan','decompose → <em>4 sub-questions</em>'],
+  ['00:02','plan','report_type=<em>research_report</em> tone=objective'],
+  ['00:04','search','tavily q="agentic AI enterprise data infrastructure 2026"'],
+  ['00:07','search','<em>24</em> hits · dedup → <em>19</em> urls'],
+  ['00:09','scrape','GET arxiv.org/abs/2509.11834 → <em>200</em>'],
+  ['00:12','scrape','GET martinfowler.com/articles/autonomous-data-agents → <em>200</em>'],
+  ['00:15','filter','relevance&lt;0.60 → dropped <em>11</em>'],
+  ['00:18','search','tavily q="LLM agent data governance row-level security"'],
+  ['00:22','scrape','GET engineering.atspotify.com/backstage-agent-mesh → <em>200</em>'],
+  ['00:26','filter','locked <em>8</em> targets (3 primary / 5 corroborating)'],
+  ['00:29','write','draft §1 <em>schedule to intent</em>'],
+  ['00:36','write','draft §2 <em>governance became the hard part</em>'],
+  ['00:43','write','build <em>table 1</em> rows=4'],
+  ['00:52','write','report complete · <em>1,840 words</em> · $0.14'],
+];
+// signal bars: 5 segments filled proportionally to relevance
+const bars=r=>{const on=Math.round(r/20);let h='';
+  for(let i=0;i<5;i++){const hh=4+i*2;h+=`<i class="${i<on?'on':''}" style="height:${hh}px"></i>`}
+  return `<span class="bars">${h}</span>`};
+
+document.getElementById('srcs').innerHTML=SOURCES.map(s=>`
+  <div class="cell">
+    <div class="hd"><span class="glyph">${s.d[0].toUpperCase()}</span><span class="dm">${s.d}</span><span class="ix">T-${String(s.n).padStart(2,'0')}</span></div>
+    <h5>${s.t}</h5><p>${s.s}</p>
+    <div class="sig">${bars(s.r)} signal ${s.r}%</div>
+  </div>`).join('');
+
+const clog=document.getElementById('clog');let li=0,tm=null;
+const phs=[1,2,3,4,5].map(i=>document.getElementById('ph'+i));
+function push(){
+  if(li>=LOG.length){
+    clearInterval(tm);tm=null;
+    const l=clog.querySelector('.cl.run');if(l)l.classList.remove('run');
+    phs.forEach(p=>p.style.left='100%');
+    document.getElementById('tStatus').textContent='DONE';
+    document.getElementById('cline').textContent='14 lines · eof';
+    return;
+  }
+  const p=clog.querySelector('.cl.run');if(p)p.classList.remove('run');
+  const[t,k,x]=LOG[li];const e=document.createElement('div');
+  e.className='cl'+(li===LOG.length-1?' run':'');
+  e.innerHTML=`<time>${t}</time><span class="lv ${k}">${k}</span><span class="msg">${x}</span>`;
+  clog.appendChild(e);clog.scrollTop=clog.scrollHeight;
+  const pct=((li+1)/LOG.length*100).toFixed(1)+'%';
+  phs.forEach(p=>p.style.left=pct);
+  document.getElementById('tTime').textContent='00:'+String(Math.round((li+1)/LOG.length*52)).padStart(2,'0');
+  document.getElementById('cline').textContent=(li+1)+' / 14 lines';
+  li++;
+}
+function run(){clog.innerHTML='';li=0;document.getElementById('tStatus').textContent='RUN';push();clearInterval(tm);tm=setInterval(push,380)}
+const root=document.documentElement;
+function setView(v){
+  root.dataset.view=v;
+  document.getElementById('tabHome').classList.toggle('on',v==='home');
+  document.getElementById('tabRes').classList.toggle('on',v==='results');
+  document.getElementById('stopBtn').style.display=v==='results'?'':'none';
+  if(v==='results')run(); window.scrollTo(0,0);
+}
+document.getElementById('tabHome').onclick=()=>setView('home');
+document.getElementById('tabRes').onclick=()=>setView('results');
+document.getElementById('goHome').onclick=()=>setView('results');
+document.getElementById('stopBtn').onclick=()=>setView('home');
+document.querySelectorAll('.pre').forEach(b=>b.onclick=()=>{
+  document.getElementById('q').value=b.querySelector('.t').textContent.trim();setView('results');
+});
+document.getElementById('lgT').onclick=()=>{
+  const w=document.getElementById('consoleWrap');const h=w.style.display==='none';
+  w.style.display=h?'':'none';document.getElementById('lgT').textContent=h?'console':'expand';
+};
+document.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',()=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight,200)+'px'}));
+setView('results');
+</script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-view="results">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P4 · Brutalist Lab — GPT Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   P4 · BRUTALIST LAB
+   Direction: anti-polish. 2px rules, zero radius, hard offset
+   shadows, invert-on-hover, monospace everywhere. The agent's
+   work is shown as raw machine output rather than smoothed over.
+   Loud and memorable; deliberately the most polarising option.
+   ============================================================ */
+:root{
+  --paper:#F1EFE9;  --white:#FFFFFF;  --ink:#0A0A0A;  --ink-2:#3A3A38;  --muted:#6E6E68;
+  --red:#FF3B14;    --lime:#D9FF3D;   --blue:#2B44FF;  --yellow:#FFD400;
+  --bd:2px solid var(--ink);
+  --hard:5px 5px 0 var(--ink);
+  --hard-lg:9px 9px 0 var(--ink);
+  --hard-red:5px 5px 0 var(--red);
+  --disp:'Archivo Black','Space Grotesk',sans-serif;
+  --sans:'Space Grotesk',-apple-system,sans-serif;
+  --mono:'Space Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.55;
+  min-height:100vh;-webkit-font-smoothing:antialiased}
+/* visible grid — the brutalist tell */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(10,10,10,.055) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(10,10,10,.055) 1px,transparent 1px);
+  background-size:32px 32px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+::selection{background:var(--lime);color:var(--ink)}
+/* brutalism = instant. no easing anywhere. */
+*{transition-duration:0s!important}
+.mono{font-family:var(--mono)}
+.up{text-transform:uppercase;letter-spacing:.1em}
+
+.shell{position:relative;z-index:1}
+
+/* ======================= TOP BAR ======================= */
+.top{position:sticky;top:0;z-index:60;background:var(--ink);color:var(--paper);border-bottom:3px solid var(--ink)}
+.top-in{max-width:1400px;margin:0 auto;display:flex;align-items:stretch;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;padding:11px 18px;border-right:2px solid #2A2A28}
+.brand .sq{width:26px;height:26px;background:var(--red);display:grid;place-items:center;flex:none}
+.brand .sq span{font-family:var(--disp);font-size:15px;color:var(--white);line-height:1}
+.brand b{font-family:var(--disp);font-size:15px;letter-spacing:-.02em;color:var(--white);text-transform:uppercase}
+.brand small{display:block;font-family:var(--mono);font-size:9px;color:#8A8A82;letter-spacing:.12em;text-transform:uppercase}
+.tabs{display:flex;align-items:stretch}
+.tab{padding:0 18px;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+  text-transform:uppercase;letter-spacing:.11em;color:#9A9A92;border-right:2px solid #2A2A28}
+.tab:hover{background:#1C1C1A;color:var(--white)}
+.tab.on{background:var(--lime);color:var(--ink);font-weight:700}
+.tab .num{font-size:9px;opacity:.6}
+.spacer{flex:1}
+.ticker{display:flex;align-items:center;gap:9px;padding:0 16px;font-family:var(--mono);font-size:10.5px;color:#9A9A92;
+  letter-spacing:.06em;border-right:2px solid #2A2A28;overflow:hidden;max-width:340px}
+.ticker .live{background:var(--red);color:var(--white);padding:2px 7px;font-size:9px;font-weight:700;letter-spacing:.12em;flex:none}
+.ticker .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtn{padding:0 16px;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;
+  text-transform:uppercase;letter-spacing:.11em;color:var(--paper);border-left:2px solid #2A2A28}
+.tbtn:hover{background:var(--red);color:var(--white)}
+.tbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
+
+/* ======================= HOME ======================= */
+.home{display:none;max-width:1400px;margin:0 auto;padding:44px 22px 80px}
+[data-view="home"] .home{display:block}
+.hmast{border:var(--bd);background:var(--white);box-shadow:var(--hard-lg);padding:0;margin-bottom:26px}
+.hmast .bar{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.hmast .bar .bl{width:9px;height:9px;background:var(--lime)}
+.hmast .bar .sp{flex:1}
+.hmast .body{padding:42px 38px 40px}
+h1.big{font-family:var(--disp);font-size:clamp(34px,6.4vw,74px);line-height:.94;letter-spacing:-.035em;
+  text-transform:uppercase;margin-bottom:20px}
+h1.big mark{background:var(--lime);color:var(--ink);padding:0 8px;display:inline-block;transform:skewX(-5deg)}
+.deck{font-size:16.5px;color:var(--ink-2);max-width:60ch;line-height:1.6;margin-bottom:32px}
+.deck b{background:var(--paper);padding:0 3px}
+.inputbox{border:3px solid var(--ink);background:var(--white);box-shadow:var(--hard)}
+.inputbox textarea{width:100%;min-height:120px;resize:none;background:none;border:none;outline:none;
+  padding:16px 18px;font-family:var(--mono);font-size:15px;line-height:1.6}
+.inputbox textarea::placeholder{color:#A8A8A0}
+.ibar{display:flex;align-items:stretch;gap:0;border-top:3px solid var(--ink);flex-wrap:wrap}
+.opt{display:flex;align-items:center;gap:7px;padding:11px 14px;border-right:2px solid var(--ink);
+  font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.09em;background:var(--paper)}
+.opt:hover{background:var(--lime)}
+.opt svg{width:13px;height:13px;stroke:var(--ink);fill:none;stroke-width:2.2}
+select.opt{appearance:none;cursor:pointer;padding-right:26px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0A0A' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 7px center;background-size:12px}
+.go{margin-left:auto;padding:11px 26px;background:var(--red);color:var(--white);font-family:var(--disp);
+  font-size:14px;text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.go:hover{background:var(--ink)}
+.go svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.6}
+.suggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:var(--bd);background:var(--white);margin-top:26px;box-shadow:var(--hard)}
+.sug{padding:18px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);text-align:left;background:var(--white)}
+.sug:hover{background:var(--yellow)}
+.sug .no{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--red);display:block;margin-bottom:8px;font-weight:700}
+.sug:hover .no{color:var(--ink)}
+.sug .t{font-size:14.5px;font-weight:600;line-height:1.4;letter-spacing:-.012em}
+.sug .d{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:8px;display:block}
+
+/* ======================= RESULTS ======================= */
+.results{display:none;max-width:1400px;margin:0 auto;padding:30px 22px 70px;gap:22px;align-items:start}
+[data-view="results"] .results{display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.stack{display:flex;flex-direction:column;gap:22px;min-width:0}
+
+.block{border:var(--bd);background:var(--white);box-shadow:var(--hard)}
+.block.red{box-shadow:var(--hard-red)}
+.bhead{display:flex;align-items:center;gap:11px;padding:9px 13px;background:var(--ink);color:var(--paper);
+  border-bottom:var(--bd);flex-wrap:wrap}
+.bhead .no{font-family:var(--mono);font-size:10px;background:var(--red);color:var(--white);padding:2px 7px;
+  letter-spacing:.1em;font-weight:700}
+.bhead h2{font-family:var(--disp);font-size:12.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--white)}
+.bhead .meta{font-family:var(--mono);font-size:10px;color:#8A8A82;letter-spacing:.07em}
+.bhead .sp{flex:1}
+.bhead button{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--lime);
+  border:1.5px solid var(--lime);padding:2px 9px}
+.bhead button:hover{background:var(--lime);color:var(--ink)}
+.bbody{padding:18px}
+
+/* question block */
+.qbox{padding:24px 22px}
+.qbox .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);
+  font-weight:700;margin-bottom:11px;display:flex;align-items:center;gap:9px}
+.qbox .lbl::after{content:"";flex:1;height:2px;background:var(--ink)}
+.qbox h1{font-family:var(--disp);font-size:clamp(22px,3.1vw,34px);line-height:1.08;letter-spacing:-.03em;
+  text-transform:uppercase;margin-bottom:16px}
+.qbox h1 span{background:var(--lime);padding:0 5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));border:var(--bd);background:var(--white)}
+.stat{padding:11px 13px;border-right:2px solid var(--ink)}
+.stat:last-child{border-right:none}
+.stat .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.stat .v{font-family:var(--disp);font-size:19px;letter-spacing:-.02em;line-height:1}
+.stat.hi .v{color:var(--red)}
+
+/* agent log — raw machine output */
+.logwrap{padding:0}
+.log{font-family:var(--mono);font-size:12.2px;max-height:290px;overflow-y:auto;background:var(--white)}
+.ll{display:grid;grid-template-columns:62px 84px 1fr;gap:0;border-bottom:1px solid #E4E1D8;align-items:stretch}
+.ll:last-child{border-bottom:none}
+.ll:hover{background:var(--paper)}
+.ll time{padding:6px 9px;border-right:1px solid #E4E1D8;color:var(--muted);font-size:11px;background:#FAF9F6}
+.ll .k{padding:6px 9px;border-right:1px solid #E4E1D8;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:700;display:flex;align-items:center}
+.ll[data-k="plan"] .k{color:var(--red);background:#FFF0EC}
+.ll[data-k="search"] .k{color:var(--blue);background:#EEF1FF}
+.ll[data-k="scrape"] .k{color:#7A2E9E;background:#F8EEFF}
+.ll[data-k="filter"] .k{color:#8A6A00;background:#FFF8DC}
+.ll[data-k="write"] .k{color:#1F6B32;background:#EBFAEF}
+.ll .m{padding:6px 11px;color:var(--ink-2);line-height:1.5}
+.ll .m em{font-style:normal;background:var(--lime);padding:0 3px;font-weight:700;color:var(--ink)}
+.ll.run{background:#FFF0EC}
+.ll.run .m{color:var(--ink);font-weight:700}
+.ll.run .m::after{content:"█";color:var(--red);animation:blink .95s steps(2) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+
+/* sub questions — numbered blocks */
+.sq{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0}
+.sqi{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:16px 18px;background:var(--white);cursor:pointer}
+.sqi:hover{background:var(--lime)}
+.sqi .top{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.sqi .n{font-family:var(--disp);font-size:24px;line-height:1;letter-spacing:-.04em}
+.sqi .st{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1.5px solid var(--ink);padding:1px 7px;font-weight:700;background:var(--white)}
+.sqi p{font-size:13.8px;line-height:1.5;font-weight:500;letter-spacing:-.01em}
+
+/* sources — sticker grid */
+.srcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:0}
+.sc{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:15px 16px;background:var(--white);cursor:pointer;position:relative}
+.sc:hover{background:var(--yellow)}
+.sc:hover .fav{background:var(--ink);color:var(--yellow)}
+.sc .top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.fav{width:22px;height:22px;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--disp);
+  font-size:11px;background:var(--white);flex:none}
+.sc .dm{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .ix{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:700;background:var(--ink);color:var(--lime);padding:1px 5px;flex:none}
+.sc h5{font-size:14px;font-weight:700;line-height:1.34;letter-spacing:-.016em;margin-bottom:8px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sc p{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sc .rel{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed #CFCBC0}
+.sc .rel .bar{flex:1;height:9px;border:1.5px solid var(--ink);background:var(--white);overflow:hidden}
+.sc .rel .bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--ink),var(--ink) 3px,transparent 3px,transparent 6px)}
+.sc .rel b{font-family:var(--mono);font-size:10.5px;font-weight:700}
+
+/* report */
+.rbar{display:flex;align-items:stretch;border-bottom:var(--bd);flex-wrap:wrap;background:var(--white)}
+.rbar .fn{display:flex;align-items:center;gap:9px;padding:11px 14px;border-right:2px solid var(--ink);
+  font-family:var(--mono);font-size:11.5px;background:var(--paper)}
+.rbar .fn svg{width:15px;height:15px;stroke:var(--red);fill:none;stroke-width:2.2}
+.xb{padding:11px 15px;border-right:2px solid var(--ink);font-family:var(--mono);font-size:10.5px;
+  text-transform:uppercase;letter-spacing:.11em;display:flex;align-items:center;gap:7px;font-weight:700}
+.xb:hover{background:var(--lime)}
+.xb.hero{background:var(--red);color:var(--white);margin-left:auto;border-right:none}
+.xb.hero:hover{background:var(--ink)}
+.xb svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
+.rb{padding:34px 36px 40px;font-size:16px;line-height:1.72;color:var(--ink-2);max-width:66ch}
+.rb h1{font-family:var(--disp);font-size:clamp(24px,3.4vw,36px);line-height:1.06;letter-spacing:-.032em;
+  text-transform:uppercase;margin-bottom:14px;color:var(--ink)}
+.rb .by{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:20px;margin-bottom:24px;border-bottom:3px solid var(--ink);display:flex;gap:14px;flex-wrap:wrap}
+.rb .by b{color:var(--red)}
+.rb h2{font-family:var(--disp);font-size:19px;text-transform:uppercase;letter-spacing:-.018em;line-height:1.2;
+  margin:36px 0 14px;color:var(--ink);padding-left:12px;border-left:6px solid var(--red)}
+.rb p{margin-bottom:15px}
+.rb strong{font-weight:700;color:var(--ink);background:var(--lime);padding:0 3px}
+a.cite{font-family:var(--mono);font-size:10px;font-weight:700;vertical-align:super;background:var(--ink);
+  color:var(--lime);padding:1px 4px;margin:0 2px}
+a.cite:hover{background:var(--red);color:var(--white)}
+.rb ul{list-style:none;margin:0 0 18px;padding:0;border:2px solid var(--ink)}
+.rb ul li{padding:11px 14px 11px 15px;border-bottom:2px solid var(--ink);position:relative;background:var(--white)}
+.rb ul li:last-child{border-bottom:none}
+.rb ul li::before{content:"▸";position:absolute;left:0;top:11px;color:var(--red);font-weight:700;display:none}
+.rb ul li:hover{background:var(--paper)}
+.rb blockquote{margin:22px 0;padding:20px 22px;background:var(--ink);color:var(--paper);border:none;box-shadow:var(--hard-red)}
+.rb blockquote p{font-family:var(--disp);font-size:19px;line-height:1.3;text-transform:uppercase;letter-spacing:-.02em;margin:0 0 12px}
+.rb blockquote cite{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--lime);font-style:normal;text-transform:uppercase}
+.tbl{width:100%;border-collapse:collapse;margin:22px 0;font-family:var(--mono);font-size:12.4px;border:3px solid var(--ink)}
+.tbl caption{caption-side:top;text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink);margin-bottom:9px;font-weight:700;background:var(--lime);padding:5px 9px;border:2px solid var(--ink)}
+.tbl th{padding:9px 11px;text-align:left;background:var(--ink);color:var(--lime);font-size:9.5px;
+  text-transform:uppercase;letter-spacing:.1em;border-right:2px solid #2A2A28}
+.tbl th:last-child{border-right:none}
+.tbl td{padding:9px 11px;border-bottom:2px solid var(--ink);border-right:2px solid #E4E1D8;color:var(--ink-2)}
+.tbl td:last-child{border-right:none}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover td{background:var(--yellow);color:var(--ink)}
+.tbl td.n{font-weight:700;color:var(--red)}
+pre.code{margin:22px 0;padding:16px 18px;border:3px solid var(--ink);background:var(--white);overflow-x:auto;
+  font-family:var(--mono);font-size:12.2px;line-height:1.72;color:var(--ink);box-shadow:var(--hard)}
+pre.code .k{color:var(--red);font-weight:700} pre.code .s{color:#1F6B32;font-weight:700}
+pre.code .c{color:var(--muted);font-style:italic}
+.rfoot{margin-top:28px;padding-top:16px;border-top:3px solid var(--ink);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+
+/* ======================= SIDE COLUMN ======================= */
+.side{display:flex;flex-direction:column;gap:22px;position:sticky;top:70px;align-self:start}
+.agentlist{padding:0}
+.ag{display:flex;align-items:center;gap:11px;padding:11px 14px;border-bottom:2px solid var(--ink)}
+.ag:last-child{border-bottom:none}
+.ag:hover{background:var(--paper)}
+.ag .sq2{width:14px;height:14px;border:2px solid var(--ink);flex:none}
+.ag.done .sq2{background:var(--lime)}
+.ag.run .sq2{background:var(--red);animation:blink .9s steps(2) infinite}
+.ag .nm{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.ag .st2{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.chat .cbody{padding:15px;display:flex;flex-direction:column;gap:14px;max-height:330px;overflow-y:auto}
+.cm{border:2px solid var(--ink);padding:11px 13px;background:var(--white)}
+.cm .who{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;
+  display:flex;align-items:center;gap:7px;font-weight:700}
+.cm.u{background:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+.cm.u .who{color:var(--muted)}
+.cm.ai{background:var(--lime);box-shadow:3px 3px 0 var(--red)}
+.cm.ai .who{color:var(--ink)}
+.cm .bd{font-size:13.4px;line-height:1.6;color:var(--ink-2)}
+.cm.ai .bd{color:var(--ink)}
+.cm .bd p+p{margin-top:8px}
+.cm .bd strong{background:var(--white);padding:0 3px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:0;margin-top:11px;border-top:2px solid var(--ink)}
+.chips span{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.07em;padding:6px 9px;
+  border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);cursor:pointer;background:var(--white);font-weight:700}
+.chips span:hover{background:var(--red);color:var(--white)}
+.cfoot{display:flex;border-top:3px solid var(--ink)}
+.cfoot textarea{flex:1;background:var(--white);border:none;outline:none;resize:none;padding:12px 13px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.5;max-height:88px;min-height:44px}
+.cfoot textarea::placeholder{color:#A8A8A0}
+.cfoot button{padding:0 18px;background:var(--ink);color:var(--lime);display:grid;place-items:center;border-left:3px solid var(--ink)}
+.cfoot button:hover{background:var(--red);color:var(--white)}
+.cfoot button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.4}
+
+/* responsive */
+@media (max-width:1080px){
+  /* must out-specify the [data-view] base rule above, or the breakpoint is dead */
+  [data-view="results"] .results{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+}
+@media (max-width:720px){
+  .top-in{border-bottom:none}
+  .ticker{display:none}
+  .brand{border-right:none}
+  .hmast .body{padding:26px 20px}
+  .rb{padding:24px 18px 30px;font-size:15.2px}
+  .qbox{padding:18px 16px}
+  .ll{grid-template-columns:52px 70px 1fr;font-size:11px}
+  .hide-s{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- ══════════ TOP BAR ══════════ -->
+  <header class="top">
+    <div class="top-in">
+      <div class="brand">
+        <span class="sq"><span>R</span></span>
+        <div><b>GPT&nbsp;Researcher</b><small>Agent Lab / 0.1.74</small></div>
+      </div>
+      <div class="tabs">
+        <button class="tab" id="tabHome"><span class="num">01</span>New</button>
+        <button class="tab on" id="tabRes"><span class="num">02</span>Report</button>
+        <button class="tab hide-s"><span class="num">03</span>Prefs</button>
+      </div>
+      <div class="spacer"></div>
+      <div class="ticker hide-s"><span class="live">LIVE</span><span class="txt" id="tick">scraping martinfowler.com …</span></div>
+      <button class="tbtn" id="stopBtn"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></svg>Halt</button>
+      <button class="tbtn"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 19h16"/></svg>Export</button>
+    </div>
+  </header>
+
+  <!-- ══════════ HOME ══════════ -->
+  <div class="home">
+    <div class="hmast">
+      <div class="bar"><span class="bl"></span>QUERY TERMINAL<span class="sp"></span>STATUS: IDLE<span class="sp"></span>8 SOURCES ARMED</div>
+      <div class="body">
+        <h1 class="big">What would you<br>like to <mark>research</mark><br>next?</h1>
+        <p class="deck">Type the question. A planner <b>decomposes it</b>, fans out across your sources, and writes a <b>cited report</b>. Every step is logged. Nothing is hidden.</p>
+
+        <div class="inputbox">
+          <textarea id="q" placeholder="> e.g. How is agentic AI changing enterprise data infrastructure in 2026?"></textarea>
+          <div class="ibar">
+            <select class="opt" aria-label="Report type"><option>RESEARCH REPORT</option><option>DETAILED REPORT</option><option>SHORT SUMMARY</option><option>RESOURCE REPORT</option></select>
+            <span class="opt hide-s"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>AUTO SOURCE</span>
+            <span class="opt hide-s"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>OBJECTIVE</span>
+            <button class="go" id="goHome">Run<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="suggrid">
+      <button class="sug"><span class="no">SUGGESTION / 01</span><span class="t">Compare vector DB pricing at 10TB scale</span><span class="d">incl. egress + index rebuild</span></button>
+      <button class="sug"><span class="no">SUGGESTION / 02</span><span class="t">Summarize this quarter's LLM eval papers</span><span class="d">and where they disagree</span></button>
+      <button class="sug"><span class="no">SUGGESTION / 03</span><span class="t">Timeline of EU AI Act enforcement</span><span class="d">milestones + obligations</span></button>
+      <button class="sug"><span class="no">RECENT / 04</span><span class="t">Cold-start latency in serverless inference</span><span class="d">3h ago · 12 sources</span></button>
+    </div>
+  </div>
+
+  <!-- ══════════ RESULTS ══════════ -->
+  <div class="results">
+    <div class="stack">
+      <!-- question -->
+      <div class="block qbox">
+        <div class="lbl">Enquiry / received</div>
+        <h1>How is agentic AI changing <span>enterprise data infrastructure</span> in 2026?</h1>
+        <div class="stats">
+          <div class="stat"><span class="k">Status</span><span class="v" style="font-size:15px">DONE</span></div>
+          <div class="stat"><span class="k">Sources</span><span class="v">08</span></div>
+          <div class="stat"><span class="k">Steps</span><span class="v">14</span></div>
+          <div class="stat"><span class="k">Elapsed</span><span class="v">52s</span></div>
+          <div class="stat hi"><span class="k">Cost</span><span class="v">$0.14</span></div>
+          <div class="stat"><span class="k">Words</span><span class="v">1840</span></div>
+        </div>
+      </div>
+
+      <!-- agent work -->
+      <div class="block red">
+        <div class="bhead">
+          <span class="no">01</span><h2>Agent work</h2><span class="meta">RAW OUTPUT · 14 LINES</span>
+          <span class="sp"></span><button id="lgT">Collapse</button>
+        </div>
+        <div class="logwrap"><div class="log" id="log"></div></div>
+      </div>
+
+      <!-- sub questions -->
+      <div class="block">
+        <div class="bhead"><span class="no">02</span><h2>Sub-questions</h2><span class="meta">PLANNER OUTPUT · 4</span></div>
+        <div class="sq">
+          <div class="sqi"><div class="top"><span class="n">01</span><span class="st">3 SRC</span></div><p>What architectural patterns define agentic data pipelines versus classic ETL?</p></div>
+          <div class="sqi"><div class="top"><span class="n">02</span><span class="st">2 SRC</span></div><p>How do enterprises govern autonomous agent access to production data?</p></div>
+          <div class="sqi"><div class="top"><span class="n">03</span><span class="st">2 SRC</span></div><p>Which vendors shipped production agent frameworks in 2025–2026?</p></div>
+          <div class="sqi"><div class="top"><span class="n">04</span><span class="st">1 SRC</span></div><p>What is the measured latency and cost impact versus scheduled pipelines?</p></div>
+        </div>
+      </div>
+
+      <!-- sources -->
+      <div class="block">
+        <div class="bhead"><span class="no">03</span><h2>Sources</h2><span class="meta">19 FETCHED → 8 KEPT</span><span class="sp"></span><button>All</button></div>
+        <div class="srcgrid" id="srcs"></div>
+      </div>
+
+      <!-- report -->
+      <div class="block red">
+        <div class="bhead"><span class="no">04</span><h2>Final report</h2><span class="meta">MARKDOWN · 1,840 WORDS</span></div>
+        <div class="rbar">
+          <span class="fn"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg>report_8f2c41.md</span>
+          <button class="xb">DocX</button><button class="xb">JSON</button>
+          <button class="xb"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Share</button>
+          <button class="xb"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>Copy</button>
+          <button class="xb hero"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 19h16"/></svg>Export PDF</button>
+        </div>
+        <div class="rb">
+          <h1>Agentic AI and the rebuild of enterprise data infrastructure</h1>
+          <div class="by"><span>Generated <b>2026-10-12</b></span><span>Citations <b>08</b></span><span>Confidence <b>MODERATE</b></span><span>ID <b>r_8f2c41</b></span></div>
+
+          <p>Classic warehouse tooling is organised around a <strong>schedule</strong>: a DAG fires at 02:00, moves rows, and exits. The agentic pattern replaces the trigger with an <strong>intent</strong> — a planner receives <em>reconcile Q3 revenue against the CRM</em>, decides which tables to read, writes the transform, observes the result, and retries on failure.<a class="cite" href="#">1</a></p>
+
+          <h2>1 · Schedule to intent</h2>
+          <p>The pipeline stops being an artifact you author and becomes a decision the system re-makes on every run. Three patterns dominate production deployments in 2026<a class="cite" href="#">2</a><a class="cite" href="#">3</a>:</p>
+          <ul>
+            <li><strong>Orchestrated agents.</strong> A deterministic DAG whose nodes are LLM calls. Bounded blast radius, easiest to audit.</li>
+            <li><strong>Supervisor + workers.</strong> A planner delegates to specialists — schema mapper, quality checker, backfill runner — each with its own retry budget.</li>
+            <li><strong>Fully autonomous.</strong> The agent selects tools and targets with no predefined graph. Powerful, and the reason governance tooling now ships alongside it.</li>
+          </ul>
+          <blockquote><p>The interesting failure mode is not a wrong answer. It is a correct answer derived from a table the agent was never meant to read.</p><cite>Patterns for Autonomous Data Agents — martinfowler.com</cite></blockquote>
+
+          <h2>2 · Governance is the hard part</h2>
+          <p>Autonomy and access control are in direct tension. The consensus answer is to move policy <strong>out of the agent and into the data layer</strong>: row-level security, column masking, short-lived scoped credentials. An agent that hallucinates a query still cannot exfiltrate what it is not entitled to see.<a class="cite" href="#">4</a> Vendors shipping in this window converged on the same shape — a policy engine in front of a read replica, every action written to an append-only audit log.<a class="cite" href="#">5</a></p>
+
+          <table class="tbl">
+            <caption>Table 1 — Cost and latency, 1M-row reconciliation benchmark</caption>
+            <thead><tr><th>Pattern</th><th>p50</th><th>$/1M rows</th><th>Maturity</th></tr></thead>
+            <tbody>
+              <tr><td>Classic scheduled ETL</td><td class="n">6.2 min</td><td class="n">$4.10</td><td>Production</td></tr>
+              <tr><td>Orchestrated agents</td><td class="n">3.8 min</td><td class="n">$7.90</td><td>Early prod</td></tr>
+              <tr><td>Supervisor + workers</td><td class="n">2.9 min</td><td class="n">$11.20</td><td>Early prod</td></tr>
+              <tr><td>Fully autonomous</td><td class="n">2.1 min</td><td class="n">$14.30</td><td>Pilot</td></tr>
+            </tbody>
+          </table>
+          <p>Latency improves, but <strong>unit cost roughly triples</strong> as autonomy increases.<a class="cite" href="#">6</a> Teams reporting durable success use autonomy selectively — agent-planned for exploratory work, deterministic DAGs for the nightly path that must not surprise anyone.</p>
+
+          <h2>3 · The new stack</h2>
+<pre class="code"><span class="c"># intent in, governed execution out</span>
+<span class="k">from</span> gpt_researcher <span class="k">import</span> Agent, Policy
+
+agent = Agent(
+    planner=<span class="s">"supervisor"</span>,
+    tools=[sql_runner, schema_mapper, quality_checker],
+    policy=Policy.read_replica(<span class="s">"analytics_ro"</span>, ttl=<span class="s">"15m"</span>),
+    audit=<span class="s">"append_only://logs/agents"</span>,
+)
+result = agent.run(<span class="s">"reconcile Q3 revenue against CRM"</span>)</pre>
+
+          <h2>4 · Open questions</h2>
+          <ul>
+            <li>Benchmark suites still measure single-step tool use, not multi-hour pipeline ownership.<a class="cite" href="#">7</a></li>
+            <li>Cost attribution across a supervisor tree is unsolved; most teams bill the whole run to one cost centre.</li>
+            <li>Rollback semantics for an agent that mutated production data are largely hand-rolled.</li>
+          </ul>
+          <div class="rfoot"><span>model gpt-5-mini / o3-planner</span><span>tokens 148.2k in · 12.4k out</span><span>end of report ■</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDE -->
+    <aside class="side">
+      <div class="block">
+        <div class="bhead"><span class="no">A</span><h2>Agent roster</h2></div>
+        <div class="agentlist">
+          <div class="ag done"><span class="sq2"></span><span class="nm">Planner</span><span class="st2">4 steps</span></div>
+          <div class="ag done"><span class="sq2"></span><span class="nm">Searcher</span><span class="st2">3 steps</span></div>
+          <div class="ag done"><span class="sq2"></span><span class="nm">Scraper</span><span class="st2">3 steps</span></div>
+          <div class="ag run"><span class="sq2"></span><span class="nm">Writer</span><span class="st2">4 steps</span></div>
+        </div>
+      </div>
+
+      <div class="block chat">
+        <div class="bhead"><span class="no">B</span><h2>Copilot</h2><span class="sp"></span><span class="meta">8 SRC</span></div>
+        <div class="cbody">
+          <div class="cm u"><div class="who">You · 00:54</div><div class="bd">Is the 3× cost claim robust, or an artifact of the benchmark?</div></div>
+          <div class="cm ai"><div class="who">Copilot · 00:55</div><div class="bd">
+            <p>Partly artifact. The benchmark holds the reconciliation task constant and varies only the execution pattern, so it charges the agent for <strong>planning tokens it would not spend twice</strong> where the plan is cached.</p>
+            <p>Source 6 reports $7.90 → $5.40 per 1M rows with plan caching — about 1.3× classic ETL, not 3×.</p>
+          </div></div>
+        </div>
+        <div class="chips"><span>Summarize in 3</span><span>Disagreements?</span><span>Follow-up query</span></div>
+        <div class="cfoot"><textarea rows="1" placeholder="> ask about this report"></textarea>
+          <button aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const SOURCES=[
+  {d:'arxiv.org',t:'Agentic Orchestration for Lakehouse Workloads',s:'Formalises three orchestration topologies, evaluated on a 1M-row reconciliation benchmark across four warehouse engines.',r:96,n:1},
+  {d:'martinfowler.com',t:'Patterns for Autonomous Data Agents',s:'A pattern language for agent-driven pipelines: supervisor, retry budget, blast-radius containment, audit-log invariant.',r:93,n:2},
+  {d:'cloud.google.com',t:'Dataform + Gemini: pipeline autonomy in practice',s:'Production telemetry from 40 internal teams; plan caching cut per-run token cost 32% over eight weeks.',r:88,n:3},
+  {d:'atspotify.com',t:'The Backstage Agent Mesh and Data Access',s:'Pushing policy enforcement out of the agent runtime and into the catalog so autonomy cannot outrun entitlement.',r:85,n:4},
+  {d:'aws.amazon.com',t:'Short-lived scoped credentials for LLM data agents',s:'Reference architecture for 15-minute read-replica credentials with append-only action logging.',r:81,n:5},
+  {d:'dbreunig.com',t:'The Cost Curve of Agent-Driven ETL',s:'Measured $4.10 → $14.30 per million rows as autonomy increases; planning tokens are charged per run.',r:90,n:6},
+  {d:'nature.com',t:'Benchmarking LLM planners on data-engineering tasks',s:'Current suites measure single-step tool selection; multi-hour ownership and rollback remain untested.',r:76,n:7},
+  {d:'theregister.com',t:'Warehouses are becoming agent toolboxes',s:'Industry survey: 22% of data teams run at least one agent in production, up from 4% in 2024.',r:68,n:8},
+];
+const LOG=[
+  ['00:00','plan','Decomposing query into <em>4 sub-questions</em>'],
+  ['00:02','plan','report_type=<em>research_report</em> tone=<em>objective</em>'],
+  ['00:04','search','tavily q="agentic AI enterprise data infrastructure 2026"'],
+  ['00:07','search','<em>24</em> results, dedup → <em>19</em> unique urls'],
+  ['00:09','scrape','GET <em>arxiv.org/abs/2509.11834</em> 200 ok'],
+  ['00:12','scrape','GET <em>martinfowler.com/articles/autonomous-data-agents</em> 200 ok'],
+  ['00:15','filter','relevance&lt;0.60 dropped <em>11</em>'],
+  ['00:18','search','tavily q="LLM agent data governance row-level security"'],
+  ['00:22','scrape','GET <em>engineering.atspotify.com/backstage-agent-mesh</em> 200 ok'],
+  ['00:26','filter','kept <em>8</em> (3 primary, 5 corroborating)'],
+  ['00:29','write','draft §1 <em>schedule to intent</em>'],
+  ['00:36','write','draft §2 <em>governance is the hard part</em>'],
+  ['00:43','write','build <em>table 1</em> rows=4'],
+  ['00:52','write','DONE <em>1840 words</em> cost=$0.14'],
+];
+const TICK=['scraping martinfowler.com …','relevance filter 11 dropped','drafting §2 governance','resolving 8 citations','report complete'];
+
+document.getElementById('srcs').innerHTML=SOURCES.map(s=>`
+  <article class="sc">
+    <div class="top"><span class="fav">${s.d[0].toUpperCase()}</span><span class="dm">${s.d}</span><span class="ix">${String(s.n).padStart(2,'0')}</span></div>
+    <h5>${s.t}</h5><p>${s.s}</p>
+    <div class="rel"><span class="bar"><i style="width:${s.r}%"></i></span><b>${s.r}%</b></div>
+  </article>`).join('');
+
+const log=document.getElementById('log');let li=0,tm=null,tk=0;
+const tickEl=document.getElementById('tick');
+function push(){
+  if(li>=LOG.length){clearInterval(tm);tm=null;const l=log.querySelector('.ll.run');if(l)l.classList.remove('run');return}
+  const p=log.querySelector('.ll.run');if(p)p.classList.remove('run');
+  const[t,k,x]=LOG[li];const e=document.createElement('div');
+  e.className='ll'+(li===LOG.length-1?' run':'');e.dataset.k=k;
+  e.innerHTML=`<time>${t}</time><span class="k">${k}</span><span class="m">${x}</span>`;
+  log.appendChild(e);log.scrollTop=log.scrollHeight;
+  tickEl.textContent=x.replace(/<[^>]+>/g,'');li++;
+}
+function run(){log.innerHTML='';li=0;push();clearInterval(tm);tm=setInterval(push,360)}
+const root=document.documentElement;
+function setView(v){
+  root.dataset.view=v;
+  document.getElementById('tabHome').classList.toggle('on',v==='home');
+  document.getElementById('tabRes').classList.toggle('on',v==='results');
+  document.getElementById('stopBtn').style.display=v==='results'?'':'none';
+  if(v==='results')run(); window.scrollTo(0,0);
+}
+document.getElementById('tabHome').onclick=()=>setView('home');
+document.getElementById('tabRes').onclick=()=>setView('results');
+document.getElementById('goHome').onclick=()=>setView('results');
+document.getElementById('stopBtn').onclick=()=>setView('home');
+document.querySelectorAll('.sug').forEach(b=>b.onclick=()=>{
+  document.getElementById('q').value='> '+b.querySelector('.t').textContent.trim();setView('results');
+});
+const lg=document.getElementById('lgT');
+lg.onclick=()=>{const h=log.style.display==='none';log.style.display=h?'':'none';lg.textContent=h?'Collapse':'Expand'};
+document.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',()=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight,200)+'px'}));
+setView('results');
+</script>
+</body>
+</html>
