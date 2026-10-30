@@ -81,6 +81,12 @@ class DetailedReport:
         query_hash = hashlib.md5(query.encode()).hexdigest()[:8]
         return f"detailed_{timestamp}_{query_hash}"
 
+    """
+    详细报告的总流程：先跑主研究并保存全局上下文/URL，再让 LLM 拆子主题，
+    用主上下文写引言，逐个子主题生成章节，最后拼目录 + 结论 + 参考文献。
+    它不是 basic_report.run 的加长版：引言只在最前面写一次，
+    章节正文由每个子研究者独立产出，再按顺序拼进报告。
+    """
     async def run(self) -> str:
         await self._initial_research()
         subtopics = await self._get_all_subtopics()
@@ -135,6 +141,15 @@ class DetailedReport:
         
         return context_items
 
+    """
+    详细报告的单个章节流水线：为子主题新建一个 GPTResearcher，共享父研究的
+    visited_urls、角色与 MCP 配置，先做该子主题研究，再生成草稿标题并据此
+    找回已写章节做去重，最后写出章节正文。
+    构造时塞入的 global_context 会被 conduct_research 的新研究结果整体覆盖，
+    真正跨章节起作用的是 visited_urls、global_written_sections 与 existing_headers。
+    它还会把本章节写回全局状态：追加已写章节、更新 global_context/global_urls、
+    记录 existing_headers，供后续章节继续查重。
+    """
     async def _get_subtopic_report(self, subtopic: Dict) -> Dict[str, str]:
         current_subtopic_task = subtopic.get("task")
         subtopic_assistant = GPTResearcher(

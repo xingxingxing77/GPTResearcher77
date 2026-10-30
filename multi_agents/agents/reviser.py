@@ -16,9 +16,15 @@ class ReviserAgent:
         self.stream_output = stream_output
         self.headers = headers or {}
 
+    """
+    按审阅意见改写草稿：把当前 draft 与 review 一起交给 LLM，要求返回
+    {"draft": 新草稿, "revision_notes": 修订说明}。
+    调用方是 ReviserAgent.run（LangGraph 的 reviser 节点），下一站回到 reviewer 复审。
+    它不判断是否需要修订——那是 ReviewerAgent 的职责，这里只执行修订。
+    """
     async def revise_draft(self, draft_state: dict):
         """
-        审阅草稿
+        按审阅意见改写草稿，返回新草稿与修订说明。
         :param draft_state:
         :return:
         """

@@ -120,15 +120,21 @@ class ChiefEditorAgent:
         else:
             print_agent_output(message, "MASTER")
 
+    """
+    多智能体流程的总入口：每次调用都重建并编译 LangGraph 工作流，以 task 为初始状态、
+    task_id 为 thread_id 执行，返回最终图状态 dict（报告在 report 字段），不是报告字符串。
+    调用方是 multi_agents.main.run_research_task；后端 run_agent 再取 state["report"]。
+    注意它不做单任务去重或幂等。
+    """
     async def run_research_task(self, task_id=None):
         """
-        使用已初始化的研究团队运行研究任务。
+        编译并执行多智能体图，返回最终状态 dict（报告在 report 字段）。
 
         Args:
             task_id（可选）：要运行的任务 ID。
 
         Returns:
-            研究任务的结果。
+            Dict: 最终图状态，报告文本在 "report" 字段。
         """
         research_team = self.init_research_team()
         chain = research_team.compile()

@@ -31,9 +31,16 @@ class MCPResearchSkill:
         self.cfg = cfg
         self.researcher = researcher
 
+    """
+    MCP 研究的执行阶段：把选中的工具绑定到战略 LLM，发一次研究提示词，
+    执行模型在本轮请求的所有工具调用，再把每条工具结果格式化成搜索结果。
+    它只跑一轮工具调用，不做「调用→再推理→再调用」的循环；随后还会把
+    LLM 本次的文本分析作为一条 href=mcp://llm_analysis 的结果一起返回。
+    调用方是 MCPRetriever.search_async 的阶段 3。
+    """
     async def conduct_research_with_tools(self, query: str, selected_tools: List) -> List[Dict[str, str]]:
         """
-        使用绑定了工具的 LLM 执行智能研究。
+        执行一轮 MCP 工具调用，并把 LLM 分析一并作为结果返回。
         
         Args:
             query: 研究查询

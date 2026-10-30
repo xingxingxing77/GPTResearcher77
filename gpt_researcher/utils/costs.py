@@ -201,6 +201,14 @@ def _get_openai_pricing(model: str | None) -> tuple[float, float] | None:
     return None
 
 
+"""
+计算一次 LLM 调用的美元成本：优先使用提供商回报的真实 token 用量，
+只有拿不到 usage 时才用 tiktoken 对输入/输出文本估算。
+Anthropic 走单独的价格表，并按 inference_geo=us 对指定模型乘 1.1；
+其他提供商命中 OPENAI_MODEL_PRICING 时按百万 token 单价计费，未命中则回退默认单价。
+create_chat_completion 会在每次成功后调用它算出金额，再通过 cost_callback 记账；
+传入的 metadata 会直接决定账本数字。
+"""
 def calculate_llm_cost(
     llm_provider: str | None,
     model: str | None,

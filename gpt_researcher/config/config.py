@@ -150,9 +150,15 @@ class Config:
                 print(f"警告：校验 doc_path 时出错：{str(e)}。将使用默认 doc_path。")
                 self.doc_path = DEFAULT_CONFIG['DOC_PATH']
 
+    """
+    把 config_path 当作文件系统路径读取 JSON，并与 DEFAULT_CONFIG 逐键合并；
+    未传路径时读 CONFIG_PATH 环境变量，仍为空则直接用默认配置。
+    路径不存在（且不是 "default"）只打印警告并静默回退默认配置，不会报错。
+    注意它不是按 CONFIG_DIR 里的配置名查找——"default" 只是被当作不存在的路径跳过。
+    """
     @classmethod
     def load_config(cls, config_path: str | None) -> Dict[str, Any]:
-        """按名称加载配置。"""
+        """按文件路径读取并合并配置；缺失时告警并回退默认配置。"""
         config_path = config_path or os.environ.get("CONFIG_PATH")
         if not config_path:
             return DEFAULT_CONFIG

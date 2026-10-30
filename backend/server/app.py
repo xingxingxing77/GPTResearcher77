@@ -286,6 +286,12 @@ async def add_report_chat_message(research_id: str, request: Request):
     return {"success": True, "id": research_id}
 
 
+"""
+`/report/` 的落盘任务：调用 run_agent 生成报告文本，再同时写出 docx 与 pdf，
+普通报告还会返回来源 URL、成本、已访问 URL 与图片等元数据。
+它不是 GPTResearcher.write_report——后者只产出 markdown 文本，
+这里负责后端文件产物与 API 响应结构；后台模式下由 BackgroundTasks 调度。
+"""
 async def write_report(research_request: ResearchRequest, research_id: str = None):
     report_information = await run_agent(
         task=research_request.task,

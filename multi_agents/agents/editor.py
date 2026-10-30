@@ -49,9 +49,14 @@ class EditorAgent:
             "sections": plan.get("sections"),
         }
 
+    """
+    为每个章节并行跑一个完整的草稿子图（researcher→reviewer→reviser 循环），
+    最终只把每个子图的 draft 收集成 research_data 返回；审阅/修订的中间状态不向上传播。
+    它并发调用的是图而不是单次搜索，章节数就是并发数。
+    """
     async def run_parallel_research(self, research_state: Dict[str, any]) -> Dict[str, List[str]]:
         """
-        为每个章节并行执行研究任务。
+        为每个章节并行跑「研究→审阅→修订」子图，返回各章节草稿。
 
         :param research_state: 包含研究状态信息的字典
         :return: 包含研究结果的字典

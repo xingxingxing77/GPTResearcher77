@@ -9,6 +9,12 @@ class HumanAgent:
         self.stream_output = stream_output
         self.headers = headers or {}
 
+    """
+    人工审核节点：把当前章节计划发给用户，等待反馈并转成 human_feedback 状态。
+    Web 链路的取消息方式很特殊——它假定传入的 self.websocket 是 CustomLogsHandler，
+    于是通过 self.websocket.websocket.receive_text() 读原始连接；没有连接时退回控制台 input()。
+    返回的 human_feedback 决定工作流 accept/revise，plan_revision_count 随状态累积。
+    """
     async def review_plan(self, research_state: dict):
         print(f"人工反馈 WebSocket：{self.websocket}")
         print(f"人工反馈 stream_output：{self.stream_output}")

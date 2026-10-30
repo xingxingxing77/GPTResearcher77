@@ -100,9 +100,16 @@ class TavilySearch:
             # 若 HTTP 请求返回非成功状态码，这里会抛出 HTTPError
             response.raise_for_status()
 
+    """
+    执行一次 Tavily 搜索并返回下游统一格式 [{"href", "body"}]：
+    会先把 LLM 生成的 site:domain 运算符转成 include_domains，并把 query 截断到 400 字符。
+    返回项只有 href/body，不包含 raw_content——因此多数 Tavily 结果仍会进入抓取阶段。
+    任何异常（含零结果）都会被吞掉并返回 []，不会向上抛。
+    调用方是 get_search_results（默认检索器路径）。
+    """
     def search(self, max_results=10):
         """
-        搜索查询
+        执行 Tavily 搜索，规范化 site: 查询并返回 href/body 列表（异常时为空）。
         Returns:
 
         """

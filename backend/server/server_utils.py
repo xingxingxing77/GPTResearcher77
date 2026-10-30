@@ -54,8 +54,14 @@ class CustomLogsHandler:
                 }
             }, f, indent=2)
 
+    """
+    这是一个鸭子类型 WebSocket：下游代码只认 `.send_json()`，而它同时承担
+    「把事件落盘到 outputs 下的 JSON 日志」和「转发给真实前端 WebSocket」两件事。
+    type == "logs" 的事件追加到 events；其他类型（如 report/path/images）更新到 content。
+    它不是普通连接对象，人类反馈等需要收消息的路径不能直接拿它当 socket 用。
+    """
     async def send_json(self, data: Dict[str, Any]) -> None:
-        """保存日志数据并发送到 websocket"""
+        """把流式事件写入 JSON 日志文件，并在有真实连接时转发给前端。"""
         # 发送到 websocket 以实时展示
         if self.websocket:
             await self.websocket.send_json(data)
@@ -339,6 +345,12 @@ async def execute_multi_agents(manager) -> Any:
         return JSONResponse(status_code=400, content={"message": "当前没有活动的 WebSocket 连接"})
 
 
+"""
+单条 WebSocket 连接的主循环：解析 start / human_feedback / chat 三类命令，
+并保证同一连接同时只跑一个长任务——任务未结束时新请求会被直接拒绝。
+连接断开或循环异常时会取消仍在运行的任务；`ping` 在这里就地回 `pong`。
+它不是无状态转发器，前端看到的「已有任务正在运行」提示就来自这里。
+"""
 async def handle_websocket_communication(websocket, manager):
     running_task: asyncio.Task | None = None
 

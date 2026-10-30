@@ -212,6 +212,14 @@ async def generate_draft_section_titles(
     return []
 
 
+"""
+报告生成的实际执行者：根据 report_type / custom_prompt 选择提示词分支——
+subtopic_report 注入已有标题与已写内容，custom_prompt 走用户自定义提示词，
+其余走标准报告提示词；有预生成图片时再追加图片嵌入说明。
+随后调用 smart LLM 流式生成正文；首次调用异常时会去掉 system 角色再试一次，
+两次都失败则不抛异常、返回空字符串。
+调用方是 ReportGenerator.write_report，正常返回值就是报告 markdown 正文。
+"""
 async def generate_report(
     query: str,
     context,
@@ -232,7 +240,7 @@ async def generate_report(
     **kwargs
 ):
     """
-    生成最终报告
+    组装提示词并调用 LLM 生成报告正文（含子主题/自定义/图片分支）。
     Args:
         query:
         context:

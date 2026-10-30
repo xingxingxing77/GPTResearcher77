@@ -352,6 +352,13 @@ class GenericLLMProvider:
         return cls(llm, chat_log, verbose=verbose)
 
 
+    """
+    单次 LLM 调用的统一出口：非流式走 ainvoke，流式走 stream_response；
+    无论哪种方式都会在调用前后重置并采集 usage/response 元数据，
+    供 create_chat_completion 计算真实成本。
+    它返回纯文本 content（流式时是拼接后的全文），元数据留在实例属性上，
+    不是随返回值一起返回的结构体。
+    """
     async def get_chat_response(self, messages, stream, websocket=None, **kwargs):
         self._reset_last_response_metadata()
         if not stream:

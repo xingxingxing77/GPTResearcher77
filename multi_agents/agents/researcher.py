@@ -43,6 +43,12 @@ class ResearchAgent:
         return {"task": task, "initial_research": await self.research(query=query, verbose=task.get("verbose"),
                                                                       source=source, tone=self.tone, headers=self.headers)}
 
+    """
+    单个章节的深度研究节点：从 draft_state 取出 topic 和父查询，
+    新建一个 subtopic_report 类型的 GPTResearcher 跑完整研究 + 写作，
+    返回 {"draft": {subtopic: report}} 供后续 reviewer/reviser 子图消费。
+    它不是只做检索——这个节点内部已经调用 write_report 产出了该章节初稿。
+    """
     async def run_depth_research(self, draft_state: dict):
         task = draft_state.get("task")
         topic = draft_state.get("topic")

@@ -150,8 +150,15 @@ class ChatAgentWithMemory:
             }
 
 
+    """
+    聊天补全的工具调用层：把 quick_search 包成 LangChain 工具，先让 LLM 决定是否调用，
+    再执行工具、把结果回填对话并取最终回复。
+    容易忽略的一点是：工具调用成功后，它会按同一查询再执行一次 quick_search，
+    目的只是补齐返回给前端的 search_metadata——这次重复搜索也会真实消耗 Tavily 配额。
+    它不是多轮工具循环，只跑「一轮工具调用 + 一次最终补全」。
+    """
     async def process_chat_completion(self, messages: List[Dict[str, str]]):
-        """使用已配置的 LLM 提供商处理聊天补全，支持工具调用"""
+        """执行一轮工具调用并把结果回填给 LLM，同时补搜一次以生成前端元数据。"""
                 # 使用工具函数创建搜索工具
         search_tool = create_search_tool(self.quick_search)
         

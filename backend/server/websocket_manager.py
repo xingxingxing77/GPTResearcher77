@@ -98,8 +98,13 @@ class WebSocketManager:
             except Exception:
                 pass  # 若这里也失败，则无计可施
 
+    """
+    WebSocket "start" 命令的入口：把前端传来的参数转成 Tone 枚举，读取 CONFIG_PATH，
+    再交给 run_agent 跑完整研究；它本身不逐块推送，报告完成后整段返回。
+    真正的前端流式输出由 CustomLogsHandler/stream_output 在 run_agent 内部完成。
+    """
     async def start_streaming(self, task, report_type, report_source, source_urls, document_urls, tone, websocket, headers=None, query_domains=[], mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None):
-        """开始流式输出。"""
+        """转发研究请求给 run_agent，返回完整报告（流式输出由日志处理器完成）。"""
         tone = Tone[tone]
         # 在此加入自定义 JSON 配置文件的路径
         config_path = os.environ.get("CONFIG_PATH", "default")
@@ -113,8 +118,14 @@ class WebSocketManager:
         )
         return report
 
+"""
+WebSocket 与 `/report/` 两条主入口的总调度器：根据 report_type 选择多智能体、
+详细报告或基础报告三条链路，统一包一层 CustomLogsHandler 负责日志与前端流式输出，
+最后返回报告文本；普通报告在 return_researcher=True 时还会附带底层 researcher 实例。
+注意它不是只跑 GPTResearcher：multi_agents 分支取的是图执行结果里的 report 字符串。
+"""
 async def run_agent(task, report_type, report_source, source_urls, document_urls, tone: Tone, websocket, stream_output=stream_output, headers=None, query_domains=[], config_path="", return_researcher=False, mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None):
-    """运行智能体。"""    
+    """按 report_type 调度三条报告链路，返回报告文本（普通报告可附带 researcher 实例）。"""
     # 为本次研究任务创建日志处理器
     logs_handler = CustomLogsHandler(websocket, task)
 

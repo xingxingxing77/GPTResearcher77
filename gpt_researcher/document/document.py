@@ -21,6 +21,13 @@ class DocumentLoader:
     def __init__(self, path: Union[str, List[str]]):
         self.path = path
 
+    """
+    本地文档入口：接受单个目录路径，或文件路径列表；目录会递归遍历，
+    逐个文件按扩展名选 loader，最终返回 [{"raw_content", "url"}] 列表。
+    url 字段只放文件 basename（不是完整路径），后续引用与来源展示依赖这一点。
+    一个可解析文件都没有时直接抛 ValueError，而不是返回空列表。
+    调用方是 Local / Hybrid / Azure 三种 report_source 的研究流程。
+    """
     async def load(self) -> list:
         tasks = []
         if isinstance(self.path, list):
