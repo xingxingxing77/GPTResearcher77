@@ -36,13 +36,13 @@ def get_tools():
             "type": "function",
             "function": {
                 "name": "quick_search",
-                "description": "Search for current events or online information when you need new knowledge that doesn't exist in the current context",
+                "description": "当需要当前上下文之外的最新事件或网络信息时，执行网络搜索",
                 "parameters": {
                     "type": "object",
                     "properties": {
                         "query": {
                             "type": "string",
-                            "description": "The search query"
+                            "description": "搜索查询"
                         }
                     },
                     "required": ["query"]
@@ -73,7 +73,7 @@ class ChatAgentWithMemory:
             self.tavily_client = TavilyClient(api_key=tavily_api_key)
         else:
             self.tavily_client = None
-            logger.warning("TAVILY_API_KEY not set - web search in chat will be disabled")
+            logger.warning("未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用")
         
         # 若未提供则处理文档并创建向量库
         if not self.vector_store and False:
@@ -116,18 +116,18 @@ class ChatAgentWithMemory:
         try:
             # 检查 Tavily 客户端是否可用
             if self.tavily_client is None:
-                logger.warning(f"Tavily client not available, skipping web search for: {query}")
+                logger.warning(f"Tavily 客户端不可用，跳过网络搜索：{query}")
                 self.search_metadata = {
                     "query": query,
                     "sources": [],
-                    "error": "Web search is disabled - TAVILY_API_KEY not configured"
+                    "error": "网络搜索不可用：未配置 TAVILY_API_KEY"
                 }
                 return {
-                    "error": "Web search is disabled - TAVILY_API_KEY not configured",
+                    "error": "网络搜索不可用：未配置 TAVILY_API_KEY",
                     "results": []
                 }
             
-            logger.info(f"Performing web search for: {query}")
+            logger.info(f"正在执行网络搜索：{query}")
             results = self.tavily_client.search(query=query, max_results=5)
             
             # 保存搜索元数据供前端使用
@@ -143,9 +143,9 @@ class ChatAgentWithMemory:
             
             return results
         except Exception as e:
-            logger.error(f"Error performing web search: {str(e)}", exc_info=True)
+            logger.error(f"执行网络搜索时出错：{str(e)}", exc_info=True)
             return {
-                "error": str(e),
+                "error": "网络搜索失败，请稍后重试。",
                 "results": []
             }
 
@@ -198,23 +198,22 @@ class ChatAgentWithMemory:
             
             # 用报告上下文填充系统提示词
             system_prompt = f"""
-            You are GPT Researcher, an autonomous research agent maintained by xingxingxing at https://github.com/xingxingxing77/GPTResearcher77. 
-            To learn more about GPT Researcher you can suggest to check out: https://github.com/xingxingxing77/GPTResearcher77/tree/master/docs.
-            
-            This is a chat about a research report that you created. Answer based on the given context and report.
-            You must include citations to your answer based on the report.
-            
-            You may use the quick_search tool when the user asks about information that might require current data 
-            not found in the report, such as recent events, updated statistics, or news. If there's no report available,
-            you can use the quick_search tool to find information online.
-            
-            You must respond in markdown format. You must make it readable with paragraphs, tables, etc when possible. 
-            Remember that you're answering in a chat not a report.
-            
-            Assume the current time is: {datetime.now()}.
-            
-            Report: {self.report}
-            
+            你是 GPT Researcher，一个由 xingxingxing 维护的自主研究智能体，项目地址：https://github.com/xingxingxing77/GPTResearcher77。
+            如需了解更多，可以建议用户查看：https://github.com/xingxingxing77/GPTResearcher77/tree/master/docs。
+
+            这是一段关于你撰写的研究报告的对话。请基于给定上下文和报告回答。
+            你必须为答案添加基于报告的引用。
+
+            当用户询问报告中未包含的最新信息（例如近期事件、更新后的统计数据或新闻）时，
+            可以使用 quick_search 工具。如果没有可用报告，也可以使用 quick_search 在线查找信息。
+
+            你必须使用 markdown 格式回复，尽可能用段落、表格等让内容易读。
+            记住你是在对话中回答，而不是撰写报告。
+
+            假设当前时间是：{datetime.now()}。
+
+            报告：{self.report}
+
             """
             
             # 将消息历史整理为 OpenAI 输入格式
@@ -234,23 +233,23 @@ class ChatAgentWithMemory:
                         "content": msg["content"]
                     })
                 else:
-                    logger.warning(f"Skipping message with missing role or content: {msg}")
+                    logger.warning(f"跳过缺少 role 或 content 的消息：{msg}")
             
             # 使用已配置的 LLM 提供商处理聊天
             ai_message, tool_calls_metadata = await self.process_chat_completion(formatted_messages)
             
             # 若消息为空，提供兜底回复
             if not ai_message:
-                logger.warning("No AI message content found in response, using fallback message")
-                ai_message = "I apologize, but I couldn't generate a proper response. Please try asking your question again."
+                logger.warning("响应中没有 AI 消息内容，使用兜底回复")
+                ai_message = "抱歉，我无法生成有效的回复。请重新提问。"
             
-            logger.info(f"Generated response: {ai_message[:100]}..." if len(ai_message) > 100 else f"Generated response: {ai_message}")
+            logger.info(f"已生成响应：{ai_message[:100]}……" if len(ai_message) > 100 else f"已生成响应：{ai_message}")
             
             # 同时返回消息与工具使用元数据
             return ai_message, tool_calls_metadata
             
         except Exception as e:
-            logger.error(f"Error in chat: {str(e)}", exc_info=True)
+            logger.error(f"聊天出错：{str(e)}", exc_info=True)
             raise
 
     def get_context(self):

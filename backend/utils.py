@@ -222,15 +222,15 @@ async def write_md_to_pdf(text: str, filename: str = "") -> str:
             )
         print(f"报告已写入 {file_path}")
     except Exception as e:
-        print(f"Primary PDF renderer failed: {e}")
+        print(f"主 PDF 渲染器失败：{e}")
         try:
             if _write_pdf_with_pymupdf(text, file_path):
-                print(f"PDF written with PyMuPDF fallback: {file_path}")
+                print(f"已使用 PyMuPDF 兜底写入 PDF：{file_path}")
             else:
-                print("PyMuPDF fallback produced an empty PDF")
+                print("PyMuPDF 兜底生成的是空 PDF")
                 return ""
         except Exception as fallback_error:
-            print(f"PyMuPDF PDF fallback failed: {fallback_error}")
+            print(f"PyMuPDF PDF 兜底失败：{fallback_error}")
             return ""
 
     encoded_file_path = urllib.parse.quote(file_path)

@@ -55,37 +55,37 @@ class Tone(Enum):
     定义生成研究报告时可选用的语气，以匹配期望的风格与读者。
 
     每个语气值都包含其所代表写作风格的描述（该描述会作为提示词传给 LLM，
-    因此保持英文原文）。
+    使用中文表述）。
     """
-    Objective = "Objective (impartial and unbiased presentation of facts and findings)"
-    Formal = "Formal (adheres to academic standards with sophisticated language and structure)"
+    Objective = "客观分析（公正、无偏见地陈述事实与发现）"
+    Formal = "学术风格（符合学术规范，使用严谨语言和结构）"
     Analytical = (
-        "Analytical (critical evaluation and detailed examination of data and theories)"
+        "分析型（批判性评估，深入检查数据与理论）"
     )
     Persuasive = (
-        "Persuasive (convincing the audience of a particular viewpoint or argument)"
+        "说服（使读者接受特定观点或论证）"
     )
     Informative = (
-        "Informative (providing clear and comprehensive information on a topic)"
+        "信息性（清晰、全面地提供主题信息）"
     )
-    Explanatory = "Explanatory (clarifying complex concepts and processes)"
+    Explanatory = "解释性（阐明复杂概念与过程）"
     Descriptive = (
-        "Descriptive (detailed depiction of phenomena, experiments, or case studies)"
+        "描述性（详细描绘现象、实验或案例）"
     )
-    Critical = "Critical (judging the validity and relevance of the research and its conclusions)"
-    Comparative = "Comparative (juxtaposing different theories, data, or methods to highlight differences and similarities)"
-    Speculative = "Speculative (exploring hypotheses and potential implications or future research directions)"
-    Reflective = "Reflective (considering the research process and personal insights or experiences)"
+    Critical = "批判性（判断研究及其结论的有效性与相关性）"
+    Comparative = "比较（并列不同理论、数据或方法，突出异同）"
+    Speculative = "推测（探索假设、潜在影响或未来研究方向）"
+    Reflective = "反思（审视研究过程与个人见解或经历）"
     Narrative = (
-        "Narrative (telling a story to illustrate research findings or methodologies)"
+        "叙事（通过讲故事说明研究发现或方法）"
     )
-    Humorous = "Humorous (light-hearted and engaging, usually to make the content more relatable)"
-    Optimistic = "Optimistic (highlighting positive findings and potential benefits)"
+    Humorous = "幽默（轻松有趣，让内容更易产生共鸣）"
+    Optimistic = "乐观（强调积极发现与潜在收益）"
     Pessimistic = (
-        "Pessimistic (focusing on limitations, challenges, or negative outcomes)"
+        "悲观（聚焦局限、挑战或负面结果）"
     )
-    Simple = "Simple (written for young readers, using basic vocabulary and clear explanations)"
-    Casual = "Casual (conversational and relaxed style for easy, everyday reading)"
+    Simple = "通俗易懂（面向年轻读者，使用基础词汇和清晰解释）"
+    Casual = "轻松随意（口语化、轻松，适合日常阅读）"
 
 
 class PromptFamily(Enum):

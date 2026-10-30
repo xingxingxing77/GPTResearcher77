@@ -35,6 +35,7 @@ from gpt_researcher.utils.enum import Tone
 from chat.chat import ChatAgentWithMemory
 
 from server.report_store import ReportStore
+from server.error_messages import friendly_error
 
 # MongoDB 服务已移除——不再需要数据库持久化
 
@@ -78,20 +79,20 @@ async def lifespan(app: FastAPI):
     frontend_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "frontend")
     if os.path.exists(frontend_path):
         app.mount("/site", StaticFiles(directory=frontend_path), name="frontend")
-        logger.debug(f"Frontend mounted from: {frontend_path}")
+        logger.debug(f"前端已挂载：{frontend_path}")
         
         # 同时直接挂载 static 目录，供以 /static/ 引用的资源使用
         static_path = os.path.join(frontend_path, "static")
         if os.path.exists(static_path):
             app.mount("/static", StaticFiles(directory=static_path), name="static")
-            logger.debug(f"Static assets mounted from: {static_path}")
+            logger.debug(f"静态资源已挂载：{static_path}")
     else:
-        logger.warning(f"Frontend directory not found: {frontend_path}")
+        logger.warning(f"未找到前端目录：{frontend_path}")
     
-    logger.info("GPT Researcher API ready - local mode (no database persistence)")
+    logger.info("GPT Researcher API 已就绪——本地模式（无数据库持久化）")
     yield
     # 关闭
-    logger.info("Research API shutting down")
+    logger.info("研究 API 正在关闭")
 
 # 应用初始化
 app = FastAPI(lifespan=lifespan)
@@ -150,7 +151,7 @@ async def serve_frontend():
     index_path = os.path.join(frontend_dir, "index.html")
     
     if not os.path.exists(index_path):
-        raise HTTPException(status_code=404, detail="Frontend index.html not found")
+        raise HTTPException(status_code=404, detail="前端 index.html 不存在")
     
     with open(index_path, "r", encoding="utf-8") as f:
         content = f.read()
@@ -174,7 +175,7 @@ async def agent_discovery(request: Request):
 async def read_report(request: Request, research_id: str):
     docx_path = os.path.join('outputs', f"{research_id}.docx")
     if not os.path.exists(docx_path):
-        return {"message": "Report not found."}
+        return {"message": "报告不存在。"}
     return FileResponse(docx_path)
 
 
@@ -190,7 +191,7 @@ async def get_all_reports(report_ids: str = None):
 async def get_report_by_id(research_id: str):
     report = await report_store.get_report(research_id)
     if report is None:
-        raise HTTPException(status_code=404, detail="Report not found")
+        raise HTTPException(status_code=404, detail="报告不存在")
     return {"report": report}
 
 
@@ -221,15 +222,15 @@ async def create_or_update_report(request: Request):
         await report_store.upsert_report(research_id, report)
         return {"success": True, "id": research_id}
     except Exception as e:
-        logger.error(f"Error processing report creation: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error(f"处理报告创建时出错：{e}")
+        raise HTTPException(status_code=500, detail=friendly_error(e))
 
 
 @app.put("/api/reports/{research_id}")
 async def update_report(research_id: str, request: Request):
     existing = await report_store.get_report(research_id)
     if existing is None:
-        raise HTTPException(status_code=404, detail="Report not found")
+        raise HTTPException(status_code=404, detail="报告不存在")
 
     data = await request.json()
     now_ms = int(time.time() * 1000)
@@ -249,7 +250,7 @@ async def update_report(research_id: str, request: Request):
 async def delete_report(research_id: str):
     existed = await report_store.delete_report(research_id)
     if not existed:
-        raise HTTPException(status_code=404, detail="Report not found")
+        raise HTTPException(status_code=404, detail="报告不存在")
     return {"success": True}
 
 
@@ -257,7 +258,7 @@ async def delete_report(research_id: str):
 async def get_report_chat(research_id: str):
     report = await report_store.get_report(research_id)
     if report is None:
-        raise HTTPException(status_code=404, detail="Report not found")
+        raise HTTPException(status_code=404, detail="报告不存在")
     return {"chatMessages": report.get("chatMessages") or []}
 
 
@@ -265,7 +266,7 @@ async def get_report_chat(research_id: str):
 async def add_report_chat_message(research_id: str, request: Request):
     report = await report_store.get_report(research_id)
     if report is None:
-        raise HTTPException(status_code=404, detail="Report not found")
+        raise HTTPException(status_code=404, detail="报告不存在")
 
     message = await request.json()
     chat_messages = report.get("chatMessages") or []
@@ -329,7 +330,7 @@ async def generate_report(research_request: ResearchRequest, background_tasks: B
 
     if research_request.generate_in_background:
         background_tasks.add_task(write_report, research_request=research_request, research_id=research_id)
-        return {"message": "Your report is being generated in the background. Please check back later.",
+        return {"message": "报告正在后台生成，请稍后查看。",
                 "research_id": research_id}
     else:
         response = await write_report(research_request, research_id)
@@ -341,7 +342,7 @@ async def list_files():
     if not os.path.exists(DOC_PATH):
         os.makedirs(DOC_PATH, exist_ok=True)
     files = os.listdir(DOC_PATH)
-    logger.info("Files in %s: %s", DOC_PATH, files)
+    logger.info("目录 %s 中的文件：%s", DOC_PATH, files)
     return {"files": files}
 
 
@@ -367,11 +368,11 @@ async def websocket_endpoint(websocket: WebSocket):
         await handle_websocket_communication(websocket, manager)
     except WebSocketDisconnect as e:
         # 断开连接，并更详细地记录 WebSocket 断开原因
-        logger.info(f"WebSocket disconnected with code {e.code} and reason: '{e.reason}'")
+        logger.info(f"WebSocket 已断开，代码 {e.code}，原因：“{e.reason}”")
         await manager.disconnect(websocket)
     except Exception as e:
         # 更通用的异常处理
-        logger.error(f"Unexpected WebSocket error: {str(e)}")
+        logger.error(f"WebSocket 发生未预期错误：{str(e)}")
         await manager.disconnect(websocket)
 
 @app.post("/api/chat")
@@ -385,7 +386,7 @@ async def chat(chat_request: ChatRequest):
         包含助手回复与工具调用元数据的 JSON 响应
     """
     try:
-        logger.info(f"Received chat request with {len(chat_request.messages)} messages")
+        logger.info(f"收到聊天请求，共 {len(chat_request.messages)} 条消息")
 
         # 基于报告创建聊天智能体
         chat_agent = ChatAgentWithMemory(
@@ -396,11 +397,11 @@ async def chat(chat_request: ChatRequest):
 
         # 处理聊天并获取带元数据的响应
         response_content, tool_calls_metadata = await chat_agent.chat(chat_request.messages, None)
-        logger.info(f"response_content: {response_content}")
-        logger.info(f"Got chat response of length: {len(response_content) if response_content else 0}")
+        logger.info(f"响应内容：{response_content}")
+        logger.info(f"已获得聊天响应，长度：{len(response_content) if response_content else 0}")
         
         if tool_calls_metadata:
-            logger.info(f"Tool calls used: {json.dumps(tool_calls_metadata)}")
+            logger.info(f"使用的工具调用：{json.dumps(tool_calls_metadata)}")
 
         # 将响应格式化为带 role、content、timestamp 与 metadata 的 ChatMessage 对象
         response_message = {
@@ -412,8 +413,8 @@ async def chat(chat_request: ChatRequest):
             } if tool_calls_metadata else None
         }
 
-        logger.info(f"Returning formatted response: {json.dumps(response_message)[:100]}...")
+        logger.info(f"返回格式化响应：{json.dumps(response_message)[:100]}……")
         return {"response": response_message}
     except Exception as e:
-        logger.error(f"Error processing chat request: {str(e)}", exc_info=True)
-        return {"error": str(e)}
+        logger.error(f"处理聊天请求时出错：{str(e)}", exc_info=True)
+        return {"error": friendly_error(e)}

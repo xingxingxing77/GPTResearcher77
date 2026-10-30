@@ -55,7 +55,7 @@ const AccessReport: React.FC<AccessReportProps> = ({ accessData, chatBoxSettings
   return (
     <div className="container rounded-lg border border-solid border-gray-700/30 bg-black/30 backdrop-blur-md shadow-lg p-5 my-5">
       <div className="flex flex-col items-center">
-        <h3 className="text-lg font-bold mb-4 text-white">Access Your Research Report</h3>
+        <h3 className="text-lg font-bold mb-4 text-white">查看你的研究报告</h3>
         
         <div className="flex flex-wrap justify-center gap-3">
           {accessData.pdf && (

@@ -117,7 +117,7 @@ const ResearchSidebar: React.FC<ResearchSidebarProps> = ({
                 transition={{ duration: 0.2 }}
                 className="absolute left-4 sm:left-6 mx-auto top-1.5 sm:top-3.5 w-8 sm:w-10 h-8 sm:h-10 flex items-center justify-center rounded-full shadow-sm z-10 overflow-hidden cursor-pointer group"
                 onClick={toggleSidebar}
-                aria-label="Open sidebar"
+                aria-label="打开侧栏"
               >
                 {/* Subtle glowing background */}
                 <div className="absolute inset-0 bg-gradient-to-br from-teal-500/15 via-cyan-400/12 to-blue-500/10 group-hover:from-teal-500/25 group-hover:via-cyan-400/20 group-hover:to-blue-500/15 transition-all duration-300 group-hover:shadow-[0_0_15px_rgba(20,184,166,0.3)]"></div>
@@ -142,11 +142,11 @@ const ResearchSidebar: React.FC<ResearchSidebarProps> = ({
                 variants={fadeInVariants}
               >
                 <div className="flex justify-between items-center mb-5 sm:mb-6">
-                  <h2 className="text-lg sm:text-xl font-semibold bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">Research History</h2>
+                  <h2 className="text-lg sm:text-xl font-semibold bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">研究记录</h2>
                   <button
                     onClick={toggleSidebar}
                     className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center bg-gray-800/60 text-white rounded-full shadow-lg hover:bg-gray-800 transition-all duration-300 group"
-                    aria-label="Close sidebar"
+                    aria-label="关闭侧栏"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -187,8 +187,8 @@ const ResearchSidebar: React.FC<ResearchSidebarProps> = ({
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                         </svg>
                       </div>
-                      <h3 className="text-lg font-medium text-gray-300 mb-2">No research history yet</h3>
-                      <p className="text-sm text-gray-400">Start your first research journey to build your knowledge library</p>
+                      <h3 className="text-lg font-medium text-gray-300 mb-2">还没有研究记录</h3>
+                      <p className="text-sm text-gray-400">开始你的第一次研究，构建你的知识库</p>
                     </div>
                   ) : (
                     <ul className="space-y-2 sm:space-y-3">
@@ -231,7 +231,7 @@ const ResearchSidebar: React.FC<ResearchSidebarProps> = ({
                               onDeleteResearch(item.id);
                             }}
                             className="absolute top-2 right-2 p-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity text-gray-400 hover:text-white hover:bg-gray-700"
-                            aria-label="Delete research"
+                            aria-label="删除研究记录"
                           >
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />

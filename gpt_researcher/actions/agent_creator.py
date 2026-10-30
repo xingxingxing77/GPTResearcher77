@@ -100,9 +100,8 @@ async def handle_json_error(response: str | None):
             )
 
     logger.info("LLM 响应中未找到有效 JSON，回退到默认智能体。")
-    return "Default Agent", (
-        "You are an AI critical thinker research assistant. Your sole purpose is to write well written, "
-        "critically acclaimed, objective and structured reports on given text."
+    return "默认智能体", (
+        "你是一名具有批判性思维的 AI 研究助理。你的唯一目标是根据给定文本撰写结构良好、客观、具有批判性且广受认可的报告。"
     )
 
 

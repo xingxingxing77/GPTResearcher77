@@ -10,7 +10,7 @@ const inter = Lexend({ subsets: ["latin"] });
 
 let title = "GPT Researcher";
 let description =
-  "LLM based autonomous agent that conducts local and web research on any topic and generates a comprehensive report with citations.";
+  "基于大模型的自主研究智能体：针对任意主题开展本地与网络研究，并生成带引用的完整报告。";
 let url = "https://github.com/xingxingxing77/GPTResearcher77";
 let ogimage = "/favicon.ico";
 let sitename = "GPT Researcher";
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     description,
     url: url,
     siteName: sitename,
-    locale: "en_US",
+    locale: "zh_CN",
     type: "website",
   },
   twitter: {

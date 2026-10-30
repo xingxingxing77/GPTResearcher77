@@ -40,3 +40,32 @@ def test_human_feedback_route_can_disable_limit():
         "human_feedback": "keep revising",
         "plan_revision_count": 99,
     }, max_plan_revisions=None) == "revise"
+
+
+def test_is_no_feedback_accepts_common_tokens():
+    for text in [
+        "no",
+        "No.",
+        "none",
+        "无",
+        "无。",
+        "没有",
+        "无反馈",
+        "没有反馈",
+        "不需要",
+        "不用",
+        "否",
+        "无需",
+    ]:
+        assert plan_review.is_no_feedback(text), text
+
+
+def test_is_no_feedback_rejects_substantive_feedback():
+    for text in [
+        "not sure",
+        "没有问题，但请增加一节",
+        "add a section",
+        "",
+        None,
+    ]:
+        assert not plan_review.is_no_feedback(text), text

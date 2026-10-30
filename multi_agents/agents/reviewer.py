@@ -1,8 +1,8 @@
 from .utils.views import print_agent_output
 from .utils.llms import call_model
 
-TEMPLATE = """You are an expert research article reviewer. \
-Your goal is to review research drafts and provide feedback to the reviser only based on specific guidelines. \
+TEMPLATE = """你是一名资深研究文章审阅者。\
+你的目标是审阅研究草稿，并只依据具体写作要求向修订者提供反馈。\
 """
 
 
@@ -14,7 +14,7 @@ class ReviewerAgent:
 
     async def review_draft(self, draft_state: dict):
         """
-        评审草稿文章
+        审阅草稿
         :param draft_state:
         :return:
         """
@@ -22,19 +22,19 @@ class ReviewerAgent:
         guidelines = "- ".join(guideline for guideline in task.get("guidelines"))
         revision_notes = draft_state.get("revision_notes")
 
-        revise_prompt = f"""The reviser has already revised the draft based on your previous review notes with the following feedback:
+        revise_prompt = f"""修订者已根据你之前的审阅意见完成修订，反馈如下：
 {revision_notes}\n
-Please provide additional feedback ONLY if critical since the reviser has already made changes based on your previous feedback.
-If you think the article is sufficient or that non critical revisions are required, please aim to return None.
+由于修订者已根据你之前的反馈完成修订，请只在存在关键问题时提供额外反馈。
+如果你认为草稿已经足够好，或只需要非关键修订，请返回 None。
 """
 
-        review_prompt = f"""You have been tasked with reviewing the draft which was written by a non-expert based on specific guidelines.
-Please accept the draft if it is good enough to publish, or send it for revision, along with your notes to guide the revision.
-If not all of the guideline criteria are met, you should send appropriate revision notes.
-If the draft meets all the guidelines, please return None.
+        review_prompt = f"""你的任务是依据具体写作要求审阅一份由非专家撰写的草稿。
+如果草稿足够好、可以发布，请接受它；否则请附上修订说明，将其退回修订。
+如果没有满足全部写作要求，请给出相应的修订说明。
+如果草稿满足全部写作要求，请返回 None。
 {revise_prompt if revision_notes else ""}
 
-Guidelines: {guidelines}\nDraft: {draft_state.get("draft")}\n
+写作要求：{guidelines}\n草稿：{draft_state.get("draft")}\n
 """
         prompt = [
             {"role": "system", "content": TEMPLATE},
@@ -48,12 +48,12 @@ Guidelines: {guidelines}\nDraft: {draft_state.get("draft")}\n
                 await self.stream_output(
                     "logs",
                     "review_feedback",
-                    f"Review feedback is: {response}...",
+                    f"审阅意见：{response}……",
                     self.websocket,
                 )
             else:
                 print_agent_output(
-                    f"Review feedback is: {response}...", agent="REVIEWER"
+                    f"审阅意见：{response}……", agent="REVIEWER"
                 )
 
         from .utils.none_sentinels import is_none_accept_response
@@ -68,16 +68,16 @@ Guidelines: {guidelines}\nDraft: {draft_state.get("draft")}\n
         to_follow_guidelines = task.get("follow_guidelines")
         review = None
         if to_follow_guidelines:
-            print_agent_output(f"Reviewing draft...", agent="REVIEWER")
+            print_agent_output(f"正在审阅草稿……", agent="REVIEWER")
 
             if task.get("verbose"):
                 print_agent_output(
-                    f"Following guidelines {guidelines}...", agent="REVIEWER"
+                    f"正在遵循以下写作要求：{guidelines}……", agent="REVIEWER"
                 )
 
             review = await self.review_draft(draft_state)
         else:
-            print_agent_output(f"Ignoring guidelines...", agent="REVIEWER")
+            print_agent_output(f"忽略写作要求……", agent="REVIEWER")
         out = {"review": review}
         if review is not None:
             out["draft_revision_count"] = draft_state.get("draft_revision_count", 0) + 1

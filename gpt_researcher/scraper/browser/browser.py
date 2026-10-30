@@ -88,7 +88,7 @@ class BrowserScraper:
             print(f"导入 Selenium 失败：{str(e)}")
             print("请安装 Selenium 及其依赖后再使用 BrowserScraper。")
             print("可使用 pip 安装 Selenium：")
-            print("    pip install selenium")
+            print("    请安装 selenium：pip install selenium")
             print("如果使用虚拟环境，请确认已激活。")
             raise ImportError(
                 "需要 Selenium 但尚未安装。安装说明见上方错误信息。") from e

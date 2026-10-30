@@ -65,7 +65,7 @@ class MCPStreamer:
 
     async def stream_stage_start(self, stage: str, description: str):
         """流式输出某个研究阶段的开始。"""
-        await self.stream_log(f"🔧 {stage}: {description}")
+        await self.stream_log(f"🔧 {stage}：{description}")
 
     async def stream_stage_complete(self, stage: str, result_count: int = None):
         """流式输出某个研究阶段的完成。"""
@@ -76,7 +76,7 @@ class MCPStreamer:
 
     async def stream_tool_selection(self, selected_count: int, total_count: int):
         """流式输出工具选择信息。"""
-        await self.stream_log(f"🧠 正使用 LLM 从 {total_count} 个可用工具中挑选 {selected_count} 个最相关的工具")
+        await self.stream_log(f"🧠 正在使用大模型从 {total_count} 个可用工具中挑选 {selected_count} 个最相关的工具")
 
     async def stream_tool_execution(self, tool_name: str, step: int, total: int):
         """流式输出工具执行进度。"""

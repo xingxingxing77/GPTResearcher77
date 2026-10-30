@@ -56,7 +56,7 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
         skipNextSettingsSaveRef.current = true;
       } catch (error) {
         console.error('Error parsing saved settings:', error);
-        toast.error('本地研究设置已损坏，已改用默认设置；历史记录未受影响。');
+        toast.error('本地研究设置已损坏，已改用默认设置；研究记录未受影响。');
       }
     }
     settingsLoadedRef.current = true;
@@ -176,7 +176,7 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
           // Only show error toast if we haven't shown a toast yet in this component instance
           if (!toastShownRef.current) {
             console.log('Showing backend error toast');
-            toast.error("Server connection error. Using local data if available.", {
+            toast.error("服务器连接失败；如有本地数据将使用本地数据。", {
               id: `server-error-${id}`, // Unique ID per research
             });
             toastShownRef.current = true;
@@ -207,7 +207,7 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
         // Only show error toast if we haven't shown a toast yet in this component instance
         if (!toastShownRef.current) {
           console.log('Showing fetch error toast');
-          toast.error("Failed to connect to server. Using local data if available.", {
+          toast.error("无法连接服务器；如有本地数据将使用本地数据。", {
             id: `fetch-error-${id}`, // Unique ID per research
           });
           toastShownRef.current = true;
@@ -382,7 +382,7 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
       
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.error) {
-        throw new Error(data.error || `Failed to get chat response: ${response.status}`);
+        throw new Error(data.error || `追问请求失败：${response.status}`);
       }
       
       if (data.response) {
@@ -412,18 +412,18 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
         // Show error message
         const errorChatData: ChatData = { 
           type: 'chat', 
-          content: 'Sorry, something went wrong. Please try again.' 
+          content: '抱歉，出了点问题，请重试。'
         };
         setOrderedData(prevOrder => [...prevOrder, errorChatData]);
       }
     } catch (error) {
       console.error('Error during chat:', error);
-      toast.error(error instanceof Error ? error.message : '追问失败，请重试');
+      toast.error('追问失败，请稍后重试。');
       
       // Add error message
       const errorChatData: ChatData = { 
         type: 'chat', 
-        content: 'Sorry, there was an error processing your request. Please try again.' 
+        content: '抱歉，处理你的请求时出错，请重试。'
       };
       setServerChatMessages(prev => [...prev, {
         role: 'assistant',
@@ -444,12 +444,12 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
     const url = window.location.href;
     navigator.clipboard.writeText(url)
       .then(() => {
-        toast.success("URL copied to clipboard!", {
+        toast.success("URL 已复制到剪贴板！", {
           id: `copy-success-${id}`, // Unique ID per research
         });
       })
       .catch(() => {
-        toast.error("Failed to copy URL", {
+        toast.error("复制 URL 失败", {
           id: `copy-error-${id}`, // Unique ID per research
         });
       });
@@ -558,7 +558,7 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
     return (
       <DesktopShell {...shellCommon} variant="report">
         <div className="wd-empty">
-          找不到这份报告。它可能已被删除，或仍只保存在另一台设备的本地历史中。
+          找不到这份报告。它可能已被删除，或仍只保存在另一台设备的本地研究记录中。
         </div>
       </DesktopShell>
     );

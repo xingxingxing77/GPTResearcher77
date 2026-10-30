@@ -43,7 +43,7 @@ export default function Home() {
         skipNextSettingsSaveRef.current = true;
       } catch (error) {
         console.error('Error parsing saved settings:', error);
-        toast.error('本地研究设置已损坏，已改用默认设置；历史记录未受影响。');
+        toast.error('本地研究设置已损坏，已改用默认设置；研究记录未受影响。');
       }
     }
     settingsLoadedRef.current = true;
@@ -201,7 +201,7 @@ export default function Home() {
       
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.error) {
-        throw new Error(data.error || `Failed to get chat response: ${response.status}`);
+        throw new Error(data.error || `追问请求失败：${response.status}`);
       }
       
       if (data.response) {
@@ -211,7 +211,7 @@ export default function Home() {
           // Show error message in results
           setOrderedData(prevOrder => [...prevOrder, { 
             type: 'chat', 
-            content: 'I apologize, but I couldn\'t generate a proper response. Please try asking your question again.' 
+            content: '抱歉，我无法生成有效的回复。请重新提问。'
           }]);
         } else {
           // Add AI response to chat history asynchronously
@@ -241,7 +241,7 @@ export default function Home() {
         // Show error message
         setOrderedData(prevOrder => [...prevOrder, { 
           type: 'chat', 
-          content: 'Sorry, something went wrong. Please try again.' 
+          content: '抱歉，出了点问题，请重试。'
         }]);
       }
     } catch (error) {
@@ -250,12 +250,12 @@ export default function Home() {
         return;
       }
       console.error('Error during chat:', error);
-      toast.error(error instanceof Error ? error.message : '追问失败，请重试');
+      toast.error('追问失败，请稍后重试。');
       
       // Add error message to display
       setOrderedData(prevOrder => [...prevOrder, { 
         type: 'chat', 
-        content: 'Sorry, there was an error processing your request. Please try again.' 
+        content: '抱歉，处理你的请求时出错，请重试。'
       }]);
     } finally {
       chatAbortRef.current = null;
@@ -310,7 +310,7 @@ export default function Home() {
           }
         } catch (error) {
           startingRef.current = false;
-          toast.error(`无法读取文档库：${error instanceof Error ? error.message : '未知错误'}`);
+          toast.error('无法读取文档库，请稍后重试。');
           return;
         }
       }
@@ -391,7 +391,7 @@ export default function Home() {
         }
       } catch (error) {
         console.error('Error in LangGraph research:', error);
-        toast.error(error instanceof Error ? error.message : 'LangGraph 研究失败');
+        toast.error('LangGraph 研究失败，请稍后重试。');
       } finally {
         setLoading(false);
         startingRef.current = false;
@@ -462,10 +462,10 @@ export default function Home() {
     const url = `${window.location.origin}/research/${currentResearchId}`;
     navigator.clipboard.writeText(url)
       .then(() => {
-        toast.success("URL copied to clipboard!");
+        toast.success("URL 已复制到剪贴板！");
       })
       .catch(() => {
-        toast.error("Failed to copy URL");
+        toast.error("复制 URL 失败");
       });
   };
 
@@ -479,7 +479,7 @@ export default function Home() {
       }
     } catch (error) {
       console.error('Error selecting research:', error);
-      toast.error('Could not load the selected research');
+      toast.error('无法加载所选研究');
     }
   };
 

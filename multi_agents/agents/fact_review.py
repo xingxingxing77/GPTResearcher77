@@ -15,9 +15,9 @@ def route_fact_check(state, max_fact_check_revisions=DEFAULT_MAX_FACT_CHECK_REVI
     count = state.get("fact_check_revision_count", 0)
     if count > max_fact_check_revisions:
         raise MaxFactCheckRevisionsExceededError(
-            "Fact-check revision limit exceeded. "
-            f"Received {count} revision rounds; "
-            f"max_fact_check_revisions is {max_fact_check_revisions}."
+            "事实核查修订次数已超出上限。"
+            f"收到 {count} 轮修订；"
+            f"max_fact_check_revisions 为 {max_fact_check_revisions}。"
         )
 
     return "revise"

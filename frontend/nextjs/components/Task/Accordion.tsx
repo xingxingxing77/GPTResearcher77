@@ -57,8 +57,8 @@ const Accordion: React.FC<AccordionProps> = ({ logs }) => {
     }
 
     return log.header === 'differences'
-      ? 'The following fields on the Langgraph were updated: ' + Object.keys(JSON.parse(log.text).data).join(', ')
-      : `📄 Retrieved relevant content from the source: ${sourceUrl}`;
+      ? '以下 Langgraph 字段已更新：' + Object.keys(JSON.parse(log.text).data).join(', ')
+      : `📄 已从来源获取相关内容：${sourceUrl}`;
   };
 
   const renderLogContent = (log: Log) => {

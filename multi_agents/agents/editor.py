@@ -36,7 +36,7 @@ class EditorAgent:
             initial_research, include_human_feedback, human_feedback, max_sections)
 
         print_agent_output(
-            "Planning an outline layout based on initial research...", agent="EDITOR")
+            "正在基于初步研究规划报告大纲……", agent="EDITOR")
         plan = await call_model(
             prompt=prompt,
             model=task.get("model"),
@@ -82,9 +82,8 @@ class EditorAgent:
         return [
             {
                 "role": "system",
-                "content": "You are a research editor. Your goal is to oversee the research project "
-                           "from inception to completion. Your main task is to plan the article section "
-                           "layout based on an initial research summary.\n ",
+                "content": "你是一名研究编辑。你的目标是全程监督研究项目，从启动到完成。你的主要任务是"
+                           "根据初步研究摘要规划文章章节结构。\n ",
             },
             {
                 "role": "user",
@@ -96,27 +95,27 @@ class EditorAgent:
     def _format_planning_instructions(self, initial_research: str, include_human_feedback: bool,
                                       human_feedback: Optional[str], max_sections: int) -> str:
         """格式化研究规划的说明文本。"""
-        today = datetime.now().strftime('%d/%m/%Y')
+        today = datetime.now().strftime('%Y年%m月%d日')
         feedback_instruction = (
-            f"Human feedback: {human_feedback}. You must plan the sections based on the human feedback."
+            f"人工反馈：{human_feedback}。你必须根据人工反馈规划章节。"
             if include_human_feedback and human_feedback and human_feedback != 'no'
             else ''
         )
 
-        return f"""Today's date is {today}
-                   Research summary report: '{initial_research}'
-                   {feedback_instruction}
-                   \nYour task is to generate an outline of sections headers for the research project
-                   based on the research summary report above.
-                   You must generate a maximum of {max_sections} section headers.
-                   You must focus ONLY on related research topics for subheaders and do NOT include introduction, conclusion and references.
-                   You must return nothing but a JSON with the fields 'title' (str) and 
-                   'sections' (maximum {max_sections} section headers) with the following structure:
-                   '{{title: string research title, date: today's date, 
-                   sections: ['section header 1', 'section header 2', 'section header 3' ...]}}'."""
+        return f"""今天的日期是 {today}
+研究摘要报告：'{initial_research}'
+{feedback_instruction}
+
+你的任务是根据以上研究摘要报告，为研究项目生成章节标题大纲。
+最多生成 {max_sections} 个章节标题。
+你必须只关注相关的子标题研究主题，不要包含引言、结论和参考文献。
+你必须只返回一个 JSON，包含字段 'title'（str）和
+'sections'（最多 {max_sections} 个章节标题），结构如下：
+'{{"title": "研究标题字符串", "date": "今天的日期",
+"sections": ["章节标题 1", "章节标题 2", "章节标题 3"]}}'。"""
 
     def _initialize_agents(self) -> Dict[str, any]:
-        """初始化研究、评审与修订技能。"""
+        """初始化研究、审阅与修订技能。"""
         return {
             "research": ResearchAgent(self.websocket, self.stream_output, self.tone, self.headers),
             "reviewer": ReviewerAgent(self.websocket, self.stream_output, self.headers),
@@ -149,12 +148,12 @@ class EditorAgent:
             asyncio.create_task(self.stream_output(
                 "logs",
                 "parallel_research",
-                f"Running parallel research for the following queries: {queries}",
+                f"正在对以下查询并行开展研究：{queries}",
                 self.websocket,
             ))
         else:
             print_agent_output(
-                f"Running the following research tasks in parallel: {queries}...",
+                f"正在并行执行以下研究任务：{queries}……",
                 agent="EDITOR",
             )
 

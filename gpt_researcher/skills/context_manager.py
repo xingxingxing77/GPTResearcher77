@@ -75,7 +75,7 @@ class ContextManager:
             await stream_output(
                 "logs",
                 "fetching_query_format",
-                f" 正在根据查询获取相关内容：{query}……",
+                f"正在根据查询获取相关内容：{query}……",
                 self.researcher.websocket,
                 )
         vectorstore_compressor = VectorstoreCompressor(

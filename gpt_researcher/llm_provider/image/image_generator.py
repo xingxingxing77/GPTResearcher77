@@ -293,7 +293,7 @@ AVOID:
                         for idx, part in enumerate(candidate.content.parts):
                             has_inline = hasattr(part, 'inline_data') and part.inline_data
                             has_text = hasattr(part, 'text') and part.text
-                            logger.debug(f"Part {idx}: inline_data={has_inline}, text={has_text}")
+                            logger.debug(f"第 {idx} 部分：inline_data={has_inline}，text={has_text}")
                 
                 # 从响应的各 part 中提取图片
                 if response.candidates and response.candidates[0].content.parts:

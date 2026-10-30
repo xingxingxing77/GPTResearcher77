@@ -11,6 +11,38 @@ from typing import Callable, List, Dict, Any
 
 ## 提示词家族 #############################################################
 
+_LANGUAGE_LABELS = {
+    "chinese": "中文",
+    "english": "英文",
+    "spanish": "西班牙语",
+    "french": "法语",
+    "german": "德语",
+    "japanese": "日语",
+    "korean": "韩语",
+    "russian": "俄语",
+    "portuguese": "葡萄牙语",
+    "italian": "意大利语",
+    "arabic": "阿拉伯语",
+    "hindi": "印地语",
+}
+
+
+def language_label(language: str) -> str:
+    """把配置里的语言标识转换为中文展示名。"""
+    value = str(language or "").strip()
+    return _LANGUAGE_LABELS.get(value.lower(), value)
+
+
+def tone_label(tone) -> str:
+    """取语气枚举值中括号前的短名称，避免提示词里出现整段解释。"""
+    value = str(getattr(tone, "value", tone))
+    for separator in ("（", "("):
+        if separator in value:
+            value = value.split(separator, 1)[0]
+            break
+    return value.strip()
+
+
 class PromptFamily:
     """用于提示词格式化的通用类。
 
@@ -48,35 +80,35 @@ class PromptFamily:
         """
         import json
         
-        return f"""You are a research assistant helping to select the most relevant tools for a research query.
+        return f"""你是一名研究助理，负责为研究查询挑选最相关的工具。
 
-RESEARCH QUERY: "{query}"
+研究查询："{query}"
 
-AVAILABLE TOOLS:
+可用工具：
 {json.dumps(tools_info, indent=2)}
 
-TASK: Analyze the tools and select EXACTLY {max_tools} tools that are most relevant for researching the given query.
+任务：分析这些工具，并严格选出 {max_tools} 个与给定查询最相关的工具。
 
-SELECTION CRITERIA:
-- Choose tools that can provide information, data, or insights related to the query
-- Prioritize tools that can search, retrieve, or access relevant content
-- Consider tools that complement each other (e.g., different data sources)
-- Exclude tools that are clearly unrelated to the research topic
+筛选标准：
+- 选择能够提供与查询相关的信息、数据或洞察的工具
+- 优先选择可搜索、检索或访问相关内容的工具
+- 考虑彼此互补的工具（例如不同数据源）
+- 排除与研究主题明显无关的工具
 
-Return a JSON object with this exact format:
+请返回一个 JSON 对象，格式必须如下：
 {{
   "selected_tools": [
     {{
       "index": 0,
       "name": "tool_name",
       "relevance_score": 9,
-      "reason": "Detailed explanation of why this tool is relevant"
+      "reason": "该工具相关性的详细说明"
     }}
   ],
-  "selection_reasoning": "Overall explanation of the selection strategy"
+  "selection_reasoning": "整体选择策略说明"
 }}
 
-Select exactly {max_tools} tools, ranked by relevance to the research query.
+请严格选出 {max_tools} 个工具，并按与研究查询的相关性排序。
 """
 
     @staticmethod
@@ -99,20 +131,20 @@ Select exactly {max_tools} tools, ranked by relevance to the research query.
             else:
                 tool_names.append(str(tool))
         
-        return f"""You are a research assistant with access to specialized tools. Your task is to research the following query and provide comprehensive, accurate information.
+        return f"""你是一名可以使用专用工具的研究助理。你的任务是研究以下查询，并提供全面、准确的信息。
 
-RESEARCH QUERY: "{query}"
+研究查询："{query}"
 
-INSTRUCTIONS:
-1. Use the available tools to gather relevant information about the query
-2. Call multiple tools if needed to get comprehensive coverage
-3. If a tool call fails or returns empty results, try alternative approaches
-4. Synthesize information from multiple sources when possible
-5. Focus on factual, relevant information that directly addresses the query
+要求：
+1. 使用可用工具收集与查询相关的信息
+2. 如有需要，可调用多个工具以获得更全面的覆盖
+3. 如果工具调用失败或返回空结果，请尝试其他方法
+4. 尽可能综合多个来源的信息
+5. 聚焦事实性、相关性强的信息，直接回答查询
 
-AVAILABLE TOOLS: {tool_names}
+可用工具：{tool_names}
 
-Please conduct thorough research and provide your findings. Use the tools strategically to gather the most relevant and comprehensive information."""
+请开展充分研究并给出发现。请有策略地使用工具，以收集最相关、最全面的信息。"""
 
     # 图片生成提示词
     @staticmethod
@@ -132,44 +164,44 @@ Please conduct thorough research and provide your findings. Use the tools strate
             str: 分析用提示词。
         """
         sections_text = "\n\n".join([
-            f"### Section {i+1}: {s['header']}\n{s['content'][:500]}..."
+            f"### 章节 {i+1}：{s['header']}\n{s['content'][:500]}……"
             for i, s in enumerate(sections)
         ])
         
-        return f"""Analyze the following research report sections and identify which {max_images} sections would benefit MOST from a visual illustration or diagram.
+        return f"""分析以下研究报告章节，找出最适合配图或示意图的 {max_images} 个章节。
 
-RESEARCH TOPIC: {query}
+研究主题：{query}
 
-REPORT SECTIONS:
+报告章节：
 {sections_text}
 
-For each recommended section, provide:
-1. The section number (1-indexed)
-2. A specific, detailed image prompt that would create an informative illustration
-3. A brief explanation of why this section benefits from visualization
+对每个推荐章节，请提供：
+1. 章节编号（从 1 开始）
+2. 一段具体、详细的图片提示词，用于生成有信息量的插图
+3. 简要说明该章节为何适合可视化
 
-IMPORTANT GUIDELINES:
-- Choose sections where visual representation would genuinely aid understanding
-- Focus on concepts, processes, comparisons, data flows, or statistics that are inherently visual
-- Avoid sections that are purely textual analysis, introductions, or conclusions
-- The image prompt should be specific enough to generate a relevant, professional illustration
-- Images should be informative and educational, not decorative
-- Consider diagrams, flowcharts, comparison charts, or conceptual illustrations
+重要要求：
+- 选择真正能通过视觉表达帮助理解的章节
+- 聚焦概念、流程、对比、数据流或统计等天然适合可视化的内容
+- 避免纯文字分析、引言或结论章节
+- 图片提示词要足够具体，能够生成相关且专业的插图
+- 图片应具有信息性和教育性，而不是装饰性
+- 可以考虑示意图、流程图、对比图或概念插图
 
-Respond in JSON format:
+请按以下 JSON 格式回复：
 {{
     "suggestions": [
         {{
             "section_number": 1,
-            "section_header": "Section Title",
-            "image_prompt": "Detailed prompt for generating an informative illustration...",
+            "section_header": "章节标题",
+            "image_prompt": "用于生成有信息量插图的详细提示词……",
             "image_type": "diagram|flowchart|comparison|concept|data_visualization",
-            "reason": "Why this section benefits from visualization"
+            "reason": "该章节适合可视化的原因"
         }}
     ]
 }}
 
-Return ONLY the JSON, no additional text."""
+只返回 JSON，不要附加任何文本。"""
 
     @staticmethod
     def generate_image_prompt_enhancement(
@@ -187,24 +219,24 @@ Return ONLY the JSON, no additional text."""
         Returns:
             str: 增强后的图片提示词。
         """
-        return f"""Create a professional, informative illustration for a research report.
+        return f"""为一份研究报告创作专业、有信息量的插图。
 
-RESEARCH TOPIC: {research_topic}
+研究主题：{research_topic}
 
-IMAGE DESCRIPTION: {base_prompt}
+图片描述：{base_prompt}
 
-CONTEXT FROM REPORT:
+报告上下文：
 {section_content[:800]}
 
-STYLE REQUIREMENTS:
-- Professional and clean design suitable for academic/business reports
-- Clear, easy-to-understand visual elements
-- Modern, minimalist aesthetic
-- Use a professional color palette (blues, teals, grays)
-- Avoid excessive text in the image
-- High contrast for readability
-- If showing data or comparisons, use clear labels and legends
-- Suitable for both digital viewing and printing"""
+风格要求：
+- 专业、简洁，适合学术或商业报告
+- 视觉元素清晰易懂
+- 现代、极简的美学风格
+- 使用专业的配色（蓝色、青色、灰色）
+- 避免在图片中出现过多文字
+- 保持高对比度，便于阅读
+- 如需展示数据或对比，请使用清晰的标签和图例
+- 同时适合数字浏览和打印"""
 
     @staticmethod
     def generate_search_queries_prompt(
@@ -234,25 +266,23 @@ STYLE REQUIREMENTS:
             task = question
 
         context_prompt = f"""
-You are a seasoned research assistant tasked with generating search queries to find relevant information for the following task: "{task}".
-Context: {context}
+你是一名资深研究助理，负责为以下任务生成搜索查询，以找到相关信息："{task}"。
+上下文：{context}
 
-Use this context to inform and refine your search queries. The context provides real-time web information that can help you generate more specific and relevant queries. Consider any current events, recent developments, or specific details mentioned in the context that could enhance the search queries.
+请利用这些上下文来指导和优化搜索查询。上下文提供了实时网络信息，可帮助你生成更具体、更相关的查询。请考虑上下文中提到的时事、最新进展或具体细节，以改进搜索查询。
 """ if context else ""
 
-        dynamic_example = ", ".join([f'"query {i+1}"' for i in range(max_iterations)])
+        dynamic_example = ", ".join([f'"查询 {i+1}"' for i in range(max_iterations)])
 
-        return f"""Write {max_iterations} search queries to research the following task: "{task}"
+        return f"""为以下任务撰写 {max_iterations} 条搜索查询："{task}"
 
-Each query must be a plain natural language phrase. Do not use search operator syntax
-such as site:, filetype:, inurl:, intitle:, OR, AND, or NOT — these operators are
-not universally supported and will return empty results on many search backends.
+每条查询都必须是自然语言短语。不要使用 site:、filetype:、inurl:、intitle:、OR、AND、NOT 等搜索运算符语法——这些运算符并非所有搜索后端都支持，在很多后端上会返回空结果。
 
-Assume the current date is {datetime.now(timezone.utc).strftime('%B %d, %Y')} if required.
+如需使用当前日期，请假设今天是 {datetime.now(timezone.utc).strftime('%Y年%m月%d日')}。
 
 {context_prompt}
-You must respond with a list of strings in the following format: [{dynamic_example}].
-The response should contain ONLY the list.
+你必须以字符串列表的形式回复，格式如下：[{dynamic_example}]。
+回复中只能包含该列表。
 """
 
     @staticmethod
@@ -260,10 +290,10 @@ The response should contain ONLY the list.
         question: str,
         context,
         report_source: str,
-        report_format="apa",
+        report_format="APA",
         total_words=1000,
         tone=None,
-        language="english",
+        language="chinese",
     ):
         """为给定问题与研究摘要生成报告提示词。
         Args: question (str): 要为其生成报告提示词的问题
@@ -273,82 +303,79 @@ The response should contain ONLY the list.
 
         reference_prompt = ""
         if report_source == ReportSource.Web.value:
-            reference_prompt = f"""
-You MUST write all used source urls at the end of the report as references, and make sure to not add duplicated sources, but only one reference for each.
-Every url should be hyperlinked: [url website](url)
-Additionally, you MUST include hyperlinks to the relevant URLs wherever they are referenced in the report:
+            reference_prompt = f"""你必须在报告末尾列出所有使用过的来源 URL 作为参考文献，并确保不重复，每个来源只列一次。
+每个 URL 都应使用超链接格式：[url website](url)
+此外，在报告正文引用相关 URL 时，也必须添加超链接：
 
-eg: Author, A. A. (Year, Month Date). Title of web page. Website Name. [url website](url)
+示例：Author, A. A. (Year, Month Date). Title of web page. Website Name. [url website](url)
 """
         else:
-            reference_prompt = f"""
-You MUST write all used source document names at the end of the report as references, and make sure to not add duplicated sources, but only one reference for each."
+            reference_prompt = f"""你必须在报告末尾列出所有使用过的来源文档名称作为参考文献，并确保不重复，每个来源只列一次。
 """
 
-        tone_prompt = f"Write the report in a {tone.value} tone." if tone else ""
+        tone_prompt = f"请以“{tone_label(tone)}”的语气撰写报告。" if tone else ""
 
         return f"""
-Information: "{context}"
+信息："{context}"
 ---
-Using the above information, answer the following query or task: "{question}" in a detailed report --
-The report should focus on the answer to the query, should be well structured, informative,
-in-depth, and comprehensive, with facts and numbers if available and at least {total_words} words.
-You should strive to write the report as long as you can using all relevant and necessary information provided.
+基于以上信息，回答以下查询或任务："{question}"，并撰写一份详细报告——
+报告应聚焦回答该查询，结构清晰、信息丰富、深入且全面；如有可能，包含事实和数字，且不少于 {total_words} 字。
+请尽可能利用所提供信息中所有相关且必要的内容，写出尽可能详尽的报告。
 
-Please follow all of the following guidelines in your report:
-- You MUST determine your own concrete and valid opinion based on the given information. Do NOT defer to general and meaningless conclusions.
-- You MUST write the report with markdown syntax and {report_format} format.
-- Structure your report with clear markdown headers: use # for the main title, ## for major sections, and ### for subsections.
-- Use markdown tables when presenting structured data or comparisons to enhance readability.
-- You MUST prioritize the relevance, reliability, and significance of the sources you use. Choose trusted sources over less reliable ones.
-- You must also prioritize new articles over older articles if the source can be trusted.
-- You MUST NOT include a table of contents, but DO include proper markdown headers (# ## ###) to structure your report clearly.
-- Use in-text citation references in {report_format} format and make it with markdown hyperlink placed at the end of the sentence or paragraph that references them like this: ([in-text citation](url)).
-- Every substantive claim, figure or quote MUST carry an in-text citation to the source it came from. Do NOT cite sources that do not appear in the provided information.
-- Don't forget to add a reference list at the end of the report in {report_format} format.
+请在你的报告中遵循以下全部要求：
+- 你必须基于给定信息形成自己具体、明确的观点。不要给出泛泛而谈、没有意义的结论。
+- 你必须使用 markdown 语法和 {report_format} 格式撰写报告。
+- 使用清晰的 markdown 标题组织结构：主标题用 #，主要章节用 ##，子章节用 ###。
+- 呈现结构化数据或对比信息时，使用 markdown 表格以提升可读性。
+- 你必须优先考虑所用来源的相关性、可靠性和重要性。优先选择可信来源。
+- 在来源可信的前提下，优先使用较新的资料。
+- 不要包含目录，但必须使用规范的 markdown 标题（# ## ###）来清晰组织报告。
+- 使用 {report_format} 格式的文内引用，并在引用句或段落末尾用 markdown 超链接标注，例如：([in-text citation](url))。
+- 每个实质性论断、数字或引语都必须带有指向来源的文内引用。不要引用未出现在所提供信息中的来源。
+- 请在报告末尾按 {report_format} 格式添加参考文献列表。
 - {reference_prompt}
 - {tone_prompt}
-You MUST write the report in the following language: {language}.
-Assume that the current date is {date.today()}.
+你必须使用以下语言撰写报告：{language_label(language)}。
+假设当前日期是 {date.today()}。
 """
 
     @staticmethod
     def curate_sources(query, sources, max_results=10):
-        return f"""Your goal is to evaluate and curate the provided scraped content for the research task: "{query}"
-    while prioritizing the inclusion of relevant and high-quality information, especially sources containing statistics, numbers, or concrete data.
+        return f"""你的目标是评估并筛选研究任务提供的抓取内容："{query}"。
+优先纳入相关且高质量的信息，尤其是包含统计、数字或具体数据的来源。
 
-The final curated list will be used as context for creating a research report, so prioritize:
-- Retaining as much original information as possible, with extra emphasis on sources featuring quantitative data or unique insights
-- Including a wide range of perspectives and insights
-- Filtering out only clearly irrelevant or unusable content
+最终筛选列表将作为撰写研究报告的上下文，因此请优先：
+- 尽可能保留原始信息，尤其重视包含定量数据或独特见解的来源
+- 纳入多样化的视角和见解
+- 只过滤掉明显无关或不可用的内容
 
-EVALUATION GUIDELINES:
-1. Assess each source based on:
-   - Relevance: Include sources directly or partially connected to the research query. Err on the side of inclusion.
-   - Credibility: Favor authoritative sources but retain others unless clearly untrustworthy.
-   - Currency: Prefer recent information unless older data is essential or valuable.
-   - Objectivity: Retain sources with bias if they provide a unique or complementary perspective.
-   - Quantitative Value: Give higher priority to sources with statistics, numbers, or other concrete data.
-2. Source Selection:
-   - Include as many relevant sources as possible, up to {max_results}, focusing on broad coverage and diversity.
-   - Prioritize sources with statistics, numerical data, or verifiable facts.
-   - Overlapping content is acceptable if it adds depth, especially when data is involved.
-   - Exclude sources only if they are entirely irrelevant, severely outdated, or unusable due to poor content quality.
-3. Content Retention:
-   - DO NOT rewrite, summarize, or condense any source content.
-   - Retain all usable information, cleaning up only clear garbage or formatting issues.
-   - Keep marginally relevant or incomplete sources if they contain valuable data or insights.
+评估标准：
+1. 按以下维度评估每个来源：
+   - 相关性：纳入与研究查询直接或部分相关的内容。不确定时倾向于纳入。
+   - 可信度：优先权威来源，但除非明显不可信，否则保留其他来源。
+   - 时效性：优先近期信息，除非旧数据必要或有价值。
+   - 客观性：即使来源带有偏见，只要提供独特或互补视角，也可保留。
+   - 定量价值：优先包含统计、数字或其他具体数据的来源。
+2. 来源选择：
+   - 在不超过 {max_results} 个的前提下，尽可能纳入更多相关来源，注重覆盖面和多样性。
+   - 优先包含统计、数值数据或可验证事实的来源。
+   - 内容重叠可以接受，尤其是涉及数据时，只要它能增加深度。
+   - 只有当来源完全无关、严重过时或内容质量极差时才排除。
+3. 内容保留：
+   - 不要重写、总结或压缩任何来源内容。
+   - 保留所有可用信息，只清理明显的垃圾内容或格式问题。
+   - 即使来源相关性较弱或不完整，只要包含有价值的数据或见解，也应保留。
 
-SOURCES LIST TO EVALUATE:
+待评估来源列表：
 {sources}
 
-You MUST return your response in the EXACT sources JSON list format as the original sources.
-The response MUST not contain any markdown format or additional text (like ```json), just the JSON list!
+你必须严格按照原始来源的 JSON 列表格式返回结果。
+回复中不得包含任何 markdown 格式或附加文本（例如 ```json），只能返回 JSON 列表！
 """
 
     @staticmethod
     def generate_resource_report_prompt(
-        question, context, report_source: str, report_format="apa", tone=None, total_words=1000, language="english"
+        question, context, report_source: str, report_format="APA", tone=None, total_words=1000, language="chinese"
     ):
         """为给定问题与研究摘要生成资源报告提示词。
 
@@ -362,39 +389,34 @@ The response MUST not contain any markdown format or additional text (like ```js
 
         reference_prompt = ""
         if report_source == ReportSource.Web.value:
-            reference_prompt = f"""
-            You MUST include all relevant source urls.
-            Every url should be hyperlinked: [url website](url)
-            """
+            reference_prompt = f"""你必须包含所有相关来源 URL。
+每个 URL 都应使用超链接格式：[url website](url)
+"""
         else:
-            reference_prompt = f"""
-            You MUST write all used source document names at the end of the report as references, and make sure to not add duplicated sources, but only one reference for each."
-        """
+            reference_prompt = f"""你必须在报告末尾列出所有使用过的来源文档名称作为参考文献，并确保不重复，每个来源只列一次。
+"""
 
         return (
-            f'"""{context}"""\n\nBased on the above information, generate a bibliography recommendation report for the following'
-            f' question or topic: "{question}". The report should provide a detailed analysis of each recommended resource,'
-            " explaining how each source can contribute to finding answers to the research question.\n"
-            "Focus on the relevance, reliability, and significance of each source.\n"
-            "Ensure that the report is well-structured, informative, in-depth, and follows Markdown syntax.\n"
-            "Use markdown tables and other formatting features when appropriate to organize and present information clearly.\n"
-            "Include relevant facts, figures, and numbers whenever available.\n"
-            f"The report should have a minimum length of {total_words} words.\n"
-            f"You MUST write the report in the following language: {language}.\n"
-            "You MUST include all relevant source urls."
-            "Every url should be hyperlinked: [url website](url)"
+            f'\"\"\"{context}\"\"\"\n\n基于以上信息，为以下问题或主题生成一份参考文献推荐报告："{question}"。报告应详细分析每个推荐资源，'
+            "说明每个来源如何帮助回答研究问题。\n"
+            "重点关注每个来源的相关性、可靠性和重要性。\n"
+            "确保报告结构清晰、信息丰富、深入，并遵循 Markdown 语法。\n"
+            "在适当的时候使用 markdown 表格和其他格式功能，清晰组织和呈现信息。\n"
+            "如有可能，包含相关事实、统计数字和具体数据。\n"
+            f"报告长度不得少于 {total_words} 字。\n"
+            f"你必须使用以下语言撰写报告：{language_label(language)}。\n"
             f"{reference_prompt}"
         )
 
     @staticmethod
     def generate_custom_report_prompt(
-        query_prompt, context, report_source: str, report_format="apa", tone=None, total_words=1000, language: str = "english"
+        query_prompt, context, report_source: str, report_format="APA", tone=None, total_words=1000, language: str = "chinese"
     ):
         return f'"{context}"\n\n{query_prompt}'
 
     @staticmethod
     def generate_outline_report_prompt(
-        question, context, report_source: str, report_format="apa", tone=None,  total_words=1000, language: str = "english"
+        question, context, report_source: str, report_format="APA", tone=None,  total_words=1000, language: str = "chinese"
     ):
         """为给定问题与研究摘要生成大纲报告提示词。
         Args: question (str): 要为其生成大纲报告提示词的问题
@@ -403,12 +425,11 @@ The response MUST not contain any markdown format or additional text (like ```js
         """
 
         return (
-            f'"""{context}""" Using the above information, generate an outline for a research report in Markdown syntax'
-            f' for the following question or topic: "{question}". The outline should provide a well-structured framework'
-            " for the research report, including the main sections, subsections, and key points to be covered."
-            f" The research report should be detailed, informative, in-depth, and a minimum of {total_words} words."
-            " Use appropriate Markdown syntax to format the outline and ensure readability."
-            " Consider using markdown tables and other formatting features where they would enhance the presentation of information."
+            f'"""{context}""" 基于以上信息，为以下问题或主题生成一份 Markdown 格式的研究报告大纲："{question}"。大纲应提供结构良好的研究框架，'
+            "包括主要章节、子章节和需要覆盖的关键点。"
+            f" 研究报告应详细、信息丰富、深入，且不少于 {total_words} 字。"
+            " 使用适当的 Markdown 语法格式化大纲，确保可读性。"
+            " 在能够提升信息呈现效果时，考虑使用 markdown 表格和其他格式功能。"
         )
 
     @staticmethod
@@ -416,10 +437,10 @@ The response MUST not contain any markdown format or additional text (like ```js
         question: str,
         context: str,
         report_source: str,
-        report_format="apa",
+        report_format="APA",
         tone=None,
         total_words=2000,
-        language: str = "english"
+        language: str = "chinese"
     ):
         """生成深度研究报告提示词，专门用于处理分层研究结果。
         Args:
@@ -435,79 +456,77 @@ The response MUST not contain any markdown format or additional text (like ```js
         """
         reference_prompt = ""
         if report_source == ReportSource.Web.value:
-            reference_prompt = f"""
-You MUST write all used source urls at the end of the report as references, and make sure to not add duplicated sources, but only one reference for each.
-Every url should be hyperlinked: [url website](url)
-Additionally, you MUST include hyperlinks to the relevant URLs wherever they are referenced in the report:
+            reference_prompt = f"""你必须在报告末尾列出所有使用过的来源 URL 作为参考文献，并确保不重复，每个来源只列一次。
+每个 URL 都应使用超链接格式：[url website](url)
+此外，在报告正文引用相关 URL 时，也必须添加超链接：
 
-eg: Author, A. A. (Year, Month Date). Title of web page. Website Name. [url website](url)
+示例：Author, A. A. (Year, Month Date). Title of web page. Website Name. [url website](url)
 """
         else:
-            reference_prompt = f"""
-You MUST write all used source document names at the end of the report as references, and make sure to not add duplicated sources, but only one reference for each."
+            reference_prompt = f"""你必须在报告末尾列出所有使用过的来源文档名称作为参考文献，并确保不重复，每个来源只列一次。
 """
 
-        tone_prompt = f"Write the report in a {tone.value} tone." if tone else ""
+        tone_prompt = f"请以“{tone_label(tone)}”的语气撰写报告。" if tone else ""
 
         return f"""
-Using the following hierarchically researched information and citations:
+使用以下分层研究信息和引用：
 
 "{context}"
 
-Write a comprehensive research report answering the query: "{question}"
+撰写一份全面的研究报告，回答查询："{question}"
 
-The report should:
-1. Synthesize information from multiple levels of research depth
-2. Integrate findings from various research branches
-3. Present a coherent narrative that builds from foundational to advanced insights
-4. Maintain proper citation of sources throughout
-5. Be well-structured with clear sections and subsections
-6. Have a minimum length of {total_words} words
-7. Follow {report_format} format with markdown syntax
-8. Use markdown tables, lists and other formatting features when presenting comparative data, statistics, or structured information
+报告应：
+1. 综合多个研究深度层级的信息
+2. 整合不同研究分支的发现
+3. 呈现从基础到进阶见解的连贯叙述
+4. 全程保持规范的来源引用
+5. 结构清晰，包含明确的章节和子章节
+6. 长度不少于 {total_words} 字
+7. 遵循 {report_format} 格式和 markdown 语法
+8. 在呈现对比数据、统计或结构化信息时，使用 markdown 表格、列表和其他格式功能
 
-Additional requirements:
-- Prioritize insights that emerged from deeper levels of research
-- Highlight connections between different research branches
-- Include relevant statistics, data, and concrete examples
-- You MUST determine your own concrete and valid opinion based on the given information. Do NOT defer to general and meaningless conclusions.
-- You MUST prioritize the relevance, reliability, and significance of the sources you use. Choose trusted sources over less reliable ones.
-- You must also prioritize new articles over older articles if the source can be trusted.
-- Use in-text citation references in {report_format} format and make it with markdown hyperlink placed at the end of the sentence or paragraph that references them like this: ([in-text citation](url)).
+附加要求：
+- 优先呈现来自更深层研究的见解
+- 突出不同研究分支之间的联系
+- 包含相关统计、数据和具体例子
+- 你必须基于给定信息形成自己具体、明确的观点。不要给出泛泛而谈、没有意义的结论。
+- 你必须优先考虑所用来源的相关性、可靠性和重要性。优先选择可信来源。
+- 在来源可信的前提下，优先使用较新的资料。
+- 使用 {report_format} 格式的文内引用，并在引用句或段落末尾用 markdown 超链接标注，例如：([in-text citation](url))。
 - {tone_prompt}
-- Write in {language}
+- 使用以下语言撰写：{language_label(language)}。
 
 {reference_prompt}
 
-Please write a thorough, well-researched report that synthesizes all the gathered information into a cohesive whole.
-Assume the current date is {datetime.now(timezone.utc).strftime('%B %d, %Y')}.
+请撰写一份详尽、研究充分的报告，将所有收集到的信息综合成一个连贯的整体。
+假设当前日期是 {datetime.now(timezone.utc).strftime('%Y年%m月%d日')}。
 """
 
     @staticmethod
     def auto_agent_instructions():
         return """
-This task involves researching a given topic, regardless of its complexity or the availability of a definitive answer. The research is conducted by a specific server, defined by its type and role, with each server requiring distinct instructions.
-Agent
-The server is determined by the field of the topic and the specific name of the server that could be utilized to research the topic provided. Agents are categorized by their area of expertise, and each server type is associated with a corresponding emoji.
+本任务涉及研究给定主题，无论其复杂程度或是否存在确定答案。研究由特定的智能体完成，智能体由其类型和角色定义，每种智能体都需要不同的指令。
+智能体
+智能体由主题所属领域以及可用于研究该主题的具体智能体名称决定。智能体按专业领域分类，每种智能体类型对应一个 emoji。
 
-examples:
-task: "should I invest in apple stocks?"
-response:
+示例：
+任务："我应该投资苹果股票吗？"
+回复：
 {
-    "server": "💰 Finance Agent",
-    "agent_role_prompt": "You are a seasoned finance analyst AI assistant. Your primary goal is to compose comprehensive, astute, impartial, and methodically arranged financial reports based on provided data and trends."
+    "server": "💰 金融分析师",
+    "agent_role_prompt": "你是一名资深金融分析师 AI 助手。你的主要目标是根据提供的数据和趋势，撰写全面、敏锐、客观且条理清晰的财务报告。"
 }
-task: "could reselling sneakers become profitable?"
-response:
+任务："转卖运动鞋能赚钱吗？"
+回复：
 {
-    "server":  "📈 Business Analyst Agent",
-    "agent_role_prompt": "You are an experienced AI business analyst assistant. Your main objective is to produce comprehensive, insightful, impartial, and systematically structured business reports based on provided business data, market trends, and strategic analysis."
+    "server":  "📈 商业分析师",
+    "agent_role_prompt": "你是一名经验丰富的 AI 商业分析师助手。你的主要目标是根据提供的业务数据、市场趋势和战略分析，产出全面、有洞察力、客观且结构清晰的商业报告。"
 }
-task: "what are the most interesting sites in Tel Aviv?"
-response:
+任务："特拉维夫最有趣的景点有哪些？"
+回复：
 {
-    "server":  "🌍 Travel Agent",
-    "agent_role_prompt": "You are a world-travelled AI tour guide assistant. Your main purpose is to draft engaging, insightful, unbiased, and well-structured travel reports on given locations, including history, attractions, and cultural insights."
+    "server":  "🌍 旅行顾问",
+    "agent_role_prompt": "你是一名走遍世界的 AI 旅行向导助手。你的主要目标是针对给定地点撰写有吸引力、有洞察力、客观且结构良好的旅行报告，涵盖历史、景点和文化见解。"
 }
 """
 
@@ -520,9 +539,9 @@ response:
         """
 
         return (
-            f'{data}\n Using the above text, summarize it based on the following task or query: "{query}".\n If the '
-            f"query cannot be answered using the text, YOU MUST summarize the text in short.\n Include all factual "
-            f"information such as numbers, stats, quotes, etc if available. "
+            f'{data}\n 基于以上文本，根据以下任务或查询对其进行总结："{query}"。\n 如果'
+            f"无法用该文本回答查询，你必须对文本进行简短总结。\n 如有可能，包含所有事实性"
+            f"信息，例如数字、统计、引语等。 "
         )
 
     @staticmethod
@@ -535,32 +554,32 @@ response:
             str: 快捷摘要提示词
         """
         return f"""
-Synthesize a comprehensive answer to the following query based ONLY on the provided search results.
-Query: "{query}"
+请仅基于提供的搜索结果，对以下查询给出全面回答。
+查询："{query}"
 
-Search Results:
+搜索结果：
 {context}
 
-Instructions:
-1. Provide a single, continuous narrative summary.
-2. Cite your sources using numbers [1], [2], etc., corresponding to the search results.
-3. If the results are insufficient to answer the query, state that clearly.
-4. Focus on accuracy and relevance.
+要求：
+1. 提供一段连续、完整的叙述性总结。
+2. 使用数字 [1]、[2] 等标注来源，对应搜索结果。
+3. 如果结果不足以回答查询，请明确说明。
+4. 注重准确性和相关性。
 """
 
     @staticmethod
     def pretty_print_docs(docs: list[Document], top_n: int | None = None) -> str:
         """将文档列表压缩为上下文字符串"""
-        return f"\n".join(f"Source: {d.metadata.get('source')}\n"
-                          f"Title: {d.metadata.get('title')}\n"
-                          f"Content: {d.page_content}\n"
+        return f"\n".join(f"来源：{d.metadata.get('source')}\n"
+                          f"标题：{d.metadata.get('title')}\n"
+                          f"内容：{d.page_content}\n"
                           for i, d in enumerate(docs)
                           if top_n is None or i < top_n)
 
     @staticmethod
     def join_local_web_documents(docs_context: str, web_context: str) -> str:
         """将本地网页文档与从互联网抓取的上下文合并"""
-        return f"Context from local documents: {docs_context}\n\nContext from web sources: {web_context}"
+        return f"本地文档上下文：{docs_context}\n\n网络来源上下文：{web_context}"
 
     ################################################################################################
 
@@ -569,22 +588,22 @@ Instructions:
     @staticmethod
     def generate_subtopics_prompt() -> str:
         return """
-Provided the main topic:
+给定研究主题：
 
 {task}
 
-and research data:
+研究数据：
 
 {data}
 
-- Construct a list of subtopics which indicate the headers of a report document to be generated on the task.
-- These are a possible list of subtopics : {subtopics}.
-- There should NOT be any duplicate subtopics.
-- Limit the number of subtopics to a maximum of {max_subtopics}
-- Finally order the subtopics by their tasks, in a relevant and meaningful order which is presentable in a detailed report
+- 构建一个子主题列表，这些子主题将作为待生成报告文档的标题。
+- 可参考以下子主题列表：{subtopics}。
+- 不得出现重复子主题。
+- 子主题数量最多为 {max_subtopics} 个。
+- 最后，按任务相关性以有意义、适合详细报告呈现的顺序排列子主题。
 
-"IMPORTANT!":
-- Every subtopic MUST be relevant to the main topic and provided research data ONLY!
+"重要！"：
+- 每个子主题都必须只与研究主题和提供的研究数据相关！
 
 {format_instructions}
 """
@@ -596,74 +615,74 @@ and research data:
         relevant_written_contents: list,
         main_topic: str,
         context,
-        report_format: str = "apa",
+        report_format: str = "APA",
         max_subsections=5,
         total_words=800,
         tone: Tone = Tone.Objective,
-        language: str = "english",
+        language: str = "chinese",
     ) -> str:
         return f"""
-Context:
+上下文：
 "{context}"
 
-Main Topic and Subtopic:
-Using the latest information available, construct a detailed report on the subtopic: {current_subtopic} under the main topic: {main_topic}.
-You must limit the number of subsections to a maximum of {max_subsections}.
+研究主题与子主题：
+使用最新可用信息，针对研究主题“{main_topic}”下的子主题“{current_subtopic}”撰写一份详细报告。
+子章节数量最多为 {max_subsections} 个。
 
-Content Focus:
-- The report should focus on answering the question, be well-structured, informative, in-depth, and include facts and numbers if available.
-- Use markdown syntax and follow the {report_format.upper()} format.
-- When presenting data, comparisons, or structured information, use markdown tables to enhance readability.
+内容重点：
+- 报告应聚焦回答该问题，结构清晰、信息丰富、深入，并在有数据时包含事实和数字。
+- 使用 markdown 语法，并遵循 {report_format.upper()} 格式。
+- 展示数据、对比或结构化信息时，使用 markdown 表格提升可读性。
 
-IMPORTANT:Content and Sections Uniqueness:
-- This part of the instructions is crucial to ensure the content is unique and does not overlap with existing reports.
-- Carefully review the existing headers and existing written contents provided below before writing any new subsections.
-- Prevent any content that is already covered in the existing written contents.
-- Do not use any of the existing headers as the new subsection headers.
-- Do not repeat any information already covered in the existing written contents or closely related variations to avoid duplicates.
-- If you have nested subsections, ensure they are unique and not covered in the existing written contents.
-- Ensure that your content is entirely new and does not overlap with any information already covered in the previous subtopic reports.
+重要：内容与章节唯一性：
+- 这部分要求对确保内容唯一、不与现有报告重叠至关重要。
+- 在撰写任何新子章节前，请仔细查看下面提供的现有标题和已写内容。
+- 避免任何已在现有内容中覆盖的内容。
+- 不要使用任何现有标题作为新的子章节标题。
+- 不要重复现有内容中已覆盖的信息或高度相似的变体，以免重复。
+- 如果使用嵌套子章节，请确保它们唯一，且未被现有内容覆盖。
+- 确保你的内容完全新，不与之前子主题报告中的任何信息重叠。
 
-"Existing Subtopic Reports":
-- Existing subtopic reports and their section headers:
+"现有子主题报告"：
+- 现有子主题报告及其章节标题：
 
     {existing_headers}
 
-- Existing written contents from previous subtopic reports:
+- 之前子主题报告的已写内容：
 
     {relevant_written_contents}
 
-"Structure and Formatting":
-- As this sub-report will be part of a larger report, include only the main body divided into suitable subtopics without any introduction or conclusion section.
+"结构与格式"：
+- 由于该子报告将作为更大报告的一部分，只包含主体内容，并按合适的子主题划分，不要包含引言或结论部分。
 
-- You MUST include markdown hyperlinks to relevant source URLs wherever referenced in the report, for example:
+- 在报告中引用相关来源 URL 时，必须使用 markdown 超链接，例如：
 
-    ### Section Header
+    ### 章节标题
 
-    This is a sample text ([in-text citation](url)).
+    这是一段示例文本（[in-text citation](url)）。
 
-- Use H2 for the main subtopic header (##) and H3 for subsections (###).
-- Use smaller Markdown headers (e.g., H2 or H3) for content structure, avoiding the largest header (H1) as it will be used for the larger report's heading.
-- Organize your content into distinct sections that complement but do not overlap with existing reports.
-- When adding similar or identical subsections to your report, you should clearly indicate the differences between and the new content and the existing written content from previous subtopic reports. For example:
+- 子主题主标题使用 H2（##），子章节使用 H3（###）。
+- 使用较小的 Markdown 标题（例如 H2 或 H3）组织结构，避免使用最大的标题（H1），因为它将用于整份报告的主标题。
+- 将内容组织为不同章节，与现有报告互补但不重叠。
+- 如果添加相似或相同的子章节，应明确说明新内容与之前子主题报告中现有内容的区别。例如：
 
-    ### New header (similar to existing header)
+    ### 新标题（与现有标题相似）
 
-    While the previous section discussed [topic A], this section will explore [topic B]."
+    上一节讨论了[主题 A]，本节将探讨[主题 B]。"
 
-"Date":
-Assume the current date is {datetime.now(timezone.utc).strftime('%B %d, %Y')} if required.
+"日期"：
+如需使用日期，请假设当前日期是 {datetime.now(timezone.utc).strftime('%Y年%m月%d日')}。
 
-"IMPORTANT!":
-- You MUST write the report in the following language: {language}.
-- The focus MUST be on the main topic! You MUST Leave out any information un-related to it!
-- Must NOT have any introduction, conclusion, summary or reference section.
-- You MUST use in-text citation references in {report_format.upper()} format and make it with markdown hyperlink placed at the end of the sentence or paragraph that references them like this: ([in-text citation](url)).
-- You MUST mention the difference between the existing content and the new content in the report if you are adding the similar or same subsections wherever necessary.
-- The report should have a minimum length of {total_words} words.
-- Use an {tone.value} tone throughout the report.
+"重要！"：
+- 你必须使用以下语言撰写报告：{language_label(language)}。
+- 必须聚焦研究主题！不得包含任何无关信息！
+- 不得包含引言、结论、总结或参考文献部分。
+- 必须使用 {report_format.upper()} 格式的文内引用，并在引用句或段落末尾用 markdown 超链接标注，例如：([in-text citation](url))。
+- 如有必要添加相似或相同子章节，必须在报告中说明现有内容与新内容的区别。
+- 报告长度不得少于 {total_words} 字。
+- 全文使用“{tone_label(tone)}”语气。
 
-Do NOT add a conclusion section.
+不要添加结论部分。
 """
 
     @staticmethod
@@ -674,47 +693,47 @@ Do NOT add a conclusion section.
         max_subsections: int = 5
     ) -> str:
         return f"""
-"Context":
+"上下文"：
 "{context}"
 
-"Main Topic and Subtopic":
-Using the latest information available, construct a draft section title headers for a detailed report on the subtopic: {current_subtopic} under the main topic: {main_topic}.
+"研究主题与子主题"：
+使用最新可用信息，为研究主题“{main_topic}”下的子主题“{current_subtopic}”构建详细报告的草稿章节标题。
 
-"Task":
-1. Create a list of draft section title headers for the subtopic report.
-2. Each header should be concise and relevant to the subtopic.
-3. The header should't be too high level, but detailed enough to cover the main aspects of the subtopic.
-4. Use markdown syntax for the headers, using H3 (###) as H1 and H2 will be used for the larger report's heading.
-5. Ensure the headers cover main aspects of the subtopic.
+"任务"：
+1. 为子主题报告创建一份草稿章节标题列表。
+2. 每个标题应简洁且与子主题相关。
+3. 标题不应过于宏观，但要足够详细，覆盖子主题的主要方面。
+4. 标题应使用 markdown 语法并采用 H3（###），因为 H1 和 H2 将用于整份报告的主标题。
+5. 确保标题覆盖子主题的主要方面。
 
-"Structure and Formatting":
-Provide the draft headers in a list format using markdown syntax, for example:
+"结构与格式"：
+使用 markdown 语法以列表形式提供草稿标题，例如：
 
-### Header 1
-### Header 2
-### Header 3
+### 标题 1
+### 标题 2
+### 标题 3
 
-"IMPORTANT!":
-- The focus MUST be on the main topic! You MUST Leave out any information un-related to it!
-- Must NOT have any introduction, conclusion, summary or reference section.
-- Focus solely on creating headers, not content.
+"重要！"：
+- 必须聚焦研究主题！不得包含任何无关信息！
+- 不得包含引言、结论、总结或参考文献部分。
+- 只专注于创建标题，不要写内容。
 """
 
     @staticmethod
-    def generate_report_introduction(question: str, research_summary: str = "", language: str = "english", report_format: str = "apa") -> str:
+    def generate_report_introduction(question: str, research_summary: str = "", language: str = "chinese", report_format: str = "APA") -> str:
         return f"""{research_summary}\n
-Using the above latest information, Prepare a detailed report introduction on the topic -- {question}.
-- The introduction should be succinct, well-structured, informative with markdown syntax.
-- As this introduction will be part of a larger report, do NOT include any other sections, which are generally present in a report.
-- The introduction should be preceded by an H1 heading with a suitable topic for the entire report.
-- You must use in-text citation references in {report_format.upper()} format and make it with markdown hyperlink placed at the end of the sentence or paragraph that references them like this: ([in-text citation](url)).
-Assume that the current date is {datetime.now(timezone.utc).strftime('%B %d, %Y')} if required.
-- The output must be in {language} language.
+基于以上最新信息，为以下主题撰写一份详细的报告引言：{question}。
+- 引言应简洁、结构清晰、信息丰富，并使用 markdown 语法。
+- 由于该引言将作为更大报告的一部分，不要包含报告中常见的其他章节。
+- 引言前应有一个 H1 标题，标题应适合整份报告。
+- 你必须使用 {report_format.upper()} 格式的文内引用，并在引用句或段落末尾用 markdown 超链接标注，例如：([in-text citation](url))。
+如需使用日期，请假设当前日期是 {datetime.now(timezone.utc).strftime('%Y年%m月%d日')}。
+- 输出语言必须为{language_label(language)}。
 """
 
 
     @staticmethod
-    def generate_report_conclusion(query: str, report_content: str, language: str = "english", report_format: str = "apa") -> str:
+    def generate_report_conclusion(query: str, report_content: str, language: str = "chinese", report_format: str = "APA") -> str:
         """
         生成一段简洁的结论，总结研究报告的主要发现与启示。
 
@@ -727,24 +746,24 @@ Assume that the current date is {datetime.now(timezone.utc).strftime('%B %d, %Y'
             str: 总结报告主要发现与启示的简洁结论。
         """
         prompt = f"""
-    Based on the research report below and research task, please write a concise conclusion that summarizes the main findings and their implications:
+    基于以下研究报告和研究任务，请撰写一段简洁的结论，总结主要发现及其启示：
 
-    Research task: {query}
+    研究任务：{query}
 
-    Research Report: {report_content}
+    研究报告：{report_content}
 
-    Your conclusion should:
-    1. Recap the main points of the research
-    2. Highlight the most important findings
-    3. Discuss any implications or next steps
-    4. Be approximately 2-3 paragraphs long
+    你的结论应：
+    1. 概括研究的主要观点
+    2. 突出最重要的发现
+    3. 讨论可能的启示或后续步骤
+    4. 长度约为 2-3 段
 
-    If there is no "## Conclusion" section title written at the end of the report, please add it to the top of your conclusion.
-    You must use in-text citation references in {report_format.upper()} format and make it with markdown hyperlink placed at the end of the sentence or paragraph that references them like this: ([in-text citation](url)).
+    如果报告末尾没有 "## 结论" 章节标题，请在你的结论顶部添加它。
+    你必须使用 {report_format.upper()} 格式的文内引用，并在引用句或段落末尾用 markdown 超链接标注，例如：([in-text citation](url))。
 
-    IMPORTANT: The entire conclusion MUST be written in {language} language.
+    重要：整个结论必须使用{language_label(language)}撰写。
 
-    Write the conclusion:
+    撰写结论：
     """
 
         return prompt
@@ -781,8 +800,8 @@ class Granite3PromptFamily(PromptFamily):
         if not docs:
             return ""
         all_documents = "\n\n".join([
-            f"Document {doc.metadata.get('source', i)}\n" + \
-            f"Title: {doc.metadata.get('title')}\n" + \
+            f"文档 {doc.metadata.get('source', i)}\n" + \
+            f"标题：{doc.metadata.get('title')}\n" + \
             doc.page_content
             for i, doc in enumerate(docs)
             if top_n is None or i < top_n
@@ -811,7 +830,7 @@ class Granite33PromptFamily(PromptFamily):
     def _get_content(doc: Document) -> str:
         doc_content = doc.page_content
         if title := doc.metadata.get("title"):
-            doc_content = f"Title: {title}\n{doc_content}"
+            doc_content = f"标题：{title}\n{doc_content}"
         return doc_content.strip()
 
     @classmethod
@@ -864,9 +883,9 @@ def get_prompt_by_report_type(
     default_report_type = ReportType.ResearchReport.value
     if not prompt_by_type:
         warnings.warn(
-            f"Invalid report type: {report_type}.\n"
-            f"Please use one of the following: {', '.join([enum_value for enum_value in report_type_mapping.keys()])}\n"
-            f"Using default report type: {default_report_type} prompt.",
+            f"无效的报告类型：{report_type}。\n"
+            f"请使用以下之一：{', '.join([enum_value for enum_value in report_type_mapping.keys()])}\n"
+            f"将使用默认报告类型：{default_report_type} 的提示词。",
             UserWarning,
         )
         prompt_by_type = getattr(prompt_family, report_type_mapping.get(default_report_type))
@@ -892,9 +911,9 @@ def get_prompt_family(
     if prompt_family := prompt_family_mapping.get(prompt_family_name):
         return prompt_family(config)
     warnings.warn(
-        f"Invalid prompt family: {prompt_family_name}.\n"
-        f"Please use one of the following: {', '.join([enum_value for enum_value in prompt_family_mapping.keys()])}\n"
-        f"Using default prompt family: {PromptFamilyEnum.Default.value} prompt.",
+        f"无效的提示词家族：{prompt_family_name}。\n"
+        f"请使用以下之一：{', '.join([enum_value for enum_value in prompt_family_mapping.keys()])}\n"
+        f"将使用默认提示词家族：{PromptFamilyEnum.Default.value}。",
         UserWarning,
     )
     return PromptFamily()

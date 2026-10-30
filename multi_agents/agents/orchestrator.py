@@ -114,7 +114,7 @@ class ChiefEditorAgent:
         return self._create_workflow(agents)
 
     async def _log_research_start(self):
-        message = f"Starting the research process for query '{self.task.get('query')}'..."
+        message = f"正在启动查询“{self.task.get('query')}”的研究流程……"
         if self.websocket and self.stream_output:
             await self.stream_output("logs", "starting_research", message, self.websocket)
         else:

@@ -12,9 +12,9 @@ import multi_agents.agents.visualizer
 # Mock call_model
 async def mock_call_model(prompt, model=None, response_format=None):
     prompt_text = str(prompt)
-    if "Fact Checker" in prompt_text:
+    if "事实核查" in prompt_text:
         return "- Inaccuracy: You claim it will replace all jobs by 2025, but the research data says it will create new jobs."
-    elif "Data Visualizer" in prompt_text:
+    elif "数据可视化" in prompt_text:
         return "```mermaid\npie title AI Jobs Impact\n    \"New Jobs Created\": 80\n    \"Jobs Replaced\": 20\n```"
     return "None"
 

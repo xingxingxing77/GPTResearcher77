@@ -108,8 +108,8 @@ async def test_generate_search_queries_prompt_requires_json(monkeypatch):
 
     system_prompt = captured["messages"][0]["content"]
     user_prompt = captured["messages"][1]["content"]
-    assert "Return valid JSON only" in system_prompt
-    assert "Return ONLY a JSON array of objects" in user_prompt
+    assert "只返回有效的 JSON" in system_prompt
+    assert "只返回一个 JSON 对象数组" in user_prompt
 
 
 def test_parse_search_queries_response_repairs_trailing_comma():
@@ -169,8 +169,8 @@ async def test_generate_research_plan_prompt_requires_json(monkeypatch):
 
     system_prompt = captured["messages"][0]["content"]
     user_prompt = captured["messages"][1]["content"]
-    assert "Return valid JSON only" in system_prompt
-    assert '{"questions": ["<question 1>", "<question 2>"]}' in user_prompt
+    assert "只返回有效的 JSON" in system_prompt
+    assert '{"questions": ["<问题 1>", "<问题 2>"]}' in user_prompt
 
 
 def test_parse_follow_up_questions_response_repairs_missing_quote():
@@ -260,8 +260,8 @@ async def test_process_research_results_prompt_requires_json(monkeypatch):
 
     system_prompt = captured["messages"][0]["content"]
     user_prompt = captured["messages"][1]["content"]
-    assert "Return valid JSON only" in system_prompt
-    assert '"learnings": [{"insight": "<insight>", "sourceUrl": "<url or empty string>"}]' in user_prompt
+    assert "只返回有效的 JSON" in system_prompt
+    assert '"learnings": [{"insight": "<见解>", "sourceUrl": "<url 或空字符串>"}]' in user_prompt
 
 
 def test_parse_responses_return_empty_values_for_blank_input():

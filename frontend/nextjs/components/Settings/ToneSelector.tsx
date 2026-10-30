@@ -10,9 +10,9 @@ interface ToneSelectorProps {
 export default function ToneSelector({ tone, onToneChange }: ToneSelectorProps) {
   return (
     <div className="form-group">
-      <span className="agent_question">Tone </span>
+      <span className="agent_question">语气 </span>
       <OptionSelect
-        label="Tone"
+        label="语气"
         value={tone}
         options={TONE_OPTIONS}
         onChange={onToneChange}

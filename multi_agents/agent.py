@@ -1,15 +1,15 @@
 from multi_agents.agents import ChiefEditorAgent
 
 chief_editor = ChiefEditorAgent({
-  "query": "Is AI in a hype cycle?",
+  "query": "AI 是否处于炒作周期？",
   "max_sections": 3,
   "max_plan_revisions": 3,
   "follow_guidelines": False,
   "model": "gpt-4o",
   "guidelines": [
-    "The report MUST be written in APA format",
-    "Each sub section MUST include supporting sources using hyperlinks. If none exist, erase the sub section or rewrite it to be a part of the previous section",
-    "The report MUST be written in spanish"
+    "报告必须使用 APA 格式撰写",
+    "每个子章节都必须使用超链接包含支撑来源。如果没有来源，请删除该子章节，或将其改写为上一节的一部分",
+    "报告必须使用西班牙语撰写"
   ],
   "verbose": False
 }, websocket=None, stream_output=None)

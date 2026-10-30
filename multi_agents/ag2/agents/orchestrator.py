@@ -58,42 +58,42 @@ class ChiefEditorAgent:
         agents = {
             "chief_editor": ConversableAgent(
                 name="ChiefEditor",
-                system_message="You coordinate the multi-agent research workflow.",
+                system_message="你负责协调多智能体研究流程。",
                 llm_config=llm_config,
             ),
             "editor": ConversableAgent(
                 name="Editor",
-                system_message="You plan the research outline from initial findings.",
+                system_message="你根据初步发现规划研究大纲。",
                 llm_config=llm_config,
             ),
             "researcher": ConversableAgent(
                 name="Researcher",
-                system_message="You perform initial and deep research tasks.",
+                system_message="你执行初步研究和深度研究任务。",
                 llm_config=llm_config,
             ),
             "reviewer": ConversableAgent(
                 name="Reviewer",
-                system_message="You review drafts against the given guidelines.",
+                system_message="你依据给定写作要求审阅草稿。",
                 llm_config=llm_config,
             ),
             "reviser": ConversableAgent(
                 name="Reviser",
-                system_message="You revise drafts based on reviewer feedback.",
+                system_message="你根据审阅意见修订草稿。",
                 llm_config=llm_config,
             ),
             "writer": ConversableAgent(
                 name="Writer",
-                system_message="You compile the final report from research drafts.",
+                system_message="你将研究草稿汇编为最终报告。",
                 llm_config=llm_config,
             ),
             "publisher": ConversableAgent(
                 name="Publisher",
-                system_message="You publish the final report in the requested formats.",
+                system_message="你按请求的格式发布最终报告。",
                 llm_config=llm_config,
             ),
             "human": UserProxyAgent(
                 name="Human",
-                system_message="You provide optional feedback on the research plan.",
+                system_message="你对研究计划提供可选反馈。",
                 human_input_mode="ALWAYS"
                 if self.task.get("include_human_feedback")
                 else "NEVER",
@@ -135,7 +135,7 @@ class ChiefEditorAgent:
         }
 
     async def _run_section(self, agents: Dict[str, Any], topic: str, title: str) -> Any:
-        await self._log("researcher", f"Running in depth research on topic: {topic}")
+        await self._log("researcher", f"正在对主题开展深度研究：{topic}")
         draft_result = await agents["research"].run_depth_research(
             {"task": self.task, "topic": topic, "title": title}
         )
@@ -148,13 +148,13 @@ class ChiefEditorAgent:
 
         max_revisions = int(self.task.get("max_revisions", 3))
         for _ in range(max_revisions):
-            await self._log("reviewer", "Reviewing draft...")
+            await self._log("reviewer", "正在审阅草稿……")
             review_result = await agents["reviewer"].run(draft_state)
             review_notes = review_result.get("review")
             if review_notes is None:
                 break
 
-            await self._log("reviser", "Revising draft based on feedback...")
+            await self._log("reviser", "正在根据反馈修订草稿……")
             revision = await agents["reviser"].run(
                 {**draft_state, "review": review_notes}
             )
@@ -173,22 +173,22 @@ class ChiefEditorAgent:
 
         await self._log(
             "chief_editor",
-            f"Starting the research process for query '{self.task.get('query')}'...",
+            f"正在启动查询“{self.task.get('query')}”的研究流程……",
         )
 
         initial_state = await agents["research"].run_initial_research({"task": self.task})
-        await self._log("researcher", "Initial research complete.")
+        await self._log("researcher", "初步研究已完成。")
 
         plan_state = {**initial_state}
         plan = await agents["editor"].plan_research(plan_state)
-        await self._log("editor", f"Planned sections: {plan.get('sections')}")
+        await self._log("editor", f"已规划章节：{plan.get('sections')}")
 
         human_feedback = await agents["human"].review_plan({**plan_state, **plan})
         if human_feedback.get("human_feedback"):
-            await self._log("human", f"Human feedback: {human_feedback.get('human_feedback')}")
+            await self._log("human", f"人工反馈：{human_feedback.get('human_feedback')}")
             plan_state = {**plan_state, **plan, **human_feedback}
             plan = await agents["editor"].plan_research(plan_state)
-            await self._log("editor", f"Revised sections: {plan.get('sections')}")
+            await self._log("editor", f"修订后的章节：{plan.get('sections')}")
 
         sections = plan.get("sections") or []
         title = plan.get("title")
@@ -204,12 +204,12 @@ class ChiefEditorAgent:
             "research_data": research_data,
         }
 
-        await self._log("writer", "Writing final report...")
+        await self._log("writer", "正在撰写最终报告……")
         writing = await agents["writer"].run(research_state)
         full_state = {**research_state, **writing}
 
-        await self._log("publisher", "Publishing final report...")
+        await self._log("publisher", "正在发布最终报告……")
         published = await agents["publisher"].run(full_state)
-        await self._log("chief_editor", "Research task completed.")
+        await self._log("chief_editor", "研究任务已完成。")
 
         return {**full_state, **published}

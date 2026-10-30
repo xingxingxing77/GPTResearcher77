@@ -74,7 +74,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       });
       
       if (!response.ok) {
-        throw new Error('Failed to get chat response');
+        throw new Error('追问请求失败');
       }
       
       const data = await response.json();
@@ -88,7 +88,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       // Show error message in chat
       onAddMessage({
         role: 'assistant',
-        content: 'Sorry, there was an error processing your request. Please try again.',
+        content: '抱歉，处理你的请求时出错，请重试。',
         timestamp: Date.now()
       });
     } finally {
@@ -114,7 +114,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               </div>
             </div>
             
-            <h3 className="text-lg font-medium text-white mb-2">Ask a question about this research report</h3>
+            <h3 className="text-lg font-medium text-white mb-2">就这份研究报告追问</h3>
             <p className="text-sm text-gray-400 max-w-md mx-auto">
               The AI has analyzed all the content and is ready to help you explore the findings. 
               Ask anything about the research, request summaries, or dig deeper into specific topics.

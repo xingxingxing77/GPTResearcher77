@@ -5,10 +5,10 @@ from .utils.llms import call_model
 
 sample_json = """
 {
-  "table_of_contents": A table of contents in markdown syntax (using '-') based on the research headers and subheaders,
-  "introduction": An indepth introduction to the topic in markdown syntax and hyperlink references to relevant sources,
-  "conclusion": A conclusion to the entire research based on all research data in markdown syntax and hyperlink references to relevant sources,
-  "sources": A list with strings of all used source links in the entire research data in markdown syntax and apa citation format. For example: ['-  Title, year, Author [source url](source)', ...]
+  "table_of_contents": "基于研究标题和子标题、使用 Markdown 语法（用 '-'）生成的目录",
+  "introduction": "用 Markdown 语法撰写、包含相关来源超链接引用的深入引言",
+  "conclusion": "基于全部研究数据、用 Markdown 语法撰写并包含相关来源超链接引用的结论",
+  "sources": ["- 标题, 年份, 作者 [source url](source)"]
 }
 """
 
@@ -22,11 +22,11 @@ class WriterAgent:
     def get_headers(self, research_state: dict):
         return {
             "title": research_state.get("title"),
-            "date": "Date",
-            "introduction": "Introduction",
-            "table_of_contents": "Table of Contents",
-            "conclusion": "Conclusion",
-            "references": "References",
+            "date": "日期",
+            "introduction": "引言",
+            "table_of_contents": "目录",
+            "conclusion": "结论",
+            "references": "参考文献",
         }
 
     async def write_sections(self, research_state: dict):
@@ -37,28 +37,27 @@ class WriterAgent:
         guidelines = task.get("guidelines")
 
         fact_notes = research_state.get('fact_check_notes')
-        fact_notes_str = f"Fact Checker Notes: {fact_notes}. You MUST revise the introduction and conclusion to address these issues.\n" if fact_notes else ""
+        fact_notes_str = f"事实核查意见：{fact_notes}。你必须修订引言和结论，以回应这些问题。\n" if fact_notes else ""
 
         prompt = [
             {
                 "role": "system",
-                "content": "You are a research writer. Your sole purpose is to write a well-written "
-                "research reports about a "
-                "topic based on research findings and information.\n ",
+                "content": "你是一名研究报告撰写者。你的唯一目标是根据研究发现和信息，"
+                "撰写结构良好、内容优质的研究报告。\n ",
             },
             {
                 "role": "user",
-                "content": f"Today's date is {datetime.now().strftime('%d/%m/%Y')}\n."
-                f"Query or Topic: {query}\n"
-                f"Research data: {str(data)}\n"
+                "content": f"今天的日期是 {datetime.now().strftime('%Y年%m月%d日')}。"
+                f"查询或主题：{query}\n"
+                f"研究数据：{str(data)}\n"
                 f"{fact_notes_str}"
-                f"Your task is to write an in depth, well written and detailed "
-                f"introduction and conclusion to the research report based on the provided research data. "
-                f"Do not include headers in the results.\n"
-                f"You MUST include any relevant sources to the introduction and conclusion as markdown hyperlinks -"
-                f"For example: 'This is a sample text. ([url website](url))'\n\n"
-                f"{f'You must follow the guidelines provided: {guidelines}' if follow_guidelines else ''}\n"
-                f"You MUST return nothing but a JSON in the following format (without json markdown):\n"
+                f"你的任务是根据提供的研究数据，为研究报告撰写一份深入、优质、详细的"
+                f"引言和结论。"
+                f"结果中不要包含标题。\n"
+                f"你必须在引言和结论中包含所有相关来源，并使用 markdown 超链接——"
+                f"例如：'这是一段示例文本。([url website](url))'\n\n"
+                f"{f'你必须遵循以下写作要求：{guidelines}' if follow_guidelines else ''}\n"
+                f"你必须只返回以下格式的 JSON（不要带 json markdown 代码块）：\n"
                 f"{sample_json}\n\n",
             },
         ]
@@ -74,16 +73,16 @@ class WriterAgent:
         prompt = [
             {
                 "role": "system",
-                "content": """You are a research writer. 
-Your sole purpose is to revise the headers data based on the given guidelines.""",
+                "content": """你是一名研究报告撰写者。
+你的唯一目标是根据给定写作要求修订标题数据。""",
             },
             {
                 "role": "user",
-                "content": f"""Your task is to revise the given headers JSON based on the guidelines given.
-You are to follow the guidelines but the values should be in simple strings, ignoring all markdown syntax.
-You must return nothing but a JSON in the same format as given in headers data.
-Guidelines: {task.get("guidelines")}\n
-Headers Data: {headers}\n
+                "content": f"""你的任务是根据给定写作要求修订提供的标题 JSON。
+你需要遵循写作要求，但值应为简单字符串，忽略所有 markdown 语法。
+你必须只返回与标题数据相同格式的 JSON。
+写作要求：{task.get("guidelines")}\n
+标题数据：{headers}\n
 """,
             },
         ]
@@ -100,12 +99,12 @@ Headers Data: {headers}\n
             await self.stream_output(
                 "logs",
                 "writing_report",
-                f"Writing final research report based on research data...",
+                f"正在基于研究数据撰写最终研究报告……",
                 self.websocket,
             )
         else:
             print_agent_output(
-                f"Writing final research report based on research data...",
+                f"正在基于研究数据撰写最终研究报告……",
                 agent="WRITER",
             )
 
@@ -131,12 +130,12 @@ Headers Data: {headers}\n
                 await self.stream_output(
                     "logs",
                     "rewriting_layout",
-                    "Rewriting layout based on guidelines...",
+                    "正在根据写作要求调整报告结构……",
                     self.websocket,
                 )
             else:
                 print_agent_output(
-                    "Rewriting layout based on guidelines...", agent="WRITER"
+                    "正在根据写作要求调整报告结构……", agent="WRITER"
                 )
             headers = await self.revise_headers(
                 task=research_state.get("task"), headers=headers

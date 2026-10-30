@@ -325,7 +325,7 @@ class GPTResearcher:
 
             except Exception as e:
                 import logging
-                logging.getLogger('research').error(f"Error in _log_event: {e}", exc_info=True)
+                logging.getLogger('research').error(f"_log_event 出错：{e}", exc_info=True)
 
     async def conduct_research(self, on_progress=None):
         """执行研究流程。
@@ -572,7 +572,7 @@ class GPTResearcher:
         """并发调用所有已配置的检索器并合并结果。
 
         结果按 URL 去重（同时检查不同检索器使用的 ``url`` 和 ``href`` 键）。
-        抛异常的检索器会被跳过，避免单个失败的提供方中断整个搜索。
+        抛异常的检索器会被跳过，避免单个失败的提供商中断整个搜索。
 
         Args:
             query: 搜索查询。

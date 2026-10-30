@@ -135,7 +135,7 @@ export default function DesktopShell({
             <SettingsIcon />
             研究偏好
           </button>
-          <p className="wd-side-note">本地运行 · 历史与文档保存在你的服务端</p>
+          <p className="wd-side-note">本地运行 · 研究记录与文档保存在你的服务端</p>
         </div>
       </aside>
 

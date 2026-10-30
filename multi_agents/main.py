@@ -24,7 +24,7 @@ def open_task():
         task = json.load(f)
 
     if not task:
-        raise Exception("No task found. Please ensure a valid task.json file is present in the multi_agents directory and contains the necessary task information.")
+        raise Exception("未找到任务。请确认 multi_agents 目录中存在有效的 task.json，并包含必要的任务信息。")
 
     # 若环境变量中定义了 STRATEGIC_LLM，则用其覆盖模型
     strategic_llm = os.environ.get("STRATEGIC_LLM")

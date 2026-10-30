@@ -238,15 +238,15 @@ def create_search_tool(search_function: Callable[[str], Dict]) -> Callable:
     """
     @tool
     def search_tool(query: str) -> str:
-        """Search for current events or online information when you need new knowledge that doesn't exist in the current context"""
+        """当需要当前上下文之外的最新事件或网络信息时，执行网络搜索"""
         try:
             results = search_function(query)
             if results and 'results' in results:
-                search_content = f"Search results for '{query}':\n\n"
+                search_content = f"搜索查询 '{query}' 的结果：\n\n"
                 for result in results['results'][:5]:
-                    search_content += f"Title: {result.get('title', '')}\n"
-                    search_content += f"Content: {result.get('content', '')[:300]}...\n"
-                    search_content += f"URL: {result.get('url', '')}\n\n"
+                    search_content += f"标题：{result.get('title', '')}\n"
+                    search_content += f"内容：{result.get('content', '')[:300]}……\n"
+                    search_content += f"URL：{result.get('url', '')}\n\n"
                 return search_content
             else:
                 return f"未找到与 {query} 相关的搜索结果"

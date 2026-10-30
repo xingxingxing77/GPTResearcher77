@@ -103,7 +103,7 @@ class DetailedReport:
             for subtopic in subtopics_data.subtopics:
                 all_subtopics.append({"task": subtopic.task})
         else:
-            print(f"Unexpected subtopics data format: {subtopics_data}")
+            print(f"子主题数据格式异常：{subtopics_data}")
 
         return all_subtopics
 

@@ -58,17 +58,17 @@ class DeepResearch:
             {
                 "role": "system",
                 "content": (
-                    "You are an expert researcher helping to clarify research directions. "
-                    "Return valid JSON only."
+                    "你是一名帮助厘清研究方向的资深研究者。"
+                    "只返回有效的 JSON。"
                 ),
             },
             {
                 "role": "user",
                 "content": (
-                    f"Given the following query from the user, ask some follow up questions to clarify the research direction. "
-                    f"Return a maximum of {num_questions} questions, but feel free to return less if the original query is clear.\n\n"
-                    'Return ONLY a JSON object using this exact schema:\n{"questions": ["<question 1>", "<question 2>"]}\n\n'
-                    f"Query: {query}"
+                    f"根据用户给出的查询，提出一些后续问题以厘清研究方向。"
+                    f"最多返回 {num_questions} 个问题；如果原始查询已经足够清楚，可以少返回一些。\n\n"
+                    '只返回一个 JSON 对象，使用以下精确结构：\n{"questions": ["<问题 1>", "<问题 2>"]}\n\n'
+                    f"查询：{query}"
                 ),
             },
         ]
@@ -90,18 +90,18 @@ class DeepResearch:
             {
                 "role": "system",
                 "content": (
-                    "You are an expert researcher generating search queries. "
-                    "Return valid JSON only. Do not include markdown, code fences, bullets, numbering, or prose."
+                    "你是一名擅长生成搜索查询的资深研究者。"
+                    "只返回有效的 JSON。不要包含 markdown、代码块、项目符号、编号或额外说明。"
                 ),
             },
             {
                 "role": "user",
                 "content": (
-                    f"Given the following prompt, generate {num_queries} unique search queries to research the topic thoroughly. "
-                    "For each query, provide a research goal.\n\n"
-                    'Return ONLY a JSON array of objects using this exact schema:\n'
-                    '[{"query": "<search query>", "researchGoal": "<research goal>"}]\n\n'
-                    f"Prompt: {query}"
+                    f"根据以下提示，生成 {num_queries} 条不重复的搜索查询，以充分研究该主题。"
+                    "每条查询都要给出一个研究目标。\n\n"
+                    '只返回一个 JSON 对象数组，使用以下精确结构：\n'
+                    '[{"query": "<搜索查询>", "researchGoal": "<研究目标>"}]\n\n'
+                    f"提示：{query}"
                 ),
             },
         ]
@@ -122,19 +122,19 @@ class DeepResearch:
             {
                 "role": "system",
                 "content": (
-                    "You are an expert researcher analyzing search results. "
-                    "Return valid JSON only."
+                    "你是一名分析搜索结果的资深研究者。"
+                    "只返回有效的 JSON。"
                 ),
             },
             {
                 "role": "user",
                 "content": (
-                    f"Given the following research results for the query '{query}', extract key learnings and suggest "
-                    "follow-up questions. For each learning, include a citation to the source URL if available.\n\n"
-                    'Return ONLY a JSON object using this exact schema:\n'
-                    '{"learnings": [{"insight": "<insight>", "sourceUrl": "<url or empty string>"}], '
-                    '"followUpQuestions": ["<question 1>", "<question 2>"]}\n\n'
-                    f"Research results:\n{context}"
+                    f"根据以下查询 '{query}' 的研究结果，提取关键学习点并提出"
+                    "后续问题。每条学习点都应尽可能附上来源 URL 引用。\n\n"
+                    '只返回一个 JSON 对象，使用以下精确结构：\n'
+                    '{"learnings": [{"insight": "<见解>", "sourceUrl": "<url 或空字符串>"}], '
+                    '"followUpQuestions": ["<问题 1>", "<问题 2>"]}\n\n'
+                    f"研究结果：\n{context}"
                 ),
             },
         ]
@@ -229,7 +229,7 @@ class DeepResearch:
                     }
 
                 except Exception as e:
-                    logger.error(f"Error processing query '{serp_query['query']}': {str(e)}")
+                    logger.error(f"处理查询“{serp_query['query']}”时出错：{str(e)}")
                     return None
 
         # 按上限并发处理查询
@@ -281,13 +281,14 @@ class DeepResearch:
         follow_up_questions = await self.generate_feedback(self.query)
 
         # 收集回答（实际场景中通常来自用户交互）
-        answers = ["Automatically proceeding with research"] * len(follow_up_questions)
+        answers = ["自动继续研究"] * len(follow_up_questions)
 
         # 合并查询与问答
+        qa_pairs = " ".join([f"问：{q}\n答：{a}" for q, a in zip(follow_up_questions, answers)])
         combined_query = f"""
-        Initial Query: {self.query}
-        Follow-up Questions and Answers:
-        {' '.join([f'Q: {q}\nA: {a}' for q, a in zip(follow_up_questions, answers)])}
+        初始查询：{self.query}
+        后续问题与回答：
+        {qa_pairs}
         """
 
         # 执行深度研究

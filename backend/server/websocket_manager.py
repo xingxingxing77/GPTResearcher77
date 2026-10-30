@@ -47,7 +47,7 @@ class WebSocketManager:
                 else:
                     break
             except Exception as e:
-                print(f"Error in sender task: {e}")
+                print(f"发送任务出错：{e}")
                 break
 
     async def connect(self, websocket: WebSocket):
@@ -59,7 +59,7 @@ class WebSocketManager:
             self.sender_tasks[websocket] = asyncio.create_task(
                 self.start_sender(websocket))
         except Exception as e:
-            print(f"Error connecting websocket: {e}")
+            print(f"连接 WebSocket 出错：{e}")
             if websocket in self.active_connections:
                 await self.disconnect(websocket)
 
@@ -122,11 +122,11 @@ async def run_agent(task, report_type, report_source, source_urls, document_urls
     # 通过 mcp_configs/mcp_strategy 参数配置的——这里无需修改 os.environ
     # （修改 os.environ 会跨请求残留并影响无关会话，见 issue #1676）。
     if mcp_enabled and mcp_configs:
-        print(f"🔧 MCP enabled with strategy '{mcp_strategy}' and {len(mcp_configs)} server(s)")
+        print(f"🔧 已启用 MCP，策略为“{mcp_strategy}”，共 {len(mcp_configs)} 个服务器")
         await logs_handler.send_json({
             "type": "logs",
             "content": "mcp_init",
-            "output": f"🔧 MCP enabled with strategy '{mcp_strategy}' and {len(mcp_configs)} server(s)"
+            "output": f"🔧 已启用 MCP，策略为“{mcp_strategy}”，共 {len(mcp_configs)} 个服务器"
         })
 
     # 根据报告类型初始化研究者

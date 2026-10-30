@@ -24,13 +24,13 @@ const FileUpload = () => {
       {error && <p className="mb-2 text-sm text-red-400">{error}</p>}
       <div {...getRootProps()} style={{ border: '2px dashed #cccccc', padding: '20px', textAlign: 'center' }}>
         <input {...getInputProps()} />
-        <p>{busy ? 'Uploading…' : "Drag 'n' drop some files here, or click to select files"}</p>
+        <p>{busy ? '上传中……' : "将文件拖到此处，或点击选择文件"}</p>
         <p className="mt-1 text-xs text-gray-400">每个文件单独上传；同名文件会先确认覆盖。</p>
       </div>
 
-      <h2 className={"text-gray-900 mt-2 text-xl"}>Uploaded Files</h2>
+      <h2 className={"text-gray-900 mt-2 text-xl"}>已上传文件</h2>
       {loading ? (
-        <p className="text-sm text-gray-400">Loading document list…</p>
+        <p className="text-sm text-gray-400">正在加载文档列表……</p>
       ) : files.length === 0 ? (
         <p className="text-sm text-gray-400">文档库为空。本地/混合研究前请先上传文档。</p>
       ) : (

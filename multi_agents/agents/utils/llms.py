@@ -32,5 +32,5 @@ async def call_model(
         return response
 
     except Exception as e:
-        print("⚠️ Error in calling model")
-        logger.error(f"Error in calling model: {e}")
+        print("⚠️ 调用模型出错")
+        logger.error(f"调用模型出错：{e}")

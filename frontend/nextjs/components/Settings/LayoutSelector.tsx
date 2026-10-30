@@ -3,8 +3,8 @@ import OptionSelect from '@/components/common/OptionSelect';
 import { useIsMobile } from '@/hooks/useIsMobile';
 
 const LAYOUT_OPTIONS = [
-  { value: 'research', label: 'Research - Traditional research layout with detailed results' },
-  { value: 'copilot', label: 'Copilot - Side-by-side research and chat interface' },
+  { value: 'research', label: '研究——传统研究布局，展示详细结果' },
+  { value: 'copilot', label: '副驾驶——研究与追问并排界面' },
 ];
 
 interface LayoutSelectorProps {
@@ -23,9 +23,9 @@ export default function LayoutSelector({ layoutType, onLayoutChange }: LayoutSel
 
   return (
     <div className="form-group">
-      <span className="agent_question">Layout Type </span>
+      <span className="agent_question">布局类型 </span>
       <OptionSelect
-        label="Layout Type"
+        label="布局类型"
         value={layoutType}
         options={LAYOUT_OPTIONS}
         onChange={onLayoutChange}

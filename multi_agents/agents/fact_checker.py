@@ -15,16 +15,16 @@ class FactCheckerAgent:
         conclusion = research_state.get("conclusion", "")
         data = research_state.get("research_data", [])
         
-        draft = f"Introduction:\n{intro}\n\nSections Data:\n{data}\n\nConclusion:\n{conclusion}"
+        draft = f"引言：\n{intro}\n\n章节数据：\n{data}\n\n结论：\n{conclusion}"
 
         prompt = [
             {
                 "role": "system",
-                "content": "You are a diligent Fact Checker Agent. Your goal is to review a research report draft, identify potential factual inaccuracies, hallucinations, or inconsistencies based on the provided research context, and decide if it needs to be sent back to the writer for revision.",
+                "content": "你是一名严谨的事实核查智能体。你的目标是审阅研究报告草稿，依据提供的研究上下文识别潜在的事实错误、幻觉或前后不一致，并判断是否需要退回给撰写者修订。",
             },
             {
                 "role": "user",
-                "content": f"Review the following draft for factual accuracy:\n\n{draft}\n\nIf you find critical errors, provide a list of them so the writer can revise the draft. If the draft is factually sound, return exactly the string 'None'. Do not return any other text if it is accepted."
+                "content": f"请核查以下草稿的事实准确性：\n\n{draft}\n\n如果发现关键错误，请列出这些问题，以便撰写者修订草稿。如果草稿事实无误，请只返回字符串 'None'。如果通过核查，不要返回其他任何文本。"
             }
         ]
 
@@ -36,11 +36,11 @@ class FactCheckerAgent:
             await self.stream_output(
                 "logs",
                 "fact_checking",
-                f"Checking facts in the assembled draft...",
+                f"正在核查汇总草稿中的事实……",
                 self.websocket,
             )
         else:
-            print_agent_output(f"Checking facts in the assembled draft...", agent="FACT_CHECKER")
+            print_agent_output(f"正在核查汇总草稿中的事实……", agent="FACT_CHECKER")
 
         review = await self.check_facts(research_state)
 
@@ -49,14 +49,14 @@ class FactCheckerAgent:
         if is_none_accept_response(review):
             review = None
             if self.websocket and self.stream_output:
-                await self.stream_output("logs", "fact_checking", "Draft accepted by Fact Checker.", self.websocket)
+                await self.stream_output("logs", "fact_checking", "草稿已通过事实核查。", self.websocket)
             else:
-                print_agent_output("Draft accepted by Fact Checker.", agent="FACT_CHECKER")
+                print_agent_output("草稿已通过事实核查。", agent="FACT_CHECKER")
         else:
             if self.websocket and self.stream_output:
-                await self.stream_output("logs", "fact_checking", f"Fact Checker found issues: {review}...", self.websocket)
+                await self.stream_output("logs", "fact_checking", f"事实核查发现问题：{review}……", self.websocket)
             else:
-                print_agent_output(f"Fact Checker found issues: {review}...", agent="FACT_CHECKER")
+                print_agent_output(f"事实核查发现问题：{review}……", agent="FACT_CHECKER")
 
         out = {"fact_check_notes": review}
         if review is not None:

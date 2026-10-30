@@ -26,7 +26,7 @@ export default function DomainFilter({
           type="text"
           value={newDomain}
           onChange={(e) => setNewDomain(e.target.value)}
-          placeholder="Filter by domain (e.g., techcrunch.com)"
+          placeholder="按域名筛选（例如 techcrunch.com）"
           className="input-static"
           onKeyPress={(e) => {
             if (e.key === "Enter") {

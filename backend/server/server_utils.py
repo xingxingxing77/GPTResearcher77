@@ -17,6 +17,7 @@ import logging
 import hashlib
 
 from .multi_agent_runner import run_multi_agent_task
+from .error_messages import friendly_error
 
 # 导入聊天智能体
 try:
@@ -141,7 +142,7 @@ async def handle_start_command(websocket, data: str, manager):
     ) = extract_command_data(json_data)
 
     if not task or not report_type:
-        print("Error: Missing task or report_type")
+        print("错误：缺少 task 或 report_type")
         return
 
     # 创建带 websocket 与 task 的日志处理器
@@ -180,7 +181,7 @@ async def handle_start_command(websocket, data: str, manager):
 
 async def handle_human_feedback(data: str):
     feedback_data = json.loads(data[14:])  # Remove "human_feedback" prefix
-    print(f"Received human feedback: {feedback_data}")
+    print(f"收到人工反馈：{feedback_data}")
     # TODO: 增加将反馈转发给相应智能体或更新研究状态的逻辑
 
 
@@ -202,7 +203,7 @@ async def handle_chat_command(websocket, data: str):
         if not messages:
             await websocket.send_json({
                 "type": "chat",
-                "content": "No message provided.",
+                "content": "未提供消息内容。",
                 "role": "assistant"
             })
             return
@@ -211,7 +212,7 @@ async def handle_chat_command(websocket, data: str):
         if ChatAgentWithMemory is None:
             await websocket.send_json({
                 "type": "chat",
-                "content": "Chat functionality is not available. Please check the server configuration.",
+                "content": "聊天功能不可用，请检查服务器配置。",
                 "role": "assistant"
             })
             return
@@ -236,20 +237,20 @@ async def handle_chat_command(websocket, data: str):
             } if tool_calls_metadata else None
         })
         
-        logger.info(f"Chat response sent successfully")
+        logger.info(f"聊天响应已发送")
         
     except json.JSONDecodeError as e:
-        logger.error(f"Failed to parse chat data: {e}")
+        logger.error(f"解析聊天数据失败：{e}")
         await websocket.send_json({
             "type": "chat",
-            "content": f"Error: Invalid message format - {str(e)}",
+            "content": friendly_error(e),
             "role": "assistant"
         })
     except Exception as e:
-        logger.error(f"Error handling chat command: {e}\n{traceback.format_exc()}")
+        logger.error(f"处理聊天命令时出错：{e}\n{traceback.format_exc()}")
         await websocket.send_json({
             "type": "chat",
-            "content": f"Error processing your message: {str(e)}",
+            "content": friendly_error(e),
             "role": "assistant"
         })
 
@@ -305,7 +306,7 @@ async def handle_file_upload(file, DOC_PATH: str) -> Dict[str, str]:
     file_path = os.path.join(DOC_PATH, filename)
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
-    logger.info("File uploaded to %s", file_path)
+    logger.info("文件已上传到 %s", file_path)
 
     document_loader = DocumentLoader(DOC_PATH)
     parsed = await document_loader.load_file(file_path)
@@ -322,11 +323,11 @@ async def handle_file_deletion(filename: str, DOC_PATH: str) -> JSONResponse:
     file_path = os.path.join(DOC_PATH, os.path.basename(filename))
     if os.path.exists(file_path):
         os.remove(file_path)
-        logger.info("File deleted: %s", file_path)
-        return JSONResponse(content={"message": "File deleted successfully"})
+        logger.info("文件已删除：%s", file_path)
+        return JSONResponse(content={"message": "文件已删除"})
     else:
-        logger.warning("File not found: %s", file_path)
-        return JSONResponse(status_code=404, content={"message": "File not found"})
+        logger.warning("文件不存在：%s", file_path)
+        return JSONResponse(status_code=404, content={"message": "文件不存在"})
 
 
 async def execute_multi_agents(manager) -> Any:
@@ -335,7 +336,7 @@ async def execute_multi_agents(manager) -> Any:
         report = await run_multi_agent_task("Is AI in a hype cycle?", websocket, stream_output)
         return {"report": report}
     else:
-        return JSONResponse(status_code=400, content={"message": "No active WebSocket connection"})
+        return JSONResponse(status_code=400, content={"message": "当前没有活动的 WebSocket 连接"})
 
 
 async def handle_websocket_communication(websocket, manager):
@@ -346,15 +347,15 @@ async def handle_websocket_communication(websocket, manager):
             try:
                 await awaitable
             except asyncio.CancelledError:
-                logger.info("Task cancelled.")
+                logger.info("任务已取消。")
                 raise
             except Exception as e:
-                logger.error(f"Error running task: {e}\n{traceback.format_exc()}")
+                logger.error(f"运行任务时出错：{e}\n{traceback.format_exc()}")
                 await websocket.send_json(
                     {
                         "type": "logs",
                         "content": "error",
-                        "output": f"Error: {e}",
+                        "output": friendly_error(e),
                     }
                 )
 
@@ -364,46 +365,46 @@ async def handle_websocket_communication(websocket, manager):
         while True:
             try:
                 data = await websocket.receive_text()
-                logger.info(f"Received WebSocket message: {data[:50]}..." if len(data) > 50 else data)
+                logger.info(f"收到 WebSocket 消息：{data[:50]}……" if len(data) > 50 else data)
                 
                 if data == "ping":
                     await websocket.send_text("pong")
                 elif running_task and not running_task.done():
                     # 若已有任务在运行，则丢弃新请求
                     logger.warning(
-                        f"Received request while task is already running. Request data preview: {data[: min(20, len(data))]}..."
+                        f"任务运行期间收到新请求。请求预览：{data[: min(20, len(data))]}……"
                     )
                     await websocket.send_json(
                         {
                             "type": "logs",
                             "content": "warning",
-                            "output": "Task already running. Please wait.",
+                            "output": "已有任务正在运行，请稍候。",
                         }
                     )
                 # 先去空白再判断前缀，使指令识别更统一
                 elif data.strip().startswith("start"):
-                    logger.info(f"Processing start command")
+                    logger.info(f"正在处理 start 命令")
                     running_task = run_long_running_task(
                         handle_start_command(websocket, data, manager)
                     )
                 elif data.strip().startswith("human_feedback"):
-                    logger.info(f"Processing human_feedback command")
+                    logger.info(f"正在处理 human_feedback 命令")
                     running_task = run_long_running_task(handle_human_feedback(data))
                 elif data.strip().startswith("chat"):
-                    logger.info(f"Processing chat command")
+                    logger.info(f"正在处理 chat 命令")
                     running_task = run_long_running_task(handle_chat_command(websocket, data))
                 else:
-                    error_msg = f"Error: Unknown command or not enough parameters provided. Received: '{data[:100]}...'" if len(data) > 100 else f"Error: Unknown command or not enough parameters provided. Received: '{data}'"
+                    error_msg = f"错误：未知命令或参数不足。收到：“{data[:100]}……”" if len(data) > 100 else f"错误：未知命令或参数不足。收到：“{data}”"
                     logger.error(error_msg)
                     print(error_msg)
                     await websocket.send_json({
                         "type": "error",
                         "content": "error",
-                        "output": "Unknown command received by server"
+                        "output": "服务器收到未知命令"
                     })
             except Exception as e:
-                logger.error(f"WebSocket error: {str(e)}\n{traceback.format_exc()}")
-                print(f"WebSocket error: {e}")
+                logger.error(f"WebSocket 出错：{str(e)}\n{traceback.format_exc()}")
+                print(f"WebSocket 出错：{e}")
                 break
     finally:
         if running_task and not running_task.done():

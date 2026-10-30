@@ -21,7 +21,7 @@ def open_task() -> dict:
 
     if not task:
         raise Exception(
-            "No task found. Please ensure a valid task.json file is present in the multi_agents/ag2 directory."
+            "未找到任务。请确认 multi_agents/ag2 目录中存在有效的 task.json。"
         )
 
     strategic_llm = os.environ.get("STRATEGIC_LLM")

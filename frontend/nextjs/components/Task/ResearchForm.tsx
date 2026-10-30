@@ -99,10 +99,10 @@ export default function ResearchForm({
     >
       <div className="form-group">
         <label htmlFor="report_type" className="agent_question">
-          Report Type{" "}
+          报告类型{" "}
         </label>
         <OptionSelect
-          label="Report Type"
+          label="报告类型"
           value={report_type}
           options={REPORT_TYPE_OPTIONS}
           onChange={(value) => updateSettings({ report_type: value })}
@@ -113,10 +113,10 @@ export default function ResearchForm({
 
       <div className="form-group">
         <label htmlFor="report_source" className="agent_question">
-          Report Source{" "}
+          报告来源{" "}
         </label>
         <OptionSelect
-          label="Report Source"
+          label="报告来源"
           value={report_source}
           options={REPORT_SOURCE_OPTIONS}
           onChange={(value) => updateSettings({ report_source: value })}

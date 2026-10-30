@@ -33,7 +33,7 @@ async def write_text_to_md(text: str, path: str) -> str:
     task = uuid.uuid4().hex
     file_path = f"{path}/{task}.md"
     await write_to_file(file_path, text)
-    print(f"Report written to {file_path}")
+    print(f"报告已写入 {file_path}")
     return file_path
 
 
@@ -60,9 +60,9 @@ async def write_md_to_pdf(text: str, path: str) -> str:
                md_content=text,
                css_file_path=css_path,
                base_url=None)
-        print(f"Report written to {file_path}")
+        print(f"报告已写入 {file_path}")
     except Exception as e:
-        print(f"Error in converting Markdown to PDF: {e}")
+        print(f"将 Markdown 转换为 PDF 时出错：{e}")
         return ""
 
     encoded_file_path = urllib.parse.quote(file_path)
@@ -94,11 +94,11 @@ async def write_md_to_word(text: str, path: str) -> str:
         # 将 docx 文档保存到 file_path
         doc.save(file_path)
 
-        print(f"Report written to {file_path}")
+        print(f"报告已写入 {file_path}")
 
         encoded_file_path = urllib.parse.quote(file_path)
         return encoded_file_path
 
     except Exception as e:
-        print(f"Error in converting Markdown to DOCX: {e}")
+        print(f"将 Markdown 转换为 DOCX 时出错：{e}")
         return ""

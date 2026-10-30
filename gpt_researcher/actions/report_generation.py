@@ -157,6 +157,12 @@ async def summarize_url(
     return ""
 
 
+"""
+详细报告是按子话题逐个撰写的。本函数先让模型「预告」当前子话题打算用哪些章节标题，
+调用方（detailed_report.py）再拿这批预告标题去和已写过的小节做相似匹配，捞回重复内容，
+连同已有标题一起塞进写报告的提示词，约束模型「别复用这些标题、别重复这些内容」。
+也就是说：这里的返回值不是报告正文的标题本身，而是子话题之间防重复用的「查重锚点」。
+"""
 async def generate_draft_section_titles(
     query: str,
     current_subtopic: str,
@@ -169,7 +175,7 @@ async def generate_draft_section_titles(
     **kwargs
 ) -> List[str]:
     """
-    为报告生成草稿章节标题。
+    为当前子话题起草「预告章节标题」，供调用方做跨子话题查重（并非报告正文标题）。
 
     Args:
         query (str): 研究查询。
@@ -260,17 +266,17 @@ async def generate_report(
     # 若有预生成图片，则追加图片使用说明
     if available_images:
         images_info = "\n".join([
-            f"- Image {i+1}: ![{img.get('title', img.get('alt_text', 'Illustration'))}]({img['url']}) - {img.get('section_hint', 'General')}"
+            f"- 图片 {i+1}: ![{img.get('title', img.get('alt_text', '插图'))}]({img['url']}) - {img.get('section_hint', '通用')}"
             for i, img in enumerate(available_images)
         ])
         content += f"""
 
-AVAILABLE IMAGES:
-You have the following pre-generated images available. Embed them in relevant sections of your report using the exact markdown syntax provided:
+可用图片：
+你拥有以下预生成图片。请使用提供的精确 markdown 语法，将它们嵌入报告的相关章节：
 
 {images_info}
 
-Place each image on its own line after the relevant section header or paragraph. Use all available images where they add value to the content."""
+请把每张图片单独放在相关章节标题或段落之后的一行。在所有能增加内容价值的地方使用可用图片。"""
     try:
         report = await create_chat_completion(
             model=cfg.smart_llm_model,

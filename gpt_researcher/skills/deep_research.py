@@ -67,7 +67,7 @@ def _load_repaired_json(response: str) -> Any:
             return json_repair.loads(candidate)
         except Exception as exc:
             logger.debug(
-                "json_repair failed on candidate (%d chars): %s",
+                "json_repair 解析候选内容失败（%d 字符）：%s",
                 len(candidate), exc,
             )
             continue
@@ -262,18 +262,18 @@ class DeepResearchSkill:
             {
                 "role": "system",
                 "content": (
-                    "You are an expert researcher generating search queries. "
-                    "Return valid JSON only. Do not include markdown, code fences, bullets, numbering, or prose."
+                    "你是一名擅长生成搜索查询的资深研究者。"
+                    "只返回有效的 JSON。不要包含 markdown、代码块、项目符号、编号或额外说明。"
                 ),
             },
             {
                 "role": "user",
                 "content": (
-                    f"Given the following prompt, generate {num_queries} unique search queries to research the topic thoroughly. "
-                    "For each query, provide a research goal.\n\n"
-                    "Return ONLY a JSON array of objects using this exact schema:\n"
-                    '[{"query": "<search query>", "researchGoal": "<research goal>"}]\n\n'
-                    f"Prompt: {query}"
+                    f"根据以下提示，生成 {num_queries} 条不重复的搜索查询，以充分研究该主题。"
+                    "每条查询都要给出一个研究目标。\n\n"
+                    "只返回一个 JSON 对象数组，使用以下精确结构：\n"
+                    '[{"query": "<搜索查询>", "researchGoal": "<研究目标>"}]\n\n'
+                    f"提示：{query}"
                 ),
             },
         ]
@@ -312,23 +312,23 @@ class DeepResearchSkill:
             {
                 "role": "system",
                 "content": (
-                    "You are an expert researcher. Your task is to analyze the original query and search results, "
-                    "then generate targeted questions that explore different aspects and time periods of the topic. "
-                    "Return valid JSON only."
+                    "你是一名资深研究者。你的任务是分析原始查询和搜索结果，"
+                    "然后生成有针对性的问题，覆盖主题的不同方面和时间范围。"
+                    "只返回有效的 JSON。"
                 ),
             },
             {"role": "user",
-             "content": f"""Original query: {query}
+             "content": f"""原始查询：{query}
 
-Current time: {current_time}
+当前时间：{current_time}
 
-Search results:
+搜索结果：
 {search_results}
 
-Based on these results, the original query, and the current time, generate {num_questions} unique questions. Each question should explore a different aspect or time period of the topic, considering recent developments up to {current_time}.
+基于这些结果、原始查询和当前时间，生成 {num_questions} 个不重复的问题。每个问题应覆盖主题的不同方面或时间范围，并考虑截至 {current_time} 的最新进展。
 
-Return ONLY a JSON object using this exact schema:
-{{"questions": ["<question 1>", "<question 2>"]}}"""}
+只返回一个 JSON 对象，使用以下精确结构：
+{{"questions": ["<问题 1>", "<问题 2>"]}}"""}
         ]
 
         response = await create_chat_completion(
@@ -347,18 +347,18 @@ Return ONLY a JSON object using this exact schema:
             {
                 "role": "system",
                 "content": (
-                    "You are an expert researcher analyzing search results. "
-                    "Return valid JSON only."
+                    "你是一名分析搜索结果的资深研究者。"
+                    "只返回有效的 JSON。"
                 ),
             },
             {"role": "user",
              "content": (
-                 f"Given the following research results for the query '{query}', extract key learnings and suggest "
-                 "follow-up questions. For each learning, include a citation to the source URL if available.\n\n"
-                 "Return ONLY a JSON object using this exact schema:\n"
-                 '{"learnings": [{"insight": "<insight>", "sourceUrl": "<url or empty string>"}], '
-                 '"followUpQuestions": ["<question 1>", "<question 2>"]}\n\n'
-                 f"Research results:\n{context}"
+                 f"根据以下查询 '{query}' 的研究结果，提取关键学习点并提出"
+                 "后续问题。每条学习点都应尽可能附上来源 URL 引用。\n\n"
+                 "只返回一个 JSON 对象，使用以下精确结构：\n"
+                 '{"learnings": [{"insight": "<见解>", "sourceUrl": "<url 或空字符串>"}], '
+                 '"followUpQuestions": ["<问题 1>", "<问题 2>"]}\n\n'
+                 f"研究结果：\n{context}"
              )}
         ]
 
@@ -399,12 +399,12 @@ Return ONLY a JSON object using this exact schema:
             on_progress(progress)
 
         # 生成搜索查询
-        print(f"🔎 Generating {breadth} search queries...", flush=True)
+        print(f"🔎 正在生成 {breadth} 条搜索查询……", flush=True)
         serp_queries = await self.generate_search_queries(query, num_queries=breadth)
-        print(f"✅ Generated {len(serp_queries)} queries: {[q['query'] for q in serp_queries]}", flush=True)
+        print(f"✅ 已生成 {len(serp_queries)} 条查询：{[q['query'] for q in serp_queries]}", flush=True)
         progress.total_queries = len(serp_queries)
         if not serp_queries:
-            logger.warning("Deep research generated zero search queries; stopping descent.")
+            logger.warning("深度研究未生成任何搜索查询，停止继续下探。")
             return {
                 'learnings': all_learnings,
                 'visited_urls': all_visited_urls,
@@ -476,8 +476,8 @@ Return ONLY a JSON object using this exact schema:
                 except Exception as e:
                     import traceback
                     error_details = traceback.format_exc()
-                    logger.error(f"Error processing query '{serp_query['query']}': {str(e)}")
-                    print(f"\n❌ DEEP RESEARCH ERROR: {str(e)}\n{error_details}", flush=True)
+                    logger.error(f"处理查询“{serp_query['query']}”时出错：{str(e)}")
+                    print(f"\n❌ 深度研究出错：{str(e)}\n{error_details}", flush=True)
                     return None
 
         # 按上限并发处理查询
@@ -495,11 +495,11 @@ Return ONLY a JSON object using this exact schema:
         # 无限生成后续问题。
         if not results:
             logger.warning(
-                "Deep research produced no successful query results at depth=%s; stopping descent.",
+                "深度研究在 depth=%s 未获得成功的查询结果，停止继续下探。",
                 depth,
             )
             print(
-                f"\nDEEP RESEARCH: no successful results at depth={depth}; stopping to avoid infinite work.",
+                f"\n深度研究：depth={depth} 未获得成功结果，停止以避免无限运行。",
                 flush=True,
             )
             return {
@@ -535,8 +535,8 @@ Return ONLY a JSON object using this exact schema:
 
                 # 根据研究目标与追问问题构造下一轮查询
                 next_query = f"""
-                Previous research goal: {result['researchGoal']}
-                Follow-up questions: {' '.join(result['followUpQuestions'])}
+                上一轮研究目标：{result['researchGoal']}
+                后续问题：{' '.join(result['followUpQuestions'])}
                 """
 
                 # 递归研究
@@ -564,7 +564,7 @@ Return ONLY a JSON object using this exact schema:
 
         # 裁剪上下文以控制在词数上限内
         trimmed_context = trim_context_to_word_limit(all_context)
-        logger.info(f"Trimmed context from {len(all_context)} items to {len(trimmed_context)} items to stay within word limit")
+        logger.info(f"为满足字数上限，已将上下文从 {len(all_context)} 项裁剪到 {len(trimmed_context)} 项")
 
         return {
             'learnings': list(set(all_learnings)),
@@ -576,18 +576,18 @@ Return ONLY a JSON object using this exact schema:
 
     async def run(self, on_progress=None) -> str:
         """执行深度研究流程并生成最终报告"""
-        print(f"\n🔍 DEEP RESEARCH: Starting with breadth={self.breadth}, depth={self.depth}, concurrency={self.concurrency_limit}", flush=True)
+        print(f"\n🔍 深度研究：开始，breadth={self.breadth}，depth={self.depth}，concurrency={self.concurrency_limit}", flush=True)
         start_time = time.time()
 
         # 记录初始成本
         initial_costs = self.researcher.get_costs()
 
         follow_up_questions = await self.generate_research_plan(self.researcher.query)
-        answers = ["Automatically proceeding with research"] * len(follow_up_questions)
+        answers = ["自动继续研究"] * len(follow_up_questions)
 
-        qa_pairs = [f"Q: {q}\nA: {a}" for q, a in zip(follow_up_questions, answers)]
+        qa_pairs = [f"问：{q}\n答：{a}" for q, a in zip(follow_up_questions, answers)]
         combined_query = f"""
-        Initial Query: {self.researcher.query}\nFollow - up Questions and Answers:\n
+        初始查询：{self.researcher.query}\n后续问题与回答：\n
         """ + "\n".join(qa_pairs)
 
         results = await self.deep_research(
@@ -639,8 +639,8 @@ Return ONLY a JSON object using this exact schema:
         # 记录总执行时间
         end_time = time.time()
         execution_time = timedelta(seconds=end_time - start_time)
-        logger.info(f"Total research execution time: {execution_time}")
-        logger.info(f"Total research costs: ${research_costs:.2f}")
+        logger.info(f"研究总执行时间：{execution_time}")
+        logger.info(f"研究总费用：${research_costs:.2f}")
 
         # 返回上下文——报告不在此生成，交由主智能体完成
         return self.researcher.context

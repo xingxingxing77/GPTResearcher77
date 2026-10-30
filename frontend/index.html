@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
     <title>GPT Researcher</title>
-    <meta name="description" content="A research assistant powered by GPT-4">
+    <meta name="description" content="基于大模型的研究助手，可自动开展网络研究并生成带引用的报告">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="./static/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,57 +77,57 @@
     <!-- Navigation Buttons (moved from top bar) -->
     <div class="nav-buttons">
         <div id="websocketPanelOpenBtn" class="top-websocket-button">
-            <i class="fas fa-network-wired"></i> Status
+            <i class="fas fa-network-wired"></i> 状态
         </div>
         <div id="historyPanelOpenBtn" class="top-history-button">
-            <i class="fas fa-history"></i> History
+            <i class="fas fa-history"></i> 研究记录
         </div>
     </div>
 
     <!-- WebSocket Status Panel -->
     <div class="websocket-panel" id="websocketPanel">
         <div class="websocket-panel-header">
-            <h3><i class="fas fa-plug"></i> Connection Status</h3>
+            <h3><i class="fas fa-plug"></i> 连接状态</h3>
             <div class="websocket-panel-actions">
-                <button id="websocketPanelToggle" class="websocket-action-btn" title="Close panel">
+                <button id="websocketPanelToggle" class="websocket-action-btn" title="关闭面板">
                     <i class="fas fa-chevron-left"></i>
                 </button>
             </div>
         </div>
         <div class="websocket-status">
             <div class="status-item">
-                <span class="status-label">Connection:</span>
-                <span class="status-value" id="connectionStatus">Disconnected</span>
+                <span class="status-label">连接：</span>
+                <span class="status-value" id="connectionStatus">未连接</span>
                 <span class="status-indicator" id="connectionIndicator"></span>
             </div>
             <div class="status-item">
-                <span class="status-label">Research:</span>
-                <span class="status-value" id="researchStatus">Inactive</span>
+                <span class="status-label">研究状态：</span>
+                <span class="status-value" id="researchStatus">未开始</span>
             </div>
             <div class="status-item">
-                <span class="status-label">Connected for:</span>
+                <span class="status-label">已连接时长：</span>
                 <span class="status-value" id="connectionDuration">-</span>
             </div>
             <div class="status-item">
-                <span class="status-label">Last activity:</span>
+                <span class="status-label">最近活动：</span>
                 <span class="status-value" id="lastActivity">-</span>
             </div>
             <div class="status-item">
-                <span class="status-label">ReadyState:</span>
+                <span class="status-label">连接状态码：</span>
                 <span class="status-value" id="readyState">-</span>
             </div>
             <div class="status-divider"></div>
             <div class="status-item">
-                <span class="status-label">Connection attempts:</span>
+                <span class="status-label">连接尝试次数：</span>
                 <span class="status-value" id="connectionAttempts">0</span>
             </div>
             <div class="status-item">
-                <span class="status-label">Messages received:</span>
+                <span class="status-label">已接收消息数：</span>
                 <span class="status-value" id="messagesReceived">0</span>
             </div>
             <div class="status-divider"></div>
             <div class="status-item">
-                <span class="status-label">Current task:</span>
+                <span class="status-label">当前任务：</span>
                 <span class="status-value" id="currentTask">-</span>
             </div>
         </div>
@@ -136,25 +136,24 @@
     <section class="landing">
         <div class="max-w-5xl mx-auto text-center">
             <h1 class="text-4xl font-extrabold mx-auto lg:text-7xl">
-                Say Goodbye to <br>
+                告别<br>
                 <span
-                    style="background-image:linear-gradient(to right, #9867F0, #ED4E50); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Hours
-                    of Research</span>
+                    style="background-image:linear-gradient(to right, #9867F0, #ED4E50); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">数小时的研究</span>
             </h1>
             <p class="max-w-6xl mx-auto text-gray-600 mt-8" style="font-size:20px">
-                Say Hello to <b>GPT Researcher</b>, your AI mate for rapid insights and comprehensive research. <br>
-                GPT Researcher takes care of everything from accurate source gathering and organization of research results to generation of customized reports with citations.
+                认识 <b>GPT Researcher</b>，你的 AI 研究伙伴，助你快速获得洞察、开展全面研究。<br>
+                GPT Researcher 负责从准确收集来源、整理研究结果，到生成带引用的定制报告的全部工作。
             </p>
-            <a href="#form" class="btn btn-primary">Start Researching</a>
+            <a href="#form" class="btn btn-primary">开始研究</a>
         </div>
     </section>
 
     <main class="container" id="form">
-        <div class="agent-item"><img src="/static/gptr-logo.png" class="avatar" alt="Auto Agent"></div>
+        <div class="agent-item"><img src="/static/gptr-logo.png" class="avatar" alt="自动智能体"></div>
         <form method="POST" class="mt-3" id="researchForm">
             <div class="form-group">
-                <label for="task" class="agent-question">What would you like me to research next?</label>
-                <textarea id="task" name="task" class="form-control highlight-connection" placeholder="Enter any topic, question, or idea..." required autocomplete="on"></textarea>
+                <label for="task" class="agent-question">接下来你想研究什么？</label>
+                <textarea id="task" name="task" class="form-control highlight-connection" placeholder="输入任意主题、问题或想法……" required autocomplete="on"></textarea>
                 <input type="radio" name="agent" id="autoAgent" value="Auto Agent" checked hidden>
             </div>
             <div class="form-group">
@@ -162,74 +161,56 @@
 
 
                 </div>
-                <button type="button" id="btnShowAuto" class="btn btn-secondary mt-3 btn-show">Auto Agent</button>
+                <button type="button" id="btnShowAuto" class="btn btn-secondary mt-3 btn-show">自动智能体</button>
             </div>
             <div class="form-group">
-                <label for="report_type" class="agent-question">What type of report would you like me to
-                    generate?</label>
+                <label for="report_type" class="agent-question">你想生成哪种类型的报告？</label>
                 <select name="report_type" id="report_type" class="form-control highlight-connection" required>
-                    <option value="research_report">Summary - Short and fast (~2 min)</option>
-                    <option value="detailed_report">Detailed - In depth and longer (~5 min)</option>
-                    <option value="resource_report">Resource Report</option>
-                    <option value="deep">Deep Research</option>
+                    <option value="research_report">摘要研究——简短快速（约 2 分钟）</option>
+                    <option value="detailed_report">详细研究——深入且篇幅更长（约 5 分钟）</option>
+                    <option value="resource_report">资源报告</option>
+                    <option value="deep">深度研究</option>
                 </select>
             </div>
             <div class="form-group">
-                <label for="tone" class="agent-question">In which tone would you like the report to be
-                    generated?</label>
+                <label for="tone" class="agent-question">你希望报告使用哪种语气？</label>
                 <select name="tone" id="tone" class="form-control highlight-connection" required>
-                    <option value="Objective">Objective - Impartial and unbiased presentation of facts and findings
-                    </option>
-                    <option value="Formal">Formal - Adheres to academic standards with sophisticated language and
-                        structure</option>
-                    <option value="Analytical">Analytical - Critical evaluation and detailed examination of data and
-                        theories</option>
-                    <option value="Persuasive">Persuasive - Convincing the audience of a particular viewpoint or
-                        argument</option>
-                    <option value="Informative">Informative - Providing clear and comprehensive information on a topic
-                    </option>
-                    <option value="Explanatory">Explanatory - Clarifying complex concepts and processes</option>
-                    <option value="Descriptive">Descriptive - Detailed depiction of phenomena, experiments, or case
-                        studies</option>
-                    <option value="Critical">Critical - Judging the validity and relevance of the research and its
-                        conclusions</option>
-                    <option value="Comparative">Comparative - Juxtaposing different theories, data, or methods to
-                        highlight differences and similarities</option>
-                    <option value="Speculative">Speculative - Exploring hypotheses and potential implications or future
-                        research directions</option>
-                    <option value="Reflective">Reflective - Considering the research process and personal insights or
-                        experiences</option>
-                    <option value="Narrative">Narrative - Telling a story to illustrate research findings or
-                        methodologies</option>
-                    <option value="Humorous">Humorous - Light-hearted and engaging, usually to make the content more
-                        relatable</option>
-                    <option value="Optimistic">Optimistic - Highlighting positive findings and potential benefits
-                    </option>
-                    <option value="Pessimistic">Pessimistic - Focusing on limitations, challenges, or negative outcomes
-                    </option>
+                    <option value="Objective">客观分析——公正、无偏见地陈述事实与发现</option>
+                    <option value="Formal">学术风格——符合学术规范，使用严谨语言和结构</option>
+                    <option value="Analytical">分析型——批判性评估，深入检查数据与理论</option>
+                    <option value="Persuasive">说服——使读者接受特定观点或论证</option>
+                    <option value="Informative">信息性——清晰、全面地提供主题信息</option>
+                    <option value="Explanatory">解释性——阐明复杂概念与过程</option>
+                    <option value="Descriptive">描述性——详细描绘现象、实验或案例</option>
+                    <option value="Critical">批判性——判断研究及其结论的有效性与相关性</option>
+                    <option value="Comparative">比较——并列不同理论、数据或方法，突出异同</option>
+                    <option value="Speculative">推测——探索假设、潜在影响或未来研究方向</option>
+                    <option value="Reflective">反思——审视研究过程与个人见解或经历</option>
+                    <option value="Narrative">叙事——通过讲故事说明研究发现或方法</option>
+                    <option value="Humorous">幽默——轻松有趣，让内容更易产生共鸣</option>
+                    <option value="Optimistic">乐观——强调积极发现与潜在收益</option>
+                    <option value="Pessimistic">悲观——聚焦局限、挑战或负面结果</option>
                 </select>
             </div>
             <div class="form-group">
-                <label for="report_source" class="agent-question">What sources would you like me to research
-                    from?</label>
-                <p class="text-left mt-0 pt-0" style="font-size: 0.7rem;">You can now do research on local documents as
-                    well. Please make sure to add the DOC_PATH env variable pointing to your documents folder.</p>
+                <label for="report_source" class="agent-question">你希望从哪些来源开展研究？</label>
+                <p class="text-left mt-0 pt-0" style="font-size: 0.7rem;">现在也可以研究本地文档。请确保设置 DOC_PATH 环境变量并指向你的文档目录。</p>
                 <select name="report_source" id="report_source" class="form-control highlight-connection" required>
-                    <option value="web">The Web</option>
-                    <option value="local">My Documents</option>
-                    <option value="hybrid">Hybrid</option>
-                    <option value="azure">Azure storage</option>
+                    <option value="web">互联网</option>
+                    <option value="local">我的文档</option>
+                    <option value="hybrid">混合来源</option>
+                    <option value="azure">Azure 存储</option>
                 </select>
             </div>
             <div class="form-group">
-                <label for="maxSearchResults" class="agent-question">How many websites should be scraped per query?</label>
+                <label for="maxSearchResults" class="agent-question">每次查询抓取多少个网站？</label>
                 <input type="number" class="form-control highlight-connection" id="maxSearchResults" name="max_search_results" min="1" max="20" value="5">
-                <small class="text-muted">Controls the number of websites scraped per search query (default: 5)</small>
+                <small class="text-muted">控制每次搜索查询抓取的网站数量（默认：5）</small>
             </div>
             <div class="form-group">
-                <label for="queryDomains" class="form-label">Query Domains (Optional)</label>
-                <input type="text" class="form-control highlight-connection" id="queryDomains" name="query_domains" placeholder="Enter domains separated by commas" autocomplete="on">
-                <small class="text-muted">Example: techcrunch.com, forbes.com</small>
+                <label for="queryDomains" class="form-label">查询域名（可选）</label>
+                <input type="text" class="form-control highlight-connection" id="queryDomains" name="query_domains" placeholder="输入以逗号分隔的域名" autocomplete="on">
+                <small class="text-muted">示例：techcrunch.com, forbes.com</small>
             </div>
 
             <!-- MCP Configuration Section -->
@@ -238,54 +219,54 @@
                     <div class="mcp-header">
                         <label for="mcpEnabled" class="form-label">
                             <input type="checkbox" id="mcpEnabled" name="mcp_enabled" class="mcp-toggle">
-                            Enable MCP (Model Context Protocol)
+                            启用 MCP（模型上下文协议）
                         </label>
-                        <button type="button" id="mcpInfoBtn" class="mcp-info-btn" title="Learn about MCP">
+                        <button type="button" id="mcpInfoBtn" class="mcp-info-btn" title="了解 MCP">
                             <i class="fas fa-info-circle"></i>
                         </button>
                     </div>
-                    <small class="text-muted">Connect to external tools and data sources through MCP servers</small>
+                    <small class="text-muted">通过 MCP 服务器连接外部工具和数据源</small>
                     
                     <div id="mcpConfigSection" class="mcp-config-section" style="display: none;">
                         <div class="mcp-presets">
-                            <label class="form-label">Quick Presets</label>
+                            <label class="form-label">快速预设</label>
                             <div class="preset-buttons">
                                 <button type="button" class="btn btn-outline-secondary btn-sm preset-btn" data-preset="github">
                                     <i class="fab fa-github"></i> GitHub
                                 </button>
                                 <button type="button" class="btn btn-outline-secondary btn-sm preset-btn" data-preset="tavily">
-                                    <i class="fas fa-search"></i> Tavily Web Search
+                                    <i class="fas fa-search"></i> Tavily 网络搜索
                                 </button>
                                 <button type="button" class="btn btn-outline-secondary btn-sm preset-btn" data-preset="filesystem">
-                                    <i class="fas fa-folder"></i> Local Files
+                                    <i class="fas fa-folder"></i> 本地文件
                                 </button>
                             </div>
-                            <small class="text-muted">Click a preset to add pre-configured MCP servers to the JSON below</small>
+                            <small class="text-muted">点击预设，将预配置的 MCP 服务器添加到下方 JSON</small>
                         </div>
 
                         <div class="mcp-config-group">
-                            <label for="mcpConfig" class="form-label">MCP Servers Configuration</label>
-                            <textarea id="mcpConfig" name="mcp_config" class="form-control mcp-config-textarea" rows="8" placeholder="Paste your MCP servers configuration as JSON array...">[]</textarea>
+                            <label for="mcpConfig" class="form-label">MCP 服务器配置</label>
+                            <textarea id="mcpConfig" name="mcp_config" class="form-control mcp-config-textarea" rows="8" placeholder="粘贴你的 MCP 服务器配置 JSON 数组……">[]</textarea>
                             <div class="mcp-config-status">
-                                <span id="mcpConfigStatus" class="mcp-status-text">Valid JSON ✓</span>
+                                <span id="mcpConfigStatus" class="mcp-status-text">JSON 有效 ✓</span>
                                 <button type="button" id="mcpFormatBtn" class="btn btn-sm btn-secondary">
-                                    <i class="fas fa-code"></i> Format JSON
+                                    <i class="fas fa-code"></i> 格式化 JSON
                                 </button>
                             </div>
                             <small class="text-muted">
-                                Paste your MCP servers configuration as a JSON array. Each server should have properties like 
-                                <code>name</code>, <code>command</code>, <code>args</code>, and optional <code>env</code> variables.
-                                <a href="#" id="mcpExampleLink">See example →</a>
+                                粘贴你的 MCP 服务器配置 JSON 数组。每个服务器应包含类似以下属性：
+                                <code>name</code>, <code>command</code>, <code>args</code>，以及可选的 <code>env</code> 环境变量。
+                                <a href="#" id="mcpExampleLink">查看示例 →</a>
                             </small>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <input type="submit" value="Begin Research" class="btn btn-primary button-padding" id="submitButton">
+            <input type="submit" value="开始研究" class="btn btn-primary button-padding" id="submitButton">
         </form>
 
-        <!-- Add JSON button above Research Progress section -->
+        <!-- Add JSON button above 研究进度 section -->
         <div class="margin-div" id="jsonButtonContainer" style="display: none; text-align: right; margin-bottom: 10px;">
             <a id="downloadLinkJsonTop" href="#" class="report-action-btn disabled" target="_blank" rel="noopener noreferrer">
                 <i class="fas fa-file-code"></i> JSON
@@ -294,20 +275,20 @@
 
         <div class="margin-div research-output-container">
             <!-- Move spinner to the left side of the text -->
-            <h2><div id="modernSpinner" class="modern-spinner"></div> Research Progress <button id="expandOutputBtn" class="expand-button" title="Expand"><i class="fas fa-expand-alt"></i></button></h2>
+            <h2><div id="modernSpinner" class="modern-spinner"></div> 研究进度 <button id="expandOutputBtn" class="expand-button" title="展开"><i class="fas fa-expand-alt"></i></button></h2>
             <p class="mt-2 text-left" style="font-size: 0.8rem;">
-                Watch as the AI works to gather information and analyze your topic in real-time.</p>
+                实时查看 AI 收集信息并分析你的主题。</p>
             <div id="output"></div>
         </div>
         <div class="images_div">
             <div id="selectedImagesContainer" style="display: none;"></div>
         </div>
         <div class="margin-div report-container">
-            <h2>Research Report
-                <button id="copyToClipboardTop" class="icon-button" title="Copy" style="display: none;">
+            <h2>研究报告
+                <button id="copyToClipboardTop" class="icon-button" title="复制" style="display: none;">
                     <i class="fas fa-copy"></i>
                 </button>
-                <button id="expandReportBtn" class="expand-button" title="Expand">
+                <button id="expandReportBtn" class="expand-button" title="展开">
                     <i class="fas fa-expand-alt"></i>
                 </button>
             </h2>
@@ -331,16 +312,16 @@
 
         <!-- Chat Container -->
         <div class="margin-div chat-container" id="chatContainer" style="display: none;">
-            <h2><i class="fas fa-comments"></i> Chat with AI about this research <button id="expandChatBtn" class="expand-button" title="Expand"><i class="fas fa-expand-alt"></i></button></h2>
-            <p class="text-muted">Ask questions about the research report to get more insights</p>
+            <h2><i class="fas fa-comments"></i> 就本次研究向 AI 追问 <button id="expandChatBtn" class="expand-button" title="展开"><i class="fas fa-expand-alt"></i></button></h2>
+            <p class="text-muted">针对研究报告追问，获取更多洞察</p>
             <div id="chatMessages" class="chat-messages"></div>
             <div class="chat-input-container">
-                <textarea id="chatInput" class="form-control chat-input" placeholder="Ask a question about this research..." rows="2"></textarea>
-                <button id="voiceInputBtn" class="btn btn-secondary" title="Use voice input">
+                <textarea id="chatInput" class="form-control chat-input" placeholder="就本次研究追问……" rows="2"></textarea>
+                <button id="voiceInputBtn" class="btn btn-secondary" title="使用语音输入">
                     <i class="fas fa-microphone"></i>
                 </button>
                 <button id="sendChatBtn" class="btn btn-primary">
-                    <i class="fas fa-paper-plane"></i> Send
+                    <i class="fas fa-paper-plane"></i> 发送
                 </button>
             </div>
         </div>
@@ -351,26 +332,26 @@
     <!-- Conversation History Panel -->
     <div class="history-panel" id="historyPanel">
         <div class="history-panel-header">
-            <h3><i class="fas fa-history"></i> Research History</h3>
+            <h3><i class="fas fa-history"></i> 研究记录</h3>
             <div class="history-panel-actions">
-                <button id="historyPanelToggle" class="history-action-btn" title="Close panel">
+                <button id="historyPanelToggle" class="history-action-btn" title="关闭面板">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
         </div>
         <div class="history-panel-search">
-            <input type="text" id="historySearch" placeholder="Search research history...">
-            <button id="historySearchBtn" class="history-action-btn" title="Search">
+            <input type="text" id="historySearch" placeholder="搜索研究记录……">
+            <button id="historySearchBtn" class="history-action-btn" title="搜索">
                 <i class="fas fa-search"></i>
             </button>
         </div>
         <div class="history-panel-filters">
             <select id="historySortOrder">
-                <option value="newest">Newest First</option>
-                <option value="oldest">Oldest First</option>
+                <option value="newest">最新优先</option>
+                <option value="oldest">最早优先</option>
             </select>
             <!-- JS will add Import/Export/Debug buttons here -->
-            <button id="historyClearBtn" class="history-action-btn" title="Clear all history">
+            <button id="historyClearBtn" class="history-action-btn" title="清空全部研究记录">
                 <i class="fas fa-trash-alt"></i>
             </button>
         </div>
@@ -383,7 +364,7 @@
     <div class="sticky-downloads-bar" id="stickyDownloadsBar" style="display: none;"> <!-- Initially hidden -->
         <div class="download-buttons-container">
             <a id="copyToClipboard" class="download-option-btn disabled">
-                <i class="fas fa-copy"></i> Copy (Markdown)
+                <i class="fas fa-copy"></i> 复制（Markdown）
             </a>
             <a id="downloadLinkMd" href="#" class="download-option-btn disabled" target="_blank" rel="noopener noreferrer">
                 <i class="fas fa-file-lines"></i> Markdown
@@ -395,7 +376,7 @@
                 <i class="fas fa-file-word"></i> Word
             </a>
             <a id="downloadLinkJson" href="#" class="download-option-btn disabled" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-file-code"></i> Log (JSON)
+                <i class="fas fa-file-code"></i> 日志（JSON）
             </a>
         </div>
     </div>
@@ -403,7 +384,7 @@
     <footer>
         <p>
             <a target="_blank" href="https://github.com/xingxingxing77/GPTResearcher77">GitHub</a> |
-            <a target="_blank" href="https://github.com/xingxingxing77/GPTResearcher77/issues">Issues</a>
+            <a target="_blank" href="https://github.com/xingxingxing77/GPTResearcher77/issues">问题反馈</a>
         </p>
         <p>GPT Researcher &copy; 2024</p>
     </footer>

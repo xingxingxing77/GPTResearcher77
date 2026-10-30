@@ -36,7 +36,7 @@ const InputArea: FC<TInputAreaProps> = ({
 }) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [isFocused, setIsFocused] = useState(false);
-  const placeholder = "Enter your topic, question, or area of interest...";
+  const placeholder = "输入你想研究的主题、问题或领域……";
 
   // Auto-focus the textarea when component mounts
   useEffect(() => {

@@ -27,7 +27,7 @@ class ResearchAgent:
             report = await self.research(parent_query=parent_query, query=subtopic,
                                          research_report="subtopic_report", verbose=verbose, source=source, tone=self.tone, headers=None)
         except Exception as e:
-            print(f"{Fore.RED}Error in researching topic {subtopic}: {e}{Style.RESET_ALL}")
+            print(f"{Fore.RED}研究主题 {subtopic} 时出错：{e}{Style.RESET_ALL}")
             report = None
         return {subtopic: report}
 
@@ -37,9 +37,9 @@ class ResearchAgent:
         source = task.get("source", "web")
 
         if self.websocket and self.stream_output:
-            await self.stream_output("logs", "initial_research", f"Running initial research on the following query: {query}", self.websocket)
+            await self.stream_output("logs", "initial_research", f"正在对以下查询开展初步研究：{query}", self.websocket)
         else:
-            print_agent_output(f"Running initial research on the following query: {query}", agent="RESEARCHER")
+            print_agent_output(f"正在对以下查询开展初步研究：{query}", agent="RESEARCHER")
         return {"task": task, "initial_research": await self.research(query=query, verbose=task.get("verbose"),
                                                                       source=source, tone=self.tone, headers=self.headers)}
 
@@ -50,9 +50,9 @@ class ResearchAgent:
         source = task.get("source", "web")
         verbose = task.get("verbose")
         if self.websocket and self.stream_output:
-            await self.stream_output("logs", "depth_research", f"Running in depth research on the following report topic: {topic}", self.websocket)
+            await self.stream_output("logs", "depth_research", f"正在对以下报告主题开展深度研究：{topic}", self.websocket)
         else:
-            print_agent_output(f"Running in depth research on the following report topic: {topic}", agent="RESEARCHER")
+            print_agent_output(f"正在对以下报告主题开展深度研究：{topic}", agent="RESEARCHER")
         research_draft = await self.run_subtopic_research(parent_query=parent_query, subtopic=topic,
                                                           verbose=verbose, source=source, headers=self.headers)
         return {"draft": research_draft}

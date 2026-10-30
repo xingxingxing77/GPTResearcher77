@@ -83,7 +83,7 @@ const Modal: React.FC<ChatBoxProps> = ({
       try {
         setApiVariables(JSON.parse(storedConfig));
       } catch {
-        setSettingsError('本地服务配置无法解析，已忽略受损配置；历史记录与文档未受影响。');
+        setSettingsError('本地服务配置无法解析，已忽略受损配置；研究记录与文档未受影响。');
       }
     }
     setBackendUrlOverride(localStorage.getItem('GPTR_API_URL') || '');
@@ -182,7 +182,7 @@ const Modal: React.FC<ChatBoxProps> = ({
                 <div className="flex items-center justify-between">
                   <h3 className="text-xl font-semibold text-white">
                     <span className="mr-2">⚙️</span>
-                    <span className="text-[#3A3A3A]">Preferences</span>
+                    <span className="text-[#3A3A3A]">偏好设置</span>
                   </h3>
                   <button
                     className="settings-modal-close p-1 ml-auto text-[#8A8A8A] hover:text-[#3A3A3A] transition-colors duration-200"
@@ -198,7 +198,7 @@ const Modal: React.FC<ChatBoxProps> = ({
               {/* Body with content */}
               <div className="relative p-6 flex-auto bg-white modal-content settings-modal-body">
                 {false && (<div className="tabs mb-4">
-                  <button onClick={() => setActiveTab('report_settings')} className={`tab-button ${activeTab === 'report_settings' ? 'active' : ''}`}>Report Settings</button>
+                  <button onClick={() => setActiveTab('report_settings')} className={`tab-button ${activeTab === 'report_settings' ? 'active' : ''}`}>报告设置</button>
                 </div>)}
 
                 <div className="mb-5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-4">
@@ -214,7 +214,7 @@ const Modal: React.FC<ChatBoxProps> = ({
                     placeholder="留空时使用构建时的 NEXT_PUBLIC_GPTR_API_URL"
                   />
                   <p className="mt-2 text-xs leading-relaxed text-[#6F6F6F]">
-                    保存后对新的 HTTP/WS/下载请求生效；刷新页面可重新加载历史。地址必须是 http:// 或 https:// 服务地址。
+                    保存后对新的 HTTP/WS/下载请求生效；刷新页面可重新加载研究记录。地址必须是 http:// 或 https:// 服务地址。
                   </p>
 
                   <label className="mt-3 block text-xs text-[#6F6F6F]" htmlFor="langgraph-host-url">

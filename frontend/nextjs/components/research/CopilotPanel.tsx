@@ -109,7 +109,7 @@ const CopilotPanel: React.FC<CopilotPanelProps> = ({
                 setIsCopilotVisible(false);
               }}
               className="flex items-center justify-center w-7 h-7 rounded-md hover:bg-gray-800 text-gray-400 hover:text-gray-200 transition-colors border border-transparent hover:border-gray-700/50"
-              aria-label="Hide copilot panel"
+              aria-label="隐藏追问面板"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 18l6-6-6-6" />
@@ -135,9 +135,9 @@ const CopilotPanel: React.FC<CopilotPanelProps> = ({
               </div>
               <div className="text-gray-300 text-sm">
                 {loading ? (
-                  <p>Working on your research... I&apos;ll analyze the results once they&apos;re complete.</p>
+                  <p>正在开展研究……完成后我会分析结果。</p>
                 ) : (
-                  <p>I&apos;ve analyzed all the research results and can answer any questions about it. How can I help?</p>
+                  <p>我已分析完所有研究结果，可以回答关于这份报告的问题。你想追问什么？</p>
                 )}
               </div>
             </div>
