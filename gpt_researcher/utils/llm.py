@@ -37,6 +37,13 @@ def get_llm(llm_provider: str, **kwargs):
     return GenericLLMProvider.from_provider(llm_provider, **kwargs)
 
 
+"""
+所有 LLM 调用的统一入口：按 llm_provider 选择提供商，以流式或一次性方式取回文本，
+成功时通过 cost_callback 回传本次调用的成本。
+失败或返回空串会自动重试（流式且有 websocket 时只试 1 次，否则最多 10 次），
+重试耗尽后抛 RuntimeError，而不是返回空字符串。
+它并不只走 OpenAI 接口，OpenAI 只是众多 provider 之一。
+"""
 async def create_chat_completion(
         messages: list[dict[str, str]],
         model: str | None = None,
@@ -50,7 +57,7 @@ async def create_chat_completion(
         reasoning_effort: str | None = ReasoningEfforts.Medium.value,
         **kwargs
 ) -> str:
-    """通过 OpenAI 接口创建聊天补全
+    """调用指定 LLM 提供商完成一次聊天补全，并回传本次成本。
     Args:
         messages (list[dict[str, str]]): 发给聊天补全的消息。
         model (str, optional): 使用的模型，默认为 None。
@@ -151,6 +158,14 @@ async def create_chat_completion(
     raise RuntimeError(f"未能从 {llm_provider} API 获取响应") from last_exception
 
 
+"""
+让 LLM 把研究主题拆成子主题，并用 Pydantic 的 Subtopics 模型做结构化校验；
+正常返回 Subtopics 对象（调用方通过 .subtopics 取列表），不是普通 list。
+调用链是 GPTResearcher.get_subtopics → ReportGenerator.get_subtopics，
+详细报告再据此逐个生成子主题报告。
+任何异常都会原样退回传入的 subtopics 兜底值（类型可能退化为 list），
+调用方不能假设返回值一定有 .subtopics 属性。
+"""
 async def construct_subtopics(
     task: str,
     data: str,
@@ -160,7 +175,7 @@ async def construct_subtopics(
     **kwargs
 ) -> list:
     """
-    基于给定任务和数据构造子主题。
+    让 LLM 生成并结构化校验子主题，返回 Subtopics 对象；失败时原样退回传入的 subtopics。
 
     Args:
         task (str): 主任务或主题。
@@ -171,7 +186,7 @@ async def construct_subtopics(
         **kwargs: 其他关键字参数。
 
     Returns:
-        list: 构造出的子主题列表。
+        Subtopics: 解析后的子主题模型；异常时原样返回传入的 subtopics。
     """
     try:
         parser = PydanticOutputParser(pydantic_object=Subtopics)

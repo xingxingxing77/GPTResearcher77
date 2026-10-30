@@ -44,9 +44,16 @@ class ReportGenerator:
             "headers": self.researcher.headers,
         }
 
+    """
+    写当前研究任务的报告正文：先把已选图片推送给前端，再把上下文交给
+    actions.generate_report 组装提示词并调用 LLM，是 write_report 链路的最后一跳。
+    调用方包括 GPTResearcher.write_report、详细报告的子主题撰写以及各类示例/评测脚本。
+    注意上下文为空时它不会调用 LLM，而是直接返回一段「未收集到来源」的拒答文案，
+    避免生成看似有据可查的空报告。
+    """
     async def write_report(self, existing_headers: list = [], relevant_written_contents: list = [], ext_context=None, custom_prompt="", available_images: list = None) -> str:
         """
-        根据已有标题和相关内容撰写报告。
+        撰写报告正文；上下文为空时直接返回拒答文案而不调用 LLM。
 
         Args:
             existing_headers (list): 已有标题列表。

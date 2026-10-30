@@ -288,8 +288,15 @@ class DeepResearchSkill:
 
         return parse_search_queries_response(response, num_queries)
 
+    """
+    为深度研究生成「追问」：先对所有已配置检索器真实发起一次原查询搜索，
+    把结果连同当前时间交给 LLM，产出覆盖不同方面/时间范围的问题列表。
+    唯一调用方是 DeepResearchSkill.run，但它不会把问题抛给用户，而是统一用
+    「自动继续研究」作答，拼成扩展查询后交给 deep_research。
+    注意这里的多检索器搜索会真实产生网络请求和成本，属于规划阶段的前置开销。
+    """
     async def generate_research_plan(self, query: str, num_questions: int = 3) -> List[str]:
-        """生成追问问题，以明确研究方向"""
+        """先生成一轮多检索器搜索，再据此产出用于扩展查询的追问问题。"""
         # 先从所有检索器获取初始搜索结果，用于引导查询生成
         all_search_results = []
         for retriever in self.researcher.retrievers:
@@ -374,6 +381,14 @@ class DeepResearchSkill:
 
         return parse_research_results_response(response, num_learnings)
 
+    """
+    深度研究的一层递归：把当前 query 拆成 breadth 条搜索查询，按并发上限各起一个
+    嵌套 GPTResearcher 做研究并提取学习点/追问；depth > 1 时再用每个结果的追问
+    拼出下一层查询继续下探，逐层汇总学习点、引用、上下文和来源。
+    由 run 发起并在自身内部递归调用；返回值是 dict（learnings/visited_urls/
+    citations/context/sources），不是报告文本。
+    注意同一层的分支共享 visited_urls，最终上下文会按词数上限裁剪。
+    """
     async def deep_research(
             self,
             query: str,
@@ -384,7 +399,9 @@ class DeepResearchSkill:
             visited_urls: Set[str] = None,
             on_progress=None
     ) -> Dict[str, Any]:
-        """执行深度迭代研究"""
+        """
+        递归执行一层深度研究，汇总学习点、引用与上下文后返回 dict（不是报告文本）。
+        """
         print(f"\n📊 深度研究：depth={depth}, breadth={breadth}, query={query[:100]}...", flush=True)
         if learnings is None:
             learnings = []
@@ -574,8 +591,15 @@ class DeepResearchSkill:
             'sources': all_sources
         }
 
+    """
+    深度研究的总入口：先生成追问并统一以「自动继续研究」作答，拼成扩展查询，
+    再递归执行 deep_research，最后把学习点、引用与上下文裁剪后写回
+    researcher.context / visited_urls / research_sources。
+    调用方是 GPTResearcher._handle_deep_research（DeepResearch 报告类型）。
+    它不生成报告正文——返回的是上下文字符串，报告仍由后续 write_report 完成。
+    """
     async def run(self, on_progress=None) -> str:
-        """执行深度研究流程并生成最终报告"""
+        """执行深度研究并返回汇总上下文（不生成报告正文）。"""
         print(f"\n🔍 深度研究：开始，breadth={self.breadth}，depth={self.depth}，concurrency={self.concurrency_limit}", flush=True)
         start_time = time.time()
 

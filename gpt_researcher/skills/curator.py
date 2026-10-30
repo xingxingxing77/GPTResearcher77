@@ -29,21 +29,28 @@ class SourceCurator:
         """
         self.researcher = researcher
 
+    """
+    LLM 对来源做一次整体重排：把原始来源（可能是拼接后的上下文文本）交给模型，
+    由模型按相关性/可信度/时效性挑出并原样保留若干条，返回的列表会整体替换
+    researcher.context，后续报告只看到筛选后的来源。
+    唯一调用方是 ResearchConductor.conduct_research（cfg.curate_sources 开启时）。
+    注意它不是只返回 URL 排序结果，而是可直接当报告上下文用的来源条目；
+    任何异常都会原样退回 source_data（fail-open），研究不会因此中断。
+    """
     async def curate_sources(
         self,
         source_data: List,
         max_results: int = 10,
     ) -> List:
         """
-        根据研究数据和准则对来源排序。
+        让 LLM 重排并原样保留来源，返回值会整体替换 researcher.context（失败时退回输入）。
 
         Args:
-            query: 研究查询/任务
-            source_data: 待排序的来源文档列表
+            source_data: 待排序的来源文档列表或上下文文本
             max_results: 返回的优质来源最大数量
 
         Returns:
-            str: 带排序理由的来源 URL 列表
+            List: LLM 解析出的来源列表（预期含 Title/Content/Source 键）；失败时为原始 source_data。
         """
         print(f"\n\n正在筛选 {len(source_data)} 个来源：{source_data}")
         if self.researcher.verbose:

@@ -45,8 +45,17 @@ class ResearchConductor:
         # 记录 MCP 查询次数，用于平衡模式
         self._mcp_query_count = 0
 
+    """
+    在批量检索前先做一次「预热搜索」：只用 self.researcher.retrievers[0] 对原查询
+    真实检索一次，把结果作为规划提示词的参考，再返回一组子查询列表
+    （MCP 是唯一检索器时跳过 LLM，直接返回原查询）。
+    调用方是 _get_context_by_web_search 与 _get_context_by_vectorstore，二者都把
+    返回值当作「接下来要分别检索的问题清单」。
+    注意它不是零副作用的规划：这次检索会真实发起网络请求或 MCP 工具调用并计入成本；
+    即使随后走向量库检索路径，这里也会先用第一个检索器真实检索一次。
+    """
     async def plan_research(self, query, query_domains=None):
-        """获取查询对应的子查询
+        """做一次首检索器预热搜索，并返回后续逐个检索用的子查询列表。
         Args:
             query: 原始查询
         Returns:
@@ -258,9 +267,17 @@ class ResearchConductor:
 
     # 其他方法可参照此方式补充日志……
 
+    """
+    面向用户自带向量库的来源路径：先调用 plan_research 生成子查询，并（非子主题报告时）
+    把原查询追加进去，再对每个查询并发走向量库做相似内容压缩，返回逐条查询的上下文列表。
+    调用方是 conduct_research 的 LangChainVectorStore 分支，返回值直接赋给
+    researcher.context，之后由 write_report 消费。
+    注意两点：plan_research 内部会先用第一个检索器真实检索一次；这里返回的是
+    未拼接的列表，而不是单个上下文字符串。
+    """
     async def _get_context_by_vectorstore(self, query, filter: dict | None = None):
         """
-        通过向量库检索生成研究任务的上下文
+        用向量库为每个子查询取上下文并返回列表；子查询生成阶段会先做一次真实检索。
         Returns:
             context: 上下文列表
         """

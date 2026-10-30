@@ -154,6 +154,13 @@ async def generate_sub_queries(
 
     return _normalize_sub_queries(json_repair.loads(response), query)
 
+"""
+把「规划研究大纲」落到可执行的子查询上：正常路径调用 LLM 生成一组子查询字符串；
+若 MCP 是唯一检索器，则跳过大纲生成，直接返回 [query]。
+唯一调用方是 ResearchConductor.plan_research，返回值随后被逐个交给 _process_sub_query
+（或向量库版本）去检索。
+它不产出章节/结构化大纲，名字里的 outline 指的就是这份研究问题清单。
+"""
 async def plan_research_outline(
     query: str,
     search_results: List[Dict[str, Any]],
@@ -166,7 +173,7 @@ async def plan_research_outline(
     **kwargs
 ) -> List[str]:
     """
-    通过生成子查询来规划研究大纲。
+    生成后续逐个检索用的子查询清单（MCP 为唯一检索器时直接返回原查询；不是结构化大纲）。
 
     Args:
         query: 原始查询
