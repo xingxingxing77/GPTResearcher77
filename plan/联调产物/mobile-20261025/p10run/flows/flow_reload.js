@@ -1,2 +1,0 @@
-location.reload();
-return 'reloading';
