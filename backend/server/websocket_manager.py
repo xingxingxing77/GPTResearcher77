@@ -141,7 +141,11 @@ async def run_agent(task, report_type, report_source, source_urls, document_urls
         })
 
     # 根据报告类型初始化研究者
-    if report_type == "multi_agents":
+    # report_type 全程只做字符串比较，未知值会静默落入摘要报告分支，这里留一行日志便于排查
+    if report_type not in {t.value for t in ReportType}:
+        logger.warning("未知的 report_type=%r，按摘要报告处理", report_type)
+
+    if report_type == ReportType.MultiAgents.value:
         report = await run_multi_agent_task(
             query=task, 
             websocket=logs_handler,  # Use logs_handler instead of raw websocket
@@ -187,7 +191,7 @@ async def run_agent(task, report_type, report_source, source_urls, document_urls
         )
         report = await researcher.run()
 
-    if report_type != "multi_agents" and return_researcher:
+    if report_type != ReportType.MultiAgents.value and return_researcher:
         return report, researcher.gpt_researcher
     else:
         return report

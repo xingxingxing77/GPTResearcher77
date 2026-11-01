@@ -51,7 +51,7 @@ export default function Home() {
   const [question, setQuestion] = useState("");
   const [orderedData, setOrderedData] = useState<Data[]>([]);
   const [, setShowHumanFeedback] = useState(false);
-  const [, setQuestionForHuman] = useState<true | false>(false);
+  const [, setQuestionForHuman] = useState<string | false>(false);
   const [allLogs, setAllLogs] = useState<any[]>([]);
   const [isStopped, setIsStopped] = useState(false);
   const mainContentRef = useRef<HTMLDivElement>(null);

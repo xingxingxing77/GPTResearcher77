@@ -42,11 +42,11 @@ export const useWebSocket = (
   setAnswer: React.Dispatch<React.SetStateAction<string>>,
   setLoading: React.Dispatch<React.SetStateAction<boolean>>,
   setShowHumanFeedback: React.Dispatch<React.SetStateAction<boolean>>,
-  setQuestionForHuman: React.Dispatch<React.SetStateAction<boolean | true>>,
+  setQuestionForHuman: React.Dispatch<React.SetStateAction<string | false>>,
   callbacks?: WebSocketCallbacks
 ) => {
   const [socket, setSocket] = useState<WebSocket | null>(null);
-  const [status, setStatus] = useState<ResearchStatus>('idle');
+  const [status, setStatus] = useState<ResearchStatus>('ready');
   const runRef = useRef<ActiveRun | null>(null);
   const runCounterRef = useRef(0);
   const heartbeatInterval = useRef<number | null>(null);
@@ -89,7 +89,7 @@ export const useWebSocket = (
       } else if (effect.type === 'parse_error') {
         callbacksRef.current?.onWarning?.('收到无法解析的研究消息，已保留当前内容');
       } else if (effect.type === 'human_feedback') {
-        setQuestionForHuman(effect.question as unknown as true);
+        setQuestionForHuman(effect.question);
         setShowHumanFeedback(true);
       }
     }

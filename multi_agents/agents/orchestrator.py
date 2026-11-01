@@ -10,6 +10,10 @@ from .plan_review import (
     DEFAULT_MAX_PLAN_REVISIONS,
     route_human_feedback,
 )
+from .fact_review import (
+    DEFAULT_MAX_FACT_CHECK_REVISIONS,
+    route_fact_check,
+)
 
 # 导入智能体类
 from . import \
@@ -61,6 +65,7 @@ class ChiefEditorAgent:
         workflow = StateGraph(ResearchState)
 
         # 为每个智能体添加节点
+        # 初始搜索
         workflow.add_node("browser", agents["research"].run_initial_research)
         workflow.add_node("planner", agents["editor"].plan_research)
         workflow.add_node("researcher", agents["editor"].run_parallel_research)
@@ -84,16 +89,11 @@ class ChiefEditorAgent:
         workflow.set_entry_point("browser")
         workflow.add_edge('publisher', END)
 
-        # 加入人工审核环节
-        MAX_REVISIONS = 5
+        # 人工审核环节：接受则继续研究，否则退回重规划；轮数上限由 max_plan_revisions 控制（null = 不限制）
         workflow.add_conditional_edges(
             'human',
-            lambda state: (
-                "accept" if state['human_feedback'] is None
-                else "force_accept" if state.get('revisions_count', 0) >= MAX_REVISIONS
-                else "revise"
-            ),
-            {"accept": "researcher", "force_accept": "researcher", "revise": "planner"}
+            self._route_human_feedback,
+            {"accept": "researcher", "revise": "planner"}
         )
 
         # 事实核查循环——由 task.max_fact_check_revisions 限制轮数
@@ -107,6 +107,12 @@ class ChiefEditorAgent:
         max_plan_revisions = self.task.get(
             "max_plan_revisions", DEFAULT_MAX_PLAN_REVISIONS)
         return route_human_feedback(review, max_plan_revisions)
+
+    def _route_fact_check(self, state):
+        """事实核查循环的分流裁判：通过则进可视化，否则退回写作。"""
+        max_fact_check_revisions = self.task.get(
+            "max_fact_check_revisions", DEFAULT_MAX_FACT_CHECK_REVISIONS)
+        return route_fact_check(state, max_fact_check_revisions)
 
     def init_research_team(self):
         """初始化并创建研究团队的工作流。"""

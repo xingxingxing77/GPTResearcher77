@@ -51,7 +51,7 @@ export const GPTResearcher = ({
   const [question, setQuestion] = useState("");
   const [orderedData, setOrderedData] = useState<Data[]>([]);
   const [showHumanFeedback, setShowHumanFeedback] = useState(false);
-  const [questionForHuman, setQuestionForHuman] = useState<true | false>(false);
+  const [questionForHuman, setQuestionForHuman] = useState<string | false>(false);
   const [allLogs, setAllLogs] = useState<any[]>([]);
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const [isStopped, setIsStopped] = useState(false);
@@ -322,7 +322,6 @@ export const GPTResearcher = ({
               {showHumanFeedback && (
                 <HumanFeedback
                   questionForHuman={questionForHuman}
-                  websocket={socket}
                   onFeedbackSubmit={handleFeedbackSubmit}
                 />
               )}

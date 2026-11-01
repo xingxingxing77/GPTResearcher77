@@ -13,7 +13,7 @@ class FactCheckerAgent:
         # 为事实核查器组装草稿文本
         intro = research_state.get("introduction", "")
         conclusion = research_state.get("conclusion", "")
-        data = research_state.get("research_data", [])
+        data = research_state.get("research_data", {})
         
         draft = f"引言：\n{intro}\n\n章节数据：\n{data}\n\n结论：\n{conclusion}"
 

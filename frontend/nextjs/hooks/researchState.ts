@@ -1,14 +1,20 @@
 import type { Data, ErrorData } from '../types/data';
 
+/**
+ * 研究流程在前端的状态。
+ * 正常路径：ready → connecting → researching → writing → completed。
+ * 四个终态：completed、failed、disconnected、stopped，均由 finished 标记锁定，
+ * 进入终态后再收到服务端消息一律忽略（见 reduceServerMessage 首行）。
+ */
 export type ResearchStatus =
-  | 'idle'
-  | 'connecting'
-  | 'researching'
-  | 'writing'
-  | 'completed'
-  | 'failed'
-  | 'disconnected'
-  | 'stopped';
+  | 'ready'          // 初始值，还没发起过研究
+  | 'connecting'     // 已调用 initializeWebSocket，正在建立 WebSocket
+  | 'researching'    // onopen 成功后由 markConnected 置位，过程日志持续到达
+  | 'writing'        // 收到 type=report / report_complete，报告正文开始返回
+  | 'completed'      // 收到 type=path（pdf/docx/md/json 路径），正常结束
+  | 'failed'         // 收到 type=error、logs/error，或后端地址解析与连接出错
+  | 'disconnected'   // 连接在 finished 之前关闭，研究未完成
+  | 'stopped';       // 用户点停止，stopResearch 调 markStopped 置位
 
 export interface ResearchState {
   status: ResearchStatus;

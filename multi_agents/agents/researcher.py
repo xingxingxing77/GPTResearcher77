@@ -3,6 +3,9 @@ from colorama import Fore, Style
 from .utils.views import print_agent_output
 
 
+# browser 节点执行 run_initial_research：它只读参数 + 播报，
+# 然后 await research()；由 research() 新建 GPTResearcher（类型走默认值 research_report）、
+# 跑完「定角色→预热搜索→出子查询→并发搜索抓取→压缩→写稿」，把返回的报告文本存进 state["initial_research"]，交给 planner。
 class ResearchAgent:
     def __init__(self, websocket=None, stream_output=None, tone=None, headers=None):
         self.websocket = websocket
@@ -31,6 +34,8 @@ class ResearchAgent:
             report = None
         return {subtopic: report}
 
+
+    # 从状态中取出query，跑一遍检索加初稿的完成研究，把结果返回状态字典交给下一个节点
     async def run_initial_research(self, research_state: dict):
         task = research_state.get("task")
         query = task.get("query")
@@ -40,8 +45,13 @@ class ResearchAgent:
             await self.stream_output("logs", "initial_research", f"正在对以下查询开展初步研究：{query}", self.websocket)
         else:
             print_agent_output(f"正在对以下查询开展初步研究：{query}", agent="RESEARCHER")
-        return {"task": task, "initial_research": await self.research(query=query, verbose=task.get("verbose"),
-                                                                      source=source, tone=self.tone, headers=self.headers)}
+        return {"task": task,
+                "initial_research": await self.research(
+                    query=query,
+                    verbose=task.get("verbose"),
+                    source=source,
+                    tone=self.tone,
+                    headers=self.headers)}
 
     """
     单个章节的深度研究节点：从 draft_state 取出 topic 和父查询，

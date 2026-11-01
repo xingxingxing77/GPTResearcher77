@@ -580,7 +580,7 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
         chatMessages={chatMessages}
         chatBoxSettings={chatBoxSettings}
         loading={false}
-        status="idle"
+        status="ready"
         reportType={reportType}
         isProcessingChat={isProcessingChat}
         onBack={handleNewResearch}

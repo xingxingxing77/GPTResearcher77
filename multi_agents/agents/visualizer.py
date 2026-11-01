@@ -9,7 +9,7 @@ class VisualizerAgent:
 
     async def generate_visualizations(self, research_state: dict):
         task = research_state.get("task")
-        data = research_state.get("research_data", [])
+        data = research_state.get("research_data", {})
         
         prompt = [
             {

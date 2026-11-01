@@ -13,13 +13,19 @@ class HumanAgent:
     人工审核节点：把当前章节计划发给用户，等待反馈并转成 human_feedback 状态。
     Web 链路的取消息方式很特殊——它假定传入的 self.websocket 是 CustomLogsHandler，
     于是通过 self.websocket.websocket.receive_text() 读原始连接；没有连接时退回控制台 input()。
-    返回的 human_feedback 决定工作流 accept/revise，plan_revision_count 随状态累积。
+    返回的 human_feedback 决定工作流 accept/revise，plan_revision_count 随状态累积，
+    human_feedback_history 由 operator.add 逐轮追加，供 planner 记住此前全部意见。
     """
     async def review_plan(self, research_state: dict):
         print(f"人工反馈 WebSocket：{self.websocket}")
         print(f"人工反馈 stream_output：{self.stream_output}")
         task = research_state.get("task")
         layout = research_state.get("sections")
+        # 章节逐行以 "- " 开头，前端据此渲染成可点选的章节按钮
+        prompt_text = (
+            "对这份研究主题计划有什么反馈吗？如果没有，请回复“无”。\n"
+            f"计划章节：\n{chr(10).join(f'- {s}' for s in (layout or []))}"
+        )
 
         user_feedback = None
 
@@ -30,7 +36,7 @@ class HumanAgent:
                     await self.stream_output(
                         "human_feedback",
                         "request",
-                        f"对这份研究主题计划有什么反馈吗？{layout}。如果没有，请回复“无”。",
+                        prompt_text,
                         self.websocket,
                     )
                     # 因为 websocket 在 websocket_manager 中被包裹在 CustomLogsHandler 内
@@ -48,9 +54,7 @@ class HumanAgent:
                     print(f"接收人工反馈时出错：{e}", flush=True)
             # 否则在控制台提示用户输入反馈
             else:
-                user_feedback = input(
-                    f"对这份计划有什么反馈吗？{layout}。如果没有，请回复“无”。\n>> "
-                )
+                user_feedback = input(f"{prompt_text}\n>> ")
 
         if user_feedback and is_no_feedback(user_feedback):
             user_feedback = None
@@ -63,5 +67,7 @@ class HumanAgent:
 
         return {
             "human_feedback": user_feedback,
+            # 本轮反馈追加进历史，由 operator.add 跨轮累积
+            "human_feedback_history": [user_feedback] if user_feedback else [],
             "plan_revision_count": plan_revision_count,
         }

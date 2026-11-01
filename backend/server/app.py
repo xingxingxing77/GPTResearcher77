@@ -31,7 +31,7 @@ from server.agent_discovery import build_agent_discovery_document
 
 from server.websocket_manager import run_agent
 from utils import write_md_to_word, write_md_to_pdf
-from gpt_researcher.utils.enum import Tone
+from gpt_researcher.utils.enum import ReportType, Tone
 from chat.chat import ChatAgentWithMemory
 
 from server.report_store import ReportStore
@@ -310,7 +310,7 @@ async def write_report(research_request: ResearchRequest, research_id: str = Non
 
     docx_path = await write_md_to_word(report_information[0], research_id)
     pdf_path = await write_md_to_pdf(report_information[0], research_id)
-    if research_request.report_type != "multi_agents":
+    if research_request.report_type != ReportType.MultiAgents.value:
         report, researcher = report_information
         response = {
             "research_id": research_id,

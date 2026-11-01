@@ -20,17 +20,13 @@ class PublisherAgent:
         return layout
 
     def generate_layout(self, research_state: dict):
-        sections = []
-        for subheader in research_state.get("research_data", []):
-            if isinstance(subheader, dict):
-                # 处理字典情况
-                for key, value in subheader.items():
-                    sections.append(f"{value}")
-            else:
-                # 处理字符串情况
-                sections.append(f"{subheader}")
-        
-        sections_text = '\n\n'.join(sections)
+        data = research_state.get("research_data") or {}
+        sections = research_state.get("sections") or []
+        # 按章节顺序渲染；标题不在 sections 里的旧草稿（重规划后的孤儿）排在最后
+        ordered = [data[s] for s in sections if s in data]
+        ordered += [v for k, v in data.items() if k not in sections]
+
+        sections_text = '\n\n'.join(f"{item}" for item in ordered)
         references = '\n'.join(f"{reference}" for reference in research_state.get("sources", []))
         headers = research_state.get("headers", {})
         

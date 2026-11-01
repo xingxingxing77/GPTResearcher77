@@ -37,6 +37,8 @@ def open_task():
 
     return task
 
+
+# 将一个查询字符串装进task模板中，交给多智能体总编跑完，把最终报告传出去
 async def run_research_task(query, websocket=None, stream_output=None, tone=Tone.Objective, headers=None):
     task = open_task()
     task["query"] = query

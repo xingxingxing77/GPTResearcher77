@@ -16,6 +16,7 @@ class ReportType(Enum):
         DetailedReport: 深入详细的分析报告。
         SubtopicReport: 聚焦特定子主题的报告。
         DeepResearch: 深度研究模式，分析更为充分。
+        MultiAgents: 多智能体协作报告（由 LangGraph 图执行）。
     """
     ResearchReport = "research_report"
     ResourceReport = "resource_report"
@@ -24,6 +25,7 @@ class ReportType(Enum):
     DetailedReport = "detailed_report"
     SubtopicReport = "subtopic_report"
     DeepResearch = "deep"
+    MultiAgents = "multi_agents"
 
 
 class ReportSource(Enum):

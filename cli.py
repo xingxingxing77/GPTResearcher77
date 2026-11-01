@@ -47,7 +47,8 @@ cli.add_argument(
 # 参数：报告类型
 # =====================================
 
-choices = [report_type.value for report_type in ReportType]
+# CLI 没有多智能体分支，因此不把 multi_agents 列为可选值
+choices = [rt.value for rt in ReportType if rt is not ReportType.MultiAgents]
 
 report_type_descriptions = {
     ReportType.ResearchReport.value: "Summary - Short and fast (~2 min)",

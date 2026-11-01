@@ -77,7 +77,7 @@ export default function DesktopReport({
   chatMessages = [],
   chatBoxSettings,
   loading,
-  status = "idle",
+  status = "ready",
   reportType = "",
   isProcessingChat = false,
   onBack,
