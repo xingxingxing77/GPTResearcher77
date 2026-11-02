@@ -23,10 +23,6 @@ class _Cfg:
     language = "chinese"
 
 
-class _PlainCfg(_Cfg):
-    context_render_mode = "plain"
-
-
 @pytest.mark.asyncio
 async def test_generate_report_prompt_contains_isolation_and_declaration(monkeypatch):
     captured = {}
@@ -94,44 +90,9 @@ async def test_generate_report_fallback_retry_keeps_declaration(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_generate_report_plain_mode_uses_plain_context(monkeypatch):
-    captured = {}
-
+async def test_generate_report_appends_numbered_references(monkeypatch):
     async def fake_llm(*args, **kwargs):
-        captured["messages"] = kwargs.get("messages")
-        return "# 报告"
-
-    monkeypatch.setattr("gpt_researcher.actions.report_generation.create_chat_completion", fake_llm)
-
-    context_text = "来源：https://src.example/\n标题：来源一\n内容：研究材料正文\n"
-    await generate_report(
-        query="测试查询",
-        context=context_text,
-        agent_role_prompt="研究员角色",
-        report_type="research_report",
-        tone=Tone.Objective,
-        report_source="web",
-        websocket=None,
-        cfg=_PlainCfg(),
-    )
-
-    system_content = captured["messages"][0]["content"]
-    user_content = captured["messages"][1]["content"]
-    assert CONTEXT_DATA_DECLARATION not in system_content
-    assert "<retrieved_context" not in user_content
-    assert "[1]" not in user_content
-    assert "来源：https://src.example/" in user_content
-
-
-@pytest.mark.asyncio
-async def test_generate_report_tagged_mode_sanitizes_leaked_evidence(monkeypatch):
-    async def fake_llm(*args, **kwargs):
-        return (
-            '<retrieved_context source="https://src.example/">\n'
-            "[1] 来源：https://src.example/\n标题：来源一\n内容：正文\n"
-            "</retrieved_context>\n\n"
-            "1. [来源：https://src.example/](https://src.example/)\n"
-        )
+        return "# 报告\n\n正文引用 [1]。\n"
 
     monkeypatch.setattr("gpt_researcher.actions.report_generation.create_chat_completion", fake_llm)
 
@@ -146,8 +107,6 @@ async def test_generate_report_tagged_mode_sanitizes_leaked_evidence(monkeypatch
         cfg=_Cfg(),
     )
 
-    assert "<retrieved_context" not in report
-    assert "来源：" not in report
-    assert "[1]" in report
+    assert "正文引用 [1]。" in report
     assert "## References" in report
-    assert "https://src.example/" in report
+    assert "[1] 来源一 - https://src.example/" in report

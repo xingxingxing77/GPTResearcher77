@@ -12,8 +12,6 @@ from gpt_researcher.context.renderer import (
     append_numbered_references,
     parse_context_blocks,
     render_evidence,
-    render_plain_context,
-    sanitize_tagged_report,
 )
 
 SAMPLE = (
@@ -50,34 +48,6 @@ def test_parse_context_blocks_ignores_source_like_lines_inside_content():
 def test_parse_context_blocks_returns_none_for_arbitrary_text():
     assert parse_context_blocks("随便一段话") is None
     assert parse_context_blocks("") is None
-
-
-def test_render_plain_context_keeps_old_format_without_tags():
-    rendered = render_plain_context(SAMPLE)
-    assert "<retrieved_context" not in rendered.text
-    assert "[1]" not in rendered.text
-    assert "来源：https://a.example/" in rendered.text
-    assert "来源：https://b.example/" in rendered.text
-    assert rendered.entries == 2
-
-
-def test_sanitize_tagged_report_strips_leaked_evidence_format():
-    leaky = (
-        '<retrieved_context source="https://src.example/">\n'
-        "[1] 来源：https://src.example/\n标题：来源一\n内容：正文\n"
-        "</retrieved_context>\n\n"
-        "1. [来源：https://src.example/](https://src.example/)\n"
-    )
-    cleaned = sanitize_tagged_report(leaky)
-    assert "<retrieved_context" not in cleaned
-    assert "来源：" not in cleaned
-    assert "[1]" not in cleaned
-    assert "https://src.example/" in cleaned
-
-
-def test_sanitize_tagged_report_leaves_clean_report_unchanged():
-    clean = "# 报告\n\n正文引用：[in-text citation](https://src.example/)\n"
-    assert sanitize_tagged_report(clean) == clean
 
 
 def test_append_numbered_references_matches_evidence_order_and_replaces_old():
