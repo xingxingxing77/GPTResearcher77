@@ -50,16 +50,27 @@ def test_parse_context_blocks_returns_none_for_arbitrary_text():
     assert parse_context_blocks("") is None
 
 
-def test_append_numbered_references_matches_evidence_order_and_replaces_old():
+def test_append_numbered_references_only_lists_cited_sources():
     report = "正文引用 [2]\n\n## References\n\n旧参考文献\n"
     out = append_numbered_references(
         report,
         [("https://a.example/", "来源A"), ("https://b.example/", "来源B")],
     )
-    assert "[1] 来源A - https://a.example/" in out
     assert "[2] 来源B - https://b.example/" in out
+    assert "[1] 来源A" not in out
     assert "旧参考文献" not in out
     assert out.count("## References") == 1
+
+
+def test_append_numbered_references_dedupes_url_and_remaps_citations():
+    report = "正文 [1] 和 [2]\n"
+    out = append_numbered_references(
+        report,
+        [("https://a.example/", "来源A"), ("https://a.example/", "来源A2")],
+    )
+    assert "正文 [1] 和 [1]" in out
+    assert out.count("https://a.example/") == 1
+    assert "[2]" not in out
 
 
 # ---------------------------------------------------------------- C19 纯函数

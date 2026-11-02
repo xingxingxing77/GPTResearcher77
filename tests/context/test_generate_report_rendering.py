@@ -29,7 +29,7 @@ async def test_generate_report_prompt_contains_isolation_and_declaration(monkeyp
 
     async def fake_llm(*args, **kwargs):
         captured["messages"] = kwargs.get("messages")
-        return "# 报告"
+        return "# 报告\n\n引用 [1]"
 
     monkeypatch.setattr("gpt_researcher.actions.report_generation.create_chat_completion", fake_llm)
 

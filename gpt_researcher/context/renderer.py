@@ -148,7 +148,7 @@ def render_evidence(
 def append_numbered_references(
     report: str, sources: list[tuple[str, str]]
 ) -> str:
-    """按证据区 [n] 顺序追加最终 References；已有 References 段先替换。"""
+    """只列正文实际引用的 [n]；同 URL 去重并把重复编号回写到首个编号。"""
     if not report or not sources:
         return report
     body = re.sub(
@@ -156,8 +156,33 @@ def append_numbered_references(
         "",
         report,
     ).rstrip()
+
+    cited = sorted({int(number) for number in re.findall(r"\[(\d+)\](?!\()", body)})
+    if not cited:
+        return body
+
+    entries: list[tuple[int, str, str]] = []
+    url_to_number: dict[str, int] = {}
+    remap: dict[int, int] = {}
+    for number in cited:
+        if number < 1 or number > len(sources):
+            continue
+        source, title = sources[number - 1]
+        key = source or (f"title:{title}" if title else f"number:{number}")
+        if key in url_to_number:
+            remap[number] = url_to_number[key]
+            continue
+        url_to_number[key] = number
+        entries.append((number, source, title))
+
+    if not entries:
+        return body
+
+    for old_number, kept_number in remap.items():
+        body = re.sub(rf"\[{old_number}\](?!\()", f"[{kept_number}]", body)
+
     lines = ["", "## References", ""]
-    for index, (source, title) in enumerate(sources, start=1):
-        label = title or source or f"Source {index}"
-        lines.append(f"[{index}] {label}" + (f" - {source}" if source else ""))
+    for number, source, title in entries:
+        label = title or source or f"Source {number}"
+        lines.append(f"[{number}] {label}" + (f" - {source}" if source else ""))
     return body + "\n" + "\n".join(lines) + "\n"
