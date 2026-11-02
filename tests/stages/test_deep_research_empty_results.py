@@ -1,4 +1,7 @@
-"""当某层没有结果时，深度研究应终止（#1579）。"""
+"""当某层没有结果时，深度研究应终止（#1579）。
+
+M5 起 deep_research 的累加器收敛到共享账本：mock researcher 需带 research_context。
+"""
 
 import asyncio
 from types import SimpleNamespace
@@ -6,7 +9,8 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from gpt_researcher.skills.deep_research import DeepResearchSkill
+from gpt_researcher.context import ResearchContext
+from gpt_researcher.stages.deep_research import DeepResearchSkill
 
 
 @pytest.mark.asyncio
@@ -27,6 +31,7 @@ async def test_stops_when_all_query_processors_return_none():
         visited_urls=set(),
         mcp_configs=None,
         mcp_strategy=None,
+        research_context=ResearchContext(core_query="topic"),
     )
     skill = DeepResearchSkill(researcher)
 
@@ -49,7 +54,9 @@ async def test_stops_when_all_query_processors_return_none():
         inst.research_sources = []
         out = await skill.deep_research(query="topic", breadth=2, depth=3)
 
-    assert out["learnings"] == []
     assert out["context"] == []
+    assert out["sources"] == []
+    # 学习点累加器在账本中且为空（全部分支失败，没有任何学习点入账）
+    assert researcher.research_context.state.learnings == []
     # 目标为空时不再递归进入更深层
     assert MockR.call_count == 2  # one per top-level query only

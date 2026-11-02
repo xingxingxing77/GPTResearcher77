@@ -100,7 +100,7 @@ breadth = 4
 #### 2.1 AdaptiveDeepResearchSkill 类
 
 ```python
-# gpt_researcher/skills/adaptive_deep_research.py
+# gpt_researcher/stages/adaptive_deep_research.py
 
 from typing import Dict, List, Any, Optional, Set
 from dataclasses import dataclass
@@ -702,6 +702,6 @@ function handleProgress(progress: AdaptiveProgress) {
 ## 附录: 完整代码清单
 
 请参阅以下文件中的实现:
-- `gpt_researcher/skills/adaptive_deep_research.py`
+- `gpt_researcher/stages/adaptive_deep_research.py`
 - `gpt_researcher/config/config.py`（新配置选项）
 - `frontend/nextjs/components/AdaptiveProgress.tsx`

@@ -379,7 +379,7 @@ search_response = [
 ### 4.2 新混合抓取器实现
 
 ```python
-# gpt_researcher/skills/hybrid_content_fetcher.py
+# gpt_researcher/stages/hybrid_content_fetcher.py
 
 """
 用于高质量文本和图片的混合内容获取器。

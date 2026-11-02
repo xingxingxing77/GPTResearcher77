@@ -56,7 +56,7 @@ researcher = GPTResearcher(
 
 ## Processing Logic
 
-**File:** `gpt_researcher/skills/researcher.py`
+**File:** `gpt_researcher/stages/researcher.py`
 
 ```python
 # At start of research (for 'fast' strategy)

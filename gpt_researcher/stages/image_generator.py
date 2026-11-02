@@ -1,4 +1,4 @@
-"""GPT Researcher 的图片生成技能。
+"""GPT Researcher 的图片生成工序。
 
 本模块提供 ImageGenerator 类，负责为研究报告
 使用 AI 图片生成模型制作与上下文相关的图片。

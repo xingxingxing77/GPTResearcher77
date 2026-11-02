@@ -130,7 +130,7 @@ async def create_chat_completion(
                 continue
             break
 
-        if not response:
+        if not response or not response.strip():
             last_exception = RuntimeError("LLM 提供商返回了空响应")
             logging.getLogger(__name__).warning(
                 f"LLM 返回空响应（第 {attempt}/{max_attempts} 次尝试）"

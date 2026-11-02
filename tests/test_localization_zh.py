@@ -23,8 +23,8 @@ PROMPT_FILES = [
     "multi_agents/agents/visualizer.py",
     "multi_agents/ag2/agents/editor.py",
     "multi_agents/ag2/agents/orchestrator.py",
-    "gpt_researcher/skills/image_generator.py",
-    "gpt_researcher/skills/deep_research.py",
+    "gpt_researcher/stages/image_generator.py",
+    "gpt_researcher/stages/deep_research.py",
     "backend/chat/chat.py",
 ]
 
@@ -40,7 +40,7 @@ PROMPT_MARKERS = [
 
 JSON_CONTRACT_FILES = [
     "gpt_researcher/prompts.py",
-    "gpt_researcher/skills/deep_research.py",
+    "gpt_researcher/stages/deep_research.py",
     "multi_agents/agents/editor.py",
     "multi_agents/agents/writer.py",
 ]

@@ -38,8 +38,8 @@
 | 嵌入 | 21 个 provider 工厂，单模型；无批量控制、无缓存、无维度校验、无限流/重试 | `gpt_researcher/memory/embeddings.py:86` |
 | 默认检索 | 全部文档塞进 `SearchAPIRetriever`，单篇最多 5 万字；逐块重嵌入；阈值默认 0.42 | `gpt_researcher/context/retriever.py:13`、`gpt_researcher/context/compression.py:131` |
 | 快速路径 | 总字数 < 8000 且文档数 ≤ max_results 时跳过相关性过滤，全量返回 | `gpt_researcher/context/compression.py:159` |
-| 外部向量库检索 | 纯 `similarity_search`，每子查询 top-8，无阈值、无重排、无 MMR | `gpt_researcher/skills/context_manager.py:81` |
-| 上下文预算 | 子查询结果 `" ".join(context)` 直接拼；深度研究才按 2.5 万词裁剪 | `gpt_researcher/skills/researcher.py:391`、`gpt_researcher/skills/deep_research.py:18` |
+| 外部向量库检索 | 纯 `similarity_search`，每子查询 top-8，无阈值、无重排、无 MMR | `gpt_researcher/stages/context_manager.py:81` |
+| 上下文预算 | 子查询结果 `" ".join(context)` 直接拼；深度研究才按 2.5 万词裁剪 | `gpt_researcher/stages/researcher.py:391`、`gpt_researcher/stages/deep_research.py:18` |
 | 报告问答 | 向量库初始化被 `and False` 关掉，整篇报告塞进 system prompt | `backend/chat/chat.py:79` |
 | 成本核算 | 所有 provider 都按 OpenAI `$0.02/1M tokens` 常量估算 | `gpt_researcher/utils/costs.py:243` |
 | API 入口 | `ResearchRequest` 没有知识库或 collection 维度 | `backend/server/app.py:54` |
@@ -743,8 +743,8 @@ P3 门槛：恢复演练通过；错误率 < 0.5%；注入用例通过率 ≥ 95
 | --- | --- | --- |
 | `gpt_researcher/rag/` | 新增全部实现 | 不影响现有模块 |
 | `gpt_researcher/agent.py` | 增加可选参数 `knowledge_base=`；不传保持现状 | 现有调用不变 |
-| `gpt_researcher/skills/context_manager.py` | 增加 `get_context_from_knowledge_base()` | 现有压缩路径保留 |
-| `gpt_researcher/skills/researcher.py` | 增加 `ReportSource.KnowledgeBase` 分支 | 现有 `web/local/hybrid/langchain_vectorstore` 不变 |
+| `gpt_researcher/stages/context_manager.py` | 增加 `get_context_from_knowledge_base()` | 现有压缩路径保留 |
+| `gpt_researcher/stages/researcher.py` | 增加 `ReportSource.KnowledgeBase` 分支 | 现有 `web/local/hybrid/langchain_vectorstore` 不变 |
 | `backend/chat/chat.py` | 把 `and False` 关掉的报告检索接上，按消息检索 | 无知识库时退回整篇报告 |
 | `backend/server/app.py` | 请求增加可选 `knowledge_base` / `collection` 字段 | 默认不启用，行为不变 |
 | `gpt_researcher/vector_store/vector_store.py` | 保留；新增 `LangChainKnowledgeBase` 适配器 | 旧用法零改动 |

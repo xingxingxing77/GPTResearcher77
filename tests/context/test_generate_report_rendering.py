@@ -1,0 +1,153 @@
+"""M4 集成：generate_report 的 prompt 消费渲染后的证据区（隔离标签 + 声明）。"""
+
+import sys
+from pathlib import Path
+from unittest.mock import AsyncMock
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from gpt_researcher.actions.report_generation import generate_report
+from gpt_researcher.context.renderer import CONTEXT_DATA_DECLARATION
+from gpt_researcher.utils.enum import Tone
+
+
+class _Cfg:
+    smart_llm_model = "test-model"
+    smart_llm_provider = "openai"
+    smart_token_limit = 4000
+    llm_kwargs = {}
+    report_format = "APA"
+    total_words = 800
+    language = "chinese"
+
+
+class _PlainCfg(_Cfg):
+    context_render_mode = "plain"
+
+
+@pytest.mark.asyncio
+async def test_generate_report_prompt_contains_isolation_and_declaration(monkeypatch):
+    captured = {}
+
+    async def fake_llm(*args, **kwargs):
+        captured["messages"] = kwargs.get("messages")
+        return "# 报告"
+
+    monkeypatch.setattr("gpt_researcher.actions.report_generation.create_chat_completion", fake_llm)
+
+    context_text = (
+        "来源：https://src.example/\n标题：来源一\n内容：研究材料正文\n"
+    )
+    report = await generate_report(
+        query="测试查询",
+        context=context_text,
+        agent_role_prompt="研究员角色",
+        report_type="research_report",
+        tone=Tone.Objective,
+        report_source="web",
+        websocket=None,
+        cfg=_Cfg(),
+    )
+
+    assert report.startswith("# 报告")
+    assert "## References" in report
+    messages = captured["messages"]
+    system_content = messages[0]["content"]
+    user_content = messages[1]["content"]
+    # 声明进 system（契约 C23）
+    assert CONTEXT_DATA_DECLARATION in system_content
+    # 证据区带隔离标签与引用编号
+    assert "<retrieved_context" in user_content
+    assert "</retrieved_context>" in user_content
+    assert "[1]" in user_content
+    assert "来源：https://src.example/" in user_content
+
+
+@pytest.mark.asyncio
+async def test_generate_report_fallback_retry_keeps_declaration(monkeypatch):
+    """首次调用失败后的重试分支同样携带声明。"""
+    calls = []
+
+    async def flaky_llm(*args, **kwargs):
+        calls.append(kwargs.get("messages"))
+        if len(calls) == 1:
+            raise RuntimeError("首次失败")
+        return "# 报告"
+
+    monkeypatch.setattr("gpt_researcher.actions.report_generation.create_chat_completion", flaky_llm)
+
+    await generate_report(
+        query="q",
+        context="来源：u\n标题：t\n内容：c\n",
+        agent_role_prompt="角色",
+        report_type="research_report",
+        tone=Tone.Objective,
+        report_source="web",
+        websocket=None,
+        cfg=_Cfg(),
+    )
+
+    assert len(calls) == 2
+    assert CONTEXT_DATA_DECLARATION in calls[1][0]["content"]
+
+
+@pytest.mark.asyncio
+async def test_generate_report_plain_mode_uses_plain_context(monkeypatch):
+    captured = {}
+
+    async def fake_llm(*args, **kwargs):
+        captured["messages"] = kwargs.get("messages")
+        return "# 报告"
+
+    monkeypatch.setattr("gpt_researcher.actions.report_generation.create_chat_completion", fake_llm)
+
+    context_text = "来源：https://src.example/\n标题：来源一\n内容：研究材料正文\n"
+    await generate_report(
+        query="测试查询",
+        context=context_text,
+        agent_role_prompt="研究员角色",
+        report_type="research_report",
+        tone=Tone.Objective,
+        report_source="web",
+        websocket=None,
+        cfg=_PlainCfg(),
+    )
+
+    system_content = captured["messages"][0]["content"]
+    user_content = captured["messages"][1]["content"]
+    assert CONTEXT_DATA_DECLARATION not in system_content
+    assert "<retrieved_context" not in user_content
+    assert "[1]" not in user_content
+    assert "来源：https://src.example/" in user_content
+
+
+@pytest.mark.asyncio
+async def test_generate_report_tagged_mode_sanitizes_leaked_evidence(monkeypatch):
+    async def fake_llm(*args, **kwargs):
+        return (
+            '<retrieved_context source="https://src.example/">\n'
+            "[1] 来源：https://src.example/\n标题：来源一\n内容：正文\n"
+            "</retrieved_context>\n\n"
+            "1. [来源：https://src.example/](https://src.example/)\n"
+        )
+
+    monkeypatch.setattr("gpt_researcher.actions.report_generation.create_chat_completion", fake_llm)
+
+    report = await generate_report(
+        query="测试查询",
+        context="来源：https://src.example/\n标题：来源一\n内容：正文\n",
+        agent_role_prompt="研究员角色",
+        report_type="research_report",
+        tone=Tone.Objective,
+        report_source="web",
+        websocket=None,
+        cfg=_Cfg(),
+    )
+
+    assert "<retrieved_context" not in report
+    assert "来源：" not in report
+    assert "[1]" in report
+    assert "## References" in report
+    assert "https://src.example/" in report

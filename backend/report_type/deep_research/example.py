@@ -4,7 +4,7 @@ import asyncio
 import logging
 from gpt_researcher import GPTResearcher
 from gpt_researcher.llm_provider.generic.base import ReasoningEfforts
-from gpt_researcher.skills.deep_research import (
+from gpt_researcher.stages.deep_research import (
     parse_follow_up_questions_response,
     parse_research_results_response,
     parse_search_queries_response,
@@ -320,7 +320,7 @@ class DeepResearch:
                 context_with_citations.append(learning)
 
         # 为最终报告设置增强后的上下文
-        researcher.context = "\n".join(context_with_citations)
+        researcher.research_context.set_result("\n".join(context_with_citations))
         researcher.visited_urls = set(results['visited_urls'])
 
         # 生成报告

@@ -8,14 +8,15 @@ from datetime import datetime, timedelta
 import json_repair
 
 from gpt_researcher.llm_provider.generic.base import ReasoningEfforts
+from ..context.packer import Budget, Packable, pack
 from ..utils.llm import create_chat_completion
 from ..utils.enum import ReportType, ReportSource, Tone
 from ..actions.query_processing import get_search_results
 
 logger = logging.getLogger(__name__)
 
-# 上下文中允许的最大词数（留出 2.5 万词的安全余量）
-MAX_CONTEXT_WORDS = 25000
+# 深度研究上下文的 token 预算缺省值（决策 D1：安全护栏，非主动约束）
+_DEFAULT_CONTEXT_TOKEN_BUDGET = 1_000_000
 
 JSON_BLOCK_PATTERNS = [
     re.compile(
@@ -140,6 +141,37 @@ def parse_follow_up_questions_response(response: str, num_questions: int) -> Lis
     return questions[:num_questions]
 
 
+def _trim_context_items(context_list: List[Any], budget_tokens: int) -> List[Any]:
+    """按 token 预算裁剪上下文条目（M2 起取代失效的词数裁剪，见 plan/11）。
+
+    语义与旧 trim 逐分支对齐，仅计数换成 token 精确（契约 C8/C11/C12）：
+    从新到旧贪心装入；首个溢出条目若尚无保留项则按预算截断保留，
+    其后更旧的条目全部记入 dropped。未截断条目原样返回（保留原始类型）。
+    """
+    items = [
+        Packable(
+            key=index,
+            text=" ".join(str(part) for part in item) if isinstance(item, list) else str(item),
+        )
+        for index, item in enumerate(context_list)
+    ]
+    result = pack(items, Budget(total_input=budget_tokens))
+    if result.dropped:
+        logger.info(
+            "上下文按 token 预算裁剪：%d → %d 项（丢弃 %d 项，原因：%s）",
+            len(context_list), len(result.kept), len(result.dropped),
+            sorted({reason for _, reason in result.dropped}),
+        )
+    kept: List[Any] = []
+    for packed in result.kept:
+        original = context_list[packed.key]
+        if isinstance(original, list) or str(original) == packed.text:
+            kept.append(original)
+        else:
+            kept.append(packed.text)  # 被截断的首条
+    return kept
+
+
 def parse_research_results_response(response: str, num_learnings: int) -> Dict[str, Any]:
     parsed = _load_repaired_json(response)
 
@@ -204,31 +236,6 @@ def parse_research_results_response(response: str, num_learnings: int) -> Dict[s
         "citations": citations,
     }
 
-def count_words(text) -> int:
-    """统计文本中的词数。同时支持字符串与列表。"""
-    if isinstance(text, list):
-        text = " ".join(str(item) for item in text)
-    return len(str(text).split())
-
-def trim_context_to_word_limit(context_list: List[str], max_words: int = MAX_CONTEXT_WORDS) -> List[str]:
-    """裁剪上下文列表以控制在词数上限内，同时保留最新/最相关的内容"""
-    total_words = 0
-    trimmed_context = []
-
-    # 逆序处理以保留最新条目
-    for item in reversed(context_list):
-        text = " ".join(str(part) for part in item) if isinstance(item, list) else str(item)
-        words = count_words(item)
-        if total_words + words <= max_words:
-            trimmed_context.insert(0, item)  # 插到开头以保持原顺序
-            total_words += words
-        elif not trimmed_context:
-            trimmed_context.insert(0, " ".join(text.split()[:max_words]))
-            break
-        else:
-            break
-
-    return trimmed_context
 
 class ResearchProgress:
     def __init__(self, total_depth: int, total_breadth: int):
@@ -381,34 +388,21 @@ class DeepResearchSkill:
 
         return parse_research_results_response(response, num_learnings)
 
-    """
-    深度研究的一层递归：把当前 query 拆成 breadth 条搜索查询，按并发上限各起一个
-    嵌套 GPTResearcher 做研究并提取学习点/追问；depth > 1 时再用每个结果的追问
-    拼出下一层查询继续下探，逐层汇总学习点、引用、上下文和来源。
-    由 run 发起并在自身内部递归调用；返回值是 dict（learnings/visited_urls/
-    citations/context/sources），不是报告文本。
-    注意同一层的分支共享 visited_urls，最终上下文会按词数上限裁剪。
-    """
     async def deep_research(
             self,
             query: str,
             breadth: int,
             depth: int,
-            learnings: List[str] = None,
-            citations: Dict[str, str] = None,
-            visited_urls: Set[str] = None,
             on_progress=None
     ) -> Dict[str, Any]:
+        """递归执行一层深度研究（M5：累加器收敛到共享账本）。
+
+        学习点/引用经账本 note_learning()（幂等，替代旧的跨层 dict 传递与
+        set 去重）；已访问 URL 经 record_visit()；追问经 add_open_question()。
+        返回值只剩本层的 context 与 sources。
         """
-        递归执行一层深度研究，汇总学习点、引用与上下文后返回 dict（不是报告文本）。
-        """
+        ledger = self.researcher.research_context
         print(f"\n📊 深度研究：depth={depth}, breadth={breadth}, query={query[:100]}...", flush=True)
-        if learnings is None:
-            learnings = []
-        if citations is None:
-            citations = {}
-        if visited_urls is None:
-            visited_urls = set()
 
         progress = ResearchProgress(depth, breadth)
 
@@ -422,17 +416,8 @@ class DeepResearchSkill:
         progress.total_queries = len(serp_queries)
         if not serp_queries:
             logger.warning("深度研究未生成任何搜索查询，停止继续下探。")
-            return {
-                'learnings': all_learnings,
-                'visited_urls': all_visited_urls,
-                'citations': all_citations,
-                'context': all_context,
-                'sources': all_sources,
-            }
+            return {'context': [], 'sources': []}
 
-        all_learnings = learnings.copy()
-        all_citations = citations.copy()
-        all_visited_urls = visited_urls.copy()
         all_context = []
         all_sources = []
 
@@ -481,10 +466,10 @@ class DeepResearchSkill:
                         on_progress(progress)
 
                     return {
-                        'learnings': results['learnings'],
                         'visited_urls': list(visited),
                         'followUpQuestions': results['followUpQuestions'],
                         'researchGoal': serp_query['researchGoal'],
+                        'learnings': results['learnings'],
                         'citations': results['citations'],
                         'context': "\n".join(context) if isinstance(context, list) else (context or ""),
                         'sources': sources if sources else []
@@ -519,19 +504,15 @@ class DeepResearchSkill:
                 f"\n深度研究：depth={depth} 未获得成功结果，停止以避免无限运行。",
                 flush=True,
             )
-            return {
-                'learnings': all_learnings,
-                'visited_urls': all_visited_urls,
-                'citations': all_citations,
-                'context': all_context,
-                'sources': all_sources,
-            }
+            return {'context': [], 'sources': []}
 
-        # 汇总所有结果
+        # 汇总所有结果：学习点/引用/URL 入账本，上下文与来源保留在层内
         for result in results:
-            all_learnings.extend(result['learnings'])
-            all_visited_urls.update(result['visited_urls'])
-            all_citations.update(result['citations'])
+            for learning in result['learnings']:
+                ledger.note_learning(learning, result['citations'].get(learning) or None)
+            ledger.record_visit(result['visited_urls'])
+            for question in result['followUpQuestions']:
+                ledger.add_open_question(question)
             if result['context']:
                 # 使用 extend 而非 append：CURATE_SOURCES=True 时 result['context'] 是
                 # List[dict]。append() 会把它嵌成单个元素，导致后续
@@ -556,20 +537,14 @@ class DeepResearchSkill:
                 后续问题：{' '.join(result['followUpQuestions'])}
                 """
 
-                # 递归研究
+                # 递归研究（累加器已在账本中，无需再跨层传递）
                 deeper_results = await self.deep_research(
                     query=next_query,
                     breadth=new_breadth,
                     depth=new_depth,
-                    learnings=all_learnings,
-                    citations=all_citations,
-                    visited_urls=all_visited_urls,
                     on_progress=on_progress
                 )
 
-                all_learnings = deeper_results['learnings']
-                all_visited_urls.update(deeper_results['visited_urls'])
-                all_citations.update(deeper_results['citations'])
                 if deeper_results.get('context'):
                     all_context.extend(deeper_results['context'])
                 if deeper_results.get('sources'):
@@ -579,14 +554,15 @@ class DeepResearchSkill:
         self.context.extend(all_context)
         self.research_sources.extend(all_sources)
 
-        # 裁剪上下文以控制在词数上限内
-        trimmed_context = trim_context_to_word_limit(all_context)
-        logger.info(f"为满足字数上限，已将上下文从 {len(all_context)} 项裁剪到 {len(trimmed_context)} 项")
+        # 裁剪上下文以控制在 token 预算内（M2：token 精确，取代失效的词数裁剪）
+        trimmed_context = _trim_context_items(
+            all_context,
+            int(getattr(self.researcher.cfg, "deep_research_max_context_tokens", 0) or 0)
+            or _DEFAULT_CONTEXT_TOKEN_BUDGET,
+        )
+        logger.info(f"为满足 token 预算，已将上下文从 {len(all_context)} 项裁剪到 {len(trimmed_context)} 项")
 
         return {
-            'learnings': list(set(all_learnings)),
-            'visited_urls': list(all_visited_urls),
-            'citations': all_citations,
             'context': trimmed_context,
             'sources': all_sources
         }
@@ -631,30 +607,34 @@ class DeepResearchSkill:
                 "total_costs": self.researcher.get_costs()
             })
 
-        # 准备带引用的上下文
+        # 准备带引用的上下文（M5：学习点/引用在账本中，幂等去重由 note_learning 保证）
+        ledger = self.researcher.research_context
         context_with_citations = []
-        for learning in results['learnings']:
-            citation = results['citations'].get(learning, '')
-            if citation:
-                context_with_citations.append(f"{learning} [Source: {citation}]")
+        for learning in ledger.state.learnings:
+            if learning.citation_url:
+                context_with_citations.append(f"{learning.text} [Source: {learning.citation_url}]")
             else:
-                context_with_citations.append(learning)
+                context_with_citations.append(learning.text)
 
         # 加入所有研究上下文
         if results.get('context'):
             context_with_citations.extend(results['context'])
 
-        # 按词数上限裁剪最终上下文
-        final_context = trim_context_to_word_limit(context_with_citations)
-        
+        # 按 token 预算裁剪最终上下文（M2：token 精确，取代失效的词数裁剪）
+        final_context = _trim_context_items(
+            context_with_citations,
+            int(getattr(self.researcher.cfg, "deep_research_max_context_tokens", 0) or 0)
+            or _DEFAULT_CONTEXT_TOKEN_BUDGET,
+        )
+
         # 设置增强后的上下文与已访问 URL
-        self.researcher.context = "\n".join(
+        self.researcher.research_context.set_result("\n".join(
             item if isinstance(item, str)
             else item.get("Content", str(item)) if isinstance(item, dict)
             else str(item)
             for item in final_context
-        )
-        self.researcher.visited_urls = results['visited_urls']
+        ))
+        # 已访问 URL：嵌套研究者与父实例共享同一个 set 对象（原地更新），无需再赋值
 
         # 设置研究来源
         if results.get('sources'):

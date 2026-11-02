@@ -176,7 +176,7 @@ class DetailedReport:
         if self.max_search_results is not None:
             subtopic_assistant.cfg.max_search_results_per_query = int(self.max_search_results)
 
-        subtopic_assistant.context = list(set(self._hashable_context(self.global_context)))
+        subtopic_assistant.research_context.set_result(list(set(self._hashable_context(self.global_context))))
         await subtopic_assistant.conduct_research()
 
         draft_section_titles = await subtopic_assistant.get_draft_section_titles(current_subtopic_task)

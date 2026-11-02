@@ -1,4 +1,4 @@
-"""GPT Researcher 的报告生成技能。
+"""GPT Researcher 的报告生成工序。
 
 本模块提供 ReportGenerator 类，负责报告撰写，包括引言、结论与子主题管理。
 """

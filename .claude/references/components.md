@@ -87,7 +87,7 @@ def add_costs(self, cost: float) -> None:
 
 ## ResearchConductor
 
-**File:** `gpt_researcher/skills/researcher.py`
+**File:** `gpt_researcher/stages/researcher.py`
 
 Manages the research process:
 
@@ -159,7 +159,7 @@ class ResearchConductor:
 
 ## ReportGenerator
 
-**File:** `gpt_researcher/skills/writer.py`
+**File:** `gpt_researcher/stages/writer.py`
 
 ```python
 class ReportGenerator:

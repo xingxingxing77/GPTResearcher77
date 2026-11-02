@@ -1,0 +1,125 @@
+"""上下文数据模型（M1）。
+
+纯数据定义：零 I/O、零外部依赖（仅标准库）。全链路的唯一通货：
+检索、抓取、MCP、压缩、筛选、渲染全部经由本模块的类型交接。
+
+契约（见 plan/11-上下文管理重构执行计划.md §4）：
+    C1  SourceDocument.content 永为 str；origin 必填
+    C3  citation_id 由账本分配、单调递增、会话内稳定
+"""
+
+from __future__ import annotations
+
+import hashlib
+from dataclasses import dataclass, field
+from datetime import datetime
+from enum import Enum
+
+
+class Origin(str, Enum):
+    """上下文条目的来源类型。"""
+
+    WEB = "web"
+    MCP = "mcp"
+    LOCAL = "local"
+    AZURE = "azure"
+    VECTORSTORE = "vectorstore"
+    PREFETCHED = "prefetched"
+    LEARNING = "learning"
+
+
+class Purpose(str, Enum):
+    """装配目的：决定选择链权重与渲染分区（M3/M4 消费）。"""
+
+    SUB_QUERY = "sub_query"
+    REPORT = "report"
+    INTRODUCTION = "introduction"
+    CONCLUSION = "conclusion"
+    SUBTOPICS = "subtopics"
+    SUMMARY = "summary"
+
+
+@dataclass
+class SourceDocument:
+    """一条结构化上下文来源。
+
+    Attributes:
+        url: 来源地址；无地址的条目（如 MCP 纯文本）允许为空串。
+        title: 来源标题，无则空串。
+        content: 正文文本；永不为 None（契约 C1）。
+        origin: 来源类型，必填。
+        fetched_at: 抓取/入账时间。
+        citation_id: 引用编号，由账本在入账时分配（入账前为 None）。
+    """
+
+    url: str
+    title: str
+    content: str
+    origin: Origin
+    fetched_at: datetime = field(default_factory=datetime.now)
+    citation_id: int | None = None
+
+    def __post_init__(self) -> None:
+        # 契约 C1：三个文本字段永不为 None（在数据类边界防守，
+        # 不依赖每个入口都记得归一化）
+        self.url = self.url or ""
+        self.title = self.title or ""
+        self.content = self.content or ""
+
+    def dedup_key(self) -> tuple[str, str]:
+        """幂等键：(url, content 指纹)。同键重复入账视为同一来源（契约 C2）。"""
+        content_hash = (
+            hashlib.md5(self.content.encode("utf-8")).hexdigest() if self.content else ""
+        )
+        return (self.url, content_hash)
+
+
+@dataclass
+class Learning:
+    """深度研究提炼的一条要点，可带来源引用。"""
+
+    text: str
+    citation_url: str = ""
+
+
+@dataclass
+class SubQueryStatus:
+    """任务状态中的子查询条目（状态可流转：pending → done/failed）。"""
+
+    query_id: int
+    text: str
+    status: str = "pending"
+    evidence_refs: list[int] = field(default_factory=list)
+
+
+@dataclass
+class TaskState:
+    """结构化任务状态（文章所述 To-Do 层）。
+
+    契约 C5：learnings / open_questions 只增不改；sub_queries 的 status
+    允许按 To-Do 语义流转，其余字段追加式。
+    """
+
+    core_query: str = ""
+    role: str | None = None
+    constraints: list[str] = field(default_factory=list)
+    sub_queries: list[SubQueryStatus] = field(default_factory=list)
+    learnings: list[Learning] = field(default_factory=list)
+    open_questions: list[str] = field(default_factory=list)
+
+
+@dataclass
+class Assembly:
+    """一次 recall() 的装配结果（M3 起由选择链产出）。
+
+    Attributes:
+        items: 按优先级排序、携带 citation_id 的来源（契约 C15）。
+        purpose: 装配目的。
+        dropped: 被选择链/打包器丢弃的 (citation_id, 原因) 记录。
+        total_tokens: 装配结果的 token 数（M2 打包器填充）。
+    """
+
+    items: list[SourceDocument] = field(default_factory=list)
+    purpose: Purpose = Purpose.REPORT
+    dropped: list[tuple[int | None, str]] = field(default_factory=list)
+    total_tokens: int = 0

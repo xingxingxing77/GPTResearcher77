@@ -45,8 +45,8 @@ cd frontend/nextjs && npm install && npm run dev
 | Need | Primary File | Key Classes |
 |------|--------------|-------------|
 | Main orchestrator | `gpt_researcher/agent.py` | `GPTResearcher` |
-| Research logic | `gpt_researcher/skills/researcher.py` | `ResearchConductor` |
-| Report writing | `gpt_researcher/skills/writer.py` | `ReportGenerator` |
+| Research logic | `gpt_researcher/stages/researcher.py` | `ResearchConductor` |
+| Report writing | `gpt_researcher/stages/writer.py` | `ReportGenerator` |
 | All prompts | `gpt_researcher/prompts.py` | `PromptFamily` |
 | Configuration | `gpt_researcher/config/config.py` | `Config` |
 | Config defaults | `gpt_researcher/config/variables/default.py` | `DEFAULT_CONFIG` |
@@ -87,7 +87,7 @@ User Query → GPTResearcher.__init__()
 
 1. **Config** → Add to `gpt_researcher/config/variables/default.py`
 2. **Provider** → Create in `gpt_researcher/llm_provider/my_feature/`
-3. **Skill** → Create in `gpt_researcher/skills/my_feature.py`
+3. **Stage** → Create in `gpt_researcher/stages/my_feature.py`
 4. **Agent** → Integrate in `gpt_researcher/agent.py`
 5. **Prompts** → Update `gpt_researcher/prompts.py`
 6. **WebSocket** → Events via `stream_output()`

@@ -4,6 +4,15 @@ DEFAULT_CONFIG: BaseConfig = {
     "RETRIEVER": "tavily",
     "EMBEDDING": "openai:text-embedding-3-small",
     "SIMILARITY_THRESHOLD": 0.42,
+    # 上下文输入预算（token）：安全护栏而非主动质量约束（plan/11 决策 D1），
+    # 默认 1M 几乎不触发，真实窗口由模型端兜底。
+    "MAX_CONTEXT_TOKENS": 1000000,
+    "DEEP_RESEARCH_MAX_CONTEXT_TOKENS": 1000000,
+    # tagged：隔离标签 + 引用编号（M4 默认，适合强模型）；plain：旧普通文本（适合本地小模型）
+    "CONTEXT_RENDER_MODE": "tagged",
+    # 压缩快速路径阈值（字符）与已写内容查重相似度阈值（M3 收编，原散落于环境变量/硬编码）
+    "COMPRESSION_THRESHOLD": 8000,
+    "WRITTEN_CONTENT_SIMILARITY": 0.5,
     "FAST_LLM": "openai:gpt-5.4-mini",
     "SMART_LLM": "openai:gpt-5.4",  # 支持长回复（2000+ 字）。
     "STRATEGIC_LLM": "openai:gpt-5.4",  # 用于规划的推理模型；可通过 REASONING_EFFORT 权衡速度与深度。

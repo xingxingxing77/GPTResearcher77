@@ -67,12 +67,19 @@ class ChiefEditorAgent:
         # 为每个智能体添加节点
         # 初始搜索
         workflow.add_node("browser", agents["research"].run_initial_research)
+        # 规划大纲
         workflow.add_node("planner", agents["editor"].plan_research)
+        # 并行研究
         workflow.add_node("researcher", agents["editor"].run_parallel_research)
+        # 写作
         workflow.add_node("writer", agents["writer"].run)
+        # 事实核查
         workflow.add_node("fact_checker", agents["fact_checker"].run)
+        # 可视化
         workflow.add_node("visualizer", agents["visualizer"].run)
+        # 发布
         workflow.add_node("publisher", agents["publisher"].run)
+        # 人工审核
         workflow.add_node("human", agents["human"].review_plan)
 
         # 添加边

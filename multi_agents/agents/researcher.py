@@ -16,8 +16,14 @@ class ResearchAgent:
     async def research(self, query: str, research_report: str = "research_report",
                        parent_query: str = "", verbose=True, source="web", tone=None, headers=None):
         # 初始化研究者
-        researcher = GPTResearcher(query=query, report_type=research_report, parent_query=parent_query,
-                                   verbose=verbose, report_source=source, tone=tone, websocket=self.websocket, headers=self.headers)
+        researcher = GPTResearcher(query=query,
+                                   report_type=research_report,
+                                   parent_query=parent_query,
+                                   verbose=verbose,
+                                   report_source=source,
+                                   tone=tone,
+                                   websocket=self.websocket,
+                                   headers=self.headers)
         # 针对给定查询执行研究
         await researcher.conduct_research()
         # 撰写报告
@@ -27,8 +33,14 @@ class ResearchAgent:
 
     async def run_subtopic_research(self, parent_query: str, subtopic: str, verbose: bool = True, source="web", headers=None):
         try:
-            report = await self.research(parent_query=parent_query, query=subtopic,
-                                         research_report="subtopic_report", verbose=verbose, source=source, tone=self.tone, headers=None)
+            report = await self.research(
+                parent_query=parent_query,
+                query=subtopic,
+                research_report="subtopic_report",
+                verbose=verbose,
+                source=source,
+                tone=self.tone,
+                headers=None)
         except Exception as e:
             print(f"{Fore.RED}研究主题 {subtopic} 时出错：{e}{Style.RESET_ALL}")
             report = None
@@ -69,6 +81,10 @@ class ResearchAgent:
             await self.stream_output("logs", "depth_research", f"正在对以下报告主题开展深度研究：{topic}", self.websocket)
         else:
             print_agent_output(f"正在对以下报告主题开展深度研究：{topic}", agent="RESEARCHER")
-        research_draft = await self.run_subtopic_research(parent_query=parent_query, subtopic=topic,
-                                                          verbose=verbose, source=source, headers=self.headers)
+        research_draft = await self.run_subtopic_research(
+            parent_query=parent_query,
+            subtopic=topic,
+            verbose=verbose,
+            source=source,
+            headers=self.headers)
         return {"draft": research_draft}

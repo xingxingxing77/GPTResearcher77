@@ -2,7 +2,7 @@ import asyncio
 from dotenv import load_dotenv
 from gpt_researcher.config.config import Config
 from gpt_researcher.actions.retriever import get_retrievers
-from gpt_researcher.skills.researcher import ResearchConductor
+from gpt_researcher.stages.researcher import ResearchConductor
 import pprint
 # 从 .env 文件加载环境变量
 load_dotenv()

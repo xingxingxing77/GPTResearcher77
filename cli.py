@@ -23,6 +23,7 @@ from backend.utils import write_md_to_pdf, write_md_to_word
 from gpt_researcher import GPTResearcher
 from gpt_researcher.utils.enum import ReportSource, ReportType, Tone
 from gpt_researcher.utils.llm import create_chat_completion
+from gpt_researcher.utils.logging_config import setup_research_logging
 
 # =============================================================================
 # 命令行接口
@@ -267,6 +268,7 @@ async def main(args):
     针对给定查询执行研究、生成报告，
     并作为 markdown 文件写入输出目录。
     """
+    setup_research_logging()
     query_domains = args.query_domains.split(",") if args.query_domains else []
 
     researcher: GPTResearcher | None = None

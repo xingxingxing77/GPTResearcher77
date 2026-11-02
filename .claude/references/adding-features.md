@@ -60,12 +60,12 @@ class MyFeatureProvider:
 
 Export in `gpt_researcher/llm_provider/__init__.py`.
 
-### Step 3: Create Skill
+### Step 3: Create Stage
 
-**File:** `gpt_researcher/skills/my_feature.py`
+**File:** `gpt_researcher/stages/my_feature.py`
 
 ```python
-class MyFeatureSkill:
+class MyFeatureStage:
     def __init__(self, researcher):
         self.researcher = researcher
         self.config = researcher.cfg
@@ -85,7 +85,7 @@ class MyFeatureSkill:
         return results
 ```
 
-Export in `gpt_researcher/skills/__init__.py`.
+Export in `gpt_researcher/stages/__init__.py`.
 
 ### Step 4: Integrate into Agent
 
@@ -94,8 +94,8 @@ Export in `gpt_researcher/skills/__init__.py`.
 ```python
 def __init__(self, ...):
     if self.cfg.my_feature_enabled:
-        from gpt_researcher.skills import MyFeatureSkill
-        self.my_feature = MyFeatureSkill(self)
+        from gpt_researcher.stages import MyFeatureStage
+        self.my_feature = MyFeatureStage(self)
     else:
         self.my_feature = None
     self.my_feature_results = []
@@ -118,7 +118,7 @@ def generate_my_feature_prompt(context: str, query: str) -> str:
 
 ### Step 6: WebSocket Events
 
-Already handled via `stream_output()` in skill.
+Already handled via `stream_output()` in the stage.
 
 ### Step 7: Frontend (if needed)
 
@@ -196,9 +196,9 @@ class ImageGeneratorProvider:
         return [{"url": f"/outputs/images/{research_id}/img_{hash}.png", ...}]
 ```
 
-### 3. Skill Created
+### 3. Stage Created
 
-**File:** `gpt_researcher/skills/image_generator.py`
+**File:** `gpt_researcher/stages/image_generator.py`
 
 ```python
 class ImageGenerator:
@@ -265,7 +265,7 @@ class GPTResearcher:
         
         # Initialize image generator if enabled
         if self.cfg.image_generation_enabled:
-            from gpt_researcher.skills import ImageGenerator
+            from gpt_researcher.stages import ImageGenerator
             self.image_generator = ImageGenerator(self)
         else:
             self.image_generator = None

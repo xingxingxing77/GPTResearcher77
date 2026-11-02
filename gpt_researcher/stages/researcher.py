@@ -1,0 +1,602 @@
+"""GPT Researcher 的研究执行工序。
+
+本模块提供 ResearchConductor 类，负责管理与协调研究流程，
+包括查询规划、网络搜索与上下文汇聚。
+"""
+
+import asyncio
+import logging
+import os
+import random
+
+from ..actions.query_processing import get_search_results, plan_research_outline
+from ..actions.utils import stream_output
+from ..context.model import Purpose
+from ..context.selectors import DEFAULT_WEB_MAX_RESULTS, format_context_items
+from ..document import DocumentLoader, LangChainDocumentLoader, OnlineDocumentLoader
+from ..retrieval.multi_source import MultiSourceOrchestrator
+from ..utils.enum import ReportSource, ReportType
+from ..utils.logging_config import get_json_handler
+
+
+class ResearchConductor:
+    """管理与协调研究流程。
+
+    该类负责主要研究工作流，包括规划研究查询、执行网络搜索、
+    管理 MCP 检索器，以及从各类来源汇聚上下文。
+
+    Attributes:
+        researcher: 所属的 GPTResearcher 实例。
+        logger: 用于记录研究事件的 logger。
+        json_handler: JSON 日志处理器。
+    """
+
+    def __init__(self, researcher):
+        """初始化 ResearchConductor。
+
+        Args:
+            researcher: 拥有该执行器的 GPTResearcher 实例。
+        """
+        self.researcher = researcher
+        self.logger = logging.getLogger('research')
+        self.json_handler = get_json_handler()
+        # 多源（MCP）检索编排：策略/缓存/冗余判定自 M5 起剥离到 retrieval 层，
+        # 权威实例挂在 researcher 上（GPTResearcher.multi_source），此处不另建
+
+    """
+    在批量检索前先做一次「预热搜索」：只用 self.researcher.retrievers[0] 对原查询
+    真实检索一次，把结果作为规划提示词的参考，再返回一组子查询列表
+    （MCP 是唯一检索器时跳过 LLM，直接返回原查询）。
+    调用方是 _get_context_by_web_search 与 _get_context_by_vectorstore，二者都把
+    返回值当作「接下来要分别检索的问题清单」。
+    注意它不是零副作用的规划：这次检索会真实发起网络请求或 MCP 工具调用并计入成本；
+    即使随后走向量库检索路径，这里也会先用第一个检索器真实检索一次。
+    """
+    async def plan_research(self, query, query_domains=None):
+        """做一次首检索器预热搜索，并返回后续逐个检索用的子查询列表。
+        Args:
+            query: 原始查询
+        Returns:
+            查询列表
+        """
+        await stream_output(
+            "logs",
+            "planning_research",
+            f"🌐 正在浏览网络，以进一步了解任务：{query}……",
+            self.researcher.websocket,
+        )
+
+        search_results = await get_search_results(
+            query,
+            self.researcher.retrievers[0],
+            query_domains,
+            researcher=self.researcher,
+            max_results=self.researcher.cfg.max_search_results_per_query,
+        )
+        self.logger.info(f"已获得初始搜索结果：{len(search_results)} 条")
+
+        await stream_output(
+            "logs",
+            "planning_research",
+            "🤔 正在规划研究策略与子任务……",
+            self.researcher.websocket,
+        )
+
+        retriever_names = [r.__name__ for r in self.researcher.retrievers]
+        # 去掉重复日志——该信息将统一在 conduct_research 中记录一次
+
+        # 生成大纲，同时传入原始查询，预热搜索结果，角色提示词，配置
+        outline = await plan_research_outline(
+            query=query,
+            search_results=search_results,
+            agent_role_prompt=self.researcher.role,
+            cfg=self.researcher.cfg,
+            parent_query=self.researcher.parent_query,
+            report_type=self.researcher.report_type,
+            # 调用花费记账
+            cost_callback=self.researcher.add_costs,
+            # 检索器类名列表
+            retriever_names=retriever_names,  # Pass retriever names for MCP optimization
+            **self.researcher.kwargs
+        )
+        self.logger.info(f"研究大纲已规划：{outline}")
+        return outline
+
+    async def conduct_research(self):
+        """运行 GPT Researcher 执行研究"""
+        if self.json_handler:
+            self.json_handler.update_content("query", self.researcher.query)
+        
+        self.logger.info(f"开始研究查询：{self.researcher.query}")
+        
+        # 在研究开始时记录当前启用的检索器
+        retriever_names = [r.__name__ for r in self.researcher.retrievers]
+        self.logger.info(f"启用的检索器：{retriever_names}")
+        
+        # 注意：这里刻意不清空 visited_urls。它可能由父研究者共享
+        # （例如详细报告会把已积累的 URL 传给每个子主题研究者），
+        # 以免已经抓取过的 URL 被重复拉取。
+        research_data = []
+
+        if self.researcher.verbose:
+            await stream_output(
+                "logs",
+                "starting_research",
+                f"🔍 正在启动研究任务：“{self.researcher.query}”……",
+                self.researcher.websocket,
+            )
+            await stream_output(
+                "logs",
+                "agent_generated",
+                self.researcher.agent,
+                self.researcher.websocket
+            )
+
+        # 智能体/角色选择只由 GPTResearcher.conduct_research 负责（含 _log_event 埋点），
+        # 本方法经其调用，进入时必然已就绪——不再重复 choose_agent 分支（M5 清理）
+
+        # 检查是否配置了 MCP 检索器
+        has_mcp_retriever = any("mcpretriever" in r.__name__.lower() for r in self.researcher.retrievers)
+        if has_mcp_retriever:
+            self.logger.info("已配置 MCP 检索器，将用于标准研究流程")
+
+        # 根据来源类型执行研究
+        if self.researcher.source_urls:
+            self.logger.info("使用提供的来源 URL")
+            research_data = await self._get_context_by_urls(self.researcher.source_urls)
+            if research_data and len(research_data) == 0 and self.researcher.verbose:
+                await stream_output(
+                    "logs",
+                    "answering_from_memory",
+                    "🧐 未能从提供的来源中找到相关上下文……",
+                    self.researcher.websocket,
+                )
+            if self.researcher.complement_source_urls:
+                self.logger.info("正在补充网络搜索")
+                additional_research = await self._get_context_by_web_search(self.researcher.query, [], self.researcher.query_domains)
+                research_data += ' '.join(additional_research)
+        elif self.researcher.report_source == ReportSource.Web.value:
+            self.logger.info("使用所有已配置的检索器进行网络搜索")
+            research_data = await self._get_context_by_web_search(self.researcher.query, [], self.researcher.query_domains)
+        elif self.researcher.report_source == ReportSource.Local.value:
+            self.logger.info("使用本地搜索")
+            document_data = await DocumentLoader(self.researcher.cfg.doc_path).load()
+            self.logger.info(f"已加载 {len(document_data)} 个文档")
+            if self.researcher.vector_store:
+                self.researcher.vector_store.load(document_data)
+
+            research_data = await self._get_context_by_web_search(self.researcher.query, document_data, self.researcher.query_domains)
+        # 混合搜索：同时包含本地文档与网络来源
+        elif self.researcher.report_source == ReportSource.Hybrid.value:
+            if self.researcher.document_urls:
+                document_data = await OnlineDocumentLoader(self.researcher.document_urls).load()
+            else:
+                document_data = await DocumentLoader(self.researcher.cfg.doc_path).load()
+            if self.researcher.vector_store:
+                self.researcher.vector_store.load(document_data)
+            # 本地文档与网络两条链路互相独立，因此并发执行；
+            # visited_urls 仍会在两者间去重。
+            docs_context, web_context = await asyncio.gather(
+                self._get_context_by_web_search(self.researcher.query, document_data, self.researcher.query_domains),
+                self._get_context_by_web_search(self.researcher.query, [], self.researcher.query_domains),
+            )
+            research_data = self.researcher.prompt_family.join_local_web_documents(docs_context, web_context)
+        elif self.researcher.report_source == ReportSource.Azure.value:
+            from ..document.azure_document_loader import AzureDocumentLoader
+            azure_loader = AzureDocumentLoader(
+                container_name=os.getenv("AZURE_CONTAINER_NAME"),
+                connection_string=os.getenv("AZURE_CONNECTION_STRING")
+            )
+            azure_files = await azure_loader.load()
+            document_data = await DocumentLoader(azure_files).load()  # Reuse existing loader
+            research_data = await self._get_context_by_web_search(self.researcher.query, document_data)
+            
+        elif self.researcher.report_source == ReportSource.LangChainDocuments.value:
+            langchain_documents_data = await LangChainDocumentLoader(
+                self.researcher.documents
+            ).load()
+            if self.researcher.vector_store:
+                self.researcher.vector_store.load(langchain_documents_data)
+            research_data = await self._get_context_by_web_search(
+                self.researcher.query, langchain_documents_data, self.researcher.query_domains
+            )
+        elif self.researcher.report_source == ReportSource.LangChainVectorStore.value:
+            research_data = await self._get_context_by_vectorstore(self.researcher.query, self.researcher.vector_store_filter)
+
+        # 对来源进行排序与筛选
+        self.researcher.research_context.set_result(research_data)
+        if self.researcher.cfg.curate_sources:
+            self.logger.info("正在筛选来源")
+            curated = await self.researcher.research_context.trust_curate(
+                self.researcher.query, research_data
+            )
+            # curate_sources() 返回带 Title/Content/Source 键的 List[dict]。
+            # 统一转为 str，避免下游代码（如 "\n".join、.split()、len()）
+            # 因 researcher.context 不是字符串而报错。
+            if isinstance(curated, list):
+                self.researcher.research_context.set_result("\n\n".join(
+                    "Title: {title}\nContent: {content}\nSource: {source}".format(
+                        title=s.get("Title", ""),
+                        content=s.get("Content", ""),
+                        source=s.get("Source", ""),
+                    ) if isinstance(s, dict) else str(s)
+                    for s in curated
+                ))
+            else:
+                self.researcher.research_context.set_result(curated)
+
+        if self.researcher.verbose:
+            await stream_output(
+                "logs",
+                "research_step_finalized",
+                f"研究步骤已完成。\n💸 研究总费用：${self.researcher.get_costs()}",
+                self.researcher.websocket,
+            )
+            if self.json_handler:
+                self.json_handler.update_content("costs", self.researcher.get_costs())
+                self.json_handler.update_content("context", self.researcher.context)
+
+        self.logger.info(f"研究完成。上下文大小：{len(str(self.researcher.context))}")
+        return self.researcher.context
+
+    async def _get_context_by_urls(self, urls):
+        """抓取并压缩给定 URL 的上下文"""
+        self.logger.info(f"正在从 URL 获取上下文：{urls}")
+        
+        new_search_urls = await self._get_new_urls(urls)
+        self.logger.info(f"待处理的新 URL：{new_search_urls}")
+
+        scraped_content = await self.researcher.scraper_manager.browse_urls(new_search_urls)
+        self.logger.info(f"已从 {len(scraped_content)} 个 URL 抓取内容")
+
+        if self.researcher.vector_store:
+            self.researcher.vector_store.load(scraped_content)
+
+        scoped = self.researcher.research_context.observe_scoped(scraped_content)
+        assembly = await self.researcher.research_context.recall(
+            self.researcher.query, purpose=Purpose.SUB_QUERY, items=scoped
+        )
+        return format_context_items(assembly.items, top_n=DEFAULT_WEB_MAX_RESULTS)
+
+    # 其他方法可参照此方式补充日志……
+
+    """
+    面向用户自带向量库的来源路径：先调用 plan_research 生成子查询，并（非子主题报告时）
+    把原查询追加进去，再对每个查询并发走向量库做相似内容压缩，返回逐条查询的上下文列表。
+    调用方是 conduct_research 的 LangChainVectorStore 分支，返回值直接赋给
+    researcher.context，之后由 write_report 消费。
+    注意两点：plan_research 内部会先用第一个检索器真实检索一次；这里返回的是
+    未拼接的列表，而不是单个上下文字符串。
+    """
+    async def _get_context_by_vectorstore(self, query, filter: dict | None = None):
+        """
+        用向量库为每个子查询取上下文并返回列表；子查询生成阶段会先做一次真实检索。
+        Returns:
+            context: 上下文列表
+        """
+        self.logger.info(f"开始向量库搜索，查询：{query}")
+        context = []
+        # 生成子查询（包含原始查询）
+        sub_queries = await self.plan_research(query)
+        # 若非子研究者，则把原始查询也加入研究，以获得更好结果
+        if self.researcher.report_type != "subtopic_report":
+            sub_queries.append(query)
+
+        if self.researcher.verbose:
+            await stream_output(
+                "logs",
+                "subqueries",
+                f"🗂️ 我将基于以下查询开展研究：{sub_queries}……",
+                self.researcher.websocket,
+                True,
+                sub_queries,
+            )
+
+        # 使用 asyncio.gather 异步处理各子查询
+        context = await asyncio.gather(
+            *[
+                self._process_sub_query_with_vectorstore(sub_query, filter)
+                for sub_query in sub_queries
+            ]
+        )
+        return context
+
+    async def _get_context_by_web_search(self, query, scraped_data: list | None = None, query_domains: list | None = None):
+        """
+        通过搜索查询并抓取结果来生成研究任务的上下文
+        scraped_data：已经拿到手的语料列表
+        Returns:
+            context: 上下文列表
+        """
+        self.logger.info(f"开始网络搜索，查询：{query}")
+        
+        if scraped_data is None:
+            scraped_data = []
+        if query_domains is None:
+            query_domains = []
+
+        # MCP 缓存填充已剥离到多源编排器（加锁，并发轮次只填充一次）
+        await self.researcher.multi_source.ensure_cache(query)
+
+        # 生成子查询（包含原始查询）
+        sub_queries = await self.plan_research(query, query_domains)
+        self.logger.info(f"已生成子查询：{sub_queries}")
+        
+        # 若非子研究者，则把原始查询也加入研究，以获得更好结果
+        if self.researcher.report_type != "subtopic_report":
+            sub_queries.append(query)
+
+        if self.researcher.verbose:
+            await stream_output(
+                "logs",
+                "subqueries",
+                f"🗂️ 我将基于以下查询开展研究：{sub_queries}……",
+                self.researcher.websocket,
+                True,
+                sub_queries,
+            )
+
+        # 使用 asyncio.gather 异步处理各子查询
+        try:
+            context = await asyncio.gather(
+                *[
+                    self._process_sub_query(sub_query, scraped_data, query_domains)
+                    for sub_query in sub_queries
+                ]
+            )
+            self.logger.info(f"已从 {len(context)} 个子查询收集上下文")
+            # 过滤空结果并拼接上下文
+            context = [c for c in context if c]
+            if context:
+                combined_context = " ".join(context)
+                self.logger.info(f"合并后的上下文大小：{len(combined_context)}")
+                return combined_context
+            return []
+        except Exception as e:
+            self.logger.error(f"网络搜索出错：{e}", exc_info=True)
+            return []
+
+    async def _process_sub_query(self, sub_query: str, scraped_data: list | None = None, query_domains: list | None = None):
+        """接收一个子查询，据此抓取 URL 并汇总上下文。"""
+        if self.json_handler:
+            self.json_handler.log_event("sub_query", {
+                "query": sub_query,
+                "scraped_data_size": len(scraped_data)
+            })
+        
+        if self.researcher.verbose:
+            await stream_output(
+                "logs",
+                "running_subquery_research",
+                f"\n🔍 正在研究：“{sub_query}”……",
+                self.researcher.websocket,
+            )
+
+        try:
+            # 识别 MCP 检索器并做双 Tavily 冗余判定（编排已剥离到 retrieval 层）
+            mcp_retrievers, non_mcp_retrievers = MultiSourceOrchestrator.split_retrievers(
+                self.researcher.retrievers
+            )
+            if mcp_retrievers and self.researcher.multi_source.tavily_mcp_redundant(
+                mcp_retrievers, non_mcp_retrievers
+            ):
+                self.logger.warning(
+                    "跳过 LLM MCP 的 Tavily 路径，因为 TavilySearch 已配置为直接检索器；如需保留 MCP，请设置不含 tavily 的 RETRIEVER，或使用非 Tavily 的 MCP 服务器。"
+                )
+                if self.researcher.verbose:
+                    await stream_output(
+                        "logs",
+                        "mcp_tavily_deduped",
+                        "⚠️ 跳过 Tavily MCP（与直接使用 Tavily 检索器重复），以避免重复的 API 费用",
+                        self.researcher.websocket,
+                    )
+                mcp_retrievers = []
+
+            # MCP 条目（结构化 dict）与抓取数据一起入账，统一走选择链装配（契约 C25）
+            mcp_context = await self.researcher.multi_source.for_sub_query(sub_query, mcp_retrievers)
+
+            if not scraped_data:
+                scraped_data = await self._scrape_data_by_urls(sub_query, query_domains)
+                self.logger.info(f"抓取数据大小：{len(scraped_data)}")
+
+            scoped = self.researcher.research_context.observe_scoped(
+                list(scraped_data or []) + list(mcp_context)
+            )
+            assembly = await self.researcher.research_context.recall(
+                sub_query, purpose=Purpose.SUB_QUERY, items=scoped
+            )
+            # 旧 _combine_mcp_and_web_context 对 web_context 做过 strip()，保留该语义
+            combined_context = format_context_items(assembly.items, top_n=DEFAULT_WEB_MAX_RESULTS).strip()
+
+            # 记录上下文合并结果
+            if combined_context:
+                context_length = len(str(combined_context))
+                self.logger.info(f"“{sub_query}”的合并上下文：{context_length} 字符")
+
+                if self.researcher.verbose:
+                    mcp_count = len(mcp_context)
+                    web_available = bool(scraped_data)
+                    await stream_output(
+                        "logs",
+                        "context_combined",
+                        f"📚 已合并研究上下文：{mcp_count} 个 MCP 来源，{'包含网页内容' if web_available else '无网页内容'}",
+                        self.researcher.websocket,
+                    )
+            else:
+                self.logger.warning(f"子查询未找到合并上下文：{sub_query}")
+                if self.researcher.verbose:
+                    await stream_output(
+                        "logs",
+                        "subquery_context_not_found",
+                        f"🤷 未找到与“{sub_query}”相关的内容……",
+                        self.researcher.websocket,
+                    )
+
+            if combined_context and self.json_handler:
+                self.json_handler.log_event("content_found", {
+                    "sub_query": sub_query,
+                    "content_size": len(str(combined_context)),
+                    "mcp_sources": len(mcp_context),
+                    "web_content": bool(scraped_data)
+                })
+
+            return combined_context
+
+        except Exception as e:
+            self.logger.error(f"处理子查询 {sub_query} 时出错：{e}", exc_info=True)
+            if self.researcher.verbose:
+                await stream_output(
+                    "logs",
+                    "subquery_error",
+                    f"❌ 处理“{sub_query}”时出错：{str(e)}",
+                    self.researcher.websocket,
+                )
+            return ""
+            
+        except Exception as e:
+            self.logger.error(f"处理子查询 {sub_query} 时出错：{e}", exc_info=True)
+            if self.researcher.verbose:
+                await stream_output(
+                    "logs",
+                    "subquery_error",
+                    f"❌ 处理“{sub_query}”时出错：{str(e)}",
+                    self.researcher.websocket,
+                )
+            return ""
+
+    async def _process_sub_query_with_vectorstore(self, sub_query: str, filter: dict | None = None):
+        """接收一个子查询，并从用户提供的向量库中汇总上下文
+
+        Args:
+            sub_query (str): 从原始查询生成的子查询
+
+        Returns:
+            str: 从搜索中得到的上下文
+        """
+        if self.researcher.verbose:
+            await stream_output(
+                "logs",
+                "running_subquery_with_vectorstore_research",
+                f"\n🔍 正在研究：“{sub_query}”……",
+                self.researcher.websocket,
+            )
+
+        assembly = await self.researcher.research_context.recall_from_vectorstore(
+            sub_query, vector_store=self.researcher.vector_store, filter=filter
+        )
+        context = format_context_items(assembly.items)
+
+        return context
+
+    async def _get_new_urls(self, url_set_input):
+        """从给定 URL 集合中获取新 URL。
+        Args: url_set_input (set[str]): 要从中获取新 URL 的集合
+        Returns: list[str]: 该集合中新增的 URL
+        """
+
+        new_urls = []
+        for url in url_set_input:
+            if url not in self.researcher.visited_urls:
+                self.researcher.visited_urls.add(url)
+                new_urls.append(url)
+                if self.researcher.verbose:
+                    await stream_output(
+                        "logs",
+                        "added_source_url",
+                        f"✅ 已将来源 URL 加入研究：{url}\n",
+                        self.researcher.websocket,
+                        True,
+                        url,
+                    )
+
+        return new_urls
+
+
+    # 遍历所有检索器，把搜索结果分流成"已预取内容的 URL"和"待抓取的 URL"两类，最终返回去重、打乱后的待抓取 URL 列表和预取内容列表。
+    async def _search_relevant_source_urls(self, query, query_domains: list | None = None):
+
+        # 待抓取的 URL 列表
+        new_search_urls = []
+        # 已预取完整内容的列表
+        prefetched_content = []
+        if query_domains is None:
+            query_domains = []
+
+        # 遍历当前设置的检索器
+        # 这样在检索器被临时修改时该方法仍可用
+        for retriever_class in self.researcher.retrievers:
+            # 跳过 MCP 检索器，因为它们不提供可供抓取的 URL
+            if "mcpretriever" in retriever_class.__name__.lower():
+                continue
+
+            try:
+                # 用子查询实例化检索器
+                retriever = retriever_class(query, query_domains=query_domains)
+
+                # 使用当前检索器执行搜索
+                search_results = await asyncio.to_thread(
+                    retriever.search, max_results=self.researcher.cfg.max_search_results_per_query
+                )
+
+                if not search_results:
+                    continue
+
+                # 区分已带内容的结果与需要抓取的结果
+                for result in search_results:
+                    url = result.get("href") or result.get("url")
+                    raw_content = result.get("raw_content")
+                    if url and raw_content and len(raw_content) > 100:
+                        # 只有 raw_content 才说明检索器已获取完整页面。
+                        # 对多数网页检索器而言 body 只是摘要级文本，仍需要抓取。
+                        prefetched_content.append({
+                            "url": url,
+                            "raw_content": raw_content,
+                        })
+                        self.researcher.add_research_sources([{"url": url}])
+                    elif url:
+                        new_search_urls.append(url)
+            except Exception as e:
+                self.logger.error(f"使用 {retriever_class.__name__} 搜索时出错：{e}")
+
+        # 获取去重后的 URL
+        new_search_urls = await self._get_new_urls(new_search_urls)
+        random.shuffle(new_search_urls)
+
+        return new_search_urls, prefetched_content
+
+    async def _scrape_data_by_urls(self, sub_query, query_domains: list | None = None):
+        """
+        对子查询并发调用多个检索器，并抓取结果中的 URL。
+        已直接提供全文的检索器（如 PubMed Central）内容会直接透传，
+        不再重复抓取。
+
+        Args:
+            sub_query (str): 要搜索的子查询。
+
+        Returns:
+            list: 抓取内容结果列表。
+        """
+        if query_domains is None:
+            query_domains = []
+
+        new_search_urls, prefetched_content = await self._search_relevant_source_urls(sub_query, query_domains)
+
+        # 若开启详细模式，则记录研究过程
+        if self.researcher.verbose:
+            await stream_output(
+                "logs",
+                "researching",
+                f"🤔 正在多个来源中检索相关信息……\n",
+                self.researcher.websocket,
+            )
+
+        # 抓取需要拉取的 URL（跳过检索器已提供的内容）
+        scraped_content = await self.researcher.scraper_manager.browse_urls(new_search_urls)
+
+        # 合并已提供全文的检索器内容
+        scraped_content.extend(prefetched_content)
+
+        if self.researcher.vector_store:
+            self.researcher.vector_store.load(scraped_content)
+
+        return scraped_content

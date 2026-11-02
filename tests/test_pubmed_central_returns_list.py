@@ -1,7 +1,7 @@
 """回归测试：PubMedCentralSearch.search 必须返回 []（绝不为 None）。
 
 调用方（actions.query_processing.get_search_results -> List[Dict]）
-与 skills.researcher（`len(search_results)`）遇到 None 会崩溃。
+与 stages.researcher（`len(search_results)`）遇到 None 会崩溃。
 """
 
 import sys

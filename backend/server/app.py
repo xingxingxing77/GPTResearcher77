@@ -71,7 +71,9 @@ class ChatRequest(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # 启动
+    # 启动：挂载进程级 JSON trace handler（多 worker 时每进程一个文件）
+    from gpt_researcher.utils.logging_config import setup_research_logging
+    setup_research_logging()
     os.makedirs("outputs", exist_ok=True)
     app.mount("/outputs", StaticFiles(directory="outputs"), name="outputs")
     

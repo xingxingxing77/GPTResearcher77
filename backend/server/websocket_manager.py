@@ -111,9 +111,19 @@ class WebSocketManager:
 
         # 将 MCP 参数传给 run_agent
         report = await run_agent(
-            task, report_type, report_source, source_urls, document_urls, tone, websocket, 
-            headers=headers, query_domains=query_domains, config_path=config_path,
-            mcp_enabled=mcp_enabled, mcp_strategy=mcp_strategy, mcp_configs=mcp_configs,
+            task,
+            report_type,
+            report_source,
+            source_urls,
+            document_urls,
+            tone,
+            websocket,
+            headers=headers,
+            query_domains=query_domains,
+            config_path=config_path,
+            mcp_enabled=mcp_enabled,
+            mcp_strategy=mcp_strategy,
+            mcp_configs=mcp_configs,
             max_search_results=max_search_results
         )
         return report

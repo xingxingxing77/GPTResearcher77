@@ -70,8 +70,9 @@ def setup_research_logging():
     # 关闭向 root logger 的传播，避免日志重复
     research_logger.propagate = False
     
-    # 创建 JSON handler
+    # 创建 JSON handler 并挂到 logger 上，供 get_json_handler() 取用
     json_handler = JSONResearchHandler(json_file)
+    research_logger.json_handler = json_handler
     
     return str(log_file), str(json_file), research_logger, json_handler
 

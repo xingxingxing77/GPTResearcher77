@@ -7,6 +7,7 @@
 import asyncio
 import json
 import os
+import warnings
 from typing import Any, Optional
 
 from .actions import (
@@ -19,18 +20,19 @@ from .actions import (
     table_of_contents,
 )
 from .config import Config
+from .context import ContextDeps, ResearchContext
 from .llm_provider import GenericLLMProvider
 from .memory import Memory
 from .prompts import get_prompt_family
-from .skills.browser import BrowserManager
-from .skills.context_manager import ContextManager
-from .skills.curator import SourceCurator
-from .skills.deep_research import DeepResearchSkill
-from .skills.image_generator import ImageGenerator
-from .skills.researcher import ResearchConductor
-from .skills.writer import ReportGenerator
+from .retrieval.multi_source import MultiSourceOrchestrator
+from .stages.browser import BrowserManager
+from .stages.deep_research import DeepResearchSkill
+from .stages.image_generator import ImageGenerator
+from .stages.researcher import ResearchConductor
+from .stages.writer import ReportGenerator
 from .utils.enum import ReportSource, ReportType, Tone
 from .utils.llm import create_chat_completion
+from .utils.logging_config import get_json_handler
 from .vector_store import VectorStoreWrapper
 
 
@@ -159,24 +161,48 @@ class GPTResearcher:
         self.subtopics = subtopics or []
         self.visited_urls = visited_urls or set()
         self.verbose = verbose
-        self.context = context or []
         self.headers = headers or {}
         self.research_costs = 0.0
         self.step_costs: dict[str, float] = {}
         self._current_step: str = "general"
         self.log_handler = log_handler
         self.prompt_family = get_prompt_family(prompt_family or self.cfg.prompt_family, self.cfg)
-        
+
         # 处理传入的 MCP 配置
         self.mcp_configs = mcp_configs
         if mcp_configs:
             self._process_mcp_configs(mcp_configs)
-        
+
         self.retrievers = get_retrievers(self.headers, self.cfg)
         self.memory = Memory(
             self.cfg.embedding_provider, self.cfg.embedding_model, **self.cfg.embedding_kwargs
         )
-        
+
+        # 上下文账本：全项目唯一的上下文权威（M1 起 context 为其派生视图）。
+        # 依赖在 memory 就绪后注入，供 recall 的选择链使用。
+        _json_handler = get_json_handler()
+        self.research_context = ResearchContext(
+            core_query=query,
+            role=role,
+            deps=ContextDeps(
+                cfg=self.cfg,
+                memory=self.memory,
+                prompt_family=self.prompt_family,
+                kwargs=dict(self.kwargs),
+                role=role,
+                websocket=websocket,
+                verbose=verbose,
+                cost_callback=self.add_costs,
+                trace_sink=(
+                    (lambda name, data: _json_handler.log_event(name, data))
+                    if _json_handler is not None
+                    else None
+                ),
+            ),
+        )
+        if context:
+            self.research_context.set_result(context)
+
         # 默认编码设为 utf-8
         self.encoding = kwargs.get('encoding', 'utf-8')
         self.kwargs.pop('encoding', None)  # 从 kwargs 中移除 encoding，避免传给 LLM 调用
@@ -184,9 +210,9 @@ class GPTResearcher:
         # 初始化各组件
         self.research_conductor: ResearchConductor = ResearchConductor(self)
         self.report_generator: ReportGenerator = ReportGenerator(self)
-        self.context_manager: ContextManager = ContextManager(self)
         self.scraper_manager: BrowserManager = BrowserManager(self)
-        self.source_curator: SourceCurator = SourceCurator(self)
+        # 多源（MCP）检索编排：权威持有者是 researcher，conductor 复用同一实例
+        self.multi_source: MultiSourceOrchestrator = MultiSourceOrchestrator(self)
         self.deep_researcher: Optional[DeepResearchSkill] = None
         if report_type == ReportType.DeepResearch.value:
             self.deep_researcher = DeepResearchSkill(self)
@@ -198,7 +224,27 @@ class GPTResearcher:
 
         # 处理 MCP 策略配置，并兼容旧参数
         self.mcp_strategy = self._resolve_mcp_strategy(mcp_strategy, mcp_max_iterations)
-    
+
+    # ------------------------------------------------------------------
+    # context 兼容桥（M1）：
+    #   读 = 账本的对外文本视图（类型/内容与旧实现逐字节一致，契约 C4）
+    #   写 = 转入账本 set_result()（外部库用户仍可直接赋值，契约 C7）
+    # 本仓内部代码禁止再经 setter 赋值，应调用 research_context.set_result()。
+    # ------------------------------------------------------------------
+    @property
+    def context(self):
+        """累计的研究上下文（str 或 list，与研究路径相关）。"""
+        return self.research_context.context_value
+
+    @context.setter
+    def context(self, value):
+        warnings.warn(
+            "直接赋值 GPTResearcher.context 已废弃，请改用 research_context.set_result() / observe()",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        self.research_context.set_result(value)
+
     def _generate_research_id(self) -> str:
         """
         生成本次会话的唯一研究 ID。
@@ -375,7 +421,7 @@ class GPTResearcher:
             "role": self.role
         })
         self._current_step = "research"
-        self.context = await self.research_conductor.conduct_research()
+        self.research_context.set_result(await self.research_conductor.conduct_research())
 
         await self._log_event("research", step="research_completed", details={
             "context_length": len(self.context)
@@ -424,7 +470,7 @@ class GPTResearcher:
         })
 
         # 运行深度研究并获取上下文
-        self.context = await self.deep_researcher.run(on_progress=on_progress)
+        self.research_context.set_result(await self.deep_researcher.run(on_progress=on_progress))
 
         # 获取研究总成本
         total_costs = self.get_costs()
@@ -638,7 +684,7 @@ class GPTResearcher:
         Returns:
             相似内容字符串列表。
         """
-        return await self.context_manager.get_similar_written_contents_by_draft_section_titles(
+        return await self.research_context.similar_written_contents(
             current_subtopic,
             draft_section_titles,
             written_contents,

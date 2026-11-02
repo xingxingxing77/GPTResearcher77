@@ -1,4 +1,4 @@
-"""GPT Researcher 的浏览器管理技能。
+"""GPT Researcher 的浏览器管理工序。
 
 本模块提供 BrowserManager 类，负责网页抓取与从 URL 提取内容。
 """

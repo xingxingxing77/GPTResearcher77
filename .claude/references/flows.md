@@ -92,7 +92,7 @@ async def conduct_research(self, on_progress=None):
 
 ### 4. Sub-Query Processing
 
-**File:** `gpt_researcher/skills/researcher.py`
+**File:** `gpt_researcher/stages/researcher.py`
 
 ```python
 async def _process_sub_query(self, sub_query: str, scraped_data: list = [], query_domains: list = []):

@@ -1,12 +1,42 @@
 import asyncio
 from typing import List, Dict, Any
 from ..config.config import Config
+from ..context.renderer import (
+    CONTEXT_DATA_DECLARATION,
+    CONTEXT_OUTPUT_RULE,
+    append_numbered_references,
+    render_evidence,
+    render_plain_context,
+    sanitize_tagged_report,
+)
 from ..utils.llm import create_chat_completion
 from ..utils.logger import get_formatted_logger
 from ..prompts import PromptFamily, get_prompt_by_report_type
 from ..utils.enum import Tone
 
 logger = get_formatted_logger()
+
+
+def _prepare_report_context(context, cfg) -> tuple[str, bool, list[tuple[str, str]]]:
+    """返回 (证据区文本, 是否 tagged, 按 [n] 排列的来源)。"""
+    context_str = (
+        "\n".join(str(item) for item in context)
+        if isinstance(context, list)
+        else str(context or "")
+    )
+    mode = str(getattr(cfg, "context_render_mode", "tagged") or "tagged").strip().lower()
+    if mode not in ("plain", "tagged"):
+        mode = "tagged"
+    max_tokens = int(getattr(cfg, "max_context_tokens", 0) or 0)
+    if mode == "plain":
+        rendered = render_plain_context(context_str, max_context_tokens=max_tokens)
+        return rendered.text, False, rendered.sources
+    rendered = render_evidence(
+        context_str,
+        max_context_tokens=max_tokens,
+        source_type="web",
+    )
+    return rendered.text, True, rendered.sources
 
 
 async def write_report_introduction(
@@ -35,13 +65,15 @@ async def write_report_introduction(
         str: 生成的引言。
     """
     try:
+        # M4：引言与正文共用 plain/tagged 渲染模式与预算
+        rendered_text, _, _ = _prepare_report_context(context, config)
         introduction = await create_chat_completion(
             model=config.smart_llm_model,
             messages=[
                 {"role": "system", "content": f"{agent_role_prompt}"},
                 {"role": "user", "content": prompt_family.generate_report_introduction(
                     question=query,
-                    research_summary=context,
+                    research_summary=rendered_text,
                     language=config.language
                 )},
             ],
@@ -264,6 +296,14 @@ async def generate_report(
     generate_prompt = get_prompt_by_report_type(report_type, prompt_family)
     report = ""
 
+    # M4：plain/tagged 证据区；tagged 才注入隔离声明与输出约束
+    context, tagged, sources = _prepare_report_context(context, cfg)
+    system_prefix = f"{agent_role_prompt}"
+    if tagged:
+        system_prefix = (
+            f"{agent_role_prompt}\n\n{CONTEXT_DATA_DECLARATION}\n\n{CONTEXT_OUTPUT_RULE}"
+        )
+
     if report_type == "subtopic_report":
         content = f"{generate_prompt(query, existing_headers, relevant_written_contents, main_topic, context, report_format=cfg.report_format, tone=tone, total_words=cfg.total_words, language=cfg.language)}"
     elif custom_prompt:
@@ -289,7 +329,7 @@ async def generate_report(
         report = await create_chat_completion(
             model=cfg.smart_llm_model,
             messages=[
-                {"role": "system", "content": f"{agent_role_prompt}"},
+                {"role": "system", "content": system_prefix},
                 {"role": "user", "content": content},
             ],
             temperature=0.35,
@@ -306,7 +346,7 @@ async def generate_report(
             report = await create_chat_completion(
                 model=cfg.smart_llm_model,
                 messages=[
-                    {"role": "user", "content": f"{agent_role_prompt}\n\n{content}"},
+                    {"role": "user", "content": f"{system_prefix}\n\n{content}"},
                 ],
                 temperature=0.35,
                 llm_provider=cfg.smart_llm_provider,
@@ -320,4 +360,9 @@ async def generate_report(
         except Exception as e:
             print(f"生成报告时出错：{e}")
 
+    if tagged and report:
+        report = sanitize_tagged_report(report)
+        # 子主题报告会拼进 detailed 报告，避免每个子主题各带一份 References
+        if report_type != "subtopic_report":
+            report = append_numbered_references(report, sources)
     return report

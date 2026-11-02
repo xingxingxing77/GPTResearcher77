@@ -8,39 +8,22 @@ def _merge(old: dict, new: dict) -> dict:
 
 
 class ResearchState(TypedDict):
-    # 多智能体模板
-    task: dict
-    # 初步研究的长文本
-    initial_research: str
-    #本轮清单，记录当前报告要哪几章节，什么顺序
-    sections: List[str]
-    # 当前成果库存，记录已生成的章节内容
-    research_data: Annotated[Dict[str, str], _merge]
-    # 本轮人工反馈
-    human_feedback: str
-    # 历史轮次的全部反馈
-    human_feedback_history: Annotated[List[str], operator.add]
-    # 用户打回次数
-    plan_revision_count: int
+    task: dict                    # 任务配置（query, max_sections, model, guidelines...）
+    initial_research: str         # browser 节点产出的初始研究报告
+    sections: List[str]           # planner 节点产出的大纲章节列表
+    research_data: Annotated[Dict[str, str], _merge]  # researcher 节点产出：章节标题 → 草稿全文；带 _merge 增量合并，未重跑的章节不丢
+    human_feedback: str           # human 节点产出的人工反馈（本轮，无反馈时为 None）
+    human_feedback_history: Annotated[List[str], operator.add]  # 历次人工反馈累加，供 planner 记住全部意见
+    plan_revision_count: int      # 规划修订次数计数器
     # 报告布局
-    title: str
-    # 报告标题
-    headers: dict
-    # 报告日期
-    date: str
-    # 目录
-    table_of_contents: str
-    # 引言
-    introduction: str
-    # 结论
-    conclusion: str
-    # 引用来源
-    sources: List[str]
-    # 最终报告
-    report: str
-    # 事实核查笔记
-    fact_check_notes: str
-    # 生成的mermaid图块
-    diagrams: List[str]
-    # 事实核查次数
-    fact_check_revision_count: int
+    title: str                    # 报告标题
+    headers: dict                 # 报告分节标题映射
+    date: str                     # 报告日期
+    table_of_contents: str        # 目录
+    introduction: str             # 引言
+    conclusion: str               # 结论
+    sources: List[str]            # 引用来源列表
+    report: str                   # 最终报告 Markdown 文本
+    fact_check_notes: str         # 事实核查问题清单（通过核查时为 None）
+    diagrams: List[str]           # Mermaid 图表列表
+    fact_check_revision_count: int  # 事实核查修订次数

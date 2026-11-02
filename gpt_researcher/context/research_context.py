@@ -1,0 +1,483 @@
+"""研究上下文账本（外部接缝）。
+
+ResearchContext 是全项目唯一的上下文权威：
+    写回：observe()（幂等保序、分配引用编号）、note_learning()、record_visit()
+    装配：recall()（选择链）、recall_from_vectorstore()、similar_written_contents()
+    筛选：trust_curate()（LLM 重排，fail-open）
+    状态：state（结构化任务状态）
+
+M1 起 context 文本为账本派生视图（行为等价桥，契约 C4）；
+M3 起装配经选择链（Dedupe → Relevance），trust 在研究收尾整体执行一次。
+
+契约（plan/11 §4）：C2 幂等保序；C3 citation_id 单调稳定；C5 状态只增；
+C6 observe 永不抛；C14 链 fail-open；C15 装配条目带 citation_id。
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+from dataclasses import dataclass, field
+from typing import Any, Callable, Iterable
+
+from .model import (
+    Assembly,
+    Learning,
+    Origin,
+    Purpose,
+    SourceDocument,
+    SubQueryStatus,
+    TaskState,
+)
+from .selectors.base import ScoredDocument, SelectionResult, format_context_items, run_chain
+from .selectors.dedupe import DedupeSelector
+from .selectors.relevance import DEFAULT_WEB_MAX_RESULTS, RelevanceSelector
+from .selectors.trust import TrustSelector
+
+logger = logging.getLogger("research")
+
+__all__ = ["ContextDeps", "ResearchContext"]
+
+
+@dataclass
+class ContextDeps:
+    """装配所需的外部依赖（agent.py 一次性注入，账本不反向持有 researcher）。"""
+
+    cfg: Any = None
+    memory: Any = None                 # 提供 get_embeddings()
+    prompt_family: Any = None
+    kwargs: dict[str, Any] = field(default_factory=dict)
+    role: str | None = None
+    websocket: Any = None
+    verbose: bool = False
+    cost_callback: Callable[[float], None] | None = None
+    # 检索 trace 汇（契约 C26）：签名 (event_name, payload dict)
+    trace_sink: Callable[[str, dict], None] | None = None
+
+
+class ResearchContext:
+    """账本 + 装配器（接口见 plan/11 §3）。"""
+
+    def __init__(
+        self,
+        *,
+        core_query: str = "",
+        role: str | None = None,
+        constraints: list[str] | None = None,
+        deps: ContextDeps | None = None,
+    ) -> None:
+        self._core_query = core_query
+        self._deps = deps
+        self._sources: list[SourceDocument] = []
+        self._index: dict[tuple[str, str], SourceDocument] = {}
+        self._next_citation_id: int = 1
+        self._visited_urls: list[str] = []
+        self._visited_set: set[str] = set()
+        self._context_value: str | list[str] = []
+        self._state = TaskState(
+            core_query=core_query,
+            role=role,
+            constraints=list(constraints or []),
+        )
+        self._learning_keys: set[tuple[str, str]] = set()
+        self._trust: TrustSelector | None = None
+        if deps is not None:
+            self._trust = TrustSelector(
+                llm_call=self._llm_call,
+                prompt_family=deps.prompt_family,
+                role=deps.role,
+                cfg=deps.cfg,
+                cost_callback=deps.cost_callback,
+                verbose=deps.verbose,
+                websocket=deps.websocket,
+            )
+
+    def _llm_call(self, **kwargs: Any) -> Any:
+        """trust 用的 LLM 入口：默认走 utils.llm.create_chat_completion。"""
+        from ..utils.llm import create_chat_completion
+
+        return create_chat_completion(**kwargs)
+
+    # ------------------------------------------------------------------ 写回
+
+    def observe(
+        self,
+        sources: Iterable[SourceDocument | dict],
+        *,
+        origin: Origin | None = None,
+    ) -> list[SourceDocument]:
+        """来源入账：幂等、保序、分配 citation_id。永不抛（契约 C6）。
+
+        Args:
+            sources: SourceDocument 或来源 dict（键兼容 url/href/source、
+                raw_content/content/body/Content、title/Title、source_type）。
+            origin: dict 条目的默认来源类型；dict 内 source_type=="mcp" 优先。
+
+        Returns:
+            本次实际新增的 SourceDocument 列表（重复键不计入）。
+        """
+        added: list[SourceDocument] = []
+        duplicates = 0
+        for raw in sources:
+            try:
+                doc = self._normalize(raw, origin)
+            except Exception as exc:  # 契约 C6：账本故障不得中断研究
+                logger.warning("observe() 归一化失败，已跳过该条目：%r（%s）", raw, exc)
+                continue
+            if doc is None:
+                continue
+            key = doc.dedup_key()
+            if key in self._index:
+                duplicates += 1
+                continue
+            doc.citation_id = self._next_citation_id
+            self._next_citation_id += 1
+            self._sources.append(doc)
+            self._index[key] = doc
+            added.append(doc)
+        self._trace("context.observe", {
+            "added": len(added),
+            "duplicates": duplicates,
+            "total_sources": len(self._sources),
+        })
+        return added
+
+    def observe_scoped(
+        self,
+        sources: Iterable[SourceDocument | dict],
+        *,
+        origin: Origin | None = None,
+    ) -> list[SourceDocument]:
+        """入账并返回本次可装配的条目：新增条目，或全部重复时返回账本中匹配的既有条目。
+
+        语义对齐旧行为：同一批内容再次进入装配时仍可被压缩（旧实现对重复
+        scraped_data 会重新压缩出相同文本），只是条目现在来自账本而非临时列表。
+        """
+        added = self.observe(sources, origin=origin)
+        if added:
+            return added
+        scoped: list[SourceDocument] = []
+        for raw in sources:
+            try:
+                doc = self._normalize(raw, origin)
+            except Exception:
+                continue
+            if doc is None:
+                continue
+            existing = self._index.get(doc.dedup_key())
+            if existing is not None and existing not in scoped:
+                scoped.append(existing)
+        return scoped
+
+    def note_learning(self, learning: str, citation: str | None = None) -> bool:
+        """深度研究要点入账（幂等）。返回是否真正新增。"""
+        text = (learning or "").strip()
+        if not text:
+            return False
+        key = (text, citation or "")
+        if key in self._learning_keys:
+            return False
+        self._learning_keys.add(key)
+        self._state.learnings.append(Learning(text=text, citation_url=citation or ""))
+        return True
+
+    def record_visit(self, urls: Iterable[str]) -> list[str]:
+        """记录已访问 URL（保序去重）。返回本次新增的 URL。"""
+        added: list[str] = []
+        for url in urls:
+            if not url or url in self._visited_set:
+                continue
+            self._visited_set.add(url)
+            self._visited_urls.append(url)
+            added.append(url)
+        return added
+
+    def record_sub_query(self, text: str, status: str = "pending") -> SubQueryStatus | None:
+        """登记/更新子查询状态（按 text 幂等：重复登记只更新状态）。"""
+        text = (text or "").strip()
+        if not text:
+            return None
+        for entry in self._state.sub_queries:
+            if entry.text == text:
+                entry.status = status
+                return entry
+        entry = SubQueryStatus(query_id=len(self._state.sub_queries) + 1, text=text, status=status)
+        self._state.sub_queries.append(entry)
+        return entry
+
+    def add_open_question(self, question: str) -> bool:
+        """登记待确认问题（幂等追加，契约 C5）。"""
+        text = (question or "").strip()
+        if not text or text in self._state.open_questions:
+            return False
+        self._state.open_questions.append(text)
+        return True
+
+    def set_result(self, value: str | list | None) -> None:
+        """写入对外文本结果（与旧 `researcher.context = ...` 赋值语义一致）。
+
+        str 原样保存；list 原样保存（保序），其中的 dict 条目同时入结构化账本；
+        None 归一为 []。这是 M1 的行为等价桥（契约 C4）。
+        """
+        if value is None:
+            self._context_value = []
+            return
+        if isinstance(value, str):
+            self._context_value = value
+            return
+        if isinstance(value, list):
+            self._context_value = list(value)
+            dict_items = [item for item in value if isinstance(item, dict)]
+            if dict_items:
+                self.observe(dict_items)
+            return
+        logger.warning("set_result() 收到不支持类型 %s，已忽略", type(value).__name__)
+
+    # 兼容别名：setter 桥语义与 set_result 相同，弃用告警由 agent.py 的 property 触发
+    def replace_from(self, value: str | list | None) -> None:
+        self.set_result(value)
+
+    # ------------------------------------------------------------------ 装配
+
+    async def recall(
+        self,
+        query: str,
+        *,
+        purpose: Purpose = Purpose.REPORT,
+        items: list[SourceDocument] | None = None,
+        max_results: int = DEFAULT_WEB_MAX_RESULTS,
+    ) -> Any:
+        """装配一次上下文：条目（默认全部账本来源）→ Dedupe → Relevance。
+
+        Args:
+            query: 装配所面向的查询（相关性过滤的锚点）。
+            purpose: 装配目的（M4 渲染分区用）。
+            items: 限定装配范围的条目（如单个子查询刚抓取的来源）；
+                缺省时使用全部账本来源。
+            max_results: web 装配上限（与旧 get_similar_content_by_query 一致，缺省 10）。
+
+        Returns:
+            Assembly（items 为排序后的 SourceDocument，可能为片段并共享父来源 citation_id）。
+        """
+        base = items if items is not None else self._sources
+        scored = [ScoredDocument(document=doc) for doc in base]
+        selectors: list[Any] = [DedupeSelector()]
+        relevance = self._build_relevance_selector(max_results)
+        if relevance is not None:
+            selectors.append(relevance)
+        result = await run_chain(selectors, scored, query=query, purpose=purpose)
+        self._trace("context.recall", {
+            "query": str(query)[:80],
+            "purpose": purpose.value if hasattr(purpose, "value") else str(purpose),
+            "items_in": len(scored),
+            "items_out": len(result.items),
+            "dropped": len(result.dropped),
+            "selectors": [getattr(s, "name", type(s).__name__) for s in selectors],
+        })
+        return self._to_assembly(result, purpose)
+
+    async def recall_from_vectorstore(
+        self, query: str, *, vector_store: Any, filter: dict | None = None, k: int = 8
+    ) -> Any:
+        """从外部向量库装配（与旧 VectorstoreCompressor 行为一致：top-k 相似检索，无阈值过滤）。
+
+        Args:
+            vector_store: 外部向量库包装（调用方传入，账本不持有）。
+            filter: 向量库查询过滤条件。
+            k: top-k，与旧 get_similar_content_by_query_with_vectorstore 的 8 一致。
+
+        向量库返回的条目不在账本中，citation_id 为 None（引用编号在 M4 渲染层
+        按来源清单统一分配，决策 D11）。
+        """
+        if vector_store is None:
+            logger.warning("recall_from_vectorstore() 缺少 vector_store，返回空装配")
+            return self._to_assembly(SelectionResult(), Purpose.SUB_QUERY)
+        results = await vector_store.asimilarity_search(query=query, k=k, filter=filter)
+        items = [
+            SourceDocument(
+                url=str(doc.metadata.get("source") or ""),
+                title=str(doc.metadata.get("title") or ""),
+                content=str(doc.page_content or ""),
+                origin=Origin.VECTORSTORE,
+            )
+            for doc in results
+        ]
+        return self._to_assembly(
+            SelectionResult(items=[ScoredDocument(document=doc) for doc in items]),
+            Purpose.SUB_QUERY,
+        )
+
+    async def similar_written_contents(
+        self,
+        current_subtopic: str,
+        draft_section_titles: list[str],
+        written_contents: list[dict],
+        max_results: int = 10,
+    ) -> list[str]:
+        """跨章节查重（原 ContextManager.get_similar_written_contents_by_draft_section_titles）。
+
+        M5 修复 D7：按查询顺序稳定去重（dict.fromkeys），不再受 PYTHONHASHSEED 影响。
+        """
+        all_queries = [current_subtopic] + list(draft_section_titles)
+
+        async def process_query(query: str) -> list[str]:
+            return list(
+                await self._similar_written_contents_by_query(query, written_contents)
+            )
+
+        results = await asyncio.gather(*[process_query(q) for q in all_queries])
+        # 稳定去重：按出现顺序保留首个（修复决策 D7 的 set 并集乱序）
+        ordered: dict[str, None] = {}
+        for items in results:
+            for item in items:
+                ordered.setdefault(item, None)
+        return list(ordered)[:max_results]
+
+    async def _similar_written_contents_by_query(
+        self,
+        query: str,
+        written_contents: list[dict],
+        max_results: int = 10,
+    ) -> list[str]:
+        from .compression import WrittenContentCompressor
+        from ..actions.utils import stream_output
+
+        deps = self._deps
+        if deps is None:
+            return []
+        if deps.verbose:
+            await stream_output(
+                "logs",
+                "fetching_relevant_written_content",
+                f"🔎 正在根据查询获取相关已写内容：{query}……",
+                deps.websocket,
+            )
+        compressor = WrittenContentCompressor(
+            documents=written_contents,
+            embeddings=deps.memory.get_embeddings(),
+            similarity_threshold=self._written_similarity_threshold(),
+            **deps.kwargs,
+        )
+        return await compressor.async_get_context(
+            query=query,
+            max_results=max_results,
+            cost_callback=deps.cost_callback,
+        )
+
+    async def trust_curate(self, query: str, source_data: Any, max_results: int = 10) -> Any:
+        """LLM 重排来源（契约 C16：失败退回原文）。trust 在研究收尾整体执行一次。"""
+        if self._trust is None:
+            logger.warning("trust_curate() 缺少依赖（deps 未注入），跳过筛选")
+            return source_data
+        return await self._trust.curate(query, source_data, max_results)
+
+    # ------------------------------------------------------------------ 读出
+
+    @property
+    def context_value(self) -> str | list[str]:
+        """对外文本视图：与重构前 `researcher.context` 的类型与内容逐字节一致。"""
+        return self._context_value
+
+    def text_view(self, joiner: str = "\n\n") -> str:
+        """规范文本视图（内部消费）：list 以 joiner 连接为单个字符串。"""
+        value = self._context_value
+        if isinstance(value, list):
+            return joiner.join(str(item) for item in value)
+        return str(value)
+
+    @property
+    def sources(self) -> list[SourceDocument]:
+        """结构化来源（入账序，只读视图）。"""
+        return list(self._sources)
+
+    @property
+    def visited_urls(self) -> list[str]:
+        return list(self._visited_urls)
+
+    @property
+    def state(self) -> TaskState:
+        """结构化任务状态（契约 C5）。"""
+        return self._state
+
+    # ------------------------------------------------------------------ 内部
+
+    def _trace(self, event: str, payload: dict) -> None:
+        """检索 trace（契约 C26）：trace_sink 存在时发放事件，异常不外抛。"""
+        sink = self._deps.trace_sink if self._deps else None
+        if sink is None:
+            return
+        try:
+            sink(event, payload)
+        except Exception as exc:
+            logger.warning("trace_sink 发放失败（已忽略）：%s", exc)
+
+    def _build_relevance_selector(self, max_results: int) -> RelevanceSelector | None:
+        deps = self._deps
+        if deps is None or deps.memory is None:
+            return None
+        cfg = deps.cfg
+        compression_threshold = getattr(cfg, "compression_threshold", None)
+        if compression_threshold is None:
+            import os
+
+            compression_threshold = int(os.environ.get("COMPRESSION_THRESHOLD", 8000))
+        return RelevanceSelector(
+            embeddings=deps.memory.get_embeddings(),
+            similarity_threshold=getattr(cfg, "similarity_threshold", None),
+            compression_threshold=compression_threshold,
+            max_results=max_results,
+            cost_callback=deps.cost_callback,
+            invoke_kwargs=dict(deps.kwargs or {}),
+        )
+
+    def _written_similarity_threshold(self) -> float:
+        cfg = self._deps.cfg if self._deps else None
+        value = getattr(cfg, "written_content_similarity", None)
+        if value is None:
+            value = 0.5  # 与旧 context_manager 硬编码一致
+        return float(value)
+
+    def _to_assembly(self, result: SelectionResult, purpose: Purpose) -> Assembly:
+        return Assembly(
+            items=[scored.document for scored in result.items],
+            purpose=purpose,
+            dropped=[(record.citation_id, record.reason) for record in result.dropped],
+        )
+
+    def _normalize(
+        self, raw: SourceDocument | dict | Any, origin: Origin | None
+    ) -> SourceDocument | None:
+        """归一化任意入账条目为 SourceDocument；无法识别的输入返回 None。"""
+        if raw is None:
+            return None
+        if isinstance(raw, SourceDocument):
+            return SourceDocument(
+                url=str(raw.url or ""),
+                title=str(raw.title or ""),
+                content=str(raw.content or ""),
+                origin=raw.origin,
+                fetched_at=raw.fetched_at,
+            )
+        if isinstance(raw, dict):
+            url = raw.get("url") or raw.get("href") or raw.get("source") or ""
+            content = (
+                raw.get("raw_content")
+                or raw.get("content")
+                or raw.get("body")
+                or raw.get("Content")
+                or ""
+            )
+            title = raw.get("title") or raw.get("Title") or ""
+            resolved_origin: Origin
+            if raw.get("source_type") == "mcp":
+                resolved_origin = Origin.MCP
+            else:
+                resolved_origin = origin or Origin.WEB
+            return SourceDocument(
+                url=str(url),
+                title=str(title),
+                content=str(content),
+                origin=resolved_origin,
+            )
+        logger.warning("observe() 收到不可识别的条目类型 %s，已跳过", type(raw).__name__)
+        return None

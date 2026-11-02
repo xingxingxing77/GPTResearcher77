@@ -80,7 +80,7 @@ Why might images not be appearing in the report? Check the image generation flow
 
 **Extending functionality:**
 ```
-Add a new retriever for Wikipedia. Follow the retriever pattern in the skills.
+Add a new retriever for Wikipedia. Follow the retriever pattern in `gpt_researcher/stages/`.
 ```
 
 ### What Claude Can Do
@@ -88,7 +88,7 @@ Add a new retriever for Wikipedia. Follow the retriever pattern in the skills.
 With the skills loaded, Claude can:
 
 1. **Explain any part of the codebase** - Architecture, data flow, component interactions
-2. **Implement features end-to-end** - Config → Provider → Skill → Agent → Prompts → Frontend
+2. **Implement features end-to-end** - Config → Provider → Stage → Agent → Prompts → Frontend
 3. **Debug issues** - Understands common gotchas and error patterns
 4. **Write tests** - Knows the testing patterns and pytest setup
 5. **Add retrievers** - Follows the exact pattern for new search engines

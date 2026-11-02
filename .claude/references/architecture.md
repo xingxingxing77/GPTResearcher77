@@ -97,12 +97,12 @@
 | Need | Primary File | Key Classes/Functions |
 |------|--------------|----------------------|
 | Main orchestrator | `gpt_researcher/agent.py` | `GPTResearcher` |
-| Research logic | `gpt_researcher/skills/researcher.py` | `ResearchConductor` |
-| Report writing | `gpt_researcher/skills/writer.py` | `ReportGenerator` |
-| Context/embeddings | `gpt_researcher/skills/context_manager.py` | `ContextManager` |
-| Source ranking | `gpt_researcher/skills/curator.py` | `SourceCurator` |
-| Deep research | `gpt_researcher/skills/deep_research.py` | `DeepResearchSkill` |
-| Image generation | `gpt_researcher/skills/image_generator.py` | `ImageGenerator` |
+| Research logic | `gpt_researcher/stages/researcher.py` | `ResearchConductor` |
+| Report writing | `gpt_researcher/stages/writer.py` | `ReportGenerator` |
+| Context/embeddings | `gpt_researcher/stages/context_manager.py` | `ContextManager` |
+| Source ranking | `gpt_researcher/stages/curator.py` | `SourceCurator` |
+| Deep research | `gpt_researcher/stages/deep_research.py` | `DeepResearchSkill` |
+| Image generation | `gpt_researcher/stages/image_generator.py` | `ImageGenerator` |
 | All prompts | `gpt_researcher/prompts.py` | `PromptFamily` |
 | Configuration | `gpt_researcher/config/config.py` | `Config` |
 | Config defaults | `gpt_researcher/config/variables/default.py` | `DEFAULT_CONFIG` |

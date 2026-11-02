@@ -26,7 +26,7 @@ DEEP_RESEARCH_CONCURRENCY=2  # Parallel tasks
 
 ## DeepResearchSkill
 
-**File:** `gpt_researcher/skills/deep_research.py`
+**File:** `gpt_researcher/stages/deep_research.py`
 
 ```python
 class DeepResearchSkill:
