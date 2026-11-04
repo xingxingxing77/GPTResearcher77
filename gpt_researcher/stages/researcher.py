@@ -8,12 +8,14 @@ import asyncio
 import logging
 import os
 import random
+from uuid import uuid4
 
 from ..actions.query_processing import get_search_results, plan_research_outline
 from ..actions.utils import stream_output
-from ..context.model import Purpose
+from ..context.model import Origin, Purpose
 from ..context.selectors import DEFAULT_WEB_MAX_RESULTS, format_context_items
 from ..document import DocumentLoader, LangChainDocumentLoader, OnlineDocumentLoader
+from ..memory.episodic import RunSnapshot
 from ..retrieval.multi_source import MultiSourceOrchestrator
 from ..utils.enum import ReportSource, ReportType
 from ..utils.logging_config import get_task_json_handler
@@ -40,8 +42,103 @@ class ResearchConductor:
         self.researcher = researcher
         self.logger = logging.getLogger('research')
         self.json_handler = get_task_json_handler()
+        self._run_id = ""
+        self._memory_docs: list = []
         # 多源（MCP）检索编排：策略/缓存/冗余判定自 M5 起剥离到 retrieval 层，
         # 权威实例挂在 researcher 上（GPTResearcher.multi_source），此处不另建
+
+    def _is_top_level(self) -> bool:
+        if getattr(self.researcher, "_memory_is_sub_research", False):
+            return False
+        return not getattr(self.researcher, "parent_query", "")
+
+    async def _recall_memory(self) -> None:
+        """顶层研究开始时召回一次情景记忆，并入账为 Origin.MEMORY。"""
+        self._run_id = uuid4().hex
+        self._memory_docs = []
+        manager = getattr(self.researcher, "episodic_memory", None)
+        if manager is None or not self._is_top_level():
+            return
+        try:
+            result = await manager.recall(self.researcher.query)
+        except Exception as exc:
+            self.logger.warning("情景记忆召回失败（已忽略）：%s", exc)
+            self._trace_memory_error("recall.manager", exc)
+            return
+        documents = list(result.documents)
+        if not documents:
+            return
+        added = self.researcher.research_context.observe(
+            documents, origin=Origin.MEMORY
+        )
+        self._memory_docs = added or documents
+
+    def _prefix_memory(self, data):
+        """把记忆块放在最终上下文之前；无记忆时原样返回。"""
+        if not self._memory_docs:
+            return data
+        memory_text = format_context_items(self._memory_docs)
+        if isinstance(data, list):
+            return [memory_text, *data]
+        if isinstance(data, str):
+            return f"{memory_text}\n\n{data}" if data else memory_text
+        return data
+
+    async def _write_episodic_memory(
+        self, context_text: str, source_urls: list[str] | None = None
+    ) -> None:
+        """顶层研究收尾写一条情景记忆；无来源或非顶层时跳过。"""
+        manager = getattr(self.researcher, "episodic_memory", None)
+        if manager is None or not self._is_top_level():
+            return
+        if source_urls is None:
+            source_urls = [
+                document.url
+                for document in self.researcher.research_context.sources
+                if document.origin != Origin.MEMORY and document.url
+            ]
+        normalized_urls: list[str] = []
+        for url in source_urls:
+            if url and url not in normalized_urls:
+                normalized_urls.append(url)
+        if not normalized_urls:
+            return
+        snapshot = RunSnapshot(
+            run_id=self._run_id,
+            query=self.researcher.query,
+            sub_queries=[
+                entry.text
+                for entry in self.researcher.research_context.state.sub_queries
+            ],
+            context_text=context_text,
+            source_urls=normalized_urls[:10],
+            report_type=self.researcher.report_type,
+            report_source=self.researcher.report_source,
+        )
+        try:
+            await manager.write_run(snapshot)
+        except Exception as exc:
+            self.logger.warning("情景记忆写入失败（已忽略）：%s", exc)
+            self._trace_memory_error(
+                "write.manager", exc, run_id=self._run_id
+            )
+
+    def _trace_memory_error(self, stage: str, exc: Exception, **extra) -> None:
+        handler = self.json_handler
+        if handler is None:
+            return
+        try:
+            handler.log_event(
+                "memory.error",
+                {
+                    "stage": stage,
+                    "error": str(exc),
+                    "error_type": type(exc).__name__,
+                    **extra,
+                },
+            )
+        except Exception:
+            pass
 
     """
     在批量检索前先做一次「预热搜索」：只用 self.researcher.retrievers[0] 对原查询
@@ -117,6 +214,7 @@ class ResearchConductor:
         # （例如详细报告会把已积累的 URL 传给每个子主题研究者），
         # 以免已经抓取过的 URL 被重复拉取。
         research_data = []
+        await self._recall_memory()
 
         if self.researcher.verbose:
             await stream_output(
@@ -225,6 +323,13 @@ class ResearchConductor:
             else:
                 self.researcher.research_context.set_result(curated)
 
+        memory_free = self.researcher.research_context.text_view()
+        if self._memory_docs:
+            self.researcher.research_context.set_result(
+                self._prefix_memory(memory_free)
+            )
+        await self._write_episodic_memory(memory_free)
+
         if self.researcher.verbose:
             await stream_output(
                 "logs",
@@ -282,6 +387,10 @@ class ResearchConductor:
         if self.researcher.report_type != "subtopic_report":
             sub_queries.append(query)
 
+        if getattr(self.researcher, "episodic_memory", None) is not None:
+            for sub_query in sub_queries:
+                self.researcher.research_context.record_sub_query(sub_query)
+
         if self.researcher.verbose:
             await stream_output(
                 "logs",
@@ -325,6 +434,10 @@ class ResearchConductor:
         # 若非子研究者，则把原始查询也加入研究，以获得更好结果
         if self.researcher.report_type != "subtopic_report":
             sub_queries.append(query)
+
+        if getattr(self.researcher, "episodic_memory", None) is not None:
+            for sub_query in sub_queries:
+                self.researcher.research_context.record_sub_query(sub_query)
 
         if self.researcher.verbose:
             await stream_output(

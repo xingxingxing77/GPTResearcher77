@@ -26,6 +26,7 @@ class Origin(str, Enum):
     VECTORSTORE = "vectorstore"
     PREFETCHED = "prefetched"
     LEARNING = "learning"
+    MEMORY = "memory"
 
 
 class Purpose(str, Enum):

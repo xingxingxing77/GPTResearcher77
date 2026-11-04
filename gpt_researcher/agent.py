@@ -6,6 +6,7 @@
 
 import asyncio
 import json
+import logging
 import os
 import warnings
 from typing import Any, Optional
@@ -23,6 +24,7 @@ from .config import Config
 from .context import ContextDeps, ResearchContext
 from .llm_provider import GenericLLMProvider
 from .memory import Memory
+from .memory.episodic import EpisodicMemoryManager, EpisodicMemoryStore, summarize_run
 from .prompts import get_prompt_family
 from .retrieval.multi_source import MultiSourceOrchestrator
 from .stages.browser import BrowserManager
@@ -34,6 +36,8 @@ from .utils.enum import ReportSource, ReportType, Tone
 from .utils.llm import create_chat_completion
 from .utils.logging_config import get_task_json_handler
 from .vector_store import VectorStoreWrapper
+
+logger = logging.getLogger(__name__)
 
 
 class GPTResearcher:
@@ -202,6 +206,41 @@ class GPTResearcher:
         )
         if context:
             self.research_context.set_result(context)
+
+        self.episodic_memory = None
+        if getattr(self.cfg, "memory_enabled", False):
+            try:
+                self.episodic_memory = EpisodicMemoryManager(
+                    store=EpisodicMemoryStore(self.cfg.memory_db_path),
+                    embeddings=self.memory.get_embeddings(),
+                    scope=self.cfg.memory_scope,
+                    embedding_model=(
+                        f"{self.cfg.embedding_provider}:{self.cfg.embedding_model}"
+                    ),
+                    summarize=lambda snapshot: summarize_run(
+                        snapshot, cfg=self.cfg, cost_callback=self.add_costs
+                    ),
+                    trace_sink=(
+                        (lambda name, data: _json_handler.log_event(name, data))
+                        if _json_handler is not None
+                        else None
+                    ),
+                )
+            except Exception as exc:
+                logger.warning("情景记忆初始化失败，已禁用：%s", exc)
+                if _json_handler is not None:
+                    try:
+                        _json_handler.log_event(
+                            "memory.error",
+                            {
+                                "stage": "init",
+                                "error": str(exc),
+                                "error_type": type(exc).__name__,
+                            },
+                        )
+                    except Exception:
+                        pass
+                self.episodic_memory = None
 
         # 默认编码设为 utf-8
         self.encoding = kwargs.get('encoding', 'utf-8')

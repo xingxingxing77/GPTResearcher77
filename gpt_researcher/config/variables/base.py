@@ -22,6 +22,9 @@ class BaseConfig(TypedDict):
     USER_AGENT: str
     MAX_SEARCH_RESULTS_PER_QUERY: int
     MEMORY_BACKEND: str
+    MEMORY_ENABLED: bool
+    MEMORY_DB_PATH: str
+    MEMORY_SCOPE: str
     TOTAL_WORDS: int
     REPORT_FORMAT: str
     CURATE_SOURCES: bool

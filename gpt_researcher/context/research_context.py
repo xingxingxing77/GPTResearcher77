@@ -260,6 +260,9 @@ class ResearchContext:
             Assembly（items 为排序后的 SourceDocument，可能为片段并共享父来源 citation_id）。
         """
         base = items if items is not None else self._sources
+        if purpose == Purpose.SUB_QUERY:
+            # 记忆是报告背景，不参与子查询装配，避免每个子查询重复带上它
+            base = [doc for doc in base if doc.origin != Origin.MEMORY]
         scored = [ScoredDocument(document=doc) for doc in base]
         selectors: list[Any] = [DedupeSelector()]
         relevance = self._build_relevance_selector(max_results)

@@ -141,6 +141,24 @@ def parse_follow_up_questions_response(response: str, num_questions: int) -> Lis
     return questions[:num_questions]
 
 
+def _collect_deep_research_urls(sources, visited_urls) -> List[str]:
+    """聚合深层研究的来源 URL：优先 results['sources']，再用 visited_urls 补齐。"""
+    urls: List[str] = []
+    for source in sources or []:
+        if isinstance(source, dict):
+            url = source.get("url") or source.get("href") or ""
+        else:
+            url = str(source or "")
+        url = str(url).strip()
+        if url and url not in urls:
+            urls.append(url)
+    for url in sorted(str(item) for item in (visited_urls or [])):
+        url = url.strip()
+        if url and url not in urls:
+            urls.append(url)
+    return urls
+
+
 def _trim_context_items(context_list: List[Any], budget_tokens: int) -> List[Any]:
     """按 token 预算裁剪上下文条目（M2 起取代失效的词数裁剪，见 plan/11）。
 
@@ -445,6 +463,8 @@ class DeepResearchSkill:
                         mcp_configs=self.researcher.mcp_configs,
                         mcp_strategy=self.researcher.mcp_strategy
                     )
+                    # 嵌套研究者不读写长期记忆；顶层由 DeepResearchSkill.run 负责
+                    researcher._memory_is_sub_research = True
 
                     # 执行研究
                     context = await researcher.conduct_research()
@@ -579,6 +599,9 @@ class DeepResearchSkill:
         print(f"\n🔍 深度研究：开始，breadth={self.breadth}，depth={self.depth}，concurrency={self.concurrency_limit}", flush=True)
         start_time = time.time()
 
+        conductor = self.researcher.research_conductor
+        await conductor._recall_memory()
+
         # 记录初始成本
         initial_costs = self.researcher.get_costs()
 
@@ -634,6 +657,18 @@ class DeepResearchSkill:
             else str(item)
             for item in final_context
         ))
+
+        memory_free = self.researcher.research_context.text_view()
+        if conductor._memory_docs:
+            self.researcher.research_context.set_result(
+                conductor._prefix_memory(memory_free)
+            )
+        await conductor._write_episodic_memory(
+            memory_free,
+            source_urls=_collect_deep_research_urls(
+                results.get("sources"), self.researcher.visited_urls
+            ),
+        )
         # 已访问 URL：嵌套研究者与父实例共享同一个 set 对象（原地更新），无需再赋值
 
         # 设置研究来源
