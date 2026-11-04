@@ -1,8 +1,28 @@
 import logging
 import json
 import os
+from contextvars import ContextVar
 from datetime import datetime
 from pathlib import Path
+
+# 任务级 JSON 汇：后端并发任务各自绑定自己的 handler，避免写进同一份 JSON。
+# 未绑定（CLI/单任务）时回退到进程级 get_json_handler()。
+_task_json_handler: ContextVar = ContextVar("task_json_handler", default=None)
+
+
+def set_task_json_handler(handler):
+    return _task_json_handler.set(handler)
+
+
+def reset_task_json_handler(token) -> None:
+    _task_json_handler.reset(token)
+
+
+def get_task_json_handler():
+    handler = _task_json_handler.get()
+    if handler is not None:
+        return handler
+    return get_json_handler()
 
 class JSONResearchHandler:
     def __init__(self, json_file):

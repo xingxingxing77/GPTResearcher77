@@ -27,7 +27,7 @@ import tiktoken
 
 logger = logging.getLogger("research")
 
-__all__ = ["Budget", "PackResult", "Packable", "count_tokens", "pack"]
+__all__ = ["Budget", "PackResult", "Packable", "count_tokens", "pack", "truncate_to_tokens"]
 
 # 与 utils/costs.py 保持同一编码（o200k_base）；失败时估算并告警（契约 C8）
 _encoding = None
@@ -152,6 +152,11 @@ def pack(items: Sequence[Packable], budget: Budget) -> PackResult:
     result.kept = list(reversed(kept_reversed))
     result.tokens_used = total
     return result
+
+
+def truncate_to_tokens(text: str, max_tokens: int) -> str:
+    """公开的 token 边界截断，供渲染器按最终块预算使用。"""
+    return _truncate_to_tokens(text, max_tokens)
 
 
 def _truncate_to_tokens(text: str, max_tokens: int) -> str:

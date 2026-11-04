@@ -85,6 +85,26 @@ class CustomLogsHandler:
         with open(self.log_file, 'w') as f:
             json.dump(log_data, f, indent=2)
 
+    def log_event(self, event_type: str, data: Dict[str, Any]) -> None:
+        """把结构化 trace 事件写入本任务 JSON（同步，供任务级 ContextVar 使用）。"""
+        with open(self.log_file, 'r') as f:
+            log_data = json.load(f)
+        log_data['events'].append({
+            "timestamp": datetime.now().isoformat(),
+            "type": event_type,
+            "data": data
+        })
+        with open(self.log_file, 'w') as f:
+            json.dump(log_data, f, indent=2)
+
+    def update_content(self, key: str, value: Any) -> None:
+        """更新本任务 JSON 的 content 区（同步）。"""
+        with open(self.log_file, 'r') as f:
+            log_data = json.load(f)
+        log_data['content'][key] = value
+        with open(self.log_file, 'w') as f:
+            json.dump(log_data, f, indent=2)
+
 
 class Researcher:
     def __init__(self, query: str, report_type: str = "research_report"):
@@ -177,6 +197,7 @@ async def handle_start_command(websocket, data: str, manager):
         mcp_strategy,
         mcp_configs,
         max_search_results,
+        logs_handler=logs_handler,
     )
     report = str(report)
     file_paths = await generate_report_files(report, sanitized_filename)

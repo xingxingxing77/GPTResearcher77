@@ -12,6 +12,7 @@ from fastapi import WebSocket
 from backend.report_type import BasicReport, DetailedReport
 
 from gpt_researcher.utils.enum import ReportType, Tone
+from gpt_researcher.utils.logging_config import reset_task_json_handler, set_task_json_handler
 from gpt_researcher.actions import stream_output  # Import stream_output
 from .multi_agent_runner import run_multi_agent_task
 from .server_utils import CustomLogsHandler
@@ -103,7 +104,7 @@ class WebSocketManager:
     再交给 run_agent 跑完整研究；它本身不逐块推送，报告完成后整段返回。
     真正的前端流式输出由 CustomLogsHandler/stream_output 在 run_agent 内部完成。
     """
-    async def start_streaming(self, task, report_type, report_source, source_urls, document_urls, tone, websocket, headers=None, query_domains=[], mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None):
+    async def start_streaming(self, task, report_type, report_source, source_urls, document_urls, tone, websocket, headers=None, query_domains=[], mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None, logs_handler=None):
         """转发研究请求给 run_agent，返回完整报告（流式输出由日志处理器完成）。"""
         tone = Tone[tone]
         # 在此加入自定义 JSON 配置文件的路径
@@ -124,7 +125,8 @@ class WebSocketManager:
             mcp_enabled=mcp_enabled,
             mcp_strategy=mcp_strategy,
             mcp_configs=mcp_configs,
-            max_search_results=max_search_results
+            max_search_results=max_search_results,
+            logs_handler=logs_handler,
         )
         return report
 
@@ -134,10 +136,37 @@ WebSocket 与 `/report/` 两条主入口的总调度器：根据 report_type 选
 最后返回报告文本；普通报告在 return_researcher=True 时还会附带底层 researcher 实例。
 注意它不是只跑 GPTResearcher：multi_agents 分支取的是图执行结果里的 report 字符串。
 """
-async def run_agent(task, report_type, report_source, source_urls, document_urls, tone: Tone, websocket, stream_output=stream_output, headers=None, query_domains=[], config_path="", return_researcher=False, mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None):
+async def run_agent(task, report_type, report_source, source_urls, document_urls, tone: Tone, websocket, stream_output=stream_output, headers=None, query_domains=[], config_path="", return_researcher=False, mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None, logs_handler=None):
     """按 report_type 调度三条报告链路，返回报告文本（普通报告可附带 researcher 实例）。"""
-    # 为本次研究任务创建日志处理器
-    logs_handler = CustomLogsHandler(websocket, task)
+    # 每个任务绑定自己的 JSON 汇，并发时不写混；未传入时新建
+    logs_handler = logs_handler or CustomLogsHandler(websocket, task)
+    trace_token = set_task_json_handler(logs_handler)
+    try:
+        return await _dispatch_agent(
+            task=task,
+            report_type=report_type,
+            report_source=report_source,
+            source_urls=source_urls,
+            document_urls=document_urls,
+            tone=tone,
+            websocket=websocket,
+            stream_output=stream_output,
+            headers=headers,
+            query_domains=query_domains,
+            config_path=config_path,
+            return_researcher=return_researcher,
+            mcp_enabled=mcp_enabled,
+            mcp_strategy=mcp_strategy,
+            mcp_configs=mcp_configs,
+            max_search_results=max_search_results,
+            logs_handler=logs_handler,
+        )
+    finally:
+        reset_task_json_handler(trace_token)
+
+
+async def _dispatch_agent(task, report_type, report_source, source_urls, document_urls, tone: Tone, websocket, logs_handler, stream_output=stream_output, headers=None, query_domains=[], config_path="", return_researcher=False, mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None):
+    """按 report_type 分发三条链路；由 run_agent 在任务级 JSON 汇绑定后调用。"""
 
     # 记录 MCP 初始化。检索器与策略是按请求在 GPTResearcher 内部
     # 通过 mcp_configs/mcp_strategy 参数配置的——这里无需修改 os.environ

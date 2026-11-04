@@ -19,7 +19,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from .packer import Budget, Packable, count_tokens, pack
+from .packer import Budget, Packable, count_tokens, pack, truncate_to_tokens
 
 __all__ = [
     "CONTEXT_DATA_DECLARATION",
@@ -62,7 +62,9 @@ class RenderedEvidence:
         citation_map: 条目序号（渲染顺序，从 1 开始）→ 引用编号 [n] 的映射；
             当前两者一致，显式保留以便未来按来源合并编号。
         sources: 按渲染顺序排列的 (source, title)，[n] 最终 References 使用。
-        tokens_used: 渲染文本的 token 数。
+        tokens_used: 渲染文本的 token 数（含标签、编号、换行）。
+        dropped: 被丢弃的条目 (原序下标, 原因)，供 trace 对账。
+        truncated: 是否有条目被截断（单条超预算或预算小于标签开销）。
     """
 
     text: str
@@ -70,6 +72,8 @@ class RenderedEvidence:
     citation_map: dict[int, int] = field(default_factory=dict)
     sources: list[tuple[str, str]] = field(default_factory=list)
     tokens_used: int = 0
+    dropped: list[tuple[int, str]] = field(default_factory=list)
+    truncated: bool = False
 
 
 def parse_context_blocks(text: str) -> list[tuple[str, str, str]] | None:
@@ -95,6 +99,40 @@ def parse_context_blocks(text: str) -> list[tuple[str, str, str]] | None:
     return entries or None
 
 
+def _render_blocks(entries: list[tuple[str, str, str]], source_type: str) -> str:
+    blocks: list[str] = []
+    for number, (source, title, content) in enumerate(entries, start=1):
+        # C21：无 url 用类型兜底
+        source_attr = source if source else source_type
+        blocks.append(
+            f'<retrieved_context source="{source_attr}" type="{source_type}">\n'
+            f"[{number}] 来源：{source}\n标题：{title}\n内容：{content}\n"
+            f"</retrieved_context>"
+        )
+    return "\n".join(blocks)
+
+
+def _fit_single_entry(
+    entry: tuple[str, str, str], budget: int, source_type: str
+) -> tuple[str, str, str]:
+    """把单条内容裁到渲染后不超过预算（标签与编号开销计入）。"""
+    source, title, content = entry
+    if count_tokens(_render_blocks([entry], source_type)) <= budget:
+        return entry
+    low, high = 0, len(content)
+    while low < high:
+        mid = (low + high + 1) // 2
+        candidate = (source, title, content[:mid])
+        if count_tokens(_render_blocks([candidate], source_type)) <= budget:
+            low = mid
+        else:
+            high = mid - 1
+    fitted = (source, title, content[:low])
+    while fitted[2] and count_tokens(_render_blocks([fitted], source_type)) > budget:
+        fitted = (source, title, fitted[2][:-1])
+    return fitted
+
+
 def render_evidence(
     context_text: str,
     *,
@@ -106,42 +144,65 @@ def render_evidence(
     Args:
         context_text: 既有压缩上下文文本（旧"来源：/标题：/内容："格式）。
         max_context_tokens: 证据区 token 预算；<=0 不限制（C24）。
-            超限时从列表尾部（相关度最低端）丢弃，头部（最相关）保留。
+            超限时从列表尾部（相关度最低端）丢弃，头部（最相关）保留；
+            预算按最终渲染文本（标签/编号/换行）精确计数。
         source_type: 隔离标签 type 属性（external / web / mcp ...）。
     """
     entries = parse_context_blocks(context_text)
     if entries is None:
         entries = [("", "", context_text or "")]
 
-    # C24：预算裁剪。证据条目按相关度排序（头部最相关），与 packer 的
-    # "保最新"语义相反，故反转后打包再反转回来。
+    dropped: list[tuple[int, str]] = []
+    truncated = False
+
     if max_context_tokens and max_context_tokens > 0:
+        total_entries = len(entries)
+        # 证据条目按相关度排序（头部最相关）；packer 的 key 是反转序下标，
+        # 原序下标 = total_entries - 1 - key。
         reversed_items = [
             Packable(key=index, text=f"来源：{src}\n标题：{title}\n内容：{content}")
             for index, (src, title, content) in enumerate(reversed(entries))
         ]
         result = pack(reversed_items, Budget(total_input=int(max_context_tokens)))
-        kept_indices = sorted(item.key for item in result.kept)  # 恢复原顺序
-        entries = [entries[index] for index in kept_indices]
+        kept_original = sorted(total_entries - 1 - item.key for item in result.kept)
+        keep_set = set(kept_original)
+        reasons = {total_entries - 1 - key: reason for key, reason in result.dropped}
+        dropped = [
+            (index, reasons.get(index, "dropped_over_budget"))
+            for index in range(total_entries)
+            if index not in keep_set
+        ]
+        truncated = any(reason == "truncated_head" for _, reason in result.dropped)
+        entries = [entries[index] for index in kept_original]
 
-    blocks: list[str] = []
-    citation_map: dict[int, int] = {}
-    for number, (source, title, content) in enumerate(entries, start=1):
-        citation_map[number] = number
-        # C21：无 url 用类型兜底
-        source_attr = source if source else source_type
-        blocks.append(
-            f'<retrieved_context source="{source_attr}" type="{source_type}">\n'
-            f"[{number}] 来源：{source}\n标题：{title}\n内容：{content}\n"
-            f"</retrieved_context>"
-        )
-    text = "\n".join(blocks)
+        # packer 只计正文；这里按最终块（标签/编号/换行）精确收口。
+        while len(entries) > 1 and count_tokens(
+            _render_blocks(entries, source_type)
+        ) > max_context_tokens:
+            dropped.append((kept_original.pop(), "dropped_render_overhead"))
+            entries.pop()
+        if entries and count_tokens(
+            _render_blocks(entries, source_type)
+        ) > max_context_tokens:
+            entries = [_fit_single_entry(entries[0], max_context_tokens, source_type)]
+            truncated = True
+
+    text = _render_blocks(entries, source_type)
+    if max_context_tokens and max_context_tokens > 0 and count_tokens(text) > max_context_tokens:
+        # 预算小于单个标签块的最小开销：C24 优先，按 token 边界截断整块。
+        text = truncate_to_tokens(text, max_context_tokens)
+        while text and count_tokens(text) > max_context_tokens:
+            text = text[:-1]
+        truncated = True
+
     return RenderedEvidence(
         text=text,
         entries=len(entries),
-        citation_map=citation_map,
+        citation_map={number: number for number in range(1, len(entries) + 1)},
         sources=[(source, title) for source, title, _ in entries],
         tokens_used=count_tokens(text),
+        dropped=dropped,
+        truncated=truncated,
     )
 
 

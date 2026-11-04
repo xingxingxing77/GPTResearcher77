@@ -7,6 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from gpt_researcher.context.packer import count_tokens
 from gpt_researcher.context.renderer import (
     CONTEXT_DATA_DECLARATION,
     append_numbered_references,
@@ -147,10 +148,55 @@ def test_render_budget_matches_packer_accounting():
         for i in range(20)
     )
     rendered = render_evidence(many, max_context_tokens=2000)
-    from gpt_researcher.context.packer import count_tokens
-
     assert rendered.tokens_used == count_tokens(rendered.text)
     assert rendered.tokens_used <= 2000
+
+
+def test_render_budget_keeps_head_not_tail():
+    """预算裁剪必须保留头部（最相关），而不是尾部。"""
+    text = "".join(
+        f"来源：https://x/{i}/\n标题：T{i}\n内容：UNIQUE{i}-{'x' * 300}\n\n"
+        for i in range(10)
+    )
+    rendered = render_evidence(text, max_context_tokens=400)
+    kept = [title for _, title in rendered.sources]
+    assert kept == [f"T{i}" for i in range(len(kept))]
+    assert kept[0] == "T0"
+    assert "T9" not in kept
+
+
+def test_render_budget_counts_tags_numbering_and_joins():
+    """预算按最终渲染文本计数：标签、编号、换行都算，不能超。"""
+    text = "".join(
+        f"来源：https://example.com/a/very/long/path/{i}/\n"
+        f"标题：标题{i}\n内容：{'内容' * 300}\n\n"
+        for i in range(12)
+    )
+    budget = 900
+    rendered = render_evidence(text, max_context_tokens=budget)
+    assert rendered.tokens_used == count_tokens(rendered.text)
+    assert rendered.tokens_used <= budget
+    assert rendered.entries < 12
+
+
+def test_render_budget_truncates_single_oversized_entry():
+    """单条超预算时截断内容，但保留隔离标签且不超过预算。"""
+    text = "来源：https://x/\n标题：T\n内容：" + "x" * 8000 + "\n"
+    rendered = render_evidence(text, max_context_tokens=500)
+    assert rendered.entries == 1
+    assert rendered.truncated is True
+    assert rendered.tokens_used <= 500
+    assert '<retrieved_context source="https://x/" type="web">' in rendered.text
+
+
+def test_render_reports_dropped_entries():
+    text = "".join(
+        f"来源：https://x/{i}/\n标题：T{i}\n内容：{'y' * 300}\n\n"
+        for i in range(10)
+    )
+    rendered = render_evidence(text, max_context_tokens=400)
+    assert rendered.dropped
+    assert rendered.entries + len(rendered.dropped) == 10
 
 
 # ---------------------------------------------------------------- C23 声明常量

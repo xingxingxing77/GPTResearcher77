@@ -16,7 +16,7 @@ from ..context.selectors import DEFAULT_WEB_MAX_RESULTS, format_context_items
 from ..document import DocumentLoader, LangChainDocumentLoader, OnlineDocumentLoader
 from ..retrieval.multi_source import MultiSourceOrchestrator
 from ..utils.enum import ReportSource, ReportType
-from ..utils.logging_config import get_json_handler
+from ..utils.logging_config import get_task_json_handler
 
 
 class ResearchConductor:
@@ -39,7 +39,7 @@ class ResearchConductor:
         """
         self.researcher = researcher
         self.logger = logging.getLogger('research')
-        self.json_handler = get_json_handler()
+        self.json_handler = get_task_json_handler()
         # 多源（MCP）检索编排：策略/缓存/冗余判定自 M5 起剥离到 retrieval 层，
         # 权威实例挂在 researcher 上（GPTResearcher.multi_source），此处不另建
 

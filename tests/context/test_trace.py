@@ -69,6 +69,38 @@ def test_trace_sink_failure_never_breaks_ledger():
     assert ledger.sources[0].url == "u1"
 
 
+def test_task_json_handler_is_context_local():
+    """并发任务各自绑定 handler，互不覆盖。"""
+    import asyncio
+
+    from gpt_researcher.utils.logging_config import (
+        get_task_json_handler,
+        reset_task_json_handler,
+        set_task_json_handler,
+    )
+
+    first, second = object(), object()
+    seen = {}
+
+    async def worker(name, handler, delay):
+        token = set_task_json_handler(handler)
+        try:
+            await asyncio.sleep(delay)
+            seen[name] = get_task_json_handler()
+        finally:
+            reset_task_json_handler(token)
+
+    async def main():
+        await asyncio.gather(
+            worker("first", first, 0.02),
+            worker("second", second, 0.0),
+        )
+
+    asyncio.run(main())
+    assert seen["first"] is first
+    assert seen["second"] is second
+
+
 def test_ledger_accounting_matches_packer_tokens():
     """对账：recall 出账条目 token ≤ 入账 token（选择只减不增）。"""
     import asyncio

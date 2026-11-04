@@ -9,24 +9,45 @@ from ..context.renderer import (
 )
 from ..utils.llm import create_chat_completion
 from ..utils.logger import get_formatted_logger
+from ..utils.logging_config import get_task_json_handler
 from ..prompts import PromptFamily, get_prompt_by_report_type
 from ..utils.enum import Tone
 
 logger = get_formatted_logger()
 
 
-def _prepare_report_context(context, cfg) -> tuple[str, list[tuple[str, str]]]:
-    """返回统一的 tagged 证据区文本，以及按 [n] 排列的来源。"""
+def prepare_report_context(context, cfg):
+    """按报告层统一口径渲染证据区（纯渲染，不写 trace）。"""
     context_str = (
         "\n".join(str(item) for item in context)
         if isinstance(context, list)
         else str(context or "")
     )
-    rendered = render_evidence(
+    return render_evidence(
         context_str,
         max_context_tokens=int(getattr(cfg, "max_context_tokens", 0) or 0),
         source_type="web",
     )
+
+
+def _prepare_report_context(
+    context, cfg, *, purpose: str
+) -> tuple[str, list[tuple[str, str]]]:
+    """返回统一的 tagged 证据区文本，以及按 [n] 排列的来源。"""
+    rendered = prepare_report_context(context, cfg)
+    # D17：渲染器保持纯函数，tokens_used 由调用方记入任务级 trace
+    event_sink = getattr(get_task_json_handler(), "log_event", None)
+    if callable(event_sink):
+        try:
+            event_sink("context.render", {
+                "purpose": purpose,
+                "entries": rendered.entries,
+                "tokens_used": rendered.tokens_used,
+                "dropped": len(rendered.dropped),
+                "truncated": rendered.truncated,
+            })
+        except Exception as exc:
+            logger.warning("context.render trace 写出失败（已忽略）：%s", exc)
     return rendered.text, rendered.sources
 
 
@@ -57,7 +78,7 @@ async def write_report_introduction(
     """
     try:
         # M4：引言与正文共用 plain/tagged 渲染模式与预算
-        rendered_text, _ = _prepare_report_context(context, config)
+        rendered_text, _ = _prepare_report_context(context, config, purpose="introduction")
         introduction = await create_chat_completion(
             model=config.smart_llm_model,
             messages=[
@@ -288,7 +309,7 @@ async def generate_report(
     report = ""
 
     # M4：统一 tagged 证据区；隔离声明与输出约束只此一处
-    context, sources = _prepare_report_context(context, cfg)
+    context, sources = _prepare_report_context(context, cfg, purpose="report")
     system_prefix = (
         f"{agent_role_prompt}\n\n{CONTEXT_DATA_DECLARATION}\n\n{CONTEXT_OUTPUT_RULE}"
     )

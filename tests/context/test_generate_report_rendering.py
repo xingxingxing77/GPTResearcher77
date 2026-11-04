@@ -90,6 +90,50 @@ async def test_generate_report_fallback_retry_keeps_declaration(monkeypatch):
 
 
 @pytest.mark.asyncio
+async def test_generate_report_emits_render_metrics_to_task_handler(monkeypatch):
+    from gpt_researcher.utils.logging_config import (
+        reset_task_json_handler,
+        set_task_json_handler,
+    )
+
+    class _Handler:
+        def __init__(self):
+            self.events = []
+
+        def log_event(self, name, data):
+            self.events.append((name, data))
+
+    handler = _Handler()
+
+    async def fake_llm(*args, **kwargs):
+        return "# 报告\n\n引用 [1]"
+
+    monkeypatch.setattr("gpt_researcher.actions.report_generation.create_chat_completion", fake_llm)
+    token = set_task_json_handler(handler)
+    try:
+        await generate_report(
+            query="测试查询",
+            context="来源：https://src.example/\n标题：来源一\n内容：正文\n",
+            agent_role_prompt="研究员角色",
+            report_type="research_report",
+            tone=Tone.Objective,
+            report_source="web",
+            websocket=None,
+            cfg=_Cfg(),
+        )
+    finally:
+        reset_task_json_handler(token)
+
+    events = [data for name, data in handler.events if name == "context.render"]
+    assert len(events) == 1
+    assert events[0]["purpose"] == "report"
+    assert events[0]["entries"] == 1
+    assert events[0]["tokens_used"] > 0
+    assert events[0]["dropped"] == 0
+    assert events[0]["truncated"] is False
+
+
+@pytest.mark.asyncio
 async def test_generate_report_appends_numbered_references(monkeypatch):
     async def fake_llm(*args, **kwargs):
         return "# 报告\n\n正文引用 [1]。\n"

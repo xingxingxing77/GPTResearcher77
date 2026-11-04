@@ -32,7 +32,7 @@ from .stages.researcher import ResearchConductor
 from .stages.writer import ReportGenerator
 from .utils.enum import ReportSource, ReportType, Tone
 from .utils.llm import create_chat_completion
-from .utils.logging_config import get_json_handler
+from .utils.logging_config import get_task_json_handler
 from .vector_store import VectorStoreWrapper
 
 
@@ -180,7 +180,7 @@ class GPTResearcher:
 
         # 上下文账本：全项目唯一的上下文权威（M1 起 context 为其派生视图）。
         # 依赖在 memory 就绪后注入，供 recall 的选择链使用。
-        _json_handler = get_json_handler()
+        _json_handler = get_task_json_handler()
         self.research_context = ResearchContext(
             core_query=query,
             role=role,
