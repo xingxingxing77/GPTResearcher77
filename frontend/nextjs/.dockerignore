@@ -49,8 +49,12 @@ docs/build
 # Next.js build artifacts
 .next/
 
-# Package lock file
-package-lock.json
+# 密钥与环境
+.env*
+
+# 本地测试与私有材料
+__tests__
+coverage
 
 # Docker-specific exclusions (if any)
 Dockerfile

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 
 export async function GET(request: Request) {
-  const backendUrl = process.env.NEXT_PUBLIC_GPTR_API_URL || 'http://localhost:8000';
+  // 服务端转发用内部地址；宿主开发回退到公开地址
+  const backendUrl = process.env.GPTR_INTERNAL_BACKEND_URL || process.env.NEXT_PUBLIC_GPTR_API_URL || 'http://localhost:8000';
   
   try {
     const { searchParams, pathname } = new URL(request.url);
@@ -64,7 +65,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const backendUrl = process.env.NEXT_PUBLIC_GPTR_API_URL || 'http://localhost:8000';
+  // 服务端转发用内部地址；宿主开发回退到公开地址
+  const backendUrl = process.env.GPTR_INTERNAL_BACKEND_URL || process.env.NEXT_PUBLIC_GPTR_API_URL || 'http://localhost:8000';
   
   try {
     // Parse the request body
