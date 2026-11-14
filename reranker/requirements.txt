@@ -1,0 +1,8 @@
+# 重排服务依赖（独立于主项目 venv 与主镜像；plan/17 D1/D2）
+# torch 仅 CPU 版由 Dockerfile 从 PyTorch CPU 索引单独安装，不写入本清单。
+# 准确版本在 D2 构建时验证后冻结；不使用量化、不装 FlagEmbedding。
+transformers>=4.51.0,<5
+safetensors>=0.5.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.7.0

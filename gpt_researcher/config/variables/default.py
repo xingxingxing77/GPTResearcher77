@@ -30,6 +30,39 @@ DEFAULT_CONFIG: BaseConfig = {
     "MEMORY_ENABLED": False,
     "MEMORY_DB_PATH": "~/.gpt_researcher/episodic.sqlite3",
     "MEMORY_SCOPE": "default",
+    # 情景记忆混合检索（plan/17 D4；原开关与阈值不动）
+    "MEMORY_QDRANT_URL": "http://127.0.0.1:6333",
+    "MEMORY_COLLECTION": "gptr_episodic_v1",
+    "MEMORY_VECTOR_SIZE": 1024,
+    "MEMORY_RERANK_URL": "http://127.0.0.1:8081",
+    # 重排最小原始分数：2026-11-09 全量门槛扫描复测标定为 3.5——证据最低重排分 4.395，
+    # 门槛 3.0–4.0 区间指标一致（命中率 94%、无关误召回率 3.3%），3.5 留 0.9 安全余量；
+    # 依据：量化评测/11-全量门槛扫描复测-批量判定真实表现-r1-2026-11-08.md；缺失（None）时正式记忆召回禁用
+    "MEMORY_RERANK_MIN_SCORE": 3.5,
+    # 门控级年份一致性与 LLM 可答性判定（2026-11-07 用户授权补充，作用于重排后交付前）
+    "MEMORY_YEAR_GATE": True,
+    "MEMORY_LLM_GATE": True,
+    # 判定模型：ark-anthropic=云端 Anthropic 协议端点（key 走 ARK_API_KEY）；local=走 FAST_LLM
+    "MEMORY_LLM_GATE_PROVIDER": "ark-anthropic",
+    "MEMORY_LLM_GATE_MODEL": "glm-5.3-flash",
+    # 多记忆返回（plan/19，2026-11-14）：默认开启。交付词元预算 800 时 90 条记忆库的
+    # 记忆块词元中位 452（最大 984），两条中位块合计约 900 装不下——大多数查询实际只交付 1 条。
+    # 开启后按前 N 条（TOP_K，允许 2–3）+ 更大词元预算交付多条记忆，由回答模型自己合成。
+    # 依据：量化评测/37（设计集）+ /38 留出集 v5（双记忆 ≥0.75 17/20，无关误召回 0/24）+
+    # /39 留出集 v6（20/20=100%，四条达标线全过）；两轮独立留出验证全过后默认开启（2026-11-14 用户确认）。
+    # 回滚：环境变量设 MEMORY_MULTI_RETURN=false 即回单条交付。
+    "MEMORY_MULTI_RETURN": True,
+    "MEMORY_MULTI_RETURN_TOP_K": 3,
+    "MEMORY_MULTI_RETURN_TOKEN_BUDGET": 2000,
+    # 选择器（plan/22）：判定空返回的相关查询兜底。默认关闭——探针实测（量化评测冻结集 v6，
+    # p44_c）：平衡版提示词对无关查询 24/24 正确拒、但对判定空返回查询只救回 5/8（预注册判据
+    # ≥6/8 未过），按预注册回退；评测链路的"空返回 0/56"依赖数据集标签（只救相关查询），
+    # 产品无此先验。代码与探针数据留档，启用前须新一轮预注册验证。
+    "MEMORY_SELECTOR_ENABLED": False,
+    # 判定遍数（plan/23）：1 = 现状单次判定；3 = 三遍并发多数票（候选在 ≥2 遍被放行才放行，
+    # 压单次思考型判定的查询级波动 ~5.4%）。延迟 ≈ 单遍（并发），成本 3 倍。
+    # 采纳依据见 plan/23 执行记录；默认 1，多数票实验达标后改 3。
+    "MEMORY_JUDGE_PASSES": 1,
     "TOTAL_WORDS": 1200,
     "REPORT_FORMAT": "APA",
     "MAX_ITERATIONS": 3,

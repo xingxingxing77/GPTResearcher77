@@ -1,0 +1,142 @@
+"""plan/22：选择器组件测试（判定空返回 → 5 遍多数票 + 补足 / 重排前 3 兜底）。"""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+from qdrant_client import QdrantClient
+
+from gpt_researcher.memory.episodic import EpisodicMemoryManager
+from gpt_researcher.memory.qdrant_store import QdrantEpisodicStore
+
+from test_episodic_manager import FakeEmbeddings, FakeRerank, make_record, upsert_with_lexical
+
+CFG = __import__("types").SimpleNamespace(
+    fast_llm_model="fake-gate-model",
+    fast_llm_provider="fake-provider",
+    llm_kwargs=None,
+)
+
+
+class RoutingFakeGateCall:
+    """按提示词路由的假判定通道：判定（记忆筛选器）返回可配置下标；选择器返回可配置 choice 序列。"""
+
+    def __init__(self, judge_return: str, choices: list[str]):
+        self.judge_return = judge_return
+        self.choices = list(choices)
+        self.selector_calls = 0
+
+    async def __call__(self, *, messages, model=None, llm_provider=None,
+                       temperature=0.0, max_tokens=512, llm_kwargs=None,
+                       cost_callback=None, **_extra):
+        system = messages[0]["content"]
+        if "记忆筛选器" in system:
+            return self.judge_return
+        assert "记忆选择器" in system
+        choice = self.choices[min(self.selector_calls, len(self.choices) - 1)]
+        self.selector_calls += 1
+        return json.dumps({"choice": choice, "confidence": "高", "reason": "测试"})
+
+
+class BrokenGateCall:
+    """判定与选择器都抛异常（fail-open / 兜底路径）。"""
+
+    def __call__(self, **_kwargs):
+        raise RuntimeError("down")
+
+
+def make_manager(store, vector, *, rerank=None, gate_call=None):
+    # 与产品默认配置一致（MEMORY_MULTI_RETURN 默认开：top_k=3 / 2000 词元）
+    return EpisodicMemoryManager(
+        store=store,
+        embeddings=FakeEmbeddings(vector),
+        scope="default",
+        embedding_model="ollama:bge-m3",
+        rerank=rerank or FakeRerank(),
+        rerank_min_score=0.0,
+        year_gate=False,
+        llm_gate=True,
+        llm_gate_call=gate_call,
+        gate_cfg=CFG,
+        freeze_usage=True,
+        top_k=3,
+        token_budget=2000,
+        selector_enabled=True,
+    )
+
+
+@pytest.fixture()
+def store() -> QdrantEpisodicStore:
+    return QdrantEpisodicStore(
+        collection_name="test_selector", vector_size=3, client=QdrantClient(":memory:")
+    )
+
+
+def _seed_five(store):
+    """5 条候选：m1 分最高（重排第 1），m5 最低。"""
+    for index in range(1, 6):
+        vector = [round(1.0 - 0.1 * (index - 1), 2), 0.1 * index, 0.0]
+        upsert_with_lexical(
+            store, make_record(f"m{index}", embedding=vector, embedding_dim=3)
+        )
+
+
+@pytest.mark.asyncio
+async def test_selector_majority_rescues_empty_judgement(store):
+    """判定全拒（空返回）→ 选择器多数票选出标号 B 对应的记忆 → 交付当选记忆 + 按重排补足到 3 条。"""
+    _seed_five(store)
+    gate = RoutingFakeGateCall(judge_return="[]", choices=["B", "B", "B", "A", "A"])
+    rerank = FakeRerank(default_score=0.9)
+
+    result = await make_manager(store, [1.0, 0.0, 0.0], rerank=rerank, gate_call=gate).recall("q")
+
+    # 标号顺序由与实现相同的稳定哈希决定；B = labeled_order[1]
+    import hashlib
+
+    labeled_order = sorted(
+        [f"m{i}" for i in range(1, 6)],
+        key=lambda m: hashlib.sha1(f"prod|q|{m}".encode("utf-8")).hexdigest(),
+    )
+    chosen = labeled_order[1]
+    expected = [chosen] + [m for m in ["m1", "m2", "m3", "m4", "m5"] if m != chosen][:2]
+    assert result.memory_ids == expected
+    assert gate.selector_calls == 5
+
+
+@pytest.mark.asyncio
+async def test_selector_no_majority_falls_back_to_rerank_top3(store):
+    """5 遍选择无多数 → 兜底重排前 3。"""
+    _seed_five(store)
+    gate = RoutingFakeGateCall(judge_return="[]", choices=["A", "B", "C", "D", "E"])
+    rerank = FakeRerank(default_score=0.9)
+
+    result = await make_manager(store, [1.0, 0.0, 0.0], rerank=rerank, gate_call=gate).recall("q")
+
+    assert result.memory_ids == ["m1", "m2", "m3"]
+
+
+@pytest.mark.asyncio
+async def test_judge_approval_skips_selector(store):
+    """判定放行正常 → 不触发选择器。"""
+    _seed_five(store)
+    gate = RoutingFakeGateCall(judge_return="[0]", choices=[])
+    rerank = FakeRerank(default_score=0.9)
+
+    result = await make_manager(store, [1.0, 0.0, 0.0], rerank=rerank, gate_call=gate).recall("q")
+
+    # 判定放行重排第 1 名，选择器一次都没被调用
+    assert result.memory_ids == ["m1"]
+    assert gate.selector_calls == 0
+
+
+@pytest.mark.asyncio
+async def test_selector_failure_falls_back_to_rerank_top3(store):
+    """选择器调用全部失败 → 兜底重排前 3，召回不抛异常。"""
+    _seed_five(store)
+    gate = BrokenGateCall()
+    rerank = FakeRerank(default_score=0.9)
+
+    result = await make_manager(store, [1.0, 0.0, 0.0], rerank=rerank, gate_call=gate).recall("q")
+
+    assert result.memory_ids == ["m1", "m2", "m3"]

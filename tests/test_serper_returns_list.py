@@ -6,25 +6,46 @@
 
 import sys
 import types
-from unittest.mock import patch
 
-# serper.py 只导入 os、requests、json —— 用 stub 替换 requests，使导入
-# 不依赖该包，并能确定性地触发错误路径。
-if "requests" not in sys.modules:
+import pytest
+
+# serper.py 只导入 os、requests、json —— 在夹具内用 stub 替换 requests，
+# 使导入不依赖该包并能确定性触发错误路径；夹具退出时恢复，不再污染其他测试。
+@pytest.fixture(scope="module", autouse=True)
+def _stubbed_requests():
+    saved = {k: v for k, v in sys.modules.items() if k.startswith("gpt_researcher")}
+    saved_requests = sys.modules.get("requests")
     sys.modules["requests"] = types.ModuleType("requests")
+    for key in [k for k in sys.modules if k.startswith("gpt_researcher.retrievers")]:
+        sys.modules.pop(key, None)
+    yield
+    for key in [k for k in sys.modules if k.startswith("gpt_researcher") and k not in saved]:
+        sys.modules.pop(key, None)
+    for key, mod in saved.items():
+        sys.modules[key] = mod
+    if saved_requests is None:
+        sys.modules.pop("requests", None)
+    else:
+        sys.modules["requests"] = saved_requests
 
-from gpt_researcher.retrievers.serper.serper import SerperSearch  # noqa: E402
+
+def _serper_cls():
+    from gpt_researcher.retrievers.serper.serper import SerperSearch
+
+    return SerperSearch
 
 
-def _make(monkeypatch_env):
+def _make():
     import os
 
     os.environ["SERPER_API_KEY"] = "test-key"
-    return SerperSearch("hello world")
+    return _serper_cls()("hello world")
 
 
 def test_search_returns_list_when_response_none():
-    s = _make(None)
+    from unittest.mock import patch
+
+    s = _make()
     with patch(
         "gpt_researcher.retrievers.serper.serper.requests.request",
         return_value=None,
@@ -35,7 +56,9 @@ def test_search_returns_list_when_response_none():
 
 
 def test_search_returns_list_when_body_unparseable():
-    s = _make(None)
+    from unittest.mock import patch
+
+    s = _make()
 
     class _Resp:
         text = "<<not json>>"
@@ -49,7 +72,9 @@ def test_search_returns_list_when_body_unparseable():
 
 
 def test_search_returns_list_when_json_null():
-    s = _make(None)
+    from unittest.mock import patch
+
+    s = _make()
 
     class _Resp:
         text = "null"

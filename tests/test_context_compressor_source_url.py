@@ -27,9 +27,9 @@ async def test_fast_path_maps_url_to_source_metadata(monkeypatch):
         prompt_family=PromptFamily,
     )
     out = await compressor.async_get_context("market share", max_results=5)
-    assert "Source: https://real.example/report" in out
-    assert "Title: Market share report" in out
-    assert "Source: None" not in out
+    assert "来源：https://real.example/report" in out
+    assert "标题：Market share report" in out
+    assert "来源：None" not in out
 
 
 @pytest.mark.asyncio
@@ -50,5 +50,5 @@ async def test_fast_path_prefers_explicit_source_key(monkeypatch):
         prompt_family=PromptFamily,
     )
     out = await compressor.async_get_context("q", max_results=5)
-    assert "Source: https://canonical.example/doc" in out
+    assert "来源：https://canonical.example/doc" in out
     assert "https://ignored.example" not in out

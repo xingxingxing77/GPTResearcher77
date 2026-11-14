@@ -32,7 +32,7 @@ async def test_create_chat_completion_accepts_max_tokens_above_old_32k_cap():
 @pytest.mark.asyncio
 async def test_create_chat_completion_rejects_absurd_max_tokens():
     with patch("gpt_researcher.utils.llm.get_llm") as mock_get_llm:
-        with pytest.raises(ValueError, match="env vars|typos"):
+        with pytest.raises(ValueError, match="超过当前任何可用模型的最大输出上限"):
             await create_chat_completion(
                 messages=[{"role": "user", "content": "Generate a report"}],
                 model="claude-sonnet-4-6",

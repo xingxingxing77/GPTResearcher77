@@ -134,7 +134,10 @@ app.mount("/site", StaticFiles(directory=frontend_dir), name="site")
 # WebSocket 管理器
 manager = WebSocketManager()
 
-report_store = ReportStore(Path(os.getenv('REPORT_STORE_PATH', os.path.join('data', 'reports.json'))))
+_report_store_path = Path(os.getenv('REPORT_STORE_PATH', os.path.join('data', 'reports.json')))
+# 报告存储目录持久化：容器内由命名卷挂载到 data/
+_report_store_path.parent.mkdir(parents=True, exist_ok=True)
+report_store = ReportStore(_report_store_path)
 
 # 常量
 DOC_PATH = os.getenv("DOC_PATH", "./my-docs")
@@ -146,6 +149,16 @@ DOC_PATH = os.getenv("DOC_PATH", "./my-docs")
 
 
 # 路由
+@app.get("/healthz")
+async def healthz():
+    """容器存活检查：只检查进程自身状态，不发起付费网络请求。
+
+    记忆依赖（Qdrant/重排）是否就绪由记忆模块单独降级处理，
+    不影响本端点与后端存活。
+    """
+    return {"status": "ok"}
+
+
 @app.get("/", response_class=HTMLResponse)
 async def serve_frontend():
     """返回主前端 HTML 页面。"""

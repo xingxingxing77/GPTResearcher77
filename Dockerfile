@@ -2,6 +2,9 @@
 # Python 3.12+ required for LangChain v1
 FROM python:3.12-slim-bookworm AS install-browser
 
+# geckodriver 下载源：默认官方 GitHub；构建时可注入镜像源（容器网络受限环境）
+ARG GECKODRIVER_BASE_URL=https://github.com/mozilla/geckodriver/releases/download
+
 # Install Chromium, Chromedriver, Firefox, Geckodriver, and build tools in one layer
 RUN apt-get update \
     && apt-get install -y gnupg wget ca-certificates --no-install-recommends \
@@ -13,7 +16,7 @@ RUN apt-get update \
     && chromium --version && chromedriver --version \
     && apt-get install -y --no-install-recommends firefox-esr build-essential \
     && GECKO_ARCH=$(case ${ARCH} in amd64) echo "linux64" ;; arm64) echo "linux-aarch64" ;; *) echo "linux64" ;; esac) \
-    && wget https://github.com/mozilla/geckodriver/releases/download/v0.36.0/geckodriver-v0.36.0-${GECKO_ARCH}.tar.gz \
+    && wget ${GECKODRIVER_BASE_URL}/v0.36.0/geckodriver-v0.36.0-${GECKO_ARCH}.tar.gz \
     && tar -xvzf geckodriver-v0.36.0-${GECKO_ARCH}.tar.gz \
     && chmod +x geckodriver \
     && mv geckodriver /usr/local/bin/ \
@@ -24,6 +27,9 @@ RUN apt-get update \
 FROM install-browser AS gpt-researcher-install
 
 ENV PIP_ROOT_USER_ACTION=ignore
+# 允许构建时注入镜像源（默认官方源）；compose 传入本机镜像源加速
+ARG PIP_INDEX_URL=https://pypi.org/simple
+ENV PIP_INDEX_URL=${PIP_INDEX_URL}
 WORKDIR /usr/src/app
 
 # Copy and install Python dependencies in a single layer to optimize cache usage

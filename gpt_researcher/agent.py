@@ -24,7 +24,10 @@ from .config import Config
 from .context import ContextDeps, ResearchContext
 from .llm_provider import GenericLLMProvider
 from .memory import Memory
-from .memory.episodic import EpisodicMemoryManager, EpisodicMemoryStore, summarize_run
+from .memory.episodic import EpisodicMemoryManager, summarize_run
+from .memory.gate_llm import make_anthropic_gate_call
+from .memory.qdrant_store import QdrantEpisodicStore
+from .memory.rerank_client import RerankClient
 from .prompts import get_prompt_family
 from .retrieval.multi_source import MultiSourceOrchestrator
 from .stages.browser import BrowserManager
@@ -211,7 +214,17 @@ class GPTResearcher:
         if getattr(self.cfg, "memory_enabled", False):
             try:
                 self.episodic_memory = EpisodicMemoryManager(
-                    store=EpisodicMemoryStore(self.cfg.memory_db_path),
+                    store=QdrantEpisodicStore(
+                        collection_name=getattr(
+                            self.cfg, "memory_collection", "gptr_episodic_v1"
+                        ),
+                        url=getattr(
+                            self.cfg, "memory_qdrant_url", "http://127.0.0.1:6333"
+                        ),
+                        vector_size=int(
+                            getattr(self.cfg, "memory_vector_size", 1024)
+                        ),
+                    ),
                     embeddings=self.memory.get_embeddings(),
                     scope=self.cfg.memory_scope,
                     embedding_model=(
@@ -220,6 +233,38 @@ class GPTResearcher:
                     summarize=lambda snapshot: summarize_run(
                         snapshot, cfg=self.cfg, cost_callback=self.add_costs
                     ),
+                    rerank=RerankClient(
+                        base_url=getattr(
+                            self.cfg, "memory_rerank_url", "http://127.0.0.1:8081"
+                        )
+                    ),
+                    rerank_min_score=getattr(self.cfg, "memory_rerank_min_score", None),
+                    year_gate=bool(getattr(self.cfg, "memory_year_gate", False)),
+                    llm_gate=bool(getattr(self.cfg, "memory_llm_gate", False)),
+                    # 多记忆返回（plan/19）：开关关闭时传 None，召回走原常量（5 条/800 词元）
+                    top_k=(
+                        int(getattr(self.cfg, "memory_multi_return_top_k", 3))
+                        if getattr(self.cfg, "memory_multi_return", False)
+                        else None
+                    ),
+                    token_budget=(
+                        int(getattr(self.cfg, "memory_multi_return_token_budget", 2000))
+                        if getattr(self.cfg, "memory_multi_return", False)
+                        else None
+                    ),
+                    # 选择器（plan/22）：默认关闭（探针未达预注册判据，回退见 plan/22 修订 2）
+                    selector_enabled=bool(getattr(self.cfg, "memory_selector_enabled", False)),
+                    judge_passes=int(getattr(self.cfg, "memory_judge_passes", 1)),
+                    llm_gate_call=(
+                        make_anthropic_gate_call(
+                            model=getattr(self.cfg, "memory_llm_gate_model", None)
+                        )
+                        if getattr(self.cfg, "memory_llm_gate_provider", "") == "ark-anthropic"
+                        else None
+                    ),
+                    gate_cfg=self.cfg,
+                    cost_callback=self.add_costs,
+                    freeze_usage=bool(getattr(self.cfg, "memory_freeze_usage", False)),
                     trace_sink=(
                         (lambda name, data: _json_handler.log_event(name, data))
                         if _json_handler is not None

@@ -42,6 +42,11 @@ pandas>=2.0.0
 tiktoken>=0.7.0
 numpy>=2.0.0,<2.3.0
 
+# Episodic memory storage & hybrid retrieval (plan/17 D1; pinned for Qdrant 1.19)
+qdrant-client==1.20.0
+langchain-qdrant==1.1.0
+jieba==0.42.1
+
 # Utilities
 aiofiles>=23.2.1
 httpx>=0.28.1

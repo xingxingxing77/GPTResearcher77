@@ -1,77 +1,193 @@
+# GPT Researcher 项目组（plan/17 D1，2026-11-07 用户修正口径）
+# 项目名固定为 gpt-researcher；开发期 restart: "no"，按需启动：
+#   store  ：Qdrant（映射宿主 127.0.0.1:6333/6334）   docker compose --profile store up -d
+#   rerank ：重排容器（映射宿主 127.0.0.1:8081）       docker compose --profile rerank up -d
+#   llm    ：容器化 Ollama（仅最终演示）               docker compose --profile llm up -d
+#   full   ：容器化前端+后端（仅最终打包演示用，开发期前后端跑宿主）
+#   test   ：测试容器（用完退出）
+# 任何 down 命令不得带 -v；不清理其他项目的容器、卷或网络。
+
+name: gpt-researcher
+
+networks:
+  gptr-net:
+    name: gptr-net
+
+volumes:
+  gptr-qdrant-data:
+    name: gptr-qdrant-data
+  gptr-backend-data:
+    name: gptr-backend-data
+  gptr-frontend-node-modules:
+    name: gptr-frontend-node-modules
+  gptr-frontend-next-build:
+    name: gptr-frontend-next-build
+  gptr-ollama-state:
+    name: gptr-ollama-state
+
 services:
-  gpt-researcher:
-    pull_policy: build
-    image: gptresearcher/gpt-researcher
-    build: ./
-    environment: 
-      OPENAI_API_KEY: ${OPENAI_API_KEY}
-      OPENAI_BASE_URL: ${OPENAI_BASE_URL}
-      TAVILY_API_KEY: ${TAVILY_API_KEY}
-      LANGCHAIN_API_KEY: ${LANGCHAIN_API_KEY}
-      LOGGING_LEVEL: INFO
-      # Image generation (optional - set to enable inline images in reports)
-      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+  backend:
+    container_name: gptr-backend
+    build:
+      context: ./
+      dockerfile: Dockerfile
+      args:
+        # 本机镜像源加速；镜像源仅在构建期使用，默认官方源见 Dockerfile
+        PIP_INDEX_URL: https://pypi.tuna.tsinghua.edu.cn/simple
+        GECKODRIVER_BASE_URL: https://registry.npmmirror.com/-/binary/geckodriver
+    image: gptr-backend:dev
+    profiles: ["full"]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      LANGCHAIN_API_KEY: ${LANGCHAIN_API_KEY:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
       IMAGE_GENERATION_ENABLED: ${IMAGE_GENERATION_ENABLED:-false}
       IMAGE_GENERATION_MODEL: ${IMAGE_GENERATION_MODEL:-gemini-2.0-flash-preview-image-generation}
       IMAGE_GENERATION_MAX_IMAGES: ${IMAGE_GENERATION_MAX_IMAGES:-3}
+      LOGGING_LEVEL: ${LOGGING_LEVEL:-INFO}
+      # 记忆模块（D3/D4 接线；core 组保持默认关闭）
+      MEMORY_ENABLED: ${MEMORY_ENABLED:-false}
+      MEMORY_SCOPE: ${MEMORY_SCOPE:-default}
+      REPORT_STORE_PATH: ${REPORT_STORE_PATH:-data/reports.json}
     volumes:
-      - ${PWD}/my-docs:/usr/src/app/my-docs:rw
-      - ${PWD}/outputs:/usr/src/app/outputs:rw
-      - ${PWD}/logs:/usr/src/app/logs:rw
-    user: root
-    restart: always
+      - ./my-docs:/usr/src/app/my-docs:rw
+      - ./outputs:/usr/src/app/outputs:rw
+      - ./logs:/usr/src/app/logs:rw
+      - gptr-backend-data:/usr/src/app/data
     ports:
-      - 8000:8000
-      
-  gptr-nextjs:
-    pull_policy: build
-    image: gptresearcher/gptr-nextjs
-    stdin_open: true
+      - "8000:8000"
+    restart: "no"
+    networks: [gptr-net]
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).status==200 else 1)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  frontend:
+    container_name: gptr-frontend
+    build:
+      context: ./frontend/nextjs
+      dockerfile: Dockerfile.dev
+      args:
+        # 本机 npm 镜像源加速；与宿主 .npmrc 一致
+        NPM_REGISTRY: https://registry.npmmirror.com
+    image: gptr-frontend:dev
+    profiles: ["full"]
     environment:
       CHOKIDAR_USEPOLLING: "true"
-      LOGGING_LEVEL: INFO
-      NEXT_PUBLIC_GA_MEASUREMENT_ID: ${NEXT_PUBLIC_GA_MEASUREMENT_ID}
-      NEXT_PUBLIC_GPTR_API_URL: ${NEXT_PUBLIC_GPTR_API_URL}
-    build:
-      dockerfile: Dockerfile.dev
-      context: frontend/nextjs
+      LOGGING_LEVEL: ${LOGGING_LEVEL:-INFO}
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: ${NEXT_PUBLIC_GA_MEASUREMENT_ID:-}
+      # 浏览器可见的后端地址（WebSocket 与直连）
+      NEXT_PUBLIC_GPTR_API_URL: ${NEXT_PUBLIC_GPTR_API_URL:-http://localhost:8000}
+      # 前端服务端转发专用内部地址（不暴露给浏览器）
+      GPTR_INTERNAL_BACKEND_URL: http://backend:8000
     volumes:
-      - /app/node_modules
-      - ./frontend/nextjs:/app
-      - ./frontend/nextjs/.next:/app/.next
-      - ./outputs:/app/outputs
-    restart: always
+      - ./frontend/nextjs:/app:rw
+      - gptr-frontend-node-modules:/app/node_modules
+      - gptr-frontend-next-build:/app/.next
     ports:
-      - 3000:3000
+      - "3000:3000"
+    restart: "no"
+    networks: [gptr-net]
+    depends_on:
+      backend:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
 
-  gpt-researcher-tests:
-    image: gptresearcher/gpt-researcher-tests
-    build: ./
-    environment: 
-      OPENAI_API_KEY: ${OPENAI_API_KEY}
-      OPENAI_BASE_URL: ${OPENAI_BASE_URL}
-      TAVILY_API_KEY: ${TAVILY_API_KEY}
-      LANGCHAIN_API_KEY: ${LANGCHAIN_API_KEY}
-      LOGGING_LEVEL: INFO
-    profiles: ["test"]
-    command: >
-      /bin/sh -c "
-      pip install pytest pytest-asyncio faiss-cpu &&
-      python -m pytest tests/report-types.py &&
-      python -m pytest tests/vector-store.py
-      "
-  
-  discord-bot:
-    build:
-      context: ./docs/discord-bot
-      dockerfile: Dockerfile.dev
-    environment:
-      - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN}
-      - DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID}
+  qdrant:
+    container_name: gptr-qdrant
+    image: qdrant/qdrant:v1.19.0@sha256:057ee3a8da769fe7310dd3537b4dc7583bf87a95ce8ac43c0af5a46bc580d1fc
+    profiles: ["store"]
     volumes:
-      - ./docs/discord-bot:/app
-      - /app/node_modules
+      - gptr-qdrant-data:/qdrant/storage
+    # 开发期前后端在宿主运行：端口映射到宿主回环地址
     ports:
-      - 3001:3000
-    profiles: ["discord"]
-    restart: always
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    restart: "no"
+    networks: [gptr-net]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  reranker:
+    container_name: gptr-reranker
+    build:
+      context: ./reranker
+      dockerfile: Dockerfile
+    image: gptr-reranker:dev
+    profiles: ["rerank"]
+    volumes:
+      # 本地重排模型快照只读挂载，不打入镜像；启动时禁止联网下载
+      - "E:/Hugging Face/hub/models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e:/models/bge-reranker-v2-m3:ro"
+    # 开发期后端在宿主运行：端口映射到宿主回环地址
+    ports:
+      - "127.0.0.1:8081:8081"
+    restart: "no"
+    networks: [gptr-net]
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8081/healthz', timeout=3).status==200 else 1)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 6
+      start_period: 180s
+
+  ollama:
+    container_name: gptr-ollama
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    volumes:
+      - gptr-ollama-state:/root/.ollama
+      # 已有模型目录只读挂载；启动时禁止自动拉模型
+      - "D:/Ollama model-location:/models:ro"
+    environment:
+      OLLAMA_MODELS: /models
+      OLLAMA_NOPRUNE: "true"
+    expose:
+      - "11434"
+    restart: "no"
+    networks: [gptr-net]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/11434' || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  tests:
+    container_name: gptr-tests
+    build:
+      context: ./
+      dockerfile: Dockerfile
+      args:
+        PIP_INDEX_URL: https://pypi.tuna.tsinghua.edu.cn/simple
+        GECKODRIVER_BASE_URL: https://registry.npmmirror.com/-/binary/geckodriver
+    image: gptr-backend:dev
+    profiles: ["test"]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      LOGGING_LEVEL: ${LOGGING_LEVEL:-INFO}
+      MEMORY_ENABLED: ${MEMORY_ENABLED:-false}
+      MEMORY_SCOPE: ${MEMORY_SCOPE:-gptr-test}
+    volumes:
+      # 测试材料通过挂载提供，不进镜像
+      - ./tests:/usr/src/app/tests:ro
+      - ./pyproject.toml:/usr/src/app/pyproject.toml:ro
+    command: >
+      /bin/sh -c "pip install --no-cache-dir pytest pytest-asyncio &&
+      python -m pytest tests/memory -q"
+    restart: "no"
+    networks: [gptr-net]

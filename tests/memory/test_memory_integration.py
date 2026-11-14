@@ -216,7 +216,8 @@ def test_agent_disabled_does_not_create_db(monkeypatch, tmp_path):
     assert not db_path.exists()
 
 
-def test_agent_enabled_creates_manager_and_db(monkeypatch, tmp_path):
+def test_agent_enabled_creates_manager_without_sqlite(monkeypatch, tmp_path):
+    """D4：存储迁移到 Qdrant——启用记忆时创建管理器，不再创建 SQLite 文件。"""
     from gpt_researcher import GPTResearcher
 
     monkeypatch.setenv("MEMORY_ENABLED", "true")
@@ -228,7 +229,22 @@ def test_agent_enabled_creates_manager_and_db(monkeypatch, tmp_path):
 
     assert researcher.episodic_memory is not None
     assert researcher.episodic_memory.scope == "test-scope"
-    assert db_path.exists()
+    assert not db_path.exists()
+
+
+def test_agent_survives_unreachable_memory_dependencies(monkeypatch):
+    """记忆依赖不可达不影响后端初始化（懒接线，故障在首次使用时降级）。"""
+    from gpt_researcher import GPTResearcher
+
+    monkeypatch.setenv("MEMORY_ENABLED", "true")
+    monkeypatch.setenv("MEMORY_QDRANT_URL", "http://127.0.0.1:1")
+    monkeypatch.setenv("MEMORY_RERANK_URL", "http://127.0.0.1:1")
+
+    researcher = GPTResearcher(
+        query="q", agent="研究员", role="角色", verbose=False, websocket=None
+    )
+
+    assert researcher.episodic_memory is not None
 
 
 @pytest.mark.asyncio
@@ -272,7 +288,8 @@ async def test_write_episodic_memory_swallows_manager_exception_and_traces():
     assert errors[0]["run_id"] == "run-1"
 
 
-def test_agent_invalid_db_path_disables_memory_and_traces(monkeypatch, tmp_path):
+def test_agent_invalid_db_path_ignored_by_qdrant_wiring(monkeypatch, tmp_path):
+    """SQLite 路径配置不再影响 Qdrant 接线：非法路径不再禁用记忆。"""
     from gpt_researcher import GPTResearcher
 
     handler = FakeJsonHandler()
@@ -286,10 +303,8 @@ def test_agent_invalid_db_path_disables_memory_and_traces(monkeypatch, tmp_path)
         query="q", agent="研究员", role="角色", verbose=False, websocket=None
     )
 
-    assert researcher.episodic_memory is None
-    errors = [
-        payload
+    assert researcher.episodic_memory is not None
+    assert not any(
+        event == "memory.error" and payload.get("stage") == "init"
         for event, payload in handler.events
-        if event == "memory.error"
-    ]
-    assert errors[0]["stage"] == "init"
+    )

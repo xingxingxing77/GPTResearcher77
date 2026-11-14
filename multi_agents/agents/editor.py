@@ -27,6 +27,7 @@ class EditorAgent:
         :param research_state: 包含研究状态信息的字典
         :return: 包含标题、日期与规划章节的字典
         """
+        # 获取初次研究的长文本
         initial_research = research_state.get("initial_research")
         task = research_state.get("task")
         include_human_feedback = task.get("include_human_feedback")
@@ -85,6 +86,7 @@ class EditorAgent:
 
         return {"research_data": {k: v for result in results for k, v in result.items()}}
 
+    # 构建含人工反馈的提示词
     def _create_planning_prompt(self, initial_research: str, include_human_feedback: bool,
                                 human_feedback_history: List[str], max_sections: int) -> List[Dict[str, str]]:
         """创建用于研究规划的提示词。"""
@@ -125,6 +127,7 @@ class EditorAgent:
 'sections'（最多 {max_sections} 个章节标题），结构如下：
 '{{"title": "研究标题字符串", "date": "今天的日期",
 "sections": ["章节标题 1", "章节标题 2", "章节标题 3"]}}'。"""
+
 
     def _initialize_agents(self) -> Dict[str, Any]:
         """初始化研究、审阅与修订技能。"""

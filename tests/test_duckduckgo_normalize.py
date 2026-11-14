@@ -31,6 +31,17 @@ def _load_duckduckgo_module():
 
 
 class DuckduckgoNormalizeTests(unittest.TestCase):
+    def setUp(self):
+        # _load_duckduckgo_module() 会向 sys.modules 写入假包与假 utils；
+        # 测试结束后恢复快照，避免污染后续需要真实 gpt_researcher.retrievers 的测试。
+        self._saved = {k: v for k, v in sys.modules.items() if k.startswith("gpt_researcher")}
+
+    def tearDown(self):
+        for key in [k for k in sys.modules if k.startswith("gpt_researcher") and k not in self._saved]:
+            sys.modules.pop(key, None)
+        for key, mod in self._saved.items():
+            sys.modules[key] = mod
+
     def test_normalizes_href_body_shape(self):
         mod = _load_duckduckgo_module()
         Duckduckgo = mod.Duckduckgo

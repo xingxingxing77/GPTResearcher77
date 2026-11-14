@@ -1,2 +1,64 @@
+# 版本控制
 .git
+.gitignore
+
+# 密钥与环境（只从运行时注入，禁止进入镜像层）
+.env*
+!.env.example
+.envrc
+
+# 本地虚拟环境与依赖缓存
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+uv.lock
+
+# 本地依赖与构建产物
+node_modules
+.next/
+build/
+dist/
+
+# Python 缓存
+**/__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# 输出、日志与本地研究产物（含评测数据，禁止打进镜像）
+outputs/
 output/
+logs/
+*.log
+
+# 本地文档与私有目录
+my-docs/
+项目问题解决/
+docs/build/
+.docusaurus/
+
+# 计划、评测与测试材料（测试经挂载提供，不进生产镜像）
+plan/
+量化评测/
+tests/
+
+# IDE 与系统文件
+.idea
+.vscode
+.DS_Store
+
+# 模型与大型二进制
+*.gguf
+*.safetensors
+
+# Docker 自身文件
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# LangGraph 本地数据
+.langgraph-data/

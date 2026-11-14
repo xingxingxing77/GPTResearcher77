@@ -9,7 +9,12 @@ from typing import Awaitable, Dict, List, Any
 from fastapi.responses import JSONResponse, FileResponse
 from gpt_researcher.document.document import DocumentLoader
 from gpt_researcher import GPTResearcher
-from utils import write_md_to_pdf, write_md_to_word, write_text_to_md
+try:
+    # 从仓库根目录导入时（如 pytest）走 backend 包路径
+    from backend.utils import write_md_to_pdf, write_md_to_word, write_text_to_md
+except ImportError:
+    # 以 backend/ 为工作目录启动 uvicorn 时走顶层路径
+    from utils import write_md_to_pdf, write_md_to_word, write_text_to_md
 from pathlib import Path
 from datetime import datetime
 from fastapi import HTTPException

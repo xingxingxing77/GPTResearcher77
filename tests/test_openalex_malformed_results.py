@@ -30,6 +30,20 @@ def _load():
 
 
 class OpenAlexMalformedTests(unittest.TestCase):
+    def setUp(self):
+        # _load() 会替换 sys.modules["requests"]；测试结束后恢复，避免污染后续测试。
+        self._saved = {k: v for k, v in sys.modules.items() if k.startswith("gpt_researcher")}
+        self._saved["requests"] = sys.modules.get("requests")
+
+    def tearDown(self):
+        for key in [k for k in sys.modules if k.startswith("gpt_researcher") and k not in self._saved]:
+            sys.modules.pop(key, None)
+        for key, mod in self._saved.items():
+            if mod is None:
+                sys.modules.pop(key, None)
+            else:
+                sys.modules[key] = mod
+
     def test_skips_non_dict_and_guards_abstract(self):
         mod, requests_mod = _load()
         resp = MagicMock()

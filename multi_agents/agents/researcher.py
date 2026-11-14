@@ -16,6 +16,8 @@ class ResearchAgent:
     async def research(self, query: str, research_report: str = "research_report",
                        parent_query: str = "", verbose=True, source="web", tone=None, headers=None):
         # 初始化研究者
+        # 每次研究都创建一个全新的实例，每个实例对应一个子主题，通过实例将子主题的状态隔离，防止子主题之间的内容相互污染
+        # 每个子主题中会拆多个子查询进行并发查询，最后会全部回写
         researcher = GPTResearcher(query=query,
                                    report_type=research_report,
                                    parent_query=parent_query,
