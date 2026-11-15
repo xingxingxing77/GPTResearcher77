@@ -103,6 +103,12 @@ async def create_chat_completion(
         # max_completion_tokens）。注意对于推理模型，该上限
         # 也包含推理 token，因此预算需要额外留余量。
         provider_kwargs['temperature'] = None
+    # 思考型 GLM：思考与回答共享输出额度，任何调用点传小额度都会被思考吃光导致
+    # 正文为空（finish_reason=length，2026-11-15 端到端冒烟诊断实证）。按用户指令
+    # "max_tokens 放开，不要进行限制"，对 glm-5.x 统一抬底到 65536（ARK 端点实测
+    # 接受 65536、拒绝 200000）。
+    if str(model).lower().startswith(("glm-5", "glm5")):
+        max_tokens = max(int(max_tokens or 0), 65536)
     provider_kwargs['max_tokens'] = max_tokens
 
     if llm_provider == "openai":
@@ -132,8 +138,16 @@ async def create_chat_completion(
 
         if not response or not response.strip():
             last_exception = RuntimeError("LLM 提供商返回了空响应")
+            # 空响应诊断：打出模型、提示词规模与响应元数据，便于定位思考型模型
+            # 的输出上限/内容审核/上下文超限等问题（2026-11-15 端到端冒烟引入）
+            meta = getattr(provider, "last_response_metadata", None)
             logging.getLogger(__name__).warning(
-                f"LLM 返回空响应（第 {attempt}/{max_attempts} 次尝试）"
+                "LLM 返回空响应（第 %d/%d 次尝试）：model=%s prompt_chars=%s metadata=%s",
+                attempt,
+                max_attempts,
+                model,
+                sum(len(str(m.get("content", ""))) for m in messages),
+                str(meta)[:300],
             )
             if attempt < max_attempts:
                 await asyncio.sleep(min(2 ** (attempt - 1), 8))

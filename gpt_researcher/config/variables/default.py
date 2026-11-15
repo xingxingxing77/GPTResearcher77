@@ -17,8 +17,11 @@ DEFAULT_CONFIG: BaseConfig = {
     # 输出 token 上限。对于推理模型（默认的 gpt-5.x 系列），
     # 该值映射为 max_completion_tokens，其中也包含推理 token，
     # 因此在可见输出之外还需要额外留出余量。
-    "FAST_TOKEN_LIMIT": 6000,
-    "SMART_TOKEN_LIMIT": 12000,
+    "FAST_TOKEN_LIMIT": 65536,
+    # 输出上限放开（2026-11-15 用户指令）：思考型 GLM 的思考与回答共享输出额度，
+    # 12000 会被思考吃光导致正文为空（端到端冒烟实测）；ARK 端点实测接受 65536，
+    # 200000 会被拒绝（InvalidParameter），故取 65536。
+    "SMART_TOKEN_LIMIT": 65536,
     "STRATEGIC_TOKEN_LIMIT": 8000,
     "BROWSE_CHUNK_MAX_LENGTH": 8192,
     "CURATE_SOURCES": False,

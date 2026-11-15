@@ -497,16 +497,26 @@ async def _llm_answerability_judge(
         return None
     match = re.search(r"\[[\s\S]*?\]", str(response or ""))
     if not match:
+        # 空响应/无数组诊断：打出模型、候选数与原始响应头部（2026-11-15 冒烟引入）
+        logger.warning(
+            "记忆 LLM 判定无数组：model=%s 候选=%d 响应头部=%s",
+            getattr(cfg, "fast_llm_model", None),
+            len(candidates),
+            str(response or "")[:150],
+        )
         return None
     try:
         data = json.loads(match.group(0))
     except Exception:
+        logger.warning("记忆 LLM 判定解析失败：响应头部=%s", str(match.group(0))[:150])
         return None
     if not isinstance(data, list):
         return None
     total = len(candidates)
     if not all(isinstance(i, int) and 0 <= i < total for i in data):
+        logger.warning("记忆 LLM 判定下标越界：解析=%s 候选=%d", data, total)
         return None
+    logger.warning("记忆 LLM 判定：候选=%d 放行=%s", total, sorted(set(data)))
     return sorted(set(data))
 
 
