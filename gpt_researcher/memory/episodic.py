@@ -638,7 +638,9 @@ async def _llm_combination_check(
 
 判断：
 1. 这条查询是否要求两个主题之间的交叉结论/关联（例如 A 对 B 的影响、A 和 B 是不是同一套手续、在 B 背景下 A 有没有……）？
-2. 如果是关系型：候选中是否有记忆直接回答这个交叉结论，或同时覆盖两个主题？
+2. 如果是关系型：只有当候选中有记忆**直接回答这个交叉结论**、或**同时覆盖两个主题**时，才算有覆盖（coverage=full）。
+   - 只有其中一个主题的记忆 → coverage=none；
+   - 两条记忆分别覆盖两个主题、但没有任何一条回答它们之间的交叉关系 → 也算 coverage=none。
 3. 如果只是分别问两个事实，或只问单一主题，视为通过。
 只输出 JSON：{{"relationship": true/false, "coverage": "full|partial|none", "reason": "一句话"}}"""
     call = llm_call or _default_llm_call
