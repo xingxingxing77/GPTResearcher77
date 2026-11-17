@@ -41,7 +41,10 @@ DEFAULT_CONFIG: BaseConfig = {
     # 重排最小原始分数：2026-11-09 全量门槛扫描复测标定为 3.5——证据最低重排分 4.395，
     # 门槛 3.0–4.0 区间指标一致（命中率 94%、无关误召回率 3.3%），3.5 留 0.9 安全余量；
     # 依据：量化评测/11-全量门槛扫描复测-批量判定真实表现-r1-2026-11-08.md；缺失（None）时正式记忆召回禁用
-    "MEMORY_RERANK_MIN_SCORE": 3.5,
+    # 2026-11-16 下调到 2.8：v8 双记忆 Z099/Z123/Z125 的第二证据重排 2.99–3.34，
+    # 被 3.5 挡住；配合判定池 12 + 多事实覆盖 + 组合前提核验，双记忆 ≥0.75 77→80/80、
+    # 无关误召回 4/80→0/80（报告 48/50/52）。回滚：环境变量设 3.5。
+    "MEMORY_RERANK_MIN_SCORE": 2.8,
     # 门控级年份一致性与 LLM 可答性判定（2026-11-07 用户授权补充，作用于重排后交付前）
     "MEMORY_YEAR_GATE": True,
     "MEMORY_LLM_GATE": True,
@@ -66,6 +69,12 @@ DEFAULT_CONFIG: BaseConfig = {
     # 压单次思考型判定的查询级波动 ~5.4%）。延迟 ≈ 单遍（并发），成本 3 倍。
     # 采纳依据见 plan/23 执行记录；默认 1，多数票实验达标后改 3。
     "MEMORY_JUDGE_PASSES": 1,
+    # 两阶段覆盖（报告 52）：双事实查询在完整判定池（12 条）上补覆盖，只加不减。
+    # 回滚：环境变量设 MEMORY_MULTIFACT_COVERAGE=false。
+    "MEMORY_MULTIFACT_COVERAGE": True,
+    # 组合前提核验（报告 46/50）：关系型查询若没有候选覆盖两条腿，整题拒绝，
+    # 压 L2 跨主题误召回（4/80→0/80）。回滚：MEMORY_COMBINATION_CHECK=false。
+    "MEMORY_COMBINATION_CHECK": True,
     "TOTAL_WORDS": 1200,
     "REPORT_FORMAT": "APA",
     "MAX_ITERATIONS": 3,

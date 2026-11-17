@@ -61,7 +61,14 @@ def seed(store: QdrantEpisodicStore, *records: EpisodicMemoryRecord) -> None:
         store.upsert(r, build_lexical_data(r.query, r.summary))
 
 
-def make_manager(store, year_gate=False, llm_gate=False, judge=None) -> EpisodicMemoryManager:
+def make_manager(
+    store,
+    year_gate=False,
+    llm_gate=False,
+    judge=None,
+    multifact_coverage=False,
+    combination_check=False,
+) -> EpisodicMemoryManager:
     return EpisodicMemoryManager(
         store=store,
         embeddings=FakeEmbeddings(),
@@ -73,6 +80,8 @@ def make_manager(store, year_gate=False, llm_gate=False, judge=None) -> Episodic
         llm_gate=llm_gate,
         llm_gate_call=judge,
         gate_cfg=GATE_CFG,
+        multifact_coverage=multifact_coverage,
+        combination_check=combination_check,
     )
 
 
@@ -197,3 +206,43 @@ async def test_gates_run_before_top_k(store):
     assert len(result.documents) == 5
     top_k_drops = [mid for reason, mid in result.dropped if reason == "top_k"]
     assert len(top_k_drops) == 1
+
+
+@pytest.mark.asyncio
+async def test_multifact_coverage_adds_second_evidence(store):
+    seed(
+        store,
+        make_record("m1", "日本核电占比", "2040 年核电占比约两成"),
+        make_record("m2", "中国风光装机", "2025 年风光合计并网 18.4 亿千瓦、占比 47.3%"),
+    )
+
+    async def gate(**kwargs):
+        text = kwargs["messages"][1]["content"]
+        if "选出最多 3 条" in text:
+            return '{"selected": ["m1", "m2"]}'
+        return "[0]"
+
+    result = await make_manager(
+        store, llm_gate=True, judge=gate, multifact_coverage=True
+    ).recall("日本 2040 年核电占比多少？中国 2025 年风光合计并网多少、占比多少？")
+    assert set(result.memory_ids) == {"m1", "m2"}
+
+
+@pytest.mark.asyncio
+async def test_combination_check_rejects_one_leg(store):
+    seed(
+        store,
+        make_record("m1", "全国碳市场", "钢铁水泥铝冶炼纳入碳市场"),
+        make_record("m2", "核电", "核电机组装机与发电量统计"),
+    )
+
+    async def gate(**kwargs):
+        text = kwargs["messages"][1]["content"]
+        if "交叉结论" in text:
+            return '{"relationship": true, "coverage": "none"}'
+        return "[0]"
+
+    result = await make_manager(
+        store, llm_gate=True, judge=gate, combination_check=True
+    ).recall("核电站需不需要像燃煤电厂那样购买碳配额？")
+    assert result.memory_ids == []
