@@ -65,6 +65,15 @@ DEFAULT_CONFIG: BaseConfig = {
     # ≥6/8 未过），按预注册回退；评测链路的"空返回 0/56"依赖数据集标签（只救相关查询），
     # 产品无此先验。代码与探针数据留档，启用前须新一轮预注册验证。
     "MEMORY_SELECTOR_ENABLED": False,
+    # 部分查询受控兜底（plan/30）：判定真实跑过且全拒、未被组合核验拒绝、查询属于部分型时，
+    # 开选择器 5 遍多数票，只交付选中的 1 条；无多数/失败保持空返回。
+    # 2026-11-19 预注册判据未全过（L2 误救 1/4、答案 2/4≥0.75、选择器 p95 18.8s），保持 false。
+    # 回滚/实验：MEMORY_PARTIAL_FALLBACK=true 可开启。
+    "MEMORY_PARTIAL_FALLBACK": False,
+    # 判定超时/接口异常策略（plan/31）：True = 判定失败即空返回（不再整池放行）；
+    # 解析失败仍走旧 fail-open。2026-11-19 起默认 True（Q25 超时曾 fail-open 交付
+    # 3 条不相关记忆）；回滚：环境变量设 MEMORY_JUDGE_FAIL_CLOSED=false。
+    "MEMORY_JUDGE_FAIL_CLOSED": True,
     # 判定遍数（plan/23）：1 = 现状单次判定；3 = 三遍并发多数票（候选在 ≥2 遍被放行才放行，
     # 压单次思考型判定的查询级波动 ~5.4%）。延迟 ≈ 单遍（并发），成本 3 倍。
     # 采纳依据见 plan/23 执行记录；默认 1，多数票实验达标后改 3。

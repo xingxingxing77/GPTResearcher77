@@ -86,8 +86,10 @@ RERANK_TIMEOUT_SECONDS = 20
 # 对齐评测管线各步独立超时的口径，放宽到 120 秒。
 RECALL_DEADLINE_SECONDS = 120
 # 思考型判定模型（GLM-5.3-flash）单次批量判定实测平均约 8 秒、尾部可达 60 秒
-# （2026-11-08 E2/全量复测运行记录）；20 秒会大量超时→失败放行，放大无关误召回
-LLM_GATE_TIMEOUT_SECONDS = 60
+# （2026-11-08 E2/全量复测运行记录）；20 秒会大量超时→失败放行，放大无关误召回。
+# 2026-11-19 真实任务冒烟：60 秒在长查询上超时→fail-closed 清空记忆；90 秒下判定 41 秒成功、
+# 召回交付 3 条，召回总预算 120 秒不变，故 60→90。
+LLM_GATE_TIMEOUT_SECONDS = 90
 # LLM 判定门控最多送入的候选条数（控制延迟与成本）
 # 8→12：M17/W1 W021/v7r H039 的第二证据在重排第 10/11，被截前 8 挡住；
 # 两阶段覆盖（报告 52）验证扩到 12 可修复，且无关误召回未变差。
@@ -482,25 +484,23 @@ async def _llm_answerability_judge(
 4. 不确定即拒绝。
 只输出 JSON 数组，例如 [0,2]；全部拒绝输出 []。不要解释。"""
     call = llm_call or _default_llm_call
-    try:
-        response = await asyncio.wait_for(
-            call(
-                messages=[
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": user},
-                ],
-                model=cfg.fast_llm_model,
-                llm_provider=cfg.fast_llm_provider,
-                temperature=0.0,
-                max_tokens=120,
-                llm_kwargs=getattr(cfg, "llm_kwargs", None),
-                cost_callback=cost_callback,
-            ),
-            timeout=LLM_GATE_TIMEOUT_SECONDS,
-        )
-    except Exception as exc:
-        logger.warning("记忆 LLM 判定失败，fail-open：%s", exc)
-        return None
+    # 超时/接口异常向上抛：调用方按 plan/31 决定 fail-open / fail-closed；
+    # 解析失败仍返回 None（由调用方按旧语义 fail-open）。
+    response = await asyncio.wait_for(
+        call(
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            model=cfg.fast_llm_model,
+            llm_provider=cfg.fast_llm_provider,
+            temperature=0.0,
+            max_tokens=120,
+            llm_kwargs=getattr(cfg, "llm_kwargs", None),
+            cost_callback=cost_callback,
+        ),
+        timeout=LLM_GATE_TIMEOUT_SECONDS,
+    )
     match = re.search(r"\[[\s\S]*?\]", str(response or ""))
     if not match:
         # 空响应/无数组诊断：打出模型、候选数与原始响应头部（2026-11-15 冒烟引入）
@@ -532,6 +532,22 @@ def _looks_multi_fact(query: str) -> bool:
     if text.count("?") + text.count("？") >= 2:
         return True
     return any(key in text for key in ("分别", "以及", "各自", "另外", "同时", "还有"))
+
+
+def _looks_partial(query: str) -> bool:
+    """粗判查询是否像“只能答一部分”的复合问题（用于受控兜底，误判只多一次选择器调用）。"""
+    text = str(query or "")
+    if _looks_multi_fact(text):
+        return True
+    if any(
+        key in text
+        for key in ("公开", "披露", "能查到", "查不到", "资料", "口径", "名单", "条件", "程度")
+    ):
+        return True
+    hits = re.findall(
+        r"多少|多大|哪些|哪几|哪类|什么|如何|怎么|是否|有没有|占比|分别", text
+    )
+    return len(hits) >= 2
 
 
 def _looks_relationship(query: str) -> bool:
@@ -764,6 +780,8 @@ class EpisodicMemoryManager:
         top_k: int | None = None,
         token_budget: int | None = None,
         selector_enabled: bool = False,
+        partial_fallback: bool = False,
+        judge_fail_closed: bool = False,
         judge_passes: int = 1,
         multifact_coverage: bool = False,
         combination_check: bool = False,
@@ -788,6 +806,11 @@ class EpisodicMemoryManager:
         self._token_budget_override = token_budget
         # 选择器（plan/22）：默认关闭（探针 5/8 救回未达预注册判据 ≥6/8，回退见修订 2）
         self.selector_enabled = selector_enabled
+        # 部分查询受控兜底（plan/30）：判定真实跑过且全拒时，只对部分型查询开选择器；
+        # 必须多数票才交付 1 条，无多数/失败/超时保持空返回（不追加 rerank 兜底）。
+        self.partial_fallback = partial_fallback
+        # 判定超时/异常策略（plan/31）：True = 判定失败即空返回；False = 旧 fail-open。
+        self.judge_fail_closed = judge_fail_closed
         # 判定遍数（plan/23）：1 = 单次（现状）；≥3 = 并发多数票（候选在 ≥ 成功遍数半数以上
         # 被放行才放行），压单次思考型判定的查询级波动。失败语义：过半遍失败 → fail-open。
         self.judge_passes = max(1, int(judge_passes))
@@ -1037,6 +1060,7 @@ class EpisodicMemoryManager:
                     )
 
                 approved = None
+                judge_failed = False
                 try:
                     remaining = max(0.0, deadline - perf_counter())
                     if self.judge_passes == 1:
@@ -1046,7 +1070,7 @@ class EpisodicMemoryManager:
                         )
                     else:
                         # plan/23：N 遍并发多数票——候选在 ≥ 成功遍数半数以上被放行才放行；
-                        # 过半遍失败（含解析失败）→ fail-open（整池放行，与既有降级语义一致）。
+                        # 过半遍失败（含解析失败）按判定失败处理（plan/31 起可配置 fail-closed）。
                         results = await asyncio.wait_for(
                             asyncio.gather(
                                 *(_one_judge_pass() for _ in range(self.judge_passes))
@@ -1056,6 +1080,7 @@ class EpisodicMemoryManager:
                         ok = [r for r in results if r is not None]
                         if len(ok) * 2 <= self.judge_passes:
                             approved = None
+                            judge_failed = True
                         else:
                             votes: Counter = Counter()
                             for r in ok:
@@ -1067,8 +1092,15 @@ class EpisodicMemoryManager:
                                 if v >= threshold and i < len(judge_pairs)
                             )
                 except Exception as exc:
-                    logger.warning("记忆 LLM 判定异常，fail-open：%s", exc)
+                    logger.warning("记忆 LLM 判定异常：%s", exc)
                     self._error("recall.llm_gate", exc, query=str(query)[:80])
+                    judge_failed = True
+                if judge_failed and self.judge_fail_closed:
+                    passing = []
+                    self._trace(
+                        "memory.judge_fail_closed",
+                        {"query": str(query)[:80]},
+                    )
                 if approved is not None:
                     judged = True
                     judged_ids = {mid for mid, _t in judge_pairs}
@@ -1171,12 +1203,25 @@ class EpisodicMemoryManager:
                         {"query": str(query)[:80]},
                     )
 
-        # 7c. 选择器（plan/22）：判定空返回的相关查询兜底，语义与评测链路 S3 一致。
-        # 触发条件：判定开启 + 交付候选为空 +（判定真实跑过 或 判定池本身为空）；
-        # 判定失败放行（fail-open）不触发——此时交付候选非空，与评测语义一致（H045 已验证）。
+        # 7c. 选择器（plan/22）与部分查询受控兜底（plan/30）。
+        # 旧选择器：判定开启 + 交付候选为空 +（判定真实跑过 或 判定池本身为空）。
+        # 受控兜底：只在判定真实跑过且全拒、未被组合核验拒绝、查询属于部分型时触发；
+        # 必须多数票，且只交付选中的 1 条；无多数/失败/超时保持空返回。
+        partial_fallback_mode = (
+            self.llm_gate
+            and self.partial_fallback
+            and not self.selector_enabled
+            and not passing
+            and bool(fused)
+            and not combination_rejected
+            and judged
+            and gate_pool_size > 0
+            and _looks_partial(query)
+            and not _looks_relationship(query)
+        )
         if (
             self.llm_gate
-            and self.selector_enabled
+            and (self.selector_enabled or partial_fallback_mode)
             and not passing
             and fused
             and not combination_rejected
@@ -1214,7 +1259,7 @@ class EpisodicMemoryManager:
                     timeout=SELECTOR_TIMEOUT_SECONDS,
                 )
             except Exception as exc:
-                logger.warning("记忆选择器失败，走重排前 %d 兜底：%s", SELECTOR_CANDIDATES, exc)
+                logger.warning("记忆选择器失败：%s", exc)
                 self._error("recall.selector", exc, query=str(query)[:80])
                 pass_results = [None] * SELECTOR_PASSES
             votes = [r for r in pass_results if r in labels]
@@ -1224,22 +1269,30 @@ class EpisodicMemoryManager:
                 if n_votes >= SELECTOR_MAJORITY_VOTES:
                     chosen = choice
             if chosen is not None:
-                picked = [labeled_order[labels.index(chosen)]]
-                for m in ordered:
-                    if len(picked) >= self._recall_limits()[0]:
-                        break
-                    if m not in picked:
-                        picked.append(m)
-                mode = "selector_majority"
+                if partial_fallback_mode:
+                    picked = [labeled_order[labels.index(chosen)]]
+                    mode = "partial_fallback_majority"
+                else:
+                    picked = [labeled_order[labels.index(chosen)]]
+                    for m in ordered:
+                        if len(picked) >= self._recall_limits()[0]:
+                            break
+                        if m not in picked:
+                            picked.append(m)
+                    mode = "selector_majority"
             else:
-                picked = ordered[: self._recall_limits()[0]]
-                mode = "selector_fallback"
+                if partial_fallback_mode:
+                    picked = []
+                    mode = "partial_fallback_no_majority"
+                else:
+                    picked = ordered[: self._recall_limits()[0]]
+                    mode = "selector_fallback"
             passing = [
                 (outcome.scores.get(m, float("-inf")), i, m)
                 for i, m in enumerate(picked)
             ]
             self._trace(
-                "memory.selector",
+                "memory.partial_fallback" if partial_fallback_mode else "memory.selector",
                 {
                     "query": str(query)[:80],
                     "mode": mode,

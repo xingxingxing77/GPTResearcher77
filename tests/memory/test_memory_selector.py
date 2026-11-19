@@ -46,7 +46,8 @@ class BrokenGateCall:
         raise RuntimeError("down")
 
 
-def make_manager(store, vector, *, rerank=None, gate_call=None):
+def make_manager(store, vector, *, rerank=None, gate_call=None,
+                 selector_enabled=True, partial_fallback=False, judge_fail_closed=False):
     # 与产品默认配置一致（MEMORY_MULTI_RETURN 默认开：top_k=3 / 2000 词元）
     return EpisodicMemoryManager(
         store=store,
@@ -62,7 +63,9 @@ def make_manager(store, vector, *, rerank=None, gate_call=None):
         freeze_usage=True,
         top_k=3,
         token_budget=2000,
-        selector_enabled=True,
+        selector_enabled=selector_enabled,
+        partial_fallback=partial_fallback,
+        judge_fail_closed=judge_fail_closed,
     )
 
 
@@ -140,3 +143,116 @@ async def test_selector_failure_falls_back_to_rerank_top3(store):
     result = await make_manager(store, [1.0, 0.0, 0.0], rerank=rerank, gate_call=gate).recall("q")
 
     assert result.memory_ids == ["m1", "m2", "m3"]
+
+
+@pytest.mark.asyncio
+async def test_partial_fallback_majority_delivers_one(store):
+    """plan/30：判定全拒 + 部分型查询 → 多数票只交付选中的 1 条。"""
+    _seed_five(store)
+    query = "香港稳定币最低资本是多少，储备比例要求多少？"
+    gate = RoutingFakeGateCall(judge_return="[]", choices=["B", "B", "B", "A", "A"])
+    rerank = FakeRerank(default_score=0.9)
+
+    result = await make_manager(
+        store, [1.0, 0.0, 0.0], rerank=rerank, gate_call=gate,
+        selector_enabled=False, partial_fallback=True,
+    ).recall(query)
+
+    import hashlib
+
+    labeled_order = sorted(
+        [f"m{i}" for i in range(1, 6)],
+        key=lambda m: hashlib.sha1(f"prod|{query}|{m}".encode("utf-8")).hexdigest(),
+    )
+    assert result.memory_ids == [labeled_order[1]]
+    assert gate.selector_calls == 5
+
+
+@pytest.mark.asyncio
+async def test_partial_fallback_no_majority_keeps_empty(store):
+    """plan/30：无多数票 → 保持空返回，不追加 rerank 兜底。"""
+    _seed_five(store)
+    query = "香港稳定币最低资本是多少，储备比例要求多少？"
+    gate = RoutingFakeGateCall(judge_return="[]", choices=["A", "B", "C", "D", "E"])
+    rerank = FakeRerank(default_score=0.9)
+
+    result = await make_manager(
+        store, [1.0, 0.0, 0.0], rerank=rerank, gate_call=gate,
+        selector_enabled=False, partial_fallback=True,
+    ).recall(query)
+
+    assert result.memory_ids == []
+    assert gate.selector_calls == 5
+
+
+@pytest.mark.asyncio
+async def test_partial_fallback_skips_non_partial_query(store):
+    """plan/30：非部分型查询不触发兜底。"""
+    _seed_five(store)
+    gate = RoutingFakeGateCall(judge_return="[]", choices=[])
+    rerank = FakeRerank(default_score=0.9)
+
+    result = await make_manager(
+        store, [1.0, 0.0, 0.0], rerank=rerank, gate_call=gate,
+        selector_enabled=False, partial_fallback=True,
+    ).recall("储能")
+
+    assert result.memory_ids == []
+    assert gate.selector_calls == 0
+
+
+@pytest.mark.asyncio
+async def test_partial_fallback_skips_when_judge_approves(store):
+    """plan/30：判定有放行时不触发兜底。"""
+    _seed_five(store)
+    query = "香港稳定币最低资本是多少，储备比例要求多少？"
+    gate = RoutingFakeGateCall(judge_return="[0]", choices=[])
+    rerank = FakeRerank(default_score=0.9)
+
+    result = await make_manager(
+        store, [1.0, 0.0, 0.0], rerank=rerank, gate_call=gate,
+        selector_enabled=False, partial_fallback=True,
+    ).recall(query)
+
+    assert result.memory_ids == ["m1"]
+    assert gate.selector_calls == 0
+
+
+@pytest.mark.asyncio
+async def test_partial_fallback_does_not_rescue_judge_failure(store):
+    """plan/31：判定超时/异常 + fail-closed → 空返回，兜底不接管。"""
+    _seed_five(store)
+    query = "香港稳定币最低资本是多少，储备比例要求多少？"
+    rerank = FakeRerank(default_score=0.9)
+
+    result = await make_manager(
+        store, [1.0, 0.0, 0.0], rerank=rerank, gate_call=BrokenGateCall(),
+        selector_enabled=False, partial_fallback=True, judge_fail_closed=True,
+    ).recall(query)
+
+    assert result.memory_ids == []
+
+
+@pytest.mark.asyncio
+async def test_partial_fallback_skips_relationship_query(store):
+    """plan/30 修订 2：关系型查询不触发兜底（L2 护栏）。"""
+    _seed_five(store)
+    query = "数字欧元 2027 年试点是不是直接跑在 mBridge 上？参与的 36 家支付服务商要不要另外接 mBridge？"
+    gate = RoutingFakeGateCall(judge_return="[]", choices=[])
+    rerank = FakeRerank(default_score=0.9)
+
+    result = await make_manager(
+        store, [1.0, 0.0, 0.0], rerank=rerank, gate_call=gate,
+        selector_enabled=False, partial_fallback=True,
+    ).recall(query)
+
+    assert result.memory_ids == []
+    assert gate.selector_calls == 0
+
+
+def test_looks_partial_cues():
+    from gpt_researcher.memory.episodic import _looks_partial
+
+    assert _looks_partial("香港稳定币最低资本是多少，储备比例要求多少？")
+    assert _looks_partial("公开资料能查到哪些？")
+    assert not _looks_partial("储能")

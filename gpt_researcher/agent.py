@@ -254,6 +254,8 @@ class GPTResearcher:
                     ),
                     # 选择器（plan/22）：默认关闭（探针未达预注册判据，回退见 plan/22 修订 2）
                     selector_enabled=bool(getattr(self.cfg, "memory_selector_enabled", False)),
+                    partial_fallback=bool(getattr(self.cfg, "memory_partial_fallback", False)),
+                    judge_fail_closed=bool(getattr(self.cfg, "memory_judge_fail_closed", False)),
                     judge_passes=int(getattr(self.cfg, "memory_judge_passes", 1)),
                     multifact_coverage=bool(getattr(self.cfg, "memory_multifact_coverage", False)),
                     combination_check=bool(getattr(self.cfg, "memory_combination_check", False)),

@@ -68,6 +68,7 @@ def make_manager(
     judge=None,
     multifact_coverage=False,
     combination_check=False,
+    judge_fail_closed=False,
 ) -> EpisodicMemoryManager:
     return EpisodicMemoryManager(
         store=store,
@@ -82,6 +83,7 @@ def make_manager(
         gate_cfg=GATE_CFG,
         multifact_coverage=multifact_coverage,
         combination_check=combination_check,
+        judge_fail_closed=judge_fail_closed,
     )
 
 
@@ -169,6 +171,48 @@ async def test_llm_gate_fail_open_on_error_and_bad_json(store):
         return "not json"
 
     result = await make_manager(store, llm_gate=True, judge=bad_json).recall("储能")
+    assert result.memory_ids == ["m1"]
+
+
+@pytest.mark.asyncio
+async def test_llm_gate_fail_closed_on_timeout(store, monkeypatch):
+    """plan/31：判定超时（非解析失败）→ fail-closed 空返回。"""
+    import asyncio
+
+    from gpt_researcher.memory import episodic
+
+    seed(store, make_record("m1", "储能", "新型储能装机规模"))
+
+    async def slow(**kwargs):
+        await asyncio.sleep(0.2)
+        return "[0]"
+
+    monkeypatch.setattr(episodic, "LLM_GATE_TIMEOUT_SECONDS", 0.01)
+    result = await make_manager(
+        store, llm_gate=True, judge=slow, judge_fail_closed=True
+    ).recall("储能")
+    assert result.memory_ids == []
+
+
+@pytest.mark.asyncio
+async def test_llm_gate_fail_closed_on_exception_keeps_parse_fail_open(store):
+    """plan/31：接口异常/超时 → 空返回；解析失败仍 fail-open。"""
+    seed(store, make_record("m1", "储能", "新型储能装机规模"))
+
+    async def boom(**kwargs):
+        raise RuntimeError("llm down")
+
+    result = await make_manager(
+        store, llm_gate=True, judge=boom, judge_fail_closed=True
+    ).recall("储能")
+    assert result.memory_ids == []
+
+    async def bad_json(**kwargs):
+        return "not json"
+
+    result = await make_manager(
+        store, llm_gate=True, judge=bad_json, judge_fail_closed=True
+    ).recall("储能")
     assert result.memory_ids == ["m1"]
 
     async def out_of_range(**kwargs):
