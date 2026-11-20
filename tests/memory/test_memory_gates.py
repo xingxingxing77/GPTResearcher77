@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import pytest
 from qdrant_client import QdrantClient
 
-from gpt_researcher.memory.episodic import EpisodicMemoryManager
+from gpt_researcher.memory.episodic import EpisodicMemoryManager, _looks_prior_reference
 from gpt_researcher.memory.lexical import build_lexical_data
 from gpt_researcher.memory.models import EpisodicMemoryRecord
 from gpt_researcher.memory.qdrant_store import QdrantEpisodicStore
@@ -120,6 +120,28 @@ async def test_year_gate_cross_year_query_passes_if_any_year_matches(store):
 
     result = await make_manager(store, year_gate=True).recall("2024年与2025年销量对比")
     assert result.memory_ids == ["m1"]
+
+
+def test_looks_prior_reference_only_for_explicit_past_reference():
+    assert _looks_prior_reference("上次报告里白银价格是多少")
+    assert _looks_prior_reference("沿用上次的假设，给 2027 年做建议")
+    assert not _looks_prior_reference("2026年诺贝尔物理学奖热门人选")
+
+
+@pytest.mark.asyncio
+async def test_year_gate_bypasses_explicit_prior_reference(store):
+    seed(
+        store,
+        make_record("m1", "2025年诺贝尔物理学奖得主", "2025年诺奖授予宏观量子隧穿研究"),
+        make_record("m2", "2024年机器学习诺奖", "2024年诺奖授予机器学习基础研究"),
+    )
+
+    result = await make_manager(store, year_gate=True).recall(
+        "上次报告里 2026 年诺贝尔物理学奖热门人选是什么"
+    )
+
+    assert ("year_gate", "m1") not in result.dropped
+    assert ("year_gate", "m2") not in result.dropped
 
 
 @pytest.mark.asyncio

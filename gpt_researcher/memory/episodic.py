@@ -428,6 +428,19 @@ async def _async_openai_chat(**kwargs: Any) -> str:
                     last_exc = RuntimeError(f"HTTP {r.status_code}")
                     await asyncio.sleep(1.0)
                     continue
+                if r.status_code == 400 and attempt == 0:
+                    # 输入 + 65536 输出超过模型窗口时 ARK 直接 400；
+                    # 把 user 内容截到 20000 字再试一次，仍失败才走兜底。
+                    trimmed = []
+                    for m in messages:
+                        c = str(m.get("content", ""))
+                        if m.get("role") == "user" and len(c) > 20000:
+                            c = c[:20000] + "\n\n（输入过长，已截断）"
+                        trimmed.append({**m, "content": c})
+                    payload["messages"] = trimmed
+                    last_exc = RuntimeError(f"HTTP 400: {r.text[:200]}")
+                    await asyncio.sleep(0.5)
+                    continue
                 r.raise_for_status()
                 data = r.json()
                 choice = (data.get("choices") or [{}])[0]
@@ -510,6 +523,17 @@ def _year_conflict(query_years: set[int], record: EpisodicMemoryRecord) -> bool:
     if not record_years:
         return False
     return query_years.isdisjoint(record_years)
+
+
+def _looks_prior_reference(query: str) -> bool:
+    """用户明确在问“上次/之前的研究”时，年份门不应把历史记忆当冲突。
+
+    2026-11-20 plan/37：B3“上次报告里白银……给 2027 年做建议”被 year_gate
+    丢掉 2026 年记忆。明确引用过往报告属于有意复用历史事实，不能按
+    “查询年份与记忆年份无交集”直接拒绝。
+    """
+    text = str(query or "")
+    return any(k in text for k in ("上次", "上一份", "之前", "此前", "历史报告", "沿用上次"))
 
 
 async def _llm_answerability_judge(
@@ -1085,7 +1109,8 @@ class EpisodicMemoryManager:
         passing.sort(key=lambda item: (-item[0], item[1], item[2]))
 
         # 7a. 门控级年份一致性（重排之后、交付之前；不影响检索与排序）
-        if self.year_gate:
+        # 用户明确引用“上次/之前的研究”时不按年份冲突拒绝（plan/37）。
+        if self.year_gate and not _looks_prior_reference(query):
             query_years = _extract_years(query)
             if query_years:
                 kept: list[tuple[float, int, str]] = []
