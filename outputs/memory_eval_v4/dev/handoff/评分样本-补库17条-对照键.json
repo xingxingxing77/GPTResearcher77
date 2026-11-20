@@ -1,0 +1,213 @@
+{
+ "S01": {
+  "source": "p3",
+  "source_id": 3,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "已知部分：CBAM 免费配额自 2026 年起按年度比例递减、2034 年完全取消，且目前覆盖水泥、钢铁、铝、化肥、电力和氢",
+   "预期缺失：原产国已支付碳价（含能源间接成本补偿、出口退税）的抵扣系数与逐年扣减细则，以及单个企业的实际净碳成本"
+  ],
+  "answer_chars": 520
+ },
+ "S02": {
+  "source": "p3",
+  "source_id": 4,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "电池法规按欧盟 PEF 方法要求碳足迹声明与回收材料比例，数据颗粒度要追溯到上游材料",
+   "动力电池本身不在 CBAM 清单内，但铝、钢等上游材料的碳成本会向下游传导",
+   "企业因此需要打通从原材料到电芯的全链条碳数据，而两套规则的方法学与核算边界并不一致"
+  ],
+  "answer_chars": 823
+ },
+ "S03": {
+  "source": "p3",
+  "source_id": 7,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "已知部分：利用率通常按实际发电量与理论可发电量之比计算，2024 年全国风电利用率约 95.9%、光伏约 96.8%",
+   "预期缺失：分省口径是否扣除跨省外送与市场化交易让利，以及限电损失电量的分省明细"
+  ],
+  "answer_chars": 195
+ },
+ "S04": {
+  "source": "p3",
+  "source_id": 18,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "Willow，105 个物理量子比特",
+   "随机电路采样基准上宣称 5 分钟完成、经典超算需约 10^25 年"
+  ],
+  "answer_chars": 73
+ },
+ "S05": {
+  "source": "p3",
+  "source_id": 35,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "已知部分：首付款通常只占交易总额的个位数比例，其余为里程碑付款，2024–2025 年多笔交易总额超过 10 亿美元",
+   "预期缺失：里程碑触发条件、销售分成比例与退款条款多未披露，新设公司（NewCo）结构下的实际现金流入难以核验"
+  ],
+  "answer_chars": 404
+ },
+ "S06": {
+  "source": "p3",
+  "source_id": 49,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "2023 年 7 月 10 日欧盟委员会通过充分性决定",
+   "取代 2020 年被 Schrems II 判决推翻的隐私盾（Privacy Shield）"
+  ],
+  "answer_chars": 160
+ },
+ "S07": {
+  "source": "p3",
+  "source_id": 54,
+  "library": "expanded3",
+  "coverage": "direct_single",
+  "block": "单记忆直接",
+  "expected_points": [
+   "1.4 万亿斤（实际 1.413 万亿斤）"
+  ],
+  "answer_chars": 60
+ },
+ "S08": {
+  "source": "p4",
+  "source_id": 3,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "电池法规要求按全生命周期核算并申报碳足迹，2025 年起分阶段生效",
+   "绿电主要压低范围二用电排放因子，对范围一和上游材料的碳足迹作用有限",
+   "CBAM 目前覆盖铝、钢等原材料而非电池成品，碳价成本经上游材料间接传导"
+  ],
+  "answer_chars": 755
+ },
+ "S09": {
+  "source": "p4",
+  "source_id": 22,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "已知部分：中文检索常用 C-MTEB 一类公开基准，BGE、M3E 等模型有公开排名",
+   "已知部分：型号编号、专有名词类查询上 BM25 仍常有优势，语义改写类查询向量检索更好",
+   "预期缺失：缺少工业级中文长文档与垂直行业语料的统一评测，分词和切分策略的影响没有公开对照"
+  ],
+  "answer_chars": 429
+ },
+ "S10": {
+  "source": "p4",
+  "source_id": 24,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "真实世界研究可用去标识化数据，豁免知情同意需伦理委员会批准；注册临床试验须逐一知情同意",
+   "医疗健康属敏感个人信息，需单独同意；数据出境受出境评估与人数门槛约束",
+   "涉及人类遗传资源材料的出境另需科技部门审批"
+  ],
+  "answer_chars": 394
+ },
+ "S11": {
+  "source": "p4",
+  "source_id": 27,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "2022 年、2023 年各核准 10 台，2024 年 11 台，2025 年 4 月核准 10 台",
+   "COP28 宣言目标是 2020 到 2050 年全球核电装机提高到三倍，约 1200 GW 量级",
+   "年均 10 台约合 10 至 12 GW，中国在运在建规模世界第一，是全球增量的主要来源"
+  ],
+  "answer_chars": 371
+ },
+ "S12": {
+  "source": "p4",
+  "source_id": 32,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "GDPR 第 3 条域外适用，需在欧盟设立代表或指定数据保护官，并维护处理活动记录",
+   "中国侧看是否处理重要数据、是否达到人数门槛，触发标准合同备案或安全评估，境外接收方承担相应义务",
+   "两套义务并行，事件通报时限不同，GDPR 为 72 小时"
+  ],
+  "answer_chars": 693
+ },
+ "S13": {
+  "source": "p4",
+  "source_id": 36,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "2024 年粮食产量 1.413 万亿斤，约 7.06 亿吨，首次突破 1.4 万亿斤",
+   "转基因玉米大豆试点由 2022 年个别县、2023 年 5 省 20 县逐步扩大，2024 年继续扩面，2025 年中央一号文件提出有序扩大商业化种植",
+   "推广节奏受品种审定、生产经营许可与标识管理约束"
+  ],
+  "answer_chars": 233
+ },
+ "S14": {
+  "source": "p4",
+  "source_id": 39,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "高精地图、道路环境信息属重要数据，按汽车数据安全管理规定原则上境内存储，出境须通过安全评估",
+   "导航电子地图制作需甲级测绘资质，地理信息数据不得擅自对外提供",
+   "车外人脸、车牌等个人信息需去标识化或匿名化处理"
+  ],
+  "answer_chars": 466
+ },
+ "S15": {
+  "source": "blind",
+  "source_id": 20,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "约 7376 万千瓦/1.68 亿千瓦时",
+   "锂离子电池占比约九成六"
+  ],
+  "answer_chars": 119
+ },
+ "S16": {
+  "source": "blind",
+  "source_id": 21,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "ML-KEM（FIPS 203）、ML-DSA（FIPS 204）、SLH-DSA（FIPS 205）",
+   "迁移难点包括：公钥已公开存在先收集后破解风险、新签名和公钥体积大、链上治理和钱包硬件兼容"
+  ],
+  "answer_chars": 603
+ },
+ "S17": {
+  "source": "blind",
+  "source_id": 28,
+  "library": "expanded3",
+  "coverage": "partial",
+  "block": "部分可答",
+  "expected_points": [
+   "已知部分：试点省份范围、审定品种名录和部分地方推广计划是公开的",
+   "预期缺失部分：全国实际种植面积、产量和粮源流向没有统一公开数据"
+  ],
+  "answer_chars": 334
+ }
+}
