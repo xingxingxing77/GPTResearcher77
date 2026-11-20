@@ -1,0 +1,26 @@
+{
+ "pair": 2,
+ "role": "B",
+ "arm": "on",
+ "query": "上次报告里全球咖啡的库存、价格和主产区天气数据是什么？基于这些数字，给一家连锁咖啡店做 2027 年一季度采购与定价建议。",
+ "collection": "gptr_lm_value_pair2",
+ "memory_enabled": "true",
+ "research_seconds": 649.7,
+ "total_seconds": 1256.6,
+ "report_chars": 7936,
+ "memory_docs_in_context": 1,
+ "context_memory_entries": 1,
+ "recall_calls": [
+  {
+   "query": "上次报告里全球咖啡的库存、价格和主产区天气数据是什么？基于这些数字，给一家连锁咖啡店做 2027 年一季度采购与定价建议。",
+   "seconds": 9.7,
+   "delivered": 1,
+   "memory_ids": [
+    "0a3c7328"
+   ]
+  }
+ ],
+ "report_path": "E:\\GPT Researcher\\outputs\\memory_eval_v4\\lm_value_2026-11-20\\pair2_B_on_report.md",
+ "ok": true,
+ "elapsed_seconds": 1256.7
+}

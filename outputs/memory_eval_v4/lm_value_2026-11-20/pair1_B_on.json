@@ -1,0 +1,26 @@
+{
+ "pair": 1,
+ "role": "B",
+ "arm": "on",
+ "query": "上次报告里日本央行的政策利率、通胀假设和时间表分别是什么？基于这些数字，判断 2026 年四季度日元兑美元的可能区间，并给一家中国出口企业 3 个月和 6 个月的对冲比例建议。",
+ "collection": "gptr_lm_value_pair1",
+ "memory_enabled": "true",
+ "research_seconds": 553.2,
+ "total_seconds": 945.0,
+ "report_chars": 9921,
+ "memory_docs_in_context": 1,
+ "context_memory_entries": 1,
+ "recall_calls": [
+  {
+   "query": "上次报告里日本央行的政策利率、通胀假设和时间表分别是什么？基于这些数字，判断 2026 年四季度日元兑美元的可能区间，并给一家中国出口企业 3 个月和 6 个月的对冲比例建议。",
+   "seconds": 24.3,
+   "delivered": 1,
+   "memory_ids": [
+    "c31299ed"
+   ]
+  }
+ ],
+ "report_path": "E:\\GPT Researcher\\outputs\\memory_eval_v4\\lm_value_2026-11-20\\pair1_B_on_report.md",
+ "ok": true,
+ "elapsed_seconds": 945.0
+}

@@ -1,0 +1,63 @@
+{
+ "R01": {
+  "pair": 1,
+  "arm": "on",
+  "supports": 1,
+  "recall": [
+   {
+    "query": "上次报告里日本央行的政策利率、通胀假设和时间表分别是什么？基于这些数字，判断 2026 年四季度日元兑美元的可能区间，并给一家中国出口企业 3 个月和 6 个月的对冲比例建议。",
+    "seconds": 24.3,
+    "delivered": 1,
+    "memory_ids": [
+     "c31299ed"
+    ]
+   }
+  ]
+ },
+ "R02": {
+  "pair": 1,
+  "arm": "off",
+  "supports": 0,
+  "recall": []
+ },
+ "R03": {
+  "pair": 2,
+  "arm": "on",
+  "supports": 1,
+  "recall": [
+   {
+    "query": "上次报告里全球咖啡的库存、价格和主产区天气数据是什么？基于这些数字，给一家连锁咖啡店做 2027 年一季度采购与定价建议。",
+    "seconds": 9.7,
+    "delivered": 1,
+    "memory_ids": [
+     "0a3c7328"
+    ]
+   }
+  ]
+ },
+ "R04": {
+  "pair": 2,
+  "arm": "off",
+  "supports": 0,
+  "recall": []
+ },
+ "R05": {
+  "pair": 3,
+  "arm": "on",
+  "supports": 0,
+  "recall": [
+   {
+    "query": "上次报告里白银价格、供需和光伏装机数据是什么？基于这些数字，给一家光伏组件厂做 2027 年白银采购与套期保值建议。",
+    "seconds": 4.4,
+    "delivered": 0,
+    "memory_ids": []
+   }
+  ]
+ },
+ "R06": {
+  "pair": 3,
+  "arm": "off",
+  "supports": 0,
+  "recall": []
+ }
+}
