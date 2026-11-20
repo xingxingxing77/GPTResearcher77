@@ -59,8 +59,12 @@ __all__ = [
 logger = logging.getLogger("research")
 
 SUMMARY_MAX_CHARS = 500
-_SUMMARY_INPUT_MAX_CHARS = 6000
-_SUMMARY_MAX_TOKENS = 1000
+# 2026-11-20 报告 62：摘要调用原先卡 6000 字输入、1000 tokens、60 秒，思考型
+# glm-5.3-flash 把预算耗在推理上直接超时，全部落到抽取式兜底。按用户指令放开限制：
+# 输入不再按 6k 字截断（留 100k 防超长上下文），输出预算按模型上限 8192，超时只留
+# 15 分钟防挂死。摘要正文仍保持 300-500 字的记忆格式（SUMMARY_MAX_CHARS）。
+_SUMMARY_INPUT_MAX_CHARS = 100000
+_SUMMARY_MAX_TOKENS = 8192
 
 RECALL_TOP_K = 5
 RECALL_MIN_SIMILARITY = 0.45
@@ -77,7 +81,9 @@ FUSION_MAX = 20
 
 _MEMORY_WARNING = "（既往研究摘要，可能过时；涉及时效性结论请重新检索验证）"
 
-SUMMARY_TIMEOUT_SECONDS = 60
+# 思考模型单条摘要实测 28-178 秒，咖啡类长报告更久；60 秒会直接触发兜底。
+# 只保留 15 分钟防挂死，不再用 60 秒限制思考。
+SUMMARY_TIMEOUT_SECONDS = 900
 EMBEDDING_TIMEOUT_SECONDS = 15
 QDRANT_SNAPSHOT_TIMEOUT_SECONDS = 10
 RERANK_TIMEOUT_SECONDS = 20
@@ -352,7 +358,15 @@ async def summarize_run(
 ) -> str:
     """生成 300-500 字情景摘要；LLM 失败或空响应时退回抽取式摘要。"""
     messages = _build_summary_messages(snapshot)
-    call = llm_call or _default_llm_call
+    # 2026-11-20：OpenAI 兼容端点改用异步 httpx。同步客户端（create_chat_completion
+    # 内部的 provider）在长输入上会阻塞事件循环，asyncio.wait_for 的 900 秒也掐不断；
+    # 实测咖啡报告用异步客户端 + glm-5 的 65536 预算 61.3 秒返回 550 字真摘要。
+    if llm_call is not None:
+        call = llm_call
+    elif str(getattr(cfg, "fast_llm_provider", "")) == "openai":
+        call = _async_openai_chat
+    else:
+        call = _default_llm_call
     try:
         response = await asyncio.wait_for(
             call(
@@ -379,6 +393,55 @@ async def _default_llm_call(**kwargs: Any) -> str:
     from ..utils.llm import create_chat_completion
 
     return await create_chat_completion(**kwargs)
+
+
+async def _async_openai_chat(**kwargs: Any) -> str:
+    """OpenAI 兼容端点的异步摘要调用；失败向上抛，由 summarize_run 走兜底。"""
+    import os
+
+    import httpx
+
+    base = (os.environ.get("OPENAI_BASE_URL") or "").rstrip("/")
+    key = os.environ.get("OPENAI_API_KEY") or os.environ.get("ARK_API_KEY")
+    if not base or not key:
+        return await _default_llm_call(**kwargs)
+    messages = kwargs.get("messages") or []
+    model = kwargs.get("model")
+    temperature = kwargs.get("temperature", 0.2)
+    max_tokens = int(kwargs.get("max_tokens") or _SUMMARY_MAX_TOKENS)
+    # 思考型 GLM 的思考与正文共享输出额度；按项目既有口径抬到 65536。
+    if str(model or "").lower().startswith(("glm-5", "glm5")):
+        max_tokens = max(max_tokens, 65536)
+    payload = {"model": model, "messages": messages,
+               "temperature": temperature, "max_tokens": max_tokens}
+    last_exc: Exception | None = None
+    timeout = httpx.Timeout(SUMMARY_TIMEOUT_SECONDS, connect=30.0)
+    async with httpx.AsyncClient(timeout=timeout, trust_env=False) as client:
+        for attempt in range(2):
+            try:
+                r = await client.post(
+                    f"{base}/chat/completions",
+                    headers={"Authorization": f"Bearer {key}"},
+                    json=payload,
+                )
+                if r.status_code in (429, 500, 502, 503, 504) and attempt == 0:
+                    last_exc = RuntimeError(f"HTTP {r.status_code}")
+                    await asyncio.sleep(1.0)
+                    continue
+                r.raise_for_status()
+                data = r.json()
+                choice = (data.get("choices") or [{}])[0]
+                text = (choice.get("message") or {}).get("content") or ""
+                if text.strip():
+                    return text
+                raise RuntimeError(
+                    f"摘要正文为空（finish={choice.get('finish_reason')}）"
+                )
+            except Exception as exc:
+                last_exc = exc
+                if attempt == 0:
+                    await asyncio.sleep(1.0)
+    raise last_exc or RuntimeError("摘要调用失败")
 
 
 def _build_summary_messages(snapshot: RunSnapshot) -> list[dict[str, str]]:
