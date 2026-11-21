@@ -1,0 +1,890 @@
+{
+ "results": {
+  "Z003": {
+   "id": "Z003",
+   "label": "direct_single",
+   "q": "国家统计局公布的2025年全国粮食总产量是多少万吨？其中玉米、稻谷、小麦这三大作物分别打了多少万吨？",
+   "query_years": [
+    2025
+   ],
+   "delivered": [
+    "e087692c"
+   ],
+   "delivered_n": 1,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "05f4a6a90371424f824027c57fa3c069"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "34d5ff5e14d84416a911fb094143a182"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 2,
+    "llm_gate": 9,
+    "below_threshold": 28,
+    "dense_top10": 12,
+    "below_rerank_threshold": 1,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 23.9,
+   "error": "",
+   "events": [
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z005": {
+   "id": "Z005",
+   "label": "direct_single",
+   "q": "2026年转基因玉米、大豆品种的初审公示是哪天发布的？公示期有多少天？公示期内想提异议有什么门槛要求？",
+   "query_years": [
+    2026
+   ],
+   "delivered": [
+    "ef972889"
+   ],
+   "delivered_n": 1,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "52b822dced2e40e3929040dc6db94032"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "8153cabdd1a74798952d07a39e0b0a3d"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "968cd37c728f4422bbda3d5c900939c8"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 3,
+    "llm_gate": 9,
+    "below_threshold": 21,
+    "dense_top10": 19,
+    "below_rerank_threshold": 3,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 22.5,
+   "error": "",
+   "events": [
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z007": {
+   "id": "Z007",
+   "label": "direct_single",
+   "q": "2025年全球锂电池包的平均价格降到了什么水平？其中储能电池包和纯电动车电池包分别是多少钱每千瓦时？",
+   "query_years": [
+    2025
+   ],
+   "delivered": [
+    "bab2bc7e"
+   ],
+   "delivered_n": 1,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "34d5ff5e14d84416a911fb094143a182"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 1,
+    "llm_gate": 10,
+    "below_threshold": 16,
+    "dense_top10": 24,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 21.4,
+   "error": "",
+   "events": [
+    "memory.recall.dense_truncated",
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z008": {
+   "id": "Z008",
+   "label": "direct_single",
+   "q": "2025年全球电动汽车的电池部署总量达到了多少TWh？从区域分布看，中国、欧盟和美国各占多大份额？",
+   "query_years": [
+    2025
+   ],
+   "delivered": [
+    "38520df5"
+   ],
+   "delivered_n": 1,
+   "year_gate_drops": [],
+   "drop_reasons": {
+    "llm_gate": 11,
+    "keyword_top10": 228,
+    "llm_gate_unjudged": 1,
+    "dense_top10": 40
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 23.0,
+   "error": "",
+   "events": [
+    "memory.recall.dense_truncated",
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z009": {
+   "id": "Z009",
+   "label": "direct_single",
+   "q": "2026年1月国内电池级碳酸锂的价格走势如何？月初到月末涨了多少钱、涨幅百分之几？",
+   "query_years": [
+    2026
+   ],
+   "delivered": [
+    "7c032a91"
+   ],
+   "delivered_n": 1,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "34d5ff5e14d84416a911fb094143a182"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "5389449b1398438396f986869ce3c63e"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "3ea66310eb714ee38dcbd0d3b3fed4db"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 3,
+    "llm_gate": 9,
+    "below_threshold": 8,
+    "dense_top10": 32,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 22.5,
+   "error": "",
+   "events": [
+    "memory.recall.dense_truncated",
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z010": {
+   "id": "Z010",
+   "label": "direct_single",
+   "q": "2025年全球电动车单一车型销量榜的第二名是哪款车？它在所有中国品牌车型里是不是排得最靠前的一款？",
+   "query_years": [
+    2025
+   ],
+   "delivered": [
+    "4681f446"
+   ],
+   "delivered_n": 1,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "75dcf4bd242d4c549090d94fdd81d1f3"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 1,
+    "llm_gate": 10,
+    "below_threshold": 21,
+    "dense_top10": 19,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 34.1,
+   "error": "",
+   "events": [
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z016": {
+   "id": "Z016",
+   "label": "direct_single",
+   "q": "NASA的火星采样返回计划在2025年初做了什么重要调整？同时推进的两种着陆架构分别是什么路子？",
+   "query_years": [
+    2025
+   ],
+   "delivered": [
+    "3a5cf667"
+   ],
+   "delivered_n": 1,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "e7dfc0140969496f9a31b294dbcfc1ad"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "13675469bcb040fd95657d7d6fcf053f"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "320ab1fec32b4545b0869593d982fbf6"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "1a65ceb3d0da40baa383e3c4c3c5f240"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "2b4afdd672d84dceb28a82fcedf86bf8"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "35d3093e6d9d433585841ec1757e9282"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "3c6a594e19e2429d8b5b00a19f9cad89"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "b69736096b3a4972ac2df6b2500d5c43"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "1dc5a56f42bc462eaa1b430a9b94adb8"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 9,
+    "llm_gate": 4,
+    "below_threshold": 34,
+    "dense_top10": 6,
+    "keyword_top10": 227
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 20.8,
+   "error": "",
+   "events": [
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z021": {
+   "id": "Z021",
+   "label": "direct_single",
+   "q": "2026年FDA批准的胰腺癌新药Rasonque是什么类型的药物？它的关键临床试验里，患者的中位总生存期达到了多少？",
+   "query_years": [
+    2026
+   ],
+   "delivered": [
+    "db66650d"
+   ],
+   "delivered_n": 1,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "7c3bfe1a07a44729bfc7f2c28ae02c7e"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "37a94c08626a4b89b2ee49886bda1123"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "cf6614d8254f4ee7bf0ebe415d4cf5f7"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "89eac21157f14ee18c9ebced89286533"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 4,
+    "llm_gate": 6,
+    "below_threshold": 40,
+    "below_rerank_threshold": 2,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 24.1,
+   "error": "",
+   "events": [
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z024": {
+   "id": "Z024",
+   "label": "direct_single",
+   "q": "2025年7月FDA对Sarepta的Elevidys接连采取了哪些监管动作？这一系列动作的起因是什么？",
+   "query_years": [
+    2025
+   ],
+   "delivered": [
+    "89eac211"
+   ],
+   "delivered_n": 1,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "db66650d256c455daca7be66858157d2"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "efb49390c1e14fe1aaad4a7bcad4d2cc"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "5553873c4732468bbdccc6b422ddebbe"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 3,
+    "llm_gate": 4,
+    "below_threshold": 44,
+    "below_rerank_threshold": 4,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 26.6,
+   "error": "",
+   "events": [
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z082": {
+   "id": "Z082",
+   "label": "direct_double",
+   "q": "2005年诺贝尔物理学奖里，凭'基于激光的精密光谱学'分享一半奖金的两位科学家，成果中具体包含了哪项技术？同一时期——1980年代初，贝尔实验室的Jackel团队做实验时用的是什么样的约瑟夫森结？",
+   "query_years": [
+    1980,
+    2005
+   ],
+   "delivered": [
+    "8a3a058a",
+    "b411b895"
+   ],
+   "delivered_n": 2,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "5a9442e76ef94fc4b106e8b8c3dc0d62"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "e9e148daa95540daa2e3a3ecfba19255"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "20854a68a2c94c22b09d8108d6d79556"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "20c4de88f7d84a308444e3ea7ea9ec06"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "942126040d064675bfca417e2a7cf3d9"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "cd57265ce7454d918f8357df52681572"
+    }
+   ],
+   "drop_reasons": {
+    "below_threshold": 41,
+    "keyword_top10": 228,
+    "year_gate": 6,
+    "below_rerank_threshold": 4
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 26.1,
+   "error": "",
+   "events": [
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z085": {
+   "id": "Z085",
+   "label": "direct_double",
+   "q": "辉大基因入选2025年ASGCT年会展示时，一共带了几项基因治疗领域的突破性进展？同年FDA批准的那款皮下注射PD-1抑制剂，具体是哪一天获批的？",
+   "query_years": [
+    2025
+   ],
+   "delivered": [
+    "8f6ceba5",
+    "7c3bfe1a"
+   ],
+   "delivered_n": 2,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "72a019331ce1464b9f811983f8547455"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "db66650d256c455daca7be66858157d2"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "8873051136ae4437844d20a28d47069a"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 3,
+    "llm_gate": 6,
+    "below_threshold": 27,
+    "dense_top10": 13,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 37.3,
+   "error": "",
+   "events": [
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z087": {
+   "id": "Z087",
+   "label": "direct_double",
+   "q": "欧盟《通用人工智能行为准则》的版权章，对签署方处理版权投诉有什么要求、设了具体天数吗？另外2025年12月欧盟委员会依据《数字服务法》对X开出的罚单金额是多少？",
+   "query_years": [
+    2025
+   ],
+   "delivered": [
+    "44baa910",
+    "75a29b1e"
+   ],
+   "delivered_n": 2,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "5553873c4732468bbdccc6b422ddebbe"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "73419208ae334204a5967f02b9abc0ba"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "2737a84505fb487a9089a70603b81ae9"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "2a8da39f77514e268cf34634e6172046"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 4,
+    "llm_gate": 8,
+    "below_threshold": 1,
+    "dense_top10": 39,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 25.4,
+   "error": "",
+   "events": [
+    "memory.recall.dense_truncated",
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z088": {
+   "id": "Z088",
+   "label": "direct_double",
+   "q": "把中欧碳市场2025年的价格放一起看：欧盟碳市场二级市场的配额全年均价是多少欧元一吨？中国全国碳市场全年的交易均价又是多少钱一吨？",
+   "query_years": [
+    2025
+   ],
+   "delivered": [
+    "06f6414b",
+    "dac84035"
+   ],
+   "delivered_n": 2,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "43677f56031a4234946fb2fc2b6a4738"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "5634caa72b5a407db8acf79f04dd6873"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "e9e7eef64f94466fbad6a5dc40bd41e9"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "1f3d0838d0a54144a97f1b79f9d3eef4"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "9cdf833729dc420fbeed47c4f8a053e5"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 5,
+    "llm_gate": 6,
+    "below_threshold": 5,
+    "dense_top10": 35,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 24.6,
+   "error": "",
+   "events": [
+    "memory.recall.dense_truncated",
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z089": {
+   "id": "Z089",
+   "label": "direct_double",
+   "q": "关于全国碳市场扩容的经济学，研究认为'越早扩容'对宏观经济意味着什么？欧盟把CBAM扩展到钢铝下游产品的立法提案，预计到2030年每年能新增多少征收收入？",
+   "query_years": [
+    2030
+   ],
+   "delivered": [
+    "11893559"
+   ],
+   "delivered_n": 1,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "43677f56031a4234946fb2fc2b6a4738"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "043052bc7a834ebe8ff480ce4e80e986"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "06f6414bdcd04ac5b5921399f20ce806"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "197e9a9ee4d843fa9c3e62180bbba818"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "bfdf437837654fce81aba4e10b511585"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "5634caa72b5a407db8acf79f04dd6873"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "720d9095f47347af964942108af66430"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "331d88a0a61f4ae8933c0fbaec8898af"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 8,
+    "llm_gate": 5,
+    "below_threshold": 4,
+    "dense_top10": 36,
+    "below_rerank_threshold": 1,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 40.6,
+   "error": "",
+   "events": [
+    "memory.recall.dense_truncated",
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z090": {
+   "id": "Z090",
+   "label": "direct_double",
+   "q": "宁德时代2025年全年卖出多少GWh锂电池、全球动力电池市占率是多少？同一行业的韩国厂商却离不开政策——LG新能源2024年剔除美国生产税收抵免后，息税前利润是什么状况？",
+   "query_years": [
+    2024,
+    2025
+   ],
+   "delivered": [
+    "21664194",
+    "fabb738b"
+   ],
+   "delivered_n": 2,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "1bd69d27841c4f36bbbf7dca5b460ca4"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 1,
+    "llm_gate": 10,
+    "below_threshold": 3,
+    "llm_gate_unjudged": 1,
+    "dense_top10": 37,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 33.5,
+   "error": "",
+   "events": [
+    "memory.recall.dense_truncated",
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z091": {
+   "id": "Z091",
+   "label": "direct_double",
+   "q": "2025年全球新能源车企销量前十名合计占了多大市场份额（CR10）？为承接用电和充电需求，国家电网2025年的固定资产投资预计超过多少亿元？",
+   "query_years": [
+    2025
+   ],
+   "delivered": [
+    "547ed8f8",
+    "cd363480"
+   ],
+   "delivered_n": 2,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "8e7f061534c94a1789fd6f5be6bd871c"
+    }
+   ],
+   "drop_reasons": {
+    "year_gate": 1,
+    "llm_gate": 10,
+    "llm_gate_unjudged": 2,
+    "dense_top10": 40,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 37.3,
+   "error": "",
+   "events": [
+    "memory.recall.dense_truncated",
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z092": {
+   "id": "Z092",
+   "label": "direct_double",
+   "q": "2025年美国AI芯片出口管制收紧后，东南亚国家为什么面临更严格的审查？制造端方面，台积电2nm晶圆的报价比3nm（约1.8万至2万美元一片）要高出多少？",
+   "query_years": [
+    2025
+   ],
+   "delivered": [
+    "d9c4c4e1",
+    "901cc836"
+   ],
+   "delivered_n": 2,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "9c37d50639ef4354a49357a14e81fbb1"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "d936af724a43469892035b54394c9134"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "056ab5eb0b2f4da18ed63b3bb93b327a"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "e977fdf24dd54cc18df9a9aab08ca8af"
+    }
+   ],
+   "drop_reasons": {
+    "llm_gate": 6,
+    "keyword_top10": 228,
+    "dense_top10": 40,
+    "year_gate": 4
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 26.8,
+   "error": "",
+   "events": [
+    "memory.recall.dense_truncated",
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z002": {
+   "id": "Z002",
+   "label": "direct_single",
+   "q": "英特尔自己也在做代工生意，为什么各家机构的晶圆代工份额排行榜上都看不到它？它2025年第二季度的代工业务收入情况怎么样？",
+   "query_years": [
+    2025
+   ],
+   "delivered": [
+    "458e6735"
+   ],
+   "delivered_n": 1,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "d936af724a43469892035b54394c9134"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "056ab5eb0b2f4da18ed63b3bb93b327a"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "9c37d50639ef4354a49357a14e81fbb1"
+    }
+   ],
+   "drop_reasons": {
+    "dense_top10": 15,
+    "below_threshold": 25,
+    "year_gate": 3,
+    "below_rerank_threshold": 2,
+    "llm_gate": 7,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 28.9,
+   "error": "",
+   "events": [
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  },
+  "Z081": {
+   "id": "Z081",
+   "label": "direct_double",
+   "q": "2025年诺贝尔物理学奖的三位得主是谁？他们当年靠什么手段观测到宏观量子隧穿，约瑟夫森结又为何被当作'人造原子'来构建量子位元？",
+   "query_years": [
+    2025
+   ],
+   "delivered": [],
+   "delivered_n": 0,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "8a3a058a0c0d454fbdf98ac981ae19dd"
+    }
+   ],
+   "drop_reasons": {
+    "below_threshold": 41,
+    "below_rerank_threshold": 1,
+    "keyword_top10": 228,
+    "year_gate": 1
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 104.2,
+   "error": "",
+   "events": [
+    "memory.error",
+    "memory.judge_fail_closed",
+    "memory.recall"
+   ]
+  },
+  "Z084": {
+   "id": "Z084",
+   "label": "direct_double",
+   "q": "IonQ与阿斯利康、AWS、英伟达联合宣布的量子加速计算化学工作流，模拟的是小分子药物合成中的哪一步关键反应？另一头，FDA在2026年1月批准的首个Menkes病治疗药物，让出生4周内开始治疗的患儿死亡风险降低了多少？",
+   "query_years": [
+    2026
+   ],
+   "delivered": [
+    "88730511"
+   ],
+   "delivered_n": 1,
+   "year_gate_drops": [
+    {
+     "reason": "year_gate",
+     "memory_id": "c8fcfd3c95494a5a83ffcf7739e321ca"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "89eac21157f14ee18c9ebced89286533"
+    },
+    {
+     "reason": "year_gate",
+     "memory_id": "7c3bfe1a07a44729bfc7f2c28ae02c7e"
+    }
+   ],
+   "drop_reasons": {
+    "dense_top10": 33,
+    "below_threshold": 7,
+    "year_gate": 3,
+    "below_rerank_threshold": 5,
+    "llm_gate": 5,
+    "keyword_top10": 228
+   },
+   "delivered_year_conflicts": [],
+   "gate_missed": false,
+   "seconds": 56.8,
+   "error": "",
+   "events": [
+    "memory.recall.dense_truncated",
+    "memory.multifact_coverage",
+    "memory.recall"
+   ]
+  }
+ },
+ "summary": {
+  "collection": "gptr_memory_eval_v4_expanded2",
+  "n_planned": 20,
+  "n_ran": 20,
+  "n_error": 0,
+  "aborted": null,
+  "delivered_total": 26,
+  "queries_delivered_0": 1,
+  "queries_with_year_gate_drop": 19,
+  "year_gate_drops_total": 65,
+  "gate_missed_queries": [],
+  "drop_reason_counts": {
+   "dense_top10": 440,
+   "below_threshold": 366,
+   "year_gate": 65,
+   "llm_gate_unjudged": 4,
+   "below_rerank_threshold": 23,
+   "llm_gate": 135,
+   "keyword_top10": 4559
+  },
+  "seconds": {
+   "total": 660.4,
+   "median": 26.35,
+   "max": 104.2
+  },
+  "exception_phrase_leak": []
+ }
+}
