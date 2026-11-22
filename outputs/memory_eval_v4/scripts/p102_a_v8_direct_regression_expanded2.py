@@ -105,6 +105,38 @@ async def main():
         OUT.write_text(json.dumps({"results": done}, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"[{i}/{len(ITEMS)}] {q['id']} {q['label']} delivered={len(delivered)} "
               f"hit={done[q['id']]['evidence_hit']} yg={year_gate_drops}", flush=True)
+    # plan/39 Part C：memory.error 行自动补跑一次（重排器瞬时故障不污染读数）
+    err_ids = [rid for rid, r in done.items() if "memory.error" in r.get("events", [])]
+    if err_ids:
+        print(f"auto-retry memory.error rows: {err_ids}", flush=True)
+        for rid in err_ids:
+            q = next(x for x in ITEMS if x["id"] == rid)
+            events.clear()
+            try:
+                rec = await manager.recall(q["q"])
+                delivered = [d[:8] for d in (rec.memory_ids or [])]
+                year_gate_drops = sum(1 for r2, _m in (rec.dropped or []) if r2 == "year_gate")
+                err = ""
+            except Exception as exc:
+                delivered = []
+                year_gate_drops = 0
+                err = f"{type(exc).__name__}: {str(exc)[:200]}"
+            evidence = [e[:8] for e in (q.get("evidence") or [])]
+            done[rid] = {
+                "id": rid, "label": q["label"], "q": q["q"],
+                "evidence": evidence, "delivered": delivered,
+                "empty": not delivered,
+                "year_gate_drops": year_gate_drops,
+                "evidence_hit": bool(set(evidence) & set(delivered)),
+                "double_complete": (set(evidence) <= set(delivered)) if q["label"] == "direct_double" else None,
+                "error": err,
+                "auto_retry": True,
+                "first_attempt_events": done[rid]["events"],
+                "events": [e.get("event") for e in events],
+            }
+            OUT.write_text(json.dumps({"results": done}, ensure_ascii=False, indent=1), encoding="utf-8")
+            print(f"retry {rid} delivered={len(delivered)} hit={done[rid]['evidence_hit']} err={err}", flush=True)
+
     rows = list(done.values())
     summary = {"collection": COLL, "n_total": len(ITEMS), "n_ran": len(rows), "aborted": aborted}
     for label in ("direct_single", "direct_double"):

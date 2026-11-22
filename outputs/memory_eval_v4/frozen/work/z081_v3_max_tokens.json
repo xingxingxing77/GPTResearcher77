@@ -1,0 +1,52 @@
+{
+ "variant": "V3_max_tokens_16384",
+ "runs": [
+  {
+   "attempt": 1,
+   "status": 200,
+   "seconds": 209.2,
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 38,
+    "output_tokens": 13223,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1920
+   },
+   "thinking_chars": 48848,
+   "text": "[2,4]",
+   "json_parse_ok": true
+  },
+  {
+   "attempt": 2,
+   "status": 200,
+   "seconds": 114.1,
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 38,
+    "output_tokens": 7217,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1920
+   },
+   "thinking_chars": 27606,
+   "text": "[2, 4]",
+   "json_parse_ok": true
+  },
+  {
+   "attempt": 3,
+   "status": 200,
+   "seconds": 63.4,
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 38,
+    "output_tokens": 3985,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1920
+   },
+   "thinking_chars": 15684,
+   "text": "[2,4]",
+   "json_parse_ok": true
+  }
+ ],
+ "parse_ok": "3/3",
+ "under60s": "0/3"
+}
