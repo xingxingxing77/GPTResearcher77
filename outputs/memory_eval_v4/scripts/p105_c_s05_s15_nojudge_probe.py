@@ -37,7 +37,7 @@ PROBE = [
 ]
 
 for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
-    m = re.match(r"^(ARK_[A-Z_]+)=(.*)$", line.strip())
+    m = re.match(r"^(ARK_[A-Z_]+|MEMORY_QDRANT_URL|QDRANT_API_KEY)=(.*)$", line.strip())
     if m:
         os.environ.setdefault(m.group(1), m.group(2).strip())
 
@@ -55,7 +55,7 @@ class OllamaEmbeddings:
 
 async def main():
     manager = EpisodicMemoryManager(
-        store=QdrantEpisodicStore(collection_name=COLL, url="http://127.0.0.1:6333", vector_size=1024),
+        store=QdrantEpisodicStore(collection_name=COLL, url=os.environ.get("MEMORY_QDRANT_URL", "http://127.0.0.1:6333"), vector_size=1024),
         embeddings=OllamaEmbeddings(), scope="mem-v3", embedding_model="ollama:bge-m3",
         rerank=RerankClient(base_url="http://127.0.0.1:8081"), rerank_min_score=2.8,
         year_gate=True, llm_gate=False, llm_gate_call=gate_call, gate_cfg=GATE_CFG,

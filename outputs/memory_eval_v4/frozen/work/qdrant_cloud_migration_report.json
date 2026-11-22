@@ -1,0 +1,132 @@
+{
+ "cloud": "https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io",
+ "collections": [
+  {
+   "name": "gptr-smoke-v1",
+   "local_points": 3,
+   "cloud_points": 3,
+   "count_ok": true,
+   "verify_mode": "sample3",
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "name": "gptr-test-replay-drill",
+   "local_points": 0,
+   "cloud_points": 0,
+   "count_ok": true,
+   "verify_mode": "sample3",
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "name": "gptr_lm_value_pair1",
+   "local_points": 2,
+   "cloud_points": 2,
+   "count_ok": true,
+   "verify_mode": "sample3",
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "name": "gptr_lm_value_pair2",
+   "local_points": 2,
+   "cloud_points": 2,
+   "count_ok": true,
+   "verify_mode": "sample3",
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "name": "gptr_lm_value_pair3",
+   "local_points": 2,
+   "cloud_points": 2,
+   "count_ok": true,
+   "verify_mode": "sample3",
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "name": "gptr_memory_eval_v4",
+   "local_points": 50,
+   "cloud_points": 50,
+   "count_ok": true,
+   "verify_mode": "sample3",
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "name": "gptr_memory_eval_v4_crossmem",
+   "local_points": 50,
+   "cloud_points": 50,
+   "count_ok": true,
+   "verify_mode": "sample3",
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "name": "gptr_memory_eval_v4_datagap",
+   "local_points": 50,
+   "cloud_points": 50,
+   "count_ok": true,
+   "verify_mode": "sample3",
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "name": "gptr_memory_eval_v4_enriched",
+   "local_points": 50,
+   "cloud_points": 50,
+   "count_ok": true,
+   "verify_mode": "sample3",
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "name": "gptr_memory_eval_v4_expanded",
+   "local_points": 55,
+   "cloud_points": 55,
+   "count_ok": true,
+   "verify_mode": "sample3",
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "name": "gptr_memory_eval_v4_expanded2",
+   "local_points": 243,
+   "cloud_points": 243,
+   "count_ok": true,
+   "verify_mode": "full",
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "name": "gptr_memory_eval_v4_expanded3",
+   "local_points": 255,
+   "cloud_points": 255,
+   "count_ok": true,
+   "verify_mode": "full",
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "name": "gptr_prod_shadow_20261119",
+   "local_points": 6,
+   "cloud_points": 6,
+   "count_ok": true,
+   "verify_mode": "sample3",
+   "mismatches": [],
+   "ok": true
+  },
+  {
+   "name": "gptr_write_ab_fixed_20261120",
+   "local_points": 2,
+   "cloud_points": 2,
+   "count_ok": true,
+   "verify_mode": "sample3",
+   "mismatches": [],
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

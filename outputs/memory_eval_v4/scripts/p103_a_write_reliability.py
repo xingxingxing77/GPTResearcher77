@@ -120,7 +120,7 @@ epi._fallback_summary = rec_fallback
 
 def qcount():
     with httpx.Client(trust_env=False, timeout=10) as c:
-        r = c.get(f"http://127.0.0.1:6333/collections/{COLL}")
+        r = c.get(f"{os.environ.get('MEMORY_QDRANT_URL','http://127.0.0.1:6333')}/collections/{COLL}")
         if r.status_code == 404:
             return 0
         return r.json()["result"]["points_count"]
@@ -128,9 +128,9 @@ def qcount():
 
 def ensure_collection():
     with httpx.Client(trust_env=False, timeout=10) as c:
-        r = c.get(f"http://127.0.0.1:6333/collections/{COLL}")
+        r = c.get(f"{os.environ.get('MEMORY_QDRANT_URL','http://127.0.0.1:6333')}/collections/{COLL}")
         if r.status_code == 404:
-            r = c.put(f"http://127.0.0.1:6333/collections/{COLL}",
+            r = c.put(f"{os.environ.get('MEMORY_QDRANT_URL','http://127.0.0.1:6333')}/collections/{COLL}",
                       json={"vectors": {"size": 1024, "distance": "Cosine"}})
             r.raise_for_status()
         else:
@@ -139,7 +139,7 @@ def ensure_collection():
 
 def delete_collection():
     with httpx.Client(trust_env=False, timeout=10) as c:
-        c.delete(f"http://127.0.0.1:6333/collections/{COLL}")
+        c.delete(f"{os.environ.get('MEMORY_QDRANT_URL','http://127.0.0.1:6333')}/collections/{COLL}")
 
 
 async def run_task(query: str, tag: str, results: dict):

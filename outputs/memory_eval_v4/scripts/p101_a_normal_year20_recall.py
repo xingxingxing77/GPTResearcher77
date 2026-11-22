@@ -46,7 +46,8 @@ from gpt_researcher.memory.rerank_client import RerankClient
 W = ROOT / "outputs/memory_eval_v4/frozen/work"
 OUT = W / "normal_year20_recall_expanded2.json"
 COLL = "gptr_memory_eval_v4_expanded2"
-QDRANT = "http://127.0.0.1:6333"
+QDRANT = os.environ.get("MEMORY_QDRANT_URL", "http://127.0.0.1:6333")
+QKEY = os.environ.get("QDRANT_API_KEY") or None
 N_PER_LABEL = 10
 # 代码里例外短语全集（episodic.py _looks_prior_reference）；比交接卡列的 4 个更严
 EXCEPTION_PHRASES = ("上次", "上一份", "之前", "此前", "历史报告", "沿用上次")
@@ -74,7 +75,7 @@ for q in ITEMS:
 print("assert ok: 20 条均带年份、均不含例外短语、_looks_prior_reference 全 False", flush=True)
 
 for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
-    m = re.match(r"^(ARK_[A-Z_]+)=(.*)$", line.strip())
+    m = re.match(r"^(ARK_[A-Z_]+|MEMORY_QDRANT_URL|QDRANT_API_KEY)=(.*)$", line.strip())
     if m:
         os.environ.setdefault(m.group(1), m.group(2).strip())
 
@@ -99,7 +100,7 @@ def load_all_payloads() -> dict[str, dict]:
             body = {"limit": 100, "with_payload": True}
             if offset is not None:
                 body["offset"] = offset
-            r = c.post(f"{QDRANT}/collections/{COLL}/points/scroll", json=body)
+            r = c.post(f"{QDRANT}/collections/{COLL}/points/scroll", json=body, headers=({"api-key": QKEY} if QKEY else {}))
             r.raise_for_status()
             res = r.json()["result"]
             for p in res["points"]:

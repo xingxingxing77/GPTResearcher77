@@ -219,8 +219,11 @@ class GPTResearcher:
                             self.cfg, "memory_collection", "gptr_episodic_v1"
                         ),
                         url=getattr(
-                            self.cfg, "memory_qdrant_url", "http://127.0.0.1:6333"
+                            self.cfg, "memory_qdrant_url", None
                         ),
+                        # 2026-11-22 plan/39：云端集群鉴权（env QDRANT_API_KEY，
+                        # 本机留空即 None）；url None 时由 store 读 env 默认。
+                        api_key=os.environ.get("QDRANT_API_KEY"),
                         vector_size=int(
                             getattr(self.cfg, "memory_vector_size", 1024)
                         ),

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import logging
 import math
+import os
 import threading
 import uuid
 from dataclasses import dataclass
@@ -86,13 +87,19 @@ class QdrantEpisodicStore:
         self,
         *,
         collection_name: str,
-        url: str = "http://127.0.0.1:6333",
+        url: str | None = None,
         vector_size: int = 1024,
-        timeout_seconds: float = 5.0,
+        timeout_seconds: float = 30.0,
         client: QdrantClient | None = None,
+        api_key: str | None = None,
     ) -> None:
+        # 2026-11-22 plan/39：url/api_key 支持 env 默认——不传参时读
+        # MEMORY_QDRANT_URL（缺省本机 6333）与 QDRANT_API_KEY（云端集群用，
+        # 本机留空即 None），同一份代码兼容本机与云端两种后端。
+        resolved_url = url or os.environ.get("MEMORY_QDRANT_URL", "http://127.0.0.1:6333")
+        resolved_key = api_key if api_key is not None else (os.environ.get("QDRANT_API_KEY") or None)
         self._client = client if client is not None else QdrantClient(
-            url=url, timeout=timeout_seconds
+            url=resolved_url, api_key=resolved_key, timeout=timeout_seconds
         )
         self._collection = collection_name
         self._vector_size = vector_size
