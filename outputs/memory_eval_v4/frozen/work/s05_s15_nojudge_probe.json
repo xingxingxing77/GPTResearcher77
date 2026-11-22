@@ -2,9 +2,13 @@
  {
   "tag": "S05",
   "target": "4d59faa1",
-  "delivered": [],
-  "target_in_pool": false,
-  "seconds": 21.4,
+  "delivered": [
+   "4d59faa1",
+   "8ddc6c95",
+   "31d4462d"
+  ],
+  "target_in_pool": true,
+  "seconds": 14.4,
   "year_gate_drops": 0,
   "drops": [
    {
@@ -397,11 +401,11 @@
    },
    {
     "reason": "keyword_top10",
-    "id": "ab81aaf6"
+    "id": "87bd1490"
    },
    {
     "reason": "keyword_top10",
-    "id": "87bd1490"
+    "id": "ab81aaf6"
    },
    {
     "reason": "keyword_top10",
@@ -1064,21 +1068,74 @@
     "id": "a00ac9a8"
    },
    {
-    "reason": "rerank_failed",
-    "id": ""
+    "reason": "below_rerank_threshold",
+    "id": "82e12a7b"
+   },
+   {
+    "reason": "over_budget",
+    "id": "fbc096a3"
+   },
+   {
+    "reason": "over_budget",
+    "id": "25d6e211"
+   },
+   {
+    "reason": "over_budget",
+    "id": "a00ac9a8"
+   },
+   {
+    "reason": "over_budget",
+    "id": "dc14263c"
+   },
+   {
+    "reason": "over_budget",
+    "id": "391fc5bd"
+   },
+   {
+    "reason": "over_budget",
+    "id": "8153cabd"
+   },
+   {
+    "reason": "over_budget",
+    "id": "75a29b1e"
+   },
+   {
+    "reason": "over_budget",
+    "id": "e9b26a44"
+   },
+   {
+    "reason": "over_budget",
+    "id": "a7bdb1ba"
+   },
+   {
+    "reason": "over_budget",
+    "id": "73419208"
+   },
+   {
+    "reason": "over_budget",
+    "id": "aa09028c"
+   },
+   {
+    "reason": "over_budget",
+    "id": "07c4e212"
+   },
+   {
+    "reason": "over_budget",
+    "id": "d7ff4cd8"
+   },
+   {
+    "reason": "over_budget",
+    "id": "5f1747fe"
    }
   ]
  },
  {
   "tag": "S15",
   "target": "f66569c2",
-  "delivered": [
-   "f66569c2",
-   "2c7b6310"
-  ],
-  "target_in_pool": true,
-  "seconds": 17.4,
-  "year_gate_drops": 2,
+  "delivered": [],
+  "target_in_pool": false,
+  "seconds": 20.5,
+  "year_gate_drops": 0,
   "drops": [
    {
     "reason": "dense_top10",
@@ -1985,48 +2042,8 @@
     "id": "75a29b1e"
    },
    {
-    "reason": "year_gate",
-    "id": "f3b4dbaf"
-   },
-   {
-    "reason": "year_gate",
-    "id": "9085b90f"
-   },
-   {
-    "reason": "over_budget",
-    "id": "509113ed"
-   },
-   {
-    "reason": "over_budget",
-    "id": "34d5ff5e"
-   },
-   {
-    "reason": "over_budget",
-    "id": "7a86cd9d"
-   },
-   {
-    "reason": "over_budget",
-    "id": "6f27e1c9"
-   },
-   {
-    "reason": "over_budget",
-    "id": "44a36d80"
-   },
-   {
-    "reason": "over_budget",
-    "id": "38520df5"
-   },
-   {
-    "reason": "over_budget",
-    "id": "bab2bc7e"
-   },
-   {
-    "reason": "over_budget",
-    "id": "a690c02f"
-   },
-   {
-    "reason": "over_budget",
-    "id": "7c032a91"
+    "reason": "rerank_failed",
+    "id": ""
    }
   ]
  }
