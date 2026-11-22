@@ -1,0 +1,45 @@
+{
+ "Z081": {
+  "q": "2025年诺贝尔物理学奖的三位得主是谁？他们当年靠什么手段观测到宏观量子隧穿，约瑟夫森结又为何被当作'人造原子'来构建量子位元？",
+  "total_seconds": 159.8,
+  "delivered": [],
+  "crash": "",
+  "gate_calls": [
+   {
+    "seconds": 141.3,
+    "ok": false,
+    "err": "RuntimeError: 云端判定返回空文本",
+    "candidates_hint": 9
+   }
+  ],
+  "tokens_per_ok_call": [
+   3641.0,
+   3788.0
+  ]
+ },
+ "Z090": {
+  "q": "宁德时代2025年全年卖出多少GWh锂电池、全球动力电池市占率是多少？同一行业的韩国厂商却离不开政策——LG新能源2024年剔除美国生产税收抵免后，息税前利润是什么状况？",
+  "total_seconds": 28.6,
+  "delivered": [
+   "21664194",
+   "fabb738b"
+  ],
+  "crash": "",
+  "gate_calls": [
+   {
+    "seconds": 9.4,
+    "ok": true,
+    "candidates_hint": 12
+   },
+   {
+    "seconds": 5.8,
+    "ok": true,
+    "candidates_hint": 12
+   }
+  ],
+  "tokens_per_ok_call": [
+   3641.0,
+   3788.0
+  ]
+ }
+}

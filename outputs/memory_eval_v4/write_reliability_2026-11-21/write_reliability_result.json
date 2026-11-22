@@ -1,0 +1,87 @@
+{
+ "collection": "gptr_write_reliability_20261121",
+ "write": [
+  {
+   "tag": "write_1",
+   "query": "2025 年国际海事组织（IMO）航运脱碳规则有哪些新进展？",
+   "writes": 1,
+   "total_seconds": 1238.6,
+   "report_chars": 12348,
+   "summary_calls": [
+    {}
+   ],
+   "summary_fallback_used": true,
+   "http_log_err": ""
+  },
+  {
+   "tag": "write_2",
+   "query": "日本福岛核污染水排海 2025 年的监测与周边国家反应如何？",
+   "writes": 1,
+   "total_seconds": 1647.6,
+   "report_chars": 6426,
+   "summary_calls": [
+    {
+     "seconds": 580.4,
+     "ok": true,
+     "text_chars": 499,
+     "http_attempts": [
+      {
+       "status": 200,
+       "seconds": 580.4,
+       "model": "glm-5.3-flash"
+      }
+     ]
+    }
+   ],
+   "summary_fallback_used": false,
+   "http_log_err": ""
+  },
+  {
+   "tag": "write_3",
+   "query": "2025 年全球咖啡价格为什么上涨？主要产区天气和库存情况如何？",
+   "writes": 1,
+   "total_seconds": 675.3,
+   "report_chars": 5923,
+   "summary_calls": [
+    {
+     "seconds": 243.9,
+     "ok": true,
+     "text_chars": 495,
+     "http_attempts": [
+      {
+       "status": 200,
+       "seconds": 243.9,
+       "model": "glm-5.3-flash"
+      }
+     ]
+    }
+   ],
+   "summary_fallback_used": false,
+   "http_log_err": ""
+  },
+  {
+   "tag": "write_4",
+   "query": "2025 年全球能源转型全景：电力、碳市场、新能源汽车与储能各自进展和相互影响如何？",
+   "writes": 1,
+   "total_seconds": 842.6,
+   "report_chars": 11239,
+   "summary_calls": [
+    {
+     "seconds": 233.9,
+     "ok": true,
+     "text_chars": 503,
+     "http_attempts": [
+      {
+       "status": 200,
+       "seconds": 233.9,
+       "model": "glm-5.3-flash"
+      }
+     ]
+    }
+   ],
+   "summary_fallback_used": false,
+   "http_log_err": ""
+  }
+ ],
+ "aborted": null
+}
