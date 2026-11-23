@@ -1,0 +1,1610 @@
+{
+ "collection": "gptr_memory_eval_v4_expanded2",
+ "normal_seed": 20261123,
+ "cases": {
+  "Z081": {
+   "id": "Z081",
+   "q": "2025年诺贝尔物理学奖的三位得主是谁？他们当年靠什么手段观测到宏观量子隧穿，约",
+   "delivered": [
+    "20854a68",
+    "20c4de88",
+    "5a9442e7"
+   ],
+   "recall_seconds": 107.3,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 75.4,
+     "stop_reason": "end_turn",
+     "thinking_chars": 15113,
+     "text_head": "[0,1,2,3,4]",
+     "parsed": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 18.7,
+     "stop_reason": "end_turn",
+     "thinking_chars": 2736,
+     "text_head": "{\"selected\": [\"5a9442e76ef94fc4b106e8b8c3dc0d62\", \"942126040d064675bfca417e2a7cf",
+     "parsed": [
+      "5a9442e76ef94fc4b106e8b8c3dc0d62",
+      "942126040d064675bfca417e2a7cf3d9"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 167.3,
+    "stop_reason": "end_turn",
+    "thinking_chars": 30716,
+    "text_head": "[0,1,2,3,4,5]",
+    "parsed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "Z084": {
+   "id": "Z084",
+   "q": "IonQ与阿斯利康、AWS、英伟达联合宣布的量子加速计算化学工作流，模拟的是小分",
+   "delivered": [
+    "88730511"
+   ],
+   "recall_seconds": 56.1,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 9.4,
+     "stop_reason": "end_turn",
+     "thinking_chars": 961,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 30.7,
+     "stop_reason": "end_turn",
+     "thinking_chars": 5062,
+     "text_head": "{\"selected\": [\"8873051136ae4437844d20a28d47069a\"], \"reason\": \"仅该记忆完整回答Menkes病药物Z",
+     "parsed": [
+      "8873051136ae4437844d20a28d47069a"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 7.5,
+    "stop_reason": "end_turn",
+    "thinking_chars": 1188,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "Z093": {
+   "id": "Z093",
+   "q": "本地RAG做嵌入选型，bge-m3和e5生成稀疏向量的机制有什么本质差别？如果接",
+   "delivered": [
+    "a0b9b3a7"
+   ],
+   "recall_seconds": 76.3,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 24.5,
+     "stop_reason": "end_turn",
+     "thinking_chars": 3538,
+     "text_head": "[3]",
+     "parsed": [
+      3
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 40.6,
+     "stop_reason": "end_turn",
+     "thinking_chars": 5057,
+     "text_head": "{\"selected\": [\"62800267649a4f0d94491a8cd4071302\", \"a0b9b3a7d24743d8a578ad9580c81",
+     "parsed": [
+      "62800267649a4f0d94491a8cd4071302",
+      "a0b9b3a7d24743d8a578ad9580c81949"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 19.3,
+    "stop_reason": "end_turn",
+    "thinking_chars": 3495,
+    "text_head": "[3]",
+    "parsed": [
+     3
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    3
+   ]
+  },
+  "Z145": {
+   "id": "Z145",
+   "q": "对照着看中日两国的电源结构：日本 2025 年 2 月内阁决定的第七次能源基本计",
+   "delivered": [],
+   "recall_seconds": 185.4,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 170.0,
+     "stop_reason": "max_tokens",
+     "thinking_chars": 22678,
+     "text_head": "",
+     "parsed": null,
+     "empty_text": true
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 200.4,
+    "stop_reason": "end_turn",
+    "thinking_chars": 26795,
+    "text_head": "[0, 7]",
+    "parsed": [
+     0,
+     7
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0,
+    7
+   ]
+  },
+  "W021": {
+   "id": "W021",
+   "q": "本地部署RAG时，bge-m3生成learned sparse embeddin",
+   "delivered": [
+    "62800267",
+    "79f5f513",
+    "7db5b058"
+   ],
+   "recall_seconds": 83.6,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 41.7,
+     "stop_reason": "end_turn",
+     "thinking_chars": 7746,
+     "text_head": "[0, 5, 8]",
+     "parsed": [
+      0,
+      5,
+      8
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 29.7,
+     "stop_reason": "end_turn",
+     "thinking_chars": 4369,
+     "text_head": "{\"selected\": [\"79f5f513c8b343e0b40631e88fc34807\", \"7db5b058b92e467c912ff4b50ce17",
+     "parsed": [
+      "79f5f513c8b343e0b40631e88fc34807",
+      "7db5b058b92e467c912ff4b50ce17e5c"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 28.5,
+    "stop_reason": "end_turn",
+    "thinking_chars": 5662,
+    "text_head": "[0,5,8]",
+    "parsed": [
+     0,
+     5,
+     8
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0,
+    5,
+    8
+   ]
+  },
+  "H039": {
+   "id": "H039",
+   "q": "在Milvus里给bge-m3的稀疏向量字段和稠密向量字段分别建什么索引？本地部",
+   "delivered": [
+    "0254252e",
+    "ee458099"
+   ],
+   "recall_seconds": 26.5,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 5.5,
+     "stop_reason": "end_turn",
+     "thinking_chars": 749,
+     "text_head": "[0, 10]",
+     "parsed": [
+      0,
+      10
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 9.6,
+     "stop_reason": "end_turn",
+     "thinking_chars": 696,
+     "text_head": "{\"selected\": [\"ee458099b14648a295ca52064c4fa402\", \"0254252ea2ae44f6b7f9f396afb41",
+     "parsed": [
+      "ee458099b14648a295ca52064c4fa402",
+      "0254252ea2ae44f6b7f9f396afb41ff4"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 5.4,
+    "stop_reason": "end_turn",
+    "thinking_chars": 705,
+    "text_head": "[0,10]",
+    "parsed": [
+     0,
+     10
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0,
+    10
+   ]
+  },
+  "M17": {
+   "id": "M17",
+   "q": "欧盟 AI 法案里针对通用大模型的那部分，哪一天开始正式适用？如果违规，罚款最高",
+   "delivered": [
+    "24d59f36",
+    "4d139c43",
+    "8f2029b8"
+   ],
+   "recall_seconds": 100.2,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 28.6,
+     "stop_reason": "end_turn",
+     "thinking_chars": 4882,
+     "text_head": "[1, 3, 4]",
+     "parsed": [
+      1,
+      3,
+      4
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 60.3,
+     "stop_reason": "end_turn",
+     "thinking_chars": 8841,
+     "text_head": "{\"selected\": [\"24d59f36b6b94089a6058b67519590c3\", \"8f2029b89f84472dba71d39cf1399",
+     "parsed": [
+      "24d59f36b6b94089a6058b67519590c3",
+      "8f2029b89f84472dba71d39cf1399b33",
+      "7c70c7a82dff482cbe124d2ab511e576"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 144.1,
+    "stop_reason": "end_turn",
+    "thinking_chars": 24401,
+    "text_head": "[1, 3, 4]",
+    "parsed": [
+     1,
+     3,
+     4
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    1,
+    3,
+    4
+   ]
+  },
+  "H26": {
+   "id": "H26",
+   "q": "香港首批两张稳定币牌照发给了 Anchorpoint 和汇丰，这两家要满足多少最",
+   "delivered": [],
+   "recall_seconds": 20.6,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 12.1,
+     "stop_reason": "end_turn",
+     "thinking_chars": 2338,
+     "text_head": "[]",
+     "parsed": [],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 8.4,
+    "stop_reason": "end_turn",
+    "thinking_chars": 1506,
+    "text_head": "[]",
+    "parsed": [],
+    "empty_text": false
+   },
+   "first_call_ids": []
+  },
+  "S01": {
+   "id": "S01",
+   "q": "欧盟 CBAM 正式征收后免费配额如何逐年退出，中国出口企业在 2026 至 2",
+   "delivered": [
+    "f96a6063"
+   ],
+   "recall_seconds": 17.7,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 6.1,
+     "stop_reason": "end_turn",
+     "thinking_chars": 1040,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 8.1,
+    "stop_reason": "end_turn",
+    "thinking_chars": 922,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "S03": {
+   "id": "S03",
+   "q": "各省公布的风电、光伏利用率与全国平均值差距明显，官方口径的“利用率”具体怎么算，",
+   "delivered": [
+    "509113ed"
+   ],
+   "recall_seconds": 27.3,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 15.0,
+     "stop_reason": "end_turn",
+     "thinking_chars": 2490,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 9.2,
+    "stop_reason": "end_turn",
+    "thinking_chars": 1657,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "S04": {
+   "id": "S04",
+   "q": "谷歌 2024 年底发布的超导量子芯片叫什么名字，包含多少个物理量子比特？",
+   "delivered": [
+    "863c4e1d"
+   ],
+   "recall_seconds": 16.4,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 3.8,
+     "stop_reason": "end_turn",
+     "thinking_chars": 514,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 3.3,
+    "stop_reason": "end_turn",
+    "thinking_chars": 455,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "S05": {
+   "id": "S05",
+   "q": "中国创新药对外授权常披露“总额数十亿美元”，为什么仅凭公开信息很难判断交易的真实",
+   "delivered": [
+    "4d59faa1"
+   ],
+   "recall_seconds": 28.6,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 14.6,
+     "stop_reason": "end_turn",
+     "thinking_chars": 1340,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 11.4,
+    "stop_reason": "end_turn",
+    "thinking_chars": 1076,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "S15": {
+   "id": "S15",
+   "q": "截至 2024 年底，中国新型储能累计装机达到多少，锂离子电池占多大比重？",
+   "delivered": [
+    "f66569c2"
+   ],
+   "recall_seconds": 18.6,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 5.6,
+     "stop_reason": "end_turn",
+     "thinking_chars": 289,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 7.0,
+    "stop_reason": "end_turn",
+    "thinking_chars": 289,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "Z152": {
+   "id": "Z152",
+   "q": "全国温室气体自愿减排交易市场（CCER）已经发布的方法学里，属于海洋碳汇（蓝碳）",
+   "delivered": [
+    "bfdf4378"
+   ],
+   "recall_seconds": 49.5,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 9.6,
+     "stop_reason": "end_turn",
+     "thinking_chars": 1537,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 11.9,
+     "stop_reason": "end_turn",
+     "thinking_chars": 1331,
+     "text_head": "{\"selected\": [\"bfdf437837654fce81aba4e10b511585\"], \"reason\": \"该条完整回答了钢铁、水泥、铝冶炼20",
+     "parsed": [
+      "bfdf437837654fce81aba4e10b511585"
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 13.7,
+     "stop_reason": "end_turn",
+     "thinking_chars": 2211,
+     "text_head": "{\"relationship\": false, \"coverage\": \"partial\", \"reason\": \"查询是两个独立事实：钢铁/水泥/铝冶炼202",
+     "parsed": null,
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 7.0,
+    "stop_reason": "end_turn",
+    "thinking_chars": 1064,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "Z130": {
+   "id": "Z130",
+   "q": "想在CPU上把BGE-M3跑得更轻量：转成ONNX并做int8动态量化后，模型体",
+   "delivered": [
+    "901cc836",
+    "a0b9b3a7"
+   ],
+   "recall_seconds": 31.0,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 8.3,
+     "stop_reason": "end_turn",
+     "thinking_chars": 1280,
+     "text_head": "[0,1]",
+     "parsed": [
+      0,
+      1
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 6.8,
+     "stop_reason": "end_turn",
+     "thinking_chars": 426,
+     "text_head": "{\"selected\": [\"a0b9b3a7d24743d8a578ad9580c81949\", \"901cc836b8384eccb7c77c38ffbe7",
+     "parsed": [
+      "a0b9b3a7d24743d8a578ad9580c81949",
+      "901cc836b8384eccb7c77c38ffbe788a"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 10.1,
+    "stop_reason": "end_turn",
+    "thinking_chars": 1485,
+    "text_head": "[0,1]",
+    "parsed": [
+     0,
+     1
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0,
+    1
+   ]
+  },
+  "Z041": {
+   "id": "Z041",
+   "q": "网上有说法称，中办国办印发的《关于推进绿色低碳转型加强全国碳市场建设的意见》给2",
+   "delivered": [
+    "1f3d0838",
+    "9cdf8337"
+   ],
+   "recall_seconds": 31.4,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 6.7,
+     "stop_reason": "end_turn",
+     "thinking_chars": 1068,
+     "text_head": "[1,2]",
+     "parsed": [
+      1,
+      2
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 10.3,
+     "stop_reason": "end_turn",
+     "thinking_chars": 1017,
+     "text_head": "{\"selected\": [\"9cdf833729dc420fbeed47c4f8a053e5\", \"1f3d0838d0a54144a97f1b79f9d3e",
+     "parsed": [
+      "9cdf833729dc420fbeed47c4f8a053e5",
+      "1f3d0838d0a54144a97f1b79f9d3eef4"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 4.9,
+    "stop_reason": "end_turn",
+    "thinking_chars": 741,
+    "text_head": "[1,2]",
+    "parsed": [
+     1,
+     2
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    1,
+    2
+   ]
+  },
+  "Z045": {
+   "id": "Z045",
+   "q": "中办国办的《意见》除了部署扩大全国碳市场的覆盖范围，在交易机制建设上还有哪些安排",
+   "delivered": [
+    "1f3d0838"
+   ],
+   "recall_seconds": 43.2,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 13.1,
+     "stop_reason": "end_turn",
+     "thinking_chars": 2022,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 19.8,
+     "stop_reason": "end_turn",
+     "thinking_chars": 2450,
+     "text_head": "{\"selected\": [\"1f3d0838d0a54144a97f1b79f9d3eef4\"], \"reason\": \"该条记忆直接对应中办国办《意见》，明",
+     "parsed": [
+      "1f3d0838d0a54144a97f1b79f9d3eef4"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 8.7,
+    "stop_reason": "end_turn",
+    "thinking_chars": 1326,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "Z148": {
+   "id": "Z148",
+   "q": "低空经济和动力电池各想确认一个数：截至 2025 年 11 月，eVTOL 的年",
+   "delivered": [
+    "b9d9c986",
+    "f4d51038"
+   ],
+   "recall_seconds": 24.9,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 4.7,
+     "stop_reason": "end_turn",
+     "thinking_chars": 476,
+     "text_head": "[0,1]",
+     "parsed": [
+      0,
+      1
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 5.9,
+     "stop_reason": "end_turn",
+     "thinking_chars": 347,
+     "text_head": "{\"selected\": [\"f4d510381fc24fe6841bc5812e5c7bfc\", \"b9d9c9860f96494bb3adf0f208f4e",
+     "parsed": [
+      "f4d510381fc24fe6841bc5812e5c7bfc",
+      "b9d9c9860f96494bb3adf0f208f4ecf0"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 6.8,
+    "stop_reason": "end_turn",
+    "thinking_chars": 481,
+    "text_head": "[0,1]",
+    "parsed": [
+     0,
+     1
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0,
+    1
+   ]
+  },
+  "Z023": {
+   "id": "Z023",
+   "q": "中国首款获批上市的干细胞治疗药品是哪一个？它获批的适应症是什么？走的是什么审批程",
+   "delivered": [
+    "cf6614d8"
+   ],
+   "recall_seconds": 34.0,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 9.8,
+     "stop_reason": "end_turn",
+     "thinking_chars": 391,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 12.1,
+     "stop_reason": "end_turn",
+     "thinking_chars": 511,
+     "text_head": "{\"selected\": [\"cf6614d8254f4ee7bf0ebe415d4cf5f7\"], \"reason\": \"该条记忆完整覆盖查询的三个子问题：中",
+     "parsed": [
+      "cf6614d8254f4ee7bf0ebe415d4cf5f7"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 10.7,
+    "stop_reason": "end_turn",
+    "thinking_chars": 381,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "Z142": {
+   "id": "Z142",
+   "q": "做后量子迁移评估时想核两个数：NIST FIPS 203 里的 ML-KEM，5",
+   "delivered": [
+    "142f62bf",
+    "6857ce2b"
+   ],
+   "recall_seconds": 35.8,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 8.9,
+     "stop_reason": "end_turn",
+     "thinking_chars": 910,
+     "text_head": "[0,1]",
+     "parsed": [
+      0,
+      1
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 9.9,
+     "stop_reason": "end_turn",
+     "thinking_chars": 663,
+     "text_head": "{\"selected\": [\"6857ce2b31864847bfc11aa6676f3b55\", \"142f62bfe90440d781d4779e5643d",
+     "parsed": [
+      "6857ce2b31864847bfc11aa6676f3b55",
+      "142f62bfe90440d781d4779e5643d884"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 8.2,
+    "stop_reason": "end_turn",
+    "thinking_chars": 813,
+    "text_head": "[0,1]",
+    "parsed": [
+     0,
+     1
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0,
+    1
+   ]
+  },
+  "Z100": {
+   "id": "Z100",
+   "q": "NASA行星目录显示TRAPPIST-1系统排得极紧凑：最内侧行星b的轨道半径是",
+   "delivered": [
+    "33b8c888",
+    "4bbeac7b"
+   ],
+   "recall_seconds": 29.3,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 7.8,
+     "stop_reason": "end_turn",
+     "thinking_chars": 769,
+     "text_head": "[0,1]",
+     "parsed": [
+      0,
+      1
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 5.7,
+     "stop_reason": "end_turn",
+     "thinking_chars": 433,
+     "text_head": "{\"selected\": [\"33b8c888e1d74dffaefa9546e53410ba\", \"4bbeac7b1f904d0394929443a2649",
+     "parsed": [
+      "33b8c888e1d74dffaefa9546e53410ba",
+      "4bbeac7b1f904d0394929443a264983b"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 4.8,
+    "stop_reason": "end_turn",
+    "thinking_chars": 781,
+    "text_head": "[0,1]",
+    "parsed": [
+     0,
+     1
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0,
+    1
+   ]
+  },
+  "Z103": {
+   "id": "Z103",
+   "q": "在先进封装产业链上游，封装基板这个环节的国产替代机遇主要落在哪两家中国企业身上？",
+   "delivered": [
+    "73d8f415",
+    "b6aed7d3"
+   ],
+   "recall_seconds": 35.7,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 10.7,
+     "stop_reason": "end_turn",
+     "thinking_chars": 1946,
+     "text_head": "[0, 2]",
+     "parsed": [
+      0,
+      2
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 9.1,
+     "stop_reason": "end_turn",
+     "thinking_chars": 1072,
+     "text_head": "{\"selected\": [\"b6aed7d32b5b44a6b4d6bd363aa68e81\", \"73d8f415a24443f4a8ff935b804d1",
+     "parsed": [
+      "b6aed7d32b5b44a6b4d6bd363aa68e81",
+      "73d8f415a24443f4a8ff935b804d19ab"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 7.9,
+    "stop_reason": "end_turn",
+    "thinking_chars": 1094,
+    "text_head": "[0,2]",
+    "parsed": [
+     0,
+     2
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0,
+    2
+   ]
+  },
+  "Z048": {
+   "id": "Z048",
+   "q": "内蒙古2025年全年新增的新能源装机（风电加光伏）大约是多少万千瓦？另外，新疆2",
+   "delivered": [
+    "3a7ea98d"
+   ],
+   "recall_seconds": 32.8,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 8.7,
+     "stop_reason": "end_turn",
+     "thinking_chars": 1326,
+     "text_head": "[5]",
+     "parsed": [
+      5
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 13.3,
+     "stop_reason": "end_turn",
+     "thinking_chars": 1782,
+     "text_head": "{\"selected\": [\"3a7ea98dfd8b47d190d44bc7725d00c8\"], \"reason\": \"该条同时覆盖两个子问题：内蒙古202",
+     "parsed": [
+      "3a7ea98dfd8b47d190d44bc7725d00c8"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 10.7,
+    "stop_reason": "end_turn",
+    "thinking_chars": 1431,
+    "text_head": "[5]",
+    "parsed": [
+     5
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    5
+   ]
+  },
+  "Z008": {
+   "id": "Z008",
+   "q": "2025年全球电动汽车的电池部署总量达到了多少TWh？从区域分布看，中国、欧盟和",
+   "delivered": [
+    "38520df5"
+   ],
+   "recall_seconds": 30.7,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 8.9,
+     "stop_reason": "end_turn",
+     "thinking_chars": 806,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 9.9,
+     "stop_reason": "end_turn",
+     "thinking_chars": 713,
+     "text_head": "{\"selected\": [\"38520df58a714e7ea5353685273eb5ef\"], \"reason\": \"该记忆直接给出2025年全球电动汽车",
+     "parsed": [
+      "38520df58a714e7ea5353685273eb5ef"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 5.0,
+    "stop_reason": "end_turn",
+    "thinking_chars": 814,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "Z019": {
+   "id": "Z019",
+   "q": "阿尔忒弥斯二号载人绕月任务的乘组一共有几个人？都是谁？整个任务持续了多长时间？",
+   "delivered": [
+    "2b4afdd6"
+   ],
+   "recall_seconds": 17.8,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 3.0,
+     "stop_reason": "end_turn",
+     "thinking_chars": 333,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 5.3,
+     "stop_reason": "end_turn",
+     "thinking_chars": 634,
+     "text_head": "{\"selected\": [\"2b4afdd672d84dceb28a82fcedf86bf8\"], \"reason\": \"该记忆完整覆盖查询的全部子问题：阿尔",
+     "parsed": [
+      "2b4afdd672d84dceb28a82fcedf86bf8"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 3.7,
+    "stop_reason": "end_turn",
+    "thinking_chars": 508,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "Z026": {
+   "id": "Z026",
+   "q": "多边央行数字货币桥（mBridge）项目是什么时候进入最小可行产品阶段的？在那之",
+   "delivered": [
+    "a7bdb1ba"
+   ],
+   "recall_seconds": 24.0,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 5.6,
+     "stop_reason": "end_turn",
+     "thinking_chars": 449,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 7.1,
+     "stop_reason": "end_turn",
+     "thinking_chars": 974,
+     "text_head": "{\"selected\": [\"a7bdb1ba491642479ec0280d15b9bd0e\"], \"reason\": \"该记忆直接回答了mBridge于20",
+     "parsed": [
+      "a7bdb1ba491642479ec0280d15b9bd0e"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 4.8,
+    "stop_reason": "end_turn",
+    "thinking_chars": 709,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "Z112": {
+   "id": "Z112",
+   "q": "欧盟MiCA是哪一年生效的，给2024年12月30日前已依国内法展业的加密资产服",
+   "delivered": [
+    "07683115",
+    "142f62bf"
+   ],
+   "recall_seconds": 25.7,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 5.1,
+     "stop_reason": "end_turn",
+     "thinking_chars": 800,
+     "text_head": "[0,1]",
+     "parsed": [
+      0,
+      1
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 6.8,
+     "stop_reason": "end_turn",
+     "thinking_chars": 720,
+     "text_head": "{\"selected\": [\"142f62bfe90440d781d4779e5643d884\", \"076831150b674a57a7b950dca511a",
+     "parsed": [
+      "142f62bfe90440d781d4779e5643d884",
+      "076831150b674a57a7b950dca511ad47"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 4.6,
+    "stop_reason": "end_turn",
+    "thinking_chars": 624,
+    "text_head": "[0,1]",
+    "parsed": [
+     0,
+     1
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0,
+    1
+   ]
+  },
+  "Z070": {
+   "id": "Z070",
+   "q": "礼来的口服小分子GLP-1减肥药orforglipron（商品名Foundayo",
+   "delivered": [
+    "efb49390"
+   ],
+   "recall_seconds": 26.3,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 4.4,
+     "stop_reason": "end_turn",
+     "thinking_chars": 379,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 6.1,
+     "stop_reason": "end_turn",
+     "thinking_chars": 406,
+     "text_head": "{\"selected\": [\"efb49390c1e14fe1aaad4a7bcad4d2cc\"], \"reason\": \"该记忆完整覆盖查询的全部子问题：Fo",
+     "parsed": [
+      "efb49390c1e14fe1aaad4a7bcad4d2cc"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 3.5,
+    "stop_reason": "end_turn",
+    "thinking_chars": 493,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "Z029": {
+   "id": "Z029",
+   "q": "在苹果M系列芯片的CPU上实测，BGE-M3和e5系列模型的单条查询延迟大概是什",
+   "delivered": [
+    "c4ba81f8"
+   ],
+   "recall_seconds": 31.4,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 8.2,
+     "stop_reason": "end_turn",
+     "thinking_chars": 1100,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 14.4,
+     "stop_reason": "end_turn",
+     "thinking_chars": 815,
+     "text_head": "{\"selected\": [\"c4ba81f82cb0476dac271dd8eba23b04\"], \"reason\": \"该记忆直接给出苹果 M 系列 CPU",
+     "parsed": [
+      "c4ba81f82cb0476dac271dd8eba23b04"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 5.0,
+    "stop_reason": "end_turn",
+    "thinking_chars": 662,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "Z014": {
+   "id": "Z014",
+   "q": "CBAM下进口钢铁碳成本的那个测算数字，是哪家机构给出的？它算的是中国哪一类钢材",
+   "delivered": [
+    "5634caa7"
+   ],
+   "recall_seconds": 29.5,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 8.8,
+     "stop_reason": "end_turn",
+     "thinking_chars": 489,
+     "text_head": "[1]",
+     "parsed": [
+      1
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 8.3,
+     "stop_reason": "end_turn",
+     "thinking_chars": 916,
+     "text_head": "{\"selected\": [\"5634caa72b5a407db8acf79f04dd6873\"], \"reason\": \"该条同时回答了两个子问题：测算机构为",
+     "parsed": [
+      "5634caa72b5a407db8acf79f04dd6873"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 4.4,
+    "stop_reason": "end_turn",
+    "thinking_chars": 486,
+    "text_head": "[1]",
+    "parsed": [
+     1
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    1
+   ]
+  },
+  "Z073": {
+   "id": "Z073",
+   "q": "按照《人脸识别技术应用安全管理办法》，存储的人脸信息数量达到多少就要向网信部门备",
+   "delivered": [
+    "5f1747fe"
+   ],
+   "recall_seconds": 23.0,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 4.0,
+     "stop_reason": "end_turn",
+     "thinking_chars": 351,
+     "text_head": "[0]",
+     "parsed": [
+      0
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 4.7,
+     "stop_reason": "end_turn",
+     "thinking_chars": 240,
+     "text_head": "{\"selected\": [\"5f1747fedafc4357a78234bc450eaaa7\"], \"reason\": \"该记忆完整覆盖查询的三个子问题：存储",
+     "parsed": [
+      "5f1747fedafc4357a78234bc450eaaa7"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 5.8,
+    "stop_reason": "end_turn",
+    "thinking_chars": 244,
+    "text_head": "[0]",
+    "parsed": [
+     0
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0
+   ]
+  },
+  "Z090": {
+   "id": "Z090",
+   "q": "宁德时代2025年全年卖出多少GWh锂电池、全球动力电池市占率是多少？同一行业的",
+   "delivered": [
+    "21664194",
+    "fabb738b"
+   ],
+   "recall_seconds": 35.0,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 13.0,
+     "stop_reason": "end_turn",
+     "thinking_chars": 2016,
+     "text_head": "[0,3]",
+     "parsed": [
+      0,
+      3
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 8.6,
+     "stop_reason": "end_turn",
+     "thinking_chars": 700,
+     "text_head": "{\"selected\": [\"21664194b9b64eb8b8408281482542ce\", \"fabb738b542a4bca935d50f6031f3",
+     "parsed": [
+      "21664194b9b64eb8b8408281482542ce",
+      "fabb738b542a4bca935d50f6031f3673"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 16.7,
+    "stop_reason": "end_turn",
+    "thinking_chars": 2675,
+    "text_head": "[0,3]",
+    "parsed": [
+     0,
+     3
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0,
+    3
+   ]
+  },
+  "Z123": {
+   "id": "Z123",
+   "q": "韦伯望远镜重点观测的TRAPPIST-1系统，七颗行星的质量大致落在什么区间，最",
+   "delivered": [
+    "33b8c888",
+    "b6ffb969"
+   ],
+   "recall_seconds": 31.4,
+   "error": "",
+   "gate_calls_v0": [
+    {
+     "status": 200,
+     "seconds": 6.1,
+     "stop_reason": "end_turn",
+     "thinking_chars": 832,
+     "text_head": "[0, 9]",
+     "parsed": [
+      0,
+      9
+     ],
+     "empty_text": false
+    },
+    {
+     "status": 200,
+     "seconds": 11.8,
+     "stop_reason": "end_turn",
+     "thinking_chars": 1224,
+     "text_head": "{\"selected\": [\"33b8c888e1d74dffaefa9546e53410ba\", \"b6ffb9691db54bd8b4e928f5d0ac0",
+     "parsed": [
+      "33b8c888e1d74dffaefa9546e53410ba",
+      "b6ffb9691db54bd8b4e928f5d0ac0b9f"
+     ],
+     "empty_text": false
+    }
+   ],
+   "gate_first_v3": {
+    "status": 200,
+    "seconds": 5.4,
+    "stop_reason": "end_turn",
+    "thinking_chars": 806,
+    "text_head": "[0, 9]",
+    "parsed": [
+     0,
+     9
+    ],
+    "empty_text": false
+   },
+   "first_call_ids": [
+    0,
+    9
+   ]
+  }
+ },
+ "summary_v0_8192": {
+  "calls": 60,
+  "empty_text": 1,
+  "parse_ok": 58,
+  "p50": 9.4,
+  "p95": 60.3,
+  "max": 170.0,
+  "over180": 0
+ },
+ "summary_v3_16384": {
+  "calls": 33,
+  "empty_text": 0,
+  "parse_ok": 33,
+  "p50": 7.5,
+  "p95": 167.3,
+  "max": 200.4,
+  "over180": 1
+ },
+ "release_diff": {
+  "Z081": {
+   "v0": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "v3": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "Z145": {
+   "v0": null,
+   "v3": [
+    0,
+    7
+   ]
+  }
+ }
+}
