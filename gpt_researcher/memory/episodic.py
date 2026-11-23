@@ -651,10 +651,25 @@ def _looks_relationship(query: str) -> bool:
     patterns = (
         r"对.{0,24}(影响|作用|关系)",
         r"(和|与).{0,24}(关系|影响|冲突|同一套)",
+        r"(跟|同).{0,24}(关系|影响|冲突|区别)",
         r"(是不是|需不需要|会不会|能不能|该不该|要不要|算不算)",
         r"(背景下|同一套手续|趁机|撞上)",
     )
     return any(re.search(pattern, text) for pattern in patterns)
+
+
+def _coverage_selected_allowed(
+    selected: list[str], judged_ids: set[str], approved_set: set[str]
+) -> tuple[list[str], list[str]]:
+    """覆盖补卡过滤：判定明确拒绝的卡不许由覆盖加回；未判定卡（池截断区）放行。
+
+    返回 (允许并入选中的卡, 被拦截的卡)。plan/42：80 无关题误召回实证——判定放行=[]
+    后覆盖仍选卡并入，需把"未判定"与"已拒绝"分开处理。
+    """
+    rejected = judged_ids - approved_set
+    allowed = [mid for mid in selected if mid not in rejected]
+    blocked = [mid for mid in selected if mid in rejected]
+    return allowed, blocked
 
 
 async def _llm_multifact_coverage(
@@ -681,7 +696,8 @@ async def _llm_multifact_coverage(
 请选出最多 3 条最能回答查询的记忆：
 1. 覆盖查询的所有子问题；如果两个子问题分别由两条记忆覆盖，两条都要选；
 2. 如果两条候选对同一事实给出不同数字/口径，优先选择与查询时间、地区、指标口径一致的那条；
-3. 不要选只沾边、只给背景、或与查询口径冲突的记忆。
+3. 不要选只沾边、只给背景、或与查询口径冲突的记忆；
+4. 如果没有任何一条能回答查询的核心问题（查询所问的具体事实不在候选里，候选只是话题相近），selected 必须为空数组 []，宁缺毋滥。
 只输出 JSON：{{"selected": ["编号", ...], "reason": "一句话"}}"""
     call = llm_call or _default_llm_call
     try:
@@ -1244,23 +1260,32 @@ class EpisodicMemoryManager:
                     logger.warning("记忆多事实覆盖异常，保留判定结果：%s", exc)
                     selected = None
                 if selected:
-                    selected_set = set(selected)
-                    current = {memory_id for _score, _order, memory_id in passing}
-                    wanted = current | selected_set
-                    by_id = {
-                        memory_id: (score, order)
-                        for score, order, memory_id in gate_pool
-                    }
-                    passing = [
-                        (by_id[mid][0], by_id[mid][1], mid)
-                        for mid in by_id
-                        if mid in wanted
-                    ]
-                    passing.sort(key=lambda item: (-item[0], item[1], item[2]))
-                    self._trace(
-                        "memory.multifact_coverage",
-                        {"query": str(query)[:80], "selected": [m[:8] for m in selected]},
+                    selected_allowed, blocked = _coverage_selected_allowed(
+                        list(selected), judged_ids, approved_set
                     )
+                    if blocked:
+                        self._trace(
+                            "memory.multifact_coverage_blocked",
+                            {"query": str(query)[:80], "blocked": sorted(m[:8] for m in blocked)},
+                        )
+                    selected_set = set(selected_allowed)
+                    if selected_set:
+                        current = {memory_id for _score, _order, memory_id in passing}
+                        wanted = current | selected_set
+                        by_id = {
+                            memory_id: (score, order)
+                            for score, order, memory_id in gate_pool
+                        }
+                        passing = [
+                            (by_id[mid][0], by_id[mid][1], mid)
+                            for mid in by_id
+                            if mid in wanted
+                        ]
+                        passing.sort(key=lambda item: (-item[0], item[1], item[2]))
+                        self._trace(
+                            "memory.multifact_coverage",
+                            {"query": str(query)[:80], "selected": [m[:8] for m in selected_set]},
+                        )
 
         # 7b-3. 组合前提核验（报告 46/50）：关系型查询没有候选覆盖两条腿时整题拒绝。
         if (

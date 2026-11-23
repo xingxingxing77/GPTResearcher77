@@ -286,12 +286,40 @@ async def test_multifact_coverage_adds_second_evidence(store):
         text = kwargs["messages"][1]["content"]
         if "选出最多 3 条" in text:
             return '{"selected": ["m1", "m2"]}'
-        return "[0]"
+        return "[0, 1]"
 
     result = await make_manager(
         store, llm_gate=True, judge=gate, multifact_coverage=True
     ).recall("日本 2040 年核电占比多少？中国 2025 年风光合计并网多少、占比多少？")
     assert set(result.memory_ids) == {"m1", "m2"}
+
+
+@pytest.mark.asyncio
+async def test_multifact_coverage_cannot_override_judge_rejection(store):
+    """plan/42：判定明确拒绝的卡不许被覆盖加回（80 无关题误召回根因）。"""
+    seed(
+        store,
+        make_record("m1", "日本核电占比", "2040 年核电占比约两成"),
+        make_record("m2", "中国风光装机", "2025 年风光合计并网 18.4 亿千瓦、占比 47.3%"),
+    )
+
+    async def gate(**kwargs):
+        import re
+
+        text = kwargs["messages"][1]["content"]
+        if "选出最多 3 条" in text:
+            return '{"selected": ["m1", "m2"]}'
+        idx = 0
+        for line in str(text).splitlines():
+            m = re.match(r"\[(\d+)\] (.*)", line)
+            if m and "2040 年核电占比" in m.group(2):
+                idx = int(m.group(1))
+        return f"[{idx}]"  # 只放行 m1；m2 被判定拒绝
+
+    result = await make_manager(
+        store, llm_gate=True, judge=gate, multifact_coverage=True
+    ).recall("日本 2040 年核电占比多少？中国 2025 年风光合计并网多少、占比多少？")
+    assert result.memory_ids == ["m1"]
 
 
 @pytest.mark.asyncio
