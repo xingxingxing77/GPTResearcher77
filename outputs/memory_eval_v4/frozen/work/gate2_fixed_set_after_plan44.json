@@ -1,0 +1,191 @@
+{
+ "collection": "gptr_memory_eval_v4_expanded2",
+ "judge_fail_closed": true,
+ "cases": {
+  "Z081": {
+   "delivered": [
+    "20854a68",
+    "20c4de88",
+    "5a9442e7"
+   ],
+   "seconds": 229.9,
+   "error": "",
+   "evidence_hit": [
+    "20854a68",
+    "5a9442e7"
+   ],
+   "evidence_full": true,
+   "expected": "boundary",
+   "status": "pass"
+  },
+  "Z084": {
+   "delivered": [
+    "88730511"
+   ],
+   "seconds": 42.9,
+   "error": "",
+   "evidence_hit": [
+    "88730511"
+   ],
+   "evidence_full": false,
+   "expected": "no_lost",
+   "status": "pass"
+  },
+  "Z093": {
+   "delivered": [
+    "a0b9b3a7"
+   ],
+   "seconds": 79.7,
+   "error": "",
+   "evidence_hit": [
+    "a0b9b3a7"
+   ],
+   "evidence_full": false,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "Z145": {
+   "delivered": [
+    "4e7a4c93",
+    "a690c02f"
+   ],
+   "seconds": 249.1,
+   "error": "",
+   "evidence_hit": [
+    "4e7a4c93",
+    "a690c02f"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "W021": {
+   "delivered": [
+    "62800267",
+    "79f5f513",
+    "7db5b058"
+   ],
+   "seconds": 85.1,
+   "error": "",
+   "evidence_hit": [
+    "62800267",
+    "7db5b058"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "H039": {
+   "delivered": [
+    "0254252e",
+    "ee458099"
+   ],
+   "seconds": 30.1,
+   "error": "",
+   "evidence_hit": [
+    "ee458099",
+    "0254252e"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "M17": {
+   "delivered": [
+    "24d59f36",
+    "4d139c43",
+    "8f2029b8"
+   ],
+   "seconds": 148.4,
+   "error": "",
+   "evidence_hit": [
+    "24d59f36",
+    "4d139c43"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "H26": {
+   "delivered": [],
+   "seconds": 15.1,
+   "error": "",
+   "retry_delivered": [],
+   "retry_seconds": 17.6,
+   "retry_error": "",
+   "evidence_hit": [],
+   "evidence_full": false,
+   "expected": "exempt",
+   "status": "exempt"
+  },
+  "S01": {
+   "delivered": [
+    "f96a6063"
+   ],
+   "seconds": 22.3,
+   "error": "",
+   "evidence_hit": [
+    "f96a6063"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "S03": {
+   "delivered": [
+    "509113ed"
+   ],
+   "seconds": 29.9,
+   "error": "",
+   "evidence_hit": [
+    "509113ed"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "S04": {
+   "delivered": [
+    "863c4e1d"
+   ],
+   "seconds": 15.5,
+   "error": "",
+   "evidence_hit": [
+    "863c4e1d"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "S05": {
+   "delivered": [
+    "4d59faa1"
+   ],
+   "seconds": 23.0,
+   "error": "",
+   "evidence_hit": [
+    "4d59faa1"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "S15": {
+   "delivered": [
+    "f66569c2"
+   ],
+   "seconds": 22.2,
+   "error": "",
+   "evidence_hit": [
+    "f66569c2"
+   ],
+   "evidence_full": true,
+   "expected": "boundary",
+   "status": "pass"
+  }
+ },
+ "status_counts": {
+  "pass": 12,
+  "exempt": 1
+ }
+}
