@@ -1,0 +1,25 @@
+{
+ "collection": "gptr_episodic_smoke_20261125",
+ "tasks": [
+  {
+   "query": "2025 年诺贝尔物理学奖的获奖成果和意义是什么？",
+   "seconds": 214.8,
+   "error": "AttributeError: 'float' object has no attribute 'total_cost'",
+   "memory_docs": 0,
+   "sources": 12,
+   "cost": null
+  },
+  {
+   "query": "宏观量子隧穿现象在量子计算领域的后续应用有哪些？",
+   "seconds": 340.3,
+   "error": "AttributeError: 'float' object has no attribute 'total_cost'",
+   "memory_docs": 1,
+   "sources": 16,
+   "cost": null
+  }
+ ],
+ "memories_after_task1": 1,
+ "memories_after_task2": 2,
+ "peak_memory_mb": 169.8,
+ "cleanup": true
+}
