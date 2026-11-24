@@ -20,18 +20,25 @@ CFG = __import__("types").SimpleNamespace(
 
 
 class RoutingFakeGateCall:
-    """按提示词路由的假判定通道：判定（记忆筛选器）返回可配置下标；选择器返回可配置 choice 序列。"""
+    """按提示词路由的假判定通道：判定（记忆筛选器）返回可配置下标；选择器返回可配置 choice 序列。
 
-    def __init__(self, judge_return: str, choices: list[str]):
+    plan/46：单卡判定与批量判定共用"记忆筛选器" system，按 user 里的 answerable 字段区分。
+    """
+
+    def __init__(self, judge_return: str, choices: list[str], single_return: str = '{"answerable": false}'):
         self.judge_return = judge_return
         self.choices = list(choices)
+        self.single_return = single_return
         self.selector_calls = 0
 
     async def __call__(self, *, messages, model=None, llm_provider=None,
                        temperature=0.0, max_tokens=512, llm_kwargs=None,
                        cost_callback=None, **_extra):
         system = messages[0]["content"]
+        user = messages[1]["content"] if len(messages) > 1 else ""
         if "记忆筛选器" in system:
+            if '"answerable"' in user:
+                return self.single_return
             return self.judge_return
         assert "记忆选择器" in system
         choice = self.choices[min(self.selector_calls, len(self.choices) - 1)]
@@ -66,6 +73,7 @@ def make_manager(store, vector, *, rerank=None, gate_call=None,
         selector_enabled=selector_enabled,
         partial_fallback=partial_fallback,
         judge_fail_closed=judge_fail_closed,
+        gate_mode="batch",
     )
 
 
@@ -146,35 +154,33 @@ async def test_selector_failure_falls_back_to_rerank_top3(store):
 
 
 @pytest.mark.asyncio
-async def test_partial_fallback_majority_delivers_one(store):
-    """plan/30：判定全拒 + 部分型查询 → 多数票只交付选中的 1 条。"""
+async def test_partial_fallback_single_delivers_one(store):
+    """plan/46：判定全拒 + 部分型查询 + 最高分卡通过单卡判定 → 只交付这 1 条。"""
     _seed_five(store)
     query = "香港稳定币最低资本是多少，储备比例要求多少？"
-    gate = RoutingFakeGateCall(judge_return="[]", choices=["B", "B", "B", "A", "A"])
-    rerank = FakeRerank(default_score=0.9)
+    gate = RoutingFakeGateCall(
+        judge_return="[]", choices=[], single_return='{"answerable": true}'
+    )
+    rerank = FakeRerank(default_score=5.0)
 
     result = await make_manager(
         store, [1.0, 0.0, 0.0], rerank=rerank, gate_call=gate,
         selector_enabled=False, partial_fallback=True,
     ).recall(query)
 
-    import hashlib
-
-    labeled_order = sorted(
-        [f"m{i}" for i in range(1, 6)],
-        key=lambda m: hashlib.sha1(f"prod|{query}|{m}".encode("utf-8")).hexdigest(),
-    )
-    assert result.memory_ids == [labeled_order[1]]
-    assert gate.selector_calls == 5
+    assert len(result.memory_ids) == 1
+    assert gate.selector_calls == 0  # 不再走多数票选择器
 
 
 @pytest.mark.asyncio
-async def test_partial_fallback_no_majority_keeps_empty(store):
-    """plan/30：无多数票 → 保持空返回，不追加 rerank 兜底。"""
+async def test_partial_fallback_single_false_keeps_empty(store):
+    """plan/46：单卡判定为否 → 保持空返回，不追加兜底。"""
     _seed_five(store)
     query = "香港稳定币最低资本是多少，储备比例要求多少？"
-    gate = RoutingFakeGateCall(judge_return="[]", choices=["A", "B", "C", "D", "E"])
-    rerank = FakeRerank(default_score=0.9)
+    gate = RoutingFakeGateCall(
+        judge_return="[]", choices=[], single_return='{"answerable": false}'
+    )
+    rerank = FakeRerank(default_score=5.0)
 
     result = await make_manager(
         store, [1.0, 0.0, 0.0], rerank=rerank, gate_call=gate,
@@ -182,7 +188,7 @@ async def test_partial_fallback_no_majority_keeps_empty(store):
     ).recall(query)
 
     assert result.memory_ids == []
-    assert gate.selector_calls == 5
+    assert gate.selector_calls == 0
 
 
 @pytest.mark.asyncio

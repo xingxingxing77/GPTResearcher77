@@ -84,6 +84,7 @@ def make_manager(
         multifact_coverage=multifact_coverage,
         combination_check=combination_check,
         judge_fail_closed=judge_fail_closed,
+        gate_mode="batch",
     )
 
 

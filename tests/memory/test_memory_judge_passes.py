@@ -60,6 +60,7 @@ def make_manager(store, vector, *, gate_call, judge_passes):
         top_k=3,
         token_budget=2000,
         judge_passes=judge_passes,
+        gate_mode="batch",
     )
 
 
