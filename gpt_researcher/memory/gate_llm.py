@@ -21,7 +21,7 @@ def make_anthropic_gate_call(
     api_base: str | None = None,
     api_key_env: str = "ARK_API_KEY",
     model: str | None = None,
-    timeout_seconds: float = 120.0,
+    timeout_seconds: float = 300.0,
 ) -> Callable[..., Awaitable[str]]:
     """构造与 _llm_answerability_judge 的 llm_call 签名兼容的异步调用。
 
@@ -68,18 +68,25 @@ def make_anthropic_gate_call(
             "model": target_model,
             # 思考型模型（GLM-5.3-flash）的思考与回答共享输出额度：8 条批量判定
             # 给 1024 会被思考占满截断→解析失败→失败放行（D6 阶段 I 教训，
-            # 2026-11-08 全量复测以 8192 实测 0 失败），故下限提至 8192
-            "max_tokens": max(int(max_tokens) * 4, 8192),
+            # 2026-11-08 全量复测以 8192 实测 0 失败）。2026-11-23 报告 69/plan 41：
+            # 复合题长思考可打满 8192（stop_reason=max_tokens→正文空），下限提至
+            # 16384；空文本时再重试一次并把额度翻倍（封顶 32768）。
+            "max_tokens": max(int(max_tokens) * 4, 16384),
             "temperature": temperature,
             "messages": chat,
         }
         if system:
             body["system"] = system
-        # 瞬时错误（网络异常、429/5xx）重试一次；再失败仍抛异常走 fail-open
+        # 两种重试各限一次：网络异常/429/5xx；空文本或 stop_reason=max_tokens（额度翻倍）。
+        # 内层超时须大于 episodic 外层判定时限（150 秒），否则内层先掐断外层形同虚设。
+        quota = max(int(max_tokens) * 4, 16384)
+        network_retried = False
+        empty_retried = False
         response: httpx.Response | None = None
-        for attempt in range(2):
-            if attempt:
-                await asyncio.sleep(3)
+        data: dict[str, Any] | None = None
+        text = ""
+        for _attempt in range(3):
+            body["max_tokens"] = quota
             try:
                 async with httpx.AsyncClient(timeout=timeout_seconds) as client:
                     response = await client.post(
@@ -88,26 +95,36 @@ def make_anthropic_gate_call(
                         json=body,
                     )
             except httpx.HTTPError:
-                if attempt == 0:
-                    continue
-                raise
-            if response.status_code in (429, 500, 502, 503, 529) and attempt == 0:
+                if network_retried:
+                    raise
+                network_retried = True
+                await asyncio.sleep(3)
                 continue
+            if response.status_code in (429, 500, 502, 503, 529) and not network_retried:
+                network_retried = True
+                await asyncio.sleep(3)
+                continue
+            if response.status_code == 200:
+                data = response.json()
+                text = "".join(
+                    block.get("text", "")
+                    for block in data.get("content", [])
+                    if isinstance(block, dict) and block.get("type") == "text"
+                )
+                if cost_callback is not None:
+                    usage = data.get("usage") or {}
+                    tokens = float(usage.get("input_tokens", 0) + usage.get("output_tokens", 0))
+                    if tokens:
+                        cost_callback(tokens)
+                if (not text.strip() or data.get("stop_reason") == "max_tokens") and not empty_retried:
+                    empty_retried = True
+                    quota = min(quota * 2, 32768)
+                    await asyncio.sleep(1)
+                    continue
             break
         if response is None or response.status_code != 200:
             status = getattr(response, "status_code", "network_error")
             raise RuntimeError(f"云端判定返回 {status}")
-        data = response.json()
-        text = "".join(
-            block.get("text", "")
-            for block in data.get("content", [])
-            if isinstance(block, dict) and block.get("type") == "text"
-        )
-        if cost_callback is not None:
-            usage = data.get("usage") or {}
-            tokens = float(usage.get("input_tokens", 0) + usage.get("output_tokens", 0))
-            if tokens:
-                cost_callback(tokens)
         if not text.strip():
             raise RuntimeError("云端判定返回空文本")
         return text
