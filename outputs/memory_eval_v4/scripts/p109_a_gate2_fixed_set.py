@@ -94,7 +94,7 @@ async def main():
         rerank=RerankClient(base_url="http://127.0.0.1:8081"), rerank_min_score=2.8,
         year_gate=True, llm_gate=True, llm_gate_call=gate_call, gate_cfg=GATE_CFG,
         top_k=3, token_budget=2000, selector_enabled=False,
-        partial_fallback=False, judge_fail_closed=True,
+        partial_fallback=os.environ.get("MEMORY_PARTIAL_FALLBACK") == "1", judge_fail_closed=True,
         multifact_coverage=True, combination_check=True, freeze_usage=True,
     )
 
