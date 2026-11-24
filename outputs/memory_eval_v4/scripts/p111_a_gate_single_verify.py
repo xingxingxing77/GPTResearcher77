@@ -111,6 +111,7 @@ async def main():
         partial_fallback=os.environ.get("MEMORY_PARTIAL_FALLBACK") == "1", judge_fail_closed=True,
         multifact_coverage=True, combination_check=True, freeze_usage=True,
         gate_mode="single",
+        subq_gaps=os.environ.get("MEMORY_SUBQ_GAPS") == "1",
     )
 
     async def recall_once(q):
@@ -118,7 +119,8 @@ async def main():
         try:
             rec = await manager.recall(q)
             return {"delivered": sorted(str(x)[:8] for x in (rec.memory_ids or [])),
-                    "seconds": round(time.perf_counter() - t0, 1), "error": ""}
+                    "seconds": round(time.perf_counter() - t0, 1), "error": "",
+                    "gaps": list(getattr(rec, "gaps", []) or [])}
         except Exception as exc:
             return {"delivered": [], "seconds": round(time.perf_counter() - t0, 1),
                     "error": f"{type(exc).__name__}: {str(exc)[:120]}"}
@@ -156,7 +158,7 @@ async def main():
         all_calls.extend(current["calls"])
         print(f"[{i}/{len(CASES_ALL)}] {case['id']} delivered={len(delivered)} hit={len(hit)} "
               f"sec={row['seconds']} gate_calls={len(current['calls'])} "
-              f"gate_max={row['gate_max_seconds']} status={row['status']}", flush=True)
+              f"gate_max={row['gate_max_seconds']} status={row['status']} gaps={len(row.get('gaps', []))}", flush=True)
 
     secs = sorted(all_calls)
     summary = {

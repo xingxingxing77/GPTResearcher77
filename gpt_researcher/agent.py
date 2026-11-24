@@ -272,6 +272,8 @@ class GPTResearcher:
                     gate_cfg=self.cfg,
                     cost_callback=self.add_costs,
                     freeze_usage=bool(getattr(self.cfg, "memory_freeze_usage", False)),
+                    # plan/47：复合题缺口表达（分解+覆盖核对）产品默认开；关闭走配置。
+                    subq_gaps=bool(getattr(self.cfg, "memory_subq_gaps", True)),
                     trace_sink=(
                         (lambda name, data: _json_handler.log_event(name, data))
                         if _json_handler is not None

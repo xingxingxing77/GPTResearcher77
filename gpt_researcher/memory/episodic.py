@@ -119,6 +119,8 @@ GATE_SINGLE_CONCURRENCY = 6
 # plan/46：受控兜底单卡捷径——池内最高分卡达到该分数才做一次二值判定，硬超时 10 秒。
 FALLBACK_MIN_SCORE = 4.0
 FALLBACK_TIMEOUT_SECONDS = 10.0
+# plan/47：复合题分解与缺口表达——分解调用硬超时（单次 ≤10 秒）。
+DECOMPOSE_TIMEOUT_SECONDS = 10.0
 # 多事实覆盖与组合前提核验的独立超时；失败均保留判定结果（fail-open）
 COVERAGE_TIMEOUT_SECONDS = 45
 COMBINATION_TIMEOUT_SECONDS = 30
@@ -739,6 +741,99 @@ def _coverage_selected_allowed(
     return allowed, blocked
 
 
+async def _decompose_query(
+    query: str,
+    *,
+    cfg: Any,
+    llm_call: Callable[..., Awaitable[str]] | None = None,
+    cost_callback: Callable[[float], None] | None = None,
+) -> list[str] | None:
+    """plan/47：把复合查询拆成 2-4 个子问题；失败/非复合返回 None（回退现有行为）。"""
+    system = "你是查询分解器。只输出 JSON，不解释。"
+    user = f"""把下面的查询拆成 2-4 个并列的子问题（保留原词，不扩写、不回答）：
+查询：{query}
+
+只输出 JSON 数组，例如 ["子问题一", "子问题二"]。如果查询本身不是并列的多问题，输出 []。"""
+    call = llm_call or _default_llm_call
+    response = await asyncio.wait_for(
+        call(
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            model=cfg.fast_llm_model,
+            llm_provider=cfg.fast_llm_provider,
+            temperature=0.0,
+            max_tokens=1024,
+            llm_kwargs=getattr(cfg, "llm_kwargs", None),
+            cost_callback=cost_callback,
+        ),
+        timeout=DECOMPOSE_TIMEOUT_SECONDS,
+    )
+    match = re.search(r"\[[\s\S]*?\]", str(response or ""))
+    if not match:
+        return None
+    try:
+        data = json.loads(match.group(0))
+    except Exception:
+        return None
+    if not isinstance(data, list):
+        return None
+    subqs = [str(x).strip() for x in data if isinstance(x, str) and str(x).strip()]
+    return subqs if 1 <= len(subqs) <= 4 else None
+
+
+async def _llm_subquestion_coverage(
+    subquestions: list[str],
+    delivered: list[tuple[str, str]],
+    *,
+    cfg: Any,
+    llm_call: Callable[..., Awaitable[str]] | None = None,
+    cost_callback: Callable[[float], None] | None = None,
+) -> list[int] | None:
+    """plan/47：一次调用判断哪些子问题被交付记忆直接回答（有具体事实，非仅话题相关）。"""
+    qs = "\n".join(f"[{i}] {q}" for i, q in enumerate(subquestions))
+    docs = (
+        "\n".join(f"[{mid[:8]}] {_one_line(text)[:400]}" for mid, text in delivered)
+        or "（无交付记忆）"
+    )
+    system = "你是覆盖核对员。只依据给定文本判断，输出 JSON，不解释。"
+    user = f"""子问题：
+{qs}
+
+已交付记忆摘要：
+{docs}
+
+判断每个子问题是否被某条交付记忆直接回答（必须包含回答所需的具体事实；仅话题相关不算）。
+只输出 JSON 数组：被回答的子问题编号，例如 [0,2]；全部未被回答输出 []。"""
+    call = llm_call or _default_llm_call
+    response = await asyncio.wait_for(
+        call(
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            model=cfg.fast_llm_model,
+            llm_provider=cfg.fast_llm_provider,
+            temperature=0.0,
+            max_tokens=512,
+            llm_kwargs=getattr(cfg, "llm_kwargs", None),
+            cost_callback=cost_callback,
+        ),
+        timeout=COVERAGE_TIMEOUT_SECONDS,
+    )
+    match = re.search(r"\[[\s\S]*?\]", str(response or ""))
+    if not match:
+        return None
+    try:
+        data = json.loads(match.group(0))
+    except Exception:
+        return None
+    if not isinstance(data, list):
+        return None
+    return sorted({i for i in data if isinstance(i, int) and 0 <= i < len(subquestions)})
+
+
 async def _llm_multifact_coverage(
     query: str,
     candidates: list[tuple[str, str]],
@@ -964,6 +1059,7 @@ class EpisodicMemoryManager:
         multifact_coverage: bool = False,
         combination_check: bool = False,
         gate_mode: str | None = None,
+        subq_gaps: bool = False,
     ) -> None:
         self.store = store
         self.embeddings = embeddings
@@ -996,6 +1092,9 @@ class EpisodicMemoryManager:
         # 判定模式（plan/45）：single = 逐卡并发判定（默认，p95 16 秒）；batch = 一次
         # 批量判定（旧默认，长尾 167–256 秒）。回滚：设 MEMORY_GATE_MODE=batch。
         self.gate_mode = (gate_mode or os.environ.get("MEMORY_GATE_MODE", "single")).lower()
+        # 复合题缺口表达（plan/47）：分解子问题 + 覆盖核对，未覆盖写 RecallResult.gaps。
+        # 默认关闭，plan/47 验收通过后切开。
+        self.subq_gaps = bool(subq_gaps)
         # 两阶段覆盖（plan/29 后续，报告 52）：双事实查询在完整判定池上补覆盖，只加不减；
         # 组合前提核验：关系型查询若没有候选覆盖两条腿，整题拒绝（L2 误召回护栏）。
         self.multifact_coverage = multifact_coverage
@@ -1619,6 +1718,49 @@ class EpisodicMemoryManager:
             except Exception as exc:
                 logger.warning("情景记忆 mark_used 失败（已忽略）：%s", exc)
 
+        # 9. 复合题缺口表达（plan/47）：分解子问题 + 一次覆盖核对，未覆盖的写 gaps。
+        # 触发条件含"空交付"：正则粗判 _looks_multi_fact 漏判的复合题（如 H26 无问号），
+        # 在空返回时也要能说明缺什么。
+        gaps: list[str] = []
+        if self.subq_gaps and (_looks_multi_fact(query) or not memory_ids):
+            remaining = max(0.0, deadline - perf_counter())
+            if remaining > 2:
+                try:
+                    subqs = await asyncio.wait_for(
+                        _decompose_query(
+                            query,
+                            cfg=self._gate_cfg,
+                            llm_call=self.llm_gate_call,
+                            cost_callback=self.cost_callback,
+                        ),
+                        timeout=min(remaining, DECOMPOSE_TIMEOUT_SECONDS),
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("记忆查询分解失败：%s", exc)
+                    subqs = None
+                if subqs:
+                    try:
+                        covered = await asyncio.wait_for(
+                            _llm_subquestion_coverage(
+                                subqs,
+                                [(mid, _one_line(records[mid].summary)) for mid in memory_ids],
+                                cfg=self._gate_cfg,
+                                llm_call=self.llm_gate_call,
+                                cost_callback=self.cost_callback,
+                            ),
+                            timeout=min(remaining, COVERAGE_TIMEOUT_SECONDS),
+                        )
+                    except Exception as exc:  # noqa: BLE001
+                        logger.warning("记忆子问题覆盖判定失败：%s", exc)
+                        covered = None
+                    if covered is not None:
+                        covered_set = set(covered)
+                        gaps = [q for i, q in enumerate(subqs) if i not in covered_set]
+                    self._trace(
+                        "memory.coverage_gaps",
+                        {"query": str(query)[:80], "subquestions": subqs, "gaps": gaps},
+                    )
+
         return self._finish(
             RecallResult(
                 documents=documents_out,
@@ -1626,6 +1768,7 @@ class EpisodicMemoryManager:
                 memory_ids=memory_ids,
                 dropped=dropped,
                 tokens=tokens,
+                gaps=gaps,
             ),
             query,
             started,

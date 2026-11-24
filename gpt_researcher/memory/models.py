@@ -68,6 +68,8 @@ class RecallResult:
     memory_ids: list[str] = field(default_factory=list)
     dropped: list[tuple[str, str]] = field(default_factory=list)
     tokens: int = 0
+    # plan/47：复合题缺口表达——分解出的子问题里，未被交付记忆覆盖的那些。
+    gaps: list[str] = field(default_factory=list)
 
 
 @dataclass
