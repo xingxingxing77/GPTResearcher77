@@ -308,3 +308,24 @@ def test_agent_invalid_db_path_ignored_by_qdrant_wiring(monkeypatch, tmp_path):
         event == "memory.error" and payload.get("stage") == "init"
         for event, payload in handler.events
     )
+
+
+def test_prefix_memory_injects_gap_note_without_docs():
+    conductor = ResearchConductor(FakeResearcher())
+    conductor._memory_gaps = ["最低资本是多少", "储备比例要求多少"]
+
+    prefixed = conductor._prefix_memory("x")
+    assert "记忆缺口" in prefixed
+    assert "最低资本是多少" in prefixed
+    assert prefixed.endswith("x")
+
+
+def test_prefix_memory_injects_gap_note_with_docs():
+    conductor = ResearchConductor(FakeResearcher())
+    conductor._memory_docs = [memory_doc()]
+    conductor._memory_gaps = ["储备比例要求多少"]
+
+    prefixed = conductor._prefix_memory("context")
+    assert prefixed.startswith("来源：https://memory.example/1")
+    assert "记忆缺口" in prefixed
+    assert "context" in prefixed

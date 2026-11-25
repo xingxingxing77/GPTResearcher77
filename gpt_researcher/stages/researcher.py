@@ -44,6 +44,8 @@ class ResearchConductor:
         self.json_handler = get_task_json_handler()
         self._run_id = ""
         self._memory_docs: list = []
+        # plan/49：复合题缺口（来自 RecallResult.gaps）注入研究上下文，避免编造。
+        self._memory_gaps: list = []
         # 多源（MCP）检索编排：策略/缓存/冗余判定自 M5 起剥离到 retrieval 层，
         # 权威实例挂在 researcher 上（GPTResearcher.multi_source），此处不另建
 
@@ -56,6 +58,7 @@ class ResearchConductor:
         """顶层研究开始时召回一次情景记忆，并入账为 Origin.MEMORY。"""
         self._run_id = uuid4().hex
         self._memory_docs = []
+        self._memory_gaps = []
         manager = getattr(self.researcher, "episodic_memory", None)
         if manager is None or not self._is_top_level():
             return
@@ -65,6 +68,7 @@ class ResearchConductor:
             self.logger.warning("情景记忆召回失败（已忽略）：%s", exc)
             self._trace_memory_error("recall.manager", exc)
             return
+        self._memory_gaps = list(getattr(result, "gaps", []) or [])
         documents = list(result.documents)
         if not documents:
             return
@@ -74,10 +78,22 @@ class ResearchConductor:
         self._memory_docs = added or documents
 
     def _prefix_memory(self, data):
-        """把记忆块放在最终上下文之前；无记忆时原样返回。"""
-        if not self._memory_docs:
+        """把记忆块放在最终上下文之前；记忆缺失的子问题以"缺口说明"提示，避免编造。"""
+        gap_note = ""
+        if self._memory_gaps:
+            items = "；".join(str(g)[:120] for g in self._memory_gaps[:5])
+            gap_note = (
+                "记忆缺口：长期记忆中没有以下问题的可用信息，回答相关部分时请如实说明"
+                f"缺少依据，不要编造：{items}"
+            )
+        if not self._memory_docs and not gap_note:
             return data
-        memory_text = format_context_items(self._memory_docs)
+        parts = []
+        if self._memory_docs:
+            parts.append(format_context_items(self._memory_docs))
+        if gap_note:
+            parts.append(gap_note)
+        memory_text = "\n\n".join(parts)
         if isinstance(data, list):
             return [memory_text, *data]
         if isinstance(data, str):
