@@ -1,0 +1,637 @@
+{
+ "meta": {
+  "ts": "2026-11-25 23:07:16",
+  "order": "random per case",
+  "groups": [
+   "current",
+   "a",
+   "b",
+   "c"
+  ]
+ },
+ "results": {
+  "Z081": {
+   "b": {
+    "runs": [
+     {
+      "group": "b",
+      "qid": "Z081",
+      "approved": [
+       0,
+       1,
+       2,
+       4
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 16.9,
+      "single_tokens": {
+       "in": 3213,
+       "out": 3315
+      },
+      "complement_seconds": 105.7,
+      "total_seconds": 122.6,
+      "all_tokens": {
+       "in": 3852,
+       "out": 9321
+      },
+      "over90": true,
+      "call_count": 9
+     },
+     {
+      "group": "b",
+      "qid": "Z081",
+      "approved": [
+       0,
+       1,
+       2,
+       4
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 55.1,
+      "single_tokens": {
+       "in": 3213,
+       "out": 5306
+      },
+      "complement_seconds": 29.1,
+      "total_seconds": 84.2,
+      "all_tokens": {
+       "in": 3852,
+       "out": 7001
+      },
+      "over90": false,
+      "call_count": 9
+     },
+     {
+      "group": "b",
+      "qid": "Z081",
+      "approved": [
+       2,
+       4
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 25.1,
+      "single_tokens": {
+       "in": 3213,
+       "out": 3568
+      },
+      "complement_seconds": 141.3,
+      "total_seconds": 166.4,
+      "all_tokens": {
+       "in": 3852,
+       "out": 11335
+      },
+      "over90": true,
+      "call_count": 9
+     }
+    ]
+   },
+   "current": {
+    "runs": [
+     {
+      "group": "current",
+      "qid": "Z081",
+      "approved": [
+       2,
+       4
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 17.6,
+      "single_tokens": {
+       "in": 3213,
+       "out": 3197
+      },
+      "complement_seconds": 37.7,
+      "total_seconds": 55.3,
+      "all_tokens": {
+       "in": 4118,
+       "out": 5263
+      },
+      "over90": false,
+      "call_count": 9
+     },
+     {
+      "group": "current",
+      "qid": "Z081",
+      "approved": [
+       2,
+       4
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [
+       "complement: 判定返回空文本/错误（status=200）"
+      ],
+      "single_seconds": 14.6,
+      "single_tokens": {
+       "in": 3213,
+       "out": 3493
+      },
+      "complement_seconds": 235.8,
+      "total_seconds": 250.3,
+      "all_tokens": {
+       "in": 4118,
+       "out": 19877
+      },
+      "over90": true,
+      "call_count": 9
+     },
+     {
+      "group": "current",
+      "qid": "Z081",
+      "approved": [
+       2,
+       4
+      ],
+      "timeouts": 1,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 37.2,
+      "single_tokens": {
+       "in": 3213,
+       "out": 4577
+      },
+      "complement_seconds": 240.0,
+      "total_seconds": 277.2,
+      "all_tokens": {
+       "in": 3213,
+       "out": 4577
+      },
+      "over90": true,
+      "call_count": 8
+     }
+    ]
+   },
+   "a": {
+    "runs": [
+     {
+      "group": "a",
+      "qid": "Z081",
+      "approved": [
+       2,
+       4
+      ],
+      "timeouts": 1,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 17.0,
+      "single_tokens": {
+       "in": 3213,
+       "out": 3236
+      },
+      "complement_seconds": 90.0,
+      "total_seconds": 107.0,
+      "all_tokens": {
+       "in": 3213,
+       "out": 3236
+      },
+      "over90": true,
+      "call_count": 8
+     },
+     {
+      "group": "a",
+      "qid": "Z081",
+      "approved": [
+       2,
+       4
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 17.8,
+      "single_tokens": {
+       "in": 3213,
+       "out": 3125
+      },
+      "complement_seconds": 42.4,
+      "total_seconds": 60.1,
+      "all_tokens": {
+       "in": 4118,
+       "out": 5533
+      },
+      "over90": false,
+      "call_count": 9
+     },
+     {
+      "group": "a",
+      "qid": "Z081",
+      "approved": [
+       2,
+       4
+      ],
+      "timeouts": 1,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 28.3,
+      "single_tokens": {
+       "in": 3213,
+       "out": 3690
+      },
+      "complement_seconds": 90.0,
+      "total_seconds": 118.3,
+      "all_tokens": {
+       "in": 3213,
+       "out": 3690
+      },
+      "over90": true,
+      "call_count": 8
+     }
+    ]
+   },
+   "c": {
+    "runs": [
+     {
+      "group": "c",
+      "qid": "Z081",
+      "approved": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 34.2,
+      "single_tokens": {
+       "in": 3213,
+       "out": 4135
+      },
+      "complement_seconds": 12.4,
+      "total_seconds": 46.6,
+      "all_tokens": {
+       "in": 5990,
+       "out": 4790
+      },
+      "over90": false,
+      "call_count": 11
+     },
+     {
+      "group": "c",
+      "qid": "Z081",
+      "approved": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 31.4,
+      "single_tokens": {
+       "in": 3213,
+       "out": 4554
+      },
+      "complement_seconds": 11.0,
+      "total_seconds": 42.4,
+      "all_tokens": {
+       "in": 5990,
+       "out": 5134
+      },
+      "over90": false,
+      "call_count": 11
+     },
+     {
+      "group": "c",
+      "qid": "Z081",
+      "approved": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 18.0,
+      "single_tokens": {
+       "in": 3213,
+       "out": 3157
+      },
+      "complement_seconds": 11.0,
+      "total_seconds": 29.1,
+      "all_tokens": {
+       "in": 5990,
+       "out": 3747
+      },
+      "over90": false,
+      "call_count": 11
+     }
+    ]
+   }
+  },
+  "M17": {
+   "c": {
+    "runs": [
+     {
+      "group": "c",
+      "qid": "M17",
+      "approved": [
+       3
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 12.6,
+      "single_tokens": {
+       "in": 4591,
+       "out": 3283
+      },
+      "complement_seconds": 25.2,
+      "total_seconds": 37.8,
+      "all_tokens": {
+       "in": 6682,
+       "out": 4746
+      },
+      "over90": false,
+      "call_count": 14
+     },
+     {
+      "group": "c",
+      "qid": "M17",
+      "approved": [
+       3
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 13.2,
+      "single_tokens": {
+       "in": 4591,
+       "out": 2919
+      },
+      "complement_seconds": 24.3,
+      "total_seconds": 37.5,
+      "all_tokens": {
+       "in": 4634,
+       "out": 4353
+      },
+      "over90": false,
+      "call_count": 14
+     },
+     {
+      "group": "c",
+      "qid": "M17",
+      "approved": [
+       3
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 12.5,
+      "single_tokens": {
+       "in": 4591,
+       "out": 3092
+      },
+      "complement_seconds": 25.3,
+      "total_seconds": 37.8,
+      "all_tokens": {
+       "in": 4634,
+       "out": 4474
+      },
+      "over90": false,
+      "call_count": 14
+     }
+    ]
+   },
+   "b": {
+    "runs": [
+     {
+      "group": "b",
+      "qid": "M17",
+      "approved": [
+       0,
+       1
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 11.3,
+      "single_tokens": {
+       "in": 4591,
+       "out": 2851
+      },
+      "complement_seconds": 145.0,
+      "total_seconds": 156.3,
+      "all_tokens": {
+       "in": 5283,
+       "out": 12354
+      },
+      "over90": true,
+      "call_count": 13
+     },
+     {
+      "group": "b",
+      "qid": "M17",
+      "approved": [],
+      "timeouts": 1,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 11.6,
+      "single_tokens": {
+       "in": 4591,
+       "out": 3039
+      },
+      "complement_seconds": 240.0,
+      "total_seconds": 251.6,
+      "all_tokens": {
+       "in": 4591,
+       "out": 3039
+      },
+      "over90": true,
+      "call_count": 12
+     },
+     {
+      "group": "b",
+      "qid": "M17",
+      "approved": [
+       1
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 11.9,
+      "single_tokens": {
+       "in": 4591,
+       "out": 2893
+      },
+      "complement_seconds": 171.4,
+      "total_seconds": 183.3,
+      "all_tokens": {
+       "in": 5283,
+       "out": 13830
+      },
+      "over90": true,
+      "call_count": 13
+     }
+    ]
+   },
+   "a": {
+    "runs": [
+     {
+      "group": "a",
+      "qid": "M17",
+      "approved": [
+       1,
+       3
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 10.9,
+      "single_tokens": {
+       "in": 4591,
+       "out": 2961
+      },
+      "complement_seconds": 42.3,
+      "total_seconds": 53.2,
+      "all_tokens": {
+       "in": 5610,
+       "out": 5868
+      },
+      "over90": false,
+      "call_count": 13
+     },
+     {
+      "group": "a",
+      "qid": "M17",
+      "approved": [
+       1,
+       3
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 12.9,
+      "single_tokens": {
+       "in": 4591,
+       "out": 2843
+      },
+      "complement_seconds": 13.2,
+      "total_seconds": 26.1,
+      "all_tokens": {
+       "in": 5610,
+       "out": 3705
+      },
+      "over90": false,
+      "call_count": 13
+     },
+     {
+      "group": "a",
+      "qid": "M17",
+      "approved": [
+       1,
+       3
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 11.9,
+      "single_tokens": {
+       "in": 4591,
+       "out": 2979
+      },
+      "complement_seconds": 18.2,
+      "total_seconds": 30.1,
+      "all_tokens": {
+       "in": 5610,
+       "out": 4244
+      },
+      "over90": false,
+      "call_count": 13
+     }
+    ]
+   },
+   "current": {
+    "runs": [
+     {
+      "group": "current",
+      "qid": "M17",
+      "approved": [
+       1,
+       3
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 11.5,
+      "single_tokens": {
+       "in": 4591,
+       "out": 2622
+      },
+      "complement_seconds": 15.2,
+      "total_seconds": 26.6,
+      "all_tokens": {
+       "in": 5610,
+       "out": 3616
+      },
+      "over90": false,
+      "call_count": 13
+     },
+     {
+      "group": "current",
+      "qid": "M17",
+      "approved": [
+       1,
+       3
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 10.7,
+      "single_tokens": {
+       "in": 4591,
+       "out": 2955
+      },
+      "complement_seconds": 55.6,
+      "total_seconds": 66.3,
+      "all_tokens": {
+       "in": 5610,
+       "out": 6471
+      },
+      "over90": false,
+      "call_count": 13
+     },
+     {
+      "group": "current",
+      "qid": "M17",
+      "approved": [
+       1,
+       3
+      ],
+      "timeouts": 0,
+      "fallbacks": 0,
+      "errors": [],
+      "single_seconds": 11.0,
+      "single_tokens": {
+       "in": 4591,
+       "out": 2808
+      },
+      "complement_seconds": 49.1,
+      "total_seconds": 60.1,
+      "all_tokens": {
+       "in": 5610,
+       "out": 6008
+      },
+      "over90": false,
+      "call_count": 13
+     }
+    ]
+   }
+  }
+ }
+}
