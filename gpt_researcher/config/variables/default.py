@@ -30,7 +30,7 @@ DEFAULT_CONFIG: BaseConfig = {
     "USER_AGENT": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.0.0",
     "MAX_SEARCH_RESULTS_PER_QUERY": 5,
     "MEMORY_BACKEND": "local",
-    "MEMORY_ENABLED": False,
+    "MEMORY_ENABLED": True,
     "MEMORY_DB_PATH": "~/.gpt_researcher/episodic.sqlite3",
     "MEMORY_SCOPE": "default",
     # 情景记忆混合检索（plan/17 D4；原开关与阈值不动）

@@ -170,6 +170,9 @@ class GPTResearcher:
         self.verbose = verbose
         self.headers = headers or {}
         self.research_costs = 0.0
+        # 记忆判定的 token 记账（gate/摘要回调传的是 token 数，与美元计价的
+        # research_costs 隔离；2026-11-25 冒烟发现混记会虚增研究成本）。
+        self.memory_cost_tokens = 0.0
         self.step_costs: dict[str, float] = {}
         self._current_step: str = "general"
         self.log_handler = log_handler
@@ -270,7 +273,7 @@ class GPTResearcher:
                         else None
                     ),
                     gate_cfg=self.cfg,
-                    cost_callback=self.add_costs,
+                    cost_callback=self.add_memory_cost_tokens,
                     freeze_usage=bool(getattr(self.cfg, "memory_freeze_usage", False)),
                     # plan/47：复合题缺口表达（分解+覆盖核对）产品默认开；关闭走配置。
                     subq_gaps=bool(getattr(self.cfg, "memory_subq_gaps", True)),
@@ -927,3 +930,7 @@ class GPTResearcher:
                 "total_cost": self.research_costs,
                 "step_name": step,
             })
+
+    def add_memory_cost_tokens(self, tokens: float) -> None:
+        """记忆判定/摘要回调：入参是 token 数（不是美元），单独记账。"""
+        self.memory_cost_tokens += float(tokens)

@@ -1,0 +1,45 @@
+{
+ "collection": "gptr_episodic_smoke_timing_20261125",
+ "tasks": [
+  {
+   "task": "task1_write",
+   "query": "2025 年诺贝尔物理学奖的获奖成果和意义是什么？",
+   "enabled_default": true,
+   "sources": 16,
+   "memory_docs": 0,
+   "total_cost": 0.0365,
+   "total_seconds": 182.1,
+   "recall_seconds": 14.9,
+   "recall_tokens": 0.0,
+   "recall_calls": 1,
+   "write_seconds": 111.6,
+   "write_tokens": 0.0,
+   "write_calls": 1,
+   "memory_tokens": 0,
+   "memory_seconds": 126.5,
+   "memory_seconds_pct": 69.5
+  },
+  {
+   "task": "task2_recall",
+   "query": "宏观量子隧穿现象在量子计算领域的后续应用有哪些？",
+   "enabled_default": true,
+   "sources": 10,
+   "memory_docs": 1,
+   "total_cost": 0.0373,
+   "total_seconds": 172.2,
+   "recall_seconds": 13.2,
+   "recall_tokens": 1074.0,
+   "recall_calls": 1,
+   "write_seconds": 135.8,
+   "write_tokens": 0.0,
+   "write_calls": 1,
+   "memory_tokens": 1074,
+   "memory_seconds": 149.0,
+   "memory_seconds_pct": 86.5
+  }
+ ],
+ "memories_after_task1": 1,
+ "memories_after_task2": 2,
+ "peak_memory_mb": 167.4,
+ "cleanup": true
+}
