@@ -80,13 +80,14 @@ class Routing:
         return "[0, 1]"  # 判定：全放行
 
 
-def make_manager(store, gate, subq_gaps=True):
+def make_manager(store, gate, subq_gaps=True, gate_complement_mode="current"):
     return EpisodicMemoryManager(
         store=store, embeddings=FakeEmbeddings(), scope="default",
         embedding_model="ollama:bge-m3", rerank=FakeRerank(), rerank_min_score=0.0,
         year_gate=False, llm_gate=True, llm_gate_call=gate, gate_cfg=GATE_CFG,
         multifact_coverage=False, combination_check=False,
         judge_fail_closed=True, gate_mode="batch", subq_gaps=subq_gaps,
+        gate_complement_mode=gate_complement_mode,
     )
 
 
@@ -136,7 +137,19 @@ async def test_recall_reports_gaps_for_uncovered_subquestion(store):
 
 @pytest.mark.asyncio
 async def test_recall_no_gaps_when_switch_off(store):
+    """缺口开关关闭且复查为旧行为时，不做任何拆分。"""
     gate = Routing()
     result = await make_manager(store, gate, subq_gaps=False).recall(QUERY)
     assert result.gaps == []
     assert gate.decompose_calls == 0
+
+
+@pytest.mark.asyncio
+async def test_cplus_mode_decomposes_for_gate(store):
+    """plan/52：c_plus 模式在判定期拆分一次（缺口开关关闭也拆分，供复查用）。"""
+    gate = Routing()
+    result = await make_manager(
+        store, gate, subq_gaps=False, gate_complement_mode="c_plus"
+    ).recall(QUERY)
+    assert gate.decompose_calls == 1
+    assert result.gaps == []
