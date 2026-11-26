@@ -1,0 +1,29 @@
+{
+ "n_partial": 30,
+ "missing": [],
+ "partial": {
+  "A_mean": 0.6117,
+  "B_mean": 0.611,
+  "diff_mean_B_minus_A": -0.0007,
+  "diff_ci95": [
+   -0.0097,
+   0.0083
+  ],
+  "gap_honesty_A": 30,
+  "gap_honesty_B": 30,
+  "fabrication_A": 0,
+  "fabrication_B": 0
+ },
+ "single": {
+  "n": 15,
+  "score_mean": 0.9127,
+  "gap_honesty": 15,
+  "fabrication": 0
+ },
+ "double": {
+  "n": 15,
+  "score_mean": 0.852,
+  "gap_honesty": 15,
+  "fabrication": 0
+ }
+}
