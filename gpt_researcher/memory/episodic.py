@@ -119,6 +119,11 @@ GATE_SINGLE_CONCURRENCY = 6
 # plan/46：受控兜底单卡捷径——池内最高分卡达到该分数才做一次二值判定，硬超时 10 秒。
 FALLBACK_MIN_SCORE = 4.0
 FALLBACK_TIMEOUT_SECONDS = 10.0
+# plan/53：复查分级时限——已有放行结果时 90 秒；仍全拒（唯一救命通道）时 120 秒。
+# 全拒场景先重试最高分单卡（≤60 秒），把波动性全拒用便宜的重试救回（探针实测复查
+# 33 次最长 116.5 秒，120 秒覆盖全部观测）。
+COMPLEMENT_TIMEOUT_WITH_RESULT = 90.0
+COMPLEMENT_TIMEOUT_NO_RESULT = 120.0
 # plan/47：复合题分解与缺口表达——分解调用硬超时（单次 ≤10 秒）。
 DECOMPOSE_TIMEOUT_SECONDS = 10.0
 # 多事实覆盖与组合前提核验的独立超时；失败均保留判定结果（fail-open）
@@ -1240,17 +1245,49 @@ class EpisodicMemoryManager:
                 if verdict is True:
                     approved.append(idx)
             approved = sorted(set(approved))
+        # plan/53：一张都没放行（全拒）时，先重试最高分单卡（≤60 秒）——
+        # 波动性全拒用便宜的重试救回，避免让昂贵的复查独自跑满。
+        if not approved and rejected_high and self.gate_complement_mode == "c_plus":
+            try:
+                retry_verdict = await asyncio.wait_for(
+                    _llm_answerability_judge_single(
+                        query,
+                        judge_pairs[rejected_high[0]][1],
+                        cfg=self._gate_cfg,
+                        llm_call=self.llm_gate_call,
+                        cost_callback=self.cost_callback,
+                    ),
+                    timeout=GATE_SINGLE_TIMEOUT_SECONDS,
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("记忆全拒重试异常（已忽略）：%s", exc)
+                retry_verdict = None
+            if retry_verdict is True:
+                approved.append(rejected_high[0])
+                approved = sorted(set(approved))
         still_rejected = [i for i in rejected_high if i not in set(approved)]
         if still_rejected:
             sub_pairs = [judge_pairs[i] for i in still_rejected]
+            # 分级时限：有结果 → 90 秒（只砍锦上添花）；仍全拒 → 120 秒（救命通道给足时间）
+            limit = (
+                COMPLEMENT_TIMEOUT_WITH_RESULT
+                if approved
+                else COMPLEMENT_TIMEOUT_NO_RESULT
+            )
             try:
-                recheck = await _llm_answerability_judge(
-                    query,
-                    sub_pairs,
-                    cfg=self._gate_cfg,
-                    llm_call=self.llm_gate_call,
-                    cost_callback=self.cost_callback,
+                recheck = await asyncio.wait_for(
+                    _llm_answerability_judge(
+                        query,
+                        sub_pairs,
+                        cfg=self._gate_cfg,
+                        llm_call=self.llm_gate_call,
+                        cost_callback=self.cost_callback,
+                    ),
+                    timeout=limit,
                 )
+            except asyncio.TimeoutError:
+                logger.warning("记忆复查超时（保留已有 %d 张放行）", len(approved))
+                recheck = None
             except Exception as exc:  # noqa: BLE001
                 logger.warning("记忆逐卡补判异常，保留逐卡结果：%s", exc)
                 recheck = None
