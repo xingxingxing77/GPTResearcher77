@@ -326,7 +326,7 @@ async def run_strategy(name: str, qid: str, case: dict) -> dict:
                     got.update(rejected_high[i] for i in recheck if i < len(rejected_high))
             approved = sorted(set(approved) | got)
             stat["complement_seconds"] = round(time.perf_counter() - t1, 1)
-    elif name in ("c_plus", "c_plus_a"):
+    elif name in ("c_plus", "c_plus_a", "c_plus_a2"):
         subqs = case.get("decompose") or []
         approved_set = set(approved)
         if not subqs:
@@ -344,15 +344,34 @@ async def run_strategy(name: str, qid: str, case: dict) -> dict:
             for i, v in subq_results:
                 if v is True:
                     approved_set.add(i)
+        if name == "c_plus_a2" and not approved_set and rejected_high:
+            # 路线一（plan/53）：全拒时先重试最高分单卡（≤60 秒），把波动性全拒用便宜的重试救回
+            t_retry = time.perf_counter()
+            try:
+                retry_verdict = await asyncio.wait_for(
+                    _llm_answerability_judge_single(
+                        case["query"], cands[rejected_high[0]], cfg=GATE_CFG, llm_call=gate,
+                    ),
+                    timeout=60.0,
+                )
+            except Exception:
+                retry_verdict = None
+            stat["retry_seconds"] = round(time.perf_counter() - t_retry, 1)
+            if retry_verdict is True:
+                approved_set.add(rejected_high[0])
         still = [i for i in rejected_high if i not in approved_set]
         if still:
             t1 = time.perf_counter()
+            full_limit = float(os.environ.get("RECHECK_FULL_SECONDS", "150"))
             try:
                 coro = _llm_answerability_judge(
                     case["query"], [pairs[i] for i in still], cfg=GATE_CFG, llm_call=gate,
                 )
                 if name == "c_plus_a":
                     recheck = await asyncio.wait_for(coro, timeout=COMPLEMENT_TIMEOUT_A)
+                elif name == "c_plus_a2":
+                    limit = COMPLEMENT_TIMEOUT_A if approved_set else full_limit
+                    recheck = await asyncio.wait_for(coro, timeout=limit)
                 else:
                     recheck = await coro
             except asyncio.TimeoutError:
