@@ -32,6 +32,7 @@ from gpt_researcher.memory.episodic import (
     _decompose_query,
     _llm_answerability_judge,
     _llm_answerability_judge_single,
+    _llm_pair_judge,
 )
 from gpt_researcher.memory.qdrant_store import QdrantEpisodicStore
 from gpt_researcher.memory.rerank_client import RerankClient
@@ -326,7 +327,7 @@ async def run_strategy(name: str, qid: str, case: dict) -> dict:
                     got.update(rejected_high[i] for i in recheck if i < len(rejected_high))
             approved = sorted(set(approved) | got)
             stat["complement_seconds"] = round(time.perf_counter() - t1, 1)
-    elif name in ("c_plus", "c_plus_a", "c_plus_a2"):
+    elif name in ("c_plus", "c_plus_a", "c_plus_a2", "pair"):
         subqs = case.get("decompose") or []
         approved_set = set(approved)
         if not subqs:
@@ -359,6 +360,21 @@ async def run_strategy(name: str, qid: str, case: dict) -> dict:
             stat["retry_seconds"] = round(time.perf_counter() - t_retry, 1)
             if retry_verdict is True:
                 approved_set.add(rejected_high[0])
+        if name == "pair" and len(approved_set) == 1 and rejected_high and subqs:
+            still0 = [i for i in rejected_high if i not in approved_set]
+            if still0:
+                i_a = next(iter(approved_set))
+                i_b = still0[0]
+                try:
+                    pair_ok = await asyncio.wait_for(
+                        _llm_pair_judge(case["query"], cands[i_a], cands[i_b],
+                                        cfg=GATE_CFG, llm_call=gate),
+                        timeout=60.0,
+                    )
+                except Exception:
+                    pair_ok = None
+                if pair_ok is True:
+                    approved_set.add(i_b)
         still = [i for i in rejected_high if i not in approved_set]
         if still:
             t1 = time.perf_counter()
