@@ -83,8 +83,11 @@ class ResearchConductor:
         if self._memory_gaps:
             items = "；".join(str(g)[:120] for g in self._memory_gaps[:5])
             gap_note = (
-                "记忆缺口：长期记忆中没有以下问题的可用信息，回答相关部分时请如实说明"
-                f"缺少依据，不要编造：{items}"
+                "记忆缺口：长期记忆中没有以下问题的可用信息："
+                f"{items}。\n"
+                "回答要求：1) 开头先用一行说明本次能回答哪些部分、哪些部分记忆中没有；"
+                "2) 对缺失部分给出建议的查证方向（应查哪类官方来源或口径），"
+                "但不要编造具体事实。"
             )
         if not self._memory_docs and not gap_note:
             return data
