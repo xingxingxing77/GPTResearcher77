@@ -118,3 +118,25 @@ async def test_single_mode_all_verdicts_fail_is_judge_failure(store):
         "日本 2040 年核电占比多少？"
     )
     assert result.memory_ids == []
+
+
+@pytest.mark.asyncio
+async def test_single_judge_multi_fact_rule_injected():
+    """plan/56：双事实题的单卡判定 prompt 必须包含"覆盖任意一个即可"的例外规则。"""
+    captured = {}
+
+    async def call(**kwargs):
+        captured["user"] = kwargs["messages"][1]["content"]
+        return '{"answerable": true}'
+
+    from gpt_researcher.memory.episodic import _llm_answerability_judge_single
+
+    await _llm_answerability_judge_single(
+        "问题 A？问题 B？", "card text", cfg=GATE_CFG, multi_fact=True, llm_call=call,
+    )
+    assert "任意一个" in captured["user"]
+
+    await _llm_answerability_judge_single(
+        "单一问题", "card text", cfg=GATE_CFG, multi_fact=False, llm_call=call,
+    )
+    assert "任意一个" not in captured["user"]

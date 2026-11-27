@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 import httpx
 
 W = ROOT / "outputs/memory_eval_v4/frozen/work"
-OUT = W / "judge_why.json"
+OUT = W / "judge_why_halfcov.json"
 COLL = "gptr_memory_eval_v4_expanded2"
 QIDS = ["Z084", "Z109", "Z111", "Z135", "Z136", "Z138", "Z139", "Z150", "Z155"]
 
@@ -61,7 +61,8 @@ async def judge(query: str, text: str) -> dict:
 1. 只保留"记忆内容包含回答该查询所需事实"的条目；
 2. 拒绝：仅话题相似但无法回答（如查询问的是另一年份/另一对象/未覆盖的细节）；
 3. 候选必须包含回答查询核心问题所需的具体事实。只是提到查询中的人名、机构、主题名或年份、但没有回答所问事实的条目，一律拒绝；
-4. 不确定即拒绝。
+4. 如果查询包含两个并列的事实问题，本条只需覆盖其中任意一个即可 answerable=true（另一半会由其他记忆提供），不要因为只覆盖一半而拒绝；
+5. 不确定即拒绝。
 输出 JSON：{{"answerable": true|false, "reason": "一句话说明理由（哪部分事实缺失或为什么不能直接回答）"}}"""
     body = {"model": MODEL, "max_tokens": 16384, "temperature": 0.0, "system": system,
             "messages": [{"role": "user", "content": user}]}
