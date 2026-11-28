@@ -129,6 +129,13 @@ DECOMPOSE_TIMEOUT_SECONDS = 10.0
 # 多事实覆盖与组合前提核验的独立超时；失败均保留判定结果（fail-open）
 COVERAGE_TIMEOUT_SECONDS = 45
 COMBINATION_TIMEOUT_SECONDS = 30
+# plan/57：年门对复合题放宽——双事实题两个子问题各带不同年份，年门拿整查询年份集合
+# 对单卡做"完全无交集即冲突"核对，会把只覆盖其中一个子问题的证据卡误杀（160 直接块
+# 12 条双证据失分中 11 条的确定性机制；p124_a 卡级漏斗 2026-11-28：11 张卡检索第
+# 1–5 名、重排 8.1–10.8 全部止步年门，判定层从未见过它们）。多事实查询
+# （_looks_multi_fact，与覆盖补选/半覆盖例外同一粗判）不适用年门丢弃，年份语义交给
+# 判定层（其规则本就拒绝"查询问的是另一年份/另一对象"）；单事实查询年门保持原样。
+YEAR_GATE_MULTI_FACT_RELEASE = True  # plan/57 验收全过（2026-11-28）落默认；回滚开关=置 False 或 env MEMORY_YEAR_GATE_RELEASE=0
 
 # 选择器（plan/22）：判定空返回的相关查询兜底，语义与评测链路 S3 一致（量化评测/23 定型、
 # /30 /35 /38 /39 四张冻结集复用）。仅判定空返回时触发：重排前 5 候选 5 遍宽松判定多数票
@@ -1176,6 +1183,7 @@ class EpisodicMemoryManager:
         gate_mode: str | None = None,
         gate_complement_mode: str | None = None,
         pair_judge: bool | None = None,
+        year_gate_multi_fact_release: bool | None = None,
         subq_gaps: bool = False,
     ) -> None:
         self.store = store
@@ -1221,6 +1229,14 @@ class EpisodicMemoryManager:
         self.pair_judge = (
             bool(pair_judge) if pair_judge is not None
             else os.environ.get("MEMORY_PAIR_JUDGE", "0") == "1"
+        )
+        # plan/57：年门复合题放宽——默认取模块常量（验收期 False，判据全过后落 True）。
+        self.year_gate_multi_fact_release = (
+            bool(year_gate_multi_fact_release) if year_gate_multi_fact_release is not None
+            else os.environ.get(
+                "MEMORY_YEAR_GATE_RELEASE",
+                "1" if YEAR_GATE_MULTI_FACT_RELEASE else "0",
+            ) == "1"
         )
         # 两阶段覆盖（plan/29 后续，报告 52）：双事实查询在完整判定池上补覆盖，只加不减；
         # 组合前提核验：关系型查询若没有候选覆盖两条腿，整题拒绝（L2 误召回护栏）。
@@ -1586,9 +1602,16 @@ class EpisodicMemoryManager:
 
         # 7a. 门控级年份一致性（重排之后、交付之前；不影响检索与排序）
         # 用户明确引用“上次/之前的研究”时不按年份冲突拒绝（plan/37）。
+        # plan/57：多事实（复合）查询不适用年门丢弃——双事实题两个子问题各带不同年份，
+        # 整查询年份集合对单卡“完全无交集即冲突”会误杀只覆盖其中一个子问题的证据卡
+        # （160 直接块 12 条双证据失分中 11 条的机制）。年份语义交给判定层：其规则
+        # 本就拒绝“查询问的是另一年份/另一对象”，复合题另有半覆盖例外保覆盖面。
+        # 单事实查询年门保持原样（旧年份卡拦截、无关题预筛不变）。
         if self.year_gate and not _looks_prior_reference(query):
             query_years = _extract_years(query)
-            if query_years:
+            if query_years and not (
+                self.year_gate_multi_fact_release and _looks_multi_fact(query)
+            ):
                 kept: list[tuple[float, int, str]] = []
                 for score, order, memory_id in passing:
                     record = records[memory_id]
