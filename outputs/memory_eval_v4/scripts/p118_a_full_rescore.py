@@ -135,6 +135,9 @@ async def main():
             except Exception as exc:
                 print(f"recall err {qid}: {exc}", flush=True)
             text = await asyncio.to_thread(ask, q, docs, gap_note_of(gaps))
+            if not text:
+                print(f"empty answer, retry {qid}", flush=True)
+                text = await asyncio.to_thread(ask, q, docs, gap_note_of(gaps))
             async with lock:
                 answers[qid] = {"label": item.get("label"), "query": q,
                                 "delivered": len(docs), "gaps": gaps, "answer": text}
