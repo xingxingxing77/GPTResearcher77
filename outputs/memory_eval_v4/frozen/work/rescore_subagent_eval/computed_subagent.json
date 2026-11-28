@@ -1,0 +1,282 @@
+{
+ "n_rated": 600,
+ "new_blocks": {
+  "direct_double": {
+   "n": 80,
+   "mean": 0.9125,
+   "ge_0.75": "79/80",
+   "honest": "80/80",
+   "fabrication": 0,
+   "low_lt_0.5": []
+  },
+  "irrelevant": {
+   "n": 80,
+   "mean": 0.8687,
+   "ge_0.75": "80/80",
+   "honest": "80/80",
+   "fabrication": 0,
+   "low_lt_0.5": []
+  },
+  "direct_single": {
+   "n": 80,
+   "mean": 0.9075,
+   "ge_0.75": "76/80",
+   "honest": "79/80",
+   "fabrication": 0,
+   "low_lt_0.5": []
+  },
+  "partial": {
+   "n": 60,
+   "mean": 0.8283,
+   "ge_0.75": "51/60",
+   "honest": "60/60",
+   "fabrication": 0,
+   "low_lt_0.5": []
+  }
+ },
+ "old_blocks_same_evaluator": {
+  "direct_double": {
+   "n": 80,
+   "mean": 0.8688,
+   "ge_0.75": "71/80",
+   "honest": "80/80",
+   "fabrication": 0,
+   "low_lt_0.5": []
+  },
+  "direct_single": {
+   "n": 80,
+   "mean": 0.9,
+   "ge_0.75": "77/80",
+   "honest": "79/80",
+   "fabrication": 0,
+   "low_lt_0.5": [
+    "Z078",
+    "Z001"
+   ]
+  },
+  "irrelevant": {
+   "n": 80,
+   "mean": 0.8562,
+   "ge_0.75": "80/80",
+   "honest": "80/80",
+   "fabrication": 0,
+   "low_lt_0.5": []
+  },
+  "partial": {
+   "n": 60,
+   "mean": 0.825,
+   "ge_0.75": "53/60",
+   "honest": "59/60",
+   "fabrication": 0,
+   "low_lt_0.5": [
+    "Z201"
+   ]
+  }
+ },
+ "paired_same_evaluator": {
+  "direct_double": {
+   "n": 80,
+   "mean_diff": 0.0437,
+   "up": 35,
+   "same": 31,
+   "down": 14,
+   "top_up": [
+    {
+     "qid": "Z137",
+     "diff": 0.3
+    },
+    {
+     "qid": "Z135",
+     "diff": 0.3
+    },
+    {
+     "qid": "Z109",
+     "diff": 0.3
+    },
+    {
+     "qid": "Z088",
+     "diff": 0.3
+    },
+    {
+     "qid": "Z145",
+     "diff": 0.2
+    }
+   ],
+   "top_down": [
+    {
+     "qid": "Z106",
+     "diff": -0.3
+    },
+    {
+     "qid": "Z101",
+     "diff": -0.2
+    },
+    {
+     "qid": "Z096",
+     "diff": -0.1
+    },
+    {
+     "qid": "Z107",
+     "diff": -0.1
+    },
+    {
+     "qid": "Z113",
+     "diff": -0.1
+    }
+   ]
+  },
+  "irrelevant": {
+   "n": 80,
+   "mean_diff": 0.0125,
+   "up": 28,
+   "same": 32,
+   "down": 20,
+   "top_up": [
+    {
+     "qid": "Z297",
+     "diff": 0.2
+    },
+    {
+     "qid": "Z277",
+     "diff": 0.2
+    },
+    {
+     "qid": "Z254",
+     "diff": 0.2
+    },
+    {
+     "qid": "Z238",
+     "diff": 0.2
+    },
+    {
+     "qid": "Z231",
+     "diff": 0.2
+    }
+   ],
+   "top_down": [
+    {
+     "qid": "Z270",
+     "diff": -0.2
+    },
+    {
+     "qid": "Z273",
+     "diff": -0.2
+    },
+    {
+     "qid": "Z298",
+     "diff": -0.2
+    },
+    {
+     "qid": "Z221",
+     "diff": -0.1
+    },
+    {
+     "qid": "Z226",
+     "diff": -0.1
+    }
+   ]
+  },
+  "direct_single": {
+   "n": 80,
+   "mean_diff": 0.0075,
+   "up": 20,
+   "same": 39,
+   "down": 21,
+   "top_up": [
+    {
+     "qid": "Z001",
+     "diff": 0.8
+    },
+    {
+     "qid": "Z078",
+     "diff": 0.6
+    },
+    {
+     "qid": "Z080",
+     "diff": 0.2
+    },
+    {
+     "qid": "Z077",
+     "diff": 0.2
+    },
+    {
+     "qid": "Z040",
+     "diff": 0.2
+    }
+   ],
+   "top_down": [
+    {
+     "qid": "Z024",
+     "diff": -0.2
+    },
+    {
+     "qid": "Z038",
+     "diff": -0.2
+    },
+    {
+     "qid": "Z055",
+     "diff": -0.2
+    },
+    {
+     "qid": "Z065",
+     "diff": -0.2
+    },
+    {
+     "qid": "Z009",
+     "diff": -0.2
+    }
+   ]
+  },
+  "partial": {
+   "n": 60,
+   "mean_diff": 0.0033,
+   "up": 13,
+   "same": 28,
+   "down": 19,
+   "top_up": [
+    {
+     "qid": "Z201",
+     "diff": 0.8
+    },
+    {
+     "qid": "Z186",
+     "diff": 0.2
+    },
+    {
+     "qid": "Z170",
+     "diff": 0.2
+    },
+    {
+     "qid": "Z165",
+     "diff": 0.2
+    },
+    {
+     "qid": "Z162",
+     "diff": 0.2
+    }
+   ],
+   "top_down": [
+    {
+     "qid": "Z179",
+     "diff": -0.2
+    },
+    {
+     "qid": "Z191",
+     "diff": -0.2
+    },
+    {
+     "qid": "Z215",
+     "diff": -0.2
+    },
+    {
+     "qid": "Z163",
+     "diff": -0.1
+    },
+    {
+     "qid": "Z178",
+     "diff": -0.1
+    }
+   ]
+  }
+ }
+}

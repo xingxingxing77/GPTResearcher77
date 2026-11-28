@@ -30,7 +30,7 @@ for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
     if m:
         os.environ.setdefault(m.group(1), m.group(2).strip())
 
-evaluate = make_anthropic_gate_call(model="glm-5.3-flash")
+evaluate = make_anthropic_gate_call(model="glm-5.3-flash", timeout_seconds=600.0)
 PROMPT = (PKG / "score_prompt.md").read_text(encoding="utf-8")
 BLIND = json.loads((PKG / "blind.json").read_text(encoding="utf-8"))
 print("blind items:", len(BLIND), flush=True)
@@ -69,11 +69,16 @@ async def main():
         user = f"请评估以下 {len(items)} 条答案，按系统提示的维度输出 JSON。\n\n{render_items(items)}"
         ratings = {}
         for attempt in range(3):
-            text = await evaluate(
-                messages=[{"role": "system", "content": PROMPT},
-                          {"role": "user", "content": user}],
-                model="glm-5.3-flash", temperature=0.0, max_tokens=4096,
-            )
+            try:
+                text = await evaluate(
+                    messages=[{"role": "system", "content": PROMPT},
+                              {"role": "user", "content": user}],
+                    model="glm-5.3-flash", temperature=0.0, max_tokens=4096,
+                )
+            except Exception as exc:
+                print(f"part{part_no} attempt{attempt + 1} 调用异常: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
+                await asyncio.sleep(10)
+                continue
             ratings = parse_scores(text)
             got = {k for k in ids if valid(ratings.get(k))}
             print(f"part{part_no} attempt{attempt + 1}: 解析 {len(got)}/{len(ids)}", flush=True)
@@ -83,13 +88,16 @@ async def main():
             if missing:
                 fix_user = ("上一轮有漏评条目，请只补充这些条目的评分（同样格式输出 JSON）：\n\n"
                             + render_items(missing))
-                text2 = await evaluate(
-                    messages=[{"role": "system", "content": PROMPT},
-                              {"role": "user", "content": fix_user}],
-                    model="glm-5.3-flash", temperature=0.0, max_tokens=4096,
-                )
-                for k, v in parse_scores(text2).items():
-                    ratings.setdefault(k, v)
+                try:
+                    text2 = await evaluate(
+                        messages=[{"role": "system", "content": PROMPT},
+                                  {"role": "user", "content": fix_user}],
+                        model="glm-5.3-flash", temperature=0.0, max_tokens=4096,
+                    )
+                    for k, v in parse_scores(text2).items():
+                        ratings.setdefault(k, v)
+                except Exception as exc:
+                    print(f"part{part_no} 补评异常: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
             got = {k for k in ids if valid(ratings.get(k))}
             if len(got) == len(ids):
                 break

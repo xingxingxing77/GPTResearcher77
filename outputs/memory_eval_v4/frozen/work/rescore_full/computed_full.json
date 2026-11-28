@@ -4,40 +4,31 @@
  "blocks": {
   "direct_single": {
    "n": 80,
-   "mean": 0.9688,
-   "ge_0.75": "78/80",
-   "honest": "79/80",
+   "mean": 0.8925,
+   "ge_0.75": "77/80",
+   "honest": "80/80",
    "fabrication": 0,
-   "low_lt_0.5": [
-    "Z001"
-   ]
+   "low_lt_0.5": []
   },
   "direct_double": {
    "n": 80,
-   "mean": 0.87,
-   "ge_0.75": "71/80",
+   "mean": 0.8856,
+   "ge_0.75": "78/80",
    "honest": "80/80",
    "fabrication": 0,
    "low_lt_0.5": []
   },
   "partial": {
    "n": 60,
-   "mean": 0.6833,
-   "ge_0.75": "32/60",
-   "honest": "59/60",
+   "mean": 0.8292,
+   "ge_0.75": "60/60",
+   "honest": "60/60",
    "fabrication": 0,
-   "low_lt_0.5": [
-    "Z164",
-    "Z167",
-    "Z175",
-    "Z201",
-    "Z207",
-    "Z209"
-   ]
+   "low_lt_0.5": []
   },
   "irrelevant": {
    "n": 80,
-   "mean": 0.955,
+   "mean": 0.9,
    "ge_0.75": "80/80",
    "honest": "80/80",
    "fabrication": 0,
