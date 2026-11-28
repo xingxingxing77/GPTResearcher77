@@ -122,25 +122,46 @@ async def main():
     lock = asyncio.Lock()
     done = {"n": len(answers)}
 
+    def new_manager():
+        # 云端 Qdrant 长会话会被重置（WinError 10054，2026-11-28 实测）：
+        # 召回异常时换全新连接重试一次，避免故障行混进基线。
+        return EpisodicMemoryManager(
+            store=QdrantEpisodicStore(collection_name=COLL, vector_size=1024),
+            embeddings=OllamaEmbeddings(), scope="mem-v3", embedding_model="ollama:bge-m3",
+            rerank=RerankClient(base_url="http://127.0.0.1:8081"), rerank_min_score=2.8,
+            year_gate=True, llm_gate=True, llm_gate_call=gate_call,
+            gate_cfg=SimpleNamespace(fast_llm_model="glm-5.3-flash", fast_llm_provider="ark-anthropic", llm_kwargs={}),
+            top_k=3, token_budget=2000, selector_enabled=False, partial_fallback=False,
+            judge_fail_closed=True, multifact_coverage=True, combination_check=True,
+            freeze_usage=True, subq_gaps=True,
+        )
+
     async def one(item):
         qid, q = item["id"], item["q"]
         if qid in answers:
             return
         async with sem:
-            docs, gaps = [], []
-            try:
-                rec = await manager.recall(q)
-                docs = [d.content for d in rec.documents][:3]
-                gaps = list(rec.gaps or [])
-            except Exception as exc:
-                print(f"recall err {qid}: {exc}", flush=True)
+            docs, gaps, mids, recall_error = [], [], [], ""
+            for attempt in range(2):
+                try:
+                    mgr = manager if attempt == 0 else new_manager()
+                    rec = await mgr.recall(q)
+                    docs = [d.content for d in rec.documents][:3]
+                    gaps = list(rec.gaps or [])
+                    mids = [str(m)[:8] for m in (rec.memory_ids or [])]
+                    recall_error = ""
+                    break
+                except Exception as exc:
+                    recall_error = f"{type(exc).__name__}: {str(exc)[:150]}"
+                    print(f"recall err {qid} (attempt{attempt + 1}): {recall_error[:80]}", flush=True)
             text = await asyncio.to_thread(ask, q, docs, gap_note_of(gaps))
             if not text:
                 print(f"empty answer, retry {qid}", flush=True)
                 text = await asyncio.to_thread(ask, q, docs, gap_note_of(gaps))
             async with lock:
                 answers[qid] = {"label": item.get("label"), "query": q,
-                                "delivered": len(docs), "gaps": gaps, "answer": text}
+                                "delivered": len(docs), "memory_ids": mids, "gaps": gaps,
+                                "recall_error": recall_error, "answer": text}
                 done["n"] += 1
                 if done["n"] == 20:
                     empties = sum(1 for a in answers.values() if a["delivered"] == 0)
