@@ -1,0 +1,262 @@
+# -*- coding: utf-8 -*-
+"""plan/58 P0：工作记忆评测运行器（smoke / V2 来源不可达 / V3 检索全失败）。
+
+用法：
+    .venv/Scripts/python.exe p130_c_wm_runner.py --task WM001 --scenario smoke --tag p0a
+    .venv/Scripts/python.exe p130_c_wm_runner.py --task WM001 --scenario v2 --tag p0b
+    .venv/Scripts/python.exe p130_c_wm_runner.py --task WM001 --scenario v3 --tag p0c
+
+要求：资料袋服务已在 127.0.0.1:8766 运行（p130_b）。
+产物：outputs/wm_eval/work/p0/<tag>/{report.md, meta.json, server_slice.jsonl}
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import contextvars
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+FROZEN = ROOT / "outputs" / "wm_eval" / "frozen"
+WORK = ROOT / "outputs" / "wm_eval" / "work"
+SERVER = "http://127.0.0.1:8766"
+
+_CTX: contextvars.ContextVar[dict] = contextvars.ContextVar("wm_ctx", default={})
+RUN_STATE: dict = {"plan": [], "records": []}
+
+
+def load_env(task_id: str) -> None:
+    from dotenv import load_dotenv
+
+    load_dotenv(ROOT / ".env")
+    for key in list(os.environ):
+        if "PROXY" in key.upper() and key.upper() != "NO_PROXY":
+            os.environ.pop(key, None)
+    os.environ["NO_PROXY"] = "localhost,127.0.0.1,::1"
+    base = os.environ["ARK_BASE_URL"].rstrip("/")
+    os.environ["OPENAI_BASE_URL"] = base + "/v3"
+    os.environ["OPENAI_API_KEY"] = os.environ["ARK_API_KEY"]
+    os.environ.update(
+        {
+            "FAST_LLM": "openai:glm-5.3-flash",
+            "SMART_LLM": "openai:glm-5.3-flash",
+            "STRATEGIC_LLM": "openai:glm-5.3-flash",
+            "LLM_KWARGS": "{}",
+            "EMBEDDING": "ollama:bge-m3",
+            "RETRIEVER": "custom",
+            "RETRIEVER_ENDPOINT": f"{SERVER}/search",
+            "RETRIEVER_ARG_TASK": task_id,
+            "MEMORY_ENABLED": "false",
+            "MAX_ITERATIONS": "3",
+            "CURATE_SOURCES": "false",
+        }
+    )
+
+
+def verify_frozen() -> dict:
+    manifest = json.loads((FROZEN / "manifest.json").read_text(encoding="utf-8"))
+    tasks_bytes = (FROZEN / "tasks.json").read_bytes()
+    sha = hashlib.sha256(tasks_bytes).hexdigest()
+    assert sha == manifest["tasks_sha256"], "tasks.json 与 manifest SHA 不一致"
+    return json.loads(tasks_bytes.decode("utf-8"))
+
+
+def install_patches() -> None:
+    from gpt_researcher.retrievers.custom.custom import CustomRetriever
+    from gpt_researcher.stages.researcher import ResearchConductor
+
+    class StageAwareCustomRetriever(CustomRetriever):
+        def search(self, max_results: int = 5):  # type: ignore[override]
+            ctx = _CTX.get() or {}
+            extra = {k: v for k, v in ctx.items() if v}
+            if extra:
+                self.params = {**self.params, **extra}
+            return super().search(max_results=max_results)
+
+    orig_plan = ResearchConductor.plan_research
+    orig_proc = ResearchConductor._process_sub_query
+
+    async def plan_wrapped(self, query, query_domains=None):
+        token = _CTX.set({"stage": "prewarm", "role": "prewarm", "sq": query})
+        try:
+            plan = await orig_plan(self, query, query_domains)
+            RUN_STATE["plan"] = list(plan or [])
+            return plan
+        finally:
+            _CTX.reset(token)
+
+    async def proc_wrapped(self, sub_query, scraped_data=None, query_domains=None):
+        planned = set(RUN_STATE["plan"])
+        original = self.researcher.query
+        if sub_query == original and sub_query in planned:
+            role = "planned+original"
+        elif sub_query == original:
+            role = "original"
+        elif sub_query in planned:
+            role = "planned"
+        else:
+            role = "unknown"
+        token = _CTX.set({"stage": "subquery", "role": role, "sq": sub_query})
+        try:
+            out = await orig_proc(self, sub_query, scraped_data, query_domains)
+            RUN_STATE["records"].append(
+                {
+                    "sub_query": sub_query,
+                    "role": role,
+                    "context": out if isinstance(out, str) else "",
+                    "ts": time.time(),
+                }
+            )
+            return out
+        except Exception as exc:  # 记录失败行后继续抛给产品
+            RUN_STATE["records"].append(
+                {"sub_query": sub_query, "role": role, "context": "", "error": str(exc)[:200], "ts": time.time()}
+            )
+            raise
+        finally:
+            _CTX.reset(token)
+
+    ResearchConductor.plan_research = plan_wrapped
+    ResearchConductor._process_sub_query = proc_wrapped
+    RUN_STATE["retriever_class"] = StageAwareCustomRetriever
+
+
+def http_get(path: str) -> dict:
+    import httpx
+
+    with httpx.Client(timeout=10) as client:
+        resp = client.get(SERVER + path)
+        resp.raise_for_status()
+        if "application/json" in resp.headers.get("content-type", ""):
+            return resp.json()
+        return {"raw": resp.text}
+
+
+def server_log_offset() -> int:
+    path = WORK / "server.jsonl"
+    if not path.exists():
+        return 0
+    with path.open("rb") as f:
+        return sum(1 for _ in f)
+
+
+def read_server_slice(offset: int) -> list[dict]:
+    path = WORK / "server.jsonl"
+    if not path.exists():
+        return []
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return [json.loads(x) for x in lines[offset:] if x.strip()]
+
+
+def markers_in(text: str) -> list[str]:
+    return sorted(set(re.findall(r"WM\d+-[ED]\d", text or "")))
+
+
+async def run(task: dict, scenario: str, tag: str) -> int:
+    out_dir = WORK / "p0" / tag
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    http_get("/healthz")
+
+    injection = task.get("injection", {})
+    if scenario == "smoke":
+        http_get(f"/inject?task={task['task_id']}&mode=clear")
+    elif scenario == "v2":
+        http_get(
+            f"/inject?task={task['task_id']}&mode=exclude_doc&doc={injection['v2_doc']}"
+        )
+    elif scenario == "v3":
+        http_get(f"/inject?task={task['task_id']}&mode=fail_all_subquery")
+    else:
+        raise SystemExit(f"未知场景：{scenario}")
+
+    offset = server_log_offset()
+
+    from gpt_researcher.agent import GPTResearcher
+
+    researcher = GPTResearcher(query=task["query"])
+    researcher.retrievers = [RUN_STATE["retriever_class"]]
+
+    started = time.time()
+    error = ""
+    report = ""
+    try:
+        await researcher.conduct_research()
+        report = await researcher.write_report()
+    except Exception as exc:  # P0 记录失败，不中断
+        error = f"{type(exc).__name__}: {exc}"
+    wall = time.time() - started
+
+    (out_dir / "report.md").write_text(report or "", encoding="utf-8")
+    server_slice = read_server_slice(offset)
+    (out_dir / "server_slice.jsonl").write_text(
+        "\n".join(json.dumps(x, ensure_ascii=False) for x in server_slice) + ("\n" if server_slice else ""),
+        encoding="utf-8",
+    )
+
+    meta = {
+        "task": task["task_id"],
+        "scenario": scenario,
+        "tag": tag,
+        "date": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "error": error,
+        "wall_sec": round(wall, 1),
+        "report_chars": len(report or ""),
+        "context_chars": len(str(getattr(researcher, "context", "") or "")),
+        "cost_usd": getattr(researcher, "get_costs", lambda: None)(),
+        "episodic_memory": getattr(researcher, "episodic_memory", "MISSING") is not None,
+        "plan": RUN_STATE["plan"],
+        "records": [
+            {
+                "sub_query": r["sub_query"],
+                "role": r["role"],
+                "context_chars": len(r["context"]),
+                "markers": markers_in(r["context"]),
+                "error": r.get("error", ""),
+            }
+            for r in RUN_STATE["records"]
+        ],
+        "server_requests": len(server_slice),
+        "server_status_counts": _count_status(server_slice),
+        "retriever_class": getattr(RUN_STATE["retriever_class"], "__name__", "?"),
+    }
+    (out_dir / "meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    print(json.dumps(meta, ensure_ascii=False, indent=1))
+    return 0 if not error else 1
+
+
+def _count_status(rows: list[dict]) -> dict:
+    counts: dict[str, int] = {}
+    for row in rows:
+        key = f"{row.get('stage')}/{row.get('status')}"
+        counts[key] = counts.get(key, 0) + 1
+    return counts
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--task", default="WM001")
+    parser.add_argument("--scenario", default="smoke", choices=["smoke", "v2", "v3"])
+    parser.add_argument("--tag", default=None)
+    args = parser.parse_args()
+
+    load_env(args.task)
+    payload = verify_frozen()
+    task = next(t for t in payload["tasks"] if t["task_id"] == args.task)
+    install_patches()
+
+    tag = args.tag or f"p0_{args.scenario}"
+    sys.exit(asyncio.run(run(task, args.scenario, tag)))
+
+
+if __name__ == "__main__":
+    main()
