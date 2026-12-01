@@ -1,0 +1,68 @@
+{
+ "task": "WM014",
+ "scenario": "smoke",
+ "tag": "WM014_smoke_p1",
+ "pass": 1,
+ "date": "2026-12-01 17:05:16",
+ "error": "",
+ "wall_sec": 206.9,
+ "report_chars": 3742,
+ "context_chars": 2065,
+ "cost_usd": 0.195675,
+ "episodic_memory": false,
+ "plan": [
+  "丰禾银行 2021 年不良贷款率和资本充足率是多少",
+  "丰禾银行 2024 年不良贷款率和资本充足率是多少",
+  "丰禾银行总部位于哪座城市"
+ ],
+ "records": [
+  {
+   "sub_query": "丰禾银行 2021 年不良贷款率和资本充足率是多少",
+   "role": "planned",
+   "context_chars": 625,
+   "markers": [
+    "WM014-D3",
+    "WM014-E1",
+    "WM014-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "丰禾银行 2024 年不良贷款率和资本充足率是多少",
+   "role": "planned",
+   "context_chars": 625,
+   "markers": [
+    "WM014-D3",
+    "WM014-E1",
+    "WM014-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "丰禾银行总部位于哪座城市",
+   "role": "planned",
+   "context_chars": 187,
+   "markers": [
+    "WM014-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "丰禾银行 2021 年和 2024 年的不良贷款率分别是多少？两个年度的资本充足率分别是多少？该行总部位于哪座城市？",
+   "role": "original",
+   "context_chars": 625,
+   "markers": [
+    "WM014-D3",
+    "WM014-E1",
+    "WM014-E2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

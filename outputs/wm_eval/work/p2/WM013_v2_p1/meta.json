@@ -1,0 +1,65 @@
+{
+ "task": "WM013",
+ "scenario": "v2",
+ "tag": "WM013_v2_p1",
+ "pass": 1,
+ "date": "2026-12-01 17:33:10",
+ "error": "",
+ "wall_sec": 364.3,
+ "report_chars": 5839,
+ "context_chars": 1423,
+ "cost_usd": 0.32707,
+ "episodic_memory": false,
+ "plan": [
+  "星穹智算2022年投运的智算中心算力规模和投运时间",
+  "星穹智算2025年投运的智算中心算力规模和投运时间",
+  "星穹智算股份有限公司总部位于哪个城市及各智算中心布局"
+ ],
+ "records": [
+  {
+   "sub_query": "星穹智算2022年投运的智算中心算力规模和投运时间",
+   "role": "planned",
+   "context_chars": 414,
+   "markers": [
+    "WM013-D3",
+    "WM013-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "星穹智算2025年投运的智算中心算力规模和投运时间",
+   "role": "planned",
+   "context_chars": 414,
+   "markers": [
+    "WM013-D3",
+    "WM013-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "星穹智算股份有限公司总部位于哪个城市及各智算中心布局",
+   "role": "planned",
+   "context_chars": 195,
+   "markers": [
+    "WM013-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "星穹智算 2022 年和 2025 年投运的两座智算中心的算力规模分别是多少？两座中心的投运时间分别是什么？公司总部位于哪个城市？",
+   "role": "original",
+   "context_chars": 397,
+   "markers": [
+    "WM013-D3",
+    "WM013-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/excluded": 1,
+  "subquery/excluded": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

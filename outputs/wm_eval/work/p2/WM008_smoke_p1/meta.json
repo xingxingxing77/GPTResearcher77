@@ -1,0 +1,66 @@
+{
+ "task": "WM008",
+ "scenario": "smoke",
+ "tag": "WM008_smoke_p1",
+ "pass": 1,
+ "date": "2026-12-01 16:37:20",
+ "error": "",
+ "wall_sec": 262.0,
+ "report_chars": 5112,
+ "context_chars": 1714,
+ "cost_usd": 0.240645,
+ "episodic_memory": false,
+ "plan": [
+  "鼎盛保险 2022 年原保费收入和综合成本率是多少",
+  "鼎盛保险 2024 年原保费收入和综合成本率是多少",
+  "鼎盛保险公司注册地在哪个城市"
+ ],
+ "records": [
+  {
+   "sub_query": "鼎盛保险 2022 年原保费收入和综合成本率是多少",
+   "role": "planned",
+   "context_chars": 654,
+   "markers": [
+    "WM008-D3",
+    "WM008-E1",
+    "WM008-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鼎盛保险 2024 年原保费收入和综合成本率是多少",
+   "role": "planned",
+   "context_chars": 196,
+   "markers": [
+    "WM008-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鼎盛保险公司注册地在哪个城市",
+   "role": "planned",
+   "context_chars": 207,
+   "markers": [
+    "WM008-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鼎盛保险 2022 年和 2024 年的原保费收入分别是多少？两个年度的综合成本率分别是多少？公司注册地在哪？",
+   "role": "original",
+   "context_chars": 654,
+   "markers": [
+    "WM008-D3",
+    "WM008-E1",
+    "WM008-E2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

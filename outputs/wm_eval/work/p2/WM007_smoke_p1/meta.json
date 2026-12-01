@@ -1,0 +1,68 @@
+{
+ "task": "WM007",
+ "scenario": "smoke",
+ "tag": "WM007_smoke_p1",
+ "pass": 1,
+ "date": "2026-12-01 16:32:55",
+ "error": "",
+ "wall_sec": 235.4,
+ "report_chars": 4380,
+ "context_chars": 2389,
+ "cost_usd": 0.212195,
+ "episodic_memory": false,
+ "plan": [
+  "云枢科技2021年发布的第一代数据中心交换芯片云枢X1采用什么制程 单端口速率是多少",
+  "云枢科技2024年发布的第二代交换芯片云枢X2 制程和800G端口速率详情",
+  "云枢科技公司总部位于哪个城市"
+ ],
+ "records": [
+  {
+   "sub_query": "云枢科技2024年发布的第二代交换芯片云枢X2 制程和800G端口速率详情",
+   "role": "planned",
+   "context_chars": 726,
+   "markers": [
+    "WM007-D3",
+    "WM007-E1",
+    "WM007-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "云枢科技公司总部位于哪个城市",
+   "role": "planned",
+   "context_chars": 208,
+   "markers": [
+    "WM007-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "云枢科技 2021 年和 2024 年发布的两代数据中心交换芯片分别采用什么制程？两代芯片的端口速率分别达到多少？公司总部位于哪个城市？",
+   "role": "original",
+   "context_chars": 726,
+   "markers": [
+    "WM007-D3",
+    "WM007-E1",
+    "WM007-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "云枢科技2021年发布的第一代数据中心交换芯片云枢X1采用什么制程 单端口速率是多少",
+   "role": "planned",
+   "context_chars": 726,
+   "markers": [
+    "WM007-D3",
+    "WM007-E1",
+    "WM007-E2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

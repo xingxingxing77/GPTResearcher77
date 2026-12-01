@@ -388,7 +388,7 @@ def main() -> None:
         json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8"
     )
 
-    lines = ["# 工作记忆评测（P1 pilot）判分摘要", ""]
+    lines = ["# 工作记忆评测判分摘要", ""]
     lines.append(f"- 运行单元：{totals['units']}；运行次数：{totals['runs']}；合格：{totals['qualified_runs']}")
     lines.append(f"- 编造要点：{totals['fabricated_facts']}；干扰提及运行：{totals['distractor_mention_runs']}；干扰错误归属运行：{totals['distractor_misuse_runs']}；串台运行：{totals['canary_leak_runs']}；异常：{totals['errors']}")
     lines.append(f"- 总成本：${totals['cost_usd']}")

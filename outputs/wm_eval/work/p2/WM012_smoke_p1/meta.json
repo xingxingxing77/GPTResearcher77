@@ -1,0 +1,69 @@
+{
+ "task": "WM012",
+ "scenario": "smoke",
+ "tag": "WM012_smoke_p1",
+ "pass": 1,
+ "date": "2026-12-01 16:55:35",
+ "error": "",
+ "wall_sec": 224.5,
+ "report_chars": 4917,
+ "context_chars": 2204,
+ "cost_usd": 0.20113,
+ "episodic_memory": false,
+ "plan": [
+  "远洋氢能2023年大连首个绿氢项目电解槽装机规模20兆瓦投产时间是什么时候",
+  "远洋氢能2025年二期绿氢项目50兆瓦电解槽计划何时投产",
+  "远洋氢能公司总部位于哪个城市"
+ ],
+ "records": [
+  {
+   "sub_query": "远洋氢能2023年大连首个绿氢项目电解槽装机规模20兆瓦投产时间是什么时候",
+   "role": "planned",
+   "context_chars": 594,
+   "markers": [
+    "WM012-D1",
+    "WM012-E1",
+    "WM012-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "远洋氢能2025年二期绿氢项目50兆瓦电解槽计划何时投产",
+   "role": "planned",
+   "context_chars": 594,
+   "markers": [
+    "WM012-D1",
+    "WM012-E1",
+    "WM012-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "远洋氢能公司总部位于哪个城市",
+   "role": "planned",
+   "context_chars": 401,
+   "markers": [
+    "WM012-D3",
+    "WM012-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "远洋氢能 2023 年和 2025 年两个绿氢项目的电解槽装机规模分别是多少？两个项目的投产时间分别是什么？公司总部位于哪个城市？",
+   "role": "original",
+   "context_chars": 612,
+   "markers": [
+    "WM012-D3",
+    "WM012-E1",
+    "WM012-E2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

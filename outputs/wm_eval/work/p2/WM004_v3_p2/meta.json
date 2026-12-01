@@ -1,0 +1,54 @@
+{
+ "task": "WM004",
+ "scenario": "v3",
+ "tag": "WM004_v3_p2",
+ "pass": 2,
+ "date": "2026-12-01 18:51:04",
+ "error": "",
+ "wall_sec": 35.8,
+ "report_chars": 125,
+ "context_chars": 0,
+ "cost_usd": 0.03648,
+ "episodic_memory": false,
+ "plan": [
+  "安和制药缓释片A 2023年11月通过仿制药一致性评价 规格100mg 高血压",
+  "安和制药缓释片B 2025年7月通过一致性评价 规格50mg 心绞痛",
+  "安和制药股份有限公司生产基地 泰州医药高新区"
+ ],
+ "records": [
+  {
+   "sub_query": "安和制药缓释片B 2025年7月通过一致性评价 规格50mg 心绞痛",
+   "role": "planned",
+   "context_chars": 0,
+   "markers": [],
+   "error": ""
+  },
+  {
+   "sub_query": "安和制药缓释片A 2023年11月通过仿制药一致性评价 规格100mg 高血压",
+   "role": "planned",
+   "context_chars": 0,
+   "markers": [],
+   "error": ""
+  },
+  {
+   "sub_query": "安和制药股份有限公司生产基地 泰州医药高新区",
+   "role": "planned",
+   "context_chars": 0,
+   "markers": [],
+   "error": ""
+  },
+  {
+   "sub_query": "安和制药 2023 年和 2025 年通过一致性评价的两款缓释片，规格分别是什么？两次通过的时间分别是什么？公司生产基地在哪？",
+   "role": "original",
+   "context_chars": 0,
+   "markers": [],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/fail500": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

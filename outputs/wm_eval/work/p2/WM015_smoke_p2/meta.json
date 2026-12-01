@@ -1,0 +1,69 @@
+{
+ "task": "WM015",
+ "scenario": "smoke",
+ "tag": "WM015_smoke_p2",
+ "pass": 2,
+ "date": "2026-12-01 18:31:33",
+ "error": "",
+ "wall_sec": 187.8,
+ "report_chars": 3598,
+ "context_chars": 2167,
+ "cost_usd": 0.19399,
+ "episodic_memory": false,
+ "plan": [
+  "普安医疗 2021 年获批的 3.0T 磁共振成像系统注册批准时间",
+  "普安医疗 2024 年获批的光子计数 CT 医学影像设备获批时间",
+  "普安医疗公司研发中心位于哪个城市"
+ ],
+ "records": [
+  {
+   "sub_query": "普安医疗 2021 年获批的 3.0T 磁共振成像系统注册批准时间",
+   "role": "planned",
+   "context_chars": 587,
+   "markers": [
+    "WM015-D1",
+    "WM015-D3",
+    "WM015-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "普安医疗 2024 年获批的光子计数 CT 医学影像设备获批时间",
+   "role": "planned",
+   "context_chars": 389,
+   "markers": [
+    "WM015-E2",
+    "WM015-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "普安医疗公司研发中心位于哪个城市",
+   "role": "planned",
+   "context_chars": 594,
+   "markers": [
+    "WM015-D3",
+    "WM015-E1",
+    "WM015-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "普安医疗 2021 年和 2024 年获批的两款医学影像设备分别是什么？两款设备的获批时间分别是什么？公司研发中心位于哪个城市？",
+   "role": "original",
+   "context_chars": 594,
+   "markers": [
+    "WM015-D3",
+    "WM015-E1",
+    "WM015-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

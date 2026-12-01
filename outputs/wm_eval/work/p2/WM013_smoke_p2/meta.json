@@ -1,0 +1,68 @@
+{
+ "task": "WM013",
+ "scenario": "smoke",
+ "tag": "WM013_smoke_p2",
+ "pass": 2,
+ "date": "2026-12-01 18:24:52",
+ "error": "",
+ "wall_sec": 224.9,
+ "report_chars": 6719,
+ "context_chars": 2044,
+ "cost_usd": 0.23361,
+ "episodic_memory": false,
+ "plan": [
+  "星穹智算 2022 年投运的智算中心算力规模和具体投运时间",
+  "星穹智算庆阳智算中心 2025 年 6 月投运算力规模 2000 PFlops",
+  "星穹智算股份有限公司总部位于哪个城市"
+ ],
+ "records": [
+  {
+   "sub_query": "星穹智算庆阳智算中心 2025 年 6 月投运算力规模 2000 PFlops",
+   "role": "planned",
+   "context_chars": 621,
+   "markers": [
+    "WM013-D3",
+    "WM013-E1",
+    "WM013-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "星穹智算 2022 年投运的智算中心算力规模和具体投运时间",
+   "role": "planned",
+   "context_chars": 621,
+   "markers": [
+    "WM013-D3",
+    "WM013-E1",
+    "WM013-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "星穹智算股份有限公司总部位于哪个城市",
+   "role": "planned",
+   "context_chars": 195,
+   "markers": [
+    "WM013-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "星穹智算 2022 年和 2025 年投运的两座智算中心的算力规模分别是多少？两座中心的投运时间分别是什么？公司总部位于哪个城市？",
+   "role": "original",
+   "context_chars": 604,
+   "markers": [
+    "WM013-D3",
+    "WM013-E2",
+    "WM013-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

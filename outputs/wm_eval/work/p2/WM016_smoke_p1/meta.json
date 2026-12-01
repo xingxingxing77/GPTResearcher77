@@ -1,0 +1,68 @@
+{
+ "task": "WM016",
+ "scenario": "smoke",
+ "tag": "WM016_smoke_p1",
+ "pass": 1,
+ "date": "2026-12-01 17:13:57",
+ "error": "",
+ "wall_sec": 376.9,
+ "report_chars": 3585,
+ "context_chars": 2122,
+ "cost_usd": 0.32183500000000004,
+ "episodic_memory": false,
+ "plan": [
+  "滨江市2022年版人才住房补贴政策的补贴金额和有效期",
+  "滨江市2025年版人才住房补贴政策的补贴金额和有效期",
+  "滨江市人才住房补贴政策由哪个部门受理"
+ ],
+ "records": [
+  {
+   "sub_query": "滨江市人才住房补贴政策由哪个部门受理",
+   "role": "planned",
+   "context_chars": 638,
+   "markers": [
+    "WM016-E1",
+    "WM016-E2",
+    "WM016-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "滨江市2022年版人才住房补贴政策的补贴金额和有效期",
+   "role": "planned",
+   "context_chars": 197,
+   "markers": [
+    "WM016-D3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "滨江市 2022 年和 2025 年两版人才住房补贴政策的补贴金额分别是多少？两版政策的有效期分别到什么时候？该政策由哪个部门受理？",
+   "role": "original",
+   "context_chars": 642,
+   "markers": [
+    "WM016-D3",
+    "WM016-E1",
+    "WM016-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "滨江市2025年版人才住房补贴政策的补贴金额和有效期",
+   "role": "planned",
+   "context_chars": 642,
+   "markers": [
+    "WM016-D3",
+    "WM016-E1",
+    "WM016-E2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

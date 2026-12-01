@@ -1,0 +1,68 @@
+{
+ "task": "WM002",
+ "scenario": "smoke",
+ "tag": "WM002_smoke_p1",
+ "pass": 1,
+ "date": "2026-12-01 16:11:10",
+ "error": "",
+ "wall_sec": 199.8,
+ "report_chars": 4657,
+ "context_chars": 2902,
+ "cost_usd": 0.18667,
+ "episodic_memory": false,
+ "plan": [
+  "启明半导体 2023 年发布的 QM32 车规级 MCU 采用什么制程 何时量产",
+  "启明半导体 2025 年发布的 QM45 车规级 MCU 制程及量产时间",
+  "启明半导体研发中心位于哪个城市"
+ ],
+ "records": [
+  {
+   "sub_query": "启明半导体 2023 年发布的 QM32 车规级 MCU 采用什么制程 何时量产",
+   "role": "planned",
+   "context_chars": 876,
+   "markers": [
+    "WM002-D3",
+    "WM002-E1",
+    "WM002-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "启明半导体 2025 年发布的 QM45 车规级 MCU 制程及量产时间",
+   "role": "planned",
+   "context_chars": 876,
+   "markers": [
+    "WM002-D3",
+    "WM002-E1",
+    "WM002-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "启明半导体 2023 年和 2025 年发布的两代车规级 MCU 分别采用什么制程？两代产品的量产时间分别是什么时候？公司研发中心位于哪个城市？",
+   "role": "original",
+   "context_chars": 253,
+   "markers": [
+    "WM002-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "启明半导体研发中心位于哪个城市",
+   "role": "planned",
+   "context_chars": 894,
+   "markers": [
+    "WM002-E1",
+    "WM002-E2",
+    "WM002-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

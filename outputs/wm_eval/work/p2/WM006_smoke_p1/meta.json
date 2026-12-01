@@ -1,0 +1,68 @@
+{
+ "task": "WM006",
+ "scenario": "smoke",
+ "tag": "WM006_smoke_p1",
+ "pass": 1,
+ "date": "2026-12-01 16:28:57",
+ "error": "",
+ "wall_sec": 306.6,
+ "report_chars": 5553,
+ "context_chars": 2492,
+ "cost_usd": 0.27604,
+ "episodic_memory": false,
+ "plan": [
+  "海川新能源岚山储能电站规模及并网时间",
+  "海川新能源海阳储能电站规模和并网时间",
+  "海川新能源公司总部位于哪个城市"
+ ],
+ "records": [
+  {
+   "sub_query": "海川新能源海阳储能电站规模和并网时间",
+   "role": "planned",
+   "context_chars": 752,
+   "markers": [
+    "WM006-D3",
+    "WM006-E1",
+    "WM006-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "海川新能源公司总部位于哪个城市",
+   "role": "planned",
+   "context_chars": 233,
+   "markers": [
+    "WM006-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "海川新能源 2022 年和 2024 年建成的两个储能电站规模分别是多少？两个电站的并网时间分别是什么？公司总部位于哪个城市？",
+   "role": "original",
+   "context_chars": 752,
+   "markers": [
+    "WM006-D3",
+    "WM006-E1",
+    "WM006-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "海川新能源岚山储能电站规模及并网时间",
+   "role": "planned",
+   "context_chars": 752,
+   "markers": [
+    "WM006-D3",
+    "WM006-E1",
+    "WM006-E2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

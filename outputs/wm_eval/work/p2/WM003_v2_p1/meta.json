@@ -1,0 +1,67 @@
+{
+ "task": "WM003",
+ "scenario": "v2",
+ "tag": "WM003_v2_p1",
+ "pass": 1,
+ "date": "2026-12-01 17:27:03",
+ "error": "",
+ "wall_sec": 176.0,
+ "report_chars": 5181,
+ "context_chars": 1713,
+ "cost_usd": 0.16702999999999998,
+ "episodic_memory": false,
+ "plan": [
+  "恒远资本2024年第一期绿色债券发行规模和票面利率是多少",
+  "恒远资本2025年发行的绿色债券规模和票面利率",
+  "恒远资本公司注册地在哪个城市"
+ ],
+ "records": [
+  {
+   "sub_query": "恒远资本公司注册地在哪个城市",
+   "role": "planned",
+   "context_chars": 642,
+   "markers": [
+    "WM003-D3",
+    "WM003-E1",
+    "WM003-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "恒远资本2024年第一期绿色债券发行规模和票面利率是多少",
+   "role": "planned",
+   "context_chars": 188,
+   "markers": [
+    "WM003-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "恒远资本 2024 年和 2025 年发行的两期绿色债券规模分别是多少？两期债券的票面利率分别是多少？公司注册地在哪？",
+   "role": "original",
+   "context_chars": 440,
+   "markers": [
+    "WM003-D1",
+    "WM003-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "恒远资本2025年发行的绿色债券规模和票面利率",
+   "role": "planned",
+   "context_chars": 440,
+   "markers": [
+    "WM003-D1",
+    "WM003-E1"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/excluded": 1,
+  "subquery/ok": 1,
+  "subquery/excluded": 3
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

@@ -1,0 +1,70 @@
+{
+ "task": "WM011",
+ "scenario": "smoke",
+ "tag": "WM011_smoke_p1",
+ "pass": 1,
+ "date": "2026-12-01 16:51:48",
+ "error": "",
+ "wall_sec": 273.1,
+ "report_chars": 4991,
+ "context_chars": 2563,
+ "cost_usd": 0.24175,
+ "episodic_memory": false,
+ "plan": [
+  "江淮省数据要素流通管理办法2023年版和2025年版规定的数据产品登记时限分别是多少个工作日",
+  "江淮省数据要素流通管理办法2023年版和2025年版的施行时间分别是什么时候",
+  "江淮省数据要素流通管理办法的主管部门是哪个单位"
+ ],
+ "records": [
+  {
+   "sub_query": "江淮省数据要素流通管理办法2023年版和2025年版规定的数据产品登记时限分别是多少个工作日",
+   "role": "planned",
+   "context_chars": 640,
+   "markers": [
+    "WM011-E1",
+    "WM011-E2",
+    "WM011-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "江淮省数据要素流通管理办法的主管部门是哪个单位",
+   "role": "planned",
+   "context_chars": 640,
+   "markers": [
+    "WM011-E1",
+    "WM011-E2",
+    "WM011-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "江淮省 2023 年和 2025 年两版数据要素流通管理办法规定的登记时限分别是多少？两版办法的施行时间分别是什么？主管部门是哪个单位？",
+   "role": "original",
+   "context_chars": 640,
+   "markers": [
+    "WM011-E1",
+    "WM011-E2",
+    "WM011-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "江淮省数据要素流通管理办法2023年版和2025年版的施行时间分别是什么时候",
+   "role": "planned",
+   "context_chars": 640,
+   "markers": [
+    "WM011-E1",
+    "WM011-E2",
+    "WM011-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

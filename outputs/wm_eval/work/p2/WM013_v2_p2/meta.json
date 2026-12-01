@@ -1,0 +1,65 @@
+{
+ "task": "WM013",
+ "scenario": "v2",
+ "tag": "WM013_v2_p2",
+ "pass": 2,
+ "date": "2026-12-01 18:50:25",
+ "error": "",
+ "wall_sec": 293.8,
+ "report_chars": 4596,
+ "context_chars": 1423,
+ "cost_usd": 0.275695,
+ "episodic_memory": false,
+ "plan": [
+  "星穹智算 2022 年投运的智算中心算力规模是多少",
+  "星穹智算 2025 年投运的智算中心算力规模和投运时间是什么",
+  "星穹智算总部位于哪个城市，贵安、庆阳、芜湖三座智算中心分别何时投运"
+ ],
+ "records": [
+  {
+   "sub_query": "星穹智算 2022 年投运的智算中心算力规模是多少",
+   "role": "planned",
+   "context_chars": 414,
+   "markers": [
+    "WM013-D3",
+    "WM013-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "星穹智算 2025 年投运的智算中心算力规模和投运时间是什么",
+   "role": "planned",
+   "context_chars": 414,
+   "markers": [
+    "WM013-D3",
+    "WM013-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "星穹智算总部位于哪个城市，贵安、庆阳、芜湖三座智算中心分别何时投运",
+   "role": "planned",
+   "context_chars": 195,
+   "markers": [
+    "WM013-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "星穹智算 2022 年和 2025 年投运的两座智算中心的算力规模分别是多少？两座中心的投运时间分别是什么？公司总部位于哪个城市？",
+   "role": "original",
+   "context_chars": 397,
+   "markers": [
+    "WM013-D3",
+    "WM013-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/excluded": 1,
+  "subquery/excluded": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

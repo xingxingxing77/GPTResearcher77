@@ -1,0 +1,69 @@
+{
+ "task": "WM001",
+ "scenario": "smoke",
+ "tag": "WM001_smoke_p2",
+ "pass": 2,
+ "date": "2026-12-01 17:37:11",
+ "error": "",
+ "wall_sec": 207.0,
+ "report_chars": 4601,
+ "context_chars": 3886,
+ "cost_usd": 0.21664500000000003,
+ "episodic_memory": false,
+ "plan": [
+  "星澜能源海晏一期海上风电项目2023年开发配额规模及全容量并网时间",
+  "星澜能源澜川二期海上风电项目2025年获批配额与预计并网日期",
+  "星澜能源公司总部位于哪个城市"
+ ],
+ "records": [
+  {
+   "sub_query": "星澜能源海晏一期海上风电项目2023年开发配额规模及全容量并网时间",
+   "role": "planned",
+   "context_chars": 1103,
+   "markers": [
+    "WM001-D1",
+    "WM001-E1",
+    "WM001-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "星澜能源澜川二期海上风电项目2025年获批配额与预计并网日期",
+   "role": "planned",
+   "context_chars": 1103,
+   "markers": [
+    "WM001-D1",
+    "WM001-E1",
+    "WM001-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "星澜能源公司总部位于哪个城市",
+   "role": "planned",
+   "context_chars": 574,
+   "markers": [
+    "WM001-D3",
+    "WM001-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "星澜能源 2023 年和 2025 年两次海上风电项目的配额分别是多少？两个项目的并网时间分别是什么？公司总部位于哪个城市？",
+   "role": "original",
+   "context_chars": 1103,
+   "markers": [
+    "WM001-D1",
+    "WM001-E1",
+    "WM001-E2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}
