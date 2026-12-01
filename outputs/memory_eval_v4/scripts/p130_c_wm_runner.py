@@ -159,8 +159,8 @@ def markers_in(text: str) -> list[str]:
     return sorted(set(re.findall(r"WM\d+-[ED]\d", text or "")))
 
 
-async def run(task: dict, scenario: str, tag: str) -> int:
-    out_dir = WORK / "p0" / tag
+async def run(task: dict, scenario: str, tag: str, out_root: str = "p0", pass_no: int = 1) -> int:
+    out_dir = WORK / out_root / tag
     out_dir.mkdir(parents=True, exist_ok=True)
 
     http_get("/healthz")
@@ -205,6 +205,7 @@ async def run(task: dict, scenario: str, tag: str) -> int:
         "task": task["task_id"],
         "scenario": scenario,
         "tag": tag,
+        "pass": pass_no,
         "date": time.strftime("%Y-%m-%d %H:%M:%S"),
         "error": error,
         "wall_sec": round(wall, 1),
@@ -247,6 +248,8 @@ def main() -> None:
     parser.add_argument("--task", default="WM001")
     parser.add_argument("--scenario", default="smoke", choices=["smoke", "v2", "v3"])
     parser.add_argument("--tag", default=None)
+    parser.add_argument("--pass", dest="pass_no", type=int, default=1)
+    parser.add_argument("--out-root", default="p0")
     args = parser.parse_args()
 
     load_env(args.task)
@@ -254,8 +257,8 @@ def main() -> None:
     task = next(t for t in payload["tasks"] if t["task_id"] == args.task)
     install_patches()
 
-    tag = args.tag or f"p0_{args.scenario}"
-    sys.exit(asyncio.run(run(task, args.scenario, tag)))
+    tag = args.tag or f"{args.task}_{args.scenario}_p{args.pass_no}"
+    sys.exit(asyncio.run(run(task, args.scenario, tag, args.out_root, args.pass_no)))
 
 
 if __name__ == "__main__":

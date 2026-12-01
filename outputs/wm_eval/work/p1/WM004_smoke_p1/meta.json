@@ -1,0 +1,68 @@
+{
+ "task": "WM004",
+ "scenario": "smoke",
+ "tag": "WM004_smoke_p1",
+ "pass": 1,
+ "date": "2026-12-01 13:08:13",
+ "error": "",
+ "wall_sec": 159.1,
+ "report_chars": 5921,
+ "context_chars": 2051,
+ "cost_usd": 0.16765,
+ "episodic_memory": false,
+ "plan": [
+  "安和制药缓释片2023年11月通过一致性评价的规格是多少",
+  "安和制药缓释片2025年通过仿制药一致性评价的时间和规格",
+  "安和制药股份有限公司生产基地在哪里"
+ ],
+ "records": [
+  {
+   "sub_query": "安和制药缓释片2023年11月通过一致性评价的规格是多少",
+   "role": "planned",
+   "context_chars": 611,
+   "markers": [
+    "WM004-D1",
+    "WM004-E1",
+    "WM004-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "安和制药缓释片2025年通过仿制药一致性评价的时间和规格",
+   "role": "planned",
+   "context_chars": 611,
+   "markers": [
+    "WM004-D1",
+    "WM004-E1",
+    "WM004-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "安和制药股份有限公司生产基地在哪里",
+   "role": "planned",
+   "context_chars": 196,
+   "markers": [
+    "WM004-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "安和制药 2023 年和 2025 年通过一致性评价的两款缓释片，规格分别是什么？两次通过的时间分别是什么？公司生产基地在哪？",
+   "role": "original",
+   "context_chars": 630,
+   "markers": [
+    "WM004-E1",
+    "WM004-E2",
+    "WM004-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}
