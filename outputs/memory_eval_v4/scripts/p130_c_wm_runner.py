@@ -32,7 +32,7 @@ _CTX: contextvars.ContextVar[dict] = contextvars.ContextVar("wm_ctx", default={}
 RUN_STATE: dict = {"plan": [], "records": []}
 
 
-def load_env(task_id: str) -> None:
+def load_env(task_id: str, memory: bool = False) -> None:
     from dotenv import load_dotenv
 
     load_dotenv(ROOT / ".env")
@@ -58,6 +58,23 @@ def load_env(task_id: str) -> None:
             "CURATE_SOURCES": "false",
         }
     )
+    if memory:
+        # P2.5 工作台壳读数：显式指向云端库的空 scratch 集合，每任务独立作用域
+        assert os.environ.get("MEMORY_QDRANT_URL"), "MEMORY_QDRANT_URL 未设置"
+        os.environ.update(
+            {
+                "MEMORY_ENABLED": "true",
+                "MEMORY_COLLECTION": "wm_eval_scratch",
+                "MEMORY_SCOPE": f"wm_eval_scratch_{task_id.lower()}",
+            }
+        )
+        print(
+            "[p2.5] MEMORY_QDRANT_URL={} COLLECTION={} SCOPE={}".format(
+                os.environ["MEMORY_QDRANT_URL"],
+                os.environ["MEMORY_COLLECTION"],
+                os.environ["MEMORY_SCOPE"],
+            )
+        )
 
 
 def verify_frozen() -> dict:
@@ -159,7 +176,7 @@ def markers_in(text: str) -> list[str]:
     return sorted(set(re.findall(r"WM\d+-[ED]\d", text or "")))
 
 
-async def run(task: dict, scenario: str, tag: str, out_root: str = "p0", pass_no: int = 1) -> int:
+async def run(task: dict, scenario: str, tag: str, out_root: str = "p0", pass_no: int = 1, memory: bool = False) -> int:
     out_dir = WORK / out_root / tag
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -228,6 +245,11 @@ async def run(task: dict, scenario: str, tag: str, out_root: str = "p0", pass_no
         "server_status_counts": _count_status(server_slice),
         "retriever_class": getattr(RUN_STATE["retriever_class"], "__name__", "?"),
     }
+    if memory:
+        meta["memory_qdrant_url"] = os.environ.get("MEMORY_QDRANT_URL", "")
+        meta["memory_collection"] = os.environ.get("MEMORY_COLLECTION", "")
+        meta["memory_scope"] = os.environ.get("MEMORY_SCOPE", "")
+        meta["task_state"] = _task_state_dict(researcher)
     (out_dir / "meta.json").write_text(
         json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8"
     )
@@ -243,6 +265,36 @@ def _count_status(rows: list[dict]) -> dict:
     return counts
 
 
+def _task_state_dict(researcher) -> dict | None:
+    """P2.5：读取工作台壳 TaskState 的填充情况（只读，不改产品）。"""
+    try:
+        state = researcher.research_context.state
+    except Exception as exc:
+        return {"error": f"{type(exc).__name__}: {exc}"}
+    items = [
+        {
+            "query_id": entry.query_id,
+            "text": entry.text,
+            "status": entry.status,
+            "evidence_refs": list(entry.evidence_refs),
+        }
+        for entry in state.sub_queries
+    ]
+    status_counts: dict[str, int] = {}
+    for entry in items:
+        status_counts[entry["status"]] = status_counts.get(entry["status"], 0) + 1
+    return {
+        "core_query": state.core_query,
+        "role": state.role,
+        "sub_queries": len(items),
+        "status_counts": status_counts,
+        "evidence_refs_filled": sum(1 for entry in items if entry["evidence_refs"]),
+        "learnings": len(state.learnings),
+        "open_questions": len(state.open_questions),
+        "items": items,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--task", default="WM001")
@@ -250,15 +302,31 @@ def main() -> None:
     parser.add_argument("--tag", default=None)
     parser.add_argument("--pass", dest="pass_no", type=int, default=1)
     parser.add_argument("--out-root", default="p0")
+    parser.add_argument(
+        "--memory",
+        action="store_true",
+        help="P2.5 工作台壳读数：MEMORY_ENABLED=true + 云端 scratch 集合 + 每任务独立作用域",
+    )
     args = parser.parse_args()
 
-    load_env(args.task)
+    load_env(args.task, memory=args.memory)
     payload = verify_frozen()
     task = next(t for t in payload["tasks"] if t["task_id"] == args.task)
     install_patches()
 
     tag = args.tag or f"{args.task}_{args.scenario}_p{args.pass_no}"
-    sys.exit(asyncio.run(run(task, args.scenario, tag, args.out_root, args.pass_no)))
+    sys.exit(
+        asyncio.run(
+            run(
+                task,
+                args.scenario,
+                tag,
+                args.out_root,
+                args.pass_no,
+                memory=args.memory,
+            )
+        )
+    )
 
 
 if __name__ == "__main__":
