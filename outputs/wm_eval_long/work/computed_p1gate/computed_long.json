@@ -1,0 +1,87 @@
+{
+ "generated_at": "2026-12-03T08:11:10.600708+00:00",
+ "long": {
+  "runs": [
+   {
+    "unit": "P1G_normal",
+    "task": "LT001",
+    "scenario": "smoke",
+    "pass": 1,
+    "plan_coverage": 0.8888888888888888,
+    "s1": 8,
+    "s2": 8,
+    "s3": 8,
+    "s4": 8,
+    "n_facts": 9,
+    "silent": [],
+    "declared": [
+     "F7"
+    ],
+    "fabricated": [],
+    "missing": [],
+    "main_counts": {
+     "成功": 8,
+     "检索漏": 1
+    },
+    "m4_redundancy": 0.25,
+    "report_chars": 5170,
+    "plan_n": 3,
+    "wall_sec": 279.8,
+    "cost_usd": 0.253745,
+    "error": ""
+   }
+  ],
+  "units": {
+   "P1G_normal": {
+    "1": {
+     "unit": "P1G_normal",
+     "task": "LT001",
+     "scenario": "smoke",
+     "pass": 1,
+     "plan_coverage": 0.8888888888888888,
+     "s1": 8,
+     "s2": 8,
+     "s3": 8,
+     "s4": 8,
+     "n_facts": 9,
+     "silent": [],
+     "declared": [
+      "F7"
+     ],
+     "fabricated": [],
+     "missing": [],
+     "main_counts": {
+      "成功": 8,
+      "检索漏": 1
+     },
+     "m4_redundancy": 0.25,
+     "report_chars": 5170,
+     "plan_n": 3,
+     "wall_sec": 279.8,
+     "cost_usd": 0.253745,
+     "error": ""
+    }
+   }
+  },
+  "aggregate": {
+   "runs": 1,
+   "tasks": [
+    "LT001"
+   ],
+   "total_facts": 9,
+   "s1": 8,
+   "s2": 8,
+   "s3": 8,
+   "s4": 8,
+   "silent": 0,
+   "declared": 1,
+   "fabricated": 0,
+   "cost_usd": 0.2537
+  }
+ },
+ "multiturn": {
+  "runs": [],
+  "units": {},
+  "aggregate": {}
+ }
+}

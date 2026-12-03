@@ -82,6 +82,8 @@ class Dossier:
 
         if inject.get("mode") == "fail_all_subquery" and stage == "subquery":
             return 500, [], "fail500"
+        if inject.get("mode") == "empty_all_subquery" and stage == "subquery":
+            return 200, [], "empty"
 
         ranked = []
         for doc_id, content in task_docs.items():

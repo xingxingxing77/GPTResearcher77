@@ -8,6 +8,7 @@ import asyncio
 import logging
 import os
 import random
+from contextvars import ContextVar
 from uuid import uuid4
 
 from ..actions.query_processing import get_search_results, plan_research_outline
@@ -19,6 +20,18 @@ from ..memory.episodic import RunSnapshot
 from ..retrieval.multi_source import MultiSourceOrchestrator
 from ..utils.enum import ReportSource, ReportType
 from ..utils.logging_config import get_task_json_handler
+
+# plan/62：按 asyncio 子任务隔离的检索错误桶（None = 未开启工作记忆）
+_RETRIEVAL_ERRORS: ContextVar[list[dict] | None] = ContextVar(
+    "gptr_retrieval_errors", default=None
+)
+
+
+def _summarize_retrieval_error(err: dict) -> str:
+    status = err.get("status")
+    if status:
+        return f"HTTP{status}"
+    return str(err.get("type") or "Unknown")[:50]
 
 
 class ResearchConductor:
@@ -513,6 +526,15 @@ class ResearchConductor:
             if ledger_enabled
             else None
         )
+        error_token = _RETRIEVAL_ERRORS.set([]) if ledger_enabled else None
+        non_mcp_retrievers = [
+            r
+            for r in self.researcher.retrievers
+            if "mcpretriever" not in r.__name__.lower()
+        ]
+        retriever_error_signal = bool(non_mcp_retrievers) and all(
+            getattr(r, "error_signal", False) for r in non_mcp_retrievers
+        )
 
         try:
             # 识别 MCP 检索器并做双 Tavily 冗余判定（编排已剥离到 retrieval 层）
@@ -587,16 +609,28 @@ class ResearchConductor:
                 })
 
             if ledger_entry is not None:
+                errors = _RETRIEVAL_ERRORS.get() or []
                 self.researcher.research_context.finish_sub_query(
-                    sub_query, "done"
+                    sub_query,
+                    "done",
+                    retrieval_errors=[
+                        _summarize_retrieval_error(e) for e in errors
+                    ],
+                    retriever_error_signal=retriever_error_signal,
                 )
             return combined_context
 
         except Exception as e:
             self.logger.error(f"处理子查询 {sub_query} 时出错：{e}", exc_info=True)
             if ledger_entry is not None:
+                errors = _RETRIEVAL_ERRORS.get() or []
                 self.researcher.research_context.finish_sub_query(
-                    sub_query, "failed", fail_reason=str(e)
+                    sub_query,
+                    "failed",
+                    fail_reason=str(e),
+                    retrieval_errors=[
+                        _summarize_retrieval_error(e2) for e2 in errors
+                    ],
                 )
             if self.researcher.verbose:
                 await stream_output(
@@ -610,8 +644,14 @@ class ResearchConductor:
         except Exception as e:
             self.logger.error(f"处理子查询 {sub_query} 时出错：{e}", exc_info=True)
             if ledger_entry is not None:
+                errors = _RETRIEVAL_ERRORS.get() or []
                 self.researcher.research_context.finish_sub_query(
-                    sub_query, "failed", fail_reason=str(e)
+                    sub_query,
+                    "failed",
+                    fail_reason=str(e),
+                    retrieval_errors=[
+                        _summarize_retrieval_error(e2) for e2 in errors
+                    ],
                 )
             if self.researcher.verbose:
                 await stream_output(
@@ -621,6 +661,9 @@ class ResearchConductor:
                     self.researcher.websocket,
                 )
             return ""
+        finally:
+            if error_token is not None:
+                _RETRIEVAL_ERRORS.reset(error_token)
 
     async def _process_sub_query_with_vectorstore(self, sub_query: str, filter: dict | None = None):
         """接收一个子查询，并从用户提供的向量库中汇总上下文
@@ -695,6 +738,11 @@ class ResearchConductor:
                 search_results = await asyncio.to_thread(
                     retriever.search, max_results=self.researcher.cfg.max_search_results_per_query
                 )
+                retrieval_error = getattr(retriever, "last_error", None)
+                if retrieval_error:
+                    bucket = _RETRIEVAL_ERRORS.get()
+                    if bucket is not None:
+                        bucket.append(retrieval_error)
 
                 if not search_results:
                     continue
@@ -715,6 +763,17 @@ class ResearchConductor:
                         new_search_urls.append(url)
             except Exception as e:
                 self.logger.error(f"使用 {retriever_class.__name__} 搜索时出错：{e}")
+                bucket = _RETRIEVAL_ERRORS.get()
+                if bucket is not None:
+                    bucket.append(
+                        {
+                            "type": type(e).__name__,
+                            "message": str(e)[:200],
+                            "status": getattr(
+                                getattr(e, "response", None), "status_code", None
+                            ),
+                        }
+                    )
 
         # 获取去重后的 URL
         new_search_urls = await self._get_new_urls(new_search_urls)

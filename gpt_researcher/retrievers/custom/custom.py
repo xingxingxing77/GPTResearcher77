@@ -8,6 +8,9 @@ class CustomRetriever:
     自定义 API 检索器
     """
 
+    # 工作记忆层用：本检索器能把失败信号透出到 last_error
+    error_signal = True
+
     def __init__(self, query: str, query_domains=None):
         self.endpoint = os.getenv('RETRIEVER_ENDPOINT')
         if not self.endpoint:
@@ -15,6 +18,7 @@ class CustomRetriever:
 
         self.params = self._populate_params()
         self.query = query
+        self.last_error: Dict[str, Any] | None = None
 
     def _populate_params(self) -> Dict[str, Any]:
         """
@@ -53,8 +57,19 @@ class CustomRetriever:
             payload = response.json()
         except (requests.RequestException, ValueError) as e:
             # ValueError 涵盖 JSONDecodeError（其子类）及其他解析失败。
+            # 只记录错误信号，不抛出、不重试：答案行为保持不变，
+            # 由工作记忆层区分"检索真故障"与"资料本来就没有"。
+            self.last_error = {
+                "type": type(e).__name__,
+                "message": str(e)[:200],
+                "status": getattr(
+                    getattr(e, "response", None), "status_code", None
+                ),
+            }
             print(f"获取搜索结果失败：{e}")
             return []
+
+        self.last_error = None
 
         # 约定：调用方会迭代返回值。JSON 主体为 null 或载荷不是列表时，
         # 以前会在后续流程中表现为 TypeError（或曾文档化的 Optional）。

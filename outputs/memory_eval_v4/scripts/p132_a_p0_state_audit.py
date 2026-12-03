@@ -44,6 +44,7 @@ def audit_root(root: Path) -> list[dict]:
             "refs_missing": 0,
             "gaps": [],
             "zero_reasons": {},
+            "retrieval_error_subqueries": 0,
         }
         if not row["has_state"]:
             rows.append(row)
@@ -71,6 +72,9 @@ def audit_root(root: Path) -> list[dict]:
             if cid not in evidence_ids
         )
         row["gaps"] = state.get("gaps", [])
+        row["retrieval_error_subqueries"] = sum(
+            1 for item in items if item.get("retrieval_errors")
+        )
         zero: dict[str, int] = {}
         for item in items:
             reason = item.get("zero_reason") or ""
@@ -105,6 +109,9 @@ def main() -> None:
         "refs_fill_rate": round(done_refs / done, 4) if done else None,
         "evidence": sum(r["evidence"] for r in runs_with_state),
         "refs_missing": sum(r["refs_missing"] for r in runs_with_state),
+        "retrieval_error_subqueries": sum(
+            r["retrieval_error_subqueries"] for r in runs_with_state
+        ),
         "runs_with_errors": sum(1 for r in rows if r["error"]),
     }
     payload = {
@@ -127,14 +134,14 @@ def main() -> None:
         )
     )
     lines.append("")
-    lines.append("| 运行 | 子查询 | 状态 | 未终态 | done有证据 | 证据数 | 缺口 | zero_reason |")
-    lines.append("|---|---|---|---|---|---|---|---|")
+    lines.append("| 运行 | 子查询 | 状态 | 未终态 | done有证据 | 证据数 | 缺口 | 检索错误 | zero_reason |")
+    lines.append("|---|---|---|---|---|---|---|---|---|")
     for r in rows:
         lines.append(
-            "| {} | {} | {} | {} | {}/{} | {} | {} | {} |".format(
+            "| {} | {} | {} | {} | {}/{} | {} | {} | {} | {} |".format(
                 r["tag"], r["sub_queries"], r["status_counts"], r["pending"],
                 r["done_with_refs"], r["done"], r["evidence"], ",".join(map(str, r["gaps"])) or "-",
-                r["zero_reasons"] or "-",
+                r["retrieval_error_subqueries"], r["zero_reasons"] or "-",
             )
         )
     (out_dir / "state_audit.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

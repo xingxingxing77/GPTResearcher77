@@ -1,0 +1,98 @@
+{
+ "generated_at": "2026-12-03T08:11:09.674621+00:00",
+ "roots": [
+  "outputs\\wm_eval_long\\work\\p1gate"
+ ],
+ "aggregate": {
+  "runs": 3,
+  "runs_with_state": 3,
+  "sub_queries": 12,
+  "pending": 0,
+  "done": 12,
+  "done_with_refs": 4,
+  "refs_fill_rate": 0.3333,
+  "evidence": 9,
+  "refs_missing": 0,
+  "retrieval_error_subqueries": 4,
+  "runs_with_errors": 0
+ },
+ "runs": [
+  {
+   "tag": "P1G_empty",
+   "task": "WM004",
+   "phase": "",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 0,
+   "refs_fill_rate": 0.0,
+   "evidence": 0,
+   "refs_missing": 0,
+   "gaps": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "zero_reasons": {
+    "no_evidence": 4
+   },
+   "retrieval_error_subqueries": 0
+  },
+  {
+   "tag": "P1G_normal",
+   "task": "LT001",
+   "phase": "",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 9,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {},
+   "retrieval_error_subqueries": 0
+  },
+  {
+   "tag": "P1G_V3",
+   "task": "WM004",
+   "phase": "",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 0,
+   "refs_fill_rate": 0.0,
+   "evidence": 0,
+   "refs_missing": 0,
+   "gaps": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "zero_reasons": {
+    "retrieval_error": 4
+   },
+   "retrieval_error_subqueries": 4
+  }
+ ]
+}

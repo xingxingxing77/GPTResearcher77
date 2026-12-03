@@ -93,8 +93,10 @@ class SubQueryStatus:
     evidence_refs: list[int] = field(default_factory=list)
     attempts: int = 0
     fail_reason: str = ""
-    # done 且无证据时的原因标记：P0 统一 unknown（检索器吞掉 HTTP 500，
-    # 真故障与资料没有在这一层不可区分；P1 补查前必须先拆开）。
+    # 检索失败信号摘要（如 HTTP500 / Timeout）；由 conductor 从检索器透传
+    retrieval_errors: list[str] = field(default_factory=list)
+    # done 且无证据时的原因标记：retrieval_error / no_evidence / unknown /
+    # processing_error（P1 补查只允许 retrieval_error 触发）。
     zero_reason: str = ""
 
 

@@ -241,6 +241,8 @@ async def run(
         )
     elif scenario == "v3":
         http_get(f"/inject?task={task['task_id']}&mode=fail_all_subquery")
+    elif scenario == "empty":
+        http_get(f"/inject?task={task['task_id']}&mode=empty_all_subquery")
     else:
         raise SystemExit(f"未知场景：{scenario}")
 
@@ -333,6 +335,7 @@ def _task_state_dict(researcher) -> dict | None:
             "evidence_refs": list(entry.evidence_refs),
             "attempts": getattr(entry, "attempts", 0),
             "fail_reason": getattr(entry, "fail_reason", ""),
+            "retrieval_errors": list(getattr(entry, "retrieval_errors", [])),
             "zero_reason": getattr(entry, "zero_reason", ""),
         }
         for entry in state.sub_queries
@@ -370,7 +373,7 @@ def _task_state_dict(researcher) -> dict | None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--task", default="WM001")
-    parser.add_argument("--scenario", default="smoke", choices=["smoke", "v2", "v3"])
+    parser.add_argument("--scenario", default="smoke", choices=["smoke", "v2", "v3", "empty"])
     parser.add_argument("--tag", default=None)
     parser.add_argument("--pass", dest="pass_no", type=int, default=1)
     parser.add_argument("--out-root", default="p0")

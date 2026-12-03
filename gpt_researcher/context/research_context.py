@@ -216,12 +216,19 @@ class ResearchContext:
         return entry
 
     def finish_sub_query(
-        self, text: str, status: str, fail_reason: str = ""
+        self,
+        text: str,
+        status: str,
+        fail_reason: str = "",
+        retrieval_errors: list[str] | None = None,
+        retriever_error_signal: bool = False,
     ) -> SubQueryStatus | None:
-        """置 done/failed；done 且无证据时记 zero_reason=unknown。
+        """置 done/failed，并判定无证据原因（plan/62）。
 
-        P0 已知限制：检索器的 HTTP 500 被吞成空结果，这一层无法区分
-        "真故障"与"资料本来就没有"，统一记 unknown；P1 补查前必须先拆开。
+        - retrieval_error：有检索失败信号（HTTP500/超时等）
+        - no_evidence：无信号且所有检索器都声明能透出错误
+        - unknown：无信号但检索器不保证能透出错误
+        - processing_error：子查询处理异常
         """
         if status not in ("done", "failed"):
             raise ValueError(f"非法子查询终态：{status}")
@@ -229,9 +236,16 @@ class ResearchContext:
         if entry is None:
             return None
         entry.fail_reason = (fail_reason or "")[:200]
+        entry.retrieval_errors = list(retrieval_errors or [])
         if status == "failed":
             entry.zero_reason = "processing_error"
-        elif not entry.evidence_refs:
+        elif entry.evidence_refs:
+            entry.zero_reason = ""
+        elif entry.retrieval_errors:
+            entry.zero_reason = "retrieval_error"
+        elif retriever_error_signal:
+            entry.zero_reason = "no_evidence"
+        else:
             entry.zero_reason = entry.zero_reason or "unknown"
         return entry
 
