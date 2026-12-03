@@ -68,6 +68,53 @@ def test_supplements_cap_and_dedupe() -> None:
     assert supplements == ["补充一", "补充二"]
 
 
+def test_backfill_when_llm_returns_no_supplements() -> None:
+    raw = json.dumps(
+        {
+            "facets": [
+                {"text": "青禾医疗 2021 年研发投入是多少", "keywords": ["青禾医疗", "2021", "研发投入"]},
+                {"text": "青禾医疗 2021 年获批产品数是多少", "keywords": ["青禾医疗", "2021", "获批产品数"]},
+                {"text": "青禾医疗 2025 年研发投入是多少", "keywords": ["青禾医疗", "2025", "研发投入"]},
+                {"text": "青禾医疗 2025 年获批产品数是多少", "keywords": ["青禾医疗", "2025", "获批产品数"]},
+            ],
+            "coverage": [{"facet_index": i, "covered_by": []} for i in range(4)],
+            "supplements": [],
+        },
+        ensure_ascii=False,
+    )
+    parsed = _parse_plan_coverage(raw, ["青禾医疗 2023 年研发投入"])
+    assert parsed is not None
+    facets, supplements = parsed
+    assert supplements == [
+        "青禾医疗 2021 研发投入、获批产品数",
+        "青禾医疗 2025 研发投入、获批产品数",
+    ]
+    assert all(facet.status == "supplemented" for facet in facets)
+
+
+def test_backfill_dedupes_against_planned() -> None:
+    raw = json.dumps(
+        {
+            "facets": [
+                {"text": "青禾医疗 2021 年研发投入是多少", "keywords": ["青禾医疗", "2021", "研发投入"]},
+                {"text": "青禾医疗 2025 年研发投入是多少", "keywords": ["青禾医疗", "2025", "研发投入"]},
+            ],
+            "coverage": [
+                {"facet_index": 0, "covered_by": []},
+                {"facet_index": 1, "covered_by": []},
+            ],
+            "supplements": [],
+        },
+        ensure_ascii=False,
+    )
+    parsed = _parse_plan_coverage(
+        raw, ["青禾医疗 2021 研发投入、获批产品数"]
+    )
+    assert parsed is not None
+    _, supplements = parsed
+    assert supplements == ["青禾医疗 2025 研发投入"]
+
+
 def test_fallback_facets_split_questions() -> None:
     facets = _fallback_facets("2021 年营收是多少？2025 年员工人数是多少？总部在哪？")
     assert len(facets) == 3

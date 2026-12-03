@@ -94,8 +94,16 @@ def eval_fact(task: dict, fact: dict, meta: dict, rows: list[dict], report_norm:
     doc = fact["doc"]
     missing = bool(fact.get("missing")) or (scenario == "v2" and doc == v2_doc) or scenario == "v3"
 
+    # S1 = 计划器子查询 + 计划覆盖补充子查询（补充子查询在 records 里是 unknown 角色）。
+    # 不含追加的原查询（original），与报告 91 的 S1 口径保持一致。
+    plan_queries = list(meta.get("plan", []))
+    plan_queries += [
+        rec.get("sub_query", "")
+        for rec in meta.get("records", [])
+        if rec.get("role") == "unknown" and rec.get("sub_query")
+    ]
     s1 = any(
-        pattern_match(q, pat) for q in meta.get("plan", []) for pat in fact.get("patterns", [])
+        pattern_match(q, pat) for q in plan_queries for pat in fact.get("patterns", [])
     )
     sub_rows = [r for r in rows if r.get("stage") == "subquery"]
     hit_rows = [r for r in sub_rows if doc in (r.get("returned_doc_ids") or [])]

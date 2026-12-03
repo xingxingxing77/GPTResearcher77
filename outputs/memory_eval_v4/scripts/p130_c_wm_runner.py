@@ -299,6 +299,11 @@ async def run(
         "cost_usd": getattr(researcher, "get_costs", lambda: None)(),
         "episodic_memory": getattr(researcher, "episodic_memory", "MISSING") is not None,
         "plan": RUN_STATE["plan"],
+        "supplements": [
+            r["sub_query"]
+            for r in RUN_STATE["records"]
+            if r["role"] == "unknown"
+        ],
         "records": [
             {
                 "sub_query": r["sub_query"],

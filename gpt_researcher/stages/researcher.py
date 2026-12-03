@@ -117,7 +117,8 @@ def _plan_variant_retries(
 _PLAN_COVERAGE_PROMPT = """你是研究计划的覆盖检查器。给定原始任务和已生成的子查询，请：
 1. 把原始任务拆成最小必需方面（实体 × 年份 × 指标/地址等），每个方面写成一句可回答的问题；
 2. 判断每条子查询覆盖了哪些方面；
-3. 对没有被子查询覆盖的方面，给出最多 2 条补充子查询；不要重复已有子查询。
+3. 对没有被子查询覆盖的方面，给出最多 2 条补充子查询；不要重复已有子查询；
+   每个未覆盖方面都必须落到某条补充子查询上，优先把同一实体+年份的多个方面合并成一条，不要留空。
 
 只输出 JSON，不要解释：
 {
@@ -147,6 +148,27 @@ def _is_duplicate_query(candidate: str, existing: list[str], threshold: float = 
     return False
 
 
+def _is_covered_query(
+    candidate: str, existing: list[str], threshold: float = 0.8
+) -> bool:
+    """候选查询的 bigram 是否大部分已被某条已有查询包含（用于兜底补充去重）。"""
+    cand = _text_bigrams(candidate)
+    if not cand:
+        return True
+    cand_years = set(re.findall(r"(?:19|20)\d{2}", candidate))
+    for other in existing:
+        other_years = set(re.findall(r"(?:19|20)\d{2}", other))
+        if cand_years and other_years and not (cand_years & other_years):
+            # 年份不同就是不同方面，不能算已被覆盖。
+            continue
+        other_grams = _text_bigrams(other)
+        if not other_grams:
+            continue
+        if len(cand & other_grams) / len(cand) >= threshold:
+            return True
+    return False
+
+
 def _fallback_facets(query: str) -> list[FacetStatus]:
     """LLM 覆盖检查失败时的规则降级：按问句切分，不生成补充。"""
     parts = [p.strip() for p in re.split(r"[？?；;]", query or "") if p.strip()]
@@ -157,6 +179,55 @@ def _fallback_facets(query: str) -> list[FacetStatus]:
         for i, text in enumerate(parts)
         if text
     ]
+
+
+def _facet_year(facet: FacetStatus) -> str:
+    for value in list(facet.keywords) + [facet.text]:
+        match = re.search(r"(?:19|20)\d{2}", value or "")
+        if match:
+            return match.group(0)
+    return ""
+
+
+def _backfill_supplements(
+    facets: list[FacetStatus],
+    planned_sub_queries: list[str],
+    supplements: list[str],
+) -> None:
+    """LLM 没给补充但仍有未覆盖 facet 时，按“实体+年份”合并生成确定性补充（≤2 条）。"""
+    pending = [
+        f for f in facets if not f.covered_by and f.status != "supplemented"
+    ]
+    groups: dict[str, list[FacetStatus]] = {}
+    for facet in pending:
+        year = _facet_year(facet)
+        groups.setdefault(year or f"#{facet.facet_id}", []).append(facet)
+    for key, items in groups.items():
+        if len(supplements) >= 2:
+            break
+        entity = items[0].keywords[0] if items[0].keywords else ""
+        metrics: list[str] = []
+        for facet in items:
+            metric = (
+                facet.keywords[-1]
+                if len(facet.keywords) >= 3
+                else facet.text
+            )
+            if metric and metric not in metrics:
+                metrics.append(metric)
+        if key.startswith("#"):
+            candidate = items[0].text
+        else:
+            candidate = " ".join(
+                part for part in (entity, key, "、".join(metrics)) if part
+            )
+        if not candidate or _is_covered_query(
+            candidate, planned_sub_queries + supplements
+        ):
+            continue
+        supplements.append(candidate)
+        for facet in items:
+            facet.status = "supplemented"
 
 
 def _parse_plan_coverage(
@@ -239,6 +310,7 @@ def _parse_plan_coverage(
         if len(supplements) >= 2:
             break
 
+    _backfill_supplements(facets, planned_sub_queries, supplements)
     return facets, supplements
 
 
