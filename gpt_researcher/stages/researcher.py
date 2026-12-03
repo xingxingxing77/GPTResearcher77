@@ -9,6 +9,7 @@ import logging
 import os
 import random
 import re
+import time
 from contextvars import ContextVar
 from uuid import uuid4
 
@@ -473,6 +474,7 @@ class ResearchConductor:
                 f"{i + 1}. {q}" for i, q in enumerate(planned_sub_queries)
             )
         )
+        started = time.monotonic()
         try:
             response = await asyncio.wait_for(
                 create_chat_completion(
@@ -484,16 +486,26 @@ class ResearchConductor:
                     llm_kwargs=cfg.llm_kwargs,
                     cost_callback=self.researcher.add_costs,
                 ),
-                timeout=30,
+                timeout=60,
             )
         except Exception as exc:
-            self.logger.warning(f"计划覆盖检查失败，降级规则方面：{type(exc).__name__}: {exc}")
+            self.logger.warning(
+                f"计划覆盖检查失败（{time.monotonic() - started:.1f}s），降级规则方面："
+                f"{type(exc).__name__}: {exc}"
+            )
             return _fallback_facets(query), []
         parsed = _parse_plan_coverage(response, planned_sub_queries)
         if parsed is None:
             self.logger.warning("计划覆盖检查 JSON 不合法，降级规则方面")
             return _fallback_facets(query), []
-        return parsed
+        facets, supplements = parsed
+        self.logger.info(
+            "计划覆盖检查耗时 %.1fs：方面 %d，补充 %d",
+            time.monotonic() - started,
+            len(facets),
+            len(supplements),
+        )
+        return facets, supplements
 
     async def plan_research(self, query, query_domains=None):
         """做一次首检索器预热搜索，并返回后续逐个检索用的子查询列表。
