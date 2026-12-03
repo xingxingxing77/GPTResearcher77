@@ -33,7 +33,7 @@ _CTX: contextvars.ContextVar[dict] = contextvars.ContextVar("wm_ctx", default={}
 RUN_STATE: dict = {"plan": [], "records": []}
 
 
-def load_env(task_id: str, memory: bool = False) -> None:
+def load_env(task_id: str, memory: bool = False, working_memory: bool = False) -> None:
     from dotenv import load_dotenv
 
     load_dotenv(ROOT / ".env")
@@ -55,10 +55,13 @@ def load_env(task_id: str, memory: bool = False) -> None:
             "RETRIEVER_ENDPOINT": f"{SERVER}/search",
             "RETRIEVER_ARG_TASK": task_id,
             "MEMORY_ENABLED": "false",
+            "WORKING_MEMORY_LEDGER": "false",
             "MAX_ITERATIONS": "3",
             "CURATE_SOURCES": "false",
         }
     )
+    if working_memory:
+        os.environ["WORKING_MEMORY_LEDGER"] = "true"
     if memory:
         # P2.5 工作台壳读数：显式指向云端库的空 scratch 集合，每任务独立作用域
         assert os.environ.get("MEMORY_QDRANT_URL"), "MEMORY_QDRANT_URL 未设置"
@@ -209,6 +212,7 @@ async def run(
     out_root: str = "p0",
     pass_no: int = 1,
     memory: bool = False,
+    working_memory: bool = False,
     query_override: str | None = None,
     exclude_docs: list[str] | None = None,
     phase: str = "",
@@ -298,6 +302,7 @@ async def run(
         meta["memory_qdrant_url"] = os.environ.get("MEMORY_QDRANT_URL", "")
         meta["memory_collection"] = os.environ.get("MEMORY_COLLECTION", "")
         meta["memory_scope"] = os.environ.get("MEMORY_SCOPE", "")
+    if memory or working_memory:
         meta["task_state"] = _task_state_dict(researcher)
     (out_dir / "meta.json").write_text(
         json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8"
@@ -326,18 +331,36 @@ def _task_state_dict(researcher) -> dict | None:
             "text": entry.text,
             "status": entry.status,
             "evidence_refs": list(entry.evidence_refs),
+            "attempts": getattr(entry, "attempts", 0),
+            "fail_reason": getattr(entry, "fail_reason", ""),
+            "zero_reason": getattr(entry, "zero_reason", ""),
         }
         for entry in state.sub_queries
     ]
     status_counts: dict[str, int] = {}
     for entry in items:
         status_counts[entry["status"]] = status_counts.get(entry["status"], 0) + 1
+    evidence = [
+        {
+            "citation_id": ref.citation_id,
+            "url": ref.url,
+            "first_query_id": ref.first_query_id,
+            "query_ids": list(ref.query_ids),
+        }
+        for ref in getattr(state, "evidence", [])
+    ]
+    try:
+        gaps = researcher.research_context.gap_query_ids()
+    except Exception:
+        gaps = []
     return {
         "core_query": state.core_query,
         "role": state.role,
         "sub_queries": len(items),
         "status_counts": status_counts,
         "evidence_refs_filled": sum(1 for entry in items if entry["evidence_refs"]),
+        "evidence": evidence,
+        "gaps": gaps,
         "learnings": len(state.learnings),
         "open_questions": len(state.open_questions),
         "items": items,
@@ -361,9 +384,14 @@ def main() -> None:
         action="store_true",
         help="P2.5 工作台壳读数：MEMORY_ENABLED=true + 云端 scratch 集合 + 每任务独立作用域",
     )
+    parser.add_argument(
+        "--working-memory",
+        action="store_true",
+        help="plan/61 P0：打开 WORKING_MEMORY_LEDGER（只记账）并在 meta 写 task_state",
+    )
     args = parser.parse_args()
 
-    load_env(args.task, memory=args.memory)
+    load_env(args.task, memory=args.memory, working_memory=args.working_memory)
     frozen_dir = Path(args.frozen) if args.frozen else None
     payload = verify_frozen(frozen_dir)
     task = next(t for t in payload["tasks"] if t["task_id"] == args.task)
@@ -381,6 +409,7 @@ def main() -> None:
                 args.out_root,
                 args.pass_no,
                 memory=args.memory,
+                working_memory=args.working_memory,
                 query_override=args.query_override,
                 exclude_docs=exclude_docs or None,
                 phase=args.phase,

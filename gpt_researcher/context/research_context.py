@@ -22,6 +22,7 @@ from typing import Any, Callable, Iterable
 
 from .model import (
     Assembly,
+    EvidenceRef,
     Learning,
     Origin,
     Purpose,
@@ -204,6 +205,74 @@ class ResearchContext:
         entry = SubQueryStatus(query_id=len(self._state.sub_queries) + 1, text=text, status=status)
         self._state.sub_queries.append(entry)
         return entry
+
+    # ------------------------------------------------------------ 工作记忆台账
+
+    def begin_sub_query(self, text: str) -> SubQueryStatus | None:
+        """置 running 并累计尝试次数（plan/61 P0）。"""
+        entry = self.record_sub_query(text, status="running")
+        if entry is not None:
+            entry.attempts += 1
+        return entry
+
+    def finish_sub_query(
+        self, text: str, status: str, fail_reason: str = ""
+    ) -> SubQueryStatus | None:
+        """置 done/failed；done 且无证据时记 zero_reason=unknown。
+
+        P0 已知限制：检索器的 HTTP 500 被吞成空结果，这一层无法区分
+        "真故障"与"资料本来就没有"，统一记 unknown；P1 补查前必须先拆开。
+        """
+        if status not in ("done", "failed"):
+            raise ValueError(f"非法子查询终态：{status}")
+        entry = self.record_sub_query(text, status=status)
+        if entry is None:
+            return None
+        entry.fail_reason = (fail_reason or "")[:200]
+        if status == "failed":
+            entry.zero_reason = "processing_error"
+        elif not entry.evidence_refs:
+            entry.zero_reason = entry.zero_reason or "unknown"
+        return entry
+
+    def link_evidence(self, query_id: int, docs: Iterable[SourceDocument]) -> None:
+        """把本轮看到的来源挂到子查询与任务证据台账（按 citation_id 去重）。"""
+        entry = next(
+            (q for q in self._state.sub_queries if q.query_id == query_id), None
+        )
+        if entry is None:
+            return
+        for doc in docs:
+            citation_id = getattr(doc, "citation_id", None)
+            if citation_id is None:
+                continue
+            _, content_hash = doc.dedup_key()
+            ref = next(
+                (e for e in self._state.evidence if e.citation_id == citation_id),
+                None,
+            )
+            if ref is None:
+                ref = EvidenceRef(
+                    citation_id=citation_id,
+                    url=doc.url,
+                    content_hash=content_hash,
+                    first_query_id=query_id,
+                )
+                self._state.evidence.append(ref)
+            if query_id not in ref.query_ids:
+                ref.query_ids.append(query_id)
+            if citation_id not in entry.evidence_refs:
+                entry.evidence_refs.append(citation_id)
+        if entry.evidence_refs:
+            entry.zero_reason = ""
+
+    def gap_query_ids(self) -> list[int]:
+        """只读缺口快照：failed，或 done 但没有任何证据的子查询。"""
+        return [
+            q.query_id
+            for q in self._state.sub_queries
+            if q.status == "failed" or (q.status == "done" and not q.evidence_refs)
+        ]
 
     def add_open_question(self, question: str) -> bool:
         """登记待确认问题（幂等追加，契约 C5）。"""

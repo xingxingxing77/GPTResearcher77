@@ -85,12 +85,32 @@ class Learning:
 
 @dataclass
 class SubQueryStatus:
-    """任务状态中的子查询条目（状态可流转：pending → done/failed）。"""
+    """任务状态中的子查询条目（状态可流转：pending → running → done/failed）。"""
 
     query_id: int
     text: str
     status: str = "pending"
     evidence_refs: list[int] = field(default_factory=list)
+    attempts: int = 0
+    fail_reason: str = ""
+    # done 且无证据时的原因标记：P0 统一 unknown（检索器吞掉 HTTP 500，
+    # 真故障与资料没有在这一层不可区分；P1 补查前必须先拆开）。
+    zero_reason: str = ""
+
+
+@dataclass
+class EvidenceRef:
+    """任务级证据台账的一条记录（只存元数据，不复制正文）。
+
+    citation_id 复用 SourceDocument.citation_id（账本入账时单调分配），
+    query_ids 记录哪些子查询看到过这条证据（含首次）。
+    """
+
+    citation_id: int
+    url: str
+    content_hash: str
+    first_query_id: int
+    query_ids: list[int] = field(default_factory=list)
 
 
 @dataclass
@@ -107,6 +127,7 @@ class TaskState:
     sub_queries: list[SubQueryStatus] = field(default_factory=list)
     learnings: list[Learning] = field(default_factory=list)
     open_questions: list[str] = field(default_factory=list)
+    evidence: list[EvidenceRef] = field(default_factory=list)
 
 
 @dataclass

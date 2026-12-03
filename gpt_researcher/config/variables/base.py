@@ -23,6 +23,7 @@ class BaseConfig(TypedDict):
     MAX_SEARCH_RESULTS_PER_QUERY: int
     MEMORY_BACKEND: str
     MEMORY_ENABLED: bool
+    WORKING_MEMORY_LEDGER: bool
     MEMORY_DB_PATH: str
     MEMORY_SCOPE: str
     MEMORY_QDRANT_URL: str

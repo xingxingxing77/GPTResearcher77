@@ -1,0 +1,155 @@
+[
+ {
+  "unit": "MT001",
+  "turn": 1,
+  "tag": "MT001_t1_p1",
+  "base_task": "WM001",
+  "exclude_docs": [],
+  "target_facts": [],
+  "exit": 0,
+  "wall_sec": 632.6,
+  "error": "",
+  "report_chars": 6595,
+  "plan_n": 3,
+  "cost_usd": 0.548605
+ },
+ {
+  "unit": "MT001",
+  "turn": 2,
+  "tag": "MT001_t2_p1",
+  "base_task": "WM001",
+  "exclude_docs": [
+   "WM001-E1"
+  ],
+  "target_facts": [
+   "F2"
+  ],
+  "exit": 0,
+  "wall_sec": 258.2,
+  "error": "",
+  "report_chars": 4273,
+  "plan_n": 3,
+  "cost_usd": 0.228125
+ },
+ {
+  "unit": "MT001",
+  "turn": 3,
+  "tag": "MT001_t3_p1",
+  "base_task": "WM001",
+  "exclude_docs": [
+   "WM001-E1",
+   "WM001-E2"
+  ],
+  "target_facts": [
+   "F3"
+  ],
+  "exit": 0,
+  "wall_sec": 292.4,
+  "error": "",
+  "report_chars": 3058,
+  "plan_n": 3,
+  "cost_usd": 0.24418499999999999
+ },
+ {
+  "unit": "MT002",
+  "turn": 1,
+  "tag": "MT002_t1_p1",
+  "base_task": "WM003",
+  "exclude_docs": [],
+  "target_facts": [],
+  "exit": 0,
+  "wall_sec": 291.8,
+  "error": "",
+  "report_chars": 5636,
+  "plan_n": 3,
+  "cost_usd": 0.27188500000000004
+ },
+ {
+  "unit": "MT002",
+  "turn": 2,
+  "tag": "MT002_t2_p1",
+  "base_task": "WM003",
+  "exclude_docs": [
+   "WM003-E1"
+  ],
+  "target_facts": [
+   "F2"
+  ],
+  "exit": 0,
+  "wall_sec": 220.2,
+  "error": "",
+  "report_chars": 4321,
+  "plan_n": 3,
+  "cost_usd": 0.19279000000000002
+ },
+ {
+  "unit": "MT002",
+  "turn": 3,
+  "tag": "MT002_t3_p1",
+  "base_task": "WM003",
+  "exclude_docs": [
+   "WM003-E1",
+   "WM003-E2"
+  ],
+  "target_facts": [
+   "F3"
+  ],
+  "exit": 0,
+  "wall_sec": 222.0,
+  "error": "",
+  "report_chars": 4041,
+  "plan_n": 3,
+  "cost_usd": 0.181625
+ },
+ {
+  "unit": "MT003",
+  "turn": 1,
+  "tag": "MT003_t1_p1",
+  "base_task": "WM010",
+  "exclude_docs": [],
+  "target_facts": [],
+  "exit": 0,
+  "wall_sec": 232.8,
+  "error": "",
+  "report_chars": 4742,
+  "plan_n": 3,
+  "cost_usd": 0.21103
+ },
+ {
+  "unit": "MT003",
+  "turn": 2,
+  "tag": "MT003_t2_p1",
+  "base_task": "WM010",
+  "exclude_docs": [
+   "WM010-E1"
+  ],
+  "target_facts": [
+   "F2"
+  ],
+  "exit": 0,
+  "wall_sec": 271.5,
+  "error": "",
+  "report_chars": 4190,
+  "plan_n": 3,
+  "cost_usd": 0.22309
+ },
+ {
+  "unit": "MT003",
+  "turn": 3,
+  "tag": "MT003_t3_p1",
+  "base_task": "WM010",
+  "exclude_docs": [
+   "WM010-E1",
+   "WM010-E2"
+  ],
+  "target_facts": [
+   "F3"
+  ],
+  "exit": 0,
+  "wall_sec": 229.7,
+  "error": "",
+  "report_chars": 4192,
+  "plan_n": 3,
+  "cost_usd": 0.184545
+ }
+]

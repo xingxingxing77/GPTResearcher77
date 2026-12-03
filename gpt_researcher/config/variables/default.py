@@ -31,6 +31,8 @@ DEFAULT_CONFIG: BaseConfig = {
     "MAX_SEARCH_RESULTS_PER_QUERY": 5,
     "MEMORY_BACKEND": "local",
     "MEMORY_ENABLED": True,
+    # plan/61 P0：工作记忆状态机 + 证据台账（只记账、不改答案）；默认关闭
+    "WORKING_MEMORY_LEDGER": False,
     "MEMORY_DB_PATH": "~/.gpt_researcher/episodic.sqlite3",
     "MEMORY_SCOPE": "default",
     # 情景记忆混合检索（plan/17 D4；原开关与阈值不动）

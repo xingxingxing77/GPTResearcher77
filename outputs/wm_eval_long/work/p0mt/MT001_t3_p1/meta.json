@@ -1,0 +1,135 @@
+{
+ "task": "WM001",
+ "scenario": "smoke",
+ "tag": "MT001_t3_p1",
+ "pass": 1,
+ "phase": "t3",
+ "query": "澜川二期海上风电项目的开发配额是多少兆瓦？",
+ "date": "2026-12-03 15:03:19",
+ "error": "",
+ "wall_sec": 142.5,
+ "report_chars": 2676,
+ "context_chars": 1223,
+ "cost_usd": 0.12214,
+ "episodic_memory": false,
+ "plan": [
+  "澜川二期海上风电项目的开发配额是多少兆瓦",
+  "澜川二期海上风电项目核准装机容量及并网计划",
+  "华澜能源澜川二期海上风电项目开发配额信息"
+ ],
+ "records": [
+  {
+   "sub_query": "澜川二期海上风电项目的开发配额是多少兆瓦",
+   "role": "planned",
+   "context_chars": 305,
+   "markers": [
+    "WM001-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "澜川二期海上风电项目核准装机容量及并网计划",
+   "role": "planned",
+   "context_chars": 305,
+   "markers": [
+    "WM001-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "华澜能源澜川二期海上风电项目开发配额信息",
+   "role": "planned",
+   "context_chars": 305,
+   "markers": [
+    "WM001-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "澜川二期海上风电项目的开发配额是多少兆瓦？",
+   "role": "original",
+   "context_chars": 305,
+   "markers": [
+    "WM001-D1"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/excluded": 1,
+  "subquery/excluded": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "澜川二期海上风电项目的开发配额是多少兆瓦？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/WM001/WM001-D1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "澜川二期海上风电项目的开发配额是多少兆瓦",
+    "status": "done",
+    "evidence_refs": [
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   },
+   {
+    "query_id": 2,
+    "text": "澜川二期海上风电项目核准装机容量及并网计划",
+    "status": "done",
+    "evidence_refs": [
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   },
+   {
+    "query_id": 3,
+    "text": "华澜能源澜川二期海上风电项目开发配额信息",
+    "status": "done",
+    "evidence_refs": [
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   },
+   {
+    "query_id": 4,
+    "text": "澜川二期海上风电项目的开发配额是多少兆瓦？",
+    "status": "done",
+    "evidence_refs": [
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   }
+  ]
+ }
+}

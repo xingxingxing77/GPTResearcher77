@@ -1,0 +1,135 @@
+{
+ "task": "WM003",
+ "scenario": "smoke",
+ "tag": "MT002_t3_p1",
+ "pass": 1,
+ "phase": "t3",
+ "query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+ "date": "2026-12-03 15:17:00",
+ "error": "",
+ "wall_sec": 219.0,
+ "report_chars": 4041,
+ "context_chars": 755,
+ "cost_usd": 0.181625,
+ "episodic_memory": false,
+ "plan": [
+  "恒远资本2025年第二期绿色债券发行规模是多少亿元",
+  "恒远资本2025年度第二期绿色债券发行公告及募集资金金额",
+  "恒远资本第二期绿色债券票面利率与发行总额"
+ ],
+ "records": [
+  {
+   "sub_query": "恒远资本2025年度第二期绿色债券发行公告及募集资金金额",
+   "role": "planned",
+   "context_chars": 188,
+   "markers": [
+    "WM003-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "恒远资本2025年第二期绿色债券发行规模是多少亿元",
+   "role": "planned",
+   "context_chars": 188,
+   "markers": [
+    "WM003-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+   "role": "original",
+   "context_chars": 188,
+   "markers": [
+    "WM003-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "恒远资本第二期绿色债券票面利率与发行总额",
+   "role": "planned",
+   "context_chars": 188,
+   "markers": [
+    "WM003-D1"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/excluded": 1,
+  "subquery/excluded": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/WM003/WM003-D1",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     1,
+     4,
+     3
+    ]
+   }
+  ],
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "恒远资本2025年第二期绿色债券发行规模是多少亿元",
+    "status": "done",
+    "evidence_refs": [
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   },
+   {
+    "query_id": 2,
+    "text": "恒远资本2025年度第二期绿色债券发行公告及募集资金金额",
+    "status": "done",
+    "evidence_refs": [
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   },
+   {
+    "query_id": 3,
+    "text": "恒远资本第二期绿色债券票面利率与发行总额",
+    "status": "done",
+    "evidence_refs": [
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   },
+   {
+    "query_id": 4,
+    "text": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+    "status": "done",
+    "evidence_refs": [
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   }
+  ]
+ }
+}

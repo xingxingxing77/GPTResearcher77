@@ -1,0 +1,53 @@
+[
+ {
+  "unit": "MT001",
+  "turn": 1,
+  "tag": "MT001_t1_p1",
+  "base_task": "WM001",
+  "exclude_docs": [],
+  "target_facts": [],
+  "exit": 0,
+  "wall_sec": 343.9,
+  "error": "",
+  "report_chars": 6737,
+  "plan_n": 3,
+  "cost_usd": 0.34078
+ },
+ {
+  "unit": "MT001",
+  "turn": 2,
+  "tag": "MT001_t2_p1",
+  "base_task": "WM001",
+  "exclude_docs": [
+   "WM001-E1"
+  ],
+  "target_facts": [
+   "F2"
+  ],
+  "exit": 0,
+  "wall_sec": 289.2,
+  "error": "",
+  "report_chars": 4441,
+  "plan_n": 3,
+  "cost_usd": 0.248955
+ },
+ {
+  "unit": "MT001",
+  "turn": 3,
+  "tag": "MT001_t3_p1",
+  "base_task": "WM001",
+  "exclude_docs": [
+   "WM001-E1",
+   "WM001-E2"
+  ],
+  "target_facts": [
+   "F3"
+  ],
+  "exit": 0,
+  "wall_sec": 145.4,
+  "error": "",
+  "report_chars": 2676,
+  "plan_n": 3,
+  "cost_usd": 0.12214
+ }
+]

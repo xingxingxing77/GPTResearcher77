@@ -1,0 +1,261 @@
+{
+ "generated_at": "2026-12-03T07:26:20.620496+00:00",
+ "roots": [
+  "outputs\\wm_eval_long\\work\\p0acc_long",
+  "outputs\\wm_eval_long\\work\\p0acc_mt"
+ ],
+ "aggregate": {
+  "runs": 12,
+  "runs_with_state": 12,
+  "sub_queries": 48,
+  "pending": 0,
+  "done": 48,
+  "done_with_refs": 48,
+  "refs_fill_rate": 1.0,
+  "evidence": 48,
+  "refs_missing": 0,
+  "runs_with_errors": 0
+ },
+ "runs": [
+  {
+   "tag": "LT001_smoke_p1",
+   "task": "LT001",
+   "phase": "",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 9,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {}
+  },
+  {
+   "tag": "LT001_v2_p1",
+   "task": "LT001",
+   "phase": "",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 9,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {}
+  },
+  {
+   "tag": "LT002_smoke_p1",
+   "task": "LT002",
+   "phase": "",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 7,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {}
+  },
+  {
+   "tag": "MT001_t1_p1",
+   "task": "WM001",
+   "phase": "t1",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 5,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {}
+  },
+  {
+   "tag": "MT001_t2_p1",
+   "task": "WM001",
+   "phase": "t2",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 2,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {}
+  },
+  {
+   "tag": "MT001_t3_p1",
+   "task": "WM001",
+   "phase": "t3",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 1,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {}
+  },
+  {
+   "tag": "MT002_t1_p1",
+   "task": "WM003",
+   "phase": "t1",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 5,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {}
+  },
+  {
+   "tag": "MT002_t2_p1",
+   "task": "WM003",
+   "phase": "t2",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 2,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {}
+  },
+  {
+   "tag": "MT002_t3_p1",
+   "task": "WM003",
+   "phase": "t3",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 1,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {}
+  },
+  {
+   "tag": "MT003_t1_p1",
+   "task": "WM010",
+   "phase": "t1",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 4,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {}
+  },
+  {
+   "tag": "MT003_t2_p1",
+   "task": "WM010",
+   "phase": "t2",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 2,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {}
+  },
+  {
+   "tag": "MT003_t3_p1",
+   "task": "WM010",
+   "phase": "t3",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 1,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {}
+  }
+ ]
+}

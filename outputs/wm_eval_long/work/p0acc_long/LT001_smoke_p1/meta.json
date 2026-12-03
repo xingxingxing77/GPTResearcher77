@@ -1,0 +1,206 @@
+{
+ "task": "LT001",
+ "scenario": "smoke",
+ "tag": "LT001_smoke_p1",
+ "pass": 1,
+ "phase": "",
+ "query": "远岭集团 2021、2023、2025 三个年度的营业收入和归母净利润分别是多少？2025 年员工人数是多少？集团总部和主要生产基地分别在哪里？",
+ "date": "2026-12-03 15:06:11",
+ "error": "",
+ "wall_sec": 391.5,
+ "report_chars": 7059,
+ "context_chars": 1759,
+ "cost_usd": 0.339505,
+ "episodic_memory": false,
+ "plan": [
+  "远岭集团2021年和2023年的营业收入与归母净利润分别是多少",
+  "远岭集团2025年营业收入和员工人数是多少",
+  "远岭集团总部位于哪个城市 主要生产基地在哪里"
+ ],
+ "records": [
+  {
+   "sub_query": "远岭集团2025年营业收入和员工人数是多少",
+   "role": "planned",
+   "context_chars": 624,
+   "markers": [
+    "LT001-D3",
+    "LT001-E3",
+    "LT001-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "远岭集团总部位于哪个城市 主要生产基地在哪里",
+   "role": "planned",
+   "context_chars": 328,
+   "markers": [
+    "LT001-E8",
+    "LT001-E9"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "远岭集团 2021、2023、2025 三个年度的营业收入和归母净利润分别是多少？2025 年员工人数是多少？集团总部和主要生产基地分别在哪里？",
+   "role": "original",
+   "context_chars": 201,
+   "markers": [
+    "LT001-E6"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "远岭集团2021年和2023年的营业收入与归母净利润分别是多少",
+   "role": "planned",
+   "context_chars": 603,
+   "markers": [
+    "LT001-E1",
+    "LT001-E2",
+    "LT001-E4"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "远岭集团 2021、2023、2025 三个年度的营业收入和归母净利润分别是多少？2025 年员工人数是多少？集团总部和主要生产基地分别在哪里？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/LT001/LT001-E5",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/LT001/LT001-D3",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/LT001/LT001-E3",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/LT001/LT001-E9",
+    "first_query_id": 3,
+    "query_ids": [
+     3
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8766/doc/LT001/LT001-E8",
+    "first_query_id": 3,
+    "query_ids": [
+     3
+    ]
+   },
+   {
+    "citation_id": 6,
+    "url": "http://127.0.0.1:8766/doc/LT001/LT001-E6",
+    "first_query_id": 4,
+    "query_ids": [
+     4
+    ]
+   },
+   {
+    "citation_id": 7,
+    "url": "http://127.0.0.1:8766/doc/LT001/LT001-E4",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 8,
+    "url": "http://127.0.0.1:8766/doc/LT001/LT001-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 9,
+    "url": "http://127.0.0.1:8766/doc/LT001/LT001-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   }
+  ],
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "远岭集团2021年和2023年的营业收入与归母净利润分别是多少",
+    "status": "done",
+    "evidence_refs": [
+     7,
+     8,
+     9
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   },
+   {
+    "query_id": 2,
+    "text": "远岭集团2025年营业收入和员工人数是多少",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   },
+   {
+    "query_id": 3,
+    "text": "远岭集团总部位于哪个城市 主要生产基地在哪里",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   },
+   {
+    "query_id": 4,
+    "text": "远岭集团 2021、2023、2025 三个年度的营业收入和归母净利润分别是多少？2025 年员工人数是多少？集团总部和主要生产基地分别在哪里？",
+    "status": "done",
+    "evidence_refs": [
+     6
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   }
+  ]
+ }
+}

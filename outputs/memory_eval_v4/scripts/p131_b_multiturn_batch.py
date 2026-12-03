@@ -32,6 +32,10 @@ UNIT_TIMEOUT_SEC = 1800
 _PRINT_LOCK = threading.Lock()
 
 
+def run_base(out_root: str) -> Path:
+    return WORK if out_root == "p2m" else WORK.parent / out_root
+
+
 def healthz() -> None:
     import httpx
 
@@ -40,11 +44,14 @@ def healthz() -> None:
     print("[mt-batch] dossier server ok", flush=True)
 
 
-def run_unit(unit: dict, pass_no: int, env: dict) -> list[dict]:
+def run_unit(
+    unit: dict, pass_no: int, env: dict, working_memory: bool = False, out_root: str = "p2m"
+) -> list[dict]:
+    base = run_base(out_root)
     rows = []
     for turn in unit["turns"]:
         tag = f"{unit['unit']}_t{turn['turn']}_p{pass_no}"
-        log_path = WORK / f"log_{tag}.log"
+        log_path = base / f"log_{tag}.log"
         started = time.time()
         with log_path.open("wb") as fh:
             proc = subprocess.run(
@@ -66,12 +73,13 @@ def run_unit(unit: dict, pass_no: int, env: dict) -> list[dict]:
                     "--tag",
                     tag,
                     "--out-root",
-                    "p2m",
+                    out_root,
                     "--work-root",
                     str(ROOT / "outputs" / "wm_eval_long" / "work"),
                     "--pass",
                     str(pass_no),
-                ],
+                ]
+                + (["--working-memory"] if working_memory else []),
                 cwd=str(ROOT),
                 env=env,
                 stdout=fh,
@@ -79,7 +87,7 @@ def run_unit(unit: dict, pass_no: int, env: dict) -> list[dict]:
                 timeout=UNIT_TIMEOUT_SEC,
             )
         wall = round(time.time() - started, 1)
-        meta_path = WORK / tag / "meta.json"
+        meta_path = base / tag / "meta.json"
         meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
         row = {
             "unit": unit["unit"],
@@ -106,10 +114,13 @@ def main() -> None:
     parser.add_argument("--pass", dest="pass_no", type=int, choices=[1, 2], required=True)
     parser.add_argument("--only", default=None, help="逗号分隔单元（如 MT001）")
     parser.add_argument("--parallel", type=int, default=3, help="并行单元数（默认 3）")
+    parser.add_argument("--working-memory", action="store_true", help="plan/61 P0 打开账本")
+    parser.add_argument("--out-root", default="p2m", help="产物子目录（默认 p2m）")
     args = parser.parse_args()
 
     healthz()
-    WORK.mkdir(parents=True, exist_ok=True)
+    base = run_base(args.out_root)
+    base.mkdir(parents=True, exist_ok=True)
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     units = config["tasks"]
     if args.only:
@@ -126,12 +137,17 @@ def main() -> None:
     workers = max(1, min(args.parallel, len(units)))
     rows_by_unit: dict[str, list[dict]] = {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {pool.submit(run_unit, unit, args.pass_no, env): unit["unit"] for unit in units}
+        futures = {
+            pool.submit(
+                run_unit, unit, args.pass_no, env, args.working_memory, args.out_root
+            ): unit["unit"]
+            for unit in units
+        }
         for future, unit_name in futures.items():
             rows_by_unit[unit_name] = future.result()
 
     rows = [row for unit in units for row in rows_by_unit[unit["unit"]]]
-    summary = WORK / f"batch_pass{args.pass_no}.json"
+    summary = base / f"batch_pass{args.pass_no}.json"
     summary.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     failures = [r["tag"] for r in rows if r["exit"] != 0 or r["error"]]
     print(f"[mt-batch] done pass{args.pass_no}: {len(rows) - len(failures)}/{len(rows)} 正常 (parallel={workers})")

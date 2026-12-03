@@ -504,6 +504,16 @@ class ResearchConductor:
                 self.researcher.websocket,
             )
 
+        # plan/61 P0：工作记忆状态机 + 证据台账（默认关闭，只记账不改答案）
+        ledger_enabled = bool(
+            getattr(self.researcher.cfg, "working_memory_ledger", False)
+        )
+        ledger_entry = (
+            self.researcher.research_context.begin_sub_query(sub_query)
+            if ledger_enabled
+            else None
+        )
+
         try:
             # 识别 MCP 检索器并做双 Tavily 冗余判定（编排已剥离到 retrieval 层）
             mcp_retrievers, non_mcp_retrievers = MultiSourceOrchestrator.split_retrievers(
@@ -534,6 +544,10 @@ class ResearchConductor:
             scoped = self.researcher.research_context.observe_scoped(
                 list(scraped_data or []) + list(mcp_context)
             )
+            if ledger_entry is not None:
+                self.researcher.research_context.link_evidence(
+                    ledger_entry.query_id, scoped
+                )
             assembly = await self.researcher.research_context.recall(
                 sub_query, purpose=Purpose.SUB_QUERY, items=scoped
             )
@@ -572,10 +586,18 @@ class ResearchConductor:
                     "web_content": bool(scraped_data)
                 })
 
+            if ledger_entry is not None:
+                self.researcher.research_context.finish_sub_query(
+                    sub_query, "done"
+                )
             return combined_context
 
         except Exception as e:
             self.logger.error(f"处理子查询 {sub_query} 时出错：{e}", exc_info=True)
+            if ledger_entry is not None:
+                self.researcher.research_context.finish_sub_query(
+                    sub_query, "failed", fail_reason=str(e)
+                )
             if self.researcher.verbose:
                 await stream_output(
                     "logs",
@@ -587,6 +609,10 @@ class ResearchConductor:
             
         except Exception as e:
             self.logger.error(f"处理子查询 {sub_query} 时出错：{e}", exc_info=True)
+            if ledger_entry is not None:
+                self.researcher.research_context.finish_sub_query(
+                    sub_query, "failed", fail_reason=str(e)
+                )
             if self.researcher.verbose:
                 await stream_output(
                     "logs",

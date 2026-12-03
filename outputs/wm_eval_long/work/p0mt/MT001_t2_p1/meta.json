@@ -1,0 +1,154 @@
+{
+ "task": "WM001",
+ "scenario": "smoke",
+ "tag": "MT001_t2_p1",
+ "pass": 1,
+ "phase": "t2",
+ "query": "海晏一期海上风电项目的全容量并网日期是哪一天？",
+ "date": "2026-12-03 15:00:54",
+ "error": "",
+ "wall_sec": 286.1,
+ "report_chars": 4441,
+ "context_chars": 2691,
+ "cost_usd": 0.248955,
+ "episodic_memory": false,
+ "plan": [
+  "海晏一期海上风电项目全容量并网日期",
+  "海晏一期海上风电项目实现全容量并网的时间",
+  "海晏一期海上风电项目何时全容量并网投运"
+ ],
+ "records": [
+  {
+   "sub_query": "海晏一期海上风电项目全容量并网日期",
+   "role": "planned",
+   "context_chars": 672,
+   "markers": [
+    "WM001-D1",
+    "WM001-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "海晏一期海上风电项目实现全容量并网的时间",
+   "role": "planned",
+   "context_chars": 672,
+   "markers": [
+    "WM001-D1",
+    "WM001-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "海晏一期海上风电项目何时全容量并网投运",
+   "role": "planned",
+   "context_chars": 672,
+   "markers": [
+    "WM001-D1",
+    "WM001-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "海晏一期海上风电项目的全容量并网日期是哪一天？",
+   "role": "original",
+   "context_chars": 672,
+   "markers": [
+    "WM001-D1",
+    "WM001-E2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/excluded": 1,
+  "subquery/excluded": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "海晏一期海上风电项目的全容量并网日期是哪一天？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/WM001/WM001-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/WM001/WM001-D1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "海晏一期海上风电项目全容量并网日期",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   },
+   {
+    "query_id": 2,
+    "text": "海晏一期海上风电项目实现全容量并网的时间",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   },
+   {
+    "query_id": 3,
+    "text": "海晏一期海上风电项目何时全容量并网投运",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   },
+   {
+    "query_id": 4,
+    "text": "海晏一期海上风电项目的全容量并网日期是哪一天？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "zero_reason": ""
+   }
+  ]
+ }
+}

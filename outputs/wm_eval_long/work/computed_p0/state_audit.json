@@ -1,0 +1,40 @@
+{
+ "generated_at": "2026-12-03T06:50:20.535330+00:00",
+ "roots": [
+  "outputs\\wm_eval_long\\work\\p0long"
+ ],
+ "aggregate": {
+  "runs": 1,
+  "runs_with_state": 1,
+  "sub_queries": 4,
+  "pending": 0,
+  "done": 4,
+  "done_with_refs": 4,
+  "refs_fill_rate": 1.0,
+  "evidence": 8,
+  "refs_missing": 0,
+  "runs_with_errors": 0
+ },
+ "runs": [
+  {
+   "tag": "P0_LT001_pilot",
+   "task": "LT001",
+   "phase": "",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 8,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {}
+  }
+ ]
+}
