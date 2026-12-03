@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 
 from gpt_researcher.config.variables.default import DEFAULT_CONFIG
+from gpt_researcher.context.model import FacetStatus
+from gpt_researcher.context.research_context import ResearchContext
 from gpt_researcher.stages.researcher import (
     _fallback_facets,
     _parse_plan_coverage,
@@ -119,6 +121,17 @@ def test_fallback_facets_split_questions() -> None:
     facets = _fallback_facets("2021 年营收是多少？2025 年员工人数是多少？总部在哪？")
     assert len(facets) == 3
     assert facets[0].text.startswith("2021")
+
+
+def test_plan_coverage_counts_supplemented() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets(
+        [
+            FacetStatus(facet_id=1, text="a", covered_by=[1], status="covered"),
+            FacetStatus(facet_id=2, text="b", status="supplemented"),
+        ]
+    )
+    assert ctx.plan_coverage == 1.0
 
 
 def test_plan_coverage_default_on() -> None:

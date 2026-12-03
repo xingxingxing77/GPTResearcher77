@@ -218,7 +218,11 @@ class ResearchContext:
         """已覆盖方面 / 全部方面；没有方面账本时返回 0.0（未测量）。"""
         if not self._state.facets:
             return 0.0
-        covered = sum(1 for f in self._state.facets if f.covered_by)
+        covered = sum(
+            1
+            for f in self._state.facets
+            if f.covered_by or f.status == "supplemented"
+        )
         return covered / len(self._state.facets)
 
     def mark_facet_supplemented(self, facet_indexes: Iterable[int]) -> None:
