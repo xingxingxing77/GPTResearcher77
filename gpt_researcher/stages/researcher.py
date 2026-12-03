@@ -34,6 +34,23 @@ def _summarize_retrieval_error(err: dict) -> str:
     return str(err.get("type") or "Unknown")[:50]
 
 
+def _plan_retry_sub_queries(
+    sub_queries: list[str], states_by_text: dict, max_retries: int = 3
+) -> list[tuple[int, str]]:
+    """plan/63：只挑 retrieval_error 且 attempts<2 的子查询，最多 max_retries 个。"""
+    selected: list[tuple[int, str]] = []
+    for index, sub_query in enumerate(sub_queries):
+        state = states_by_text.get(sub_query)
+        if state is None:
+            continue
+        if state.zero_reason != "retrieval_error" or state.attempts >= 2:
+            continue
+        selected.append((index, sub_query))
+        if len(selected) >= max_retries:
+            break
+    return selected
+
+
 class ResearchConductor:
     """管理与协调研究流程。
 
@@ -483,12 +500,34 @@ class ResearchConductor:
 
         # 使用 asyncio.gather 异步处理各子查询
         try:
-            context = await asyncio.gather(
-                *[
-                    self._process_sub_query(sub_query, scraped_data, query_domains)
-                    for sub_query in sub_queries
-                ]
+            context = list(
+                await asyncio.gather(
+                    *[
+                        self._process_sub_query(sub_query, scraped_data, query_domains)
+                        for sub_query in sub_queries
+                    ]
+                )
             )
+            retry_enabled = bool(
+                getattr(self.researcher.cfg, "working_memory_retry", False)
+            )
+            ledger_enabled = bool(
+                getattr(self.researcher.cfg, "working_memory_ledger", False)
+            )
+            if ledger_enabled and retry_enabled:
+                states = {
+                    q.text: q
+                    for q in self.researcher.research_context.state.sub_queries
+                }
+                retries = _plan_retry_sub_queries(sub_queries, states, max_retries=3)
+                for index, sub_query in retries:
+                    retry_context = await self._process_sub_query(
+                        sub_query, scraped_data, query_domains
+                    )
+                    if retry_context:
+                        context[index] = retry_context
+                if retries:
+                    self.logger.info(f"工作记忆补查：{len(retries)} 个子查询")
             self.logger.info(f"已从 {len(context)} 个子查询收集上下文")
             # 过滤空结果并拼接上下文
             context = [c for c in context if c]

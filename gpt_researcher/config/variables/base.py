@@ -24,6 +24,7 @@ class BaseConfig(TypedDict):
     MEMORY_BACKEND: str
     MEMORY_ENABLED: bool
     WORKING_MEMORY_LEDGER: bool
+    WORKING_MEMORY_RETRY: bool
     MEMORY_DB_PATH: str
     MEMORY_SCOPE: str
     MEMORY_QDRANT_URL: str

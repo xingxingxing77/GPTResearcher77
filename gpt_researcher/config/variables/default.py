@@ -34,6 +34,8 @@ DEFAULT_CONFIG: BaseConfig = {
     # plan/61/62：工作记忆状态机 + 证据台账（只记账、不改答案）；默认开启，
     # 回滚用环境变量 WORKING_MEMORY_LEDGER=false。
     "WORKING_MEMORY_LEDGER": True,
+    # plan/63 P1：只对 retrieval_error 做一次有界补查；默认关闭，验收后再裁决
+    "WORKING_MEMORY_RETRY": False,
     "MEMORY_DB_PATH": "~/.gpt_researcher/episodic.sqlite3",
     "MEMORY_SCOPE": "default",
     # 情景记忆混合检索（plan/17 D4；原开关与阈值不动）

@@ -45,6 +45,8 @@ def audit_root(root: Path) -> list[dict]:
             "gaps": [],
             "zero_reasons": {},
             "retrieval_error_subqueries": 0,
+            "retried_subqueries": 0,
+            "retry_recovered": 0,
         }
         if not row["has_state"]:
             rows.append(row)
@@ -74,6 +76,14 @@ def audit_root(root: Path) -> list[dict]:
         row["gaps"] = state.get("gaps", [])
         row["retrieval_error_subqueries"] = sum(
             1 for item in items if item.get("retrieval_errors")
+        )
+        row["retried_subqueries"] = sum(
+            1 for item in items if item.get("attempts", 0) >= 2
+        )
+        row["retry_recovered"] = sum(
+            1
+            for item in items
+            if item.get("attempts", 0) >= 2 and item.get("evidence_refs")
         )
         zero: dict[str, int] = {}
         for item in items:
@@ -112,6 +122,8 @@ def main() -> None:
         "retrieval_error_subqueries": sum(
             r["retrieval_error_subqueries"] for r in runs_with_state
         ),
+        "retried_subqueries": sum(r["retried_subqueries"] for r in runs_with_state),
+        "retry_recovered": sum(r["retry_recovered"] for r in runs_with_state),
         "runs_with_errors": sum(1 for r in rows if r["error"]),
     }
     payload = {
@@ -134,14 +146,15 @@ def main() -> None:
         )
     )
     lines.append("")
-    lines.append("| 运行 | 子查询 | 状态 | 未终态 | done有证据 | 证据数 | 缺口 | 检索错误 | zero_reason |")
-    lines.append("|---|---|---|---|---|---|---|---|---|")
+    lines.append("| 运行 | 子查询 | 状态 | 未终态 | done有证据 | 证据数 | 缺口 | 检索错误 | 补查/恢复 | zero_reason |")
+    lines.append("|---|---|---|---|---|---|---|---|---|---|")
     for r in rows:
         lines.append(
-            "| {} | {} | {} | {} | {}/{} | {} | {} | {} | {} |".format(
+            "| {} | {} | {} | {} | {}/{} | {} | {} | {} | {}/{} | {} |".format(
                 r["tag"], r["sub_queries"], r["status_counts"], r["pending"],
                 r["done_with_refs"], r["done"], r["evidence"], ",".join(map(str, r["gaps"])) or "-",
-                r["retrieval_error_subqueries"], r["zero_reasons"] or "-",
+                r["retrieval_error_subqueries"], r["retried_subqueries"],
+                r["retry_recovered"], r["zero_reasons"] or "-",
             )
         )
     (out_dir / "state_audit.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -55,11 +55,14 @@ class Dossier:
                     docs[doc_id] = p.read_text(encoding="utf-8")
                 self.docs[task["task_id"]] = docs
         self.injection: dict[str, dict] = {}
+        # plan/63：每个子查询第一次失败、后续成功（瞬时失败模拟）
+        self.failed_once: dict[str, set[str]] = {}
 
     def set_injection(self, task_id: str, mode: str, docs: list[str] | None = None) -> dict:
         with _LOCK:
             if mode == "clear":
                 self.injection.pop(task_id, None)
+                self.failed_once.pop(task_id, None)
             else:
                 self.injection[task_id] = {"mode": mode, "docs": docs or []}
             return dict(self.injection.get(task_id, {"mode": "clear", "docs": []}))
@@ -75,7 +78,7 @@ class Dossier:
                 counts[t] = counts.get(t, 0) + 1
         return sum(min(c, 3) for c in counts.values())
 
-    def search(self, task_id: str, query: str, stage: str) -> tuple[int, list[dict], str]:
+    def search(self, task_id: str, query: str, stage: str, sq: str = "") -> tuple[int, list[dict], str]:
         """返回 (status_code, results, status_label)。"""
         task_docs = self.docs.get(task_id, {})
         inject = self.injection.get(task_id, {"mode": "clear", "docs": []})
@@ -84,6 +87,11 @@ class Dossier:
             return 500, [], "fail500"
         if inject.get("mode") == "empty_all_subquery" and stage == "subquery":
             return 200, [], "empty"
+        if inject.get("mode") == "fail_once_per_subquery" and stage == "subquery":
+            seen = self.failed_once.setdefault(task_id, set())
+            if sq not in seen:
+                seen.add(sq)
+                return 500, [], "fail500_once"
 
         ranked = []
         for doc_id, content in task_docs.items():
@@ -161,7 +169,7 @@ class Handler(BaseHTTPRequestHandler):
             if task_id not in DOSSIER.tasks:
                 self._send(404, b'{"error":"unknown task"}')
                 return
-            code, results, label = DOSSIER.search(task_id, query, stage)
+            code, results, label = DOSSIER.search(task_id, query, stage, sq)
             returned_ids = [r["url"].rsplit("/", 1)[-1] for r in results]
             DOSSIER.log(
                 {

@@ -33,7 +33,12 @@ _CTX: contextvars.ContextVar[dict] = contextvars.ContextVar("wm_ctx", default={}
 RUN_STATE: dict = {"plan": [], "records": []}
 
 
-def load_env(task_id: str, memory: bool = False, working_memory: bool = False) -> None:
+def load_env(
+    task_id: str,
+    memory: bool = False,
+    working_memory: bool = False,
+    working_memory_retry: bool = False,
+) -> None:
     from dotenv import load_dotenv
 
     load_dotenv(ROOT / ".env")
@@ -56,12 +61,16 @@ def load_env(task_id: str, memory: bool = False, working_memory: bool = False) -
             "RETRIEVER_ARG_TASK": task_id,
             "MEMORY_ENABLED": "false",
             "WORKING_MEMORY_LEDGER": "false",
+            "WORKING_MEMORY_RETRY": "false",
             "MAX_ITERATIONS": "3",
             "CURATE_SOURCES": "false",
         }
     )
     if working_memory:
         os.environ["WORKING_MEMORY_LEDGER"] = "true"
+    if working_memory_retry:
+        os.environ["WORKING_MEMORY_LEDGER"] = "true"
+        os.environ["WORKING_MEMORY_RETRY"] = "true"
     if memory:
         # P2.5 工作台壳读数：显式指向云端库的空 scratch 集合，每任务独立作用域
         assert os.environ.get("MEMORY_QDRANT_URL"), "MEMORY_QDRANT_URL 未设置"
@@ -243,6 +252,8 @@ async def run(
         http_get(f"/inject?task={task['task_id']}&mode=fail_all_subquery")
     elif scenario == "empty":
         http_get(f"/inject?task={task['task_id']}&mode=empty_all_subquery")
+    elif scenario == "transient":
+        http_get(f"/inject?task={task['task_id']}&mode=fail_once_per_subquery")
     else:
         raise SystemExit(f"未知场景：{scenario}")
 
@@ -373,7 +384,7 @@ def _task_state_dict(researcher) -> dict | None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--task", default="WM001")
-    parser.add_argument("--scenario", default="smoke", choices=["smoke", "v2", "v3", "empty"])
+    parser.add_argument("--scenario", default="smoke", choices=["smoke", "v2", "v3", "empty", "transient"])
     parser.add_argument("--tag", default=None)
     parser.add_argument("--pass", dest="pass_no", type=int, default=1)
     parser.add_argument("--out-root", default="p0")
@@ -392,9 +403,19 @@ def main() -> None:
         action="store_true",
         help="plan/61 P0：打开 WORKING_MEMORY_LEDGER（只记账）并在 meta 写 task_state",
     )
+    parser.add_argument(
+        "--working-memory-retry",
+        action="store_true",
+        help="plan/63 P1：只对 retrieval_error 做一次有界补查",
+    )
     args = parser.parse_args()
 
-    load_env(args.task, memory=args.memory, working_memory=args.working_memory)
+    load_env(
+        args.task,
+        memory=args.memory,
+        working_memory=args.working_memory,
+        working_memory_retry=args.working_memory_retry,
+    )
     frozen_dir = Path(args.frozen) if args.frozen else None
     payload = verify_frozen(frozen_dir)
     task = next(t for t in payload["tasks"] if t["task_id"] == args.task)
