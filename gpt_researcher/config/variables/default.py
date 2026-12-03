@@ -37,6 +37,8 @@ DEFAULT_CONFIG: BaseConfig = {
     # plan/63 P1：只对 retrieval_error 做一次有界补查；验收有效，默认开启，
     # 回滚用环境变量 WORKING_MEMORY_RETRY=false（开关只作回滚，不作功能默认）。
     "WORKING_MEMORY_RETRY": True,
+    # plan/64 P1.5：no_evidence 的规则型查询变体补查；验收有效，默认开启
+    "WORKING_MEMORY_QUERY_VARIANTS": True,
     "MEMORY_DB_PATH": "~/.gpt_researcher/episodic.sqlite3",
     "MEMORY_SCOPE": "default",
     # 情景记忆混合检索（plan/17 D4；原开关与阈值不动）

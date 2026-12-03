@@ -1,0 +1,137 @@
+{
+ "task": "WM004",
+ "scenario": "empty",
+ "tag": "P1V_empty",
+ "pass": 1,
+ "phase": "",
+ "query": "安和制药 2023 年和 2025 年通过一致性评价的两款缓释片，规格分别是什么？两次通过的时间分别是什么？公司生产基地在哪？",
+ "date": "2026-12-03 17:32:49",
+ "error": "",
+ "wall_sec": 30.8,
+ "report_chars": 125,
+ "context_chars": 0,
+ "cost_usd": 0.027015,
+ "episodic_memory": false,
+ "plan": [
+  "安和制药 2023 年通过仿制药一致性评价的缓释片规格是多少",
+  "安和制药 2025 年通过一致性评价的缓释片 B 规格和通过时间",
+  "安和制药股份有限公司生产基地在哪里"
+ ],
+ "records": [
+  {
+   "sub_query": "安和制药 2025 年通过一致性评价的缓释片 B 规格和通过时间",
+   "role": "planned",
+   "context_chars": 0,
+   "markers": [],
+   "error": ""
+  },
+  {
+   "sub_query": "安和制药 2023 年通过仿制药一致性评价的缓释片规格是多少",
+   "role": "planned",
+   "context_chars": 0,
+   "markers": [],
+   "error": ""
+  },
+  {
+   "sub_query": "安和制药 2023 年和 2025 年通过一致性评价的两款缓释片，规格分别是什么？两次通过的时间分别是什么？公司生产基地在哪？",
+   "role": "original",
+   "context_chars": 0,
+   "markers": [],
+   "error": ""
+  },
+  {
+   "sub_query": "安和制药股份有限公司生产基地在哪里",
+   "role": "planned",
+   "context_chars": 0,
+   "markers": [],
+   "error": ""
+  },
+  {
+   "sub_query": "安和制药 2023 年通过仿制药一致性评价的缓释片规格是多少",
+   "role": "planned",
+   "context_chars": 0,
+   "markers": [],
+   "error": ""
+  },
+  {
+   "sub_query": "安和制药 2025 年通过一致性评价的缓释片 B 规格和通过时间",
+   "role": "planned",
+   "context_chars": 0,
+   "markers": [],
+   "error": ""
+  },
+  {
+   "sub_query": "安和制药股份有限公司生产基地在哪里",
+   "role": "planned",
+   "context_chars": 0,
+   "markers": [],
+   "error": ""
+  }
+ ],
+ "server_requests": 8,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/empty": 7
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "安和制药 2023 年和 2025 年通过一致性评价的两款缓释片，规格分别是什么？两次通过的时间分别是什么？公司生产基地在哪？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 0,
+  "evidence": [],
+  "gaps": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "安和制药 2023 年通过仿制药一致性评价的缓释片规格是多少",
+    "status": "done",
+    "evidence_refs": [],
+    "attempts": 2,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "no_evidence"
+   },
+   {
+    "query_id": 2,
+    "text": "安和制药 2025 年通过一致性评价的缓释片 B 规格和通过时间",
+    "status": "done",
+    "evidence_refs": [],
+    "attempts": 2,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "no_evidence"
+   },
+   {
+    "query_id": 3,
+    "text": "安和制药股份有限公司生产基地在哪里",
+    "status": "done",
+    "evidence_refs": [],
+    "attempts": 2,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "no_evidence"
+   },
+   {
+    "query_id": 4,
+    "text": "安和制药 2023 年和 2025 年通过一致性评价的两款缓释片，规格分别是什么？两次通过的时间分别是什么？公司生产基地在哪？",
+    "status": "done",
+    "evidence_refs": [],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "no_evidence"
+   }
+  ]
+ }
+}

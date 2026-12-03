@@ -8,6 +8,7 @@ import asyncio
 import logging
 import os
 import random
+import re
 from contextvars import ContextVar
 from uuid import uuid4
 
@@ -47,6 +48,65 @@ def _plan_retry_sub_queries(
             continue
         selected.append((index, sub_query))
         if len(selected) >= max_retries:
+            break
+    return selected
+
+
+_TIME_RE = re.compile(r"(?:19|20)\d{2}\s*年?")
+_QUESTION_RE = re.compile(
+    r"分别|是多少|是什么|有哪些|哪里|哪个|多少|如何|是否|的|和|及|与|，|。|？|\?"
+)
+
+
+def _strip_variant_query(query: str) -> str:
+    text = _TIME_RE.sub(" ", query or "")
+    text = _QUESTION_RE.sub(" ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _entity_from_core(core_query: str) -> str:
+    core = (core_query or "").strip()
+    if not core:
+        return ""
+    first = re.split(r"[\s，。？?]", core)[0]
+    return first[:12]
+
+
+def _build_query_variants(sub_query: str, core_query: str) -> list[str]:
+    """plan/64：去时间/问句修饰 + 补实体，最多 2 个变体。"""
+    stripped = _strip_variant_query(sub_query)
+    variants: list[str] = []
+    if stripped and stripped != sub_query:
+        variants.append(stripped)
+    entity = _entity_from_core(core_query)
+    if entity and entity not in sub_query:
+        variants.insert(0, f"{entity} {stripped or sub_query}".strip())
+    out: list[str] = []
+    for variant in variants:
+        if variant and variant != sub_query and variant not in out:
+            out.append(variant)
+    return out[:2]
+
+
+def _plan_variant_retries(
+    sub_queries: list[str],
+    states_by_text: dict,
+    core_query: str,
+    max_gaps: int = 3,
+) -> list[tuple[int, str, list[str]]]:
+    """plan/64：只挑 no_evidence 且 attempts<3 的缺口，最多 max_gaps 个。"""
+    selected: list[tuple[int, str, list[str]]] = []
+    for index, sub_query in enumerate(sub_queries):
+        state = states_by_text.get(sub_query)
+        if state is None:
+            continue
+        if state.zero_reason != "no_evidence" or state.attempts >= 3:
+            continue
+        variants = _build_query_variants(sub_query, core_query)
+        if not variants:
+            continue
+        selected.append((index, sub_query, variants))
+        if len(selected) >= max_gaps:
             break
     return selected
 
@@ -528,6 +588,44 @@ class ResearchConductor:
                         context[index] = retry_context
                 if retries:
                     self.logger.info(f"工作记忆补查：{len(retries)} 个子查询")
+            variants_enabled = bool(
+                getattr(self.researcher.cfg, "working_memory_query_variants", True)
+            )
+            if ledger_enabled and variants_enabled:
+                states = {
+                    q.text: q
+                    for q in self.researcher.research_context.state.sub_queries
+                }
+                core_query = self.researcher.research_context.state.core_query
+                variant_retries = _plan_variant_retries(
+                    sub_queries, states, core_query, max_gaps=3
+                )
+                for index, sub_query, variants in variant_retries:
+                    for variant in variants:
+                        current = {
+                            q.text: q
+                            for q in self.researcher.research_context.state.sub_queries
+                        }.get(sub_query)
+                        if (
+                            current is None
+                            or current.zero_reason != "no_evidence"
+                            or current.attempts >= 3
+                        ):
+                            break
+                        retry_context = await self._process_sub_query(
+                            sub_query,
+                            scraped_data,
+                            query_domains,
+                            state_text=sub_query,
+                            search_query=variant,
+                        )
+                        if retry_context:
+                            context[index] = retry_context
+                            break
+                if variant_retries:
+                    self.logger.info(
+                        f"工作记忆查询变体补查：{len(variant_retries)} 个缺口"
+                    )
             self.logger.info(f"已从 {len(context)} 个子查询收集上下文")
             # 过滤空结果并拼接上下文
             context = [c for c in context if c]
@@ -540,8 +638,21 @@ class ResearchConductor:
             self.logger.error(f"网络搜索出错：{e}", exc_info=True)
             return []
 
-    async def _process_sub_query(self, sub_query: str, scraped_data: list | None = None, query_domains: list | None = None):
-        """接收一个子查询，据此抓取 URL 并汇总上下文。"""
+    async def _process_sub_query(
+        self,
+        sub_query: str,
+        scraped_data: list | None = None,
+        query_domains: list | None = None,
+        state_text: str | None = None,
+        search_query: str | None = None,
+    ):
+        """接收一个子查询，据此抓取 URL 并汇总上下文。
+
+        plan/64：state_text 用于状态归属（变体补查仍挂回原子查询），
+        search_query 用于实际检索/装配（规则变体）。
+        """
+        state_key = state_text or sub_query
+        query_for_search = search_query or sub_query
         if self.json_handler:
             self.json_handler.log_event("sub_query", {
                 "query": sub_query,
@@ -561,7 +672,7 @@ class ResearchConductor:
             getattr(self.researcher.cfg, "working_memory_ledger", False)
         )
         ledger_entry = (
-            self.researcher.research_context.begin_sub_query(sub_query)
+            self.researcher.research_context.begin_sub_query(state_key)
             if ledger_enabled
             else None
         )
@@ -599,7 +710,7 @@ class ResearchConductor:
             mcp_context = await self.researcher.multi_source.for_sub_query(sub_query, mcp_retrievers)
 
             if not scraped_data:
-                scraped_data = await self._scrape_data_by_urls(sub_query, query_domains)
+                scraped_data = await self._scrape_data_by_urls(query_for_search, query_domains)
                 self.logger.info(f"抓取数据大小：{len(scraped_data)}")
 
             scoped = self.researcher.research_context.observe_scoped(
@@ -610,7 +721,7 @@ class ResearchConductor:
                     ledger_entry.query_id, scoped
                 )
             assembly = await self.researcher.research_context.recall(
-                sub_query, purpose=Purpose.SUB_QUERY, items=scoped
+                query_for_search, purpose=Purpose.SUB_QUERY, items=scoped
             )
             # 旧 _combine_mcp_and_web_context 对 web_context 做过 strip()，保留该语义
             combined_context = format_context_items(assembly.items, top_n=DEFAULT_WEB_MAX_RESULTS).strip()
@@ -650,7 +761,7 @@ class ResearchConductor:
             if ledger_entry is not None:
                 errors = _RETRIEVAL_ERRORS.get() or []
                 self.researcher.research_context.finish_sub_query(
-                    sub_query,
+                    state_key,
                     "done",
                     retrieval_errors=[
                         _summarize_retrieval_error(e) for e in errors
@@ -664,7 +775,7 @@ class ResearchConductor:
             if ledger_entry is not None:
                 errors = _RETRIEVAL_ERRORS.get() or []
                 self.researcher.research_context.finish_sub_query(
-                    sub_query,
+                    state_key,
                     "failed",
                     fail_reason=str(e),
                     retrieval_errors=[
@@ -685,7 +796,7 @@ class ResearchConductor:
             if ledger_entry is not None:
                 errors = _RETRIEVAL_ERRORS.get() or []
                 self.researcher.research_context.finish_sub_query(
-                    sub_query,
+                    state_key,
                     "failed",
                     fail_reason=str(e),
                     retrieval_errors=[

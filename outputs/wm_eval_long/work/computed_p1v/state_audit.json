@@ -1,0 +1,122 @@
+{
+ "generated_at": "2026-12-03T09:40:35.937134+00:00",
+ "roots": [
+  "outputs\\wm_eval_long\\work\\p1v"
+ ],
+ "aggregate": {
+  "runs": 4,
+  "runs_with_state": 4,
+  "sub_queries": 16,
+  "pending": 0,
+  "done": 16,
+  "done_with_refs": 12,
+  "refs_fill_rate": 0.75,
+  "evidence": 20,
+  "refs_missing": 0,
+  "retrieval_error_subqueries": 0,
+  "retried_subqueries": 6,
+  "retry_recovered": 3,
+  "runs_with_errors": 0
+ },
+ "runs": [
+  {
+   "tag": "P1V_empty",
+   "task": "WM004",
+   "phase": "",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 0,
+   "refs_fill_rate": 0.0,
+   "evidence": 0,
+   "refs_missing": 0,
+   "gaps": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "zero_reasons": {
+    "no_evidence": 4
+   },
+   "retrieval_error_subqueries": 0,
+   "retried_subqueries": 3,
+   "retry_recovered": 0
+  },
+  {
+   "tag": "P1V_normal",
+   "task": "LT001",
+   "phase": "",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 7,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {},
+   "retrieval_error_subqueries": 0,
+   "retried_subqueries": 0,
+   "retry_recovered": 0
+  },
+  {
+   "tag": "P1V_normal2",
+   "task": "LT001",
+   "phase": "",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 9,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {},
+   "retrieval_error_subqueries": 0,
+   "retried_subqueries": 0,
+   "retry_recovered": 0
+  },
+  {
+   "tag": "P1V_query_miss",
+   "task": "WM004",
+   "phase": "",
+   "pass": 1,
+   "error": "",
+   "has_state": true,
+   "sub_queries": 4,
+   "status_counts": {
+    "done": 4
+   },
+   "pending": 0,
+   "done": 4,
+   "done_with_refs": 4,
+   "refs_fill_rate": 1.0,
+   "evidence": 4,
+   "refs_missing": 0,
+   "gaps": [],
+   "zero_reasons": {},
+   "retrieval_error_subqueries": 0,
+   "retried_subqueries": 3,
+   "retry_recovered": 3
+  }
+ ]
+}

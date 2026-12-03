@@ -92,6 +92,12 @@ class Dossier:
             if sq not in seen:
                 seen.add(sq)
                 return 500, [], "fail500_once"
+        if (
+            inject.get("mode") == "empty_if_year"
+            and stage == "subquery"
+            and re.search(r"(?:19|20)\d{2}", query or sq)
+        ):
+            return 200, [], "empty_year"
 
         ranked = []
         for doc_id, content in task_docs.items():

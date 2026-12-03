@@ -131,7 +131,7 @@ def install_patches() -> None:
         finally:
             _CTX.reset(token)
 
-    async def proc_wrapped(self, sub_query, scraped_data=None, query_domains=None):
+    async def proc_wrapped(self, sub_query, scraped_data=None, query_domains=None, **kwargs):
         planned = set(RUN_STATE["plan"])
         original = self.researcher.query
         if sub_query == original and sub_query in planned:
@@ -152,7 +152,7 @@ def install_patches() -> None:
             }
         )
         try:
-            out = await orig_proc(self, sub_query, scraped_data, query_domains)
+            out = await orig_proc(self, sub_query, scraped_data, query_domains, **kwargs)
             RUN_STATE["records"].append(
                 {
                     "sub_query": sub_query,
@@ -254,6 +254,8 @@ async def run(
         http_get(f"/inject?task={task['task_id']}&mode=empty_all_subquery")
     elif scenario == "transient":
         http_get(f"/inject?task={task['task_id']}&mode=fail_once_per_subquery")
+    elif scenario == "query_miss":
+        http_get(f"/inject?task={task['task_id']}&mode=empty_if_year")
     else:
         raise SystemExit(f"未知场景：{scenario}")
 
@@ -384,7 +386,7 @@ def _task_state_dict(researcher) -> dict | None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--task", default="WM001")
-    parser.add_argument("--scenario", default="smoke", choices=["smoke", "v2", "v3", "empty", "transient"])
+    parser.add_argument("--scenario", default="smoke", choices=["smoke", "v2", "v3", "empty", "transient", "query_miss"])
     parser.add_argument("--tag", default=None)
     parser.add_argument("--pass", dest="pass_no", type=int, default=1)
     parser.add_argument("--out-root", default="p0")
