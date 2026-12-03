@@ -365,6 +365,16 @@ def _task_state_dict(researcher) -> dict | None:
         }
         for ref in getattr(state, "evidence", [])
     ]
+    facets = [
+        {
+            "facet_id": facet.facet_id,
+            "text": facet.text,
+            "keywords": list(facet.keywords),
+            "covered_by": list(facet.covered_by),
+            "status": facet.status,
+        }
+        for facet in getattr(state, "facets", [])
+    ]
     try:
         gaps = researcher.research_context.gap_query_ids()
     except Exception:
@@ -376,6 +386,10 @@ def _task_state_dict(researcher) -> dict | None:
         "status_counts": status_counts,
         "evidence_refs_filled": sum(1 for entry in items if entry["evidence_refs"]),
         "evidence": evidence,
+        "facets": facets,
+        "plan_coverage": (
+            sum(1 for f in facets if f["covered_by"]) / len(facets) if facets else 0.0
+        ),
         "gaps": gaps,
         "learnings": len(state.learnings),
         "open_questions": len(state.open_questions),

@@ -12,14 +12,17 @@ import re
 from contextvars import ContextVar
 from uuid import uuid4
 
+import json_repair
+
 from ..actions.query_processing import get_search_results, plan_research_outline
 from ..actions.utils import stream_output
-from ..context.model import Origin, Purpose
+from ..context.model import FacetStatus, Origin, Purpose
 from ..context.selectors import DEFAULT_WEB_MAX_RESULTS, format_context_items
 from ..document import DocumentLoader, LangChainDocumentLoader, OnlineDocumentLoader
 from ..memory.episodic import RunSnapshot
 from ..retrieval.multi_source import MultiSourceOrchestrator
 from ..utils.enum import ReportSource, ReportType
+from ..utils.llm import create_chat_completion
 from ..utils.logging_config import get_task_json_handler
 
 # plan/62：按 asyncio 子任务隔离的检索错误桶（None = 未开启工作记忆）
@@ -109,6 +112,134 @@ def _plan_variant_retries(
         if len(selected) >= max_gaps:
             break
     return selected
+
+
+_PLAN_COVERAGE_PROMPT = """你是研究计划的覆盖检查器。给定原始任务和已生成的子查询，请：
+1. 把原始任务拆成最小必需方面（实体 × 年份 × 指标/地址等），每个方面写成一句可回答的问题；
+2. 判断每条子查询覆盖了哪些方面；
+3. 对没有被子查询覆盖的方面，给出最多 2 条补充子查询；不要重复已有子查询。
+
+只输出 JSON，不要解释：
+{
+  "facets": [{"text": "2021 年营业收入是多少", "keywords": ["2021", "营业收入"]}],
+  "coverage": [{"facet_index": 0, "covered_by": [1, 2]}],
+  "supplements": [{"facet_indexes": [2], "query": "..."}]
+}
+facet_index 从 0 开始；covered_by 是子查询编号（从 1 开始）。"""
+
+
+def _text_bigrams(text: str) -> set[str]:
+    text = re.sub(r"\s+", "", text or "")
+    return {text[i : i + 2] for i in range(max(0, len(text) - 1))}
+
+
+def _is_duplicate_query(candidate: str, existing: list[str], threshold: float = 0.8) -> bool:
+    cand = _text_bigrams(candidate)
+    if not cand:
+        return True
+    for other in existing:
+        other_grams = _text_bigrams(other)
+        if not other_grams:
+            continue
+        overlap = len(cand & other_grams) / max(1, len(cand | other_grams))
+        if overlap >= threshold:
+            return True
+    return False
+
+
+def _fallback_facets(query: str) -> list[FacetStatus]:
+    """LLM 覆盖检查失败时的规则降级：按问句切分，不生成补充。"""
+    parts = [p.strip() for p in re.split(r"[？?；;]", query or "") if p.strip()]
+    if not parts:
+        parts = [(query or "").strip()]
+    return [
+        FacetStatus(facet_id=i + 1, text=text, keywords=[])
+        for i, text in enumerate(parts)
+        if text
+    ]
+
+
+def _parse_plan_coverage(
+    raw: str, planned_sub_queries: list[str]
+) -> tuple[list[FacetStatus], list[str]] | None:
+    """解析覆盖检查 JSON；结构不合法时返回 None（由调用方降级）。"""
+    try:
+        parsed = json_repair.loads(raw)
+    except Exception:
+        return None
+    if not isinstance(parsed, dict):
+        return None
+    raw_facets = parsed.get("facets")
+    if not isinstance(raw_facets, list) or not raw_facets:
+        return None
+
+    facets: list[FacetStatus] = []
+    for item in raw_facets:
+        if not isinstance(item, dict):
+            continue
+        text = str(item.get("text") or "").strip()
+        if not text:
+            continue
+        keywords = [
+            str(k).strip()
+            for k in (item.get("keywords") or [])
+            if str(k).strip()
+        ]
+        facets.append(
+            FacetStatus(facet_id=len(facets) + 1, text=text, keywords=keywords)
+        )
+    if not facets:
+        return None
+
+    coverage = parsed.get("coverage")
+    if isinstance(coverage, list):
+        for entry in coverage:
+            if not isinstance(entry, dict):
+                continue
+            try:
+                index = int(entry.get("facet_index"))
+            except (TypeError, ValueError):
+                continue
+            if not 0 <= index < len(facets):
+                continue
+            covered: list[int] = []
+            for value in entry.get("covered_by") or []:
+                try:
+                    query_id = int(value)
+                except (TypeError, ValueError):
+                    continue
+                if 1 <= query_id <= len(planned_sub_queries):
+                    covered.append(query_id)
+            facets[index].covered_by = sorted(set(covered))
+            facets[index].status = "covered" if covered else "uncovered"
+
+    uncovered = {i for i, f in enumerate(facets) if not f.covered_by}
+    supplements: list[str] = []
+    for item in parsed.get("supplements") or []:
+        if not isinstance(item, dict):
+            continue
+        query = str(item.get("query") or "").strip()
+        if not query:
+            continue
+        indexes: list[int] = []
+        for value in item.get("facet_indexes") or []:
+            try:
+                index = int(value)
+            except (TypeError, ValueError):
+                continue
+            if index in uncovered:
+                indexes.append(index)
+        if not indexes:
+            continue
+        if _is_duplicate_query(query, planned_sub_queries + supplements):
+            continue
+        supplements.append(query)
+        for index in indexes:
+            facets[index].status = "supplemented"
+        if len(supplements) >= 2:
+            break
+
+    return facets, supplements
 
 
 class ResearchConductor:
@@ -258,6 +389,40 @@ class ResearchConductor:
     注意它不是零副作用的规划：这次检索会真实发起网络请求或 MCP 工具调用并计入成本；
     即使随后走向量库检索路径，这里也会先用第一个检索器真实检索一次。
     """
+    async def _check_plan_coverage(
+        self, query: str, planned_sub_queries: list[str]
+    ) -> tuple[list[FacetStatus], list[str]]:
+        """plan/65：一次 FAST_LLM 覆盖检查；失败降级为规则方面、不补子查询。"""
+        cfg = self.researcher.cfg
+        prompt = (
+            f"{_PLAN_COVERAGE_PROMPT}\n\n原始任务：{query}\n"
+            f"已生成子查询（编号从 1 开始）：\n"
+            + "\n".join(
+                f"{i + 1}. {q}" for i, q in enumerate(planned_sub_queries)
+            )
+        )
+        try:
+            response = await asyncio.wait_for(
+                create_chat_completion(
+                    messages=[{"role": "user", "content": prompt}],
+                    model=cfg.fast_llm_model,
+                    llm_provider=cfg.fast_llm_provider,
+                    temperature=0.2,
+                    max_tokens=8192,
+                    llm_kwargs=cfg.llm_kwargs,
+                    cost_callback=self.researcher.add_costs,
+                ),
+                timeout=30,
+            )
+        except Exception as exc:
+            self.logger.warning(f"计划覆盖检查失败，降级规则方面：{type(exc).__name__}: {exc}")
+            return _fallback_facets(query), []
+        parsed = _parse_plan_coverage(response, planned_sub_queries)
+        if parsed is None:
+            self.logger.warning("计划覆盖检查 JSON 不合法，降级规则方面")
+            return _fallback_facets(query), []
+        return parsed
+
     async def plan_research(self, query, query_domains=None):
         """做一次首检索器预热搜索，并返回后续逐个检索用的子查询列表。
         Args:
@@ -539,7 +704,20 @@ class ResearchConductor:
         # 生成子查询（包含原始查询）
         sub_queries = await self.plan_research(query, query_domains)
         self.logger.info(f"已生成子查询：{sub_queries}")
-        
+
+        ledger_enabled = bool(
+            getattr(self.researcher.cfg, "working_memory_ledger", False)
+        )
+        plan_coverage_enabled = bool(
+            getattr(self.researcher.cfg, "working_memory_plan_coverage", True)
+        )
+        if ledger_enabled and plan_coverage_enabled:
+            facets, supplements = await self._check_plan_coverage(query, sub_queries)
+            self.researcher.research_context.set_facets(facets)
+            if supplements:
+                sub_queries.extend(supplements)
+                self.logger.info(f"计划覆盖补充子查询：{supplements}")
+
         # 若非子研究者，则把原始查询也加入研究，以获得更好结果
         if self.researcher.report_type != "subtopic_report":
             sub_queries.append(query)

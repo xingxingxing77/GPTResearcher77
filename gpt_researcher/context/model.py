@@ -116,6 +116,17 @@ class EvidenceRef:
 
 
 @dataclass
+class FacetStatus:
+    """plan/65：原查询的一个必需方面及其计划覆盖情况。"""
+
+    facet_id: int
+    text: str
+    keywords: list[str] = field(default_factory=list)
+    covered_by: list[int] = field(default_factory=list)
+    status: str = "uncovered"  # uncovered / covered / supplemented
+
+
+@dataclass
 class TaskState:
     """结构化任务状态（文章所述 To-Do 层）。
 
@@ -130,6 +141,7 @@ class TaskState:
     learnings: list[Learning] = field(default_factory=list)
     open_questions: list[str] = field(default_factory=list)
     evidence: list[EvidenceRef] = field(default_factory=list)
+    facets: list[FacetStatus] = field(default_factory=list)
 
 
 @dataclass

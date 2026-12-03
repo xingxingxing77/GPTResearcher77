@@ -23,6 +23,7 @@ from typing import Any, Callable, Iterable
 from .model import (
     Assembly,
     EvidenceRef,
+    FacetStatus,
     Learning,
     Origin,
     Purpose,
@@ -205,6 +206,26 @@ class ResearchContext:
         entry = SubQueryStatus(query_id=len(self._state.sub_queries) + 1, text=text, status=status)
         self._state.sub_queries.append(entry)
         return entry
+
+    # ------------------------------------------------------------ 计划覆盖（plan/65）
+
+    def set_facets(self, facets: Iterable[FacetStatus]) -> None:
+        """写入原查询的必需方面账本。"""
+        self._state.facets = list(facets)
+
+    @property
+    def plan_coverage(self) -> float:
+        """已覆盖方面 / 全部方面；没有方面账本时返回 0.0（未测量）。"""
+        if not self._state.facets:
+            return 0.0
+        covered = sum(1 for f in self._state.facets if f.covered_by)
+        return covered / len(self._state.facets)
+
+    def mark_facet_supplemented(self, facet_indexes: Iterable[int]) -> None:
+        """把补充子查询对应的方面标为 supplemented。"""
+        for index in facet_indexes:
+            if 0 <= index < len(self._state.facets):
+                self._state.facets[index].status = "supplemented"
 
     # ------------------------------------------------------------ 工作记忆台账
 

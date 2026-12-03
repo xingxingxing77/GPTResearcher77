@@ -39,8 +39,8 @@ def read_run(run_dir: Path) -> tuple[dict, str, list[dict]]:
     return meta, report, rows
 
 
-def compute_long(work_dir: Path) -> dict:
-    tasks = load_tasks(LONG_FROZEN)
+def compute_long(work_dir: Path, frozen_dir: Path = LONG_FROZEN) -> dict:
+    tasks = load_tasks(frozen_dir)
     units: dict[str, dict] = {}
     runs = []
     for d in sorted(p for p in work_dir.iterdir() if p.is_dir()):
@@ -285,15 +285,17 @@ def to_markdown(long_data: dict, mt_data: dict) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--long-work", default=str(LONG_WORK))
+    parser.add_argument("--frozen", default=str(LONG_FROZEN))
     parser.add_argument("--mt-work", default=str(MT_WORK))
     parser.add_argument("--out", default=None)
     args = parser.parse_args()
 
     long_work = Path(args.long_work)
+    frozen_dir = Path(args.frozen)
     mt_work = Path(args.mt_work)
 
     selftest()
-    long_data = compute_long(long_work) if long_work.exists() else {"runs": [], "units": {}, "aggregate": {}}
+    long_data = compute_long(long_work, frozen_dir) if long_work.exists() else {"runs": [], "units": {}, "aggregate": {}}
     mt_data = compute_multiturn(mt_work) if mt_work.exists() else {"runs": [], "units": {}, "aggregate": {}}
     out_dir = Path(args.out) if args.out else ROOT / "outputs" / "wm_eval_long" / "work" / "computed"
     out_dir.mkdir(parents=True, exist_ok=True)
