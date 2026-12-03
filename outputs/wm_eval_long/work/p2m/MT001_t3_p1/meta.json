@@ -1,0 +1,64 @@
+{
+ "task": "WM001",
+ "scenario": "smoke",
+ "tag": "MT001_t3_p1",
+ "pass": 1,
+ "phase": "t3",
+ "query": "澜川二期海上风电项目的开发配额是多少兆瓦？",
+ "date": "2026-12-03 11:42:54",
+ "error": "",
+ "wall_sec": 244.2,
+ "report_chars": 4307,
+ "context_chars": 1223,
+ "cost_usd": 0.22886499999999999,
+ "episodic_memory": false,
+ "plan": [
+  "澜川二期海上风电项目的开发配额是多少兆瓦",
+  "澜川二期海上风电项目装机容量核准规模",
+  "澜川海上风电二期项目开发配额并网计划"
+ ],
+ "records": [
+  {
+   "sub_query": "澜川二期海上风电项目的开发配额是多少兆瓦",
+   "role": "planned",
+   "context_chars": 305,
+   "markers": [
+    "WM001-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "澜川二期海上风电项目装机容量核准规模",
+   "role": "planned",
+   "context_chars": 305,
+   "markers": [
+    "WM001-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "澜川海上风电二期项目开发配额并网计划",
+   "role": "planned",
+   "context_chars": 305,
+   "markers": [
+    "WM001-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "澜川二期海上风电项目的开发配额是多少兆瓦？",
+   "role": "original",
+   "context_chars": 305,
+   "markers": [
+    "WM001-D1"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/excluded": 1,
+  "subquery/excluded": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

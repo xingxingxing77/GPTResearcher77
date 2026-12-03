@@ -1,0 +1,68 @@
+{
+ "task": "WM003",
+ "scenario": "smoke",
+ "tag": "MT002_t2_p2",
+ "pass": 2,
+ "phase": "t2",
+ "query": "恒远资本 2024 年第一期绿色债券的票面利率是多少？",
+ "date": "2026-12-03 11:51:30",
+ "error": "",
+ "wall_sec": 249.4,
+ "report_chars": 5113,
+ "context_chars": 1679,
+ "cost_usd": 0.24784,
+ "episodic_memory": false,
+ "plan": [
+  "恒远资本2024年第一期绿色债券的票面利率是多少",
+  "恒远资本2024年第一期绿色债券发行公告 票面利率 期限 规模",
+  "恒远资本第一期绿色债券票面利率3.2% 2024年发行"
+ ],
+ "records": [
+  {
+   "sub_query": "恒远资本2024年第一期绿色债券的票面利率是多少",
+   "role": "planned",
+   "context_chars": 419,
+   "markers": [
+    "WM003-D1",
+    "WM003-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "恒远资本2024年第一期绿色债券发行公告 票面利率 期限 规模",
+   "role": "planned",
+   "context_chars": 419,
+   "markers": [
+    "WM003-D1",
+    "WM003-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "恒远资本第一期绿色债券票面利率3.2% 2024年发行",
+   "role": "planned",
+   "context_chars": 419,
+   "markers": [
+    "WM003-D1",
+    "WM003-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "恒远资本 2024 年第一期绿色债券的票面利率是多少？",
+   "role": "original",
+   "context_chars": 419,
+   "markers": [
+    "WM003-D1",
+    "WM003-E2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/excluded": 1,
+  "subquery/excluded": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

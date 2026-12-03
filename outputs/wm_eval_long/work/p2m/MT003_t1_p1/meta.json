@@ -1,0 +1,70 @@
+{
+ "task": "WM010",
+ "scenario": "smoke",
+ "tag": "MT003_t1_p1",
+ "pass": 1,
+ "phase": "t1",
+ "query": "东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？",
+ "date": "2026-12-03 11:31:03",
+ "error": "",
+ "wall_sec": 335.9,
+ "report_chars": 5437,
+ "context_chars": 2156,
+ "cost_usd": 0.3185,
+ "episodic_memory": false,
+ "plan": [
+  "东岭市2022年版和2024年版分布式光伏补贴政策的补贴标准分别是多少",
+  "东岭市分布式光伏补贴政策2022年版和2024年版的实施时间分别是什么时候",
+  "东岭市分布式光伏补贴政策是由哪个部门发布的"
+ ],
+ "records": [
+  {
+   "sub_query": "东岭市分布式光伏补贴政策2022年版和2024年版的实施时间分别是什么时候",
+   "role": "planned",
+   "context_chars": 667,
+   "markers": [
+    "WM010-E1",
+    "WM010-E2",
+    "WM010-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "东岭市2022年版和2024年版分布式光伏补贴政策的补贴标准分别是多少",
+   "role": "planned",
+   "context_chars": 192,
+   "markers": [
+    "WM010-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "东岭市分布式光伏补贴政策是由哪个部门发布的",
+   "role": "planned",
+   "context_chars": 633,
+   "markers": [
+    "WM010-D1",
+    "WM010-E1",
+    "WM010-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？",
+   "role": "original",
+   "context_chars": 661,
+   "markers": [
+    "WM010-D1",
+    "WM010-E1",
+    "WM010-E2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

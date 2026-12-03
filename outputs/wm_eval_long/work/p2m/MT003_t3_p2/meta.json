@@ -1,0 +1,64 @@
+{
+ "task": "WM010",
+ "scenario": "smoke",
+ "tag": "MT003_t3_p2",
+ "pass": 2,
+ "phase": "t3",
+ "query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？",
+ "date": "2026-12-03 11:54:06",
+ "error": "",
+ "wall_sec": 157.1,
+ "report_chars": 3912,
+ "context_chars": 771,
+ "cost_usd": 0.15613,
+ "episodic_memory": false,
+ "plan": [
+  "东岭市 2024 年分布式光伏补贴政策的补贴标准是多少",
+  "东岭市 2024 年分布式光伏发电度电补贴金额和补贴期限",
+  "东岭市经济和信息化局 2024 年分布式光伏补贴政策文件内容"
+ ],
+ "records": [
+  {
+   "sub_query": "东岭市 2024 年分布式光伏补贴政策的补贴标准是多少",
+   "role": "planned",
+   "context_chars": 192,
+   "markers": [
+    "WM010-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "东岭市 2024 年分布式光伏发电度电补贴金额和补贴期限",
+   "role": "planned",
+   "context_chars": 192,
+   "markers": [
+    "WM010-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "东岭市经济和信息化局 2024 年分布式光伏补贴政策文件内容",
+   "role": "planned",
+   "context_chars": 192,
+   "markers": [
+    "WM010-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？",
+   "role": "original",
+   "context_chars": 192,
+   "markers": [
+    "WM010-D1"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/excluded": 1,
+  "subquery/excluded": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

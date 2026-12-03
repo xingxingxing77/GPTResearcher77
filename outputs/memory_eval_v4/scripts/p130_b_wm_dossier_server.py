@@ -40,26 +40,29 @@ def tokens(text: str) -> list[str]:
 
 
 class Dossier:
-    def __init__(self) -> None:
-        payload = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))
-        self.tasks = {t["task_id"]: t for t in payload["tasks"]}
+    def __init__(self, frozen_dirs: list[Path] | None = None) -> None:
+        frozen_dirs = frozen_dirs or [FROZEN]
+        self.tasks: dict[str, dict] = {}
         self.docs: dict[str, dict[str, str]] = {}
-        for task in payload["tasks"]:
-            task_dir = FROZEN / "dossier" / task["task_id"]
-            docs = {}
-            for p in sorted(task_dir.glob("*.md")):
-                doc_id = f"{task['task_id']}-{p.stem}"
-                docs[doc_id] = p.read_text(encoding="utf-8")
-            self.docs[task["task_id"]] = docs
+        for frozen_dir in frozen_dirs:
+            payload = json.loads((frozen_dir / "tasks.json").read_text(encoding="utf-8"))
+            for task in payload["tasks"]:
+                self.tasks[task["task_id"]] = task
+                task_dir = frozen_dir / "dossier" / task["task_id"]
+                docs = {}
+                for p in sorted(task_dir.glob("*.md")):
+                    doc_id = f"{task['task_id']}-{p.stem}"
+                    docs[doc_id] = p.read_text(encoding="utf-8")
+                self.docs[task["task_id"]] = docs
         self.injection: dict[str, dict] = {}
 
-    def set_injection(self, task_id: str, mode: str, doc: str | None) -> dict:
+    def set_injection(self, task_id: str, mode: str, docs: list[str] | None = None) -> dict:
         with _LOCK:
             if mode == "clear":
                 self.injection.pop(task_id, None)
             else:
-                self.injection[task_id] = {"mode": mode, "doc": doc}
-            return dict(self.injection.get(task_id, {"mode": "clear"}))
+                self.injection[task_id] = {"mode": mode, "docs": docs or []}
+            return dict(self.injection.get(task_id, {"mode": "clear", "docs": []}))
 
     def score(self, query: str, content: str) -> int:
         q_tokens = set(tokens(query))
@@ -75,7 +78,7 @@ class Dossier:
     def search(self, task_id: str, query: str, stage: str) -> tuple[int, list[dict], str]:
         """返回 (status_code, results, status_label)。"""
         task_docs = self.docs.get(task_id, {})
-        inject = self.injection.get(task_id, {"mode": "clear", "doc": None})
+        inject = self.injection.get(task_id, {"mode": "clear", "docs": []})
 
         if inject.get("mode") == "fail_all_subquery" and stage == "subquery":
             return 500, [], "fail500"
@@ -89,9 +92,12 @@ class Dossier:
         top = [doc_id for _, doc_id in ranked[:3]]
 
         label = "ok"
-        if inject.get("mode") == "exclude_doc" and inject.get("doc") in top:
-            top = [d for d in top if d != inject["doc"]]
-            label = "excluded"
+        excluded = set(inject.get("docs") or [])
+        if inject.get("mode") == "exclude_doc" and excluded:
+            kept = [d for d in top if d not in excluded]
+            if len(kept) != len(top):
+                label = "excluded"
+            top = kept
 
         results = [
             {
@@ -136,7 +142,9 @@ class Handler(BaseHTTPRequestHandler):
         if parsed.path == "/inject":
             task_id = qs.get("task", "")
             mode = qs.get("mode", "clear")
-            state = DOSSIER.set_injection(task_id, mode, qs.get("doc"))
+            raw_docs = qs.get("docs") or qs.get("doc") or ""
+            docs = [x for x in raw_docs.split(",") if x]
+            state = DOSSIER.set_injection(task_id, mode, docs)
             self._send(200, json.dumps(state, ensure_ascii=False).encode("utf-8"))
             return
 
@@ -146,6 +154,8 @@ class Handler(BaseHTTPRequestHandler):
             stage = qs.get("stage", "unknown")
             role = qs.get("role", "")
             sq = qs.get("sq", "")
+            phase = qs.get("phase", "")
+            run_id = qs.get("run_id", "")
             if task_id not in DOSSIER.tasks:
                 self._send(404, b'{"error":"unknown task"}')
                 return
@@ -159,6 +169,8 @@ class Handler(BaseHTTPRequestHandler):
                     "stage": stage,
                     "role": role,
                     "sq": sq,
+                    "phase": phase,
+                    "run_id": run_id,
                     "returned_doc_ids": returned_ids,
                     "status": label,
                 }
@@ -175,10 +187,19 @@ class Handler(BaseHTTPRequestHandler):
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument(
+        "--frozen-dir",
+        action="append",
+        default=None,
+        help="冻结卷目录，可重复传入；默认 outputs/wm_eval/frozen",
+    )
     args = parser.parse_args()
+    global DOSSIER
+    frozen_dirs = [Path(p) for p in args.frozen_dir] if args.frozen_dir else [FROZEN]
+    DOSSIER = Dossier(frozen_dirs)
     DOSSIER.port = args.port
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    print(f"dossier server on 127.0.0.1:{args.port}", flush=True)
+    print(f"dossier server on 127.0.0.1:{args.port} frozen_dirs={[str(d) for d in frozen_dirs]}", flush=True)
     server.serve_forever()
 
 

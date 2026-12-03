@@ -1,0 +1,67 @@
+{
+ "task": "LT002",
+ "scenario": "smoke",
+ "tag": "LT002_smoke_p2",
+ "pass": 2,
+ "phase": "",
+ "query": "青禾医疗 2021、2023、2025 三个年度的研发投入和获批产品数分别是多少？2025 年销售收入是多少？公司总部和研发中心分别在哪里？",
+ "date": "2026-12-03 11:30:36",
+ "error": "",
+ "wall_sec": 306.3,
+ "report_chars": 5392,
+ "context_chars": 1288,
+ "cost_usd": 0.27987500000000004,
+ "episodic_memory": false,
+ "plan": [
+  "青禾医疗 2021年、2023年、2025年各年度研发投入和获批产品数量分别是多少",
+  "青禾医疗 2025 年销售收入或营业收入是多少",
+  "青禾医疗公司总部和研发中心分别位于哪个城市"
+ ],
+ "records": [
+  {
+   "sub_query": "青禾医疗 2025 年销售收入或营业收入是多少",
+   "role": "planned",
+   "context_chars": 591,
+   "markers": [
+    "LT002-D1",
+    "LT002-D3",
+    "LT002-E7"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "青禾医疗公司总部和研发中心分别位于哪个城市",
+   "role": "planned",
+   "context_chars": 362,
+   "markers": [
+    "LT002-E1",
+    "LT002-E9"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "青禾医疗 2021年、2023年、2025年各年度研发投入和获批产品数量分别是多少",
+   "role": "planned",
+   "context_chars": 170,
+   "markers": [
+    "LT002-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "青禾医疗 2021、2023、2025 三个年度的研发投入和获批产品数分别是多少？2025 年销售收入是多少？公司总部和研发中心分别在哪里？",
+   "role": "original",
+   "context_chars": 162,
+   "markers": [
+    "LT002-E5"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

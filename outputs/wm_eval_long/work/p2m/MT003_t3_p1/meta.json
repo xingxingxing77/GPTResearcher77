@@ -1,0 +1,64 @@
+{
+ "task": "WM010",
+ "scenario": "smoke",
+ "tag": "MT003_t3_p1",
+ "pass": 1,
+ "phase": "t3",
+ "query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？",
+ "date": "2026-12-03 11:38:35",
+ "error": "",
+ "wall_sec": 166.1,
+ "report_chars": 3070,
+ "context_chars": 771,
+ "cost_usd": 0.15701000000000004,
+ "episodic_memory": false,
+ "plan": [
+  "东岭市 2024 年分布式光伏补贴政策的补贴标准是多少",
+  "东岭市 2024 年分布式光伏发电度电补贴每千瓦时补贴多少钱",
+  "东岭市经济和信息化局 2024 年分布式光伏补贴政策工商业屋顶补贴标准"
+ ],
+ "records": [
+  {
+   "sub_query": "东岭市 2024 年分布式光伏补贴政策的补贴标准是多少",
+   "role": "planned",
+   "context_chars": 192,
+   "markers": [
+    "WM010-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "东岭市 2024 年分布式光伏发电度电补贴每千瓦时补贴多少钱",
+   "role": "planned",
+   "context_chars": 192,
+   "markers": [
+    "WM010-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "东岭市经济和信息化局 2024 年分布式光伏补贴政策工商业屋顶补贴标准",
+   "role": "planned",
+   "context_chars": 192,
+   "markers": [
+    "WM010-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？",
+   "role": "original",
+   "context_chars": 192,
+   "markers": [
+    "WM010-D1"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/excluded": 1,
+  "subquery/excluded": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

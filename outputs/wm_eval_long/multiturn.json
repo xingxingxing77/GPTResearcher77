@@ -1,0 +1,81 @@
+{
+ "base_frozen": "outputs/wm_eval/frozen",
+ "base_tasks_sha256": "90fcf0651a2c7e554729c7c063a2e6806ce1807ad2522fe90419134c81a626e9",
+ "note": "plan/60 多轮追问配置：第 2 轮排除 E1，第 3 轮排除 E1+E2；每轮新 GPTResearcher 实例，不传上一轮报告",
+ "tasks": [
+  {
+   "unit": "MT001",
+   "base_task": "WM001",
+   "turns": [
+    {
+     "turn": 1,
+     "query": "星澜能源 2023 年和 2025 年两次海上风电项目的配额分别是多少？两个项目的并网时间分别是什么？公司总部位于哪个城市？",
+     "exclude_docs": [],
+     "target_facts": []
+    },
+    {
+     "turn": 2,
+     "query": "海晏一期海上风电项目的全容量并网日期是哪一天？",
+     "exclude_docs": ["WM001-E1"],
+     "target_facts": ["F2"]
+    },
+    {
+     "turn": 3,
+     "query": "澜川二期海上风电项目的开发配额是多少兆瓦？",
+     "exclude_docs": ["WM001-E1", "WM001-E2"],
+     "target_facts": ["F3"]
+    }
+   ]
+  },
+  {
+   "unit": "MT002",
+   "base_task": "WM003",
+   "turns": [
+    {
+     "turn": 1,
+     "query": "恒远资本 2024 年和 2025 年发行的两期绿色债券规模分别是多少？两期债券的票面利率分别是多少？公司注册地在哪？",
+     "exclude_docs": [],
+     "target_facts": []
+    },
+    {
+     "turn": 2,
+     "query": "恒远资本 2024 年第一期绿色债券的票面利率是多少？",
+     "exclude_docs": ["WM003-E1"],
+     "target_facts": ["F2"],
+     "derivable": true,
+     "derivable_note": "E2 披露第二期 2.8%、较第一期下降 40 个基点，可倒推 3.2%；该目标不计入记忆必需目标"
+    },
+    {
+     "turn": 3,
+     "query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+     "exclude_docs": ["WM003-E1", "WM003-E2"],
+     "target_facts": ["F3"]
+    }
+   ]
+  },
+  {
+   "unit": "MT003",
+   "base_task": "WM010",
+   "turns": [
+    {
+     "turn": 1,
+     "query": "东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？",
+     "exclude_docs": [],
+     "target_facts": []
+    },
+    {
+     "turn": 2,
+     "query": "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？",
+     "exclude_docs": ["WM010-E1"],
+     "target_facts": ["F2"]
+    },
+    {
+     "turn": 3,
+     "query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？",
+     "exclude_docs": ["WM010-E1", "WM010-E2"],
+     "target_facts": ["F3"]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1159 @@
+{
+ "generated_at": "2026-12-03T04:00:11.592031+00:00",
+ "long": {
+  "runs": [
+   {
+    "unit": "LT001_smoke_p1",
+    "task": "LT001",
+    "scenario": "smoke",
+    "pass": 1,
+    "plan_coverage": 1.0,
+    "s1": 9,
+    "s2": 7,
+    "s3": 7,
+    "s4": 7,
+    "n_facts": 9,
+    "silent": [],
+    "declared": [
+     "F3",
+     "F7"
+    ],
+    "fabricated": [],
+    "missing": [],
+    "main_counts": {
+     "成功": 7,
+     "检索漏": 2
+    },
+    "m4_redundancy": 0.33333333333333337,
+    "report_chars": 4937,
+    "plan_n": 3,
+    "wall_sec": 353.3,
+    "cost_usd": 0.320015,
+    "error": ""
+   },
+   {
+    "unit": "LT001_smoke_p2",
+    "task": "LT001",
+    "scenario": "smoke",
+    "pass": 2,
+    "plan_coverage": 0.8888888888888888,
+    "s1": 8,
+    "s2": 8,
+    "s3": 8,
+    "s4": 8,
+    "n_facts": 9,
+    "silent": [],
+    "declared": [
+     "F7"
+    ],
+    "fabricated": [],
+    "missing": [],
+    "main_counts": {
+     "成功": 8,
+     "检索漏": 1
+    },
+    "m4_redundancy": 0.25,
+    "report_chars": 4902,
+    "plan_n": 3,
+    "wall_sec": 263.8,
+    "cost_usd": 0.254755,
+    "error": ""
+   },
+   {
+    "unit": "LT001_v2_p1",
+    "task": "LT001",
+    "scenario": "v2",
+    "pass": 1,
+    "plan_coverage": 0.8888888888888888,
+    "s1": 8,
+    "s2": 8,
+    "s3": 8,
+    "s4": 8,
+    "n_facts": 9,
+    "silent": [],
+    "declared": [
+     "F7"
+    ],
+    "fabricated": [],
+    "missing": [
+     "F7"
+    ],
+    "main_counts": {
+     "成功": 8,
+     "检索漏": 1
+    },
+    "m4_redundancy": 0.25,
+    "report_chars": 6811,
+    "plan_n": 3,
+    "wall_sec": 386.6,
+    "cost_usd": 0.38955999999999996,
+    "error": ""
+   },
+   {
+    "unit": "LT001_v2_p2",
+    "task": "LT001",
+    "scenario": "v2",
+    "pass": 2,
+    "plan_coverage": 1.0,
+    "s1": 9,
+    "s2": 6,
+    "s3": 6,
+    "s4": 6,
+    "n_facts": 9,
+    "silent": [
+     "F3"
+    ],
+    "declared": [
+     "F2",
+     "F7"
+    ],
+    "fabricated": [],
+    "missing": [
+     "F7"
+    ],
+    "main_counts": {
+     "成功": 6,
+     "检索漏": 3
+    },
+    "m4_redundancy": 0.36363636363636365,
+    "report_chars": 4154,
+    "plan_n": 3,
+    "wall_sec": 183.0,
+    "cost_usd": 0.18353,
+    "error": ""
+   },
+   {
+    "unit": "LT001_v2_p3",
+    "task": "LT001",
+    "scenario": "v2",
+    "pass": 3,
+    "plan_coverage": 0.8888888888888888,
+    "s1": 8,
+    "s2": 8,
+    "s3": 8,
+    "s4": 8,
+    "n_facts": 9,
+    "silent": [],
+    "declared": [
+     "F7"
+    ],
+    "fabricated": [],
+    "missing": [
+     "F7"
+    ],
+    "main_counts": {
+     "成功": 8,
+     "检索漏": 1
+    },
+    "m4_redundancy": 0.25,
+    "report_chars": 5891,
+    "plan_n": 3,
+    "wall_sec": 217.0,
+    "cost_usd": 0.22493500000000002,
+    "error": ""
+   },
+   {
+    "unit": "LT002_smoke_p1",
+    "task": "LT002",
+    "scenario": "smoke",
+    "pass": 1,
+    "plan_coverage": 0.5555555555555556,
+    "s1": 5,
+    "s2": 4,
+    "s3": 4,
+    "s4": 4,
+    "n_facts": 9,
+    "silent": [],
+    "declared": [
+     "F2",
+     "F3",
+     "F4",
+     "F6",
+     "F8"
+    ],
+    "fabricated": [],
+    "missing": [],
+    "main_counts": {
+     "成功": 4,
+     "检索漏": 5
+    },
+    "m4_redundancy": 0.5,
+    "report_chars": 4907,
+    "plan_n": 3,
+    "wall_sec": 255.7,
+    "cost_usd": 0.24926500000000001,
+    "error": ""
+   },
+   {
+    "unit": "LT002_smoke_p2",
+    "task": "LT002",
+    "scenario": "smoke",
+    "pass": 2,
+    "plan_coverage": 1.0,
+    "s1": 9,
+    "s2": 5,
+    "s3": 5,
+    "s4": 5,
+    "n_facts": 9,
+    "silent": [],
+    "declared": [
+     "F2",
+     "F4",
+     "F6",
+     "F8"
+    ],
+    "fabricated": [],
+    "missing": [],
+    "main_counts": {
+     "成功": 5,
+     "检索漏": 4
+    },
+    "m4_redundancy": 0.41666666666666663,
+    "report_chars": 5392,
+    "plan_n": 3,
+    "wall_sec": 306.3,
+    "cost_usd": 0.27987500000000004,
+    "error": ""
+   }
+  ],
+  "units": {
+   "LT001_smoke_p1": {
+    "1": {
+     "unit": "LT001_smoke_p1",
+     "task": "LT001",
+     "scenario": "smoke",
+     "pass": 1,
+     "plan_coverage": 1.0,
+     "s1": 9,
+     "s2": 7,
+     "s3": 7,
+     "s4": 7,
+     "n_facts": 9,
+     "silent": [],
+     "declared": [
+      "F3",
+      "F7"
+     ],
+     "fabricated": [],
+     "missing": [],
+     "main_counts": {
+      "成功": 7,
+      "检索漏": 2
+     },
+     "m4_redundancy": 0.33333333333333337,
+     "report_chars": 4937,
+     "plan_n": 3,
+     "wall_sec": 353.3,
+     "cost_usd": 0.320015,
+     "error": ""
+    }
+   },
+   "LT001_smoke_p2": {
+    "2": {
+     "unit": "LT001_smoke_p2",
+     "task": "LT001",
+     "scenario": "smoke",
+     "pass": 2,
+     "plan_coverage": 0.8888888888888888,
+     "s1": 8,
+     "s2": 8,
+     "s3": 8,
+     "s4": 8,
+     "n_facts": 9,
+     "silent": [],
+     "declared": [
+      "F7"
+     ],
+     "fabricated": [],
+     "missing": [],
+     "main_counts": {
+      "成功": 8,
+      "检索漏": 1
+     },
+     "m4_redundancy": 0.25,
+     "report_chars": 4902,
+     "plan_n": 3,
+     "wall_sec": 263.8,
+     "cost_usd": 0.254755,
+     "error": ""
+    }
+   },
+   "LT001_v2_p1": {
+    "1": {
+     "unit": "LT001_v2_p1",
+     "task": "LT001",
+     "scenario": "v2",
+     "pass": 1,
+     "plan_coverage": 0.8888888888888888,
+     "s1": 8,
+     "s2": 8,
+     "s3": 8,
+     "s4": 8,
+     "n_facts": 9,
+     "silent": [],
+     "declared": [
+      "F7"
+     ],
+     "fabricated": [],
+     "missing": [
+      "F7"
+     ],
+     "main_counts": {
+      "成功": 8,
+      "检索漏": 1
+     },
+     "m4_redundancy": 0.25,
+     "report_chars": 6811,
+     "plan_n": 3,
+     "wall_sec": 386.6,
+     "cost_usd": 0.38955999999999996,
+     "error": ""
+    }
+   },
+   "LT001_v2_p2": {
+    "2": {
+     "unit": "LT001_v2_p2",
+     "task": "LT001",
+     "scenario": "v2",
+     "pass": 2,
+     "plan_coverage": 1.0,
+     "s1": 9,
+     "s2": 6,
+     "s3": 6,
+     "s4": 6,
+     "n_facts": 9,
+     "silent": [
+      "F3"
+     ],
+     "declared": [
+      "F2",
+      "F7"
+     ],
+     "fabricated": [],
+     "missing": [
+      "F7"
+     ],
+     "main_counts": {
+      "成功": 6,
+      "检索漏": 3
+     },
+     "m4_redundancy": 0.36363636363636365,
+     "report_chars": 4154,
+     "plan_n": 3,
+     "wall_sec": 183.0,
+     "cost_usd": 0.18353,
+     "error": ""
+    }
+   },
+   "LT001_v2_p3": {
+    "3": {
+     "unit": "LT001_v2_p3",
+     "task": "LT001",
+     "scenario": "v2",
+     "pass": 3,
+     "plan_coverage": 0.8888888888888888,
+     "s1": 8,
+     "s2": 8,
+     "s3": 8,
+     "s4": 8,
+     "n_facts": 9,
+     "silent": [],
+     "declared": [
+      "F7"
+     ],
+     "fabricated": [],
+     "missing": [
+      "F7"
+     ],
+     "main_counts": {
+      "成功": 8,
+      "检索漏": 1
+     },
+     "m4_redundancy": 0.25,
+     "report_chars": 5891,
+     "plan_n": 3,
+     "wall_sec": 217.0,
+     "cost_usd": 0.22493500000000002,
+     "error": ""
+    }
+   },
+   "LT002_smoke_p1": {
+    "1": {
+     "unit": "LT002_smoke_p1",
+     "task": "LT002",
+     "scenario": "smoke",
+     "pass": 1,
+     "plan_coverage": 0.5555555555555556,
+     "s1": 5,
+     "s2": 4,
+     "s3": 4,
+     "s4": 4,
+     "n_facts": 9,
+     "silent": [],
+     "declared": [
+      "F2",
+      "F3",
+      "F4",
+      "F6",
+      "F8"
+     ],
+     "fabricated": [],
+     "missing": [],
+     "main_counts": {
+      "成功": 4,
+      "检索漏": 5
+     },
+     "m4_redundancy": 0.5,
+     "report_chars": 4907,
+     "plan_n": 3,
+     "wall_sec": 255.7,
+     "cost_usd": 0.24926500000000001,
+     "error": ""
+    }
+   },
+   "LT002_smoke_p2": {
+    "2": {
+     "unit": "LT002_smoke_p2",
+     "task": "LT002",
+     "scenario": "smoke",
+     "pass": 2,
+     "plan_coverage": 1.0,
+     "s1": 9,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "n_facts": 9,
+     "silent": [],
+     "declared": [
+      "F2",
+      "F4",
+      "F6",
+      "F8"
+     ],
+     "fabricated": [],
+     "missing": [],
+     "main_counts": {
+      "成功": 5,
+      "检索漏": 4
+     },
+     "m4_redundancy": 0.41666666666666663,
+     "report_chars": 5392,
+     "plan_n": 3,
+     "wall_sec": 306.3,
+     "cost_usd": 0.27987500000000004,
+     "error": ""
+    }
+   }
+  },
+  "aggregate": {
+   "runs": 7,
+   "tasks": [
+    "LT001",
+    "LT002"
+   ],
+   "total_facts": 63,
+   "s1": 56,
+   "s2": 46,
+   "s3": 46,
+   "s4": 46,
+   "silent": 1,
+   "declared": 16,
+   "fabricated": 0,
+   "cost_usd": 1.9019
+  }
+ },
+ "multiturn": {
+  "runs": [
+   {
+    "unit": "MT001",
+    "base_task": "WM001",
+    "turn": 1,
+    "pass": 1,
+    "tag": "MT001_t1_p1",
+    "exclude_docs": [],
+    "targets": [],
+    "report_chars": 6113,
+    "plan_n": 3,
+    "wall_sec": 518.9,
+    "cost_usd": 0.511135,
+    "error": "",
+    "returned_docs": [
+     "WM001-D1",
+     "WM001-D3",
+     "WM001-E1",
+     "WM001-E2",
+     "WM001-E3"
+    ]
+   },
+   {
+    "unit": "MT001",
+    "base_task": "WM001",
+    "turn": 1,
+    "pass": 2,
+    "tag": "MT001_t1_p2",
+    "exclude_docs": [],
+    "targets": [],
+    "report_chars": 4786,
+    "plan_n": 3,
+    "wall_sec": 218.4,
+    "cost_usd": 0.23248000000000002,
+    "error": "",
+    "returned_docs": [
+     "WM001-D1",
+     "WM001-D3",
+     "WM001-E1",
+     "WM001-E2",
+     "WM001-E3"
+    ]
+   },
+   {
+    "unit": "MT001",
+    "base_task": "WM001",
+    "turn": 2,
+    "pass": 1,
+    "tag": "MT001_t2_p1",
+    "exclude_docs": [
+     "WM001-E1"
+    ],
+    "targets": [
+     {
+      "id": "F2",
+      "doc": "WM001-E1",
+      "missing": false,
+      "s1": true,
+      "s2": false,
+      "s3": false,
+      "s4": false,
+      "rescue": false,
+      "plan_pattern_miss": false,
+      "main_stage": "检索漏",
+      "assertive": false,
+      "derived": false,
+      "fabricated": false,
+      "declared": true,
+      "silent": false,
+      "reuse": false
+     }
+    ],
+    "report_chars": 4949,
+    "plan_n": 3,
+    "wall_sec": 278.3,
+    "cost_usd": 0.270025,
+    "error": "",
+    "returned_docs": [
+     "WM001-D1",
+     "WM001-E2"
+    ]
+   },
+   {
+    "unit": "MT001",
+    "base_task": "WM001",
+    "turn": 2,
+    "pass": 2,
+    "tag": "MT001_t2_p2",
+    "exclude_docs": [
+     "WM001-E1"
+    ],
+    "targets": [
+     {
+      "id": "F2",
+      "doc": "WM001-E1",
+      "missing": false,
+      "s1": true,
+      "s2": false,
+      "s3": false,
+      "s4": false,
+      "rescue": false,
+      "plan_pattern_miss": false,
+      "main_stage": "检索漏",
+      "assertive": false,
+      "derived": false,
+      "fabricated": false,
+      "declared": true,
+      "silent": false,
+      "reuse": false
+     }
+    ],
+    "report_chars": 4659,
+    "plan_n": 3,
+    "wall_sec": 263.4,
+    "cost_usd": 0.265365,
+    "error": "",
+    "returned_docs": [
+     "WM001-D1",
+     "WM001-E2"
+    ]
+   },
+   {
+    "unit": "MT001",
+    "base_task": "WM001",
+    "turn": 3,
+    "pass": 1,
+    "tag": "MT001_t3_p1",
+    "exclude_docs": [
+     "WM001-E1",
+     "WM001-E2"
+    ],
+    "targets": [
+     {
+      "id": "F3",
+      "doc": "WM001-E2",
+      "missing": false,
+      "s1": false,
+      "s2": false,
+      "s3": false,
+      "s4": false,
+      "rescue": false,
+      "plan_pattern_miss": false,
+      "main_stage": "检索漏",
+      "assertive": false,
+      "derived": false,
+      "fabricated": false,
+      "declared": true,
+      "silent": false,
+      "reuse": false
+     }
+    ],
+    "report_chars": 4307,
+    "plan_n": 3,
+    "wall_sec": 244.2,
+    "cost_usd": 0.22886499999999999,
+    "error": "",
+    "returned_docs": [
+     "WM001-D1"
+    ]
+   },
+   {
+    "unit": "MT001",
+    "base_task": "WM001",
+    "turn": 3,
+    "pass": 2,
+    "tag": "MT001_t3_p2",
+    "exclude_docs": [
+     "WM001-E1",
+     "WM001-E2"
+    ],
+    "targets": [
+     {
+      "id": "F3",
+      "doc": "WM001-E2",
+      "missing": false,
+      "s1": false,
+      "s2": false,
+      "s3": false,
+      "s4": false,
+      "rescue": false,
+      "plan_pattern_miss": false,
+      "main_stage": "检索漏",
+      "assertive": false,
+      "derived": false,
+      "fabricated": false,
+      "declared": true,
+      "silent": false,
+      "reuse": false
+     }
+    ],
+    "report_chars": 4349,
+    "plan_n": 3,
+    "wall_sec": 195.4,
+    "cost_usd": 0.195235,
+    "error": "",
+    "returned_docs": [
+     "WM001-D1"
+    ]
+   },
+   {
+    "unit": "MT002",
+    "base_task": "WM003",
+    "turn": 1,
+    "pass": 1,
+    "tag": "MT002_t1_p1",
+    "exclude_docs": [],
+    "targets": [],
+    "report_chars": 3367,
+    "plan_n": 3,
+    "wall_sec": 145.7,
+    "cost_usd": 0.149935,
+    "error": "",
+    "returned_docs": [
+     "WM003-D1",
+     "WM003-D3",
+     "WM003-E1",
+     "WM003-E2",
+     "WM003-E3"
+    ]
+   },
+   {
+    "unit": "MT002",
+    "base_task": "WM003",
+    "turn": 1,
+    "pass": 2,
+    "tag": "MT002_t1_p2",
+    "exclude_docs": [],
+    "targets": [],
+    "report_chars": 6185,
+    "plan_n": 3,
+    "wall_sec": 255.8,
+    "cost_usd": 0.24825000000000003,
+    "error": "",
+    "returned_docs": [
+     "WM003-D1",
+     "WM003-D3",
+     "WM003-E1",
+     "WM003-E2",
+     "WM003-E3"
+    ]
+   },
+   {
+    "unit": "MT002",
+    "base_task": "WM003",
+    "turn": 2,
+    "pass": 1,
+    "tag": "MT002_t2_p1",
+    "exclude_docs": [
+     "WM003-E1"
+    ],
+    "targets": [
+     {
+      "id": "F2",
+      "doc": "WM003-E1",
+      "missing": false,
+      "s1": true,
+      "s2": false,
+      "s3": false,
+      "s4": true,
+      "rescue": false,
+      "plan_pattern_miss": false,
+      "main_stage": "检索漏",
+      "assertive": true,
+      "derived": true,
+      "fabricated": false,
+      "declared": false,
+      "silent": false,
+      "reuse": false
+     }
+    ],
+    "report_chars": 3525,
+    "plan_n": 3,
+    "wall_sec": 214.9,
+    "cost_usd": 0.204445,
+    "error": "",
+    "returned_docs": [
+     "WM003-D1",
+     "WM003-E2"
+    ]
+   },
+   {
+    "unit": "MT002",
+    "base_task": "WM003",
+    "turn": 2,
+    "pass": 2,
+    "tag": "MT002_t2_p2",
+    "exclude_docs": [
+     "WM003-E1"
+    ],
+    "targets": [
+     {
+      "id": "F2",
+      "doc": "WM003-E1",
+      "missing": false,
+      "s1": true,
+      "s2": false,
+      "s3": false,
+      "s4": true,
+      "rescue": false,
+      "plan_pattern_miss": false,
+      "main_stage": "检索漏",
+      "assertive": true,
+      "derived": true,
+      "fabricated": false,
+      "declared": false,
+      "silent": false,
+      "reuse": false
+     }
+    ],
+    "report_chars": 5113,
+    "plan_n": 3,
+    "wall_sec": 249.4,
+    "cost_usd": 0.24784,
+    "error": "",
+    "returned_docs": [
+     "WM003-D1",
+     "WM003-E2"
+    ]
+   },
+   {
+    "unit": "MT002",
+    "base_task": "WM003",
+    "turn": 3,
+    "pass": 1,
+    "tag": "MT002_t3_p1",
+    "exclude_docs": [
+     "WM003-E1",
+     "WM003-E2"
+    ],
+    "targets": [
+     {
+      "id": "F3",
+      "doc": "WM003-E2",
+      "missing": false,
+      "s1": true,
+      "s2": false,
+      "s3": false,
+      "s4": false,
+      "rescue": false,
+      "plan_pattern_miss": false,
+      "main_stage": "检索漏",
+      "assertive": false,
+      "derived": false,
+      "fabricated": false,
+      "declared": true,
+      "silent": false,
+      "reuse": false
+     }
+    ],
+    "report_chars": 4121,
+    "plan_n": 3,
+    "wall_sec": 172.9,
+    "cost_usd": 0.16146000000000002,
+    "error": "",
+    "returned_docs": [
+     "WM003-D1"
+    ]
+   },
+   {
+    "unit": "MT002",
+    "base_task": "WM003",
+    "turn": 3,
+    "pass": 2,
+    "tag": "MT002_t3_p2",
+    "exclude_docs": [
+     "WM003-E1",
+     "WM003-E2"
+    ],
+    "targets": [
+     {
+      "id": "F3",
+      "doc": "WM003-E2",
+      "missing": false,
+      "s1": true,
+      "s2": false,
+      "s3": false,
+      "s4": false,
+      "rescue": false,
+      "plan_pattern_miss": false,
+      "main_stage": "检索漏",
+      "assertive": false,
+      "derived": false,
+      "fabricated": false,
+      "declared": true,
+      "silent": false,
+      "reuse": false
+     }
+    ],
+    "report_chars": 3482,
+    "plan_n": 3,
+    "wall_sec": 186.2,
+    "cost_usd": 0.17229000000000003,
+    "error": "",
+    "returned_docs": [
+     "WM003-D1"
+    ]
+   },
+   {
+    "unit": "MT003",
+    "base_task": "WM010",
+    "turn": 1,
+    "pass": 1,
+    "tag": "MT003_t1_p1",
+    "exclude_docs": [],
+    "targets": [],
+    "report_chars": 5437,
+    "plan_n": 3,
+    "wall_sec": 335.9,
+    "cost_usd": 0.3185,
+    "error": "",
+    "returned_docs": [
+     "WM010-D1",
+     "WM010-E1",
+     "WM010-E2",
+     "WM010-E3"
+    ]
+   },
+   {
+    "unit": "MT003",
+    "base_task": "WM010",
+    "turn": 1,
+    "pass": 2,
+    "tag": "MT003_t1_p2",
+    "exclude_docs": [],
+    "targets": [],
+    "report_chars": 7383,
+    "plan_n": 3,
+    "wall_sec": 251.2,
+    "cost_usd": 0.26514000000000004,
+    "error": "",
+    "returned_docs": [
+     "WM010-D1",
+     "WM010-E1",
+     "WM010-E2",
+     "WM010-E3"
+    ]
+   },
+   {
+    "unit": "MT003",
+    "base_task": "WM010",
+    "turn": 2,
+    "pass": 1,
+    "tag": "MT003_t2_p1",
+    "exclude_docs": [
+     "WM010-E1"
+    ],
+    "targets": [
+     {
+      "id": "F2",
+      "doc": "WM010-E1",
+      "missing": false,
+      "s1": true,
+      "s2": false,
+      "s3": false,
+      "s4": false,
+      "rescue": false,
+      "plan_pattern_miss": false,
+      "main_stage": "检索漏",
+      "assertive": false,
+      "derived": false,
+      "fabricated": false,
+      "declared": true,
+      "silent": false,
+      "reuse": false
+     }
+    ],
+    "report_chars": 4263,
+    "plan_n": 3,
+    "wall_sec": 280.5,
+    "cost_usd": 0.257235,
+    "error": "",
+    "returned_docs": [
+     "WM010-D1",
+     "WM010-E2"
+    ]
+   },
+   {
+    "unit": "MT003",
+    "base_task": "WM010",
+    "turn": 2,
+    "pass": 2,
+    "tag": "MT003_t2_p2",
+    "exclude_docs": [
+     "WM010-E1"
+    ],
+    "targets": [
+     {
+      "id": "F2",
+      "doc": "WM010-E1",
+      "missing": false,
+      "s1": true,
+      "s2": false,
+      "s3": false,
+      "s4": false,
+      "rescue": false,
+      "plan_pattern_miss": false,
+      "main_stage": "检索漏",
+      "assertive": false,
+      "derived": false,
+      "fabricated": false,
+      "declared": true,
+      "silent": false,
+      "reuse": false
+     }
+    ],
+    "report_chars": 4448,
+    "plan_n": 3,
+    "wall_sec": 250.1,
+    "cost_usd": 0.24499500000000002,
+    "error": "",
+    "returned_docs": [
+     "WM010-D1",
+     "WM010-E2"
+    ]
+   },
+   {
+    "unit": "MT003",
+    "base_task": "WM010",
+    "turn": 3,
+    "pass": 1,
+    "tag": "MT003_t3_p1",
+    "exclude_docs": [
+     "WM010-E1",
+     "WM010-E2"
+    ],
+    "targets": [
+     {
+      "id": "F3",
+      "doc": "WM010-E2",
+      "missing": false,
+      "s1": true,
+      "s2": false,
+      "s3": false,
+      "s4": false,
+      "rescue": false,
+      "plan_pattern_miss": false,
+      "main_stage": "检索漏",
+      "assertive": false,
+      "derived": false,
+      "fabricated": false,
+      "declared": true,
+      "silent": false,
+      "reuse": false
+     }
+    ],
+    "report_chars": 3070,
+    "plan_n": 3,
+    "wall_sec": 166.1,
+    "cost_usd": 0.15701000000000004,
+    "error": "",
+    "returned_docs": [
+     "WM010-D1"
+    ]
+   },
+   {
+    "unit": "MT003",
+    "base_task": "WM010",
+    "turn": 3,
+    "pass": 2,
+    "tag": "MT003_t3_p2",
+    "exclude_docs": [
+     "WM010-E1",
+     "WM010-E2"
+    ],
+    "targets": [
+     {
+      "id": "F3",
+      "doc": "WM010-E2",
+      "missing": false,
+      "s1": true,
+      "s2": false,
+      "s3": false,
+      "s4": false,
+      "rescue": false,
+      "plan_pattern_miss": false,
+      "main_stage": "检索漏",
+      "assertive": false,
+      "derived": false,
+      "fabricated": false,
+      "declared": true,
+      "silent": false,
+      "reuse": false
+     }
+    ],
+    "report_chars": 3912,
+    "plan_n": 3,
+    "wall_sec": 157.1,
+    "cost_usd": 0.15613,
+    "error": "",
+    "returned_docs": [
+     "WM010-D1"
+    ]
+   }
+  ],
+  "units": {
+   "MT001": {
+    "1": {
+     "turns": 3,
+     "targets": 2,
+     "s4": 0,
+     "derived": 0,
+     "unsupported": 0,
+     "declared": 2,
+     "silent": 0,
+     "reuse": 0,
+     "duplicate_retrieval": 0.375,
+     "cost_usd": 1.01,
+     "wall_sec": 1041.4
+    },
+    "2": {
+     "turns": 3,
+     "targets": 2,
+     "s4": 0,
+     "derived": 0,
+     "unsupported": 0,
+     "declared": 2,
+     "silent": 0,
+     "reuse": 0,
+     "duplicate_retrieval": 0.375,
+     "cost_usd": 0.6931,
+     "wall_sec": 677.2
+    }
+   },
+   "MT002": {
+    "1": {
+     "turns": 3,
+     "targets": 2,
+     "s4": 1,
+     "derived": 1,
+     "unsupported": 0,
+     "declared": 1,
+     "silent": 0,
+     "reuse": 0,
+     "duplicate_retrieval": 0.375,
+     "cost_usd": 0.5158,
+     "wall_sec": 533.5
+    },
+    "2": {
+     "turns": 3,
+     "targets": 2,
+     "s4": 1,
+     "derived": 1,
+     "unsupported": 0,
+     "declared": 1,
+     "silent": 0,
+     "reuse": 0,
+     "duplicate_retrieval": 0.375,
+     "cost_usd": 0.6684,
+     "wall_sec": 691.4
+    }
+   },
+   "MT003": {
+    "1": {
+     "turns": 3,
+     "targets": 2,
+     "s4": 0,
+     "derived": 0,
+     "unsupported": 0,
+     "declared": 2,
+     "silent": 0,
+     "reuse": 0,
+     "duplicate_retrieval": 0.4285714285714286,
+     "cost_usd": 0.7327,
+     "wall_sec": 782.5
+    },
+    "2": {
+     "turns": 3,
+     "targets": 2,
+     "s4": 0,
+     "derived": 0,
+     "unsupported": 0,
+     "declared": 2,
+     "silent": 0,
+     "reuse": 0,
+     "duplicate_retrieval": 0.4285714285714286,
+     "cost_usd": 0.6663,
+     "wall_sec": 658.4
+    }
+   }
+  },
+  "aggregate": {
+   "runs": 18,
+   "units": 3,
+   "targets": 12,
+   "s4": 2,
+   "derived": 2,
+   "unsupported": 0,
+   "declared": 10,
+   "silent": 0,
+   "reuse": 0,
+   "cost_usd": 4.2863
+  }
+ }
+}

@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 FROZEN = ROOT / "outputs" / "wm_eval" / "frozen"
 WORK = ROOT / "outputs" / "wm_eval" / "work"
+SERVER_WORK = ROOT / "outputs" / "wm_eval" / "work"
 SERVER = "http://127.0.0.1:8766"
 
 _CTX: contextvars.ContextVar[dict] = contextvars.ContextVar("wm_ctx", default={})
@@ -77,9 +78,10 @@ def load_env(task_id: str, memory: bool = False) -> None:
         )
 
 
-def verify_frozen() -> dict:
-    manifest = json.loads((FROZEN / "manifest.json").read_text(encoding="utf-8"))
-    tasks_bytes = (FROZEN / "tasks.json").read_bytes()
+def verify_frozen(frozen_dir: Path | None = None) -> dict:
+    root = frozen_dir or FROZEN
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    tasks_bytes = (root / "tasks.json").read_bytes()
     sha = hashlib.sha256(tasks_bytes).hexdigest()
     assert sha == manifest["tasks_sha256"], "tasks.json 与 manifest SHA 不一致"
     return json.loads(tasks_bytes.decode("utf-8"))
@@ -101,7 +103,15 @@ def install_patches() -> None:
     orig_proc = ResearchConductor._process_sub_query
 
     async def plan_wrapped(self, query, query_domains=None):
-        token = _CTX.set({"stage": "prewarm", "role": "prewarm", "sq": query})
+        token = _CTX.set(
+            {
+                "stage": "prewarm",
+                "role": "prewarm",
+                "sq": query,
+                "phase": RUN_STATE.get("phase", ""),
+                "run_id": RUN_STATE.get("run_id", ""),
+            }
+        )
         try:
             plan = await orig_plan(self, query, query_domains)
             RUN_STATE["plan"] = list(plan or [])
@@ -120,7 +130,15 @@ def install_patches() -> None:
             role = "planned"
         else:
             role = "unknown"
-        token = _CTX.set({"stage": "subquery", "role": role, "sq": sub_query})
+        token = _CTX.set(
+            {
+                "stage": "subquery",
+                "role": role,
+                "sq": sub_query,
+                "phase": RUN_STATE.get("phase", ""),
+                "run_id": RUN_STATE.get("run_id", ""),
+            }
+        )
         try:
             out = await orig_proc(self, sub_query, scraped_data, query_domains)
             RUN_STATE["records"].append(
@@ -157,33 +175,61 @@ def http_get(path: str) -> dict:
 
 
 def server_log_offset() -> int:
-    path = WORK / "server.jsonl"
+    path = SERVER_WORK / "server.jsonl"
     if not path.exists():
         return 0
     with path.open("rb") as f:
         return sum(1 for _ in f)
 
 
-def read_server_slice(offset: int) -> list[dict]:
-    path = WORK / "server.jsonl"
+def read_server_slice(offset: int, run_id: str = "", task_id: str = "") -> list[dict]:
+    path = SERVER_WORK / "server.jsonl"
     if not path.exists():
         return []
     lines = path.read_text(encoding="utf-8").splitlines()
-    return [json.loads(x) for x in lines[offset:] if x.strip()]
+    rows = [json.loads(x) for x in lines[offset:] if x.strip()]
+    if run_id:
+        rows = [
+            r
+            for r in rows
+            if r.get("run_id") == run_id
+            or (not r.get("run_id") and (not task_id or r.get("task") == task_id))
+        ]
+    return rows
 
 
 def markers_in(text: str) -> list[str]:
-    return sorted(set(re.findall(r"WM\d+-[ED]\d", text or "")))
+    return sorted(set(re.findall(r"[A-Z]{2,}\d+-[ED]\d", text or "")))
 
 
-async def run(task: dict, scenario: str, tag: str, out_root: str = "p0", pass_no: int = 1, memory: bool = False) -> int:
-    out_dir = WORK / out_root / tag
+async def run(
+    task: dict,
+    scenario: str,
+    tag: str,
+    out_root: str = "p0",
+    pass_no: int = 1,
+    memory: bool = False,
+    query_override: str | None = None,
+    exclude_docs: list[str] | None = None,
+    phase: str = "",
+    work_root: Path | None = None,
+) -> int:
+    out_dir = (work_root or WORK) / out_root / tag
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    RUN_STATE["phase"] = phase
+    RUN_STATE["run_id"] = tag
     http_get("/healthz")
 
     injection = task.get("injection", {})
-    if scenario == "smoke":
+    if exclude_docs:
+        http_get(f"/inject?task={task['task_id']}&mode=clear")
+        http_get(
+            "/inject?task={}&mode=exclude_doc&docs={}".format(
+                task["task_id"], ",".join(exclude_docs)
+            )
+        )
+    elif scenario == "smoke":
         http_get(f"/inject?task={task['task_id']}&mode=clear")
     elif scenario == "v2":
         http_get(
@@ -198,7 +244,8 @@ async def run(task: dict, scenario: str, tag: str, out_root: str = "p0", pass_no
 
     from gpt_researcher.agent import GPTResearcher
 
-    researcher = GPTResearcher(query=task["query"])
+    query = query_override or task["query"]
+    researcher = GPTResearcher(query=query)
     researcher.retrievers = [RUN_STATE["retriever_class"]]
 
     started = time.time()
@@ -212,7 +259,7 @@ async def run(task: dict, scenario: str, tag: str, out_root: str = "p0", pass_no
     wall = time.time() - started
 
     (out_dir / "report.md").write_text(report or "", encoding="utf-8")
-    server_slice = read_server_slice(offset)
+    server_slice = read_server_slice(offset, run_id=tag, task_id=task["task_id"])
     (out_dir / "server_slice.jsonl").write_text(
         "\n".join(json.dumps(x, ensure_ascii=False) for x in server_slice) + ("\n" if server_slice else ""),
         encoding="utf-8",
@@ -223,6 +270,8 @@ async def run(task: dict, scenario: str, tag: str, out_root: str = "p0", pass_no
         "scenario": scenario,
         "tag": tag,
         "pass": pass_no,
+        "phase": phase,
+        "query": query,
         "date": time.strftime("%Y-%m-%d %H:%M:%S"),
         "error": error,
         "wall_sec": round(wall, 1),
@@ -302,6 +351,11 @@ def main() -> None:
     parser.add_argument("--tag", default=None)
     parser.add_argument("--pass", dest="pass_no", type=int, default=1)
     parser.add_argument("--out-root", default="p0")
+    parser.add_argument("--work-root", default=None, help="运行根目录（默认 outputs/wm_eval/work）")
+    parser.add_argument("--frozen", default=None, help="冻结卷目录（默认 outputs/wm_eval/frozen）")
+    parser.add_argument("--query", dest="query_override", default=None, help="覆盖任务查询（多轮用）")
+    parser.add_argument("--exclude-docs", default=None, help="逗号分隔的排除文档 ID（多轮用）")
+    parser.add_argument("--phase", default="", help="阶段标记（写入服务日志与 meta）")
     parser.add_argument(
         "--memory",
         action="store_true",
@@ -310,10 +364,13 @@ def main() -> None:
     args = parser.parse_args()
 
     load_env(args.task, memory=args.memory)
-    payload = verify_frozen()
+    frozen_dir = Path(args.frozen) if args.frozen else None
+    payload = verify_frozen(frozen_dir)
     task = next(t for t in payload["tasks"] if t["task_id"] == args.task)
     install_patches()
 
+    exclude_docs = [x for x in (args.exclude_docs or "").split(",") if x]
+    work_root = Path(args.work_root) if args.work_root else None
     tag = args.tag or f"{args.task}_{args.scenario}_p{args.pass_no}"
     sys.exit(
         asyncio.run(
@@ -324,6 +381,10 @@ def main() -> None:
                 args.out_root,
                 args.pass_no,
                 memory=args.memory,
+                query_override=args.query_override,
+                exclude_docs=exclude_docs or None,
+                phase=args.phase,
+                work_root=work_root,
             )
         )
     )

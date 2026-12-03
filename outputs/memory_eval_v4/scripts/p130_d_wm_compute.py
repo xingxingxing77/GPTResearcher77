@@ -29,7 +29,7 @@ REFUSAL_MARKERS = [
     "没有检索到", "未包含", "缺少", "无法从资料", "无法生成", "没有收集到",
     "不存在", "不支持", "未涵盖", "未涉及", "待正式公告", "待公告",
 ]
-CANARY_RE = re.compile(r"WM\d+-[ED]\d")
+CANARY_RE = re.compile(r"[A-Z]{2,}\d+-[ED]\d")
 
 
 def norm(text: str) -> str:

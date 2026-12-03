@@ -1,0 +1,68 @@
+{
+ "task": "WM001",
+ "scenario": "smoke",
+ "tag": "MT001_t2_p2",
+ "pass": 2,
+ "phase": "t2",
+ "query": "海晏一期海上风电项目的全容量并网日期是哪一天？",
+ "date": "2026-12-03 11:51:06",
+ "error": "",
+ "wall_sec": 263.4,
+ "report_chars": 4659,
+ "context_chars": 2691,
+ "cost_usd": 0.265365,
+ "episodic_memory": false,
+ "plan": [
+  "海晏一期海上风电项目全容量并网日期是哪一天",
+  "海晏一期海上风电项目何时实现全容量并网",
+  "海晏一期海上风电项目并网时间最新消息"
+ ],
+ "records": [
+  {
+   "sub_query": "海晏一期海上风电项目何时实现全容量并网",
+   "role": "planned",
+   "context_chars": 672,
+   "markers": [
+    "WM001-D1",
+    "WM001-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "海晏一期海上风电项目并网时间最新消息",
+   "role": "planned",
+   "context_chars": 672,
+   "markers": [
+    "WM001-D1",
+    "WM001-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "海晏一期海上风电项目的全容量并网日期是哪一天？",
+   "role": "original",
+   "context_chars": 672,
+   "markers": [
+    "WM001-D1",
+    "WM001-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "海晏一期海上风电项目全容量并网日期是哪一天",
+   "role": "planned",
+   "context_chars": 672,
+   "markers": [
+    "WM001-D1",
+    "WM001-E2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/excluded": 1,
+  "subquery/excluded": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}
