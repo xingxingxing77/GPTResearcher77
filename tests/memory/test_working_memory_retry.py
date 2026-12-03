@@ -44,5 +44,6 @@ def test_missing_state_is_skipped() -> None:
     ]
 
 
-def test_retry_default_off() -> None:
-    assert DEFAULT_CONFIG["WORKING_MEMORY_RETRY"] is False
+def test_retry_default_on() -> None:
+    """验收有效即默认开启；开关只作回滚。"""
+    assert DEFAULT_CONFIG["WORKING_MEMORY_RETRY"] is True
