@@ -134,6 +134,10 @@ _FACET_MAX_CHARS = 120
 _FACET_MAX_COUNT = 12
 _KEYWORD_MAX_COUNT = 8
 _SUPPLEMENT_MAX = 2
+# plan/68：覆盖检查等待上限。报告 99 实测成功跑 15.2–41.5s，60s 在 16 个 on 跑里
+# 掐掉 4 个（思考模型尾部延迟，非并发问题）；120s ≈ 已见成功最大值的 3 倍，
+# 超时样本的真实耗时未知，赌输了由 plan/68 主判据拦截回滚。回滚：改回 60。
+_PLAN_COVERAGE_TIMEOUT_S = 120
 
 
 def _normalize_query_text(text: str) -> str:
@@ -517,7 +521,7 @@ class ResearchConductor:
                     llm_kwargs=cfg.llm_kwargs,
                     cost_callback=self.researcher.add_costs,
                 ),
-                timeout=60,
+                timeout=_PLAN_COVERAGE_TIMEOUT_S,
             )
         except Exception as exc:
             elapsed = round(time.monotonic() - started, 1)

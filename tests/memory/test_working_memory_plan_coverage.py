@@ -6,11 +6,14 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
+import logging
 
 from gpt_researcher.config.variables.default import DEFAULT_CONFIG
 from gpt_researcher.context.model import FacetStatus, SubQueryStatus
 from gpt_researcher.context.research_context import ResearchContext
+from gpt_researcher.stages import researcher as researcher_mod
 from gpt_researcher.stages.researcher import (
     _backfill_supplements,
     _fallback_facets,
@@ -281,3 +284,71 @@ def test_fallback_facets_split_questions() -> None:
 
 def test_plan_coverage_default_on() -> None:
     assert DEFAULT_CONFIG["WORKING_MEMORY_PLAN_COVERAGE"] is True
+
+
+# ---------------------------------------------------------------- plan/68 超时形状无关
+
+_SHAPE_FIXTURES = {
+    "无年份": "这家营养补充剂厂商的核心原料来源是什么？质检流程如何？",
+    "无指标": "公司创始人的从业背景是什么？研发团队的规模有多大？",
+    "开放式": "综合来看，这个开源项目的长期价值体现在哪些方面？",
+    "多实体对比": "方案 A 和方案 B 在部署成本、维护难度上有什么差异？",
+}
+
+
+class _FakeCfg:
+    fast_llm_model = "fake-model"
+    fast_llm_provider = "fake"
+    llm_kwargs = {}
+
+
+class _FakeResearcher:
+    cfg = _FakeCfg()
+
+    def add_costs(self, *args, **kwargs) -> None:
+        return None
+
+
+class _FakeConductor:
+    """只带 _check_plan_coverage 用到的两个属性，绕开 __init__ 的日志副作用。"""
+
+    researcher = _FakeResearcher()
+    logger = logging.getLogger("test-plan68")
+
+
+def test_plan68_timeout_is_shape_independent(monkeypatch) -> None:
+    """四组异形查询（无年份/无指标/开放式/多实体）：
+
+    wait_for 收到的超时值都是同一常量（与查询内容零关联）；模拟超时后
+    四组都走同一兜底三态账，补充查询只由方面原文生成（AGENTS §0.5.7）。
+    """
+    captured: dict = {}
+
+    async def _capture_wait_for(coro, timeout=None):
+        captured["timeout"] = timeout
+        coro.close()
+        raise asyncio.TimeoutError()
+
+    async def _fake_llm(**kwargs):
+        return "{}"
+
+    monkeypatch.setattr(asyncio, "wait_for", _capture_wait_for)
+    monkeypatch.setattr(
+        researcher_mod, "create_chat_completion", _fake_llm
+    )
+
+    for shape, query in _SHAPE_FIXTURES.items():
+        captured.clear()
+        facets, supplements, meta = asyncio.run(
+            researcher_mod.ResearchConductor._check_plan_coverage(
+                _FakeConductor(), query, ["已有子查询"]
+            )
+        )
+        assert captured["timeout"] == researcher_mod._PLAN_COVERAGE_TIMEOUT_S
+        assert researcher_mod._PLAN_COVERAGE_TIMEOUT_S == 120
+        assert meta["source"] == "fallback", shape
+        assert meta["measured"] is False, shape
+        assert meta["error"] == "TimeoutError", shape
+        assert facets, shape
+        facet_texts = {f.text for f in facets}
+        assert set(supplements) <= facet_texts, shape
