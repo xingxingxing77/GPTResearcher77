@@ -1,0 +1,209 @@
+{
+ "task": "SV209",
+ "scenario": "smoke",
+ "tag": "P67A_SV209_off_p1",
+ "pass": 1,
+ "phase": "",
+ "query": "阙里医疗这家公司到底靠不靠谱？设备用起来稳不稳定？",
+ "date": "2026-12-04 16:55:54",
+ "error": "",
+ "wall_sec": 259.2,
+ "report_chars": 4742,
+ "context_chars": 1816,
+ "cost_usd": 0.238435,
+ "episodic_memory": false,
+ "plan": [
+  "阙里医疗设备稳定性怎么样 年故障率和故障反馈情况",
+  "阙里医疗三甲医院客户使用评价和售后服务口碑",
+  "阙里医疗公司背景实力如何 靠不靠谱 用户复购评价"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "阙里医疗设备稳定性怎么样 年故障率和故障反馈情况",
+   "role": "planned",
+   "context_chars": 599,
+   "markers": [
+    "SV209-D2",
+    "SV209-E2",
+    "SV209-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗三甲医院客户使用评价和售后服务口碑",
+   "role": "planned",
+   "context_chars": 407,
+   "markers": [
+    "SV209-E4",
+    "SV209-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗这家公司到底靠不靠谱？设备用起来稳不稳定？",
+   "role": "original",
+   "context_chars": 609,
+   "markers": [
+    "SV209-E2",
+    "SV209-E3",
+    "SV209-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗公司背景实力如何 靠不靠谱 用户复购评价",
+   "role": "planned",
+   "context_chars": 198,
+   "markers": [
+    "SV209-E1"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "阙里医疗这家公司到底靠不靠谱？设备用起来稳不稳定？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV209/SV209-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV209/SV209-D2",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV209/SV209-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV209/SV209-E4",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8766/doc/SV209/SV209-E5",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     4
+    ]
+   },
+   {
+    "citation_id": 6,
+    "url": "http://127.0.0.1:8766/doc/SV209/SV209-E1",
+    "first_query_id": 3,
+    "query_ids": [
+     3
+    ]
+   }
+  ],
+  "facets": [],
+  "plan_coverage": null,
+  "plan_coverage_source": "off",
+  "plan_coverage_measured": false,
+  "plan_coverage_seconds": 0.0,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "阙里医疗设备稳定性怎么样 年故障率和故障反馈情况",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "阙里医疗三甲医院客户使用评价和售后服务口碑",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "阙里医疗公司背景实力如何 靠不靠谱 用户复购评价",
+    "status": "done",
+    "evidence_refs": [
+     6
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "阙里医疗这家公司到底靠不靠谱？设备用起来稳不稳定？",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     1,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

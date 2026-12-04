@@ -210,3 +210,14 @@ status: active
 - **判定：部分达标 → 按预注册记"不采纳"，未打 tag**；报告 97 §6 列 A（接受现状）/B（允许方面原文拼接）/C（提 cap）/D（env 回滚）四选项待用户裁决。
 - 已知残留：变体串有"、"标点残留（P1.5 瑕疵）；补充查询→变体路径未实测触发（本轮补充首搜全中）；三泳道并行时覆盖调用仍会 60s 超时（并发预算另议）。
 - 服务：Ollama 11434 本轮拉起（kcoklslczf）；资料袋 8766 运行中（hwmsgzdeyf，含 4 个冻结卷）；云端 Qdrant 未动。
+
+## 23. 2026-12-04 plan/67 Phase 1 pilot 诊断（形状卷 v2 + 领域题组 v1，报告 98）
+
+- 范围：1A 24 跑（6 形状×1 题×2 遍×2 状态）+ 1B 8 跑（4 领域×1 题×2 状态），32 跑/176 事实，$8.1354；`working-memory only`、长期记忆卡关闭；产品代码零改动。卷 SHA：shape `a4120fc3…`、domain `a523fff5…`、holdout `8a64d303…`（未跑）。
+- 1A：off/on S4 **40 vs 39**、S2 42 vs 43；按 §5.1 方向定义 4/6 形状正向（multi 6=6、normal 6→7、open 0=0、vague 11→12），no_financial 10→8、no_year 7→6 不正向；open_ended S2 仅 2/10、S4=0，是检索瓶颈。
+- 1B：off/on S4 **12 vs 11**；agriculture/finance/nutrition 两状态完全相同，technology 3→2；finance_control S2 2/6 主因检索/资料。
+- 漏斗合计：S1 63/176、S2 110/176、S3 110/176、S4 102/176；S2→S3 零丢失；机制静默 8（open_ended 4、no_year 2、technology DM107 F3 跨状态 2）；诚实未命中 0；错上下文 1、编造 1（SV201 on p1 F1）。
+- 工程噪声：覆盖检查 60s 超时 1A on 4/12、1B on 3/4（并行 4 泳道），on 臂只有 1A 8/12、1B 1/4 真正跑 LLM 检查；fallback 补 8+2 个方面、10/10 找回（task_state 字段）。配对差是混合路径，不能代表覆盖检查完整效果。
+- 声明精确率：1A 宏观 0.635/微观 3/17、1B 2/2；事实级代理噪声，不能当产品结论。
+- 判定：Phase 1 不判产品通过；按 §7.1 **不扩全量**。下一步先修工装（覆盖检查降并发或超时 120s、open_ended 检索/S2、p134 补 20 条人工 fixtures + parametric_leak + 方面级声明匹配），再二选一：A 重跑 pilot（约 $8–9）或 B 直接写 Phase 2 预注册。Phase 2 未启动、需用户批准。
+- 产物：报告 `量化评测/98-plan67-Phase1诊断-2026-12-04.md`；数据 `outputs/wm_eval_shapes_v2/work/{p67a,computed_p67a}`、`outputs/wm_eval_domains/work/{p67b,computed_p67b}`；判分器 `p134_a_compute_plan67.py`。

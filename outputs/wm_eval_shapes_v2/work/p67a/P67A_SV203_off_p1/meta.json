@@ -1,0 +1,219 @@
+{
+ "task": "SV203",
+ "scenario": "smoke",
+ "tag": "P67A_SV203_off_p1",
+ "pass": 1,
+ "phase": "",
+ "query": "霁云智能的增长主要靠什么？渠道和交付能力怎么样？",
+ "date": "2026-12-04 17:01:07",
+ "error": "",
+ "wall_sec": 307.3,
+ "report_chars": 7391,
+ "context_chars": 2055,
+ "cost_usd": 0.288775,
+ "episodic_memory": false,
+ "plan": [
+  "霁云智能增长来源 政企客户续约与增购情况",
+  "霁云智能直销渠道结构 售前顾问专业能力要求",
+  "霁云智能交付团队规模 实施人力扩张约束与认证体系"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "霁云智能直销渠道结构 售前顾问专业能力要求",
+   "role": "planned",
+   "context_chars": 614,
+   "markers": [
+    "SV203-D3",
+    "SV203-E2",
+    "SV203-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "霁云智能增长来源 政企客户续约与增购情况",
+   "role": "planned",
+   "context_chars": 412,
+   "markers": [
+    "SV203-E1",
+    "SV203-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "霁云智能的增长主要靠什么？渠道和交付能力怎么样？",
+   "role": "original",
+   "context_chars": 623,
+   "markers": [
+    "SV203-E1",
+    "SV203-E2",
+    "SV203-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "霁云智能交付团队规模 实施人力扩张约束与认证体系",
+   "role": "planned",
+   "context_chars": 403,
+   "markers": [
+    "SV203-D2",
+    "SV203-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "霁云智能的增长主要靠什么？渠道和交付能力怎么样？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV203/SV203-E2",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV203/SV203-D3",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV203/SV203-E4",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     4
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV203/SV203-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8766/doc/SV203/SV203-E5",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 6,
+    "url": "http://127.0.0.1:8766/doc/SV203/SV203-D2",
+    "first_query_id": 3,
+    "query_ids": [
+     3
+    ]
+   },
+   {
+    "citation_id": 7,
+    "url": "http://127.0.0.1:8766/doc/SV203/SV203-E3",
+    "first_query_id": 3,
+    "query_ids": [
+     3
+    ]
+   }
+  ],
+  "facets": [],
+  "plan_coverage": null,
+  "plan_coverage_source": "off",
+  "plan_coverage_measured": false,
+  "plan_coverage_seconds": 0.0,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "霁云智能增长来源 政企客户续约与增购情况",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "霁云智能直销渠道结构 售前顾问专业能力要求",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "霁云智能交付团队规模 实施人力扩张约束与认证体系",
+    "status": "done",
+    "evidence_refs": [
+     6,
+     7
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "霁云智能的增长主要靠什么？渠道和交付能力怎么样？",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     4,
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

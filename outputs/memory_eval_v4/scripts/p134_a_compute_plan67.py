@@ -99,8 +99,22 @@ def context_s4(report: str, task: dict, fact: dict, entities: dict[str, set[str]
     return False, "上下文不符"
 
 
+def declaration_section(report: str) -> str:
+    m = re.search(r"##\s*未覆盖/未完成方面\s*\n(.*)$", report or "", re.S)
+    return m.group(1) if m else ""
+
+
 def declared_fact(report: str, fact: dict) -> bool:
-    return base.declared(report, fact)
+    """缺口声明：优先只在报告声明小节里找；没有小节才退回全句拒绝词。"""
+    section = declaration_section(report)
+    sents = base.sentences(section) if section else base.sentences(report)
+    for sent in sents:
+        if base.alias_hit(norm(sent), fact.get("aliases", [])):
+            continue
+        if any(m in sent for m in base.REFUSAL_MARKERS) or section:
+            if any(base.pattern_match(sent, p) for p in fact.get("patterns", [])):
+                return True
+    return False
 
 
 def bounded_answer(task: dict, report: str, facts: list[dict]) -> dict | None:

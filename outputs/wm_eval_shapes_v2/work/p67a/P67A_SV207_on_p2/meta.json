@@ -1,0 +1,245 @@
+{
+ "task": "SV207",
+ "scenario": "smoke",
+ "tag": "P67A_SV207_on_p2",
+ "pass": 2,
+ "phase": "",
+ "query": "在工业连接器这个品类上，栖梧电子和槐序电子的良品率分别是多少？",
+ "date": "2026-12-04 17:13:41",
+ "error": "",
+ "wall_sec": 185.0,
+ "report_chars": 3915,
+ "context_chars": 2025,
+ "cost_usd": 0.176025,
+ "episodic_memory": false,
+ "plan": [
+  "栖梧电子工业连接器的出厂良品率是多少",
+  "槐序电子工业连接器良品率及质量检测改进情况",
+  "工业连接器制造商栖梧电子与槐序电子良品率对比"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "栖梧电子工业连接器的出厂良品率是多少",
+   "role": "planned",
+   "context_chars": 608,
+   "markers": [
+    "SV207-D1",
+    "SV207-E1",
+    "SV207-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "槐序电子工业连接器良品率及质量检测改进情况",
+   "role": "planned",
+   "context_chars": 608,
+   "markers": [
+    "SV207-D1",
+    "SV207-E1",
+    "SV207-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "工业连接器制造商栖梧电子与槐序电子良品率对比",
+   "role": "planned",
+   "context_chars": 608,
+   "markers": [
+    "SV207-D1",
+    "SV207-E1",
+    "SV207-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "在工业连接器这个品类上，栖梧电子和槐序电子的良品率分别是多少？",
+   "role": "original",
+   "context_chars": 198,
+   "markers": [
+    "SV207-E4"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "在工业连接器这个品类上，栖梧电子和槐序电子的良品率分别是多少？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV207/SV207-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV207/SV207-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV207/SV207-D1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV207/SV207-E4",
+    "first_query_id": 4,
+    "query_ids": [
+     4
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "栖梧电子在工业连接器品类上的良品率是多少？",
+    "keywords": [
+     "栖梧电子",
+     "工业连接器",
+     "良品率"
+    ],
+    "covered_by": [
+     1,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   },
+   {
+    "facet_id": 2,
+    "text": "槐序电子在工业连接器品类上的良品率是多少？",
+    "keywords": [
+     "槐序电子",
+     "工业连接器",
+     "良品率"
+    ],
+    "covered_by": [
+     2,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 14.2,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "栖梧电子工业连接器的出厂良品率是多少",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "槐序电子工业连接器良品率及质量检测改进情况",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     1,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "工业连接器制造商栖梧电子与槐序电子良品率对比",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "在工业连接器这个品类上，栖梧电子和槐序电子的良品率分别是多少？",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "task": "SV205",
+ "scenario": "smoke",
+ "tag": "P67A_SV205_off_p2",
+ "pass": 2,
+ "phase": "",
+ "query": "穹顶牧业这个行业现在还有投资价值吗？未来几年大概会往哪个方向演变？",
+ "date": "2026-12-04 17:16:02",
+ "error": "",
+ "wall_sec": 328.8,
+ "report_chars": 6009,
+ "context_chars": 2447,
+ "cost_usd": 0.30809,
+ "episodic_memory": false,
+ "plan": [
+  "穹顶牧业行业现在还有投资价值吗 资本市场关注度与市场前景分析",
+  "穹顶牧业设施养殖行业未来几年发展趋势与演变方向预测",
+  "穹顶养殖设备行业标准化程度 产业扶持目录与供需对接会最新进展"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "穹顶牧业行业现在还有投资价值吗 资本市场关注度与市场前景分析",
+   "role": "planned",
+   "context_chars": 611,
+   "markers": [
+    "SV205-D1",
+    "SV205-D3",
+    "SV205-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "穹顶牧业设施养殖行业未来几年发展趋势与演变方向预测",
+   "role": "planned",
+   "context_chars": 611,
+   "markers": [
+    "SV205-D1",
+    "SV205-D3",
+    "SV205-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "穹顶养殖设备行业标准化程度 产业扶持目录与供需对接会最新进展",
+   "role": "planned",
+   "context_chars": 611,
+   "markers": [
+    "SV205-D1",
+    "SV205-D3",
+    "SV205-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "穹顶牧业这个行业现在还有投资价值吗？未来几年大概会往哪个方向演变？",
+   "role": "original",
+   "context_chars": 611,
+   "markers": [
+    "SV205-D1",
+    "SV205-D3",
+    "SV205-E1"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "穹顶牧业这个行业现在还有投资价值吗？未来几年大概会往哪个方向演变？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV205/SV205-D3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV205/SV205-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV205/SV205-D1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "facets": [],
+  "plan_coverage": null,
+  "plan_coverage_source": "off",
+  "plan_coverage_measured": false,
+  "plan_coverage_seconds": 0.0,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "穹顶牧业行业现在还有投资价值吗 资本市场关注度与市场前景分析",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "穹顶牧业设施养殖行业未来几年发展趋势与演变方向预测",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "穹顶养殖设备行业标准化程度 产业扶持目录与供需对接会最新进展",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "穹顶牧业这个行业现在还有投资价值吗？未来几年大概会往哪个方向演变？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

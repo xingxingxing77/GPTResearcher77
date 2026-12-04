@@ -1,0 +1,251 @@
+{
+ "task": "DM105",
+ "scenario": "smoke",
+ "tag": "P67B_DM105_on",
+ "pass": 1,
+ "phase": "",
+ "query": "黍屿 3 号在 2024 年区域试验中的平均亩产是多少公斤？",
+ "date": "2026-12-04 17:38:51",
+ "error": "",
+ "wall_sec": 208.7,
+ "report_chars": 4136,
+ "context_chars": 2634,
+ "cost_usd": 0.16043500000000002,
+ "episodic_memory": false,
+ "plan": [
+  "黍屿 3 号 2024 年黄陇区域试验平均亩产多少公斤",
+  "黍屿 3 号区域试验产量结果及较对照品种增产幅度",
+  "黍屿 3 号 2024 年区域试验 12 个试点测产汇总数据"
+ ],
+ "supplements": [
+  "黍屿 3 号在 2024 年区域试验中的平均亩产是多少公斤"
+ ],
+ "records": [
+  {
+   "sub_query": "黍屿 3 号 2024 年黄陇区域试验平均亩产多少公斤",
+   "role": "planned",
+   "context_chars": 605,
+   "markers": [
+    "DM105-D1",
+    "DM105-D2",
+    "DM105-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "黍屿 3 号区域试验产量结果及较对照品种增产幅度",
+   "role": "planned",
+   "context_chars": 605,
+   "markers": [
+    "DM105-D1",
+    "DM105-D2",
+    "DM105-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "黍屿 3 号 2024 年区域试验 12 个试点测产汇总数据",
+   "role": "planned",
+   "context_chars": 210,
+   "markers": [
+    "DM105-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "黍屿 3 号在 2024 年区域试验中的平均亩产是多少公斤",
+   "role": "unknown",
+   "context_chars": 605,
+   "markers": [
+    "DM105-D1",
+    "DM105-D2",
+    "DM105-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "黍屿 3 号在 2024 年区域试验中的平均亩产是多少公斤？",
+   "role": "original",
+   "context_chars": 605,
+   "markers": [
+    "DM105-D1",
+    "DM105-D2",
+    "DM105-E1"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 6,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 5
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "黍屿 3 号在 2024 年区域试验中的平均亩产是多少公斤？",
+  "role": null,
+  "sub_queries": 5,
+  "status_counts": {
+   "done": 5
+  },
+  "evidence_refs_filled": 5,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/DM105/DM105-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     4,
+     5
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/DM105/DM105-D1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     4,
+     5
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/DM105/DM105-D2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     4,
+     5
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/DM105/DM105-E4",
+    "first_query_id": 3,
+    "query_ids": [
+     3
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "黍屿 3 号在 2024 年区域试验中的平均亩产是多少公斤",
+    "keywords": [],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "黍屿 3 号在 2024 年区域试验中的平均亩产是多少公斤"
+    ],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   }
+  ],
+  "plan_coverage": null,
+  "plan_coverage_source": "fallback",
+  "plan_coverage_measured": false,
+  "plan_coverage_seconds": 60.0,
+  "plan_coverage_error": "TimeoutError",
+  "backfill_count": 1,
+  "backfill_reasons": [
+   "check_failed",
+   "backfilled"
+  ],
+  "supplement_count": 1,
+  "supplemented_facets": 1,
+  "supplement_recovered_facets": 1,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "黍屿 3 号 2024 年黄陇区域试验平均亩产多少公斤",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "黍屿 3 号区域试验产量结果及较对照品种增产幅度",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "黍屿 3 号 2024 年区域试验 12 个试点测产汇总数据",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "黍屿 3 号在 2024 年区域试验中的平均亩产是多少公斤",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     3,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "黍屿 3 号在 2024 年区域试验中的平均亩产是多少公斤？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     3,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}
