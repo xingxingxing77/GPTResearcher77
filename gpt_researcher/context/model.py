@@ -98,6 +98,8 @@ class SubQueryStatus:
     # done 且无证据时的原因标记：retrieval_error / no_evidence / unknown /
     # processing_error（P1 补查只允许 retrieval_error 触发）。
     zero_reason: str = ""
+    # plan/65 r2：P1.5 变体检索时实际用过的查询（审计是否删坏内容词）
+    variant_queries: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -117,13 +119,24 @@ class EvidenceRef:
 
 @dataclass
 class FacetStatus:
-    """plan/65：原查询的一个必需方面及其计划覆盖情况。"""
+    """plan/65：原查询的一个必需方面及其计划覆盖情况。
+
+    status 是计划层状态（uncovered / covered / supplemented）；
+    evidence_status 是检索后的证据层状态（unknown / covered / missing），
+    两者分开记账，避免"计划覆盖"冒充"已有证据"（plan/65 r2 §3.1）。
+    """
 
     facet_id: int
     text: str
     keywords: list[str] = field(default_factory=list)
     covered_by: list[int] = field(default_factory=list)
     status: str = "uncovered"  # uncovered / covered / supplemented
+    supplement_queries: list[str] = field(default_factory=list)
+    evidence_refs: list[int] = field(default_factory=list)
+    evidence_status: str = "unknown"  # unknown / covered / missing
+    variant_attempted: bool = False
+    reason: str = ""  # llm_empty / check_failed / parse_failed / linked_original /
+    #                  truncated / cap / no_candidate / facets_cap / keywords_cap
 
 
 @dataclass
@@ -142,6 +155,19 @@ class TaskState:
     open_questions: list[str] = field(default_factory=list)
     evidence: list[EvidenceRef] = field(default_factory=list)
     facets: list[FacetStatus] = field(default_factory=list)
+    # plan/65 r2：覆盖检查账本（三态：llm / fallback / off；未测量不得报 0%）
+    plan_coverage_source: str = "off"  # llm / fallback / off
+    plan_coverage_measured: bool = False
+    plan_coverage_seconds: float = 0.0
+    plan_coverage_error: str = ""
+    backfill_count: int = 0
+    backfill_reasons: list[str] = field(default_factory=list)
+    supplement_count: int = 0
+    supplemented_facets: int = 0
+    supplement_recovered_facets: int = 0
+    supplement_variant_attempted: int = 0
+    supplement_empty: int = 0
+    dropped_facets: int = 0
 
 
 @dataclass

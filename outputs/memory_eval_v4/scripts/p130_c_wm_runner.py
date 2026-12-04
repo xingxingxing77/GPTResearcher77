@@ -355,6 +355,7 @@ def _task_state_dict(researcher) -> dict | None:
             "fail_reason": getattr(entry, "fail_reason", ""),
             "retrieval_errors": list(getattr(entry, "retrieval_errors", [])),
             "zero_reason": getattr(entry, "zero_reason", ""),
+            "variant_queries": list(getattr(entry, "variant_queries", [])),
         }
         for entry in state.sub_queries
     ]
@@ -377,6 +378,11 @@ def _task_state_dict(researcher) -> dict | None:
             "keywords": list(facet.keywords),
             "covered_by": list(facet.covered_by),
             "status": facet.status,
+            "supplement_queries": list(getattr(facet, "supplement_queries", [])),
+            "evidence_refs": list(getattr(facet, "evidence_refs", [])),
+            "evidence_status": getattr(facet, "evidence_status", "unknown"),
+            "variant_attempted": getattr(facet, "variant_attempted", False),
+            "reason": getattr(facet, "reason", ""),
         }
         for facet in getattr(state, "facets", [])
     ]
@@ -384,6 +390,7 @@ def _task_state_dict(researcher) -> dict | None:
         gaps = researcher.research_context.gap_query_ids()
     except Exception:
         gaps = []
+    supplemented = getattr(state, "supplemented_facets", 0)
     return {
         "core_query": state.core_query,
         "role": state.role,
@@ -392,8 +399,24 @@ def _task_state_dict(researcher) -> dict | None:
         "evidence_refs_filled": sum(1 for entry in items if entry["evidence_refs"]),
         "evidence": evidence,
         "facets": facets,
-        "plan_coverage": (
-            sum(1 for f in facets if f["covered_by"]) / len(facets) if facets else 0.0
+        # plan/65 r2：直接用账本属性；未测量为 None，不再冒充 0%
+        "plan_coverage": researcher.research_context.plan_coverage,
+        "plan_coverage_source": getattr(state, "plan_coverage_source", "off"),
+        "plan_coverage_measured": getattr(state, "plan_coverage_measured", False),
+        "plan_coverage_seconds": getattr(state, "plan_coverage_seconds", 0.0),
+        "plan_coverage_error": getattr(state, "plan_coverage_error", ""),
+        "backfill_count": getattr(state, "backfill_count", 0),
+        "backfill_reasons": list(getattr(state, "backfill_reasons", [])),
+        "supplement_count": getattr(state, "supplement_count", 0),
+        "supplemented_facets": supplemented,
+        "supplement_recovered_facets": getattr(state, "supplement_recovered_facets", 0),
+        "supplement_variant_attempted": getattr(state, "supplement_variant_attempted", 0),
+        "supplement_empty": getattr(state, "supplement_empty", 0),
+        "dropped_facets": getattr(state, "dropped_facets", 0),
+        "recovery_rate": (
+            round(getattr(state, "supplement_recovered_facets", 0) / supplemented, 3)
+            if supplemented
+            else None
         ),
         "gaps": gaps,
         "learnings": len(state.learnings),

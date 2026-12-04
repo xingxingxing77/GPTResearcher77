@@ -57,8 +57,9 @@ def _plan_retry_sub_queries(
 
 
 _TIME_RE = re.compile(r"(?:19|20)\d{2}\s*年?")
+# plan/65 r2：移除单字连接词（的/和/及/与），防止"以及→以、参与→参"式误删
 _QUESTION_RE = re.compile(
-    r"分别|是多少|是什么|有哪些|哪里|哪个|多少|如何|是否|的|和|及|与|，|。|？|\?"
+    r"分别|是多少|是什么|有哪些|哪里|哪个|多少|如何|是否|，|。|？|\?"
 )
 
 
@@ -116,18 +117,44 @@ def _plan_variant_retries(
 
 
 _PLAN_COVERAGE_PROMPT = """你是研究计划的覆盖检查器。给定原始任务和已生成的子查询，请：
-1. 把原始任务拆成最小必需方面（实体 × 年份 × 指标/地址等），每个方面写成一句可回答的问题；
+1. 把原始任务拆成最小必需方面，每个方面写成一句可回答的问题；方面可以是实体、时间、数值、地点、风险、趋势、对比维度、约束等任务实际包含的结构，不要强行套某类模板；每个方面必须自包含：读者不看原任务也能知道在问谁/什么；
 2. 判断每条子查询覆盖了哪些方面；
 3. 对没有被子查询覆盖的方面，给出最多 2 条补充子查询；不要重复已有子查询；
-   每个未覆盖方面都必须落到某条补充子查询上，优先把同一实体+年份的多个方面合并成一条，不要留空。
+   每个未覆盖方面都必须落到某条补充子查询上，不要留空。
 
 只输出 JSON，不要解释：
 {
-  "facets": [{"text": "2021 年营业收入是多少", "keywords": ["2021", "营业收入"]}],
+  "facets": [{"text": "<方面问题原文>", "keywords": ["<关键词>"]}],
   "coverage": [{"facet_index": 0, "covered_by": [1, 2]}],
   "supplements": [{"facet_indexes": [2], "query": "..."}]
 }
 facet_index 从 0 开始；covered_by 是子查询编号（从 1 开始）。"""
+
+_FACET_MAX_CHARS = 120
+_FACET_MAX_COUNT = 12
+_KEYWORD_MAX_COUNT = 8
+_SUPPLEMENT_MAX = 2
+
+
+def _normalize_query_text(text: str) -> str:
+    """查询归一化：去空白与常见标点，用于"方面原文是否已是现有查询"的判等。"""
+    return re.sub(r"[\s，。、；;：:？?！!（）()《》\"'“”‘’\-—_.·]+", "", text or "")
+
+
+def _sanitize_facet_text(text: str) -> tuple[str, str]:
+    """源头把关：方面过长先按问句取首段，仍超长截到上限；返回 (文本, 原因)。"""
+    text = (text or "").strip()
+    if len(text) <= _FACET_MAX_CHARS:
+        return text, ""
+    first = re.split(r"[？?；;]", text)[0].strip()
+    if first and len(first) <= _FACET_MAX_CHARS:
+        return first, "truncated"
+    return text[:_FACET_MAX_CHARS], "truncated"
+
+
+def _is_usable_facet_text(text: str) -> bool:
+    """方面原文能否当查询：非空且不只剩标点（不做任何词表/指代预判）。"""
+    return bool(_normalize_query_text(text))
 
 
 def _text_bigrams(text: str) -> set[str]:
@@ -149,92 +176,77 @@ def _is_duplicate_query(candidate: str, existing: list[str], threshold: float = 
     return False
 
 
-def _is_covered_query(
-    candidate: str, existing: list[str], threshold: float = 0.8
-) -> bool:
-    """候选查询的 bigram 是否大部分已被某条已有查询包含（用于兜底补充去重）。"""
-    cand = _text_bigrams(candidate)
-    if not cand:
-        return True
-    cand_years = set(re.findall(r"(?:19|20)\d{2}", candidate))
-    for other in existing:
-        other_years = set(re.findall(r"(?:19|20)\d{2}", other))
-        if cand_years and other_years and not (cand_years & other_years):
-            # 年份不同就是不同方面，不能算已被覆盖。
-            continue
-        other_grams = _text_bigrams(other)
-        if not other_grams:
-            continue
-        if len(cand & other_grams) / len(cand) >= threshold:
-            return True
-    return False
-
-
 def _fallback_facets(query: str) -> list[FacetStatus]:
-    """LLM 覆盖检查失败时的规则降级：按问句切分，不生成补充。"""
+    """LLM 覆盖检查失败时的规则降级：按问句切分方面（补充由兜底层统一生成）。"""
     parts = [p.strip() for p in re.split(r"[？?；;]", query or "") if p.strip()]
     if not parts:
         parts = [(query or "").strip()]
-    return [
-        FacetStatus(facet_id=i + 1, text=text, keywords=[])
-        for i, text in enumerate(parts)
-        if text
-    ]
-
-
-def _facet_year(facet: FacetStatus) -> str:
-    for value in list(facet.keywords) + [facet.text]:
-        match = re.search(r"(?:19|20)\d{2}", value or "")
-        if match:
-            return match.group(0)
-    return ""
+    facets: list[FacetStatus] = []
+    for text in parts:
+        if len(facets) >= _FACET_MAX_COUNT:
+            break
+        clean, reason = _sanitize_facet_text(text)
+        if not clean:
+            continue
+        facets.append(FacetStatus(facet_id=len(facets) + 1, text=clean, reason=reason))
+    return facets
 
 
 def _backfill_supplements(
     facets: list[FacetStatus],
     planned_sub_queries: list[str],
     supplements: list[str],
-) -> None:
-    """LLM 没给补充但仍有未覆盖 facet 时，按“实体+年份”合并生成确定性补充（≤2 条）。"""
-    pending = [
-        f for f in facets if not f.covered_by and f.status != "supplemented"
-    ]
-    groups: dict[str, list[FacetStatus]] = {}
-    for facet in pending:
-        year = _facet_year(facet)
-        groups.setdefault(year or f"#{facet.facet_id}", []).append(facet)
-    for key, items in groups.items():
-        if len(supplements) >= 2:
-            break
-        entity = items[0].keywords[0] if items[0].keywords else ""
-        metrics: list[str] = []
-        for facet in items:
-            metric = (
-                facet.keywords[-1]
-                if len(facet.keywords) >= 3
-                else facet.text
-            )
-            if metric and metric not in metrics:
-                metrics.append(metric)
-        if key.startswith("#"):
-            candidate = items[0].text
-        else:
-            candidate = " ".join(
-                part for part in (entity, key, "、".join(metrics)) if part
-            )
-        if not candidate or _is_covered_query(
-            candidate, planned_sub_queries + supplements
-        ):
+) -> list[str]:
+    """plan/65 r2 通用兜底：未覆盖方面直接用**方面原文**当补充查询。
+
+    不识别年份/指标/实体，不设任何词表；补不齐的交给账本与报告声明。
+    返回兜底原因列表。
+    """
+    reasons: list[str] = []
+    planned_norm = {_normalize_query_text(q) for q in planned_sub_queries}
+    supplement_norm = {_normalize_query_text(q) for q in supplements}
+    for facet in facets:
+        if facet.covered_by or facet.status == "supplemented":
+            continue
+        candidate = facet.text.strip()
+        if not _is_usable_facet_text(candidate):
+            facet.reason = facet.reason or "no_candidate"
+            reasons.append("no_candidate")
+            continue
+        norm = _normalize_query_text(candidate)
+        if norm in planned_norm:
+            # 方面原文与某条计划查询等价：链接过去，不新增查询。
+            for index, query in enumerate(planned_sub_queries):
+                if _normalize_query_text(query) == norm:
+                    facet.covered_by = [index + 1]
+                    facet.status = "covered"
+                    reasons.append("linked_existing")
+                    break
+            continue
+        if norm in supplement_norm:
+            facet.status = "supplemented"
+            facet.supplement_queries.append(candidate)
+            reasons.append("linked_existing")
+            continue
+        if len(supplements) >= _SUPPLEMENT_MAX:
+            facet.reason = facet.reason or "cap"
+            reasons.append("cap")
             continue
         supplements.append(candidate)
-        for facet in items:
-            facet.status = "supplemented"
+        supplement_norm.add(norm)
+        facet.status = "supplemented"
+        facet.supplement_queries.append(candidate)
+        reasons.append("backfilled")
+    return reasons
 
 
 def _parse_plan_coverage(
     raw: str, planned_sub_queries: list[str]
-) -> tuple[list[FacetStatus], list[str]] | None:
-    """解析覆盖检查 JSON；结构不合法时返回 None（由调用方降级）。"""
+) -> tuple[list[FacetStatus], list[str], list[str], int] | None:
+    """解析覆盖检查 JSON；结构不合法时返回 None（由调用方降级）。
+
+    返回 (facets, supplements, backfill_reasons, dropped_facets)。
+    """
     try:
         parsed = json_repair.loads(raw)
     except Exception:
@@ -246,10 +258,17 @@ def _parse_plan_coverage(
         return None
 
     facets: list[FacetStatus] = []
+    dropped = 0
     for item in raw_facets:
         if not isinstance(item, dict):
             continue
         text = str(item.get("text") or "").strip()
+        if not text:
+            continue
+        if len(facets) >= _FACET_MAX_COUNT:
+            dropped += 1
+            continue
+        text, trunc_reason = _sanitize_facet_text(text)
         if not text:
             continue
         keywords = [
@@ -257,8 +276,17 @@ def _parse_plan_coverage(
             for k in (item.get("keywords") or [])
             if str(k).strip()
         ]
+        kw_reason = ""
+        if len(keywords) > _KEYWORD_MAX_COUNT:
+            keywords = keywords[:_KEYWORD_MAX_COUNT]
+            kw_reason = "keywords_cap"
         facets.append(
-            FacetStatus(facet_id=len(facets) + 1, text=text, keywords=keywords)
+            FacetStatus(
+                facet_id=len(facets) + 1,
+                text=text,
+                keywords=keywords,
+                reason=trunc_reason or kw_reason,
+            )
         )
     if not facets:
         return None
@@ -308,11 +336,14 @@ def _parse_plan_coverage(
         supplements.append(query)
         for index in indexes:
             facets[index].status = "supplemented"
-        if len(supplements) >= 2:
+            facets[index].supplement_queries.append(query)
+        if len(supplements) >= _SUPPLEMENT_MAX:
             break
 
-    _backfill_supplements(facets, planned_sub_queries, supplements)
-    return facets, supplements
+    backfill_reasons = _backfill_supplements(facets, planned_sub_queries, supplements)
+    if dropped:
+        backfill_reasons.append("facets_cap")
+    return facets, supplements, backfill_reasons, dropped
 
 
 class ResearchConductor:
@@ -464,8 +495,8 @@ class ResearchConductor:
     """
     async def _check_plan_coverage(
         self, query: str, planned_sub_queries: list[str]
-    ) -> tuple[list[FacetStatus], list[str]]:
-        """plan/65：一次 FAST_LLM 覆盖检查；失败降级为规则方面、不补子查询。"""
+    ) -> tuple[list[FacetStatus], list[str], dict]:
+        """plan/65 r2：一次 FAST_LLM 覆盖检查；失败也走方面原文兜底并记三态账。"""
         cfg = self.researcher.cfg
         prompt = (
             f"{_PLAN_COVERAGE_PROMPT}\n\n原始任务：{query}\n"
@@ -489,23 +520,55 @@ class ResearchConductor:
                 timeout=60,
             )
         except Exception as exc:
+            elapsed = round(time.monotonic() - started, 1)
             self.logger.warning(
-                f"计划覆盖检查失败（{time.monotonic() - started:.1f}s），降级规则方面："
+                f"计划覆盖检查失败（{elapsed}s），降级规则方面并兜底补充："
                 f"{type(exc).__name__}: {exc}"
             )
-            return _fallback_facets(query), []
+            facets = _fallback_facets(query)
+            supplements: list[str] = []
+            reasons = _backfill_supplements(facets, planned_sub_queries, supplements)
+            meta = {
+                "source": "fallback",
+                "measured": False,
+                "seconds": elapsed,
+                "error": f"{type(exc).__name__}",
+                "backfill_reasons": ["check_failed"] + reasons,
+                "dropped_facets": 0,
+            }
+            return facets, supplements, meta
         parsed = _parse_plan_coverage(response, planned_sub_queries)
+        elapsed = round(time.monotonic() - started, 1)
         if parsed is None:
-            self.logger.warning("计划覆盖检查 JSON 不合法，降级规则方面")
-            return _fallback_facets(query), []
-        facets, supplements = parsed
+            self.logger.warning("计划覆盖检查 JSON 不合法，降级规则方面并兜底补充")
+            facets = _fallback_facets(query)
+            supplements = []
+            reasons = _backfill_supplements(facets, planned_sub_queries, supplements)
+            meta = {
+                "source": "fallback",
+                "measured": False,
+                "seconds": elapsed,
+                "error": "parse_failed",
+                "backfill_reasons": ["parse_failed"] + reasons,
+                "dropped_facets": 0,
+            }
+            return facets, supplements, meta
+        facets, supplements, reasons, dropped = parsed
         self.logger.info(
             "计划覆盖检查耗时 %.1fs：方面 %d，补充 %d",
-            time.monotonic() - started,
+            elapsed,
             len(facets),
             len(supplements),
         )
-        return facets, supplements
+        meta = {
+            "source": "llm",
+            "measured": True,
+            "seconds": elapsed,
+            "error": "",
+            "backfill_reasons": reasons,
+            "dropped_facets": dropped,
+        }
+        return facets, supplements, meta
 
     async def plan_research(self, query, query_domains=None):
         """做一次首检索器预热搜索，并返回后续逐个检索用的子查询列表。
@@ -796,8 +859,19 @@ class ResearchConductor:
             getattr(self.researcher.cfg, "working_memory_plan_coverage", True)
         )
         if ledger_enabled and plan_coverage_enabled:
-            facets, supplements = await self._check_plan_coverage(query, sub_queries)
+            facets, supplements, cov_meta = await self._check_plan_coverage(
+                query, sub_queries
+            )
             self.researcher.research_context.set_facets(facets)
+            self.researcher.research_context.record_plan_coverage_meta(
+                source=cov_meta["source"],
+                measured=cov_meta["measured"],
+                seconds=cov_meta["seconds"],
+                error=cov_meta["error"],
+                backfill_reasons=cov_meta["backfill_reasons"],
+                dropped_facets=cov_meta["dropped_facets"],
+                supplement_count=len(supplements),
+            )
             if supplements:
                 sub_queries.extend(supplements)
                 self.logger.info(f"计划覆盖补充子查询：{supplements}")
@@ -874,6 +948,7 @@ class ResearchConductor:
                             or current.attempts >= 3
                         ):
                             break
+                        current.variant_queries.append(variant)
                         retry_context = await self._process_sub_query(
                             sub_query,
                             scraped_data,
@@ -888,6 +963,8 @@ class ResearchConductor:
                     self.logger.info(
                         f"工作记忆查询变体补查：{len(variant_retries)} 个缺口"
                     )
+            if ledger_enabled and plan_coverage_enabled:
+                self.researcher.research_context.derive_facet_evidence()
             self.logger.info(f"已从 {len(context)} 个子查询收集上下文")
             # 过滤空结果并拼接上下文
             context = [c for c in context if c]

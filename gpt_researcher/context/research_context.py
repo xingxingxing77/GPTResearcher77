@@ -213,11 +213,37 @@ class ResearchContext:
         """写入原查询的必需方面账本。"""
         self._state.facets = list(facets)
 
+    def record_plan_coverage_meta(
+        self,
+        *,
+        source: str,
+        measured: bool,
+        seconds: float,
+        error: str,
+        backfill_reasons: list[str],
+        dropped_facets: int,
+        supplement_count: int,
+    ) -> None:
+        """plan/65 r2：记录覆盖检查的来源、耗时与兜底账（三态可读）。"""
+        st = self._state
+        st.plan_coverage_source = source
+        st.plan_coverage_measured = measured
+        st.plan_coverage_seconds = seconds
+        st.plan_coverage_error = error
+        st.backfill_reasons = list(backfill_reasons)
+        st.backfill_count = sum(1 for r in backfill_reasons if r == "backfilled")
+        st.dropped_facets = dropped_facets
+        st.supplement_count = supplement_count
+
     @property
-    def plan_coverage(self) -> float:
-        """已覆盖方面 / 全部方面；没有方面账本时返回 0.0（未测量）。"""
-        if not self._state.facets:
-            return 0.0
+    def plan_coverage(self) -> float | None:
+        """已覆盖方面 / 全部方面。
+
+        plan/65 r2：没有方面账本或覆盖检查未完成（未测量）时返回 None，
+        不得把"未测量"报成 0%。
+        """
+        if not self._state.facets or not self._state.plan_coverage_measured:
+            return None
         covered = sum(
             1
             for f in self._state.facets
@@ -225,11 +251,71 @@ class ResearchContext:
         )
         return covered / len(self._state.facets)
 
-    def mark_facet_supplemented(self, facet_indexes: Iterable[int]) -> None:
-        """把补充子查询对应的方面标为 supplemented。"""
-        for index in facet_indexes:
-            if 0 <= index < len(self._state.facets):
-                self._state.facets[index].status = "supplemented"
+    def derive_facet_evidence(self) -> None:
+        """检索收尾后：把补充/覆盖查询的执行结果回填到方面账本（证据层）。
+
+        计划层（status）与证据层（evidence_status）分开记账：
+        计划覆盖不代表拿到了证据，检索失败要能在账本和报告里看出来。
+        """
+        st = self._state
+        if not st.facets:
+            return
+        by_text = {q.text: q for q in st.sub_queries}
+        supplemented_n = recovered = variant_tried = empty_n = 0
+        for facet in st.facets:
+            if facet.status == "supplemented":
+                supplemented_n += 1
+            refs: list[int] = []
+            for qid in facet.covered_by:
+                for q in st.sub_queries:
+                    if q.query_id == qid:
+                        refs.extend(q.evidence_refs)
+            for text in facet.supplement_queries:
+                entry = by_text.get(text)
+                if entry is None:
+                    continue
+                refs.extend(entry.evidence_refs)
+                if entry.attempts >= 2:
+                    facet.variant_attempted = True
+            facet.evidence_refs = sorted(set(refs))
+            planned = bool(facet.covered_by) or facet.status == "supplemented"
+            if planned:
+                facet.evidence_status = "covered" if facet.evidence_refs else "missing"
+            if facet.status == "supplemented":
+                if facet.variant_attempted:
+                    variant_tried += 1
+                if facet.evidence_refs:
+                    recovered += 1
+                else:
+                    empty_n += 1
+        st.supplemented_facets = supplemented_n
+        st.supplement_recovered_facets = recovered
+        st.supplement_variant_attempted = variant_tried
+        st.supplement_empty = empty_n
+
+    def coverage_declaration(self) -> str:
+        """报告末尾的确定性"未覆盖/未完成方面"小节；无需声明时返回空串。"""
+        st = self._state
+        if not st.facets and not st.dropped_facets:
+            return ""
+        lines: list[str] = []
+        if st.plan_coverage_source == "fallback":
+            lines.append("- 覆盖检查未完成（超时或解析失败），以下方面未经逐项核对")
+        for facet in st.facets:
+            if facet.status == "uncovered":
+                suffix = {
+                    "truncated": "（方面过长已截断）",
+                    "cap": "（超出补充上限）",
+                    "no_candidate": "（方面原文不可用）",
+                }.get(facet.reason, "")
+                lines.append(f"- {facet.text}：计划未覆盖{suffix}")
+            elif facet.evidence_status == "missing":
+                lines.append(f"- {facet.text}：已规划但未检索到证据")
+        if st.dropped_facets:
+            lines.append(f"- 另有 {st.dropped_facets} 个方面未展开")
+        if not lines:
+            return ""
+        return "## 未覆盖/未完成方面\n\n" + "\n".join(lines)
 
     # ------------------------------------------------------------ 工作记忆台账
 

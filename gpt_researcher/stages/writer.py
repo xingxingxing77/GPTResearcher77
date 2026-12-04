@@ -128,6 +128,19 @@ class ReportGenerator:
 
         report = await generate_report(**report_params, **self.researcher.kwargs)
 
+        # plan/65 r2：确定性追加"未覆盖/未完成方面"声明（不调 LLM、不改报告提示词）；
+        # 只列方面原文与原因，不列答案，判分器把该小节排除出 S4。
+        try:
+            cfg = self.researcher.cfg
+            if getattr(cfg, "working_memory_ledger", False) and getattr(
+                cfg, "working_memory_plan_coverage", True
+            ):
+                declaration = self.researcher.research_context.coverage_declaration()
+                if declaration and report:
+                    report = report.rstrip() + "\n\n" + declaration + "\n"
+        except Exception:
+            pass
+
         if self.researcher.verbose:
             await stream_output(
                 "logs",
