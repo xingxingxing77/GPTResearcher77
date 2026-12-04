@@ -1,0 +1,152 @@
+# -*- coding: utf-8 -*-
+"""plan/67 Phase 1 pilot 批量运行器（可配置并发，默认 2 泳道）。
+
+用法：
+    .venv/Scripts/python.exe p135_a_plan67_batch.py --phase 1A
+    .venv/Scripts/python.exe p135_a_plan67_batch.py --phase 1B
+
+每个单元由独立子进程执行 p130_c；工作记忆账本开启、长期记忆关闭；
+on/off 仅切换 WORKING_MEMORY_PLAN_COVERAGE。
+产物：<work-root>/<out-root>/<tag>/{report.md, meta.json, server_slice.jsonl}
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+PY = ROOT / ".venv" / "Scripts" / "python.exe"
+RUNNER = ROOT / "outputs" / "memory_eval_v4" / "scripts" / "p130_c_wm_runner.py"
+SERVER = "http://127.0.0.1:8766"
+
+PHASES = {
+    "1A": {
+        "frozen": ROOT / "outputs" / "wm_eval_shapes_v2" / "frozen",
+        "work_root": ROOT / "outputs" / "wm_eval_shapes_v2" / "work",
+        "out_root": "p67a_r2",
+        "prefix": "P67A",
+        "tasks": ["SV201", "SV203", "SV205", "SV207", "SV209", "SV211"],
+        "passes": [1, 2],
+    },
+    "1B": {
+        "frozen": ROOT / "outputs" / "wm_eval_domains" / "frozen",
+        "work_root": ROOT / "outputs" / "wm_eval_domains" / "work",
+        "out_root": "p67b_r2",
+        "prefix": "P67B",
+        "tasks": ["DM101", "DM103", "DM105", "DM107"],
+        "passes": [1],
+    },
+}
+
+UNIT_TIMEOUT_SEC = 1800
+
+
+def healthz() -> None:
+    import httpx
+
+    resp = httpx.get(SERVER + "/healthz", timeout=5)
+    resp.raise_for_status()
+    print("[batch] dossier server ok", flush=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--phase", choices=sorted(PHASES), required=True)
+    parser.add_argument("--parallel", type=int, default=2, help="并发泳道（默认 2，避免覆盖检查 60s 超时）")
+    parser.add_argument("--states", default="off,on", help="逗号分隔：off,on；只跑一个状态时传对应值")
+    parser.add_argument("--only", default=None, help="逗号分隔任务 ID，调试用")
+    parser.add_argument("--out-root", default=None, help="覆盖默认输出目录名")
+    parser.add_argument("--coverage-fault", default=None, choices=["timeout", "garbage"])
+    args = parser.parse_args()
+
+    spec = PHASES[args.phase]
+    out_root = args.out_root or spec["out_root"]
+    states = [s.strip() for s in args.states.split(",") if s.strip()]
+    assert states and all(s in ("off", "on") for s in states), "states 只支持 off/on"
+    tasks = list(spec["tasks"])
+    if args.only:
+        wanted = {x.strip() for x in args.only.split(",") if x.strip()}
+        tasks = [t for t in tasks if t in wanted]
+        assert tasks, "未匹配到任务"
+
+    healthz()
+    env = dict(os.environ)
+    env["NO_PROXY"] = "localhost,127.0.0.1,::1"
+    for key in list(env):
+        if "PROXY" in key.upper() and key.upper() != "NO_PROXY":
+            env.pop(key, None)
+
+    units = []
+    for state in states:
+        for task in tasks:
+            for pass_no in spec["passes"]:
+                tag = f"{spec['prefix']}_{task}_{state}" + (f"_p{pass_no}" if len(spec["passes"]) > 1 else "")
+                units.append((state, task, pass_no, tag))
+
+    print(f"[batch] phase={args.phase} units={len(units)} parallel={args.parallel} out_root={out_root}", flush=True)
+
+    def run_unit(unit: tuple[str, str, int, str]) -> dict:
+        state, task, pass_no, tag = unit
+        unit_env = dict(env)
+        unit_env["WORKING_MEMORY_PLAN_COVERAGE"] = "true" if state == "on" else "false"
+        log_dir = spec["work_root"] / out_root
+        log_dir.mkdir(parents=True, exist_ok=True)
+        log_path = log_dir / f"log_{tag}.log"
+        cmd = [
+            str(PY),
+            str(RUNNER),
+            "--task", task,
+            "--scenario", "smoke",
+            "--tag", tag,
+            "--out-root", out_root,
+            "--work-root", str(spec["work_root"]),
+            "--frozen", str(spec["frozen"]),
+            "--phase", f"67{args.phase[-1].lower()}-r2",
+            "--working-memory-retry",
+        ]
+        if args.coverage_fault:
+            cmd.extend(["--coverage-fault", args.coverage_fault])
+        started = time.time()
+        with log_path.open("wb") as fh:
+            proc = subprocess.run(cmd, cwd=str(ROOT), env=unit_env, stdout=fh, stderr=subprocess.STDOUT, timeout=UNIT_TIMEOUT_SEC)
+        wall = round(time.time() - started, 1)
+        meta_path = spec["work_root"] / out_root / tag / "meta.json"
+        meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+        row = {
+            "unit": tag,
+            "task": task,
+            "state": state,
+            "pass": pass_no,
+            "exit": proc.returncode,
+            "wall_sec": wall,
+            "error": meta.get("error", ""),
+            "report_chars": meta.get("report_chars", 0),
+            "cost_usd": meta.get("cost_usd"),
+            "plan_coverage_source": (meta.get("task_state") or {}).get("plan_coverage_source"),
+            "plan_coverage_seconds": (meta.get("task_state") or {}).get("plan_coverage_seconds"),
+            "plan_coverage_error": (meta.get("task_state") or {}).get("plan_coverage_error"),
+        }
+        print(json.dumps(row, ensure_ascii=False), flush=True)
+        return row
+
+    with ThreadPoolExecutor(max_workers=max(1, args.parallel)) as pool:
+        rows = list(pool.map(run_unit, units))
+
+    summary_path = spec["work_root"] / out_root / f"batch_{args.phase}.json"
+    summary_path.write_text(json.dumps({"parallel": args.parallel, "states": states, "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+    failures = [r["unit"] for r in rows if r["exit"] != 0 or r["error"]]
+    fallbacks = [r["unit"] for r in rows if r["plan_coverage_source"] == "fallback"]
+    print(f"[batch] done {len(rows) - len(failures)}/{len(rows)} 正常；fallback={len(fallbacks)}", flush=True)
+    if failures:
+        print("[batch] 异常单元:", ", ".join(failures), flush=True)
+    sys.exit(0 if not failures else 2)
+
+
+if __name__ == "__main__":
+    main()
