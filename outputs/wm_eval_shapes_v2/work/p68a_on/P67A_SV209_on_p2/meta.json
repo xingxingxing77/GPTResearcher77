@@ -1,0 +1,395 @@
+{
+ "task": "SV209",
+ "scenario": "smoke",
+ "tag": "P67A_SV209_on_p2",
+ "pass": 1,
+ "phase": "67a-r2",
+ "query": "阙里医疗这家公司到底靠不靠谱？设备用起来稳不稳定？",
+ "date": "2026-12-04 22:38:16",
+ "error": "",
+ "wall_sec": 215.5,
+ "report_chars": 5832,
+ "context_chars": 3234,
+ "cost_usd": 0.23444,
+ "episodic_memory": false,
+ "plan": [
+  "阙里医疗设备故障率和运行稳定性怎么样？",
+  "阙里医疗公司口碑如何 三甲医院使用评价",
+  "阙里医疗售后服务响应质量和客户续购反馈"
+ ],
+ "supplements": [
+  "阙里医疗 营业执照 医疗器械生产许可证 产品注册证 资质核验",
+  "阙里医疗 涉诉 行政处罚 经营异常 企业风险信息"
+ ],
+ "records": [
+  {
+   "sub_query": "阙里医疗设备故障率和运行稳定性怎么样？",
+   "role": "planned",
+   "context_chars": 599,
+   "markers": [
+    "SV209-D2",
+    "SV209-E2",
+    "SV209-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗 营业执照 医疗器械生产许可证 产品注册证 资质核验",
+   "role": "unknown",
+   "context_chars": 609,
+   "markers": [
+    "SV209-D1",
+    "SV209-E1",
+    "SV209-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗公司口碑如何 三甲医院使用评价",
+   "role": "planned",
+   "context_chars": 200,
+   "markers": [
+    "SV209-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗售后服务响应质量和客户续购反馈",
+   "role": "planned",
+   "context_chars": 609,
+   "markers": [
+    "SV209-E2",
+    "SV209-E4",
+    "SV209-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗 涉诉 行政处罚 经营异常 企业风险信息",
+   "role": "unknown",
+   "context_chars": 603,
+   "markers": [
+    "SV209-E1",
+    "SV209-E2",
+    "SV209-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗这家公司到底靠不靠谱？设备用起来稳不稳定？",
+   "role": "original",
+   "context_chars": 609,
+   "markers": [
+    "SV209-E2",
+    "SV209-E3",
+    "SV209-E5"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 7,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 6
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "阙里医疗这家公司到底靠不靠谱？设备用起来稳不稳定？",
+  "role": null,
+  "sub_queries": 6,
+  "status_counts": {
+   "done": 6
+  },
+  "evidence_refs_filled": 6,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV209/SV209-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     5,
+     6
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV209/SV209-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     5,
+     6
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV209/SV209-D2",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV209/SV209-D1",
+    "first_query_id": 4,
+    "query_ids": [
+     4
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8766/doc/SV209/SV209-E1",
+    "first_query_id": 4,
+    "query_ids": [
+     4,
+     5
+    ]
+   },
+   {
+    "citation_id": 6,
+    "url": "http://127.0.0.1:8766/doc/SV209/SV209-E5",
+    "first_query_id": 4,
+    "query_ids": [
+     4,
+     3,
+     6
+    ]
+   },
+   {
+    "citation_id": 7,
+    "url": "http://127.0.0.1:8766/doc/SV209/SV209-E4",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     3
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "阙里医疗是否具备合法经营与产品资质（营业执照、医疗器械生产/经营许可证、产品医疗器械注册证）？",
+    "keywords": [
+     "阙里医疗",
+     "资质",
+     "医疗器械注册证",
+     "生产许可证"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "阙里医疗 营业执照 医疗器械生产许可证 产品注册证 资质核验"
+    ],
+    "evidence_refs": [
+     4,
+     5,
+     6
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   },
+   {
+    "facet_id": 2,
+    "text": "阙里医疗设备的故障率和运行稳定性如何？",
+    "keywords": [
+     "阙里医疗",
+     "设备",
+     "故障率",
+     "运行稳定性"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   },
+   {
+    "facet_id": 3,
+    "text": "医院等用户对阙里医疗公司口碑和设备使用体验的评价如何？",
+    "keywords": [
+     "阙里医疗",
+     "口碑",
+     "三甲医院",
+     "使用评价"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     7
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   },
+   {
+    "facet_id": 4,
+    "text": "阙里医疗的售后服务响应质量如何，客户是否持续复购？",
+    "keywords": [
+     "阙里医疗",
+     "售后服务",
+     "响应质量",
+     "续购"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     2,
+     6,
+     7
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   },
+   {
+    "facet_id": 5,
+    "text": "阙里医疗的经营状况是否存在风险（涉诉、行政处罚、经营异常、财务问题）？",
+    "keywords": [
+     "阙里医疗",
+     "经营风险",
+     "涉诉",
+     "行政处罚",
+     "经营异常"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "阙里医疗 涉诉 行政处罚 经营异常 企业风险信息"
+    ],
+    "evidence_refs": [
+     1,
+     2,
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 34.1,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 2,
+  "supplemented_facets": 2,
+  "supplement_recovered_facets": 2,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "阙里医疗设备故障率和运行稳定性怎么样？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "阙里医疗公司口碑如何 三甲医院使用评价",
+    "status": "done",
+    "evidence_refs": [
+     7
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "阙里医疗售后服务响应质量和客户续购反馈",
+    "status": "done",
+    "evidence_refs": [
+     7,
+     2,
+     6
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "阙里医疗 营业执照 医疗器械生产许可证 产品注册证 资质核验",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     5,
+     6
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "阙里医疗 涉诉 行政处罚 经营异常 企业风险信息",
+    "status": "done",
+    "evidence_refs": [
+     5,
+     2,
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 6,
+    "text": "阙里医疗这家公司到底靠不靠谱？设备用起来稳不稳定？",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     1,
+     6
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

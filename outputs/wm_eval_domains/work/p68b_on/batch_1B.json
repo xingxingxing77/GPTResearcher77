@@ -1,0 +1,64 @@
+{
+ "parallel": 2,
+ "states": [
+  "on"
+ ],
+ "rows": [
+  {
+   "unit": "P67B_DM101_on",
+   "task": "DM101",
+   "state": "on",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 209.7,
+   "error": "",
+   "report_chars": 3797,
+   "cost_usd": 0.22530500000000003,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 55.2,
+   "plan_coverage_error": ""
+  },
+  {
+   "unit": "P67B_DM103_on",
+   "task": "DM103",
+   "state": "on",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 347.9,
+   "error": "",
+   "report_chars": 5900,
+   "cost_usd": 0.373045,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 53.0,
+   "plan_coverage_error": ""
+  },
+  {
+   "unit": "P67B_DM105_on",
+   "task": "DM105",
+   "state": "on",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 300.5,
+   "error": "",
+   "report_chars": 3908,
+   "cost_usd": 0.32242000000000004,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 103.3,
+   "plan_coverage_error": ""
+  },
+  {
+   "unit": "P67B_DM107_on",
+   "task": "DM107",
+   "state": "on",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 276.0,
+   "error": "",
+   "report_chars": 5452,
+   "cost_usd": 0.297705,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 65.9,
+   "plan_coverage_error": ""
+  }
+ ]
+}
