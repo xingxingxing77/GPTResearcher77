@@ -63,6 +63,7 @@ def main() -> None:
     parser.add_argument("--only", default=None, help="逗号分隔任务 ID，调试用")
     parser.add_argument("--out-root", default=None, help="覆盖默认输出目录名")
     parser.add_argument("--coverage-fault", default=None, choices=["timeout", "garbage"])
+    parser.add_argument("--resume", action="store_true", help="跳过已有 meta.json 且无 error 的单元")
     args = parser.parse_args()
 
     spec = PHASES[args.phase]
@@ -98,6 +99,7 @@ def main() -> None:
         log_dir = spec["work_root"] / out_root
         log_dir.mkdir(parents=True, exist_ok=True)
         log_path = log_dir / f"log_{tag}.log"
+        meta_path = spec["work_root"] / out_root / tag / "meta.json"
         cmd = [
             str(PY),
             str(RUNNER),
@@ -113,20 +115,52 @@ def main() -> None:
         ]
         if args.coverage_fault:
             cmd.extend(["--coverage-fault", args.coverage_fault])
+
+        def read_meta() -> dict:
+            return json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+
+        if args.resume and meta_path.exists():
+            existing = read_meta()
+            if not existing.get("error"):
+                row = {
+                    "unit": tag, "task": task, "state": state, "pass": pass_no,
+                    "exit": 0, "wall_sec": existing.get("wall_sec"),
+                    "error": "", "report_chars": existing.get("report_chars", 0),
+                    "cost_usd": existing.get("cost_usd"),
+                    "plan_coverage_source": (existing.get("task_state") or {}).get("plan_coverage_source"),
+                    "plan_coverage_seconds": (existing.get("task_state") or {}).get("plan_coverage_seconds"),
+                    "plan_coverage_error": (existing.get("task_state") or {}).get("plan_coverage_error"),
+                    "skipped": True,
+                }
+                print(json.dumps(row, ensure_ascii=False), flush=True)
+                return row
+
         started = time.time()
-        with log_path.open("wb") as fh:
-            proc = subprocess.run(cmd, cwd=str(ROOT), env=unit_env, stdout=fh, stderr=subprocess.STDOUT, timeout=UNIT_TIMEOUT_SEC)
+        exit_code = 0
+        run_error = ""
+        try:
+            with log_path.open("wb") as fh:
+                proc = subprocess.run(
+                    cmd, cwd=str(ROOT), env=unit_env, stdout=fh,
+                    stderr=subprocess.STDOUT, timeout=UNIT_TIMEOUT_SEC,
+                )
+            exit_code = proc.returncode
+        except subprocess.TimeoutExpired:
+            exit_code = -9
+            run_error = "TimeoutExpired"
+        except Exception as exc:  # noqa: BLE001
+            exit_code = -1
+            run_error = f"{type(exc).__name__}: {exc}"
         wall = round(time.time() - started, 1)
-        meta_path = spec["work_root"] / out_root / tag / "meta.json"
-        meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+        meta = read_meta()
         row = {
             "unit": tag,
             "task": task,
             "state": state,
             "pass": pass_no,
-            "exit": proc.returncode,
+            "exit": exit_code,
             "wall_sec": wall,
-            "error": meta.get("error", ""),
+            "error": meta.get("error", "") or run_error,
             "report_chars": meta.get("report_chars", 0),
             "cost_usd": meta.get("cost_usd"),
             "plan_coverage_source": (meta.get("task_state") or {}).get("plan_coverage_source"),
