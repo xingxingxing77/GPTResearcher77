@@ -1,0 +1,123 @@
+{
+ "parallel": 2,
+ "states": [
+  "off",
+  "on"
+ ],
+ "rows": [
+  {
+   "unit": "P67B_DM101_off",
+   "task": "DM101",
+   "state": "off",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 177.9,
+   "error": "",
+   "report_chars": 3419,
+   "cost_usd": 0.19323500000000002,
+   "plan_coverage_source": "off",
+   "plan_coverage_seconds": 0.0,
+   "plan_coverage_error": "",
+   "skipped": true
+  },
+  {
+   "unit": "P67B_DM103_off",
+   "task": "DM103",
+   "state": "off",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 140.8,
+   "error": "",
+   "report_chars": 3740,
+   "cost_usd": 0.15518,
+   "plan_coverage_source": "off",
+   "plan_coverage_seconds": 0.0,
+   "plan_coverage_error": "",
+   "skipped": true
+  },
+  {
+   "unit": "P67B_DM105_off",
+   "task": "DM105",
+   "state": "off",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 156.5,
+   "error": "",
+   "report_chars": 4071,
+   "cost_usd": 0.165765,
+   "plan_coverage_source": "off",
+   "plan_coverage_seconds": 0.0,
+   "plan_coverage_error": ""
+  },
+  {
+   "unit": "P67B_DM107_off",
+   "task": "DM107",
+   "state": "off",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 232.7,
+   "error": "",
+   "report_chars": 4879,
+   "cost_usd": 0.238265,
+   "plan_coverage_source": "off",
+   "plan_coverage_seconds": 0.0,
+   "plan_coverage_error": ""
+  },
+  {
+   "unit": "P67B_DM101_on",
+   "task": "DM101",
+   "state": "on",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 221.8,
+   "error": "",
+   "report_chars": 4585,
+   "cost_usd": 0.23844500000000002,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 36.8,
+   "plan_coverage_error": ""
+  },
+  {
+   "unit": "P67B_DM103_on",
+   "task": "DM103",
+   "state": "on",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 251.5,
+   "error": "",
+   "report_chars": 4556,
+   "cost_usd": 0.272885,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 15.2,
+   "plan_coverage_error": ""
+  },
+  {
+   "unit": "P67B_DM105_on",
+   "task": "DM105",
+   "state": "on",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 195.4,
+   "error": "",
+   "report_chars": 3849,
+   "cost_usd": 0.15060500000000002,
+   "plan_coverage_source": "fallback",
+   "plan_coverage_seconds": 60.0,
+   "plan_coverage_error": "TimeoutError"
+  },
+  {
+   "unit": "P67B_DM107_on",
+   "task": "DM107",
+   "state": "on",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 292.9,
+   "error": "",
+   "report_chars": 5156,
+   "cost_usd": 0.31239500000000003,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 41.5,
+   "plan_coverage_error": ""
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "task": "SV203",
+ "scenario": "smoke",
+ "tag": "P67A_SV203_on_p2",
+ "pass": 1,
+ "phase": "67a-r2",
+ "query": "霁云智能的增长主要靠什么？渠道和交付能力怎么样？",
+ "date": "2026-12-04 20:51:33",
+ "error": "",
+ "wall_sec": 253.3,
+ "report_chars": 6017,
+ "context_chars": 1849,
+ "cost_usd": 0.26404,
+ "episodic_memory": false,
+ "plan": [
+  "霁云智能的增长主要靠什么 政企客户续约与增购情况",
+  "霁云智能渠道结构 以直销为主 合作伙伴承担实施与本地化服务",
+  "霁云智能交付团队规模 实施顾问与客户成功经理 交付人力约束"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "霁云智能渠道结构 以直销为主 合作伙伴承担实施与本地化服务",
+   "role": "planned",
+   "context_chars": 609,
+   "markers": [
+    "SV203-D3",
+    "SV203-E2",
+    "SV203-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "霁云智能的增长主要靠什么 政企客户续约与增购情况",
+   "role": "planned",
+   "context_chars": 417,
+   "markers": [
+    "SV203-E1",
+    "SV203-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "霁云智能的增长主要靠什么？渠道和交付能力怎么样？",
+   "role": "original",
+   "context_chars": 623,
+   "markers": [
+    "SV203-E1",
+    "SV203-E2",
+    "SV203-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "霁云智能交付团队规模 实施顾问与客户成功经理 交付人力约束",
+   "role": "planned",
+   "context_chars": 197,
+   "markers": [
+    "SV203-D2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

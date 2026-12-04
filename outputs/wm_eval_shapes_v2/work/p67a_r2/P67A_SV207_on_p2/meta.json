@@ -1,0 +1,71 @@
+{
+ "task": "SV207",
+ "scenario": "smoke",
+ "tag": "P67A_SV207_on_p2",
+ "pass": 1,
+ "phase": "67a-r2",
+ "query": "在工业连接器这个品类上，栖梧电子和槐序电子的良品率分别是多少？",
+ "date": "2026-12-04 21:01:55",
+ "error": "",
+ "wall_sec": 283.6,
+ "report_chars": 5752,
+ "context_chars": 2025,
+ "cost_usd": 0.29002,
+ "episodic_memory": false,
+ "plan": [
+  "栖梧电子工业连接器的出厂良品率是多少",
+  "槐序电子工业连接器良品率及质量改进情况",
+  "栖梧电子和槐序电子工业连接器良品率对比"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "栖梧电子工业连接器的出厂良品率是多少",
+   "role": "planned",
+   "context_chars": 608,
+   "markers": [
+    "SV207-D1",
+    "SV207-E1",
+    "SV207-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "槐序电子工业连接器良品率及质量改进情况",
+   "role": "planned",
+   "context_chars": 608,
+   "markers": [
+    "SV207-D1",
+    "SV207-E1",
+    "SV207-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "栖梧电子和槐序电子工业连接器良品率对比",
+   "role": "planned",
+   "context_chars": 608,
+   "markers": [
+    "SV207-D1",
+    "SV207-E1",
+    "SV207-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "在工业连接器这个品类上，栖梧电子和槐序电子的良品率分别是多少？",
+   "role": "original",
+   "context_chars": 198,
+   "markers": [
+    "SV207-E4"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

@@ -1,0 +1,71 @@
+{
+ "task": "SV205",
+ "scenario": "smoke",
+ "tag": "P67A_SV205_off_p2",
+ "pass": 1,
+ "phase": "67a-r2",
+ "query": "穹顶牧业这个行业现在还有投资价值吗？未来几年大概会往哪个方向演变？",
+ "date": "2026-12-04 20:32:13",
+ "error": "",
+ "wall_sec": 196.7,
+ "report_chars": 5558,
+ "context_chars": 2033,
+ "cost_usd": 0.20975499999999997,
+ "episodic_memory": false,
+ "plan": [
+  "穹顶牧业行业现在还有投资价值吗 市场前景与资本关注度分析",
+  "穹顶牧业设施养殖未来几年发展趋势与行业演变方向",
+  "穹顶养殖设备行业政策扶持 标准化进展与竞争格局现状"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "穹顶牧业行业现在还有投资价值吗 市场前景与资本关注度分析",
+   "role": "planned",
+   "context_chars": 611,
+   "markers": [
+    "SV205-D1",
+    "SV205-D3",
+    "SV205-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "穹顶养殖设备行业政策扶持 标准化进展与竞争格局现状",
+   "role": "planned",
+   "context_chars": 197,
+   "markers": [
+    "SV205-D2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "穹顶牧业设施养殖未来几年发展趋势与行业演变方向",
+   "role": "planned",
+   "context_chars": 611,
+   "markers": [
+    "SV205-D1",
+    "SV205-D3",
+    "SV205-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "穹顶牧业这个行业现在还有投资价值吗？未来几年大概会往哪个方向演变？",
+   "role": "original",
+   "context_chars": 611,
+   "markers": [
+    "SV205-D1",
+    "SV205-D3",
+    "SV205-E1"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

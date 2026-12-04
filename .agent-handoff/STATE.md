@@ -221,3 +221,14 @@ status: active
 - 声明精确率：1A 宏观 0.635/微观 3/17、1B 2/2；事实级代理噪声，不能当产品结论。
 - 判定：Phase 1 不判产品通过；按 §7.1 **不扩全量**。下一步先修工装（覆盖检查降并发或超时 120s、open_ended 检索/S2、p134 补 20 条人工 fixtures + parametric_leak + 方面级声明匹配），再二选一：A 重跑 pilot（约 $8–9）或 B 直接写 Phase 2 预注册。Phase 2 未启动、需用户批准。
 - 产物：报告 `量化评测/98-plan67-Phase1诊断-2026-12-04.md`；数据 `outputs/wm_eval_shapes_v2/work/{p67a,computed_p67a}`、`outputs/wm_eval_domains/work/{p67b,computed_p67b}`；判分器 `p134_a_compute_plan67.py`。
+
+## 24. 2026-12-04 plan/67 Phase 1 pilot 复跑（方案 A，报告 99）
+
+- 工装修复：`p135` 批跑默认 **2 泳道**、支持 `--resume` 与逐单元异常捕获、补 `--working-memory` 落账本；`p134` 声明只认声明小节（无小节=未声明）、补 parametric_leak/方面级声明（同一资料文档作方面代理）、补 21 条夹具（门 1 **216 passed**）；`p135_b` 从日志审计覆盖来源。产品代码零改动，卷 SHA 未变（shape `a4120fc3…`、domain `a523fff5…`）。
+- 范围：1A 24 跑 + 1B 8 跑，32 跑/176 事实，**$7.6735**（1A $5.9467、1B $1.7268）。
+- 覆盖超时：on 跑 **4/16 fallback**（1A 3/12、1B 1/4；4 泳道旧跑 7/16）；成功跑耗时 15.2–41.5s，已贴近产品 60s 上限。结论：瓶颈是产品 60s 超时 vs 思考模型尾部延迟，工装侧无空间，需产品预注册。
+- 1A：off/on S4 **38 vs 34**、S2 42 vs 41；3/6 形状按方向定义正向（multi 6=6、open 0→1、vague 10→12），open_ended 绝对 S2 仅 3/10，无实质。1B：off/on S4 **9 vs 8**、S2 12 vs 12；agriculture 4→3、finance 2→1（含 1 错上下文/编造）、nutrition 3=3、technology 0→1。
+- 机制静默 **18**（1A 11 + 1B 7）：no_financial 5、open_ended 4、no_year 2、technology DM107 F1/F2/F3 ×2 状态 6；SV203 F1 4 跑 3 静默。诚实未命中 0；parametric_leak 0。
+- 声明账本 **两阶段零产出**：32 跑 0 条事实级/方面级声明；缺失方面 78，方面声明覆盖率 0；fallback 报告只有总括句。报告 98 的声明指标（0.635/1.0）因"无小节退回全文"缺陷作废。
+- 判定：Phase 1 只出诊断、不判产品通过、不扩全量、不打 tag。下一步需用户裁决：①写"覆盖检查 60s 适配"产品预注册；②写 Phase 2 预注册（答案覆盖 + 方面级声明 + 证据支持），首批探针 SV203 F1、DM107 F1/F2/F3。Phase 2 未启动。
+- 产物：报告 `量化评测/99-plan67-Phase1复跑-2026-12-04.md`；数据 `outputs/wm_eval_shapes_v2/work/{p67a_r2,computed_p67a_r2}`、`outputs/wm_eval_domains/work/{p67b_r2,computed_p67b_r2}`；批跑 `p135_a`、审计 `p135_b`、判分器 `p134_a`。

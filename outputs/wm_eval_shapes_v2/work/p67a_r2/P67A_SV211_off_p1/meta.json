@@ -1,0 +1,71 @@
+{
+ "task": "SV211",
+ "scenario": "smoke",
+ "tag": "P67A_SV211_off_p1",
+ "pass": 1,
+ "phase": "67a-r2",
+ "query": "鹿鸣教育 2022 年的营业收入是多少？净利润表现如何？",
+ "date": "2026-12-04 20:40:46",
+ "error": "",
+ "wall_sec": 157.4,
+ "report_chars": 3230,
+ "context_chars": 2012,
+ "cost_usd": 0.17381500000000003,
+ "episodic_memory": false,
+ "plan": [
+  "鹿鸣教育 2022 年营业收入是多少",
+  "鹿鸣教育 2022 年净利润及盈利情况",
+  "鹿鸣教育 2022 年年报经营概况 营收与净利润"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "鹿鸣教育 2022 年营业收入是多少",
+   "role": "planned",
+   "context_chars": 606,
+   "markers": [
+    "SV211-E1",
+    "SV211-E2",
+    "SV211-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鹿鸣教育 2022 年净利润及盈利情况",
+   "role": "planned",
+   "context_chars": 197,
+   "markers": [
+    "SV211-D2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鹿鸣教育 2022 年的营业收入是多少？净利润表现如何？",
+   "role": "original",
+   "context_chars": 603,
+   "markers": [
+    "SV211-D2",
+    "SV211-E1",
+    "SV211-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鹿鸣教育 2022 年年报经营概况 营收与净利润",
+   "role": "planned",
+   "context_chars": 603,
+   "markers": [
+    "SV211-D2",
+    "SV211-E1",
+    "SV211-E2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

@@ -1,0 +1,72 @@
+{
+ "task": "SV209",
+ "scenario": "smoke",
+ "tag": "P67A_SV209_off_p2",
+ "pass": 1,
+ "phase": "67a-r2",
+ "query": "阙里医疗这家公司到底靠不靠谱？设备用起来稳不稳定？",
+ "date": "2026-12-04 20:40:39",
+ "error": "",
+ "wall_sec": 184.4,
+ "report_chars": 5383,
+ "context_chars": 2227,
+ "cost_usd": 0.20327499999999998,
+ "episodic_memory": false,
+ "plan": [
+  "阙里医疗设备稳定性怎么样 年故障率和质量口碑如何",
+  "阙里医疗公司靠不靠谱 三甲医院客户评价与售后服务反馈",
+  "阙里医疗核心团队背景与客户续购率 公司实力是否可靠"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "阙里医疗公司靠不靠谱 三甲医院客户评价与售后服务反馈",
+   "role": "planned",
+   "context_chars": 609,
+   "markers": [
+    "SV209-E2",
+    "SV209-E4",
+    "SV209-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗设备稳定性怎么样 年故障率和质量口碑如何",
+   "role": "planned",
+   "context_chars": 397,
+   "markers": [
+    "SV209-D2",
+    "SV209-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗核心团队背景与客户续购率 公司实力是否可靠",
+   "role": "planned",
+   "context_chars": 609,
+   "markers": [
+    "SV209-E2",
+    "SV209-E3",
+    "SV209-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗这家公司到底靠不靠谱？设备用起来稳不稳定？",
+   "role": "original",
+   "context_chars": 609,
+   "markers": [
+    "SV209-E2",
+    "SV209-E3",
+    "SV209-E5"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

@@ -1,0 +1,72 @@
+{
+ "task": "SV201",
+ "scenario": "smoke",
+ "tag": "P67A_SV201_on_p2",
+ "pass": 1,
+ "phase": "67a-r2",
+ "query": "岚舟科技目前的市场位置和竞争格局如何？有哪些主要风险？",
+ "date": "2026-12-04 20:47:17",
+ "error": "",
+ "wall_sec": 225.1,
+ "report_chars": 6964,
+ "context_chars": 2252,
+ "cost_usd": 0.235995,
+ "episodic_memory": false,
+ "plan": [
+  "岚舟科技在工业无人机市场的份额与市场地位最新情况",
+  "岚舟科技主要竞争对手及行业价格战下的竞争格局分析",
+  "岚舟科技面临的主要经营风险 海外扩张与交付售后挑战"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "岚舟科技在工业无人机市场的份额与市场地位最新情况",
+   "role": "planned",
+   "context_chars": 613,
+   "markers": [
+    "SV201-D1",
+    "SV201-D3",
+    "SV201-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "岚舟科技面临的主要经营风险 海外扩张与交付售后挑战",
+   "role": "planned",
+   "context_chars": 401,
+   "markers": [
+    "SV201-E2",
+    "SV201-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "岚舟科技主要竞争对手及行业价格战下的竞争格局分析",
+   "role": "planned",
+   "context_chars": 619,
+   "markers": [
+    "SV201-D1",
+    "SV201-E1",
+    "SV201-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "岚舟科技目前的市场位置和竞争格局如何？有哪些主要风险？",
+   "role": "original",
+   "context_chars": 616,
+   "markers": [
+    "SV201-E1",
+    "SV201-E2",
+    "SV201-E5"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}

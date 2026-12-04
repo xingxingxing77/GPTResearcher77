@@ -1,0 +1,93 @@
+{
+ "task": "SV209",
+ "scenario": "smoke",
+ "tag": "P67A_SV209_on_p1",
+ "pass": 1,
+ "phase": "67a-r2",
+ "query": "阙里医疗这家公司到底靠不靠谱？设备用起来稳不稳定？",
+ "date": "2026-12-04 21:04:52",
+ "error": "",
+ "wall_sec": 345.8,
+ "report_chars": 4921,
+ "context_chars": 2627,
+ "cost_usd": 0.34123000000000003,
+ "episodic_memory": false,
+ "plan": [
+  "阙里医疗这家公司口碑怎么样 靠谱吗",
+  "阙里医疗设备故障率和稳定性用户使用反馈如何",
+  "阙里医疗三甲医院客户续购率和售后服务响应评价"
+ ],
+ "supplements": [
+  "阙里医疗是否持有医疗器械生产许可证、经营许可证及产品注册证等资质认证",
+  "阙里医疗公司有无行政处罚、法律诉讼、经营异常等信用风险记录"
+ ],
+ "records": [
+  {
+   "sub_query": "阙里医疗设备故障率和稳定性用户使用反馈如何",
+   "role": "planned",
+   "context_chars": 599,
+   "markers": [
+    "SV209-D2",
+    "SV209-E2",
+    "SV209-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗这家公司口碑怎么样 靠谱吗",
+   "role": "planned",
+   "context_chars": 405,
+   "markers": [
+    "SV209-E1",
+    "SV209-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗三甲医院客户续购率和售后服务响应评价",
+   "role": "planned",
+   "context_chars": 200,
+   "markers": [
+    "SV209-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗是否持有医疗器械生产许可证、经营许可证及产品注册证等资质认证",
+   "role": "unknown",
+   "context_chars": 201,
+   "markers": [
+    "SV209-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗公司有无行政处罚、法律诉讼、经营异常等信用风险记录",
+   "role": "unknown",
+   "context_chars": 608,
+   "markers": [
+    "SV209-E1",
+    "SV209-E3",
+    "SV209-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "阙里医疗这家公司到底靠不靠谱？设备用起来稳不稳定？",
+   "role": "original",
+   "context_chars": 609,
+   "markers": [
+    "SV209-E2",
+    "SV209-E3",
+    "SV209-E5"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 7,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 6
+ },
+ "retriever_class": "StageAwareCustomRetriever"
+}
