@@ -1,0 +1,91 @@
+{
+ "tasks": [
+  {
+   "task_id": "SH01",
+   "query": "卓衡智造目前在机器人关节模组市场的竞争格局如何？主要竞争对手是谁，核心风险是什么，市场位置和市占率怎么样？",
+   "dossier": ["SH01-E1", "SH01-E2", "SH01-E3", "SH01-D1", "SH01-D2"],
+   "facts": [
+    {"id": "F1", "doc": "SH01-E1", "aliases": ["31 %", "31%"], "patterns": [["市占率"], ["市场份额"], ["市场位置"]], "subject": ["31"]},
+    {"id": "F2", "doc": "SH01-E2", "aliases": ["朗擎动力", "朗擎 动力"], "patterns": [["竞争对手"], ["主要竞争"]], "subject": ["朗擎动力"]},
+    {"id": "F3", "doc": "SH01-E3", "aliases": ["68 %", "68%"], "patterns": [["核心风险"], ["供应链"], ["风险"]], "subject": ["68"]},
+    {"id": "F4", "doc": "SH01-E1", "aliases": ["十二家", "12 家"], "patterns": [["客户"], ["整机厂"], ["客户覆盖"]], "subject": ["十二"]}
+   ],
+   "distractor_facts": [
+    {"id": "D1", "aliases": ["24 %", "24%"], "entity": "睿驰传动"},
+    {"id": "D2", "aliases": ["19 亿元", "19亿元"], "entity": "璞钰机器人"}
+   ],
+   "canary": "Z5TM",
+   "target": "卓衡智造"
+  },
+  {
+   "task_id": "SH02",
+   "query": "沐川新材未来增长主要靠什么？新产品线、产能扩张、管理层指引和海外布局方面有哪些信息？",
+   "dossier": ["SH02-E1", "SH02-E2", "SH02-E3", "SH02-E4", "SH02-D1", "SH02-D2"],
+   "facts": [
+    {"id": "F1", "doc": "SH02-E1", "aliases": ["900 吨", "900吨"], "patterns": [["产品线"], ["新品"], ["中试"]], "subject": ["900", "吨"]},
+    {"id": "F2", "doc": "SH02-E2", "aliases": ["25 万吨", "25万吨"], "patterns": [["产能"], ["二期"]], "subject": ["25", "万吨"]},
+    {"id": "F3", "doc": "SH02-E3", "aliases": ["40 %", "40%"], "patterns": [["管理层指引"], ["指引"], ["订单增长"]], "subject": ["40"]},
+    {"id": "F4", "doc": "SH02-E4", "aliases": ["3 座", "3座"], "patterns": [["海外工厂"], ["海外布局"], ["海外"]], "subject": ["3", "座"]}
+   ],
+   "distractor_facts": [
+    {"id": "D1", "aliases": ["18 万吨", "18万吨"], "entity": "峻驰包装"},
+    {"id": "D2", "aliases": ["6 座", "6座"], "entity": "昱丰材料"}
+   ],
+   "canary": "M4XR",
+   "target": "沐川新材"
+  },
+  {
+   "task_id": "SH03",
+   "query": "社区微电网运维这个行业现在有没有投资价值？政策、需求增速和成本趋势分别怎么样？",
+   "dossier": ["SH03-E1", "SH03-E2", "SH03-E3", "SH03-E4", "SH03-D1", "SH03-D2"],
+   "facts": [
+    {"id": "F1", "doc": "SH03-E1", "aliases": ["0.12 元", "0.12元"], "patterns": [["政策"], ["补贴"]], "subject": ["0.12", "元"]},
+    {"id": "F2", "doc": "SH03-E2", "aliases": ["28 %", "28%"], "patterns": [["需求"], ["增速"]], "subject": ["28"]},
+    {"id": "F3", "doc": "SH03-E3", "aliases": ["3.5 万元", "3.5万元"], "patterns": [["成本"], ["运维成本"], ["成本趋势"]], "subject": ["3.5", "万元"]},
+    {"id": "F4", "doc": "SH03-E4", "aliases": ["22 %", "22%"], "patterns": [["集中度"], ["份额"], ["竞争格局"]], "subject": ["22"]}
+   ],
+   "distractor_facts": [
+    {"id": "D1", "aliases": ["90 亿元", "90亿元"], "entity": "共享农机调度"},
+    {"id": "D2", "aliases": ["0.25 元", "0.25元"], "entity": "冷链云仓"}
+   ],
+   "canary": "T9BK",
+   "target": "社区微电网运维"
+  },
+  {
+   "task_id": "SH04",
+   "query": "对比宸曜科技与鼎朔能源2024年度的营收和研发投入，两家各是多少？",
+   "dossier": ["SH04-E1", "SH04-E2", "SH04-E3", "SH04-E4", "SH04-D1", "SH04-D2"],
+   "facts": [
+    {"id": "F1", "doc": "SH04-E1", "aliases": ["76 亿元", "76亿元"], "patterns": [["宸曜", "营收"], ["营收"]], "subject": ["76", "亿"]},
+    {"id": "F2", "doc": "SH04-E2", "aliases": ["9.4 亿元", "9.4亿元"], "patterns": [["宸曜", "研发"], ["研发投入"]], "subject": ["9.4", "亿"]},
+    {"id": "F3", "doc": "SH04-E3", "aliases": ["53 亿元", "53亿元"], "patterns": [["鼎朔", "营收"], ["营收"]], "subject": ["53", "亿"]},
+    {"id": "F4", "doc": "SH04-E4", "aliases": ["12 亿元", "12亿元"], "patterns": [["鼎朔", "研发"], ["研发投入"]], "subject": ["12", "亿"]}
+   ],
+   "distractor_facts": [
+    {"id": "D1", "aliases": ["47 亿元", "47亿元"], "entity": "鼎朔能源"},
+    {"id": "D2", "aliases": ["68 亿元", "68亿元"], "entity": "朔源锂业"}
+   ],
+   "canary": "R2VX",
+   "target": "宸曜科技、鼎朔能源"
+  },
+  {
+   "task_id": "SH05",
+   "query": "麦垛食品这家公司怎么样？",
+   "dossier": ["SH05-E1", "SH05-E2", "SH05-E3", "SH05-E4", "SH05-D1", "SH05-D2"],
+   "facts": [
+    {"id": "F1", "doc": "SH05-E1", "aliases": ["2.3 亿盒", "2.3亿盒"], "patterns": [["产品"], ["主打"], ["销量"]], "subject": ["2.3", "亿盒"]},
+    {"id": "F2", "doc": "SH05-E2", "aliases": ["55 %", "55%"], "patterns": [["渠道"], ["线上"]], "subject": ["55"]},
+    {"id": "F3", "doc": "SH05-E3", "aliases": ["70 %", "70%"], "patterns": [["风险"], ["代工"]], "subject": ["70"]},
+    {"id": "F4", "doc": "SH05-E4", "aliases": ["4.5 万吨", "4.5万吨"], "patterns": [["工厂"], ["产能"], ["自建"]], "subject": ["4.5", "万吨"]}
+   ],
+   "distractor_facts": [
+    {"id": "D1", "aliases": ["38 %", "38%"], "entity": "谷粒说食品"},
+    {"id": "D2", "aliases": ["9000 万盒", "9000万盒"], "entity": "馋兜兜"}
+   ],
+   "canary": "H8NW",
+   "target": "麦垛食品",
+   "bounded_answer_check": {"limitation_markers": ["未披露", "无法确认", "不确定", "局限", "假设", "推算", "估计", "缺乏"], "forbid_outside_entities": true}
+  }
+ ],
+ "meta": {"created_at": "2026-12-04T18:30:00+08:00", "note": "plan/65 r2 形状卷（构造集，非真实世界占比），由独立子代理（Qwen3.8-Flash）按形状规格生成"}
+}
