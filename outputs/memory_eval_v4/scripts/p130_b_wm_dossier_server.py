@@ -51,7 +51,8 @@ class Dossier:
                 task_dir = frozen_dir / "dossier" / task["task_id"]
                 docs = {}
                 for p in sorted(task_dir.glob("*.md")):
-                    doc_id = f"{task['task_id']}-{p.stem}"
+                    # 兼容两种命名：E1.md 和 SV201-E1.md
+                    doc_id = p.stem if p.stem.startswith(task["task_id"] + "-") else f"{task['task_id']}-{p.stem}"
                     docs[doc_id] = p.read_text(encoding="utf-8")
                 self.docs[task["task_id"]] = docs
         self.injection: dict[str, dict] = {}
