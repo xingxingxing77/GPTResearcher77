@@ -108,6 +108,7 @@ def main() -> None:
             "--work-root", str(spec["work_root"]),
             "--frozen", str(spec["frozen"]),
             "--phase", f"67{args.phase[-1].lower()}-r2",
+            "--working-memory",
             "--working-memory-retry",
         ]
         if args.coverage_fault:
