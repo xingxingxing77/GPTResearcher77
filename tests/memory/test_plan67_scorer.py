@@ -213,3 +213,11 @@ def test_20_bounded_answer_missing_marker_and_outside_entity():
     res = run(report, task=task, meta=make_meta(records=[rec("FX1-E2")]), row_list=rows("FX1-E2"))
     assert res["bounded"]["ok"] is False
     assert "乙公司" in res["bounded"]["outside_entities"]
+
+
+def test_21_no_declaration_section_is_not_declared():
+    """没有声明小节时，正文提到方面词不算声明（防止已答内容被误判）。"""
+    res = run("报告提到 2024 年配额，但没有给出具体数值。")
+    f = get(res, "F1")
+    assert f["declared"] is False
+    assert res["declaration_count"] == 0

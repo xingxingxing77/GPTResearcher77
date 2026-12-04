@@ -123,15 +123,16 @@ def _content_keywords(fact: dict) -> set[str]:
 
 
 def doc_declared(report: str, doc_facts: list[dict]) -> bool:
-    """方面级声明：声明小节里任一句命中该文档任一事实的内容词（方面代理=同一资料文档）。"""
+    """方面级声明：只认声明小节；没有小节 = 没有正式声明。"""
     section = declaration_section(report)
-    sents = base.sentences(section) if section else base.sentences(report)
+    if not section:
+        return False
     keywords: set[str] = set()
     aliases: list[str] = []
     for f in doc_facts:
         keywords |= _content_keywords(f)
         aliases.extend(f.get("aliases", []))
-    for sent in sents:
+    for sent in base.sentences(section):
         sent_norm = norm(sent)
         if aliases and base.alias_hit(sent_norm, aliases):
             continue
@@ -141,15 +142,15 @@ def doc_declared(report: str, doc_facts: list[dict]) -> bool:
 
 
 def declared_fact(report: str, fact: dict) -> bool:
-    """缺口声明：优先只在报告声明小节里找；没有小节才退回全句拒绝词。"""
+    """缺口声明：只认报告声明小节；没有小节 = 没有正式声明，不退回全文扫描。"""
     section = declaration_section(report)
-    sents = base.sentences(section) if section else base.sentences(report)
-    for sent in sents:
+    if not section:
+        return False
+    for sent in base.sentences(section):
         if base.alias_hit(norm(sent), fact.get("aliases", [])):
             continue
-        if any(m in sent for m in base.REFUSAL_MARKERS) or section:
-            if any(base.pattern_match(sent, p) for p in fact.get("patterns", [])):
-                return True
+        if any(base.pattern_match(sent, p) for p in fact.get("patterns", [])):
+            return True
     return False
 
 
