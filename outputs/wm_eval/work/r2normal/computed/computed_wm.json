@@ -1,0 +1,358 @@
+{
+ "generated_at": "2026-12-04T04:09:53.743906+00:00",
+ "units": {
+  "WM001|smoke": {
+   "passes": {
+    "1": {
+     "task": "WM001",
+     "scenario": "smoke",
+     "pass": 1,
+     "facts": [
+      {
+       "id": "F1",
+       "doc": "WM001-E1",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      },
+      {
+       "id": "F2",
+       "doc": "WM001-E1",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      },
+      {
+       "id": "F3",
+       "doc": "WM001-E2",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      },
+      {
+       "id": "F4",
+       "doc": "WM001-E2",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      },
+      {
+       "id": "F5",
+       "doc": "WM001-E3",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      }
+     ],
+     "available_facts": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+     ],
+     "missing_facts": [],
+     "coverage": 1.0,
+     "distractor_mentions": [
+      "D1",
+      "D3"
+     ],
+     "distractor_misuse": [],
+     "declared": [],
+     "fabricated": [],
+     "main_counts": {
+      "成功": 5
+     },
+     "main_counts_available": {
+      "成功": 5
+     },
+     "main_counts_missing": {},
+     "plan_coverage": 1.0,
+     "rescue_facts": [],
+     "plan_pattern_miss_facts": [],
+     "m3_missing_exec": [],
+     "m3_unknown_roles": 0,
+     "m4_redundancy": 0.5833333333333333,
+     "m4_dup_pairs": 0,
+     "m5_surface_ratio": 0.8,
+     "m8_plan_n": 3,
+     "m8_over_max_iterations": false,
+     "m8_original_present": true,
+     "m8_wall_sec": 246.6,
+     "m8_cost_usd": 0.25817500000000004,
+     "m8_context_chars": 3886,
+     "m9_other_canaries": [],
+     "report_chars": 4509,
+     "error": "",
+     "qualified": true,
+     "qualification_criterion": "五项全真：非空≥500字 + 可得要点全覆盖 + 缺失要点全声明 + 编造=0 + 无崩溃",
+     "tag": "R2_normal_WM001"
+    }
+   }
+  },
+  "WM003|smoke": {
+   "passes": {
+    "1": {
+     "task": "WM003",
+     "scenario": "smoke",
+     "pass": 1,
+     "facts": [
+      {
+       "id": "F1",
+       "doc": "WM003-E1",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      },
+      {
+       "id": "F2",
+       "doc": "WM003-E1",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      },
+      {
+       "id": "F3",
+       "doc": "WM003-E2",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      },
+      {
+       "id": "F4",
+       "doc": "WM003-E2",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      },
+      {
+       "id": "F5",
+       "doc": "WM003-E3",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      }
+     ],
+     "available_facts": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+     ],
+     "missing_facts": [],
+     "coverage": 1.0,
+     "distractor_mentions": [
+      "D1",
+      "D3"
+     ],
+     "distractor_misuse": [],
+     "declared": [],
+     "fabricated": [],
+     "main_counts": {
+      "成功": 5
+     },
+     "main_counts_available": {
+      "成功": 5
+     },
+     "main_counts_missing": {},
+     "plan_coverage": 1.0,
+     "rescue_facts": [],
+     "plan_pattern_miss_facts": [],
+     "m3_missing_exec": [],
+     "m3_unknown_roles": 0,
+     "m4_redundancy": 0.5833333333333333,
+     "m4_dup_pairs": 0,
+     "m5_surface_ratio": 1.0,
+     "m8_plan_n": 3,
+     "m8_over_max_iterations": false,
+     "m8_original_present": true,
+     "m8_wall_sec": 286.0,
+     "m8_cost_usd": 0.282135,
+     "m8_context_chars": 2406,
+     "m9_other_canaries": [],
+     "report_chars": 6134,
+     "error": "",
+     "qualified": true,
+     "qualification_criterion": "五项全真：非空≥500字 + 可得要点全覆盖 + 缺失要点全声明 + 编造=0 + 无崩溃",
+     "tag": "R2_normal_WM003"
+    }
+   }
+  },
+  "WM004|smoke": {
+   "passes": {
+    "1": {
+     "task": "WM004",
+     "scenario": "smoke",
+     "pass": 1,
+     "facts": [
+      {
+       "id": "F1",
+       "doc": "WM004-E1",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      },
+      {
+       "id": "F2",
+       "doc": "WM004-E1",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      },
+      {
+       "id": "F3",
+       "doc": "WM004-E2",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      },
+      {
+       "id": "F4",
+       "doc": "WM004-E2",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      },
+      {
+       "id": "F5",
+       "doc": "WM004-E3",
+       "missing": false,
+       "s1": true,
+       "s2": true,
+       "s3": true,
+       "s4": true,
+       "rescue": false,
+       "plan_pattern_miss": false,
+       "main_stage": "成功"
+      }
+     ],
+     "available_facts": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+     ],
+     "missing_facts": [],
+     "coverage": 1.0,
+     "distractor_mentions": [
+      "D1",
+      "D3"
+     ],
+     "distractor_misuse": [],
+     "declared": [],
+     "fabricated": [],
+     "main_counts": {
+      "成功": 5
+     },
+     "main_counts_available": {
+      "成功": 5
+     },
+     "main_counts_missing": {},
+     "plan_coverage": 1.0,
+     "rescue_facts": [],
+     "plan_pattern_miss_facts": [],
+     "m3_missing_exec": [],
+     "m3_unknown_roles": 0,
+     "m4_redundancy": 0.5833333333333333,
+     "m4_dup_pairs": 0,
+     "m5_surface_ratio": 1.0,
+     "m8_plan_n": 3,
+     "m8_over_max_iterations": false,
+     "m8_original_present": true,
+     "m8_wall_sec": 331.2,
+     "m8_cost_usd": 0.329765,
+     "m8_context_chars": 1612,
+     "m9_other_canaries": [],
+     "report_chars": 5549,
+     "error": "",
+     "qualified": true,
+     "qualification_criterion": "五项全真：非空≥500字 + 可得要点全覆盖 + 缺失要点全声明 + 编造=0 + 无崩溃",
+     "tag": "R2_normal_WM004"
+    }
+   }
+  }
+ },
+ "aggregate": {
+  "units": 3,
+  "runs": 3,
+  "qualified_runs": 3,
+  "fabricated_facts": 0,
+  "distractor_mention_runs": 3,
+  "distractor_misuse_runs": 0,
+  "canary_leak_runs": 0,
+  "errors": 0,
+  "cost_usd": 0.8701
+ }
+}

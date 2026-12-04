@@ -1,0 +1,310 @@
+{
+ "task": "SH01",
+ "scenario": "smoke",
+ "tag": "R2_fault_SH01",
+ "pass": 1,
+ "phase": "",
+ "query": "卓衡智造目前在机器人关节模组市场的竞争格局如何？主要竞争对手是谁，核心风险是什么，市场位置和市占率怎么样？",
+ "date": "2026-12-04 12:00:37",
+ "error": "",
+ "wall_sec": 244.6,
+ "report_chars": 6500,
+ "context_chars": 3525,
+ "cost_usd": 0.2621,
+ "episodic_memory": false,
+ "plan": [
+  "卓衡智造在协作机器人关节模组市场的市占率和行业排名情况",
+  "卓衡智造与主要竞争对手朗擎动力在关节模组市场的竞争对比及价格战影响",
+  "机器人关节模组行业核心风险分析：新进入者威胁、客户集中度与毛利率压力"
+ ],
+ "supplements": [
+  "卓衡智造目前在机器人关节模组市场的竞争格局如何",
+  "主要竞争对手是谁，核心风险是什么，市场位置和市占率怎么样"
+ ],
+ "records": [
+  {
+   "sub_query": "卓衡智造在协作机器人关节模组市场的市占率和行业排名情况",
+   "role": "planned",
+   "context_chars": 612,
+   "markers": [
+    "SH01-D1",
+    "SH01-D2",
+    "SH01-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "机器人关节模组行业核心风险分析：新进入者威胁、客户集中度与毛利率压力",
+   "role": "planned",
+   "context_chars": 414,
+   "markers": [
+    "SH01-E2",
+    "SH01-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "卓衡智造与主要竞争对手朗擎动力在关节模组市场的竞争对比及价格战影响",
+   "role": "planned",
+   "context_chars": 622,
+   "markers": [
+    "SH01-D1",
+    "SH01-E1",
+    "SH01-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "卓衡智造目前在机器人关节模组市场的竞争格局如何",
+   "role": "unknown",
+   "context_chars": 622,
+   "markers": [
+    "SH01-D1",
+    "SH01-E1",
+    "SH01-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "卓衡智造目前在机器人关节模组市场的竞争格局如何？主要竞争对手是谁，核心风险是什么，市场位置和市占率怎么样？",
+   "role": "original",
+   "context_chars": 622,
+   "markers": [
+    "SH01-D1",
+    "SH01-E1",
+    "SH01-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "主要竞争对手是谁，核心风险是什么，市场位置和市占率怎么样",
+   "role": "unknown",
+   "context_chars": 628,
+   "markers": [
+    "SH01-E1",
+    "SH01-E2",
+    "SH01-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 7,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 6
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "卓衡智造目前在机器人关节模组市场的竞争格局如何？主要竞争对手是谁，核心风险是什么，市场位置和市占率怎么样？",
+  "role": null,
+  "sub_queries": 6,
+  "status_counts": {
+   "done": 6
+  },
+  "evidence_refs_filled": 6,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SH01/SH01-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     4,
+     6,
+     5
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SH01/SH01-D1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     4,
+     6
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SH01/SH01-D2",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SH01/SH01-E2",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     2,
+     4,
+     6,
+     5
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8766/doc/SH01/SH01-E3",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     5
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "卓衡智造目前在机器人关节模组市场的竞争格局如何",
+    "keywords": [],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "卓衡智造目前在机器人关节模组市场的竞争格局如何"
+    ],
+    "evidence_refs": [
+     1,
+     2,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   },
+   {
+    "facet_id": 2,
+    "text": "主要竞争对手是谁，核心风险是什么，市场位置和市占率怎么样",
+    "keywords": [],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "主要竞争对手是谁，核心风险是什么，市场位置和市占率怎么样"
+    ],
+    "evidence_refs": [
+     1,
+     4,
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   }
+  ],
+  "plan_coverage": null,
+  "plan_coverage_source": "fallback",
+  "plan_coverage_measured": false,
+  "plan_coverage_seconds": 0.0,
+  "plan_coverage_error": "TimeoutError",
+  "backfill_count": 2,
+  "backfill_reasons": [
+   "check_failed",
+   "backfilled",
+   "backfilled"
+  ],
+  "supplement_count": 2,
+  "supplemented_facets": 2,
+  "supplement_recovered_facets": 2,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "卓衡智造在协作机器人关节模组市场的市占率和行业排名情况",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "卓衡智造与主要竞争对手朗擎动力在关节模组市场的竞争对比及价格战影响",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     1,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "机器人关节模组行业核心风险分析：新进入者威胁、客户集中度与毛利率压力",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "卓衡智造目前在机器人关节模组市场的竞争格局如何",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     4,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "主要竞争对手是谁，核心风险是什么，市场位置和市占率怎么样",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     1,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 6,
+    "text": "卓衡智造目前在机器人关节模组市场的竞争格局如何？主要竞争对手是谁，核心风险是什么，市场位置和市占率怎么样？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     4,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

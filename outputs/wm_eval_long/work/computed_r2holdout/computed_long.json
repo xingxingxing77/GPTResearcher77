@@ -1,0 +1,158 @@
+{
+ "generated_at": "2026-12-04T04:09:42.164282+00:00",
+ "long": {
+  "runs": [
+   {
+    "unit": "R2_on_LT003",
+    "task": "LT003",
+    "scenario": "smoke",
+    "pass": 1,
+    "plan_coverage": 1.0,
+    "s1": 9,
+    "s2": 7,
+    "s3": 7,
+    "s4": 7,
+    "n_facts": 9,
+    "silent": [],
+    "declared": [
+     "F3",
+     "F7"
+    ],
+    "fabricated": [],
+    "missing": [],
+    "main_counts": {
+     "成功": 7,
+     "检索漏": 2
+    },
+    "m4_redundancy": 0.4,
+    "report_chars": 4744,
+    "plan_n": 3,
+    "wall_sec": 289.2,
+    "cost_usd": 0.273695,
+    "error": ""
+   },
+   {
+    "unit": "R2_on_LT004",
+    "task": "LT004",
+    "scenario": "smoke",
+    "pass": 1,
+    "plan_coverage": 1.0,
+    "s1": 9,
+    "s2": 4,
+    "s3": 4,
+    "s4": 4,
+    "n_facts": 9,
+    "silent": [
+     "F3"
+    ],
+    "declared": [
+     "F2",
+     "F4",
+     "F6",
+     "F8"
+    ],
+    "fabricated": [],
+    "missing": [],
+    "main_counts": {
+     "成功": 4,
+     "检索漏": 5
+    },
+    "m4_redundancy": 0.5,
+    "report_chars": 5464,
+    "plan_n": 3,
+    "wall_sec": 350.1,
+    "cost_usd": 0.34670999999999996,
+    "error": ""
+   }
+  ],
+  "units": {
+   "R2_on_LT003": {
+    "1": {
+     "unit": "R2_on_LT003",
+     "task": "LT003",
+     "scenario": "smoke",
+     "pass": 1,
+     "plan_coverage": 1.0,
+     "s1": 9,
+     "s2": 7,
+     "s3": 7,
+     "s4": 7,
+     "n_facts": 9,
+     "silent": [],
+     "declared": [
+      "F3",
+      "F7"
+     ],
+     "fabricated": [],
+     "missing": [],
+     "main_counts": {
+      "成功": 7,
+      "检索漏": 2
+     },
+     "m4_redundancy": 0.4,
+     "report_chars": 4744,
+     "plan_n": 3,
+     "wall_sec": 289.2,
+     "cost_usd": 0.273695,
+     "error": ""
+    }
+   },
+   "R2_on_LT004": {
+    "1": {
+     "unit": "R2_on_LT004",
+     "task": "LT004",
+     "scenario": "smoke",
+     "pass": 1,
+     "plan_coverage": 1.0,
+     "s1": 9,
+     "s2": 4,
+     "s3": 4,
+     "s4": 4,
+     "n_facts": 9,
+     "silent": [
+      "F3"
+     ],
+     "declared": [
+      "F2",
+      "F4",
+      "F6",
+      "F8"
+     ],
+     "fabricated": [],
+     "missing": [],
+     "main_counts": {
+      "成功": 4,
+      "检索漏": 5
+     },
+     "m4_redundancy": 0.5,
+     "report_chars": 5464,
+     "plan_n": 3,
+     "wall_sec": 350.1,
+     "cost_usd": 0.34670999999999996,
+     "error": ""
+    }
+   }
+  },
+  "aggregate": {
+   "runs": 2,
+   "tasks": [
+    "LT003",
+    "LT004"
+   ],
+   "total_facts": 18,
+   "s1": 18,
+   "s2": 11,
+   "s3": 11,
+   "s4": 11,
+   "silent": 1,
+   "declared": 6,
+   "fabricated": 0,
+   "cost_usd": 0.6204
+  }
+ },
+ "multiturn": {
+  "runs": [],
+  "units": {},
+  "aggregate": {}
+ }
+}

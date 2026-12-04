@@ -1,0 +1,399 @@
+{
+ "task": "SH05",
+ "scenario": "smoke",
+ "tag": "R2_on_SH05",
+ "pass": 1,
+ "phase": "",
+ "query": "麦垛食品这家公司怎么样？",
+ "date": "2026-12-04 12:04:00",
+ "error": "",
+ "wall_sec": 310.2,
+ "report_chars": 4864,
+ "context_chars": 2868,
+ "cost_usd": 0.28891,
+ "episodic_memory": false,
+ "plan": [
+  "麦垛食品公司口碑怎么样 消费者对坚果礼盒的评价",
+  "麦垛食品自建中央工厂产能爬坡进展及代工依赖情况",
+  "麦垛食品与谷粒说食品坚果礼盒对比哪个更好"
+ ],
+ "supplements": [
+  "麦垛食品公司简介 成立时间 主营业务 公司规模 融资历程 营收经营状况",
+  "麦垛食品 食品安全问题 消费者投诉 行政处罚 法律诉讼 负面舆情"
+ ],
+ "records": [
+  {
+   "sub_query": "麦垛食品自建中央工厂产能爬坡进展及代工依赖情况",
+   "role": "planned",
+   "context_chars": 543,
+   "markers": [
+    "SH05-D1",
+    "SH05-E3",
+    "SH05-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "麦垛食品公司口碑怎么样 消费者对坚果礼盒的评价",
+   "role": "planned",
+   "context_chars": 170,
+   "markers": [
+    "SH05-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "麦垛食品与谷粒说食品坚果礼盒对比哪个更好",
+   "role": "planned",
+   "context_chars": 539,
+   "markers": [
+    "SH05-D1",
+    "SH05-E1",
+    "SH05-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "麦垛食品公司简介 成立时间 主营业务 公司规模 融资历程 营收经营状况",
+   "role": "unknown",
+   "context_chars": 539,
+   "markers": [
+    "SH05-D1",
+    "SH05-E1",
+    "SH05-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "麦垛食品 食品安全问题 消费者投诉 行政处罚 法律诉讼 负面舆情",
+   "role": "unknown",
+   "context_chars": 533,
+   "markers": [
+    "SH05-E1",
+    "SH05-E3",
+    "SH05-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "麦垛食品这家公司怎么样？",
+   "role": "original",
+   "context_chars": 539,
+   "markers": [
+    "SH05-D1",
+    "SH05-E1",
+    "SH05-E4"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 7,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 6
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "麦垛食品这家公司怎么样？",
+  "role": null,
+  "sub_queries": 6,
+  "status_counts": {
+   "done": 6
+  },
+  "evidence_refs_filled": 6,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SH05/SH05-E4",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SH05/SH05-E3",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     5
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SH05/SH05-D1",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     3,
+     4,
+     6
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SH05/SH05-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "麦垛食品是一家什么公司（成立时间、主营业务、公司规模）？",
+    "keywords": [
+     "麦垛食品",
+     "公司简介",
+     "成立时间",
+     "主营业务",
+     "规模"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "麦垛食品公司简介 成立时间 主营业务 公司规模 融资历程 营收经营状况"
+    ],
+    "evidence_refs": [
+     1,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   },
+   {
+    "facet_id": 2,
+    "text": "消费者对麦垛食品产品（如坚果礼盒）的口碑和评价如何？",
+    "keywords": [
+     "麦垛食品",
+     "口碑",
+     "消费者评价",
+     "坚果礼盒"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   },
+   {
+    "facet_id": 3,
+    "text": "麦垛食品的生产与供应链能力如何（中央工厂产能、代工依赖）？",
+    "keywords": [
+     "麦垛食品",
+     "中央工厂",
+     "产能",
+     "代工"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   },
+   {
+    "facet_id": 4,
+    "text": "麦垛食品与同类竞品（如谷粒说食品）相比孰优孰劣？",
+    "keywords": [
+     "麦垛食品",
+     "谷粒说食品",
+     "对比",
+     "坚果礼盒"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   },
+   {
+    "facet_id": 5,
+    "text": "麦垛食品的经营状况如何（营收、融资、销售渠道规模）？",
+    "keywords": [
+     "麦垛食品",
+     "营收",
+     "融资",
+     "经营状况",
+     "渠道"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "麦垛食品公司简介 成立时间 主营业务 公司规模 融资历程 营收经营状况"
+    ],
+    "evidence_refs": [
+     1,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   },
+   {
+    "facet_id": 6,
+    "text": "麦垛食品是否存在风险或负面信息（食品安全、投诉、行政处罚、诉讼）？",
+    "keywords": [
+     "麦垛食品",
+     "食品安全",
+     "投诉",
+     "行政处罚",
+     "负面"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "麦垛食品 食品安全问题 消费者投诉 行政处罚 法律诉讼 负面舆情"
+    ],
+    "evidence_refs": [
+     1,
+     2,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": ""
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 36.3,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 2,
+  "supplemented_facets": 3,
+  "supplement_recovered_facets": 3,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "麦垛食品公司口碑怎么样 消费者对坚果礼盒的评价",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "麦垛食品自建中央工厂产能爬坡进展及代工依赖情况",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "麦垛食品与谷粒说食品坚果礼盒对比哪个更好",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     4,
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "麦垛食品公司简介 成立时间 主营业务 公司规模 融资历程 营收经营状况",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     1,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "麦垛食品 食品安全问题 消费者投诉 行政处罚 法律诉讼 负面舆情",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     2,
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 6,
+    "text": "麦垛食品这家公司怎么样？",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     1,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}
