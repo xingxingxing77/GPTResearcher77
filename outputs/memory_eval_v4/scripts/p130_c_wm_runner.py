@@ -175,6 +175,24 @@ def install_patches() -> None:
     RUN_STATE["retriever_class"] = StageAwareCustomRetriever
 
 
+def install_coverage_fault(mode: str) -> None:
+    """plan/65 r2 故障注入：让覆盖检查 LLM 调用超时或返回非法 JSON。
+
+    只替换 researcher 模块命名空间里的 create_chat_completion（该模块内仅
+    _check_plan_coverage 使用），不影响规划/作答等其他 LLM 调用。
+    """
+    import asyncio
+
+    import gpt_researcher.stages.researcher as rs
+
+    async def faulty(*args, **kwargs):
+        if mode == "timeout":
+            raise asyncio.TimeoutError()
+        return "覆盖检查故障注入：这不是合法 JSON"
+
+    rs.create_chat_completion = faulty
+
+
 def http_get(path: str) -> dict:
     import httpx
 
@@ -452,6 +470,12 @@ def main() -> None:
         action="store_true",
         help="plan/63 P1：只对 retrieval_error 做一次有界补查",
     )
+    parser.add_argument(
+        "--coverage-fault",
+        default=None,
+        choices=["timeout", "garbage"],
+        help="plan/65 r2：注入覆盖检查超时/非法 JSON，验证兜底与声明",
+    )
     args = parser.parse_args()
 
     load_env(
@@ -464,6 +488,8 @@ def main() -> None:
     payload = verify_frozen(frozen_dir)
     task = next(t for t in payload["tasks"] if t["task_id"] == args.task)
     install_patches()
+    if args.coverage_fault:
+        install_coverage_fault(args.coverage_fault)
 
     exclude_docs = [x for x in (args.exclude_docs or "").split(",") if x]
     work_root = Path(args.work_root) if args.work_root else None
