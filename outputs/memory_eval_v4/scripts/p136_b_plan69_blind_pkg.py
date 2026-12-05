@@ -115,15 +115,16 @@ def build_package(
     )
     (out / "blind_evaluator_prompt.md").write_text(EVALUATOR_PROMPT, encoding="utf-8")
 
-    # 自检：材料里不得出现声明小节标题、任何单元名、批跑前缀
+    # 自检：材料里不得出现声明小节标题、任何单元名、批跑前缀（取单元名的第一段，如 P69A / P69B）
     unit_names = set(code_to_unit.values())
+    prefixes = sorted({name.split("_", 1)[0] for name in unit_names if "_" in name})
     problems: list[str] = []
     for shard in shards:
         for it in shard:
             text = json.dumps(it, ensure_ascii=False)
             if "未覆盖/未完成方面" in it["report"]:
                 problems.append(f"{it['item']} 含声明小节标题")
-            if "P69A" in text or any(name in text for name in unit_names):
+            if any(p in text for p in prefixes) or any(name in text for name in unit_names):
                 problems.append(f"{it['item']} 含单元名或批跑前缀")
     return {
         "materials": len(items),

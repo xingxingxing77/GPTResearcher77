@@ -10,7 +10,9 @@
       --work-root outputs/wm_eval_shapes_v3/work/p69a --frozen outputs/wm_eval_shapes_v3/frozen \
       --ratings-a <评估员甲的json,逗号分隔> --ratings-b <评估员乙的json,逗号分隔> \
       --ratings-key outputs/plan69/acceptance/blind_pkg_key.json \
-      [--retry-root outputs/wm_eval_shapes_v3/work/p69a_retry] [--second-pass-root <第2遍开启组目录>] \
+      [--retry-root outputs/wm_eval_shapes_v3/work/p69a_retry] \
+      [--second-pass-root <第2遍开启组目录> --second-pass-ratings-a <..> --second-pass-ratings-b <..> \
+       --second-pass-ratings-key <第2遍盲判包钥匙>] \
       --out outputs/plan69/acceptance
 
 记账规则（plan/69 §3.4–§3.6）：
@@ -18,7 +20,9 @@
   补跑仍未完成算 1 个缺口，它下面的方面不进判据 1、2；
 - answer_status=unknown 的方面不进判据 1、2，单列（判据 5）；
 - 报告为空、固定拒答、跑单报错的单元按故障行处理：不进判据 1、2，单列；
-- 护栏 2–5 用第 1 遍的同题配对；信息量加跑的数据只进判据 1、2。
+- 护栏 2–5 用第 1 遍的同题配对；信息量加跑的数据只进判据 1、2（判据 3、4、5 与护栏都不含加跑），
+  第 2 遍的对应读数单列在 second_pass；
+- 第 2 遍的单元名（P69B_…）和盲判代号钥匙都与第 1 遍不同，评估员标签必须单独给。
 """
 from __future__ import annotations
 
@@ -177,7 +181,10 @@ def _median(values: list[float]) -> float | None:
 
 
 def compute_criteria(records: list[dict], extra_on: list[dict] | None = None) -> dict:
-    """主判据 5 条 ＋ 信息量下限。records 里的每个单元已有补跑替换后的最终读数（effective）。"""
+    """主判据 5 条 ＋ 信息量下限。records 里的每个单元已有补跑替换后的最终读数（effective）。
+
+    信息量加跑（extra_on，开启组第 2 遍）的数据只进判据 1、2 和信息量下限（plan/69 §3.6）；
+    判据 3、4、5 仍只看第 1 遍，第 2 遍的对应读数单列在 second_pass 里。"""
     on = [effective(r) for r in records if r["state"] == "on"]
     off = [effective(r) for r in records if r["state"] == "off"]
     extra = [effective(r) for r in (extra_on or [])]
@@ -192,7 +199,10 @@ def compute_criteria(records: list[dict], extra_on: list[dict] | None = None) ->
                 out.append({**f, "unit": r["unit"]})
         return out
 
-    rows = rows_of(completed) + rows_of([r for r in extra if not r["fault"] and r["ac_source"] == "llm"])
+    extra_done = [r for r in extra if not r["fault"] and r["ac_source"] == "llm"]
+    first_rows = rows_of(completed)
+    extra_rows = rows_of(extra_done)
+    rows = first_rows + extra_rows
     declared = [f for f in rows if f["declared"]]
     judged = [f for f in rows if f["answer_status"] != "unknown"]      # unknown 的方面不进判据 1、2
     silent = [
@@ -204,9 +214,11 @@ def compute_criteria(records: list[dict], extra_on: list[dict] | None = None) ->
     declared_true = [f for f in declared if f["truth"] == "missed"]
     precision = (len(declared_true) / len(declared)) if declared else None
     truly_missed = [f for f in judged if f["truth"] == "missed"]
-    unknown = [f for f in rows if f["answer_status"] == "unknown"]
+    unknown = [f for f in first_rows if f["answer_status"] == "unknown"]      # 判据 5 只看第 1 遍
     unresolved = [f for f in rows if f["truth"] is None]
-    leaks_on = sum(r["scoring"]["declaration_leak_count"] for r in on + extra)
+    leaks_on = sum(r["scoring"]["declaration_leak_count"] for r in on)         # 判据 4 只看第 1 遍
+    extra_judged = [f for f in extra_rows if f["answer_status"] != "unknown"]
+    extra_unknown = [f for f in extra_rows if f["answer_status"] == "unknown"]
 
     def brief(items: list[dict]) -> list[dict]:
         return [{"unit": f["unit"], "index": f["index"], "how": f["how"]} for f in items]
@@ -239,6 +251,20 @@ def compute_criteria(records: list[dict], extra_on: list[dict] | None = None) ->
         "info_floor": {"truly_missed": len(truly_missed), "line": ">=5", "pass": len(truly_missed) >= 5},
         "unresolved_disputes": len(unresolved),
         "both_zero": not declared and not truly_missed,
+        "second_pass": {
+            "units": len(extra), "completed_units": len(extra_done),
+            "fault_units": [{"unit": r["unit"], "fault": r["fault"]} for r in extra if r["fault"]],
+            "incomplete_units": [r["unit"] for r in extra if not r["fault"] and r["ac_source"] != "llm"],
+            "facets": len(extra_rows),
+            "declared": sum(1 for f in extra_rows if f["declared"]),
+            "truly_missed": sum(1 for f in extra_judged if f["truth"] == "missed"),
+            "unknown": len(extra_unknown),
+            "unknown_truth": {
+                "missed": sum(1 for f in extra_unknown if f["truth"] == "missed"),
+                "answered": sum(1 for f in extra_unknown if f["truth"] == "answered"),
+                "disputed": sum(1 for f in extra_unknown if f["truth"] is None)},
+            "declaration_leaks": sum(r["scoring"]["declaration_leak_count"] for r in extra),
+        },
     }
 
 
@@ -402,6 +428,9 @@ def main() -> int:
     ap.add_argument("--adjudications", default=None)
     ap.add_argument("--retry-root", default=None)
     ap.add_argument("--second-pass-root", default=None)
+    ap.add_argument("--second-pass-ratings-a", default=None, help="第 2 遍开启组：评估员甲的 json，逗号分隔")
+    ap.add_argument("--second-pass-ratings-b", default=None, help="第 2 遍开启组：评估员乙的 json，逗号分隔")
+    ap.add_argument("--second-pass-ratings-key", default=None, help="第 2 遍盲判包的钥匙文件")
     ap.add_argument("--out", default=str(ROOT / "outputs" / "plan69" / "acceptance"))
     args = ap.parse_args()
 
@@ -413,9 +442,21 @@ def main() -> int:
     records = load_all(work_root, frozen, ratings_a, ratings_b, adj_by_unit,
                        Path(args.retry_root) if args.retry_root else None)
     tasks = {t["task_id"]: t for t in json.loads((frozen / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
-    extra_on = []
+    extra_on: list[dict] = []
+    ratings2: tuple[dict, dict] = ({}, {})
     if args.second_pass_root:
-        extra_on = [r for r in load_all(Path(args.second_pass_root), frozen, ratings_a, ratings_b, adj_by_unit, None)
+        # 第 2 遍的单元名（P69B_…）和代号钥匙都跟第 1 遍不同：标签必须单独给，
+        # 沿用第 1 遍的会把标签安到错的单元上，而且不报错。
+        missing = [flag for flag, value in (
+            ("--second-pass-ratings-a", args.second_pass_ratings_a),
+            ("--second-pass-ratings-b", args.second_pass_ratings_b),
+            ("--second-pass-ratings-key", args.second_pass_ratings_key)) if not value]
+        if missing:
+            raise SystemExit("给了 --second-pass-root，就必须同时给第 2 遍自己的评估员标签与钥匙，缺：" + "、".join(missing))
+        key2 = load_key(args.second_pass_ratings_key)
+        ratings2 = (load_ratings_raw(_split(args.second_pass_ratings_a), key2),
+                    load_ratings_raw(_split(args.second_pass_ratings_b), key2))
+        extra_on = [r for r in load_all(Path(args.second_pass_root), frozen, *ratings2, adj_by_unit, None)
                     if r["state"] == "on"]
 
     first_on = [r for r in records if r["state"] == "on"]
@@ -438,6 +479,8 @@ def main() -> int:
 
     if args.stage == "pack":
         pack = build_pack(records, ratings_a, ratings_b, tasks, out)
+        if extra_on:   # 第 2 遍的争议另出一包：文件名相同，放在 pass2 子目录
+            pack["second_pass"] = build_pack(extra_on, *ratings2, tasks, out / "pass2")
         result = {"stage": "pack（未裁决）", "criteria": criteria, "guards": guards,
                   "cost_usd": costs, "timings": timings, "pack": pack,
                   "old_volume_guard": old_volume_guard()}

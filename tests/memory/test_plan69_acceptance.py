@@ -6,6 +6,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "outputs" / "memory_eval_v4" / "scripts"))
 import p136_b_plan69_blind_pkg as blindpkg  # noqa: E402
@@ -125,6 +127,33 @@ def test_criteria_second_pass_feeds_c1_c2() -> None:
     second = rec("P69A_SV901_on", "on", "llm", [row(0, "missing", "missed"), row(1, "answered", "answered")])
     c = acc.compute_criteria([first], [second])
     assert c["info_floor"]["truly_missed"] == 2 and c["facets_in_completed"] == 3
+
+
+def test_criteria_silent_miss_in_second_pass_counts() -> None:
+    """第 2 遍里产品没声明的确实未回答，同样算悄悄漏答。"""
+    first = rec("P69A_SV901_on", "on", "llm", [row(0, "answered", "answered")])
+    second = rec("P69B_SV901_on", "on", "llm", [row(0, "answered", "missed")])
+    c = acc.compute_criteria([first], [second])
+    assert c["c1_silent_miss"]["value"] == 1
+    assert [(x["unit"], x["index"]) for x in c["c1_silent_miss"]["list"]] == [("P69B_SV901_on", 0)]
+
+
+def test_criteria_second_pass_stays_out_of_c4_c5_and_is_listed_separately() -> None:
+    """加跑的数据只进判据 1、2 和信息量下限（plan/69 §3.6）：判据 4、5 仍只看第 1 遍，第 2 遍的读数单列。"""
+    first = rec("P69A_SV901_on", "on", "llm", [row(0, "unknown", "answered")])
+    second = rec("P69B_SV901_on", "on", "llm",
+                 [row(0, "unknown", "answered"), row(1, "missing", "missed"), row(2, "answered", "answered")],
+                 leaks=3)
+    c = acc.compute_criteria([first], [second])
+    assert c["c5_unknown_facets"]["value"] == 1 and c["c5_unknown_facets"]["pass"] is True
+    assert c["c4_declaration_leak"] == {"value": 0, "line": "=0", "pass": True}
+    assert c["c1_silent_miss"]["value"] == 0 and c["info_floor"]["truly_missed"] == 1   # 这两条两遍合计
+    assert c["second_pass"] == {
+        "units": 1, "completed_units": 1, "fault_units": [], "incomplete_units": [],
+        "facets": 3, "declared": 1, "truly_missed": 1, "unknown": 1,
+        "unknown_truth": {"missed": 0, "answered": 1, "disputed": 0}, "declaration_leaks": 3,
+    }
+    assert acc.compute_criteria([first])["second_pass"]["units"] == 0                  # 没加跑就是空块
 
 
 def test_off_units_never_enter_criteria() -> None:
@@ -320,3 +349,64 @@ def _frozen(tmp_path: Path) -> Path:
     frozen.mkdir(exist_ok=True)
     (frozen / "tasks.json").write_text('{"tasks": []}', encoding="utf-8")
     return frozen
+
+
+# ---------------------------------------------------------------- 命令行：第 2 遍的标签必须单独给
+
+
+def _main(monkeypatch, *argv: str) -> int:
+    monkeypatch.setattr(sys, "argv", ["p139_c", *argv])
+    return acc.main()
+
+
+def _second_pass(tmp_path: Path) -> tuple[Path, list[str]]:
+    """第 2 遍开启组：1 个单元（P69B 前缀）、自己的代号钥匙；两位评估员对它的 3 个方面一致判没答。"""
+    pass2 = tmp_path / "pass2"
+    _write_unit(pass2, "P69B_SV901_on", ON_FACETS, "llm", ON_REPORT)
+    (tmp_path / "key2.json").write_text(json.dumps({"code_to_unit": {"B01": "P69B_SV901_on"}}), encoding="utf-8")
+    votes = [{"item": "B01", "facet_index": i, "answered": False, "note": "正文里没有这句"} for i in range(3)]
+    for name, evaluator in (("a2.json", "A"), ("b2.json", "B")):
+        (tmp_path / name).write_text(
+            json.dumps({"evaluator": evaluator, "ratings": votes}, ensure_ascii=False), encoding="utf-8")
+    return pass2, ["--second-pass-ratings-a", str(tmp_path / "a2.json"),
+                   "--second-pass-ratings-b", str(tmp_path / "b2.json"),
+                   "--second-pass-ratings-key", str(tmp_path / "key2.json")]
+
+
+def test_main_refuses_second_pass_without_its_own_ratings(monkeypatch, tmp_path) -> None:
+    """第 2 遍的单元名和代号钥匙都跟第 1 遍不同：不给它自己的标签就拒绝——
+    沿用第 1 遍的会把标签安到错的单元上，而且不报错。"""
+    frozen, work = _fixture(tmp_path)
+    ra, rb, key, _ = _ratings(tmp_path, {"B01": "P69A_SV901_on", "B02": "P69A_SV901_off"})
+    pass2, _ = _second_pass(tmp_path)
+    with pytest.raises(SystemExit) as exc:
+        _main(monkeypatch, "final", "--work-root", str(work), "--frozen", str(frozen),
+              "--ratings-a", ra[0], "--ratings-b", rb[0], "--ratings-key", key[0],
+              "--second-pass-root", str(pass2), "--out", str(tmp_path / "acc"))
+    assert all(flag in str(exc.value.code) for flag in
+               ("--second-pass-ratings-a", "--second-pass-ratings-b", "--second-pass-ratings-key"))
+
+
+def test_main_reads_second_pass_with_its_own_key(monkeypatch, tmp_path) -> None:
+    """两遍的代号都是 B01，但指的是不同单元：第 2 遍必须按它自己的钥匙把代号翻回 P69B 单元。"""
+    frozen, work = _fixture(tmp_path)
+    ra, rb, key, _ = _ratings(tmp_path, {"B01": "P69A_SV901_on", "B02": "P69A_SV901_off"})
+    pass2, second_flags = _second_pass(tmp_path)
+    out = tmp_path / "acc"
+    common = ["--work-root", str(work), "--frozen", str(frozen),
+              "--ratings-a", ra[0], "--ratings-b", rb[0], "--ratings-key", key[0],
+              "--second-pass-root", str(pass2), "--out", str(out), *second_flags]
+    assert _main(monkeypatch, "pack", *common) == 0
+    result = json.loads((out / "acceptance_pack_summary.json").read_text(encoding="utf-8"))
+    c = result["criteria"]
+    # 第 2 遍：3 个方面都确实没答；其中方面 0、2 产品声明了，方面 1 产品判已答 → 悄悄漏答 1
+    assert [(x["unit"], x["index"]) for x in c["c1_silent_miss"]["list"]] == [("P69B_SV901_on", 1)]
+    assert (c["second_pass"]["facets"], c["second_pass"]["declared"], c["second_pass"]["truly_missed"]) == (3, 2, 3)
+    assert c["info_floor"]["truly_missed"] == 4                      # 第 1 遍 1 个 ＋ 第 2 遍 3 个
+    assert c["second_pass"]["unknown"] == 0                           # 第 1 遍的标签没有串到第 2 遍
+    assert result["cost_usd"]["second_pass"] == 0.3
+    assert result["pack"]["second_pass"]["disputes"] == 0
+    assert (out / "pass2" / "adjudication_pack.md").exists() and (out / "adjudication_pack.md").exists()
+    assert _main(monkeypatch, "final", *common) == 1                  # 悄悄漏答 1 → 不通过
+    final = json.loads((out / "acceptance_final.json").read_text(encoding="utf-8"))
+    assert final["all_pass"] is False and final["criteria"]["second_pass"]["units"] == 1

@@ -5,11 +5,14 @@
     .venv/Scripts/python.exe p135_a_plan67_batch.py --phase 1A
     .venv/Scripts/python.exe p135_a_plan67_batch.py --phase 1B
     .venv/Scripts/python.exe p135_a_plan67_batch.py --phase 69A
+    .venv/Scripts/python.exe p135_a_plan67_batch.py --phase 69B --budget-cap 5
 
 每个单元由独立子进程执行 p130_c；工作记忆账本开启、长期记忆关闭；
 1A/1B 的 on/off 仅切换 WORKING_MEMORY_PLAN_COVERAGE；
 69A（plan/69 验收，形状卷 v3，SV301–SV312，单元名 P69A_<题号>_on/off）
-    两组都开着计划覆盖，on/off 仅切换 WORKING_MEMORY_ANSWER_COVERAGE。
+    两组都开着计划覆盖，on/off 仅切换 WORKING_MEMORY_ANSWER_COVERAGE；
+69B（plan/69 §3.6 信息量加跑：开启组第 2 遍，单元名 P69B_<题号>_on，输出 p69a_pass2）
+    只跑开启组，配置与 69A 的开启单元相同。
 产物：<work-root>/<out-root>/<tag>/{report.md, meta.json, server_slice.jsonl}
 """
 from __future__ import annotations
@@ -58,6 +61,20 @@ PHASES = {
         "plan_coverage": "true",          # 两组都开着计划覆盖
         "answer_coverage_by_state": True, # 只由 on/off 切换答案覆盖检查
     },
+    # plan/69 §3.6 信息量加跑：开启组第 2 遍（12 题 × 开 1 状态），触发条件与预算由计划写死。
+    # 单元名单独用 P69B 前缀：评估员标签按单元名归档，沿用 P69A_<题号>_on 会与第 1 遍串标签。
+    "69B": {
+        "frozen": ROOT / "outputs" / "wm_eval_shapes_v3" / "frozen",
+        "work_root": ROOT / "outputs" / "wm_eval_shapes_v3" / "work",
+        "out_root": "p69a_pass2",
+        "prefix": "P69B",
+        "tasks": [f"SV{301 + i}" for i in range(12)],
+        "passes": [1],
+        "states": ["on"],                # 只跑开启组；--states 不传时用它
+        "phase_tag": "69b",
+        "plan_coverage": "true",
+        "answer_coverage_by_state": True,
+    },
 }
 
 UNIT_TIMEOUT_SEC = 1800
@@ -75,7 +92,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--phase", choices=sorted(PHASES), required=True)
     parser.add_argument("--parallel", type=int, default=2, help="并发泳道（默认 2，避免覆盖检查 60s 超时）")
-    parser.add_argument("--states", default="off,on", help="逗号分隔：off,on；只跑一个状态时传对应值")
+    parser.add_argument("--states", default=None,
+                        help="逗号分隔：off,on；不传时用阶段自带的状态（默认 off,on；69B 只有 on）")
     parser.add_argument("--only", default=None, help="逗号分隔任务 ID，调试用")
     parser.add_argument("--out-root", default=None, help="覆盖默认输出目录名")
     parser.add_argument("--coverage-fault", default=None, choices=["timeout", "garbage"])
@@ -89,7 +107,8 @@ def main() -> None:
 
     spec = PHASES[args.phase]
     out_root = args.out_root or spec["out_root"]
-    states = [s.strip() for s in args.states.split(",") if s.strip()]
+    states = [s.strip() for s in (args.states or ",".join(spec.get("states", ["off", "on"]))).split(",")
+              if s.strip()]
     assert states and all(s in ("off", "on") for s in states), "states 只支持 off/on"
     tasks = list(spec["tasks"])
     if args.only:

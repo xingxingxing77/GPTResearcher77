@@ -156,6 +156,29 @@ def test_batch_1a_phases_keep_old_meaning_of_on_off(monkeypatch, tmp_path) -> No
         assert cmd[cmd.index("--phase") + 1] == "67a-r2", tag
 
 
+def test_batch_69b_second_pass_runs_on_group_only_with_own_names(monkeypatch, tmp_path) -> None:
+    """信息量加跑（plan/69 §3.6）：只跑开启组 12 个单元，单元名用 P69B 前缀、输出另起目录，
+    不传 --states 也不会带出关闭组；开关设置与 69A 的开启单元相同。"""
+    seen = _dry_run(monkeypatch, tmp_path, "69B")
+    expected_tags = [f"P69B_SV{301 + i}_on" for i in range(12)]
+    assert len(seen) == 12
+    assert sorted(c["cmd"][c["cmd"].index("--tag") + 1] for c in seen) == sorted(expected_tags)
+    for call in seen:
+        cmd = call["cmd"]
+        assert cmd[cmd.index("--phase") + 1] == "69b"
+        assert cmd[cmd.index("--out-root") + 1] == "p69a_pass2"
+        assert call["env"]["WORKING_MEMORY_PLAN_COVERAGE"] == "true"
+        assert call["env"]["WORKING_MEMORY_ANSWER_COVERAGE"] == "true"
+        assert "--working-memory" in cmd and "--working-memory-retry" in cmd
+    summary = json.loads((tmp_path / "69B" / "p69a_pass2" / "batch_69B.json").read_text(encoding="utf-8"))
+    assert summary["states"] == ["on"] and [r["unit"] for r in summary["rows"]] == expected_tags
+
+
+def test_batch_69b_can_still_narrow_to_one_task(monkeypatch, tmp_path) -> None:
+    seen = _dry_run(monkeypatch, tmp_path, "69B", ["--only", "SV303"])
+    assert [c["cmd"][c["cmd"].index("--tag") + 1] for c in seen] == ["P69B_SV303_on"]
+
+
 # ---------------------------------------------------------------- 提示词与校准版本一致
 
 
@@ -303,6 +326,15 @@ def test_blind_package_skips_error_units_and_flags_leaks(tmp_path) -> None:
         "P69A_SV301_off": "跑单报错", "P69A_SV302_on": "账本没有方面", "P69A_SV302_off": "报告正文为空",
     }
     # 入包的那份正文里出现了单元名 → 自检必须报出来；报告里只写代号，不把单元名带出来
+    assert summary["self_check_problems"] == ["B01 含单元名或批跑前缀"]
+
+
+def test_blind_package_self_check_covers_second_pass_prefix(tmp_path) -> None:
+    """第 2 遍的单元名用 P69B 前缀：正文里出现它，自检同样要报出来。"""
+    work = tmp_path / "work"
+    _fake_run_dir(work, "P69B_SV301_on", BODY + "\n\n批跑单元 P69B_SV301_on 的备注。\n")
+    summary = blindpkg.build_package(work, tmp_path / "pkg", _frozen(tmp_path))
+    assert summary["materials"] == 1
     assert summary["self_check_problems"] == ["B01 含单元名或批跑前缀"]
 
 
