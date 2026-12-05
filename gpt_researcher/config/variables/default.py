@@ -41,6 +41,10 @@ DEFAULT_CONFIG: BaseConfig = {
     "WORKING_MEMORY_QUERY_VARIANTS": True,
     # plan/65：计划后一次覆盖检查 + 最多 2 条补充子查询
     "WORKING_MEMORY_PLAN_COVERAGE": True,
+    # plan/69：报告写完后一次"答了没有"核对 + 报告末尾逐方面声明。
+    # 验收期间默认 false（要有关闭组做对照）；验收通过的提交改为默认 true，
+    # 之后只作回滚用（环境变量 WORKING_MEMORY_ANSWER_COVERAGE=false）。
+    "WORKING_MEMORY_ANSWER_COVERAGE": False,
     "MEMORY_DB_PATH": "~/.gpt_researcher/episodic.sqlite3",
     "MEMORY_SCOPE": "default",
     # 情景记忆混合检索（plan/17 D4；原开关与阈值不动）

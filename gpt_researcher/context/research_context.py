@@ -38,7 +38,10 @@ from .selectors.trust import TrustSelector
 
 logger = logging.getLogger("research")
 
-__all__ = ["ContextDeps", "ResearchContext"]
+# 报告末尾声明小节的标题（固定文案）。写报告与判分都按它定位这一小节。
+DECLARATION_HEADING = "未覆盖/未完成方面"
+
+__all__ = ["DECLARATION_HEADING", "ContextDeps", "ResearchContext"]
 
 
 @dataclass
@@ -293,15 +296,59 @@ class ResearchContext:
         st.supplement_variant_attempted = variant_tried
         st.supplement_empty = empty_n
 
+    # ------------------------------------------------------------ 答案覆盖（plan/69）
+
+    def record_answer_coverage_meta(
+        self, *, source: str, measured: bool, seconds: float, error: str
+    ) -> None:
+        """plan/69：记录答案覆盖检查的来源、耗时与错误（四态：llm / fallback / skipped / off）。"""
+        st = self._state
+        st.answer_coverage_source = source
+        st.answer_coverage_measured = measured
+        st.answer_coverage_seconds = seconds
+        st.answer_coverage_error = error
+
+    def record_facet_answers(self, answers: Iterable[tuple[str, str]]) -> int:
+        """plan/69：按方面顺序写入答案层结论 (answer_status, answer_quote)。
+
+        整次核对没完成的跑不会调到这里，方面保持 unknown。返回写入的方面数。
+        """
+        written = 0
+        for facet, (status, quote) in zip(self._state.facets, answers):
+            facet.answer_status = status if status in ("answered", "missing", "unknown") else "unknown"
+            facet.answer_quote = quote if facet.answer_status == "answered" else ""
+            written += 1
+        return written
+
+    @property
+    def answer_coverage(self) -> float | None:
+        """已答方面 / 全部方面。
+
+        plan/69：没有方面账本或答案覆盖检查未完成（未核对）时返回 None，
+        不得把"未核对"报成 0%。分母是全部方面；原句对不上、记 unknown 的方面
+        计入分母、不计入分子。
+        """
+        if not self._state.facets or not self._state.answer_coverage_measured:
+            return None
+        return sum(1 for f in self._state.facets if f.answer_status == "answered") / len(
+            self._state.facets
+        )
+
     def coverage_declaration(self) -> str:
-        """报告末尾的确定性"未覆盖/未完成方面"小节；无需声明时返回空串。"""
+        """报告末尾的确定性"未覆盖/未完成方面"小节；无需声明时返回空串。
+
+        plan/65 r2 列计划层（计划没覆盖、已规划但没检索到证据）；
+        plan/69 加答案层（报告写完后核对出的"报告未回答"与"未能确认"）。
+        只列方面原文与固定措辞，不列答案。
+        """
         st = self._state
         if not st.facets and not st.dropped_facets:
             return ""
         lines: list[str] = []
         if st.plan_coverage_source == "fallback":
             lines.append("- 覆盖检查未完成（超时或解析失败），以下方面未经逐项核对")
-        for facet in st.facets:
+        listed: set[int] = set()
+        for index, facet in enumerate(st.facets):
             if facet.status == "uncovered":
                 suffix = {
                     "truncated": "（方面过长已截断）",
@@ -309,13 +356,25 @@ class ResearchContext:
                     "no_candidate": "（方面原文不可用）",
                 }.get(facet.reason, "")
                 lines.append(f"- {facet.text}：计划未覆盖{suffix}")
+                listed.add(index)
             elif facet.evidence_status == "missing":
                 lines.append(f"- {facet.text}：已规划但未检索到证据")
+                listed.add(index)
+        # 答案层：按方面顺序，只列模型判未答、且计划层没有列出的方面
+        for index, facet in enumerate(st.facets):
+            if index in listed:
+                continue
+            if facet.answer_status == "missing":
+                lines.append(f"- {facet.text}：报告未回答")
+            elif facet.answer_status == "unknown" and st.answer_coverage_measured:
+                lines.append(f"- {facet.text}：未能确认报告是否回答")
         if st.dropped_facets:
             lines.append(f"- 另有 {st.dropped_facets} 个方面未展开")
+        if st.answer_coverage_source == "fallback":
+            lines.append("- 答案覆盖检查未完成（超时或解析失败），报告是否回答了其余方面未经逐项核对")
         if not lines:
             return ""
-        return "## 未覆盖/未完成方面\n\n" + "\n".join(lines)
+        return f"## {DECLARATION_HEADING}\n\n" + "\n".join(lines)
 
     # ------------------------------------------------------------ 工作记忆台账
 

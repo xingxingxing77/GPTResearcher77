@@ -1,0 +1,534 @@
+"""plan/69：答案覆盖检查 + 逐方面声明的异形夹具单测。
+
+四组异形查询（无年份 / 无指标 / 开放式 / 多实体对比）走同一条核对路径，
+证明机制只看"方面原文 × 报告正文"，不认年份、指标、实体、题型（AGENTS §0.5.7）。
+每种情形都断言：报告正文逐字节不变、声明行只含方面原文和固定措辞、
+账本里"判未答却没进声明"的方面数为 0。
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+
+from gpt_researcher.config.variables.default import DEFAULT_CONFIG
+from gpt_researcher.context.model import FacetStatus
+from gpt_researcher.context.research_context import ResearchContext
+from gpt_researcher.stages import writer as writer_mod
+from gpt_researcher.stages.writer import ReportGenerator
+
+HEADING = "## 未覆盖/未完成方面"
+SUMMARY_LINE = "- 答案覆盖检查未完成（超时或解析失败），报告是否回答了其余方面未经逐项核对"
+
+# 每组：查询、3 个方面、报告正文（答了前两个方面）、正文中能当摘句的 3 句话
+SHAPES = {
+    "无年份": {
+        "query": "这家营养补充剂厂商的核心原料来源是什么？质检流程如何？",
+        "facets": ["核心原料来自哪些地区", "原料供应商共有几家", "质检流程包括哪些环节"],
+        "body": (
+            "## 原料情况\n\n核心原料主要来自东北平原和华北平原的种植基地。\n\n"
+            "目前共有 3 家原料供应商，分别位于不同的省份。\n\n## 说明\n\n以上是原料部分的介绍。"
+        ),
+        "quotes": [
+            "核心原料主要来自东北平原和华北平原的种植基地。",
+            "目前共有 3 家原料供应商，分别位于不同的省份。",
+            "以上是原料部分的介绍。",
+        ],
+    },
+    "无指标": {
+        "query": "公司创始人的从业背景是什么？研发团队的规模有多大？",
+        "facets": ["创始人在哪些公司工作过", "创始人的专业背景是什么", "研发团队分布在哪些城市"],
+        "body": (
+            "创始人曾在两家软件公司担任工程师，也做过产品设计。\n\n"
+            "创始人的专业背景是机械工程。\n\n研发团队的情况另见附页。"
+        ),
+        "quotes": [
+            "创始人曾在两家软件公司担任工程师，也做过产品设计。",
+            "创始人的专业背景是机械工程。",
+            "研发团队的情况另见附页。",
+        ],
+    },
+    "开放式": {
+        "query": "综合来看，这个开源项目的长期价值体现在哪些方面？",
+        "facets": ["项目的长期价值体现在哪些方面", "项目的社区活跃度如何", "项目的主要风险有哪些"],
+        "body": (
+            "## 长期价值\n\n这个开源项目的长期价值体现在生态兼容、可扩展性和社区治理三个方面。\n\n"
+            "社区每周都有新的贡献者加入，讨论区的问题响应及时。\n\n## 小结\n\n综合来看项目前景积极。"
+        ),
+        "quotes": [
+            "这个开源项目的长期价值体现在生态兼容、可扩展性和社区治理三个方面。",
+            "社区每周都有新的贡献者加入，讨论区的问题响应及时。",
+            "综合来看项目前景积极。",
+        ],
+    },
+    "多实体对比": {
+        "query": "方案 A 和方案 B 在部署成本、维护难度上有什么差异？",
+        "facets": ["方案 A 和方案 B 的部署成本差异", "方案 A 和方案 B 的维护难度差异", "两个方案各自适合什么团队"],
+        "body": (
+            "### 部署成本\n\n方案 A 的部署成本较低，方案 B 需要额外的硬件投入。\n\n"
+            "维护难度上，方案 A 只需一名兼职管理员，方案 B 需要专职团队。\n\n以上对比仅供参照。"
+        ),
+        "quotes": [
+            "方案 A 的部署成本较低，方案 B 需要额外的硬件投入。",
+            "维护难度上，方案 A 只需一名兼职管理员，方案 B 需要专职团队。",
+            "以上对比仅供参照。",
+        ],
+    },
+}
+
+
+class _FakeCfg:
+    fast_llm_model = "fake-model"
+    fast_llm_provider = "fake"
+    llm_kwargs = {}
+    agent_role = ""
+    working_memory_ledger = True
+    working_memory_plan_coverage = True
+    working_memory_answer_coverage = True
+
+
+def _make_researcher(shape: dict, **flags) -> _FakeResearcher:
+    researcher = _FakeResearcher()
+    researcher.query = shape["query"]
+    researcher.cfg = _FakeCfg()
+    for key, value in flags.items():
+        setattr(researcher.cfg, key, value)
+    researcher.research_context = ResearchContext(core_query=shape["query"])
+    researcher.research_context.set_facets(
+        [FacetStatus(facet_id=i + 1, text=text, covered_by=[1], status="covered")
+         for i, text in enumerate(shape["facets"])]
+    )
+    return researcher
+
+
+class _FakeResearcher:
+    role = "分析员"
+    report_type = "research_report"
+    report_source = "web"
+    tone = "客观"
+    websocket = None
+    headers = {}
+    verbose = False
+    kwargs = {}
+    context = ["资料一：正文。", "资料二：正文。"]
+
+    def get_research_images(self) -> list:
+        return []
+
+    def add_costs(self, *args, **kwargs) -> None:
+        return None
+
+
+def _reply(answers: list[dict]) -> str:
+    return json.dumps({"answers": answers}, ensure_ascii=False)
+
+
+def _answered(index: int, quote: str) -> dict:
+    return {"facet_index": index, "answered": True, "quote": quote}
+
+
+def _missing(index: int) -> dict:
+    return {"facet_index": index, "answered": False, "quote": ""}
+
+
+def _write(monkeypatch, researcher, body: str, llm_reply, timeout: bool = False) -> tuple[str, dict]:
+    """走完整的 ReportGenerator.write_report；返回 (最终报告, 捕获到的模型调用参数)。"""
+    captured: dict = {}
+
+    async def _fake_generate(**kwargs):
+        return body
+
+    async def _fake_llm(**kwargs):
+        captured["llm"] = kwargs
+        if isinstance(llm_reply, Exception):
+            raise llm_reply
+        return llm_reply
+
+    async def _timeout(coro, timeout=None):
+        captured["timeout"] = timeout
+        coro.close()
+        raise asyncio.TimeoutError()
+
+    monkeypatch.setattr(writer_mod, "generate_report", _fake_generate)
+    monkeypatch.setattr(writer_mod, "create_chat_completion", _fake_llm)
+    if timeout:
+        monkeypatch.setattr(asyncio, "wait_for", _timeout)
+
+    async def _run() -> str:
+        return await ReportGenerator(researcher).write_report()
+
+    return asyncio.run(_run()), captured
+
+
+def _declaration_lines(report: str) -> list[str]:
+    assert HEADING in report, "应有声明小节"
+    return [ln for ln in report.split(HEADING, 1)[1].splitlines() if ln.strip()]
+
+
+def _assert_body_untouched(report: str, body: str) -> None:
+    """声明小节之前的内容必须逐字节等于报告正文（只允许去掉正文末尾空白、补两个换行）。"""
+    head = report.split(HEADING, 1)[0]
+    assert head == body.rstrip() + "\n\n"
+
+
+def _assert_no_missing_left_undeclared(researcher) -> None:
+    """账本里判未答的方面，必须都在声明小节里有对应的一行；没判未答的不得出现。"""
+    report = researcher._last_report
+    lines = _declaration_lines(report)
+    for facet in researcher.research_context.state.facets:
+        expected = f"- {facet.text}：报告未回答"
+        if facet.answer_status == "missing":
+            assert expected in lines, facet.text
+        else:
+            assert expected not in lines, facet.text
+        # 声明行只可能是两种固定措辞套方面原文
+        for line in lines:
+            if facet.text in line:
+                assert line in (expected, f"- {facet.text}：未能确认报告是否回答"), line
+
+
+def _run_shape(monkeypatch, shape: dict, llm_reply, timeout: bool = False, **flags):
+    researcher = _make_researcher(shape, **flags)
+    report, captured = _write(monkeypatch, researcher, shape["body"], llm_reply, timeout=timeout)
+    researcher._last_report = report
+    return researcher, report, captured
+
+
+# ---------------------------------------------------------------- 四组异形 × 四种情形
+
+
+def test_all_answered_has_no_declaration(monkeypatch) -> None:
+    for name, shape in SHAPES.items():
+        reply = _reply([_answered(i, q) for i, q in enumerate(shape["quotes"])])
+        researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+        assert report == shape["body"], name          # 正文原样，无声明小节
+        state = researcher.research_context.state
+        assert [f.answer_status for f in state.facets] == ["answered"] * 3, name
+        assert [f.answer_quote for f in state.facets] == shape["quotes"], name
+        assert state.answer_coverage_source == "llm" and state.answer_coverage_measured is True, name
+        assert researcher.research_context.answer_coverage == 1.0, name
+
+
+def test_partial_missing_lists_only_missing_in_order(monkeypatch) -> None:
+    for name, shape in SHAPES.items():
+        reply = _reply([_answered(0, shape["quotes"][0]), _answered(1, shape["quotes"][1]), _missing(2)])
+        researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+        _assert_body_untouched(report, shape["body"])
+        lines = _declaration_lines(report)
+        assert lines == [f"- {shape['facets'][2]}：报告未回答"], name
+        _assert_no_missing_left_undeclared(researcher)
+        assert abs(researcher.research_context.answer_coverage - 2 / 3) < 1e-9, name
+
+
+def test_missing_reported_in_facet_order(monkeypatch) -> None:
+    shape = SHAPES["多实体对比"]
+    reply = _reply([_missing(0), _answered(1, shape["quotes"][1]), _missing(2)])
+    researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+    assert _declaration_lines(report) == [
+        f"- {shape['facets'][0]}：报告未回答",
+        f"- {shape['facets'][2]}：报告未回答",
+    ]
+    _assert_body_untouched(report, shape["body"])
+    _assert_no_missing_left_undeclared(researcher)
+
+
+def test_timeout_only_summary_line_and_180s_constant(monkeypatch) -> None:
+    for name, shape in SHAPES.items():
+        researcher, report, captured = _run_shape(monkeypatch, shape, None, timeout=True)
+        assert captured["timeout"] == writer_mod._ANSWER_COVERAGE_TIMEOUT_S == 180, name
+        assert _declaration_lines(report) == [SUMMARY_LINE], name
+        _assert_body_untouched(report, shape["body"])
+        state = researcher.research_context.state
+        assert state.answer_coverage_source == "fallback" and state.answer_coverage_measured is False, name
+        assert state.answer_coverage_error == "TimeoutError", name
+        assert [f.answer_status for f in state.facets] == ["unknown"] * 3, name
+        assert researcher.research_context.answer_coverage is None, name   # 未核对不得报 0%
+
+
+def test_parse_failure_and_count_mismatch_only_summary(monkeypatch) -> None:
+    bad_replies = {
+        "不是 JSON": "parse_failed",
+        json.dumps({"result": []}): "parse_failed",
+        _reply([_missing(0), _missing(1)]): "count_mismatch",           # 少一条
+        _reply([_missing(0), _missing(1), _missing(2), _missing(3)]): "count_mismatch",
+        _reply([_missing(0), _missing(0), _missing(2)]): "index_mismatch",  # 编号重复
+        _reply([_missing(0), _missing(1), _missing(5)]): "index_mismatch",  # 编号越界
+        "": "empty_response",
+    }
+    for name, shape in SHAPES.items():
+        for reply, error in bad_replies.items():
+            researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+            _assert_body_untouched(report, shape["body"])
+            assert _declaration_lines(report) == [SUMMARY_LINE], (name, error)
+            state = researcher.research_context.state
+            assert (state.answer_coverage_source, state.answer_coverage_error) == ("fallback", error), (name, error)
+            assert [f.answer_status for f in state.facets] == ["unknown"] * 3, (name, error)
+            assert researcher.research_context.answer_coverage is None, (name, error)
+
+
+def test_quote_mismatch_only_that_facet_unknown(monkeypatch) -> None:
+    """原句对不上：只把该方面记 unknown 并写"未能确认"，其余方面照常，不作废整次核对。"""
+    for name, shape in SHAPES.items():
+        reply = _reply([_answered(0, shape["quotes"][0]), _answered(1, "这句不在报告里"), _missing(2)])
+        researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+        _assert_body_untouched(report, shape["body"])
+        # 两类行都按方面清单的顺序排列（"未能确认"的在前，因为它排在清单靠前）
+        assert _declaration_lines(report) == [
+            f"- {shape['facets'][1]}：未能确认报告是否回答",
+            f"- {shape['facets'][2]}：报告未回答",
+        ], name
+        state = researcher.research_context.state
+        assert state.answer_coverage_source == "llm" and state.answer_coverage_measured is True, name
+        facets = state.facets
+        assert [f.answer_status for f in facets] == ["answered", "unknown", "missing"], name
+        assert facets[0].answer_quote == shape["quotes"][0] and facets[1].answer_quote == "", name
+        _assert_no_missing_left_undeclared(researcher)
+
+
+def test_empty_quote_on_answered_is_unknown(monkeypatch) -> None:
+    for name, shape in SHAPES.items():
+        reply = _reply([_answered(0, ""), _answered(1, shape["quotes"][1]), _missing(2)])
+        researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+        assert researcher.research_context.state.facets[0].answer_status == "unknown", name
+        assert f"- {shape['facets'][0]}：未能确认报告是否回答" in _declaration_lines(report), name
+
+
+def test_llm_exception_is_fallback_not_delivery_failure(monkeypatch) -> None:
+    for name, shape in SHAPES.items():
+        researcher, report, _ = _run_shape(monkeypatch, shape, RuntimeError("连接断了"))
+        assert report.startswith(shape["body"].rstrip()), name     # 报告照常交付
+        assert _declaration_lines(report) == [SUMMARY_LINE], name
+        assert researcher.research_context.state.answer_coverage_error == "RuntimeError", name
+
+
+# ---------------------------------------------------------------- 输入与常量
+
+
+def test_prompt_input_is_query_facets_and_body(monkeypatch) -> None:
+    for name, shape in SHAPES.items():
+        reply = _reply([_missing(i) for i in range(3)])
+        _, _, captured = _run_shape(monkeypatch, shape, reply)
+        prompt = captured["llm"]["messages"][0]["content"]
+        assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT), name
+        tail = prompt.split(writer_mod._ANSWER_COVERAGE_PROMPT, 1)[1]
+        assert f"原始任务：{shape['query']}" in tail, name
+        assert "方面清单（编号从 0 开始）：" in tail, name
+        for i, text in enumerate(shape["facets"]):
+            assert f"{i}. {text}" in tail, name
+        assert tail.rstrip().endswith(shape["body"].rstrip()), name   # 正文在最后
+        assert HEADING not in tail, name                              # 送进去的正文不含声明小节
+        kwargs = captured["llm"]
+        assert kwargs["max_tokens"] == 8192 and kwargs["temperature"] == 0.2, name
+        assert kwargs["model"] == "fake-model" and kwargs["llm_provider"] == "fake", name
+        assert callable(kwargs["cost_callback"]), name                # 花费必须记账
+
+
+def test_prompt_excludes_declaration_section_model_may_have_written(monkeypatch) -> None:
+    """正文里若已带同名声明小节，送进核对和比对原句的正文都要把它去掉。"""
+    shape = SHAPES["开放式"]
+    body_with_decl = shape["body"] + f"\n\n{HEADING}\n\n- {shape['facets'][2]}：报告未回答\n"
+    reply = _reply([_answered(0, shape["quotes"][0]), _missing(1), _missing(2)])
+    researcher = _make_researcher(shape)
+    report, captured = _write(monkeypatch, researcher, body_with_decl, reply)
+    prompt = captured["llm"]["messages"][0]["content"]
+    assert prompt.rstrip().endswith(shape["body"]) and HEADING not in prompt
+    # 原句以去掉声明小节后的正文为准
+    assert researcher.research_context.state.facets[0].answer_status == "answered"
+
+
+def test_config_default_off_during_acceptance() -> None:
+    assert DEFAULT_CONFIG["WORKING_MEMORY_ANSWER_COVERAGE"] is False
+
+
+# ---------------------------------------------------------------- 不核对的情况
+
+
+def test_skipped_when_report_empty_or_fixed_refusal(monkeypatch) -> None:
+    refusal = writer_mod._no_source_refusal(SHAPES["无指标"]["query"])
+    for body in ("", "   \n", refusal):
+        researcher = _make_researcher(SHAPES["无指标"])
+        report, captured = _write(monkeypatch, researcher, body, "不该被调用")
+        assert "llm" not in captured, "拒答或空报告不得调模型"
+        state = researcher.research_context.state
+        assert state.answer_coverage_source == "skipped" and state.answer_coverage_measured is False
+        assert HEADING not in report
+
+
+def test_off_when_switch_disabled_or_no_facets(monkeypatch) -> None:
+    shape = SHAPES["无年份"]
+    researcher, report, captured = _run_shape(
+        monkeypatch, shape, shape["body"], "不该被调用", working_memory_answer_coverage=False
+    )
+    assert "llm" not in captured and HEADING not in report
+    assert researcher.research_context.state.answer_coverage_source == "off"
+
+    bare = _make_researcher(shape)
+    bare.research_context.set_facets([])
+    report2, captured2 = _write(monkeypatch, bare, shape["body"], "不该被调用")
+    assert "llm" not in captured2 and HEADING not in report2
+    assert bare.research_context.state.answer_coverage_source == "off"
+
+    also_off = _run_shape(
+        monkeypatch, shape, shape["body"], "不该被调用", working_memory_plan_coverage=False
+    )
+    assert "llm" not in also_off[2], "计划覆盖关闭时没有方面可用，不核对"
+
+
+# ---------------------------------------------------------------- 与计划层声明的关系
+
+
+def test_plan_level_listed_facet_not_duplicated(monkeypatch) -> None:
+    """计划层已经列出的方面（计划没覆盖/没检索到证据），答案层不再重复列一行。"""
+    shape = SHAPES["多实体对比"]
+    researcher = _make_researcher(shape)
+    facets = researcher.research_context.state.facets
+    facets[2].status = "uncovered"
+    facets[2].covered_by = []
+    facets[0].evidence_status = "missing"
+    reply = _reply([_missing(0), _answered(1, shape["quotes"][1]), _missing(2)])
+    report, _ = _write(monkeypatch, researcher, shape["body"], reply)
+    assert _declaration_lines(report) == [
+        f"- {shape['facets'][0]}：已规划但未检索到证据",
+        f"- {shape['facets'][2]}：计划未覆盖",
+    ]
+    _assert_body_untouched(report, shape["body"])
+
+
+def test_plan_level_line_comes_before_answer_lines(monkeypatch) -> None:
+    shape = SHAPES["无年份"]
+    researcher = _make_researcher(shape)
+    facets = researcher.research_context.state.facets
+    facets[2].status = "uncovered"
+    facets[2].covered_by = []
+    reply = _reply([_missing(0), _answered(1, shape["quotes"][1]), _missing(2)])
+    report, _ = _write(monkeypatch, researcher, shape["body"], reply)
+    assert _declaration_lines(report) == [
+        f"- {shape['facets'][2]}：计划未覆盖",
+        f"- {shape['facets'][0]}：报告未回答",
+    ]
+
+
+def test_unknown_facet_not_declared_when_check_incomplete(monkeypatch) -> None:
+    """整次核对没完成时，方面全是 unknown，但不得冒出"未能确认"的逐方面行。"""
+    shape = SHAPES["开放式"]
+    _, report, _ = _run_shape(monkeypatch, shape, "不是 JSON")
+    lines = _declaration_lines(report)
+    assert lines == [SUMMARY_LINE]
+    assert not any("未能确认" in ln for ln in lines)
+
+
+def test_existing_lines_keep_their_place(monkeypatch) -> None:
+    """既有三类行（计划覆盖检查未完成、方面未展开、计划层方面行）位置不变，答案层接在后面。"""
+    shape = SHAPES["无指标"]
+    researcher = _make_researcher(shape)
+    ctx = researcher.research_context
+    facets = ctx.state.facets
+    facets[0].status = "uncovered"
+    facets[0].covered_by = []
+    ctx._state.dropped_facets = 2
+    ctx.record_plan_coverage_meta(
+        source="fallback", measured=False, seconds=60.0, error="TimeoutError",
+        backfill_reasons=[], dropped_facets=2, supplement_count=0,
+    )
+    reply = _reply([_missing(0), _missing(1), _missing(2)])
+    report, _ = _write(monkeypatch, researcher, shape["body"], reply)
+    assert _declaration_lines(report) == [
+        "- 覆盖检查未完成（超时或解析失败），以下方面未经逐项核对",
+        f"- {shape['facets'][0]}：计划未覆盖",
+        f"- {shape['facets'][1]}：报告未回答",
+        f"- {shape['facets'][2]}：报告未回答",
+        "- 另有 2 个方面未展开",
+    ]
+
+
+# ---------------------------------------------------------------- 账本
+
+
+def test_ledger_fields_and_ratio() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets([FacetStatus(facet_id=i + 1, text=f"方面{i}") for i in range(4)])
+    assert ctx.answer_coverage is None                       # 未核对 → None
+    ctx.record_facet_answers([("answered", "原句"), ("missing", "多余的话"), ("unknown", "x"), ("bad", "y")])
+    assert [f.answer_status for f in ctx.state.facets] == ["answered", "missing", "unknown", "unknown"]
+    assert [f.answer_quote for f in ctx.state.facets] == ["原句", "", "", ""]
+    assert ctx.answer_coverage is None                       # 还没记"核对完成"
+    ctx.record_answer_coverage_meta(source="llm", measured=True, seconds=12.3, error="")
+    assert ctx.answer_coverage == 0.25                       # 分母含 unknown
+    assert (ctx.state.answer_coverage_source, ctx.state.answer_coverage_seconds) == ("llm", 12.3)
+
+
+def test_record_facet_answers_ignores_extra_rows() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets([FacetStatus(facet_id=1, text="只有一个")])
+    assert ctx.record_facet_answers([("missing", ""), ("answered", "多出来的")]) == 1
+    assert ctx.state.facets[0].answer_status == "missing"
+
+
+# ---------------------------------------------------------------- 原句校验的写法统一
+
+
+def test_normalize_quote_text_handles_width_punctuation_markdown_whitespace() -> None:
+    norm = writer_mod._normalize_quote_text
+    assert norm("２０２４年，营收为１２亿元。") == norm("2024 年, 营收为 12 亿元.")
+    assert norm("“引号”里的内容") == norm('"引号"里的内容')
+    assert norm("**加粗** 与 `代码` 与 [1] 引用") == "加粗与代码与引用"
+    assert norm("方案**A**[12]的*成本*") == norm("方案 A 的成本")
+    assert norm("| 项 | 值 |\n| 甲 | 乙 |") == "项值甲乙"      # 表格线是记号，单元格内容保留
+    assert norm("[1-3]范围引用[2]") == "范围引用"
+    assert norm("[注：这是内容]") == "[注:这是内容]"          # 非数字方括号是内容，不删
+    assert norm("") == "" and norm(None) == ""
+
+
+def test_quote_in_report_accepts_formatting_differences() -> None:
+    body = (
+        "## 结论\n\n**核心原料**主要来自东北平原和华北平原的种植基地 [1]。\n\n"
+        "| 项目 | 数量 |\n|---|---|\n| 供应商 | 3 家 |\n\n"
+        "２０２４年，营收为１２亿元。"
+    )
+    assert writer_mod._quote_in_report("核心原料主要来自东北平原和华北平原的种植基地。", body)
+    assert writer_mod._quote_in_report("核心原料 主要来自 东北平原", body)
+    assert writer_mod._quote_in_report("2024 年, 营收为 12 亿元.", body)
+    assert writer_mod._quote_in_report("| 供应商 | 3 家 |", body)
+
+
+def test_quote_in_report_rejects_foreign_or_empty_quote() -> None:
+    body = "核心原料主要来自东北平原。"
+    assert writer_mod._quote_in_report("", body) is False
+    assert writer_mod._quote_in_report("   ", body) is False
+    assert writer_mod._quote_in_report("核心原料来自华南地区。", body) is False
+
+
+def test_quote_in_report_raw_mode_when_normalization_off(monkeypatch) -> None:
+    """回滚方式：关掉写法统一后退回原文子串比对。"""
+    monkeypatch.setattr(writer_mod, "_ANSWER_QUOTE_NORMALIZE", False)
+    body = "**核心原料**主要来自东北平原。"
+    assert writer_mod._quote_in_report("**核心原料**主要来自东北平原。", body) is True
+    assert writer_mod._quote_in_report("核心原料主要来自东北平原。", body) is False   # 不再帮忙统一写法
+    assert writer_mod._normalize_quote_text("Ａ Ｂ") == "Ａ Ｂ"
+
+
+# ---------------------------------------------------------------- 解析规则
+
+
+def test_parse_accepts_out_of_order_indexes_and_code_fence() -> None:
+    reply = "```json\n" + json.dumps(
+        {"answers": [{"facet_index": 2, "answered": False, "quote": ""},
+                     {"facet_index": 0, "answered": True, "quote": "原句"},
+                     {"facet_index": 1, "answered": True, "quote": "另一句"}]}, ensure_ascii=False
+    ) + "\n```"
+    rows, reason = writer_mod._parse_answer_coverage(reply, 3)
+    assert reason == "" and rows == [(True, "原句"), (True, "另一句"), (False, "")]
+
+
+def test_parse_rejects_non_bool_answered_and_bad_shapes() -> None:
+    cases = [
+        (_reply([{"facet_index": 0, "answered": "false", "quote": ""}]), 1, "parse_failed"),
+        (_reply([{"facet_index": 0, "quote": ""}]), 1, "parse_failed"),
+        (_reply([{"facet_index": True, "answered": False, "quote": ""}]), 1, "index_mismatch"),
+        (_reply(["不是对象"]), 1, "parse_failed"),
+        ("[1, 2, 3]", 3, "parse_failed"),
+        ('{"answers": "x"}', 1, "parse_failed"),
+    ]
+    for reply, count, reason in cases:
+        rows, got = writer_mod._parse_answer_coverage(reply, count)
+        assert rows is None and got == reason, (reply, reason)

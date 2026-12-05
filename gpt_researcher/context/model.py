@@ -137,6 +137,10 @@ class FacetStatus:
     variant_attempted: bool = False
     reason: str = ""  # llm_empty / check_failed / parse_failed / linked_original /
     #                  truncated / cap / no_candidate / facets_cap / keywords_cap
+    # plan/69：报告写完后的一次"答了没有"核对（答案层，与计划层/证据层分开记账）。
+    # unknown / answered / missing；整次核对没做或没完成时全部保持 unknown。
+    answer_status: str = "unknown"
+    answer_quote: str = ""  # 判"已答"的方面存模型摘的报告原句
 
 
 @dataclass
@@ -168,6 +172,11 @@ class TaskState:
     supplement_variant_attempted: int = 0
     supplement_empty: int = 0
     dropped_facets: int = 0
+    # plan/69：答案覆盖检查账本（四态：llm / fallback / skipped / off；未核对不得报 0%）
+    answer_coverage_source: str = "off"  # llm / fallback / skipped / off
+    answer_coverage_measured: bool = False
+    answer_coverage_seconds: float = 0.0
+    answer_coverage_error: str = ""
 
 
 @dataclass

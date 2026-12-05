@@ -3,8 +3,15 @@
 本模块提供 ReportGenerator 类，负责报告撰写，包括引言、结论与子主题管理。
 """
 
+import asyncio
 import json
+import logging
+import re
+import time
+import unicodedata
 from typing import Dict, Optional
+
+import json_repair
 
 from ..actions import (
     generate_draft_section_titles,
@@ -13,7 +20,117 @@ from ..actions import (
     write_conclusion,
     write_report_introduction,
 )
-from ..utils.llm import construct_subtopics
+from ..context.research_context import DECLARATION_HEADING
+from ..utils.llm import construct_subtopics, create_chat_completion
+
+logger = logging.getLogger("research")
+
+
+def _no_source_refusal(query: str) -> str:
+    """上下文为空时的固定拒答文案（write_report 直接返回它，不调模型）。"""
+    return (
+        f'未能为“{query}”收集到任何来源材料。'
+        "没有检索到任何来源（搜索可能没有结果，或请求被拦截），"
+        "因此无法生成一份可靠、有出处的研究报告。"
+    )
+
+
+# plan/69 附录 A：答案覆盖检查提示词 v1（校准重放门通过的版本；无示例、无实体/指标/题型词）。
+_ANSWER_COVERAGE_PROMPT = """你是研究报告的答案覆盖检查器。给定原始任务、任务拆出的方面清单和报告正文，逐个判断：报告正文是否回答了该方面。
+
+判定规则：
+1. 报告正文里有针对该方面的具体陈述，才算已回答。只是出现相关的话题、名词或小标题，而没有给出该方面所要的具体信息，算未回答。
+2. 只看报告正文。不要用你自己的知识替报告补答，也不要评价回答对不对、全不全。
+3. 方面清单里的每一个方面都要给出结论，一个都不能漏。
+4. 判“已回答”时，从报告正文原样摘录一句能回答该方面的话；判“未回答”时 quote 留空。
+
+只输出 JSON，不要解释：
+{"answers": [{"facet_index": 0, "answered": true, "quote": "报告原句"}, {"facet_index": 1, "answered": false, "quote": ""}]}
+facet_index 从 0 开始，与方面清单顺序一致；条数必须等于方面数。"""
+
+# plan/69：答案覆盖检查等待上限。校准重放对本次调用实测 21 次：2.2–118.1 秒，
+# 其中 3 次超过 100 秒；180 秒在实测最大值上留约 50% 余量（用户 2026-12-05 裁定）。
+# 超时只让这次核对记 fallback，不拒绝交付报告。回滚：调小本常量。
+_ANSWER_COVERAGE_TIMEOUT_S = 180
+
+# 原句校验前统一写法的开关。回滚＝改成 False，退回原文子串比对。
+_ANSWER_QUOTE_NORMALIZE = True
+
+_DECLARATION_RE = re.compile(r"##\s*" + re.escape(DECLARATION_HEADING) + r"\s*\n.*$", re.S)
+
+# 中英标点统一（全角数字/字母/标点另由 NFKC 转半角）
+_PUNCT_MAP = str.maketrans(
+    {
+        "，": ",", "。": ".", "？": "?", "！": "!", "：": ":", "；": ";",
+        "“": '"', "”": '"', "‘": "'", "’": "'",
+        "、": ",", "《": "<", "》": ">", "【": "[", "】": "]", "—": "-",
+    }
+)
+# markdown 记号：标题/强调/代码用的 # * `、表格线 |、引用标记 [数字] 或 [数字-数字]
+_MARKDOWN_RE = re.compile(r"[#*`|]|\[\d+(?:\s*[-,]\s*\d+)*\]")
+
+
+def _normalize_quote_text(text: str) -> str:
+    """原句校验前的写法统一（通用，不含任何题面词）。
+
+    全角转半角 → 中英标点统一 → 去 markdown 记号 → 去全部空白。
+    报告正文与模型摘的原句各做一遍同样的处理再比对，写法差异就不会被当成"对不上"。
+    """
+    if not _ANSWER_QUOTE_NORMALIZE:
+        return text or ""
+    normalized = unicodedata.normalize("NFKC", text or "")
+    normalized = normalized.translate(_PUNCT_MAP)
+    normalized = _MARKDOWN_RE.sub("", normalized)
+    return re.sub(r"\s+", "", normalized)
+
+
+def _quote_in_report(quote: str, report_body: str) -> bool:
+    """模型摘的原句是否真的来自报告正文（空摘句不算）。"""
+    if not (quote or "").strip():
+        return False
+    if not _ANSWER_QUOTE_NORMALIZE:
+        return quote in (report_body or "")
+    needle = _normalize_quote_text(quote)
+    return bool(needle) and needle in _normalize_quote_text(report_body)
+
+
+def _build_answer_coverage_prompt(query: str, facets: list[str], report_body: str) -> str:
+    lines = [f"原始任务：{query}", "方面清单（编号从 0 开始）："]
+    lines += [f"{i}. {text}" for i, text in enumerate(facets)]
+    lines.append("报告正文：")
+    lines.append(report_body)
+    return _ANSWER_COVERAGE_PROMPT + "\n\n" + "\n".join(lines)
+
+
+def _parse_answer_coverage(raw: str, count: int) -> tuple[list[tuple[bool, str]] | None, str]:
+    """解析答案覆盖检查的 JSON，返回 (按方面顺序的 (答没答, 摘句) 列表, 失败原因)。
+
+    列表为 None 表示整次核对作废：格式解析失败 / 条数对不上 / 编号对不上。
+    编号不要求按顺序输出，但必须与 0..count-1 一一对应。
+    """
+    try:
+        parsed = json_repair.loads(raw or "")
+    except Exception:
+        return None, "parse_failed"
+    if not isinstance(parsed, dict):
+        return None, "parse_failed"
+    answers = parsed.get("answers")
+    if not isinstance(answers, list):
+        return None, "parse_failed"
+    if len(answers) != count:
+        return None, "count_mismatch"
+    by_index: dict[int, tuple[bool, str]] = {}
+    for item in answers:
+        if not isinstance(item, dict):
+            return None, "parse_failed"
+        index = item.get("facet_index")
+        answered = item.get("answered")
+        if type(index) is not int or not 0 <= index < count or index in by_index:
+            return None, "index_mismatch"
+        if not isinstance(answered, bool):
+            return None, "parse_failed"
+        by_index[index] = (answered, str(item.get("quote") or ""))
+    return [by_index[i] for i in range(count)], ""
 
 
 class ReportGenerator:
@@ -86,11 +203,7 @@ class ReportGenerator:
         # 而是明确拒答，让问题可见。
         _ctx = "\n".join(context) if isinstance(context, list) else str(context or "")
         if not _ctx.strip():
-            return (
-                f'未能为“{self.researcher.query}”收集到任何来源材料。'
-                "没有检索到任何来源（搜索可能没有结果，或请求被拦截），"
-                "因此无法生成一份可靠、有出处的研究报告。"
-            )
+            return _no_source_refusal(self.researcher.query)
         
         # 记录图片可用情况
         if available_images and self.researcher.verbose:
@@ -128,6 +241,13 @@ class ReportGenerator:
 
         report = await generate_report(**report_params, **self.researcher.kwargs)
 
+        # plan/69：报告正文生成后、追加声明前，做一次"答了没有"核对（一次快速模型调用）。
+        # 结果只进账本，由下面的声明小节如实列出没回答的方面；检查失败不拒绝交付报告。
+        try:
+            await self._check_answer_coverage(report)
+        except Exception:
+            logger.warning("答案覆盖检查异常（已忽略，不影响交付报告）", exc_info=True)
+
         # plan/65 r2：确定性追加"未覆盖/未完成方面"声明（不调 LLM、不改报告提示词）；
         # 只列方面原文与原因，不列答案，判分器把该小节排除出 S4。
         try:
@@ -150,6 +270,92 @@ class ReportGenerator:
             )
 
         return report
+
+    async def _check_answer_coverage(self, report: str) -> None:
+        """plan/69：拿着方面清单逐个核对报告正文答了没有；结果只进账本，不改正文。
+
+        账本四态：off（开关关闭或没有方面）/ skipped（报告为空或是固定拒答文案）/
+        llm（核对完成）/ fallback（超时、空文本、解析失败、条数或编号对不上）。
+        整次核对作废时不逐方面猜，方面保持 unknown，声明小节只追加一句总括。
+        原句对不上只把该方面记 unknown，其余方面照常。
+        """
+        cfg = self.researcher.cfg
+        enabled = (
+            getattr(cfg, "working_memory_ledger", False)
+            and getattr(cfg, "working_memory_plan_coverage", True)
+            and getattr(cfg, "working_memory_answer_coverage", False)
+        )
+        if not enabled:
+            return  # 开关关闭：账本保持默认 off
+        ctx = self.researcher.research_context
+        facets = ctx.state.facets
+        if not facets:
+            ctx.record_answer_coverage_meta(source="off", measured=False, seconds=0.0, error="")
+            return
+
+        query = self.researcher.query
+        body = _DECLARATION_RE.sub("", report or "").rstrip()
+        if not body or body == _no_source_refusal(query).strip():
+            ctx.record_answer_coverage_meta(source="skipped", measured=False, seconds=0.0, error="")
+            return
+
+        def fallback(seconds: float, error: str) -> None:
+            ctx.record_answer_coverage_meta(
+                source="fallback", measured=False, seconds=seconds, error=error
+            )
+
+        prompt = _build_answer_coverage_prompt(query, [f.text for f in facets], body)
+        started = time.monotonic()
+        try:
+            response = await asyncio.wait_for(
+                create_chat_completion(
+                    messages=[{"role": "user", "content": prompt}],
+                    model=cfg.fast_llm_model,
+                    llm_provider=cfg.fast_llm_provider,
+                    temperature=0.2,
+                    max_tokens=8192,
+                    llm_kwargs=getattr(cfg, "llm_kwargs", None),
+                    cost_callback=self.researcher.add_costs,
+                ),
+                timeout=_ANSWER_COVERAGE_TIMEOUT_S,
+            )
+        except Exception as exc:
+            elapsed = round(time.monotonic() - started, 1)
+            logger.warning(
+                f"答案覆盖检查失败（{elapsed}s）：{type(exc).__name__}: {exc}"
+            )
+            fallback(elapsed, type(exc).__name__)
+            return
+        elapsed = round(time.monotonic() - started, 1)
+        raw = str(response or "")
+        if not raw.strip():
+            logger.warning(f"答案覆盖检查返回空文本（{elapsed}s）")
+            fallback(elapsed, "empty_response")
+            return
+        rows, reason = _parse_answer_coverage(raw, len(facets))
+        if rows is None:
+            logger.warning(f"答案覆盖检查结果不可用（{elapsed}s）：{reason}")
+            fallback(elapsed, reason)
+            return
+
+        answers: list[tuple[str, str]] = []
+        for answered, quote in rows:
+            if not answered:
+                answers.append(("missing", ""))
+            elif _quote_in_report(quote, body):
+                answers.append(("answered", quote))
+            else:
+                answers.append(("unknown", ""))
+        ctx.record_facet_answers(answers)
+        ctx.record_answer_coverage_meta(source="llm", measured=True, seconds=elapsed, error="")
+        logger.info(
+            "答案覆盖检查耗时 %.1fs：方面 %d，已答 %d，未答 %d，未能核对 %d",
+            elapsed,
+            len(answers),
+            sum(1 for s, _ in answers if s == "answered"),
+            sum(1 for s, _ in answers if s == "missing"),
+            sum(1 for s, _ in answers if s == "unknown"),
+        )
 
     async def write_report_conclusion(self, report_content: str) -> str:
         """
