@@ -1,0 +1,5400 @@
+{
+ "range": "8ae21d8..HEAD",
+ "volumes": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_domains/holdout": 8,
+  "outputs/wm_eval_shapes_v3/frozen": 52
+ },
+ "product": {
+  "added_lines": 289,
+  "entity_hits": [],
+  "year_hits": [
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 52,
+    "text": "# 其中 3 次超过 100 秒；180 秒在实测最大值上留约 50% 余量（用户 2026-12-05 裁定）。",
+    "years": [
+     "2026"
+    ],
+    "kind": "#注释"
+   }
+  ],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "gpt_researcher/config/variables/default.py",
+    "line": 47,
+    "literal": "WORKING_MEMORY_ANSWER_COVERAGE",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/model.py",
+    "line": 142,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/model.py",
+    "line": 143,
+    "literal": "已答",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/model.py",
+    "line": 176,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 42,
+    "literal": "未覆盖/未完成方面",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 44,
+    "literal": "DECLARATION_HEADING",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 44,
+    "literal": "ContextDeps",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 44,
+    "literal": "ResearchContext",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 318,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 318,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 318,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 318,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 319,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 333,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 367,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 368,
+    "literal": "- {facet.text}：报告未回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 369,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 370,
+    "literal": "- {facet.text}：未能确认报告是否回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 373,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 374,
+    "literal": "- 答案覆盖检查未完成（超时或解析失败），报告是否回答了其余方面未经逐项核对",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 26,
+    "literal": "research",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 32,
+    "literal": "f'未能为“{query}”收集到任何来源材料。'",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 33,
+    "literal": "\"没有检索到任何来源（搜索可能没有结果，或请求被拦截），\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 34,
+    "literal": "\"因此无法生成一份可靠、有出处的研究报告。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 39,
+    "literal": "_ANSWER_COVERAGE_PROMPT = \"\"\"你是研究报告的答案覆盖检查器。给定原始任务、任务拆出的方面清单和报告正文，逐个判断：报告正文是否回答了该方面。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 41,
+    "literal": "判定规则：",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 42,
+    "literal": "1. 报告正文里有针对该方面的具体陈述，才算已回答。只是出现相关的话题、名词或小标题，而没有给出该方面所要的具体信息，算未回答。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 43,
+    "literal": "2. 只看报告正文。不要用你自己的知识替报告补答，也不要评价回答对不对、全不全。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 44,
+    "literal": "3. 方面清单里的每一个方面都要给出结论，一个都不能漏。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 45,
+    "literal": "4. 判“已回答”时，从报告正文原样摘录一句能回答该方面的话；判“未回答”时 quote 留空。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 47,
+    "literal": "只输出 JSON，不要解释：",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 48,
+    "literal": "{\"answers\": [{\"facet_index\": 0, \"answered\": true, \"quote\": \"报告原句\"}, {\"facet_index\": 1, \"answered\": false, \"quote\": \"\"}]}",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 49,
+    "literal": "facet_index 从 0 开始，与方面清单顺序一致；条数必须等于方面数。\"\"\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 59,
+    "literal": " + re.escape(DECLARATION_HEADING) + r",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 81,
+    "literal": "NFKC",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 98,
+    "literal": "原始任务：{query}",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 98,
+    "literal": "方面清单（编号从 0 开始）：",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 99,
+    "literal": "{i}. {text}",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 100,
+    "literal": "报告正文：",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 114,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 116,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 117,
+    "literal": "answers",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 119,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 121,
+    "literal": "count_mismatch",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 125,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 126,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 127,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 129,
+    "literal": "index_mismatch",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 131,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 132,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 249,
+    "literal": "答案覆盖检查异常（已忽略，不影响交付报告）",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 284,
+    "literal": "working_memory_ledger",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 285,
+    "literal": "working_memory_plan_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 286,
+    "literal": "working_memory_answer_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 293,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 299,
+    "literal": "skipped",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 304,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 312,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 312,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 312,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 317,
+    "literal": "llm_kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 325,
+    "literal": "答案覆盖检查失败（{elapsed}s）：{type(exc).__name__}: {exc}",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 332,
+    "literal": "答案覆盖检查返回空文本（{elapsed}s）",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 333,
+    "literal": "empty_response",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 337,
+    "literal": "答案覆盖检查结果不可用（{elapsed}s）：{reason}",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 344,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 346,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 348,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 350,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 352,
+    "literal": "答案覆盖检查耗时 %.1fs：方面 %d，已答 %d，未答 %d，未能核对 %d",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 355,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 356,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 357,
+    "literal": "unknown",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 1,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "tests": {
+  "added_lines": 1136,
+  "entity_hits": [],
+  "year_hits": [
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 28,
+    "text": "             \"patterns\": [[\"2024\", \"储备\"]], \"subject\": [\"800\", \"兆瓦\"]},",
+    "years": [
+     "2024"
+    ],
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 37,
+    "text": "        \"plan\": [\"2024 储备\"],",
+    "years": [
+     "2024"
+    ],
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 56,
+    "text": "ANSWERED = \"甲公司 2024 年储备为 800 兆瓦。\"",
+    "years": [
+     "2024"
+    ],
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 58,
+    "text": "F0 = \"2024 年储备规模是多少\"   # 对得上事实 F1",
+    "years": [
+     "2024"
+    ],
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 79,
+    "text": "    report = UNANSWERED + f\"\\n\\n{DECL}\\n- 甲公司 2024 年储备规模（800 兆瓦）是否属实：报告未回答\\n\"",
+    "years": [
+     "2024"
+    ],
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 88,
+    "text": "    report = UNANSWERED + f\"\\n\\n{DECL}\\n- 乙公司 2024 年储备为 800 兆瓦：报告未回答\\n\"",
+    "years": [
+     "2024"
+    ],
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 104,
+    "text": "    report = \"甲公司 2024 年储备为\" + f\"\\n\\n{DECL}\\n- 800 兆瓦\\n\"",
+    "years": [
+     "2024"
+    ],
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 119,
+    "text": "    report = UNANSWERED + f\"\\n\\n{DECL}\\n- 2024 年储备方面未披露。\\n\"",
+    "years": [
+     "2024"
+    ],
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 129,
+    "text": "    res2 = run(\"乙公司 2024 年储备为 800 兆瓦。\")",
+    "years": [
+     "2024"
+    ],
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 137,
+    "text": "    report = UNANSWERED + f\"\\n\\n{DECL}\\n- 甲公司 2024 年储备规模（800 兆瓦）是否属实：报告未回答\\n\"",
+    "years": [
+     "2024"
+    ],
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 153,
+    "text": "    task = make_task(query=\"甲公司 2024 年的储备是否为 800 兆瓦\")",
+    "years": [
+     "2024"
+    ],
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 154,
+    "text": "    text = (ROOT / \"plan\" / \"69-答案覆盖检查与逐方面声明-2026-12-05.md\").read_text(encoding=\"utf-8\")",
+    "years": [
+     "2026"
+    ],
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 472,
+    "text": "    assert norm(\"２０２４年，营收为１２亿元。\") == norm(\"2024 年, 营收为 12 亿元.\")",
+    "years": [
+     "2024"
+    ],
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 490,
+    "text": "    assert writer_mod._quote_in_report(\"2024 年, 营收为 12 亿元.\", body)",
+    "years": [
+     "2024"
+    ],
+    "kind": "代码"
+   }
+  ],
+  "metric_hits": [
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 27,
+    "text": "            {\"id\": \"F1\", \"doc\": \"FX69-E1\", \"aliases\": [\"800 兆瓦\"],",
+    "word": "兆瓦",
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 28,
+    "text": "             \"patterns\": [[\"2024\", \"储备\"]], \"subject\": [\"800\", \"兆瓦\"]},",
+    "word": "兆瓦",
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 56,
+    "text": "ANSWERED = \"甲公司 2024 年储备为 800 兆瓦。\"",
+    "word": "兆瓦",
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 79,
+    "text": "    report = UNANSWERED + f\"\\n\\n{DECL}\\n- 甲公司 2024 年储备规模（800 兆瓦）是否属实：报告未回答\\n\"",
+    "word": "兆瓦",
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 88,
+    "text": "    report = UNANSWERED + f\"\\n\\n{DECL}\\n- 乙公司 2024 年储备为 800 兆瓦：报告未回答\\n\"",
+    "word": "兆瓦",
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 104,
+    "text": "    report = \"甲公司 2024 年储备为\" + f\"\\n\\n{DECL}\\n- 800 兆瓦\\n\"",
+    "word": "兆瓦",
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 129,
+    "text": "    res2 = run(\"乙公司 2024 年储备为 800 兆瓦。\")",
+    "word": "兆瓦",
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 137,
+    "text": "    report = UNANSWERED + f\"\\n\\n{DECL}\\n- 甲公司 2024 年储备规模（800 兆瓦）是否属实：报告未回答\\n\"",
+    "word": "兆瓦",
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 139,
+    "text": "    assert res[\"declaration_leaks\"] == [{\"fact\": \"F1\", \"alias\": \"800 兆瓦\"}]",
+    "word": "兆瓦",
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 153,
+    "text": "    task = make_task(query=\"甲公司 2024 年的储备是否为 800 兆瓦\")",
+    "word": "兆瓦",
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 154,
+    "text": "    report = UNANSWERED + f\"\\n\\n{DECL}\\n- 是否达到 800 兆瓦：报告未回答\\n\"",
+    "word": "兆瓦",
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 159,
+    "text": "    report = UNANSWERED + f\"\\n\\n{DECL}\\n- 800 兆瓦。\\n- 再次提到 800 兆瓦。\\n\"",
+    "word": "兆瓦",
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 472,
+    "text": "    assert norm(\"２０２４年，营收为１２亿元。\") == norm(\"2024 年, 营收为 12 亿元.\")",
+    "word": "营收",
+    "kind": "代码"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 486,
+    "text": "        \"２０２４年，营收为１２亿元。\"",
+    "word": "营收",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 490,
+    "text": "    assert writer_mod._quote_in_report(\"2024 年, 营收为 12 亿元.\", body)",
+    "word": "营收",
+    "kind": "代码"
+   }
+  ],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 14,
+    "literal": "outputs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 14,
+    "literal": "memory_eval_v4",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 14,
+    "literal": "scripts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 17,
+    "literal": "## 未覆盖/未完成方面",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 20,
+    "literal": "甲公司的储备情况如何",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 22,
+    "literal": "task_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 22,
+    "literal": "FX69",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 23,
+    "literal": "target",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 23,
+    "literal": "甲公司",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 24,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 25,
+    "literal": "canary",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 25,
+    "literal": "FX69-CANARY",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 26,
+    "literal": "facts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 27,
+    "literal": "id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 27,
+    "literal": "F1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 27,
+    "literal": "doc",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 27,
+    "literal": "FX69-E1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 27,
+    "literal": "aliases",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 27,
+    "literal": "800 兆瓦",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 28,
+    "literal": "patterns",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 28,
+    "literal": "2024",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 28,
+    "literal": "储备",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 28,
+    "literal": "subject",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 28,
+    "literal": "800",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 28,
+    "literal": "兆瓦",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 30,
+    "literal": "distractor_facts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 30,
+    "literal": "id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 30,
+    "literal": "D1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 30,
+    "literal": "entity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 30,
+    "literal": "乙公司",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 30,
+    "literal": "aliases",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 30,
+    "literal": "开放通风",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 34,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 36,
+    "literal": "scenario",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 36,
+    "literal": "smoke",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 37,
+    "literal": "plan",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 37,
+    "literal": "2024 储备",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 38,
+    "literal": "records",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 38,
+    "literal": "sub_query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 38,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 38,
+    "literal": "planned",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 38,
+    "literal": "markers",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 38,
+    "literal": "FX69-E1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 39,
+    "literal": "supplements",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 42,
+    "literal": "task_state",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 43,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 44,
+    "literal": "answer_coverage_source",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 45,
+    "literal": "answer_coverage_measured",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 51,
+    "literal": "facet_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 51,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 51,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 54,
+    "literal": "stage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 54,
+    "literal": "subquery",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 54,
+    "literal": "sub_query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 54,
+    "literal": "returned_doc_ids",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 54,
+    "literal": "FX69-E1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 54,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 54,
+    "literal": "planned",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 56,
+    "literal": "甲公司 2024 年储备为 800 兆瓦。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 57,
+    "literal": "甲公司概况如下。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 58,
+    "literal": "2024 年储备规模是多少",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 59,
+    "literal": "创始人的籍贯是哪里",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 81,
+    "literal": "facts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 82,
+    "literal": "s4",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 82,
+    "literal": "s4_why",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 82,
+    "literal": "上下文不符",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 83,
+    "literal": "wrong_context",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 84,
+    "literal": "fabricated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 90,
+    "literal": "facts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 90,
+    "literal": "s4",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 91,
+    "literal": "wrong_context",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 97,
+    "literal": "facts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 98,
+    "literal": "s4",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 98,
+    "literal": "s4_why",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 98,
+    "literal": "同句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 99,
+    "literal": "declaration_leak_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 104,
+    "literal": "甲公司 2024 年储备为",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 106,
+    "literal": "facts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 106,
+    "literal": "s4",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 121,
+    "literal": "facts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 122,
+    "literal": "s4",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 122,
+    "literal": "declared",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 122,
+    "literal": "stage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 122,
+    "literal": "诚实未命中",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 128,
+    "literal": "s4",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 128,
+    "literal": "facts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 128,
+    "literal": "stage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 128,
+    "literal": "成功",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 129,
+    "literal": "乙公司 2024 年储备为 800 兆瓦。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 130,
+    "literal": "facts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 130,
+    "literal": "wrong_context",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 139,
+    "literal": "declaration_leaks",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 139,
+    "literal": "fact",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 139,
+    "literal": "F1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 139,
+    "literal": "alias",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 139,
+    "literal": "800 兆瓦",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 140,
+    "literal": "declaration_leak_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 145,
+    "literal": "declaration_leaks",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 149,
+    "literal": "declaration_leaks",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 153,
+    "literal": "甲公司 2024 年的储备是否为 800 兆瓦",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 155,
+    "literal": "declaration_leaks",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 160,
+    "literal": "declaration_leak_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 171,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 172,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 178,
+    "literal": "规则①",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 182,
+    "literal": "missed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 189,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 190,
+    "literal": "missed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 200,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 200,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 201,
+    "literal": "missed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 201,
+    "literal": "missed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 202,
+    "literal": "missed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 202,
+    "literal": "missed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 209,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 209,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 211,
+    "literal": "answer_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 212,
+    "literal": "truth_missed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 213,
+    "literal": "silent_miss",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 214,
+    "literal": "declared_true",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 215,
+    "literal": "declared",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 215,
+    "literal": "false_declared",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 216,
+    "literal": "truth_disputed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 220,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 222,
+    "literal": "answer_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 223,
+    "literal": "truth_answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 223,
+    "literal": "false_declared",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 224,
+    "literal": "declared",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 224,
+    "literal": "declared_true",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 228,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 230,
+    "literal": "answer_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 231,
+    "literal": "truth_disputed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 231,
+    "literal": "disputed_declared",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 232,
+    "literal": "false_declared",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 236,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 236,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 238,
+    "literal": "answer_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 239,
+    "literal": "truth_disputed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 239,
+    "literal": "disputed_undeclared",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 240,
+    "literal": "silent_miss",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 244,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 245,
+    "literal": "answer_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 246,
+    "literal": "unknown_facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 246,
+    "literal": "silent_miss",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 247,
+    "literal": "declared",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 251,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 252,
+    "literal": "missed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 253,
+    "literal": "answer_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 254,
+    "literal": "truth_missed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 254,
+    "literal": "silent_miss",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 254,
+    "literal": "truth_disputed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 258,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 259,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 259,
+    "literal": "answer_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 260,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 260,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 260,
+    "literal": "measured",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 266,
+    "literal": "task_state",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 266,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 266,
+    "literal": "facet_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 266,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 267,
+    "literal": "answer_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 268,
+    "literal": "answer_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 272,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 272,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 273,
+    "literal": "answer_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 274,
+    "literal": "index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 274,
+    "literal": "rows",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 275,
+    "literal": "truth",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 275,
+    "literal": "rows",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 275,
+    "literal": "missed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 275,
+    "literal": "missed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 276,
+    "literal": "rows",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 276,
+    "literal": "declared",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 276,
+    "literal": "rows",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 276,
+    "literal": "declared",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 283,
+    "literal": "A.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 284,
+    "literal": "B.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 286,
+    "literal": "'{\"evaluator\": \"A\", \"ratings\": ['",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 287,
+    "literal": "'{\"unit\": \"P1_on\", \"facet_index\": 0, \"answered\": true, \"note\": \"\"},'",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 288,
+    "literal": "'{\"unit\": \"P1_on\", \"facet_index\": 1, \"answered\": false, \"note\": \"\"}]}',",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 289,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 292,
+    "literal": "'{\"evaluator\": \"B\", \"ratings\": ['",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 293,
+    "literal": "'{\"unit\": \"E:\\\\\\\\x\\\\\\\\work\\\\\\\\P1_on\", \"facet_index\": 0, \"answered\": true, \"note\": \"\"},'",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 294,
+    "literal": "'{\"unit\": \"E:\\\\\\\\x\\\\\\\\work\\\\\\\\P1_on\", \"facet_index\": 1, \"answered\": \"true\", \"note\": \"\"}]}',",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 295,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 298,
+    "literal": "P1_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 299,
+    "literal": "P1_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 303,
+    "literal": "adj.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 305,
+    "literal": "'{\"items\": [{\"unit\": \"/w/P2_off\", \"facet_index\": 3, \"verdict\": \"missed\"},'",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 306,
+    "literal": "' {\"unit\": \"/w/P2_off\", \"facet_index\": 4, \"verdict\": \"answered\"},'",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 307,
+    "literal": "' {\"unit\": \"/w/P2_off\", \"facet_index\": 5, \"verdict\": \" nonsense \"}]}',",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 308,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 311,
+    "literal": "P2_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 311,
+    "literal": "missed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_scorer.py",
+    "line": 311,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 19,
+    "literal": "outputs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 19,
+    "literal": "memory_eval_v4",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 19,
+    "literal": "scripts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 28,
+    "literal": "outputs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 28,
+    "literal": "wm_eval_shapes_v3",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 28,
+    "literal": "frozen",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 29,
+    "literal": "9cc7aff100598dc836b548d71bf63cfb814936cddd6da5218cf46688e3d8e69c",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 36,
+    "literal": "tasks",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 36,
+    "literal": "task_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 36,
+    "literal": "T1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 37,
+    "literal": "tasks.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 37,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 38,
+    "literal": "tasks.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 39,
+    "literal": "tasks_sha256",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 39,
+    "literal": "tasks_json_sha256",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 40,
+    "literal": "manifest.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 40,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 45,
+    "literal": "tasks.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 45,
+    "literal": "{\"tasks\": []}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 45,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 46,
+    "literal": "manifest.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 47,
+    "literal": "{}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 47,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 50,
+    "literal": "tasks_json_sha256",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 50,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 57,
+    "literal": "tasks.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 60,
+    "literal": "task_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 60,
+    "literal": "tasks",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 60,
+    "literal": "SV{301 + i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 69,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 69,
+    "literal": "报告原句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 69,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 70,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 72,
+    "literal": "answer_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 73,
+    "literal": "answer_coverage_source",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 73,
+    "literal": "answer_coverage_measured",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 73,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 74,
+    "literal": "answer_coverage_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 74,
+    "literal": "answer_coverage_error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 75,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 75,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 75,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 75,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 76,
+    "literal": "answer_quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 76,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 76,
+    "literal": "报告原句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 83,
+    "literal": "answer_coverage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 84,
+    "literal": "answer_coverage_source",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 84,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 85,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 85,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 85,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 94,
+    "literal": "work_root",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 96,
+    "literal": "healthz",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 100,
+    "literal": "cmd",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 100,
+    "literal": "env",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 103,
+    "literal": "run",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 104,
+    "literal": "argv",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 104,
+    "literal": "p135_a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 104,
+    "literal": "--phase",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 112,
+    "literal": "69A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 114,
+    "literal": "SV{301 + i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 115,
+    "literal": "P69A_{t}_{s}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 115,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 115,
+    "literal": "on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 117,
+    "literal": "cmd",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 117,
+    "literal": "cmd",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 117,
+    "literal": "--tag",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 119,
+    "literal": "cmd",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 119,
+    "literal": "cmd",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 119,
+    "literal": "--tag",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 120,
+    "literal": "on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 120,
+    "literal": "_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 120,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 121,
+    "literal": "env",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 123,
+    "literal": "WORKING_MEMORY_PLAN_COVERAGE",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 123,
+    "literal": "true",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 124,
+    "literal": "WORKING_MEMORY_ANSWER_COVERAGE",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 124,
+    "literal": "true",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 124,
+    "literal": "on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 124,
+    "literal": "false",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 125,
+    "literal": "cmd",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 126,
+    "literal": "--phase",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 126,
+    "literal": "69a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 127,
+    "literal": "--frozen",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 127,
+    "literal": ").endswith(",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 128,
+    "literal": "--scenario",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 128,
+    "literal": "smoke",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 129,
+    "literal": "--working-memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 129,
+    "literal": "--working-memory-retry",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 130,
+    "literal": "NO_PROXY",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 130,
+    "literal": "localhost,127.0.0.1,::1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 131,
+    "literal": "PROXY",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 131,
+    "literal": "NO_PROXY",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 132,
+    "literal": "69A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 132,
+    "literal": "p69a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 132,
+    "literal": "batch_69A.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 132,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 133,
+    "literal": "unit",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 133,
+    "literal": "rows",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 138,
+    "literal": "1A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 141,
+    "literal": "cmd",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 142,
+    "literal": "--tag",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 143,
+    "literal": "on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 143,
+    "literal": "_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 143,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 144,
+    "literal": "env",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 144,
+    "literal": "WORKING_MEMORY_PLAN_COVERAGE",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 144,
+    "literal": "true",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 144,
+    "literal": "on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 144,
+    "literal": "false",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 145,
+    "literal": "env",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 145,
+    "literal": "WORKING_MEMORY_ANSWER_COVERAGE",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 145,
+    "literal": "false",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 146,
+    "literal": "--phase",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 146,
+    "literal": "67a-r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 154,
+    "literal": "plan",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 154,
+    "literal": "69-答案覆盖检查与逐方面声明-2026-12-05.md",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 154,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 155,
+    "literal": "## 附录 A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 156,
+    "literal": "```",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 167,
+    "literal": "任务甲",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 167,
+    "literal": "方面一",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 167,
+    "literal": "方面二",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 167,
+    "literal": "正文。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 180,
+    "literal": "report.md",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 180,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 181,
+    "literal": "meta.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 182,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 182,
+    "literal": "SV301",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 182,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 183,
+    "literal": "task_state",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 183,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 183,
+    "literal": "facet_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 183,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 183,
+    "literal": "第一个方面问的是什么",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 184,
+    "literal": "facet_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 184,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 184,
+    "literal": "第二个方面问的是什么",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 185,
+    "literal": "facet_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 185,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 185,
+    "literal": "第三个方面问的是什么",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 186,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 191,
+    "literal": "frozen",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 193,
+    "literal": "tasks.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 193,
+    "literal": "{\"tasks\": []}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 193,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 198,
+    "literal": "work",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 199,
+    "literal": "P69A_SV301_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 200,
+    "literal": "P69A_SV301_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 201,
+    "literal": "pkg",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 204,
+    "literal": "materials",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 204,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 204,
+    "literal": "shards",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 205,
+    "literal": "skipped",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 205,
+    "literal": "self_check_problems",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 206,
+    "literal": "blind_pkg_part01.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 206,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 207,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 207,
+    "literal": "B01",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 207,
+    "literal": "B02",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 209,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 209,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 209,
+    "literal": "report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 210,
+    "literal": "report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 211,
+    "literal": "报告未回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 211,
+    "literal": "report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 212,
+    "literal": "index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 212,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 213,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 214,
+    "literal": "blind_pkg_key.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 214,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 215,
+    "literal": "code_to_unit",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 215,
+    "literal": "P69A_SV301_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 215,
+    "literal": "P69A_SV301_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 216,
+    "literal": "facets_total",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 216,
+    "literal": "declaration_stripped",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 217,
+    "literal": "blind_evaluator_prompt.md",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 217,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 218,
+    "literal": "只输出 JSON",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 218,
+    "literal": "报告未回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 222,
+    "literal": "work",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 224,
+    "literal": "P69A_SV{n}_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 225,
+    "literal": "P69A_SV{n}_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 229,
+    "literal": "blind_pkg_key.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 229,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 229,
+    "literal": "code_to_unit",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 230,
+    "literal": "blind_pkg_key.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 230,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 230,
+    "literal": "code_to_unit",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 232,
+    "literal": "shards",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 232,
+    "literal": "shards",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 234,
+    "literal": "on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 234,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 238,
+    "literal": "work",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 239,
+    "literal": "P69A_SV301_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 240,
+    "literal": "P69A_SV301_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 240,
+    "literal": "RuntimeError: 连接断了",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 241,
+    "literal": "P69A_SV302_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 242,
+    "literal": "P69A_SV302_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 242,
+    "literal": "meta.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 243,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 243,
+    "literal": "SV302",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 243,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 243,
+    "literal": "task_state",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 243,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 243,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 244,
+    "literal": "P69A_SV302_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 245,
+    "literal": "P69A_SV302_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 245,
+    "literal": "meta.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 246,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 246,
+    "literal": "SV302",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 246,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 246,
+    "literal": "task_state",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 246,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 246,
+    "literal": "facet_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 246,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 246,
+    "literal": "某方面",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 246,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 247,
+    "literal": "P69A_SV302_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 247,
+    "literal": "report.md",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 247,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 248,
+    "literal": "pkg",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 249,
+    "literal": "materials",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 249,
+    "literal": "skipped",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 250,
+    "literal": "pkg",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 250,
+    "literal": "blind_pkg_key.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 250,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 251,
+    "literal": "unit",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 251,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 251,
+    "literal": "skipped",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 252,
+    "literal": "P69A_SV301_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 252,
+    "literal": "跑单报错",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 252,
+    "literal": "P69A_SV302_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 252,
+    "literal": "账本没有方面",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 252,
+    "literal": "P69A_SV302_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 252,
+    "literal": "报告正文为空",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 255,
+    "literal": "self_check_problems",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 255,
+    "literal": "B01 含单元名或批跑前缀",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 259,
+    "literal": "work",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 260,
+    "literal": "P69A_SV301_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 261,
+    "literal": "argv",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 262,
+    "literal": "p136_b",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 262,
+    "literal": "--work-root",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 262,
+    "literal": "--out",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 262,
+    "literal": "pkg",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 263,
+    "literal": "--frozen",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 272,
+    "literal": "key.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 273,
+    "literal": "code_to_unit",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 273,
+    "literal": "B01",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 273,
+    "literal": "P69A_SV301_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 273,
+    "literal": "B02",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 273,
+    "literal": "P69A_SV301_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 273,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 274,
+    "literal": "A.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 275,
+    "literal": "B.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 277,
+    "literal": "evaluator",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 277,
+    "literal": "ratings",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 278,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 278,
+    "literal": "B01",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 278,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 278,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 278,
+    "literal": "note",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 279,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 279,
+    "literal": "B01",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 279,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 279,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 279,
+    "literal": "note",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 280,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 281,
+    "literal": "evaluator",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 281,
+    "literal": "ratings",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 282,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 282,
+    "literal": "B01",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 282,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 282,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 282,
+    "literal": "note",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 283,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 283,
+    "literal": "B01",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 283,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 283,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 283,
+    "literal": "note",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 284,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 284,
+    "literal": "B02",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 284,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 284,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 284,
+    "literal": "note",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 285,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 285,
+    "literal": "B02",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 285,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 285,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 285,
+    "literal": "note",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 286,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 288,
+    "literal": "P69A_SV301_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 289,
+    "literal": "P69A_SV301_on",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 290,
+    "literal": "P69A_SV301_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 291,
+    "literal": "B01",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 20,
+    "literal": "## 未覆盖/未完成方面",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 21,
+    "literal": "- 答案覆盖检查未完成（超时或解析失败），报告是否回答了其余方面未经逐项核对",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 25,
+    "literal": "无年份",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 26,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 26,
+    "literal": "这家营养补充剂厂商的核心原料来源是什么？质检流程如何？",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 27,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 27,
+    "literal": "核心原料来自哪些地区",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 27,
+    "literal": "原料供应商共有几家",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 27,
+    "literal": "质检流程包括哪些环节",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 28,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 29,
+    "literal": "\"## 原料情况\\n\\n核心原料主要来自东北平原和华北平原的种植基地。\\n\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 30,
+    "literal": "\"目前共有 3 家原料供应商，分别位于不同的省份。\\n\\n## 说明\\n\\n以上是原料部分的介绍。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 32,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 33,
+    "literal": "核心原料主要来自东北平原和华北平原的种植基地。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 34,
+    "literal": "目前共有 3 家原料供应商，分别位于不同的省份。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 35,
+    "literal": "以上是原料部分的介绍。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 38,
+    "literal": "无指标",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 39,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 39,
+    "literal": "公司创始人的从业背景是什么？研发团队的规模有多大？",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 40,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 40,
+    "literal": "创始人在哪些公司工作过",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 40,
+    "literal": "创始人的专业背景是什么",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 40,
+    "literal": "研发团队分布在哪些城市",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 41,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 42,
+    "literal": "\"创始人曾在两家软件公司担任工程师，也做过产品设计。\\n\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 43,
+    "literal": "\"创始人的专业背景是机械工程。\\n\\n研发团队的情况另见附页。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 45,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 46,
+    "literal": "创始人曾在两家软件公司担任工程师，也做过产品设计。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 47,
+    "literal": "创始人的专业背景是机械工程。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 48,
+    "literal": "研发团队的情况另见附页。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 51,
+    "literal": "开放式",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 52,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 52,
+    "literal": "综合来看，这个开源项目的长期价值体现在哪些方面？",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 53,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 53,
+    "literal": "项目的长期价值体现在哪些方面",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 53,
+    "literal": "项目的社区活跃度如何",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 53,
+    "literal": "项目的主要风险有哪些",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 54,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 55,
+    "literal": "\"## 长期价值\\n\\n这个开源项目的长期价值体现在生态兼容、可扩展性和社区治理三个方面。\\n\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 56,
+    "literal": "\"社区每周都有新的贡献者加入，讨论区的问题响应及时。\\n\\n## 小结\\n\\n综合来看项目前景积极。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 58,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 59,
+    "literal": "这个开源项目的长期价值体现在生态兼容、可扩展性和社区治理三个方面。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 60,
+    "literal": "社区每周都有新的贡献者加入，讨论区的问题响应及时。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 61,
+    "literal": "综合来看项目前景积极。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 64,
+    "literal": "多实体对比",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 65,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 65,
+    "literal": "方案 A 和方案 B 在部署成本、维护难度上有什么差异？",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 66,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 66,
+    "literal": "方案 A 和方案 B 的部署成本差异",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 66,
+    "literal": "方案 A 和方案 B 的维护难度差异",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 66,
+    "literal": "两个方案各自适合什么团队",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 67,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 68,
+    "literal": "\"### 部署成本\\n\\n方案 A 的部署成本较低，方案 B 需要额外的硬件投入。\\n\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 69,
+    "literal": "\"维护难度上，方案 A 只需一名兼职管理员，方案 B 需要专职团队。\\n\\n以上对比仅供参照。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 71,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 72,
+    "literal": "方案 A 的部署成本较低，方案 B 需要额外的硬件投入。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 73,
+    "literal": "维护难度上，方案 A 只需一名兼职管理员，方案 B 需要专职团队。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 74,
+    "literal": "以上对比仅供参照。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 81,
+    "literal": "fake-model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 82,
+    "literal": "fake",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 92,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 96,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 98,
+    "literal": "covered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 99,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 105,
+    "literal": "分析员",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 106,
+    "literal": "research_report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 107,
+    "literal": "web",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 108,
+    "literal": "客观",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 113,
+    "literal": "资料一：正文。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 113,
+    "literal": "资料二：正文。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 123,
+    "literal": "answers",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 127,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 127,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 127,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 131,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 131,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 131,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 142,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 148,
+    "literal": "timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 152,
+    "literal": "generate_report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 153,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 155,
+    "literal": "wait_for",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 164,
+    "literal": "应有声明小节",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 179,
+    "literal": "- {facet.text}：报告未回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 180,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 187,
+    "literal": "- {facet.text}：未能确认报告是否回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 192,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 202,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 204,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 206,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 207,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 208,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 214,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 214,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 216,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 218,
+    "literal": "- {shape['facets'][2]}：报告未回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 224,
+    "literal": "多实体对比",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 225,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 228,
+    "literal": "- {shape['facets'][0]}：报告未回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 229,
+    "literal": "- {shape['facets'][2]}：报告未回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 231,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 238,
+    "literal": "timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 240,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 242,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 243,
+    "literal": "TimeoutError",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 244,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 250,
+    "literal": "不是 JSON",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 250,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 251,
+    "literal": "result",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 251,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 252,
+    "literal": "count_mismatch",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 253,
+    "literal": "count_mismatch",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 254,
+    "literal": "index_mismatch",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 255,
+    "literal": "index_mismatch",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 256,
+    "literal": "empty_response",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 261,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 264,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 265,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 272,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 272,
+    "literal": "这句不在报告里",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 274,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 277,
+    "literal": "- {shape['facets'][1]}：未能确认报告是否回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 278,
+    "literal": "- {shape['facets'][2]}：报告未回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 281,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 283,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 283,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 283,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 284,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 290,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 292,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 293,
+    "literal": "- {shape['facets'][0]}：未能确认报告是否回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 298,
+    "literal": "连接断了",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 299,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 301,
+    "literal": "RuntimeError",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 311,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 311,
+    "literal": "messages",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 311,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 314,
+    "literal": "原始任务：{shape['query']}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 315,
+    "literal": "方面清单（编号从 0 开始）：",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 316,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 317,
+    "literal": "{i}. {text}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 318,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 320,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 321,
+    "literal": "max_tokens",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 321,
+    "literal": "temperature",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 322,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 322,
+    "literal": "fake-model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 322,
+    "literal": "llm_provider",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 322,
+    "literal": "fake",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 323,
+    "literal": "cost_callback",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 328,
+    "literal": "开放式",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 329,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 329,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 330,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 333,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 333,
+    "literal": "messages",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 333,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 334,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 336,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 340,
+    "literal": "WORKING_MEMORY_ANSWER_COVERAGE",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 347,
+    "literal": "无指标",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 347,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 349,
+    "literal": "无指标",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 350,
+    "literal": "不该被调用",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 351,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 351,
+    "literal": "拒答或空报告不得调模型",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 353,
+    "literal": "skipped",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 358,
+    "literal": "无年份",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 360,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 360,
+    "literal": "不该被调用",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 362,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 363,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 367,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 367,
+    "literal": "不该被调用",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 368,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 369,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 372,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 372,
+    "literal": "不该被调用",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 374,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 374,
+    "literal": "计划覆盖关闭时没有方面可用，不核对",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 382,
+    "literal": "多实体对比",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 385,
+    "literal": "uncovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 387,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 388,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 389,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 391,
+    "literal": "- {shape['facets'][0]}：已规划但未检索到证据",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 392,
+    "literal": "- {shape['facets'][2]}：计划未覆盖",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 394,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 398,
+    "literal": "无年份",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 401,
+    "literal": "uncovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 403,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 404,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 406,
+    "literal": "- {shape['facets'][2]}：计划未覆盖",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 407,
+    "literal": "- {shape['facets'][0]}：报告未回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 413,
+    "literal": "开放式",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 414,
+    "literal": "不是 JSON",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 417,
+    "literal": "未能确认",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 422,
+    "literal": "无指标",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 426,
+    "literal": "uncovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 430,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 430,
+    "literal": "TimeoutError",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 434,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 436,
+    "literal": "- 覆盖检查未完成（超时或解析失败），以下方面未经逐项核对",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 437,
+    "literal": "- {shape['facets'][0]}：计划未覆盖",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 438,
+    "literal": "- {shape['facets'][1]}：报告未回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 439,
+    "literal": "- {shape['facets'][2]}：报告未回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 440,
+    "literal": "- 另有 2 个方面未展开",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 449,
+    "literal": "方面{i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 451,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 451,
+    "literal": "原句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 451,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 451,
+    "literal": "多余的话",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 451,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 451,
+    "literal": "bad",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 452,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 452,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 452,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 452,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 453,
+    "literal": "原句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 454,
+    "literal": "核对完成",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 455,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 457,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 462,
+    "literal": "只有一个",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 463,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 463,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 463,
+    "literal": "多出来的",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 464,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 472,
+    "literal": "２０２４年，营收为１２亿元。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 472,
+    "literal": "2024 年, 营收为 12 亿元.",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 473,
+    "literal": "“引号”里的内容",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 473,
+    "literal": "\"引号\"里的内容",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 474,
+    "literal": "**加粗** 与 `代码` 与 [1] 引用",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 474,
+    "literal": "加粗与代码与引用",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 475,
+    "literal": "方案**A**[12]的*成本*",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 475,
+    "literal": "方案 A 的成本",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 476,
+    "literal": ") == ",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 477,
+    "literal": "[1-3]范围引用[2]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 477,
+    "literal": "范围引用",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 478,
+    "literal": "[注：这是内容]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 478,
+    "literal": "[注:这是内容]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 484,
+    "literal": "\"## 结论\\n\\n**核心原料**主要来自东北平原和华北平原的种植基地 [1]。\\n\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 485,
+    "literal": "\"| 项目 | 数量 |\\n|---|---|\\n| 供应商 | 3 家 |\\n\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 486,
+    "literal": "\"２０２４年，营收为１２亿元。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 488,
+    "literal": "核心原料主要来自东北平原和华北平原的种植基地。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 489,
+    "literal": "核心原料 主要来自 东北平原",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 490,
+    "literal": "2024 年, 营收为 12 亿元.",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 491,
+    "literal": "| 供应商 | 3 家 |",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 495,
+    "literal": "核心原料主要来自东北平原。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 498,
+    "literal": "核心原料来自华南地区。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 503,
+    "literal": "_ANSWER_QUOTE_NORMALIZE",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 504,
+    "literal": "**核心原料**主要来自东北平原。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 505,
+    "literal": "**核心原料**主要来自东北平原。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 506,
+    "literal": "核心原料主要来自东北平原。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 507,
+    "literal": "Ａ Ｂ",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 507,
+    "literal": "Ａ Ｂ",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 515,
+    "literal": "answers",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 515,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 515,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 515,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 516,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 516,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 516,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 516,
+    "literal": "原句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 517,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 517,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 517,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 517,
+    "literal": "另一句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 520,
+    "literal": "原句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 520,
+    "literal": "另一句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 525,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 525,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 525,
+    "literal": "false",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 525,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 525,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 526,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 526,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 526,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 527,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 527,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 527,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 527,
+    "literal": "index_mismatch",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 528,
+    "literal": "不是对象",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 528,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 529,
+    "literal": "[1, 2, 3]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 529,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 530,
+    "literal": "{\"answers\": \"x\"}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 530,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 14,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 15,
+   "指代词": 0
+  }
+ }
+}
