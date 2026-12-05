@@ -44,16 +44,31 @@ EVALUATOR_PROMPT = """你是研究报告的"答没答"评估员。给你若干�
 facet_index 与材料里 facets 的 index 对应。"""
 
 
-def build_package(work: Path, out: Path, frozen: Path, shard_size: int = 6) -> dict:
-    """读批跑输出 → 写盲判包。返回汇总（含自检发现的问题，空列表表示通过）。"""
+def build_package(
+    work: Path, out: Path, frozen: Path, shard_size: int = 6, replace_from: Path | None = None
+) -> dict:
+    """读批跑输出 → 写盲判包。返回汇总（含自检发现的问题，空列表表示通过）。
+
+    replace_from：补跑目录。补跑是一次全新的研究（方面和报告都会变），其中与首跑同名的单元
+    替换首跑进包——评估员要判的是最终算数的那份报告。
+    """
     out.mkdir(parents=True, exist_ok=True)
     seed = hashlib.sha256((frozen / "tasks.json").read_bytes()).hexdigest()
 
+    unit_dirs = {
+        d.name: d for d in sorted(p for p in work.iterdir() if p.is_dir()) if (d / "meta.json").exists()
+    }
+    replaced: list[str] = []
+    if replace_from and replace_from.exists():
+        for d in sorted(p for p in replace_from.iterdir() if p.is_dir() and (p / "meta.json").exists()):
+            if d.name in unit_dirs and unit_dirs[d.name] != d:
+                unit_dirs[d.name] = d
+                replaced.append(d.name)
+
     loaded: list[dict] = []
     skipped: list[dict] = []
-    for d in sorted(p for p in work.iterdir() if p.is_dir()):
-        if not (d / "meta.json").exists():
-            continue
+    for name in sorted(unit_dirs):
+        d = unit_dirs[name]
         meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
         report_path = d / "report.md"
         report = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
@@ -91,6 +106,7 @@ def build_package(work: Path, out: Path, frozen: Path, shard_size: int = 6) -> d
         json.dumps({
             "work_root": str(work), "frozen_sha256": seed,
             "code_to_unit": code_to_unit, "skipped": skipped,
+            "replaced_by_retry": replaced,
             "facets_total": sum(len(s["facets"]) for s in items),
             "declaration_stripped": True,
             "note": "这份对应关系只给判分用，不交给评估员",
@@ -114,6 +130,7 @@ def build_package(work: Path, out: Path, frozen: Path, shard_size: int = 6) -> d
         "facets": sum(len(s["facets"]) for s in items),
         "shards": len(shards),
         "skipped": len(skipped),
+        "replaced_by_retry": len(replaced),
         "self_check_problems": problems,
     }
 
@@ -124,9 +141,11 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--frozen", default=str(ROOT / "outputs" / "wm_eval_shapes_v3" / "frozen"))
     ap.add_argument("--shard-size", type=int, default=6, help="每片几份材料（默认 6）")
+    ap.add_argument("--replace-from", default=None, help="补跑目录：其中同名单元替换首跑进包")
     args = ap.parse_args()
     summary = build_package(
-        Path(args.work_root), Path(args.out), Path(args.frozen), args.shard_size
+        Path(args.work_root), Path(args.out), Path(args.frozen), args.shard_size,
+        Path(args.replace_from) if args.replace_from else None,
     )
     print(json.dumps(summary, ensure_ascii=False))
     return 1 if summary["self_check_problems"] else 0
