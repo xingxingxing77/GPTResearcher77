@@ -36,6 +36,22 @@ def norm(text: str) -> str:
     return re.sub(r"\s+", "", (text or "")).lower()
 
 
+# plan/69 v3 §2.3(d)：数字和单位记法统一（报告命中匹配用，双向等价表）。
+# 最长优先替换；表要短、要通用、不含任何题面词；回滚＝清空该表（行为回到统一前）。
+_NOTATION_TABLE = [
+    ("千瓦时", "kWh"), ("兆帕", "MPa"), ("千帕", "kPa"), ("摄氏度", "℃"),
+    ("千瓦", "kW"), ("兆瓦", "MW"), ("千米", "km"), ("公里", "km"),
+    ("千克", "kg"), ("小时", "h"), ("吨", "t"),
+]
+
+
+def unify_notation(text: str) -> str:
+    t = text or ""
+    for zh, sym in _NOTATION_TABLE:
+        t = t.replace(zh, sym)
+    return t
+
+
 def _alias_pattern(alias: str) -> re.Pattern:
     a = norm(alias)
     pat = re.escape(a)
@@ -47,7 +63,8 @@ def _alias_pattern(alias: str) -> re.Pattern:
 
 
 def alias_hit(text_norm: str, aliases: list[str]) -> bool:
-    return any(_alias_pattern(a).search(text_norm) for a in aliases)
+    t = norm(unify_notation(text_norm))  # 统一引入大写符号（MPa/kWh），重新归一小写
+    return any(_alias_pattern(unify_notation(a)).search(t) for a in aliases)
 
 
 def pattern_match(text: str, keywords: list[str]) -> bool:

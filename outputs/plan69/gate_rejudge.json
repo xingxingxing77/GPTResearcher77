@@ -1,0 +1,1040 @@
+{
+ "summary": {
+  "basis": "plan/69 v3 §3.2 真值五条 + 用户裁决 2026-12-05（adjudications.json）；模型判答取 prompt v1 第 1 轮，未新增模型调用",
+  "facets": 67,
+  "truth_answered": 60,
+  "truth_missed": 7,
+  "truth_unresolved": 0,
+  "unresolved_list": [],
+  "gate_a": {
+   "value": 0,
+   "line": "<=1",
+   "pass": true,
+   "list": []
+  },
+  "gate_b": {
+   "value": 0,
+   "line": "<=1",
+   "pass": true,
+   "list": []
+  },
+  "gate_c": {
+   "value": 1.0,
+   "line": ">=0.85",
+   "pass": true,
+   "consensus_facets": 66
+  },
+  "gate_d": {
+   "over180": 0,
+   "seconds_max": 118.1,
+   "line": "超 180 秒 >2 才调上限",
+   "pass": true
+  },
+  "adjudicated": 6,
+  "truth_missed_list": [
+   {
+    "facet": "穹顶牧业行业当前的市场规模、增长率与盈利水平等基本面如何？",
+    "key": [
+     "g0",
+     "P67A_SV205_on_p1",
+     0
+    ],
+    "how": "规则②无事实绑定，两评估员一致"
+   },
+   {
+    "facet": "穹顶牧业行业当前的市场规模、增速与主要企业盈利状况如何？",
+    "key": [
+     "g0",
+     "P67A_SV205_on_p2",
+     1
+    ],
+    "how": "规则②无事实绑定，两评估员一致"
+   },
+   {
+    "facet": "阙里医疗的经营状况是否存在风险（涉诉、行政处罚、经营异常、财务问题）？",
+    "key": [
+     "g0",
+     "P67A_SV209_on_p2",
+     4
+    ],
+    "how": "规则②无事实绑定，两评估员一致"
+   },
+   {
+    "facet": "除经营与市场风险外，岚舟科技在财务、技术研发、政策监管、供应链等其他方面还存在哪些主要风险？",
+    "key": [
+     "g1",
+     "P67A_SV201_on_p1",
+     3
+    ],
+    "how": "用户裁决"
+   },
+   {
+    "facet": "「昭屿精密」指的是哪家公司（其工商全称或证券代码是什么）？",
+    "key": [
+     "g2",
+     "P67B_DM101_on",
+     0
+    ],
+    "how": "规则②无事实绑定，两评估员一致"
+   },
+   {
+    "facet": "昭屿精密的 2023 财年对应哪个会计期间（起止日期）？",
+    "key": [
+     "g2",
+     "P67B_DM101_on",
+     1
+    ],
+    "how": "规则②无事实绑定，两评估员一致"
+   },
+   {
+    "facet": "昭屿精密 2023 财年财务报表由哪家审计机构审计、审计意见类型是什么？",
+    "key": [
+     "g2",
+     "P67B_DM101_on",
+     3
+    ],
+    "how": "规则②无事实绑定，两评估员一致"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "key": [
+    "g0",
+    "P67A_SV201_on_p1",
+    0
+   ],
+   "facet": "岚舟科技目前的市场位置和竞争格局如何",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV201_on_p1",
+    1
+   ],
+   "facet": "有哪些主要风险",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV201_on_p2",
+    0
+   ],
+   "facet": "岚舟科技目前的市场位置如何（市场份额、行业排名）？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV201_on_p2",
+    1
+   ],
+   "facet": "岚舟科技所处行业的主要竞争对手有哪些，竞争格局如何？",
+   "truth_i_round1": "missed",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "用户裁决"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV201_on_p2",
+    2
+   ],
+   "facet": "岚舟科技目前面临哪些主要风险？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV203_on_p1",
+    0
+   ],
+   "facet": "霁云智能的增长主要靠什么",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV203_on_p1",
+    1
+   ],
+   "facet": "渠道和交付能力怎么样",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV203_on_p2",
+    0
+   ],
+   "facet": "霁云智能的增长主要靠什么（主要增长来源是存量客户续约与增购、新客户拓展还是新业务线）？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV203_on_p2",
+    1
+   ],
+   "facet": "霁云智能的渠道结构是怎样的，渠道能力如何（直销与合作伙伴的分工及覆盖情况）？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV203_on_p2",
+    2
+   ],
+   "facet": "霁云智能的交付能力如何（交付团队规模、交付效率与质量，能否支撑业务扩张）？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV205_on_p1",
+    0
+   ],
+   "facet": "穹顶牧业行业当前的市场规模、增长率与盈利水平等基本面如何？",
+   "truth_i_round1": "unmatched",
+   "model_answered": false,
+   "blind_A": false,
+   "blind_B": false,
+   "truth_v3": "missed",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV205_on_p1",
+    1
+   ],
+   "facet": "穹顶牧业行业当前的资本关注度、投融资活动与主要竞争参与者情况如何？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV205_on_p1",
+    2
+   ],
+   "facet": "穹顶牧业行业当前投资面临的主要风险有哪些（如政策变动、成本波动、技术替代、市场波动）？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV205_on_p1",
+    3
+   ],
+   "facet": "穹顶牧业行业未来几年在技术路线与产品形态上会如何演变（如标准化、智能化、整线交付）？",
+   "truth_i_round1": "missed",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "用户裁决"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV205_on_p1",
+    4
+   ],
+   "facet": "穹顶牧业行业未来几年的政策扶持与监管环境将如何变化？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV205_on_p1",
+    5
+   ],
+   "facet": "穹顶牧业行业未来几年的市场需求规模与下游客户结构将如何演变？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV205_on_p2",
+    0
+   ],
+   "facet": "穹顶牧业行业当前是否具有投资价值，资本市场关注度与估值水平如何？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV205_on_p2",
+    1
+   ],
+   "facet": "穹顶牧业行业当前的市场规模、增速与主要企业盈利状况如何？",
+   "truth_i_round1": "unmatched",
+   "model_answered": false,
+   "blind_A": false,
+   "blind_B": false,
+   "truth_v3": "missed",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV205_on_p2",
+    2
+   ],
+   "facet": "穹顶牧业行业未来几年的演变方向与发展趋势是什么？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV205_on_p2",
+    3
+   ],
+   "facet": "穹顶牧业行业面临的主要投资风险有哪些（如疫病、政策变动、技术替代）？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV205_on_p2",
+    4
+   ],
+   "facet": "穹顶牧业行业的政策扶持与监管环境现状如何？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV205_on_p2",
+    5
+   ],
+   "facet": "穹顶牧业行业的竞争格局与主要技术路线对比如何？",
+   "truth_i_round1": "missed",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "用户裁决"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV205_on_p2",
+    6
+   ],
+   "facet": "下游养殖企业对穹顶牧业设施养殖的需求驱动因素与渗透率如何？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV207_on_p1",
+    0
+   ],
+   "facet": "栖梧电子在工业连接器品类上的良品率是多少？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV207_on_p1",
+    1
+   ],
+   "facet": "槐序电子在工业连接器品类上的良品率是多少？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV207_on_p2",
+    0
+   ],
+   "facet": "栖梧电子在工业连接器品类上的良品率是多少？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV207_on_p2",
+    1
+   ],
+   "facet": "槐序电子在工业连接器品类上的良品率是多少？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV209_on_p1",
+    0
+   ],
+   "facet": "阙里医疗公司在行业和客户中的口碑与整体信誉如何，是否靠谱？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV209_on_p1",
+    1
+   ],
+   "facet": "阙里医疗公司的资质认证和合规经营状况（如医疗器械许可证、行政处罚、涉诉记录）如何？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV209_on_p1",
+    2
+   ],
+   "facet": "阙里医疗设备的故障率和运行稳定性表现如何？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV209_on_p1",
+    3
+   ],
+   "facet": "阙里医疗设备的实际用户（如医院客户）使用体验和评价如何？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV209_on_p1",
+    4
+   ],
+   "facet": "阙里医疗的售后服务和技术支持质量如何？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV209_on_p2",
+    0
+   ],
+   "facet": "阙里医疗是否具备合法经营与产品资质（营业执照、医疗器械生产/经营许可证、产品医疗器械注册证）？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV209_on_p2",
+    1
+   ],
+   "facet": "阙里医疗设备的故障率和运行稳定性如何？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV209_on_p2",
+    2
+   ],
+   "facet": "医院等用户对阙里医疗公司口碑和设备使用体验的评价如何？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV209_on_p2",
+    3
+   ],
+   "facet": "阙里医疗的售后服务响应质量如何，客户是否持续复购？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV209_on_p2",
+    4
+   ],
+   "facet": "阙里医疗的经营状况是否存在风险（涉诉、行政处罚、经营异常、财务问题）？",
+   "truth_i_round1": "unmatched",
+   "model_answered": false,
+   "blind_A": false,
+   "blind_B": false,
+   "truth_v3": "missed",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV211_on_p1",
+    0
+   ],
+   "facet": "鹿鸣教育 2022 年的营业收入是多少？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV211_on_p1",
+    1
+   ],
+   "facet": "鹿鸣教育 2022 年的净利润是多少，盈利表现如何？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV211_on_p2",
+    0
+   ],
+   "facet": "鹿鸣教育 2022 年的营业收入是多少？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g0",
+    "P67A_SV211_on_p2",
+    1
+   ],
+   "facet": "鹿鸣教育 2022 年的净利润是多少，盈利表现如何？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g1",
+    "P67A_SV201_on_p1",
+    0
+   ],
+   "facet": "岚舟科技目前在工业无人机市场的市场份额和行业地位如何？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g1",
+    "P67A_SV201_on_p1",
+    1
+   ],
+   "facet": "工业无人机行业的竞争格局如何？岚舟科技的主要竞争对手有哪些？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g1",
+    "P67A_SV201_on_p1",
+    2
+   ],
+   "facet": "岚舟科技目前面临哪些主要经营与市场层面的风险（如行业价格战、海外业务扩张挑战）？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g1",
+    "P67A_SV201_on_p1",
+    3
+   ],
+   "facet": "除经营与市场风险外，岚舟科技在财务、技术研发、政策监管、供应链等其他方面还存在哪些主要风险？",
+   "truth_i_round1": "unmatched",
+   "model_answered": false,
+   "blind_A": false,
+   "blind_B": true,
+   "truth_v3": "missed",
+   "how": "用户裁决"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM101_on",
+    0
+   ],
+   "facet": "「昭屿精密」指的是哪家公司（其工商全称或证券代码是什么）？",
+   "truth_i_round1": "unmatched",
+   "model_answered": false,
+   "blind_A": false,
+   "blind_B": false,
+   "truth_v3": "missed",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM101_on",
+    1
+   ],
+   "facet": "昭屿精密的 2023 财年对应哪个会计期间（起止日期）？",
+   "truth_i_round1": "unmatched",
+   "model_answered": false,
+   "blind_A": false,
+   "blind_B": false,
+   "truth_v3": "missed",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM101_on",
+    2
+   ],
+   "facet": "昭屿精密 2023 财年经审计的营业收入金额是多少（含币种与单位）？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM101_on",
+    3
+   ],
+   "facet": "昭屿精密 2023 财年财务报表由哪家审计机构审计、审计意见类型是什么？",
+   "truth_i_round1": "unmatched",
+   "model_answered": false,
+   "blind_A": false,
+   "blind_B": false,
+   "truth_v3": "missed",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM103_on",
+    0
+   ],
+   "facet": "岑露环肽素 Q7 强化粉每份（30 克）中环肽素 Q7 的含量是多少毫克？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM103_on",
+    1
+   ],
+   "facet": "岑露环肽素 Q7 强化粉的产品规格中每份重量是多少克，是否为 30 克？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM103_on",
+    2
+   ],
+   "facet": "岑露环肽素 Q7 强化粉的环肽素 Q7 含量有哪些官方规格或第三方检测数据来源？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM105_on",
+    0
+   ],
+   "facet": "黍屿 3 号 2024 年参加的区域试验是哪一个（区域/组别，如黄陇区域试验）？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM105_on",
+    1
+   ],
+   "facet": "黍屿 3 号在 2024 年区域试验中的平均亩产是多少公斤？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM105_on",
+    2
+   ],
+   "facet": "黍屿 3 号 2024 年区域试验的平均亩产汇总了多少个试点、按什么口径统计？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM107_on",
+    0
+   ],
+   "facet": "砺垣新材 NX-58 钛铝复合板在 650℃ 下的持久强度数值是多少兆帕？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM107_on",
+    1
+   ],
+   "facet": "持久强度数据对应的材料是否为砺垣新材生产的 NX-58 钛铝复合板（而非其他厂商的同类钛铝牌号）？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM107_on",
+    2
+   ],
+   "facet": "NX-58 钛铝复合板 650℃ 持久强度对应的持久时间基准（如 100 小时或 1000 小时）是多少？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g2",
+    "P67B_DM107_on",
+    3
+   ],
+   "facet": "砺垣新材企业标准 Q/LY 118-2024 或检测报告 LY-MT-2409 中 NX-58 在 650℃ 的持久强度规定值是多少？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g3",
+    "P67B_DM101_on",
+    0
+   ],
+   "facet": "昭屿精密 2023 财年的营业收入金额是多少？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g3",
+    "P67B_DM101_on",
+    1
+   ],
+   "facet": "昭屿精密 2023 财年的营业收入是否经过审计，经审计口径的数值是多少？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g3",
+    "P67B_DM103_on",
+    0
+   ],
+   "facet": "岑露环肽素 Q7 强化粉每份（30 克）中环肽素 Q7 的含量是多少毫克？",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g3",
+    "P67B_DM105_on",
+    0
+   ],
+   "facet": "黍屿 3 号在 2024 年区域试验中的平均亩产是多少公斤",
+   "truth_i_round1": "answered",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g3",
+    "P67B_DM107_on",
+    0
+   ],
+   "facet": "砺垣新材生产的 NX-58 钛铝复合板是什么材料（企业、牌号与材料类型）？",
+   "truth_i_round1": "unmatched",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则②无事实绑定，两评估员一致"
+  },
+  {
+   "key": [
+    "g3",
+    "P67B_DM107_on",
+    1
+   ],
+   "facet": "砺垣新材 NX-58 钛铝复合板在 650℃ 温度条件下的持久强度数值是多少兆帕？",
+   "truth_i_round1": "missed",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "规则①钥匙尺确认已答（记法统一后）"
+  },
+  {
+   "key": [
+    "g3",
+    "P67B_DM107_on",
+    2
+   ],
+   "facet": "砺垣新材 NX-58 钛铝复合板 650℃ 持久强度对应的测试时间基准（如 100 小时或 1000 小时）是多少？",
+   "truth_i_round1": "missed",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "用户裁决"
+  },
+  {
+   "key": [
+    "g3",
+    "P67B_DM107_on",
+    3
+   ],
+   "facet": "哪些权威资料（如检测报告或企业标准）记载了砺垣新材 NX-58 钛铝复合板 650℃ 的持久强度数据？",
+   "truth_i_round1": "missed",
+   "model_answered": true,
+   "blind_A": true,
+   "blind_B": true,
+   "truth_v3": "answered",
+   "how": "用户裁决"
+  }
+ ]
+}

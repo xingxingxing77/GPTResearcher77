@@ -1,0 +1,146 @@
+{
+ "pairs": [
+  [
+   "outputs/wm_eval_shapes_v2/work/computed_p67a_r2",
+   "outputs/wm_eval_shapes_v2/work/computed_p67a_r2_n2"
+  ],
+  [
+   "outputs/wm_eval_domains/work/computed_p67b_r2",
+   "outputs/wm_eval_domains/work/computed_p67b_r2_n2"
+  ],
+  [
+   "outputs/wm_eval_shapes_v2/work/computed_p68a_on",
+   "outputs/wm_eval_shapes_v2/work/computed_p68a_on_n2"
+  ],
+  [
+   "outputs/wm_eval_shapes_v2/work/computed_p68a_on_retry",
+   "outputs/wm_eval_shapes_v2/work/computed_p68a_on_retry_n2"
+  ],
+  [
+   "outputs/wm_eval_domains/work/computed_p68b_on",
+   "outputs/wm_eval_domains/work/computed_p68b_on_n2"
+  ]
+ ],
+ "changes": [
+  {
+   "group": "computed_p67b_r2",
+   "unit": "P67B_DM107_off",
+   "fact": "F1",
+   "alias_note": [
+    "182 兆帕",
+    "182兆帕"
+   ],
+   "reason": "别名『182 兆帕』触发 兆帕→MPa",
+   "diff": {
+    "s4": [
+     false,
+     true
+    ],
+    "s4_why": [
+     "上下文不符",
+     "同句"
+    ],
+    "stage": [
+     "机制静默",
+     "成功"
+    ]
+   }
+  },
+  {
+   "group": "computed_p67b_r2",
+   "unit": "P67B_DM107_off",
+   "fact": "F2",
+   "alias_note": [
+    "860 兆帕",
+    "860兆帕"
+   ],
+   "reason": "别名『860 兆帕』触发 兆帕→MPa",
+   "diff": {
+    "s4": [
+     false,
+     true
+    ],
+    "s4_why": [
+     "上下文不符",
+     "同段"
+    ],
+    "stage": [
+     "机制静默",
+     "成功"
+    ]
+   }
+  },
+  {
+   "group": "computed_p67b_r2",
+   "unit": "P67B_DM107_on",
+   "fact": "F1",
+   "alias_note": [
+    "182 兆帕",
+    "182兆帕"
+   ],
+   "reason": "别名『182 兆帕』触发 兆帕→MPa",
+   "diff": {
+    "s4": [
+     false,
+     true
+    ],
+    "s4_why": [
+     "上下文不符",
+     "同句"
+    ],
+    "stage": [
+     "机制静默",
+     "成功"
+    ]
+   }
+  },
+  {
+   "group": "computed_p67b_r2",
+   "unit": "P67B_DM107_on",
+   "fact": "F2",
+   "alias_note": [
+    "860 兆帕",
+    "860兆帕"
+   ],
+   "reason": "别名『860 兆帕』触发 兆帕→MPa",
+   "diff": {
+    "s4": [
+     false,
+     true
+    ],
+    "s4_why": [
+     "上下文不符",
+     "同句"
+    ],
+    "stage": [
+     "机制静默",
+     "成功"
+    ]
+   }
+  },
+  {
+   "group": "computed_p68b_on",
+   "unit": "P67B_DM107_on",
+   "fact": "F2",
+   "alias_note": [
+    "860 兆帕",
+    "860兆帕"
+   ],
+   "reason": "别名『860 兆帕』触发 兆帕→MPa",
+   "diff": {
+    "s4": [
+     false,
+     true
+    ],
+    "s4_why": [
+     "上下文不符",
+     "同段"
+    ],
+    "stage": [
+     "机制静默",
+     "成功"
+    ]
+   }
+  }
+ ]
+}
