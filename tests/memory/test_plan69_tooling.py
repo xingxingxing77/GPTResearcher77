@@ -168,6 +168,47 @@ def test_product_prompt_is_the_calibrated_v1() -> None:
     assert built.endswith("原始任务：任务甲\n方面清单（编号从 0 开始）：\n0. 方面一\n1. 方面二\n报告正文：\n正文。")
 
 
+def test_batch_stops_starting_new_units_at_budget_cap(monkeypatch, tmp_path) -> None:
+    """花费熔断：已完成单元的累计花费到线后，不再启动新单元，并把它们标出来。"""
+    spec = dict(batch.PHASES["69A"])
+    spec["work_root"] = tmp_path / "budget"
+    monkeypatch.setitem(batch.PHASES, "69A", spec)
+    monkeypatch.setattr(batch, "healthz", lambda: None)
+
+    def _fake_run(cmd, cwd=None, env=None, stdout=None, stderr=None, timeout=None):
+        tag = cmd[cmd.index("--tag") + 1]
+        out_dir = (
+            Path(cmd[cmd.index("--work-root") + 1])
+            / cmd[cmd.index("--out-root") + 1]
+            / tag
+        )
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "meta.json").write_text(  # 每个单元花 6 美元
+            json.dumps({"cost_usd": 6.0, "error": ""}), encoding="utf-8"
+        )
+        return types.SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(batch.subprocess, "run", _fake_run)
+    monkeypatch.setattr(sys, "argv", ["p135_a", "--phase", "69A", "--parallel", "1", "--budget-cap", "11"])
+    with pytest.raises(SystemExit) as exc:
+        batch.main()
+    assert exc.value.code == 2                               # 有未跑的单元，不算正常结束
+    summary = json.loads((tmp_path / "budget" / "p69a" / "batch_69A.json").read_text(encoding="utf-8"))
+    ran = [r for r in summary["rows"] if not r.get("skipped_reason")]
+    not_run = [r for r in summary["rows"] if r.get("skipped_reason") == "budget_cap"]
+    assert len(ran) == 2 and len(not_run) == 22              # 第 2 个跑完后 12 ≥ 11，其余不启动
+    assert summary["cost_usd"] == 12.0 and summary["budget_cap"] == 11
+    assert all(r["cost_usd"] is None for r in not_run)       # 没跑的单元没有花费
+
+
+def test_batch_without_budget_cap_runs_everything(monkeypatch, tmp_path) -> None:
+    summary_path = tmp_path / "69A" / "p69a" / "batch_69A.json"
+    _dry_run(monkeypatch, tmp_path, "69A")
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    assert summary["budget_cap"] is None and summary["cost_usd"] == 0.0
+    assert not any(r.get("skipped_reason") for r in summary["rows"])
+
+
 # ---------------------------------------------------------------- 盲判包（p136_b）
 
 BODY = "## 概况\n\n这一部分回答了第一个方面。\n\n第二段是补充说明。"

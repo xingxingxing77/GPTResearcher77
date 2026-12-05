@@ -19,6 +19,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -79,6 +80,8 @@ def main() -> None:
     parser.add_argument("--out-root", default=None, help="覆盖默认输出目录名")
     parser.add_argument("--coverage-fault", default=None, choices=["timeout", "garbage"])
     parser.add_argument("--resume", action="store_true", help="跳过已有 meta.json 且无 error 的单元")
+    parser.add_argument("--budget-cap", type=float, default=None,
+                        help="花费熔断线（美元）：已完成单元的累计花费达到后不再启动新单元；结果不算验收读数")
     args = parser.parse_args()
 
     spec = PHASES[args.phase]
@@ -107,8 +110,23 @@ def main() -> None:
 
     print(f"[batch] phase={args.phase} units={len(units)} parallel={args.parallel} out_root={out_root}", flush=True)
 
+    # 花费熔断（plan/69 §3.7）：累计花费到线后不再启动新单元。两条泳道同时在跑的单元会跑完，
+    # 所以实际花费最多超出线一个泳道批次的量。被跳过的单元标 skipped_reason=budget_cap。
+    spent = [0.0]
+    budget_lock = threading.Lock()
+
     def run_unit(unit: tuple[str, str, int, str]) -> dict:
         state, task, pass_no, tag = unit
+        with budget_lock:
+            over_budget = args.budget_cap is not None and spent[0] >= args.budget_cap
+        if over_budget:
+            row = {
+                "unit": tag, "task": task, "state": state, "pass": pass_no, "exit": -2,
+                "error": "", "report_chars": 0, "cost_usd": None,
+                "skipped": True, "skipped_reason": "budget_cap",
+            }
+            print(json.dumps(row, ensure_ascii=False), flush=True)
+            return row
         unit_env = dict(env)
         unit_env["WORKING_MEMORY_PLAN_COVERAGE"] = spec.get("plan_coverage") or (
             "true" if state == "on" else "false"
@@ -161,6 +179,8 @@ def main() -> None:
                     **answer_fields(existing),
                     "skipped": True,
                 }
+                with budget_lock:
+                    spent[0] += row["cost_usd"] or 0
                 print(json.dumps(row, ensure_ascii=False), flush=True)
                 return row
 
@@ -182,6 +202,8 @@ def main() -> None:
             run_error = f"{type(exc).__name__}: {exc}"
         wall = round(time.time() - started, 1)
         meta = read_meta()
+        with budget_lock:
+            spent[0] += meta.get("cost_usd") or 0
         row = {
             "unit": tag,
             "task": task,
@@ -204,10 +226,18 @@ def main() -> None:
         rows = list(pool.map(run_unit, units))
 
     summary_path = spec["work_root"] / out_root / f"batch_{args.phase}.json"
-    summary_path.write_text(json.dumps({"parallel": args.parallel, "states": states, "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+    summary_path.write_text(json.dumps({
+        "parallel": args.parallel, "states": states, "rows": rows,
+        "budget_cap": args.budget_cap, "cost_usd": round(spent[0], 4),
+        "cost_scope": "本轮已完成单元的累计花费（含 --resume 跳过的既有单元）；触发熔断的单元不计",
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
     failures = [r["unit"] for r in rows if r["exit"] != 0 or r["error"]]
-    fallbacks = [r["unit"] for r in rows if r["plan_coverage_source"] == "fallback"]
-    print(f"[batch] done {len(rows) - len(failures)}/{len(rows)} 正常；fallback={len(fallbacks)}", flush=True)
+    not_run = [r["unit"] for r in rows if r.get("skipped_reason") == "budget_cap"]
+    fallbacks = [r for r in rows if r.get("plan_coverage_source") == "fallback"]
+    print(f"[batch] done {len(rows) - len(failures)}/{len(rows)} 正常；fallback={len(fallbacks)}；"
+          f"花费 ${round(spent[0], 4)}（熔断线 {args.budget_cap}）", flush=True)
+    if not_run:
+        print(f"[batch] 花费到线，未启动的单元 {len(not_run)} 个:", ", ".join(not_run), flush=True)
     if failures:
         print("[batch] 异常单元:", ", ".join(failures), flush=True)
     sys.exit(0 if not failures else 2)
