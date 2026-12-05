@@ -82,6 +82,9 @@ def main() -> None:
     parser.add_argument("--resume", action="store_true", help="跳过已有 meta.json 且无 error 的单元")
     parser.add_argument("--budget-cap", type=float, default=None,
                         help="花费熔断线（美元）：已完成单元的累计花费达到后不再启动新单元；结果不算验收读数")
+    parser.add_argument("--order", choices=["by_state", "interleaved"], default="by_state",
+                        help="单元启动顺序：by_state=先跑完一个状态再跑另一个（默认）；"
+                             "interleaved=同一题的开关两个单元相邻开跑（配对比较不受模型服务快慢漂移影响）")
     args = parser.parse_args()
 
     spec = PHASES[args.phase]
@@ -107,8 +110,13 @@ def main() -> None:
             for pass_no in spec["passes"]:
                 tag = f"{spec['prefix']}_{task}_{state}" + (f"_p{pass_no}" if len(spec["passes"]) > 1 else "")
                 units.append((state, task, pass_no, tag))
+    if args.order == "interleaved":
+        # 同题、同遍的各状态单元排在一起，状态按 --states 给的先后
+        state_rank = {s: i for i, s in enumerate(states)}
+        units.sort(key=lambda u: (tasks.index(u[1]), u[2], state_rank[u[0]]))
 
-    print(f"[batch] phase={args.phase} units={len(units)} parallel={args.parallel} out_root={out_root}", flush=True)
+    print(f"[batch] phase={args.phase} units={len(units)} parallel={args.parallel} "
+          f"out_root={out_root} order={args.order}", flush=True)
 
     # 花费熔断（plan/69 §3.7）：累计花费到线后不再启动新单元。两条泳道同时在跑的单元会跑完，
     # 所以实际花费最多超出线一个泳道批次的量。被跳过的单元标 skipped_reason=budget_cap。

@@ -88,7 +88,7 @@ def test_task_state_dict_answer_coverage_none_when_not_checked() -> None:
 # ---------------------------------------------------------------- 批跑器接线
 
 
-def _dry_run(monkeypatch, tmp_path, phase: str) -> list[dict]:
+def _dry_run(monkeypatch, tmp_path, phase: str, extra_args: list[str] | None = None) -> list[dict]:
     """批跑器空跑：不连资料袋服务、不起子进程，只记下每个单元拿到的命令与环境变量。"""
     spec = dict(batch.PHASES[phase])
     spec["work_root"] = tmp_path / phase
@@ -101,7 +101,7 @@ def _dry_run(monkeypatch, tmp_path, phase: str) -> list[dict]:
         return types.SimpleNamespace(returncode=0)
 
     monkeypatch.setattr(batch.subprocess, "run", _fake_run)
-    monkeypatch.setattr(sys, "argv", ["p135_a", "--phase", phase])
+    monkeypatch.setattr(sys, "argv", ["p135_a", "--phase", phase, *(extra_args or [])])
     with pytest.raises(SystemExit) as exc:
         batch.main()
     assert exc.value.code == 0
@@ -131,6 +131,16 @@ def test_batch_69a_units_and_switches(monkeypatch, tmp_path) -> None:
         assert not any(k.upper().endswith("PROXY") and k.upper() != "NO_PROXY" for k in env), tag
     summary = json.loads((tmp_path / "69A" / "p69a" / "batch_69A.json").read_text(encoding="utf-8"))
     assert [r["unit"] for r in summary["rows"]] == expected_tags
+
+
+def test_batch_interleaved_order_puts_paired_units_together(monkeypatch, tmp_path) -> None:
+    """开关交替：同一题的关闭、开启两个单元相邻，顺序按题号；默认顺序（按状态成块）不变。"""
+    _dry_run(monkeypatch, tmp_path, "69A", ["--order", "interleaved"])
+    rows = json.loads((tmp_path / "69A" / "p69a" / "batch_69A.json").read_text(encoding="utf-8"))["rows"]
+    task_ids = [f"SV{301 + i}" for i in range(12)]
+    assert [r["unit"] for r in rows] == [f"P69A_{t}_{s}" for t in task_ids for s in ("off", "on")]
+    for off, on in zip(rows[::2], rows[1::2]):
+        assert (off["state"], on["state"]) == ("off", "on") and off["task"] == on["task"]
 
 
 def test_batch_1a_phases_keep_old_meaning_of_on_off(monkeypatch, tmp_path) -> None:
