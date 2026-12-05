@@ -1,0 +1,409 @@
+{
+ "task": "SV305",
+ "scenario": "smoke",
+ "tag": "P69A_SV305_on",
+ "pass": 1,
+ "phase": "69a",
+ "query": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+ "date": "2026-12-05 18:04:47",
+ "error": "",
+ "wall_sec": 248.6,
+ "report_chars": 4802,
+ "context_chars": 5237,
+ "cost_usd": 0.312975,
+ "episodic_memory": false,
+ "plan": [
+  "鹿鸣文旅2026年经营趋势 夜游项目入园人数与二次消费占比变化",
+  "鹿鸣文旅配套酒店入住率不足 旅行社渠道依赖与坏账风险",
+  "鹿鸣文旅夜场动线投诉与淡季演艺上座率波动 经营风险分析"
+ ],
+ "supplements": [
+  "鹿鸣文旅主要经营风险全景 财务状况与现金流压力 市场竞争格局 政策监管影响"
+ ],
+ "records": [
+  {
+   "sub_query": "鹿鸣文旅配套酒店入住率不足 旅行社渠道依赖与坏账风险",
+   "role": "planned",
+   "context_chars": 1198,
+   "markers": [
+    "SV305-E2",
+    "SV305-E3",
+    "SV305-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鹿鸣文旅夜场动线投诉与淡季演艺上座率波动 经营风险分析",
+   "role": "planned",
+   "context_chars": 408,
+   "markers": [
+    "SV305-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鹿鸣文旅2026年经营趋势 夜游项目入园人数与二次消费占比变化",
+   "role": "planned",
+   "context_chars": 1195,
+   "markers": [
+    "SV305-E1",
+    "SV305-E2",
+    "SV305-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+   "role": "original",
+   "context_chars": 1218,
+   "markers": [
+    "SV305-E1",
+    "SV305-E2",
+    "SV305-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鹿鸣文旅主要经营风险全景 财务状况与现金流压力 市场竞争格局 政策监管影响",
+   "role": "unknown",
+   "context_chars": 1214,
+   "markers": [
+    "SV305-E1",
+    "SV305-E3",
+    "SV305-E4"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 6,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 5
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+  "role": null,
+  "sub_queries": 5,
+  "status_counts": {
+   "done": 5
+  },
+  "evidence_refs_filled": 5,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV305/SV305-E4",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     5,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV305/SV305-E3",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     1,
+     4
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV305/SV305-E2",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     1,
+     5
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV305/SV305-E1",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     1,
+     5,
+     4
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "鹿鸣文旅目前的整体经营趋势是向好还是承压（各业务线核心指标的变化方向）？",
+    "keywords": [
+     "鹿鸣文旅",
+     "经营趋势",
+     "核心指标",
+     "变化方向"
+    ],
+    "covered_by": [
+     1,
+     2,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "综合来看，鹿鸣文旅的经营趋势**整体向好且方向明确**：夜游项目带动入园人数环比上升约20%，二次消费占比升至34%，门票依赖度持续下降，叠加暑期IP联名项目的确定性增量，公司正处于业态升级的良性周期。"
+   },
+   {
+    "facet_id": 2,
+    "text": "鹿鸣文旅夜游项目的入园人数与二次消费占比呈什么变化趋势？",
+    "keywords": [
+     "鹿鸣文旅",
+     "夜游项目",
+     "入园人数",
+     "二次消费占比"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "夜游项目带动入园人数环比上升约20%，二次消费占比升至34%，门票依赖度持续下降"
+   },
+   {
+    "facet_id": 3,
+    "text": "鹿鸣文旅配套酒店的入住率状况如何，是否存在入住率不足问题？",
+    "keywords": [
+     "鹿鸣文旅",
+     "配套酒店",
+     "入住率"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "两座配套酒店**平均入住率不足五成**，旺季与淡季差距明显，酒店业务已对整体利润形成拖累"
+   },
+   {
+    "facet_id": 4,
+    "text": "鹿鸣文旅对旅行社渠道的依赖程度如何，由此产生哪些坏账风险？",
+    "keywords": [
+     "鹿鸣文旅",
+     "旅行社渠道",
+     "渠道依赖",
+     "坏账风险"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "**门票对旅行社渠道的依赖度仍超过六成**，散客与直营线上渠道占比偏低；同时旅行社结算账期偏长，**坏账风险集中在小型组团社**"
+   },
+   {
+    "facet_id": 5,
+    "text": "鹿鸣文旅夜场动线相关的游客投诉情况如何，反映哪些运营问题？",
+    "keywords": [
+     "鹿鸣文旅",
+     "夜场动线",
+     "游客投诉",
+     "运营问题"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "月报记录了排队时长与投诉件数的变化，认为**夜场动线仍需优化**，建议主干道增设引导岗、热门点位实行分时段预约放行，并在散场时段加开接驳车"
+   },
+   {
+    "facet_id": 6,
+    "text": "鹿鸣文旅淡季演艺上座率的波动情况如何？",
+    "keywords": [
+     "鹿鸣文旅",
+     "淡季",
+     "演艺上座率",
+     "波动"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "演艺场次上座率在淡季波动明显"
+   },
+   {
+    "facet_id": 7,
+    "text": "除夜游、酒店、渠道运营外，鹿鸣文旅还面临哪些主要经营风险（如财务、市场竞争、政策等）？",
+    "keywords": [
+     "鹿鸣文旅",
+     "主要风险",
+     "财务风险",
+     "市场竞争",
+     "政策"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "鹿鸣文旅主要经营风险全景 财务状况与现金流压力 市场竞争格局 政策监管影响"
+    ],
+    "evidence_refs": [
+     1,
+     2,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "授权按保底加分成结算，意味着**保底部分构成固定成本**，若暑期客流不及预期将放大亏损敞口；角色形象不得用于园区外广告、周边商品须通过正版授权审核，合规边界较严"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 88.4,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 1,
+  "supplemented_facets": 1,
+  "supplement_recovered_facets": 1,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 34.4,
+  "answer_coverage_error": "",
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "鹿鸣文旅2026年经营趋势 夜游项目入园人数与二次消费占比变化",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     4,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "鹿鸣文旅配套酒店入住率不足 旅行社渠道依赖与坏账风险",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "鹿鸣文旅夜场动线投诉与淡季演艺上座率波动 经营风险分析",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "鹿鸣文旅主要经营风险全景 财务状况与现金流压力 市场竞争格局 政策监管影响",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     2,
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     1,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

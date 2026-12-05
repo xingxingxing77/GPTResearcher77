@@ -1,0 +1,200 @@
+{
+ "purpose": "plan/69 验收（报告 103）：评估员子代理实际使用的模型（ZCode 日志证据）",
+ "extracted_on": "2026-12-05",
+ "log_file": "C:\\Users\\LUBIYUE\\.zcode\\cli\\log\\zcode-2026-12-05.jsonl",
+ "method": "只抽取模型相关字段（供应方编号/模型标识/服务地址/会话与代理编号/时间），不含任何消息内容；时间为北京时间；身份靠时间对应（盲判包生成时间与评估员标签文件的修改时间），依据写在每行的 role_basis",
+ "main_session": "sess_fc5275f7-592c-4590-89d3-5bc8772a42d4",
+ "main_session_model": {
+  "providerId": "account:zai-start-plan",
+  "modelId": "GLM-5.4",
+  "baseURL": "https://zcode.z.ai/api/v1/zcode-plan/anthropic"
+ },
+ "calibration_evaluators_for_comparison": {
+  "model": "GLM-5.3-Flash",
+  "providerId": "e7e546f8-4793-4503-8016-0445e2d018af",
+  "baseURL": "https://ark.cn-beijing.volces.com/api/coding",
+  "window_bj": "10:55:57–11:01:03",
+  "evidence": "outputs/plan69/model_evidence_v3.json"
+ },
+ "pass1_evaluators": [
+  {
+   "agentId": "agent_ac0b5980-fc14-4b06-8e6a-ba856528e373",
+   "sessionId": "sess_subagent_agent_ac0b5980-fc14-4b06-8e6a-ba856528e373",
+   "parentSessionId": [],
+   "start_bj": "18:47:26",
+   "end_bj": "18:52:27",
+   "log_lines": 73,
+   "model": [
+    "GLM-5.4"
+   ],
+   "providerId": [
+    "account:zai-start-plan"
+   ],
+   "baseURL": [
+    "https://zcode.z.ai/api/v1/zcode-plan/anthropic"
+   ],
+   "role": "首批验收评估员（两位之一，甲乙对应关系日志不可辨）",
+   "role_basis": "按时间对应：盲判包 18:46:14 生成之后开始、评估员标签文件 18:51:20–19:14:32 写完之前结束"
+  },
+  {
+   "agentId": "agent_6b6746af-dc98-4d0e-b985-44d3d803b0c9",
+   "sessionId": "sess_subagent_agent_6b6746af-dc98-4d0e-b985-44d3d803b0c9",
+   "parentSessionId": [],
+   "start_bj": "18:47:26",
+   "end_bj": "19:28:17",
+   "log_lines": 131,
+   "model": [
+    "GLM-5.4"
+   ],
+   "providerId": [
+    "account:zai-start-plan"
+   ],
+   "baseURL": [
+    "https://zcode.z.ai/api/v1/zcode-plan/anthropic"
+   ],
+   "role": "首批验收评估员（两位之一，甲乙对应关系日志不可辨）",
+   "role_basis": "按时间对应：盲判包 18:46:14 生成之后开始、评估员标签文件 18:51:20–19:14:32 写完之前结束"
+  },
+  {
+   "agentId": "agent_07d6cc2e-9e72-4921-b44a-bbf6ce507b13",
+   "sessionId": "sess_subagent_agent_07d6cc2e-9e72-4921-b44a-bbf6ce507b13",
+   "parentSessionId": [],
+   "start_bj": "18:47:26",
+   "end_bj": "18:52:16",
+   "log_lines": 75,
+   "model": [
+    "GLM-5.4"
+   ],
+   "providerId": [
+    "account:zai-start-plan"
+   ],
+   "baseURL": [
+    "https://zcode.z.ai/api/v1/zcode-plan/anthropic"
+   ],
+   "role": "首批验收评估员（两位之一，甲乙对应关系日志不可辨）",
+   "role_basis": "按时间对应：盲判包 18:46:14 生成之后开始、评估员标签文件 18:51:20–19:14:32 写完之前结束"
+  },
+  {
+   "agentId": "agent_e2f3bd89-9291-4bde-bcfc-57806458ff73",
+   "sessionId": "sess_subagent_agent_e2f3bd89-9291-4bde-bcfc-57806458ff73",
+   "parentSessionId": [],
+   "start_bj": "19:00:39",
+   "end_bj": "19:28:17",
+   "log_lines": 131,
+   "model": [
+    "GLM-5.4"
+   ],
+   "providerId": [
+    "account:zai-start-plan"
+   ],
+   "baseURL": [
+    "https://zcode.z.ai/api/v1/zcode-plan/anthropic"
+   ],
+   "role": "首批验收评估员（两位之一，甲乙对应关系日志不可辨）",
+   "role_basis": "按时间对应：盲判包 18:46:14 生成之后开始、评估员标签文件 18:51:20–19:14:32 写完之前结束"
+  },
+  {
+   "agentId": "agent_5090ab1b-2776-4693-a953-cb7a0b762341",
+   "sessionId": "sess_subagent_agent_5090ab1b-2776-4693-a953-cb7a0b762341",
+   "parentSessionId": [],
+   "start_bj": "19:00:39",
+   "end_bj": "19:02:08",
+   "log_lines": 73,
+   "model": [
+    "GLM-5.4"
+   ],
+   "providerId": [
+    "account:zai-start-plan"
+   ],
+   "baseURL": [
+    "https://zcode.z.ai/api/v1/zcode-plan/anthropic"
+   ],
+   "role": "首批验收评估员（两位之一，甲乙对应关系日志不可辨）",
+   "role_basis": "按时间对应：盲判包 18:46:14 生成之后开始、评估员标签文件 18:51:20–19:14:32 写完之前结束"
+  },
+  {
+   "agentId": "agent_74f1759a-7a82-4ad1-9a08-aab79522b096",
+   "sessionId": "sess_subagent_agent_74f1759a-7a82-4ad1-9a08-aab79522b096",
+   "parentSessionId": [],
+   "start_bj": "19:00:39",
+   "end_bj": "19:08:33",
+   "log_lines": 75,
+   "model": [
+    "GLM-5.4"
+   ],
+   "providerId": [
+    "account:zai-start-plan"
+   ],
+   "baseURL": [
+    "https://zcode.z.ai/api/v1/zcode-plan/anthropic"
+   ],
+   "role": "首批验收评估员（两位之一，甲乙对应关系日志不可辨）",
+   "role_basis": "按时间对应：盲判包 18:46:14 生成之后开始、评估员标签文件 18:51:20–19:14:32 写完之前结束"
+  },
+  {
+   "agentId": "agent_7c88ee80-c773-4648-bcfe-bf90441f71ff",
+   "sessionId": "sess_subagent_agent_7c88ee80-c773-4648-bcfe-bf90441f71ff",
+   "parentSessionId": [],
+   "start_bj": "19:02:28",
+   "end_bj": "19:08:35",
+   "log_lines": 73,
+   "model": [
+    "GLM-5.4"
+   ],
+   "providerId": [
+    "account:zai-start-plan"
+   ],
+   "baseURL": [
+    "https://zcode.z.ai/api/v1/zcode-plan/anthropic"
+   ],
+   "role": "首批验收评估员（两位之一，甲乙对应关系日志不可辨）",
+   "role_basis": "按时间对应：盲判包 18:46:14 生成之后开始、评估员标签文件 18:51:20–19:14:32 写完之前结束"
+  },
+  {
+   "agentId": "agent_9c717273-6f4d-4be3-8d72-c78dfeef08b5",
+   "sessionId": "sess_subagent_agent_9c717273-6f4d-4be3-8d72-c78dfeef08b5",
+   "parentSessionId": [],
+   "start_bj": "19:08:51",
+   "end_bj": "19:14:49",
+   "log_lines": 73,
+   "model": [
+    "GLM-5.4"
+   ],
+   "providerId": [
+    "account:zai-start-plan"
+   ],
+   "baseURL": [
+    "https://zcode.z.ai/api/v1/zcode-plan/anthropic"
+   ],
+   "role": "首批验收评估员（两位之一，甲乙对应关系日志不可辨）",
+   "role_basis": "按时间对应：盲判包 18:46:14 生成之后开始、评估员标签文件 18:51:20–19:14:32 写完之前结束"
+  }
+ ],
+ "pass2_evaluators": [
+  {
+   "agents": [
+    "agent_b3a93796-fca6-45a8-b2a1-51fa23c67235",
+    "agent_8e18cf95-0834-457e-9238-c132e3f5acd5",
+    "agent_1a3812fe-e920-4700-8025-5fbc4eb58dbb"
+   ],
+   "role": "第 2 遍评估员前 3 片（甲第 1、2 片，乙第 1 片）",
+   "role_basis": "按时间对应：20:13:53 同时启动，先后写出 ratings_A_part01/02、ratings_B_part01",
+   "model": "GLM-5.4",
+   "providerId": "account:zai-start-plan",
+   "baseURL": "https://zcode.z.ai/api/v1/zcode-plan/anthropic",
+   "window_bj": "20:13:53–20:23:23"
+  },
+  {
+   "agents": [
+    "agent_f8e84144-dabc-48de-92b7-2da29d20f884"
+   ],
+   "role": "第 2 遍评估员第 4 片（乙第 2 片）",
+   "role_basis": "按时间对应：20:24:04 启动，写出 ratings_B_part02；子代理自报模型标识行与日志一致",
+   "model": "GLM-5.3-Flash",
+   "providerId": "e7e546f8-4793-4503-8016-0445e2d018af",
+   "baseURL": "https://ark.cn-beijing.volces.com/api/coding",
+   "window_bj": "20:24:04–20:27:35"
+  }
+ ],
+ "note": "主代理无法指定子代理模型，实际模型以会话配置为准。第 2 遍期间会话的子代理模型配置发生了变化：前 3 片仍是 GLM-5.4，第 4 片（20:24 启动）变为 ARK 的 GLM-5.3-Flash（与校准轮评估员、产品核对模型同款）。即第 2 遍的乙评估员跨两个模型（第 1 片 GLM-5.4、第 2 片 GLM-5.3-Flash），已在报告 103 披露。"
+}

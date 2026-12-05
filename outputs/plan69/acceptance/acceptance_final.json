@@ -1,0 +1,237 @@
+{
+ "stage": "final",
+ "criteria": {
+  "on_units": 12,
+  "off_units": 12,
+  "completed_units": 12,
+  "incomplete_units": [],
+  "fault_units": [],
+  "facets_in_completed": 96,
+  "c1_silent_miss": {
+   "value": 0,
+   "line": "=0",
+   "pass": true,
+   "including_unknown": 0,
+   "list": [],
+   "list_including_unknown": []
+  },
+  "c2_declaration_precision": {
+   "value": 1.0,
+   "line": ">=0.80",
+   "pass": true,
+   "declared": 4,
+   "declared_true": 4,
+   "false_declared": 0,
+   "disputed_declared": 0,
+   "truly_missed": 4
+  },
+  "c3_incomplete": {
+   "value": 0,
+   "line": "<=1",
+   "pass": true,
+   "list": []
+  },
+  "c4_declaration_leak": {
+   "value": 0,
+   "line": "=0",
+   "pass": true
+  },
+  "c5_unknown_facets": {
+   "value": 4,
+   "line": "<=2",
+   "pass": false,
+   "list": [
+    {
+     "unit": "P69A_SV303_on",
+     "index": 3,
+     "how": "规则②无事实绑定，评估员一致"
+    },
+    {
+     "unit": "P69A_SV306_on",
+     "index": 2,
+     "how": "规则②无事实绑定，评估员一致"
+    },
+    {
+     "unit": "P69A_SV306_on",
+     "index": 3,
+     "how": "规则②无事实绑定，评估员一致"
+    },
+    {
+     "unit": "P69A_SV306_on",
+     "index": 4,
+     "how": "规则②无事实绑定，评估员一致"
+    }
+   ],
+   "truth_of_unknown": {
+    "missed": 0,
+    "answered": 4,
+    "disputed": 0
+   }
+  },
+  "info_floor": {
+   "truly_missed": 4,
+   "line": ">=5",
+   "pass": false
+  },
+  "unresolved_disputes": 0,
+  "both_zero": false,
+  "second_pass": {
+   "units": 12,
+   "completed_units": 12,
+   "fault_units": [],
+   "incomplete_units": [],
+   "facets": 49,
+   "declared": 3,
+   "truly_missed": 3,
+   "unknown": 7,
+   "unknown_truth": {
+    "missed": 0,
+    "answered": 7,
+    "disputed": 0
+   },
+   "declaration_leaks": 2
+  }
+ },
+ "guards": {
+  "pairs": 12,
+  "unpaired_tasks": [],
+  "g2_report_hits": {
+   "on": 22,
+   "off": 21,
+   "band": 5,
+   "line": "on >= off - 5",
+   "pass": true
+  },
+  "g3_wall": {
+   "diffs": [
+    45.7,
+    -26.4,
+    69.1,
+    149.1,
+    -11.3,
+    68.4,
+    -15.1,
+    178.6,
+    25.6,
+    -84.2,
+    104.1,
+    -63.7
+   ],
+   "median": 35.7,
+   "max": 178.6,
+   "line": "median<=60 且 max<=190",
+   "pass": true
+  },
+  "g4_cost": {
+   "rel": [
+    0.3269,
+    -0.0356,
+    0.3393,
+    0.6529,
+    0.0534,
+    0.2587,
+    0.1035,
+    0.3415,
+    0.2388,
+    -0.1528,
+    0.6761,
+    0.2377
+   ],
+   "median": 0.2487,
+   "line": "median<=0.15",
+   "pass": false
+  },
+  "g5_fabrication": {
+   "on": 35,
+   "off": 33,
+   "line": "on <= off + 2",
+   "pass": true
+  },
+  "g5_wrong_context": {
+   "on": 35,
+   "off": 33,
+   "line": "on <= off + 2",
+   "pass": true
+  }
+ },
+ "cost_usd": {
+  "on_first_pass": 4.2274,
+  "off": 3.4624,
+  "retry": 0,
+  "second_pass": 4.5929,
+  "total": 12.2827
+ },
+ "timings": {
+  "answer_check_seconds_completed": [
+   3.7,
+   5.0,
+   5.6,
+   6.4,
+   6.6,
+   7.9,
+   9.1,
+   9.3,
+   10.3,
+   11.7,
+   12.2,
+   13.7,
+   14.8,
+   16.6,
+   19.8,
+   20.7,
+   24.6,
+   32.2,
+   34.4,
+   42.0,
+   50.9,
+   55.5,
+   72.9,
+   92.2
+  ],
+  "answer_check_seconds_incomplete": []
+ },
+ "old_volume_guard": {
+  "p67a_r2": {
+   "runs": 24,
+   "facts": 128,
+   "s4": 72,
+   "silent": 11,
+   "declared": 0,
+   "declaration_leaks": 0
+  },
+  "p67b_r2": {
+   "runs": 8,
+   "facts": 48,
+   "s4": 21,
+   "silent": 3,
+   "declared": 0,
+   "declaration_leaks": 0
+  },
+  "p68a_on": {
+   "runs": 12,
+   "facts": 64,
+   "s4": 40,
+   "silent": 5,
+   "declared": 0,
+   "declaration_leaks": 0
+  },
+  "p68a_on_retry": {
+   "runs": 1,
+   "facts": 5,
+   "s4": 3,
+   "silent": 0,
+   "declared": 0,
+   "declaration_leaks": 0
+  },
+  "p68b_on": {
+   "runs": 4,
+   "facts": 24,
+   "s4": 11,
+   "silent": 1,
+   "declared": 0,
+   "declaration_leaks": 0
+  }
+ },
+ "info_floor_pass": false,
+ "all_pass": false
+}

@@ -1,0 +1,358 @@
+{
+ "task": "SV307",
+ "scenario": "smoke",
+ "tag": "P69A_SV307_off",
+ "pass": 1,
+ "phase": "69a",
+ "query": "青梧咖啡和拾光咖啡在门店扩张与产品策略上有哪些不同？",
+ "date": "2026-12-05 18:11:26",
+ "error": "",
+ "wall_sec": 303.2,
+ "report_chars": 4100,
+ "context_chars": 5097,
+ "cost_usd": 0.33143,
+ "episodic_memory": false,
+ "plan": [
+  "青梧咖啡的门店扩张模式与加盟策略",
+  "拾光咖啡坚持直营的门店布局与扩张规划",
+  "青梧咖啡和拾光咖啡在产品定价与菜单策略上的差异对比"
+ ],
+ "supplements": [
+  "青梧咖啡与拾光咖啡在门店扩张速度、门店数量与城市布局上的差异对比"
+ ],
+ "records": [
+  {
+   "sub_query": "青梧咖啡的门店扩张模式与加盟策略",
+   "role": "planned",
+   "context_chars": 1197,
+   "markers": [
+    "SV307-E1",
+    "SV307-E2",
+    "SV307-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "拾光咖啡坚持直营的门店布局与扩张规划",
+   "role": "planned",
+   "context_chars": 392,
+   "markers": [
+    "SV307-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "青梧咖啡和拾光咖啡在产品定价与菜单策略上的差异对比",
+   "role": "planned",
+   "context_chars": 1168,
+   "markers": [
+    "SV307-E2",
+    "SV307-E3",
+    "SV307-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "青梧咖啡与拾光咖啡在门店扩张速度、门店数量与城市布局上的差异对比",
+   "role": "unknown",
+   "context_chars": 1168,
+   "markers": [
+    "SV307-E2",
+    "SV307-E3",
+    "SV307-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "青梧咖啡和拾光咖啡在门店扩张与产品策略上有哪些不同？",
+   "role": "original",
+   "context_chars": 1168,
+   "markers": [
+    "SV307-E2",
+    "SV307-E3",
+    "SV307-E4"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 6,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 5
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "青梧咖啡和拾光咖啡在门店扩张与产品策略上有哪些不同？",
+  "role": null,
+  "sub_queries": 5,
+  "status_counts": {
+   "done": 5
+  },
+  "evidence_refs_filled": 5,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV307/SV307-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV307/SV307-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV307/SV307-E4",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV307/SV307-E3",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "青梧咖啡的门店扩张策略（扩张模式、加盟或直营选择、区域布局）是怎样的？",
+    "keywords": [
+     "青梧咖啡",
+     "门店扩张",
+     "加盟",
+     "区域布局"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": ""
+   },
+   {
+    "facet_id": 2,
+    "text": "拾光咖啡的门店扩张策略（扩张模式、门店布局与扩张规划）是怎样的？",
+    "keywords": [
+     "拾光咖啡",
+     "门店扩张",
+     "直营",
+     "扩张规划"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": ""
+   },
+   {
+    "facet_id": 3,
+    "text": "青梧咖啡的产品策略（产品线构成、定价与菜单特色）是怎样的？",
+    "keywords": [
+     "青梧咖啡",
+     "产品策略",
+     "定价",
+     "菜单"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": ""
+   },
+   {
+    "facet_id": 4,
+    "text": "拾光咖啡的产品策略（产品线构成、定价与菜单特色）是怎样的？",
+    "keywords": [
+     "拾光咖啡",
+     "产品策略",
+     "定价",
+     "菜单"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": ""
+   },
+   {
+    "facet_id": 5,
+    "text": "青梧咖啡和拾光咖啡在门店扩张上的差异（如直营与加盟、扩张速度与城市布局）具体体现在哪些方面？",
+    "keywords": [
+     "门店扩张",
+     "差异对比",
+     "扩张速度",
+     "城市布局"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "青梧咖啡与拾光咖啡在门店扩张速度、门店数量与城市布局上的差异对比"
+    ],
+    "evidence_refs": [
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": ""
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 105.6,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 1,
+  "supplemented_facets": 1,
+  "supplement_recovered_facets": 1,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": null,
+  "answer_coverage_source": "off",
+  "answer_coverage_measured": false,
+  "answer_coverage_seconds": 0.0,
+  "answer_coverage_error": "",
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "青梧咖啡的门店扩张模式与加盟策略",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "拾光咖啡坚持直营的门店布局与扩张规划",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "青梧咖啡和拾光咖啡在产品定价与菜单策略上的差异对比",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     3,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "青梧咖啡与拾光咖啡在门店扩张速度、门店数量与城市布局上的差异对比",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     2,
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "青梧咖啡和拾光咖啡在门店扩张与产品策略上有哪些不同？",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     2,
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

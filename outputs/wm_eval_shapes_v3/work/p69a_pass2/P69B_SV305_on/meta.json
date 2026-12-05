@@ -1,0 +1,435 @@
+{
+ "task": "SV305",
+ "scenario": "smoke",
+ "tag": "P69B_SV305_on",
+ "pass": 1,
+ "phase": "69b",
+ "query": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+ "date": "2026-12-05 19:53:04",
+ "error": "",
+ "wall_sec": 356.9,
+ "report_chars": 7253,
+ "context_chars": 6480,
+ "cost_usd": 0.443375,
+ "episodic_memory": false,
+ "plan": [
+  "鹿鸣文旅夜游项目运营数据与夜场游客消费趋势",
+  "鹿鸣文旅配套酒店入住率低迷与旅行社渠道坏账风险",
+  "鹿鸣文旅二次消费占比提升与联营分成收入统计口径风险"
+ ],
+ "supplements": [
+  "鹿鸣文旅整体营收、客流、盈利等核心经营指标的近期变化趋势如何？",
+  "鹿鸣文旅除酒店入住率低迷、旅行社渠道坏账、收入统计口径问题外，还面临哪些主要经营风险（如市场竞争、成本压力、政策监管、债务流动性等）？"
+ ],
+ "records": [
+  {
+   "sub_query": "鹿鸣文旅夜游项目运营数据与夜场游客消费趋势",
+   "role": "planned",
+   "context_chars": 1195,
+   "markers": [
+    "SV305-E1",
+    "SV305-E2",
+    "SV305-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鹿鸣文旅配套酒店入住率低迷与旅行社渠道坏账风险",
+   "role": "planned",
+   "context_chars": 410,
+   "markers": [
+    "SV305-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鹿鸣文旅整体营收、客流、盈利等核心经营指标的近期变化趋势如何？",
+   "role": "unknown",
+   "context_chars": 1217,
+   "markers": [
+    "SV305-E1",
+    "SV305-E2",
+    "SV305-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鹿鸣文旅二次消费占比提升与联营分成收入统计口径风险",
+   "role": "planned",
+   "context_chars": 1217,
+   "markers": [
+    "SV305-E1",
+    "SV305-E2",
+    "SV305-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鹿鸣文旅除酒店入住率低迷、旅行社渠道坏账、收入统计口径问题外，还面临哪些主要经营风险（如市场竞争、成本压力、政策监管、债务流动性等）？",
+   "role": "unknown",
+   "context_chars": 1218,
+   "markers": [
+    "SV305-E1",
+    "SV305-E2",
+    "SV305-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+   "role": "original",
+   "context_chars": 1218,
+   "markers": [
+    "SV305-E1",
+    "SV305-E2",
+    "SV305-E4"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 7,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 6
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+  "role": null,
+  "sub_queries": 6,
+  "status_counts": {
+   "done": 6
+  },
+  "evidence_refs_filled": 6,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV305/SV305-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4,
+     3,
+     5,
+     6
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV305/SV305-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4,
+     3,
+     5,
+     6
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV305/SV305-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV305/SV305-E4",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     4,
+     3,
+     5,
+     6
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "鹿鸣文旅目前的整体经营趋势如何（营收、客流、盈利等核心指标的变化方向）？",
+    "keywords": [
+     "鹿鸣文旅",
+     "整体经营趋势",
+     "营收",
+     "客流",
+     "盈利"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "鹿鸣文旅整体营收、客流、盈利等核心经营指标的近期变化趋势如何？"
+    ],
+    "evidence_refs": [
+     1,
+     2,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "本报告的核心判断是：鹿鸣文旅正处于**增长动能切换期**——收入结构正由“门票单一驱动”向“夜游＋二次消费＋IP联名”的多轮驱动演进，趋势整体向好"
+   },
+   {
+    "facet_id": 2,
+    "text": "鹿鸣文旅夜游项目的运营数据与夜场游客消费趋势如何？",
+    "keywords": [
+     "夜游项目",
+     "运营数据",
+     "夜场游客",
+     "消费趋势"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "月报显示，夜游项目上线后入园人数环比上升约两成（20%）；尽管夜场票价低于日场，但显著带动了餐饮与文创摊位消费，夜场单客停留时长也明显高于日场"
+   },
+   {
+    "facet_id": 3,
+    "text": "鹿鸣文旅配套酒店的入住率情况如何，是否持续低迷？",
+    "keywords": [
+     "配套酒店",
+     "入住率",
+     "低迷"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "两座配套酒店平均入住率不足五成，旺季与淡季差距明显，对整体利润形成拖累"
+   },
+   {
+    "facet_id": 4,
+    "text": "鹿鸣文旅旅行社渠道的坏账风险有多大？",
+    "keywords": [
+     "旅行社渠道",
+     "坏账风险",
+     "应收账款"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "同时旅行社结算账期偏长，坏账风险集中在小型组团社"
+   },
+   {
+    "facet_id": 5,
+    "text": "鹿鸣文旅二次消费占比的提升趋势如何？",
+    "keywords": [
+     "二次消费",
+     "占比",
+     "提升",
+     "趋势"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "随着演艺场次与文创品类扩充，二次消费占比提高到34%，门票依赖度进一步下降，其中文创与餐饮贡献了增量的大头"
+   },
+   {
+    "facet_id": 6,
+    "text": "鹿鸣文旅联营分成收入的统计口径存在哪些风险？",
+    "keywords": [
+     "联营分成收入",
+     "统计口径",
+     "收入确认风险"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "一是二次消费增量中含联营商户分成，若不与自营收入区分将造成重复统计，导致34%的占比被高估"
+   },
+   {
+    "facet_id": 7,
+    "text": "除酒店入住率低迷、旅行社渠道坏账、收入统计口径问题外，鹿鸣文旅还面临哪些主要经营风险（如市场竞争、成本压力、政策监管、债务流动性等）？",
+    "keywords": [
+     "主要经营风险",
+     "市场竞争",
+     "成本压力",
+     "政策监管",
+     "债务流动性"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "鹿鸣文旅除酒店入住率低迷、旅行社渠道坏账、收入统计口径问题外，还面临哪些主要经营风险（如市场竞争、成本压力、政策监管、债务流动性等）？"
+    ],
+    "evidence_refs": [
+     1,
+     2,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "若淡季收入回落而成本刚性维持，利润波动将被放大。"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 42.8,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 2,
+  "supplemented_facets": 2,
+  "supplement_recovered_facets": 2,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 24.6,
+  "answer_coverage_error": "",
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "鹿鸣文旅夜游项目运营数据与夜场游客消费趋势",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "鹿鸣文旅配套酒店入住率低迷与旅行社渠道坏账风险",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "鹿鸣文旅二次消费占比提升与联营分成收入统计口径风险",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     1,
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "鹿鸣文旅整体营收、客流、盈利等核心经营指标的近期变化趋势如何？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "鹿鸣文旅除酒店入住率低迷、旅行社渠道坏账、收入统计口径问题外，还面临哪些主要经营风险（如市场竞争、成本压力、政策监管、债务流动性等）？",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     1,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 6,
+    "text": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     4,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

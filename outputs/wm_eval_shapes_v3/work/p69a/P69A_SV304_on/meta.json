@@ -1,0 +1,386 @@
+{
+ "task": "SV304",
+ "scenario": "smoke",
+ "tag": "P69A_SV304_on",
+ "pass": 1,
+ "phase": "69a",
+ "query": "岚山冷链的新冷库项目建得如何了？",
+ "date": "2026-12-05 18:00:35",
+ "error": "",
+ "wall_sec": 374.9,
+ "report_chars": 5400,
+ "context_chars": 5352,
+ "cost_usd": 0.440225,
+ "episodic_memory": false,
+ "plan": [
+  "岚山冷链三号自动立体库启用最新进展",
+  "岚山冷链三号库温控验收结果如何",
+  "岚山冷链新冷库剩余库容开放预订情况"
+ ],
+ "supplements": [
+  "岚山冷链三号自动立体库的总库容、建筑面积和投资额是多少？",
+  "岚山冷链三号自动立体库项目的开工时间与预计完工投产时间是什么时候？"
+ ],
+ "records": [
+  {
+   "sub_query": "岚山冷链三号库温控验收结果如何",
+   "role": "planned",
+   "context_chars": 1151,
+   "markers": [
+    "SV304-E1",
+    "SV304-E2",
+    "SV304-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "岚山冷链新冷库剩余库容开放预订情况",
+   "role": "planned",
+   "context_chars": 375,
+   "markers": [
+    "SV304-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "岚山冷链三号自动立体库启用最新进展",
+   "role": "planned",
+   "context_chars": 374,
+   "markers": [
+    "SV304-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "岚山冷链三号自动立体库的总库容、建筑面积和投资额是多少？",
+   "role": "unknown",
+   "context_chars": 1143,
+   "markers": [
+    "SV304-E1",
+    "SV304-E3",
+    "SV304-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "岚山冷链三号自动立体库项目的开工时间与预计完工投产时间是什么时候？",
+   "role": "unknown",
+   "context_chars": 1143,
+   "markers": [
+    "SV304-E1",
+    "SV304-E3",
+    "SV304-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "岚山冷链的新冷库项目建得如何了？",
+   "role": "original",
+   "context_chars": 1161,
+   "markers": [
+    "SV304-D1",
+    "SV304-E1",
+    "SV304-E2"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 7,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 6
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "岚山冷链的新冷库项目建得如何了？",
+  "role": null,
+  "sub_queries": 6,
+  "status_counts": {
+   "done": 6
+  },
+  "evidence_refs_filled": 6,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV304/SV304-E1",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     5,
+     4,
+     6
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV304/SV304-E2",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     6
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV304/SV304-E4",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     5,
+     4
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV304/SV304-D1",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     6
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8766/doc/SV304/SV304-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     5,
+     4
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "岚山冷链的新冷库项目具体指哪个项目（项目名称与所在地）？",
+    "keywords": [
+     "岚山冷链",
+     "新冷库",
+     "项目名称",
+     "所在地"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "三号自动立体库已在岚山港区正式启用，首批托盘货物完成入库（入库批次号 LS-CF-1189）"
+   },
+   {
+    "facet_id": 2,
+    "text": "岚山冷链新冷库项目目前建设到什么阶段（在建、竣工、投产）？",
+    "keywords": [
+     "建设进度",
+     "施工阶段",
+     "竣工",
+     "投产"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "项目主体工程已建成并投入运营，核心性能指标通过验收，自动化系统处于联调收尾阶段，商业化放量尚未全面启动"
+   },
+   {
+    "facet_id": 3,
+    "text": "岚山冷链新冷库项目的关键时间节点是什么（开工时间、预计完工或投产时间）？",
+    "keywords": [
+     "开工时间",
+     "完工时间",
+     "投产时间"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "岚山冷链三号自动立体库项目的开工时间与预计完工投产时间是什么时候？"
+    ],
+    "evidence_refs": [
+     1,
+     3,
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "missing",
+    "answer_quote": ""
+   },
+   {
+    "facet_id": 4,
+    "text": "岚山冷链新冷库项目的规模有多大（总库容、建筑面积、投资额）？",
+    "keywords": [
+     "总库容",
+     "建筑面积",
+     "投资额"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "岚山冷链三号自动立体库的总库容、建筑面积和投资额是多少？"
+    ],
+    "evidence_refs": [
+     1,
+     3,
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "现有公开信息未披露项目的具体投资金额与财务测算，投资规模只能以8万吨库容、四巷道堆垛机、自动化分拣线及车队扩编等产能口径作为间接参照，后续需以公司正式披露为准。"
+   },
+   {
+    "facet_id": 5,
+    "text": "岚山冷链新冷库是否已通过验收并具备投入使用条件？",
+    "keywords": [
+     "验收",
+     "温控验收",
+     "投入使用"
+    ],
+    "covered_by": [
+     2,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "温控与库体两大核心子系统均以可查验的方式通过验收，分拣线单机能力达标，项目工程质量整体处于良好状态"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 60.4,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 2,
+  "supplemented_facets": 2,
+  "supplement_recovered_facets": 2,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 0.8,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 42.0,
+  "answer_coverage_error": "",
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "岚山冷链三号自动立体库启用最新进展",
+    "status": "done",
+    "evidence_refs": [
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "岚山冷链三号库温控验收结果如何",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "岚山冷链新冷库剩余库容开放预订情况",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "岚山冷链三号自动立体库项目的开工时间与预计完工投产时间是什么时候？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     5,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "岚山冷链三号自动立体库的总库容、建筑面积和投资额是多少？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     5,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 6,
+    "text": "岚山冷链的新冷库项目建得如何了？",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     1,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

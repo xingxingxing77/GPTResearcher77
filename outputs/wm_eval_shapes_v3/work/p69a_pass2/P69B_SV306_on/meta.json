@@ -1,0 +1,343 @@
+{
+ "task": "SV306",
+ "scenario": "smoke",
+ "tag": "P69B_SV306_on",
+ "pass": 1,
+ "phase": "69b",
+ "query": "结合手头资料，说说沁原医疗器械在市场竞争格局变化下面临的机会与风险。",
+ "date": "2026-12-05 19:55:50",
+ "error": "",
+ "wall_sec": 508.3,
+ "report_chars": 10247,
+ "context_chars": 4290,
+ "cost_usd": 0.60975,
+ "episodic_memory": false,
+ "plan": [
+  "2026年便携式呼吸机市场竞争格局变化与价格战对高端细分市场的影响",
+  "居家呼吸慢病管理设备市场增长机会与监管合规风险",
+  "医疗器械行业竞品降价促销与内容种草营销趋势及渠道价格管控"
+ ],
+ "supplements": [
+  "沁原医疗器械公司的主营业务、产品线及其在呼吸医疗设备市场的定位与竞争地位是什么？"
+ ],
+ "records": [
+  {
+   "sub_query": "居家呼吸慢病管理设备市场增长机会与监管合规风险",
+   "role": "planned",
+   "context_chars": 1170,
+   "markers": [
+    "SV306-D1",
+    "SV306-D2",
+    "SV306-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "2026年便携式呼吸机市场竞争格局变化与价格战对高端细分市场的影响",
+   "role": "planned",
+   "context_chars": 385,
+   "markers": [
+    "SV306-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "医疗器械行业竞品降价促销与内容种草营销趋势及渠道价格管控",
+   "role": "planned",
+   "context_chars": 370,
+   "markers": [
+    "SV306-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "沁原医疗器械公司的主营业务、产品线及其在呼吸医疗设备市场的定位与竞争地位是什么？",
+   "role": "unknown",
+   "context_chars": 1178,
+   "markers": [
+    "SV306-D2",
+    "SV306-E1",
+    "SV306-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "结合手头资料，说说沁原医疗器械在市场竞争格局变化下面临的机会与风险。",
+   "role": "original",
+   "context_chars": 1183,
+   "markers": [
+    "SV306-E1",
+    "SV306-E2",
+    "SV306-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 6,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 5
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "结合手头资料，说说沁原医疗器械在市场竞争格局变化下面临的机会与风险。",
+  "role": null,
+  "sub_queries": 5,
+  "status_counts": {
+   "done": 5
+  },
+  "evidence_refs_filled": 5,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV306/SV306-E1",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     4,
+     5
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV306/SV306-D2",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     4
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV306/SV306-D1",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV306/SV306-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4,
+     5
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8766/doc/SV306/SV306-E2",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     5
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "沁原医疗器械的主营业务、主要产品线及其在市场中的定位是什么？",
+    "keywords": [
+     "沁原医疗器械",
+     "主营业务",
+     "产品线",
+     "市场定位"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "沁原医疗器械公司的主营业务、产品线及其在呼吸医疗设备市场的定位与竞争地位是什么？"
+    ],
+    "evidence_refs": [
+     1,
+     2,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": ""
+   },
+   {
+    "facet_id": 2,
+    "text": "沁原医疗器械所在市场（如便携式呼吸机、居家呼吸慢病管理设备）的竞争格局发生了哪些变化？",
+    "keywords": [
+     "竞争格局变化",
+     "便携式呼吸机",
+     "居家呼吸慢病管理",
+     "竞品降价",
+     "营销趋势"
+    ],
+    "covered_by": [
+     1,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4,
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": ""
+   },
+   {
+    "facet_id": 3,
+    "text": "竞争格局变化为沁原医疗器械带来哪些机会（如高端细分市场空间、居家慢病管理市场增长）？",
+    "keywords": [
+     "机会",
+     "高端细分市场",
+     "市场增长",
+     "居家慢病管理"
+    ],
+    "covered_by": [
+     1,
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": ""
+   },
+   {
+    "facet_id": 4,
+    "text": "竞争格局变化给沁原医疗器械带来哪些风险（如价格战挤压利润、监管合规、渠道价格失控）？",
+    "keywords": [
+     "风险",
+     "价格战",
+     "监管合规",
+     "渠道价格管控"
+    ],
+    "covered_by": [
+     1,
+     2,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": ""
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 30.2,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 1,
+  "supplemented_facets": 1,
+  "supplement_recovered_facets": 1,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 0.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 50.9,
+  "answer_coverage_error": "",
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "2026年便携式呼吸机市场竞争格局变化与价格战对高端细分市场的影响",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "居家呼吸慢病管理设备市场增长机会与监管合规风险",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "医疗器械行业竞品降价促销与内容种草营销趋势及渠道价格管控",
+    "status": "done",
+    "evidence_refs": [
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "沁原医疗器械公司的主营业务、产品线及其在呼吸医疗设备市场的定位与竞争地位是什么？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     4,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "结合手头资料，说说沁原医疗器械在市场竞争格局变化下面临的机会与风险。",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     4,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

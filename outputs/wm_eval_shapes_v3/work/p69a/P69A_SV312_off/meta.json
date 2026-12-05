@@ -1,0 +1,318 @@
+{
+ "task": "SV312",
+ "scenario": "smoke",
+ "tag": "P69A_SV312_off",
+ "pass": 1,
+ "phase": "69a",
+ "query": "千帐云数据的新数据中心项目目前建设进度如何？客户签约情况怎样？",
+ "date": "2026-12-05 18:39:34",
+ "error": "",
+ "wall_sec": 334.9,
+ "report_chars": 6516,
+ "context_chars": 6524,
+ "cost_usd": 0.273055,
+ "episodic_memory": false,
+ "plan": [
+  "千帐云数据一号数据中心工程建设进度与机电安装验收情况",
+  "千帐云数据与衡远云计算机柜托管合同签约详情及交付批次",
+  "千帐云数据一号数据中心机柜规模设计与客户上架交付计划"
+ ],
+ "supplements": [
+  "千帐云数据的新数据中心项目目前建设进度如何",
+  "客户签约情况怎样"
+ ],
+ "records": [
+  {
+   "sub_query": "千帐云数据一号数据中心工程建设进度与机电安装验收情况",
+   "role": "planned",
+   "context_chars": 1157,
+   "markers": [
+    "SV312-E1",
+    "SV312-E2",
+    "SV312-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "千帐云数据一号数据中心机柜规模设计与客户上架交付计划",
+   "role": "planned",
+   "context_chars": 1157,
+   "markers": [
+    "SV312-E1",
+    "SV312-E2",
+    "SV312-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "千帐云数据的新数据中心项目目前建设进度如何",
+   "role": "unknown",
+   "context_chars": 1157,
+   "markers": [
+    "SV312-E1",
+    "SV312-E2",
+    "SV312-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "客户签约情况怎样",
+   "role": "unknown",
+   "context_chars": 733,
+   "markers": [
+    "SV312-D2",
+    "SV312-D3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "千帐云数据的新数据中心项目目前建设进度如何？客户签约情况怎样？",
+   "role": "original",
+   "context_chars": 1158,
+   "markers": [
+    "SV312-E1",
+    "SV312-E2",
+    "SV312-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "千帐云数据与衡远云计算机柜托管合同签约详情及交付批次",
+   "role": "planned",
+   "context_chars": 1157,
+   "markers": [
+    "SV312-E1",
+    "SV312-E2",
+    "SV312-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 7,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 6
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "千帐云数据的新数据中心项目目前建设进度如何？客户签约情况怎样？",
+  "role": null,
+  "sub_queries": 6,
+  "status_counts": {
+   "done": 6
+  },
+  "evidence_refs_filled": 6,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV312/SV312-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4,
+     6,
+     2
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV312/SV312-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4,
+     6,
+     2
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV312/SV312-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4,
+     6,
+     2
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV312/SV312-D2",
+    "first_query_id": 5,
+    "query_ids": [
+     5
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8766/doc/SV312/SV312-D3",
+    "first_query_id": 5,
+    "query_ids": [
+     5
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "千帐云数据的新数据中心项目目前建设进度如何",
+    "keywords": [],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "千帐云数据的新数据中心项目目前建设进度如何"
+    ],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": ""
+   },
+   {
+    "facet_id": 2,
+    "text": "客户签约情况怎样",
+    "keywords": [],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "客户签约情况怎样"
+    ],
+    "evidence_refs": [
+     4,
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": ""
+   }
+  ],
+  "plan_coverage": null,
+  "plan_coverage_source": "fallback",
+  "plan_coverage_measured": false,
+  "plan_coverage_seconds": 120.0,
+  "plan_coverage_error": "TimeoutError",
+  "backfill_count": 2,
+  "backfill_reasons": [
+   "check_failed",
+   "backfilled",
+   "backfilled"
+  ],
+  "supplement_count": 2,
+  "supplemented_facets": 2,
+  "supplement_recovered_facets": 2,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": null,
+  "answer_coverage_source": "off",
+  "answer_coverage_measured": false,
+  "answer_coverage_seconds": 0.0,
+  "answer_coverage_error": "",
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "千帐云数据一号数据中心工程建设进度与机电安装验收情况",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "千帐云数据与衡远云计算机柜托管合同签约详情及交付批次",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     2,
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "千帐云数据一号数据中心机柜规模设计与客户上架交付计划",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     1,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "千帐云数据的新数据中心项目目前建设进度如何",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "客户签约情况怎样",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 6,
+    "text": "千帐云数据的新数据中心项目目前建设进度如何？客户签约情况怎样？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     3,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}
