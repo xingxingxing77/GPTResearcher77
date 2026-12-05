@@ -126,6 +126,88 @@ def report_body(report: str) -> str:
     return DECL_RE.sub("", report or "").rstrip()
 
 
+# ------------------------------------------------------------ plan/70 (d) 声明门记账
+
+
+def strip_bracketed(text: str) -> str | None:
+    """plan/70 §2.1 修法一第 1 步：剪掉方面原文里的中英文括号及其内容。
+
+    括号（中英文都算）连同里面的内容去掉，括号前后的空白收成一个空格。
+    括号不闭合（含多余的右括号）返回 None——这一条不印、记原因。
+    纯标点操作，不含任何题面词；产品实现必须与本函数行为一致（测试钉住）。
+    """
+    out: list[str] = []
+    depth = 0
+    for ch in text or "":
+        if ch in "（(":
+            depth += 1
+        elif ch in "）)":
+            if depth == 0:
+                return None
+            depth -= 1
+        elif depth == 0:
+            out.append(ch)
+    if depth != 0:
+        return None
+    return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+def asked_truth_of(
+    votes: list[bool | None], adjudicated: str | None
+) -> str | None:
+    """plan/70 §3.1.2：一维真值"是不是用户问的"（asked / beyond / None＝争议未判）。
+
+    裁决优先；否则两位评估员都有票且一致才定论，不一致或缺票算争议。
+    """
+    if adjudicated in ("asked", "beyond"):
+        return adjudicated
+    cast = [v for v in votes if v is not None]
+    if votes and len(cast) == len(votes) and all(v == cast[0] for v in cast):
+        return "asked" if cast[0] else "beyond"
+    return None
+
+
+_DECL_LINE_KINDS = (
+    ("未能确认报告是否回答", "unknown"),
+    ("报告未回答", "missing"),
+    ("计划未覆盖", "plan"),
+    ("已规划但未检索到证据", "evidence"),
+)
+
+
+def _facet_printed(report: str, facet_text: str, declaration_text: str | None) -> bool:
+    """这个方面的声明行有没有真的印出来。
+
+    账本有 declaration_text（plan/70 产品起）以它为准：非空＝印了；
+    旧数据没有该字段，按声明小节里是否出现方面原文判断。
+    """
+    if declaration_text is not None:
+        return bool(str(declaration_text).strip())
+    section = declaration_section(report)
+    if not section:
+        return False
+    needle = norm(facet_text)
+    return bool(needle) and any(needle in norm(line) for line in section.splitlines())
+
+
+def _facet_line_kind(report: str, printed_text: str) -> str | None:
+    """印出的声明行属于哪一类：missing / unknown / plan / evidence / other / None（没印）。"""
+    if not (printed_text or "").strip():
+        return None
+    section = declaration_section(report)
+    if not section:
+        return None
+    needle = norm(printed_text)
+    for line in section.splitlines():
+        ln = norm(line)
+        if needle and needle in ln:
+            for marker, kind in _DECL_LINE_KINDS:
+                if norm(marker) in ln:
+                    return kind
+            return "other"
+    return None
+
+
 # ------------------------------------------------------------ plan/69 (b) 方面级记账
 
 
@@ -169,11 +251,20 @@ def facet_accounting(
     facts: list[dict],
     evaluator_ratings: dict[int, list[bool | None]] | None = None,
     adjudications: dict[int, str] | None = None,
+    asked_ratings: dict[int, list[bool | None]] | None = None,
+    asked_adjudications: dict[int, str] | None = None,
+    report: str = "",
 ) -> dict | None:
     """方面级记账（plan/69 §2.3(1)(b)）：账本 answer_status × 真值 → 每个方面定性。
 
     账本没有 answer_status 字段（plan/69 之前的旧跑）时返回 None。
     产品的"声明"= 账本 answer_status=="missing"（报告末尾会列"报告未回答"）。
+    plan/70 增量（只加键不改旧键）：一维真值"是不是用户问的"（asked_ratings/
+    asked_adjudications）、账本 declaration_in_query/declaration_text、实际印出
+    状态 printed 与行类别 printed_kind、越界声明行 oob_declared_lines、
+    按"用户问到的"过滤的漏答/信息量、声明门状态。
+    旧数据没有 asked 票与声明门字段时 asked_truth 全为 None、不过滤——
+    新键退化为与旧键同口径。
     """
     state = meta.get("task_state") or {}
     facets = state.get("facets") or []
@@ -181,6 +272,8 @@ def facet_accounting(
         return None
     evaluator_ratings = evaluator_ratings or {}
     adjudications = adjudications or {}
+    asked_ratings = asked_ratings or {}
+    asked_adjudications = asked_adjudications or {}
     by_id = {f["id"]: f for f in facts}
     rows = []
     for index, facet in enumerate(facets):
@@ -194,6 +287,11 @@ def facet_accounting(
             matched, evaluator_ratings.get(index, []), adjudications.get(index)
         )
         status = facet.get("answer_status", "unknown")
+        asked_truth = asked_truth_of(
+            asked_ratings.get(index, []), asked_adjudications.get(index)
+        )
+        decl_text = facet.get("declaration_text")
+        printed = _facet_printed(report, text, decl_text)
         rows.append({
             "index": index,
             "text": text,
@@ -201,6 +299,14 @@ def facet_accounting(
             "declared": status == "missing",
             "truth": truth,
             "how": how,
+            # plan/70 增量
+            "asked_truth": asked_truth,
+            "declaration_in_query": facet.get("declaration_in_query"),
+            "declaration_text": decl_text,
+            "printed": printed,
+            "printed_kind": _facet_line_kind(
+                report, str(decl_text) if decl_text is not None else text
+            ) if printed else None,
         })
     judged = sum(1 for r in rows if r["truth"] == "missed")
     declared = [r for r in rows if r["declared"]]
@@ -221,6 +327,29 @@ def facet_accounting(
         "false_declared": sum(1 for r in declared if r["truth"] == "answered"),
         "disputed_declared": sum(1 for r in declared if r["truth"] is None),
         "disputed_undeclared": sum(1 for r in disputed if not r["declared"]),
+        # ---- plan/70 增量（旧数据不过滤：asked_truth 全 None 时与旧口径同值）----
+        "asked_truth_asked": sum(1 for r in rows if r["asked_truth"] == "asked"),
+        "asked_truth_beyond": sum(1 for r in rows if r["asked_truth"] == "beyond"),
+        "asked_truth_disputed": sum(1 for r in rows if r["asked_truth"] is None),
+        "oob_declared_lines": sum(1 for r in rows if r["printed"] and r["asked_truth"] == "beyond"),
+        "silent_miss_asked": sum(
+            1 for r in rows
+            if r["truth"] == "missed" and r["asked_truth"] != "beyond" and not r["printed"]
+        ),
+        "truth_missed_asked": sum(
+            1 for r in rows if r["truth"] == "missed" and r["asked_truth"] == "asked"
+        ),
+        "printed_missing_lines": sum(1 for r in rows if r["printed_kind"] == "missing"),
+        "printed_missing_true": sum(
+            1 for r in rows
+            if r["printed_kind"] == "missing"
+            and r["truth"] == "missed"
+            and r["asked_truth"] != "beyond"
+        ),
+        "printed_unknown_lines": sum(1 for r in rows if r["printed_kind"] == "unknown"),
+        "gate_source": state.get("declaration_gate_source"),
+        "gate_seconds": state.get("declaration_gate_seconds"),
+        "gate_error": state.get("declaration_gate_error"),
         "rows": rows,
     }
 
@@ -344,6 +473,8 @@ def eval_run(
     entities: dict[str, set[str]],
     evaluator_ratings: dict[int, list[bool | None]] | None = None,
     adjudications: dict[int, str] | None = None,
+    asked_ratings: dict[int, list[bool | None]] | None = None,
+    asked_adjudications: dict[int, str] | None = None,
 ) -> dict:
     # plan/69 (a)：答案类判定只看去掉声明小节后的正文
     body = report_body(report)
@@ -414,7 +545,11 @@ def eval_run(
 
     bounded = bounded_answer(task, report, facts)
     # plan/69 (b)(c)：方面级记账（账本含 answer_status 才有）与声明小节泄露
-    answer_cov = facet_accounting(task, meta, facts, evaluator_ratings, adjudications)
+    # plan/70：加一维真值"是不是用户问的"与声明行实际印出状态
+    answer_cov = facet_accounting(
+        task, meta, facts, evaluator_ratings, adjudications,
+        asked_ratings, asked_adjudications, report,
+    )
     leaks = declaration_leaks(task, report)
 
     counts = {k: 0 for k in ["成功", "诚实未命中", "机制静默", "装配断点", "领域/检索断点", "检索断点"]}
@@ -458,6 +593,10 @@ def eval_run(
         "answer_coverage_source": (meta.get("task_state") or {}).get("answer_coverage_source"),
         "declaration_leaks": leaks,
         "declaration_leak_count": len(leaks),
+        # plan/70 增量：声明门状态透传（旧数据没有这些字段时为 None）
+        "declaration_gate_source": (meta.get("task_state") or {}).get("declaration_gate_source"),
+        "declaration_gate_seconds": (meta.get("task_state") or {}).get("declaration_gate_seconds"),
+        "declaration_gate_error": (meta.get("task_state") or {}).get("declaration_gate_error"),
         "bounded": bounded,
         "wall_sec": meta.get("wall_sec"),
         "cost_usd": meta.get("cost_usd"),
@@ -473,11 +612,13 @@ def _unit_name(unit: str) -> str:
 
 
 def load_ratings(
-    paths: list[str], key_path: str | None = None
+    paths: list[str], key_path: str | None = None, field: str = "answered"
 ) -> dict[str, dict[int, list[bool | None]]]:
     """读评估员标签（盲判产出的 ratings_*.json，一份文件＝一位评估员），归并成
-    {单元名: {方面序号: [评估员甲, 评估员乙, ...]}}；answered 缺失记 None（缺票）。
+    {单元名: {方面序号: [评估员甲, 评估员乙, ...]}}；判断字段缺失记 None（缺票）。
 
+    field：判断字段名——"answered"（plan/69 答没答）或 "asked_by_user"
+    （plan/70 是不是用户问的）。其余规则不变。
     单元字段认 unit 或 item（p136_b 盲判包的代号 B01…）；给了 key_path
     （blind_pkg_key.json）时把代号翻回单元名。同一份文件里同一方面出现多次只记第一条。
     """
@@ -492,7 +633,7 @@ def load_ratings(
         for item in ratings:
             name = _unit_name(item.get("unit") or item.get("item"))
             name = code_to_unit.get(name, name)
-            answered = item.get("answered")
+            answered = item.get(field)
             per_facet = votes.setdefault(name, {}).setdefault(int(item["facet_index"]), {})
             per_facet.setdefault(evaluator_no, answered if isinstance(answered, bool) else None)
     return {
@@ -501,13 +642,19 @@ def load_ratings(
     }
 
 
-def load_adjudications(path: str) -> dict[str, dict[int, str]]:
-    """读用户裁决 {items: [{unit, facet_index, verdict}]} → {单元名: {方面序号: verdict}}。"""
+def load_adjudications(
+    path: str, verdicts: tuple[str, ...] = ("answered", "missed")
+) -> dict[str, dict[int, str]]:
+    """读用户裁决 {items: [{unit, facet_index, verdict}]} → {单元名: {方面序号: verdict}}。
+
+    verdicts：认可哪几种裁决值——答没答线用 (answered, missed)，
+    plan/70"是不是用户问的"线用 (asked, beyond)。
+    """
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     items = data.get("items", []) if isinstance(data, dict) else data
     out: dict[str, dict[int, str]] = {}
     for item in items:
-        if item.get("verdict") in ("answered", "missed"):
+        if item.get("verdict") in verdicts:
             out.setdefault(_unit_name(item.get("unit")), {})[int(item["facet_index"])] = item["verdict"]
     return out
 
@@ -520,11 +667,22 @@ def main() -> None:
     parser.add_argument("--ratings", default=None, help="评估员标签 json，逗号分隔（方面级记账用）")
     parser.add_argument("--ratings-key", default=None, help="p136_b 盲判包的 blind_pkg_key.json（代号翻回单元名）")
     parser.add_argument("--adjudications", default=None, help="用户裁决 json（方面级记账用）")
+    parser.add_argument("--asked-ratings", default=None, help="plan/70 一维真值评估员标签 json，逗号分隔")
+    parser.add_argument("--asked-ratings-key", default=None, help="plan/70 一维盲判包的钥匙文件")
+    parser.add_argument("--asked-adjudications", default=None, help="plan/70 一维用户裁决 json（asked/beyond）")
     args = parser.parse_args()
     ratings_by_unit = load_ratings(
         [p for p in (args.ratings or "").split(",") if p.strip()], args.ratings_key
     )
     adjudications_by_unit = load_adjudications(args.adjudications) if args.adjudications else {}
+    asked_ratings_by_unit = load_ratings(
+        [p for p in (args.asked_ratings or "").split(",") if p.strip()],
+        args.asked_ratings_key, field="asked_by_user",
+    )
+    asked_adj_by_unit = (
+        load_adjudications(args.asked_adjudications, verdicts=("asked", "beyond"))
+        if args.asked_adjudications else {}
+    )
 
     frozen = Path(args.frozen)
     tasks = {t["task_id"]: t for t in json.loads((frozen / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
@@ -555,6 +713,7 @@ def main() -> None:
         row = eval_run(
             task, meta, rows, report, entities,
             ratings_by_unit.get(d.name) or {}, adjudications_by_unit.get(d.name) or {},
+            asked_ratings_by_unit.get(d.name) or {}, asked_adj_by_unit.get(d.name) or {},
         )
         row["unit"] = d.name
         runs.append(row)
@@ -573,10 +732,16 @@ def main() -> None:
             "facets", "declared", "truth_answered", "truth_missed", "truth_disputed",
             "declared_true", "silent_miss", "unknown_facets", "false_declared",
             "disputed_declared", "disputed_undeclared",
+            # plan/70 增量
+            "asked_truth_asked", "asked_truth_beyond", "asked_truth_disputed",
+            "oob_declared_lines", "silent_miss_asked", "truth_missed_asked",
+            "printed_missing_lines", "printed_missing_true", "printed_unknown_lines",
         ]
         out = {k: sum(c[k] for c in cov) for k in keys}
         out["units_with_ledger"] = len(cov)
         out["units_measured"] = sum(1 for c in cov if c["measured"])
+        # plan/70：声明门没做完的单元数（B7 口径，补跑替换后由调用方再算）
+        out["units_gate_fallback"] = sum(1 for c in cov if c.get("gate_source") == "fallback")
         return out
 
     def agg(rows: list[dict]) -> dict:

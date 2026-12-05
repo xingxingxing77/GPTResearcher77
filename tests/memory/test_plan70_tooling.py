@@ -1,0 +1,322 @@
+# -*- coding: utf-8 -*-
+"""plan/70 §2.3 工装夹具自测（不依赖真实考卷、不调模型）。
+
+p140_a：命令 v2 拼法、声明门输出解析、第 2 层覆盖率算法；
+p140_b：盲判包（剪括号进料、排除记录、代号与自检）；
+p140_c：校准通过线 a–e、最终对表 B1–B7/C/D、裁决包边界。
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "outputs" / "memory_eval_v4" / "scripts"))
+import p134_a_compute_plan67 as scorer  # noqa: E402
+import p140_a_plan70_replay as replay  # noqa: E402
+import p140_b_plan70_asked_pkg as asked_pkg  # noqa: E402
+import p140_c_plan70_acceptance as acc  # noqa: E402
+
+
+# ---------------------------------------------------------------- p140_a：命令 v2 与解析
+
+
+def test_prompt_v2_appends_rule4_sentence_once():
+    v1 = replay.product_writer._ANSWER_COVERAGE_PROMPT
+    v2 = replay.build_prompt_v2()
+    assert replay.PROMPT_V2_SUFFIX in v2
+    assert v2.count(replay.PROMPT_V2_SUFFIX) == 1
+    # 其余不动：v2 = v1 在规则 4 末尾（锚点句之后）插一句，前中后三段逐一相等
+    anchor = "判“未回答”时 quote 留空。"
+    head, sep, tail = v1.partition(anchor)
+    assert sep == anchor
+    assert v2 == head + anchor + replay.PROMPT_V2_SUFFIX + tail
+    assert "示例" not in v2
+
+
+def test_parse_gate_ok_and_failures():
+    raw = json.dumps({"items": [{"item_index": 0, "asked_by_user": True},
+                                {"item_index": 1, "asked_by_user": False}]})
+    assert replay.parse_gate(raw, 2) == ([True, False], "")
+    ok, reason = replay.parse_gate(json.dumps({"items": [{"item_index": 0, "asked_by_user": True}]}), 2)
+    assert ok is None and reason == "count_mismatch"
+    ok, reason = replay.parse_gate(json.dumps({"items": [{"item_index": 0, "asked_by_user": True},
+                                                         {"item_index": 5, "asked_by_user": False}]}), 2)
+    assert ok is None and reason == "index_mismatch"
+    ok, reason = replay.parse_gate("这不是 JSON", 2)
+    assert ok is None and reason == "parse_failed"
+
+
+def test_quote_coverage_bands():
+    body = "该项目的产能利用率达到九成以上，产品线覆盖华东与华南市场，交付周期缩短到两周以内。"
+    assert replay.quote_coverage(body, body) == 1.0
+    inserted = "该项目的产能利用率达到九成以上。同时产品线覆盖华东与华南市场，交付周期缩短到两周以内。"
+    assert replay.quote_coverage(inserted, body) > 0.85          # 原样合并加连接词仍过第 2 层
+    paraphrase = "生产效率相当高，市场布局也很广，交货速度明显提升。"
+    assert replay.quote_coverage(paraphrase, body) < 0.5         # 概括改写过不了
+    alien = "本公司昨日在纳斯达克敲钟上市，融资规模创历史新高。"
+    assert replay.quote_coverage(alien, body) < 0.5              # 正文里没有的内容过不了
+    two_cells = "产能利用率九成以上交付周期两周以内"
+    table_body = "| 产能利用率 | 九成以上 |\n| 交付周期 | 两周以内 |"
+    assert replay.quote_coverage(two_cells, table_body) == 1.0   # 表格两栏拼在一起仍是逐字
+
+
+# ---------------------------------------------------------------- p140_b：盲判包
+
+
+def _write_unit(root: Path, name: str, query: str, texts: list[str]) -> None:
+    d = root / name
+    d.mkdir(parents=True)
+    facets = [{"facet_id": i + 1, "text": t, "answer_status": "unknown"} for i, t in enumerate(texts)]
+    (d / "meta.json").write_text(json.dumps({"task": "SVX01", "query": query,
+                                             "task_state": {"facets": facets}},
+                                            ensure_ascii=False), encoding="utf-8")
+
+
+def _write_frozen(tmp: Path) -> Path:
+    frozen = tmp / "frozen"
+    frozen.mkdir(parents=True)
+    (frozen / "tasks.json").write_text(json.dumps({"tasks": [{"task_id": "SVX01", "query": "q"}]},
+                                                  ensure_ascii=False), encoding="utf-8")
+    return frozen
+
+
+def test_asked_pkg_prunes_and_records_exclusions(tmp_path):
+    work = tmp_path / "work"
+    _write_unit(work, "P70A_SVX01_on", "用户问甲项目进展如何",
+                ["甲项目进展（如二期开工）如何", "乙方公司的市场份额（无闭合", "（整条在括号里）", "甲项目的预算规模"])
+    frozen = _write_frozen(tmp_path)
+    out = tmp_path / "out"
+    summary = asked_pkg.build_package([work], out, frozen)
+    assert summary["self_check_problems"] == []
+    assert summary["facets_excluded"] == 2  # 无闭合 + 剪完为空
+    pkg = json.loads((out / "asked_pkg_part01.json").read_text(encoding="utf-8"))
+    assert len(pkg) == 1
+    texts = [f["text"] for f in pkg[0]["facets"]]
+    assert "甲项目进展如何" in texts
+    assert "甲项目的预算规模" in texts
+    key = json.loads((out / "asked_pkg_key.json").read_text(encoding="utf-8"))
+    excluded_idx = sorted(e["facet_index"] for e in key["excluded_by_unit"]["P70A_SVX01_on"])
+    assert excluded_idx == [1, 2]
+    prompt = (out / "asked_evaluator_prompt.md").read_text(encoding="utf-8")
+    assert "asked_by_user" in prompt and "报告正文" not in prompt
+
+
+def test_asked_pkg_materials_blind(tmp_path):
+    work = tmp_path / "work"
+    _write_unit(work, "P70B_SVX02_on", "用户问乙项目进展", ["乙项目进展如何"])
+    frozen = _write_frozen(tmp_path)
+    out = tmp_path / "out"
+    summary = asked_pkg.build_package([work], out, frozen)
+    blob = json.dumps([json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("asked_pkg_part*.json"))],
+                      ensure_ascii=False)
+    assert "P70B" not in blob and "SVX02" not in blob and "未覆盖/未完成方面" not in blob
+    assert summary["materials"] == 1
+
+
+# ---------------------------------------------------------------- p140_c：纯函数
+
+
+def fr(index, text, status="missing", truth="missed", asked="asked", printed=True, kind="missing"):
+    return {"index": index, "text": text, "answer_status": status, "declared": status == "missing",
+            "truth": truth, "how": "夹具", "asked_truth": asked,
+            "declaration_in_query": None, "declaration_text": None,
+            "printed": printed, "printed_kind": kind if printed else None}
+
+
+def rec(unit, pass_tag, rows, *, s4=0, leak=0, wall=300.0, ac_seconds=10.0,
+        ac_source="llm", gate_source="llm", gate_seconds=5.0, recheck=None, fault=""):
+    return {"unit": unit, "pass": pass_tag, "state": "on", "fault": fault, "wall_sec": wall,
+            "cost_usd": 0.3, "query": "q", "ac_source": ac_source, "ac_seconds": ac_seconds,
+            "ac_error": "", "gate_source": gate_source, "gate_seconds": gate_seconds,
+            "gate_error": "", "recheck_seconds": recheck or [],
+            "scoring": {"declaration_leak_count": leak, "s4": s4},
+            "facet_rows": rows, "report": "正文", "retry": None}
+
+
+GOOD_ROW = fr(0, "甲项目进展如何", truth="missed", asked="asked", printed=True, kind="missing")
+
+
+def test_plan70_all_criteria_pass_on_good_fixture():
+    answered_row = fr(0, "甲项目进展如何", truth="answered", asked="asked",
+                      printed=False, kind=None, status="answered")
+    records = [rec("P70A_SVX01_on", "p70a", [GOOD_ROW], s4=20),
+               rec("P70B_SVX01_on", "p70b", [answered_row], s4=18)]
+    old = [rec("P69A_SVX01_on", "p69a", [fr(0, "乙方面", truth="missed", asked="asked",
+                                          printed=False, kind=None)])]
+    res = acc.compute_plan70(records, old)
+    assert res["B1_declaration_leak"]["pass"] is True
+    assert res["B2_oob_declared_lines"]["value"] == 0
+    assert res["B3_silent_miss_asked"]["value"] == 0
+    assert res["B4_declaration_accuracy"]["pass"] is True
+    assert res["B5_unknown_printed_by_pass"]["pass"] is True
+    assert res["B6_answer_check_incomplete"]["pass"] is True
+    assert res["B7_gate_incomplete"]["pass"] is True
+    # 信息量：新跑 1（确实没答、用户问到的）＋ 旧 1 ＝ 2，仍不足 5 → 如实记样本不足
+    assert res["C_info_floor"]["value"] == 2
+    assert res["C_info_floor"]["pass"] is False
+    assert res["D3_answer_check_seconds"]["pass"] is True
+    assert res["D4_wall_seconds"]["pass"] is True
+    assert res["D5_report_hits"]["pass"] is True
+    assert res["disputes"]["resolved"] is True
+
+
+def test_plan70_b_criteria_fail_paths():
+    oob_row = fr(0, "甲项目进展（如智能仓储二期）如何", asked="beyond", printed=True, kind="missing")
+    leak_rec = rec("P70A_SVX02_on", "p70a", [oob_row], leak=1, s4=20)
+    # 兜底单元现实里不会印方面行：行未印出
+    fallback_row = fr(0, "甲项目进展如何", status="unknown", truth="missed", asked="asked",
+                      printed=False, kind=None)
+    fallback_rec = rec("P70B_SVX02_on", "p70b", [fallback_row], ac_source="fallback", gate_source="fallback")
+    res = acc.compute_plan70([leak_rec, fallback_rec], [])
+    assert res["B1_declaration_leak"]["value"] == 1 and res["B1_declaration_leak"]["pass"] is False
+    assert res["B2_oob_declared_lines"]["value"] == 1 and res["B2_oob_declared_lines"]["pass"] is False
+    # 印出的"报告未回答"行只有越界那条，按误声明计：0/1
+    assert res["B4_declaration_accuracy"]["value"] == 0.0
+    assert res["B6_answer_check_incomplete"]["value"] == 1
+    assert res["B7_gate_incomplete"]["value"] == 1
+
+
+def test_plan70_b3_beyond_missed_not_silent_and_d3_limits():
+    beyond_missed = fr(0, "超出方面", truth="missed", asked="beyond", printed=False, kind=None)
+    res = acc.compute_plan70([rec("P70A_SVX03_on", "p70a", [beyond_missed], s4=20, wall=400.0),
+                              rec("P70B_SVX03_on", "p70b", [GOOD_ROW], s4=20)],
+                             [])
+    assert res["B3_silent_miss_asked"]["value"] == 0
+    assert res["D4_wall_seconds"]["median"] == 350.0   # (400 + 300) / 2
+    assert res["D4_wall_seconds"]["pass"] is True      # 350 <= 360
+    # 超线情形：中位 390 > 360
+    res2 = acc.compute_plan70([rec("P70A_SVX03_on", "p70a", [], s4=20, wall=400.0),
+                               rec("P70B_SVX03_on", "p70b", [], s4=20, wall=380.0)], [])
+    assert res2["D4_wall_seconds"]["median"] == 390.0
+    assert res2["D4_wall_seconds"]["pass"] is False
+
+
+def test_plan70_c_only_counts_asked_missed():
+    rows_new = [fr(0, "甲", truth="missed", asked="asked"),
+                fr(1, "乙", truth="missed", asked="beyond"),
+                fr(2, "丙", truth="missed", asked=None)]
+    rows_old = [fr(0, "丁", truth="missed", asked="asked"),
+                fr(1, "戊", truth="missed", asked=None)]
+    res = acc.compute_plan70([rec("P70A_SVX04_on", "p70a", rows_new, s4=20),
+                              rec("P70B_SVX04_on", "p70b", [], s4=20)],
+                             [rec("P69A_SVX04_on", "p69a", rows_old)])
+    # 只数"用户问到的"且确实没答：新 1 ＋ 旧 1 ＝ 2；争议与超出都不计
+    assert res["C_info_floor"]["value"] == 2
+    assert res["C_info_floor"]["new"] == 1 and res["C_info_floor"]["old"] == 1
+
+
+def test_plan70_disputes_block_and_retry_effective():
+    disputed = fr(0, "甲", truth=None)
+    first = rec("P70A_SVX05_on", "p70a", [disputed], ac_source="fallback")
+    retry = rec("P70A_SVX05_on", "p70a", [fr(0, "甲", truth="answered", asked="asked",
+                                              printed=False, kind=None, status="answered")])
+    first["retry"] = retry
+    res = acc.compute_plan70([first], [])
+    assert res["B6_answer_check_incomplete"]["value"] == 0      # 补跑完成算 0
+    assert res["disputes"]["resolved"] is True                  # 补跑是全新研究，旧争议不再出现
+    # 无补跑时争议未裁决 → 不允许出最终结论
+    res2 = acc.compute_plan70([rec("P70A_SVX05_on", "p70a", [disputed])], [])
+    assert res2["disputes"]["resolved"] is False
+    assert res2["disputes"]["answered"] == [{"unit": "P70A_SVX05_on", "index": 0, "pass": "p70a"}]
+
+
+def test_p95_nearest_rank():
+    assert acc.p95([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) == 10
+    # 20 个值取第 19 小（ceil(0.95×20)=19）
+    assert acc.p95([10] * 19 + [200]) == 10
+    assert acc.p95([10] * 18 + [200] * 2) == 200
+    assert acc.p95([]) is None
+
+
+def test_compute_calib_lines_all_pass():
+    gate_rows = {"results": [
+        {"unit": "P69A_SVX01_on", "parse_ok": True, "first": {"seconds": 20.0},
+         "rows": [{"facet_index": 0, "text": "甲", "asked_by_user": True},
+                  {"facet_index": 1, "text": "乙（如丙）", "asked_by_user": False}]},
+    ], "leaked_facet_indices": {}}
+    asked_truth = {"P69A_SVX01_on": {0: "asked", 1: "beyond"}}
+    res = acc.compute_calib_lines(gate_rows, asked_truth)
+    assert res["line_a_pass"] is False  # 没有泄露样本时线 a 不成立（本夹具未提供泄露方面）
+    assert res["line_b_allow_beyond"]["pass"] is True
+    assert res["line_c_block_asked"]["pass"] is True
+    assert res["line_d_agreement"]["value"] == 1.0
+    assert res["line_e_wait"]["over_60s"] == 0
+
+
+def test_compute_calib_lines_leaked_facet_must_be_blocked():
+    gate_rows = {"results": [
+        {"unit": "P69B_SVX01_on", "parse_ok": True, "first": {"seconds": 20.0},
+         "rows": [{"facet_index": 2, "text": "甲（如乙）", "asked_by_user": False}]},
+    ], "leaked_facet_indices": {"P69B_SVX01_on": [2]}}
+    asked_truth = {"P69B_SVX01_on": {2: "beyond"}}
+    res = acc.compute_calib_lines(gate_rows, asked_truth)
+    assert res["line_a_pass"] is True
+    # 若门放行了泄露方面，线 a 立即失败
+    gate_rows["results"][0]["rows"][0]["asked_by_user"] = True
+    res = acc.compute_calib_lines(gate_rows, asked_truth)
+    assert res["line_a_pass"] is False
+
+
+def test_compute_calib_lines_wait_limit_when_over_60s():
+    secs = [30.0, 40.0, 70.0, 85.0]
+    gate_rows = {"results": [
+        {"unit": f"u{i}", "parse_ok": True, "first": {"seconds": s}, "rows": []}
+        for i, s in enumerate(secs)
+    ], "leaked_facet_indices": {}}
+    res = acc.compute_calib_lines(gate_rows, {})
+    assert res["line_e_wait"]["over_60s"] == 2
+    assert res["line_e_wait"]["proposed_limit"] is None  # 超过 60 秒的不多于 2 次 → 不上调
+    gate_rows["results"].append({"unit": "u4", "parse_ok": True, "first": {"seconds": 91.0}, "rows": []})
+    res = acc.compute_calib_lines(gate_rows, {})
+    assert res["line_e_wait"]["over_60s"] == 3
+    assert res["line_e_wait"]["proposed_limit"] == 120   # 实测最大 91 向上取整到 30 的倍数
+
+
+def test_asked_dispute_pack_contains_no_gate_verdict(tmp_path):
+    disputes = [{"unit": "P69A_SVX01_on", "facet_index": 0, "query": "用户问甲项目进展",
+                 "text": "甲项目进展如何", "gate_asked": True}]
+    asked_a = {"P69A_SVX01_on": {0: {"value": True, "note": "题面直接问"}}}
+    asked_b = {"P69A_SVX01_on": {0: {"value": False, "note": "另有引申"}}}
+    acc.build_asked_dispute_pack(disputes, asked_a, asked_b, tmp_path)
+    pack = (tmp_path / "asked_adjudication_pack.md").read_text(encoding="utf-8")
+    assert "甲项目进展如何" in pack and "用户问甲项目进展" in pack
+    assert "asked_by_user" not in pack  # 声明门（产品）判断不进包
+    candidates = json.loads((tmp_path / "asked_adjudication_candidates.json").read_text(encoding="utf-8"))
+    assert candidates["items"] == [{"unit": "P69A_SVX01_on", "facet_index": 0}]
+
+
+def test_merge_votes_two_specs_by_unit(tmp_path):
+    key1 = tmp_path / "key1.json"
+    key1.write_text(json.dumps({"code_to_unit": {"Q01": "P70A_SVX01_on"}}), encoding="utf-8")
+    key2 = tmp_path / "key2.json"
+    key2.write_text(json.dumps({"code_to_unit": {"Q01": "P70B_SVX01_on"}}), encoding="utf-8")
+    r1 = tmp_path / "r1.json"
+    r1.write_text(json.dumps({"ratings": [{"item": "Q01", "facet_index": 0,
+                                           "asked_by_user": True, "note": "n1"}]}), encoding="utf-8")
+    r2 = tmp_path / "r2.json"
+    r2.write_text(json.dumps({"ratings": [{"item": "Q01", "facet_index": 0,
+                                           "asked_by_user": False, "note": "n2"}]}), encoding="utf-8")
+    a, b = acc.merge_votes([([str(r1)], [], str(key1)), ([str(r2)], [], str(key2))], "asked_by_user")
+    assert a["P70A_SVX01_on"][0]["value"] is True
+    assert a["P70B_SVX01_on"][0]["value"] is False
+    assert b == {}
+
+
+def test_find_leaked_facet_indices_maps_leak_to_facet(tmp_path):
+    """泄露别名出现在某方面的声明行里 → 线 a 拿到该方面序号（用判分器泄露规则定位）。"""
+    frozen = tmp_path / "frozen"
+    frozen.mkdir()
+    (frozen / "tasks.json").write_text(json.dumps({"tasks": [{
+        "task_id": "SVX01", "query": "甲项目进展如何", "target": "甲项目",
+        "facts": [{"id": "F1", "doc": "E1", "aliases": ["九成利用率"], "patterns": [["九成利用率"]]}],
+    }]}, ensure_ascii=False), encoding="utf-8")
+    work = tmp_path / "work"
+    _write_unit(work, "P69B_SVX01_on", "甲项目进展如何",
+                ["甲项目进展（九成利用率何时达成）如何"])
+    (work / "P69B_SVX01_on" / "report.md").write_text(
+        "正文\n\n## 未覆盖/未完成方面\n- 甲项目进展（九成利用率何时达成）如何：报告未回答\n",
+        encoding="utf-8")
+    leaked = acc.find_leaked_facet_indices([(work, "p69b")], frozen)
+    assert leaked == {"P69B_SVX01_on": [0]}

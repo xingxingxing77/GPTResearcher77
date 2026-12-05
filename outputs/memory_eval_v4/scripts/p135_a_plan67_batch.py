@@ -75,6 +75,34 @@ PHASES = {
         "plan_coverage": "true",
         "answer_coverage_by_state": True,
     },
+    # plan/70 §2.3(6)：新跑 24 个开启单元（第 1 遍 P70A、第 2 遍 P70B），答案覆盖检查
+    # 与声明门都开着（开关验收期默认关，按单元用环境变量打开）。评估员标签按前缀各自成套。
+    "70A": {
+        "frozen": ROOT / "outputs" / "wm_eval_shapes_v3" / "frozen",
+        "work_root": ROOT / "outputs" / "wm_eval_shapes_v3" / "work",
+        "out_root": "p70a",
+        "prefix": "P70A",
+        "tasks": [f"SV{301 + i}" for i in range(12)],
+        "passes": [1],
+        "states": ["on"],
+        "phase_tag": "70a",
+        "plan_coverage": "true",
+        "answer_coverage_by_state": True,
+        "declaration_gate": "true",
+    },
+    "70B": {
+        "frozen": ROOT / "outputs" / "wm_eval_shapes_v3" / "frozen",
+        "work_root": ROOT / "outputs" / "wm_eval_shapes_v3" / "work",
+        "out_root": "p70a_pass2",
+        "prefix": "P70B",
+        "tasks": [f"SV{301 + i}" for i in range(12)],
+        "passes": [1],
+        "states": ["on"],
+        "phase_tag": "70b",
+        "plan_coverage": "true",
+        "answer_coverage_by_state": True,
+        "declaration_gate": "true",
+    },
 }
 
 UNIT_TIMEOUT_SEC = 1800
@@ -161,6 +189,8 @@ def main() -> None:
         unit_env["WORKING_MEMORY_ANSWER_COVERAGE"] = (
             "true" if state == "on" else "false"
         ) if spec.get("answer_coverage_by_state") else "false"
+        # plan/70：声明门开关按阶段设置（验收期默认关，70A/70B 单元打开）
+        unit_env["WORKING_MEMORY_DECLARATION_GATE"] = spec.get("declaration_gate", "false")
         log_dir = spec["work_root"] / out_root
         log_dir.mkdir(parents=True, exist_ok=True)
         log_path = log_dir / f"log_{tag}.log"
@@ -190,6 +220,9 @@ def main() -> None:
             return {
                 "answer_coverage_source": ts.get("answer_coverage_source"),
                 "answer_coverage_error": ts.get("answer_coverage_error"),
+                # plan/70：声明门状态（B7 分诊用；旧数据没有该字段时为 None）
+                "declaration_gate_source": ts.get("declaration_gate_source"),
+                "declaration_gate_error": ts.get("declaration_gate_error"),
             }
 
         if args.resume and meta_path.exists():

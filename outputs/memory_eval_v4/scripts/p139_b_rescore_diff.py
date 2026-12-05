@@ -32,6 +32,12 @@ RUN_FIELDS = [
     "false_declared_aspects", "mixed_declared_aspects", "aspect_declaration_coverage",
     "aspect_declaration_precision", "mechanism_silent_rate",
 ]
+# plan/70 D2：账本记账的旧键（plan/69 口径）逐项比对；plan/70 新增键不进本表
+ANSWER_COV_FIELDS = [
+    "facets", "declared", "truth_answered", "truth_missed", "truth_disputed",
+    "declared_true", "silent_miss", "unknown_facets", "false_declared",
+    "disputed_declared", "disputed_undeclared", "source", "measured",
+]
 
 
 def _alias_in(text: str, aliases: list[str]) -> bool:
@@ -99,9 +105,15 @@ def main() -> int:
                         "reason": classify(report, defs[fb["id"]], fb, fa),
                     })
             rdiff = {k: [rb.get(k), ra.get(k)] for k in RUN_FIELDS if rb.get(k) != ra.get(k)}
-            if rdiff:
+            # plan/70 D2：answer_coverage 的旧键逐项比对（双方都存在时）
+            ab, aa = rb.get("answer_coverage"), ra.get("answer_coverage")
+            acov_diff = {}
+            if isinstance(ab, dict) and isinstance(aa, dict):
+                acov_diff = {k: [ab.get(k), aa.get(k)] for k in ANSWER_COV_FIELDS if ab.get(k) != aa.get(k)}
+            if rdiff or acov_diff:
                 g["changed_runs"] += 1
-                result["changed_runs"].append({"group": name, "unit": unit, "fields": rdiff})
+                result["changed_runs"].append({"group": name, "unit": unit, "fields": rdiff,
+                                               "answer_coverage_fields": acov_diff})
         result["groups"][name] = g
         result["total_facts"] += g["facts"]
         result["total_runs"] += g["runs"]
