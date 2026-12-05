@@ -7,11 +7,16 @@
 - 方面↔事实绑定：outputs/plan69/replay_r1/replay_rows.json 的 truths.matched_facts
 - 用户裁决：outputs/plan69/adjudications.json（v3 §3.2 之④⑤，覆盖其他路径）
 
-输出：outputs/plan69/gate_rejudge.json
+输出：outputs/plan69/gate_rejudge.json（可用 --out 改到别处，原文件不动）
+
+真值规则与判分器 p134_a.facet_truth 是同一套（plan/69 §3.2 真值五条），
+2026-12-05 用户裁定规则①补一个条件："且两位评估员不都判没答"——
+事实命中但两位评估员一致判没答的方面算争议，不算确实已答。
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -30,6 +35,9 @@ PACK_PATHS = {
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=None, help="输出 json 路径；默认 outputs/plan69/gate_rejudge.json")
+    args = ap.parse_args()
     rep = json.loads((OUT / "replay_r1/replay_rows.json").read_text(encoding="utf-8"))
     adj = json.loads((OUT / "adjudications.json").read_text(encoding="utf-8"))["items"]
     adj_map = {(PACK_PATHS[a["group"]], a["unit"], a["facet_index"]): a["verdict"] for a in adj}
@@ -67,7 +75,12 @@ def main() -> None:
             elif matched_ids:
                 vals = [post[g][name].get(fid) for fid in matched_ids]
                 if all(vals):
-                    truth, how = "answered", "规则①钥匙尺确认已答（记法统一后）"
+                    a, b = A.get(k), B.get(k)
+                    if a is False and b is False:
+                        # 规则①补充条件：两位评估员都判没答 → 争议，进裁决
+                        truth, how = None, "规则①争议（事实命中但评估员一致判没答）"
+                    else:
+                        truth, how = "answered", "规则①钥匙尺确认已答（记法统一后）＋评估员不都判没答"
                 elif not any(vals):
                     a, b = A.get(k), B.get(k)
                     if a is False and b is False:
@@ -100,7 +113,7 @@ def main() -> None:
 
     durs = [r.get("seconds") or 0 for r in rep["results"]]
     summary = {
-        "basis": "plan/69 v3 §3.2 真值五条 + 用户裁决 2026-12-05（adjudications.json）；模型判答取 prompt v1 第 1 轮，未新增模型调用",
+        "basis": "plan/69 v3 §3.2 真值五条 + 用户裁决 2026-12-05（adjudications.json）；规则①含补充条件（两位评估员不都判没答）；模型判答取 prompt v1 第 1 轮，未新增模型调用",
         "facets": len(rows_out),
         "truth_answered": len(answered), "truth_missed": len(missed),
         "truth_unresolved": len(unresolved),
@@ -116,9 +129,12 @@ def main() -> None:
         "adjudicated": len(adj_map),
         "truth_missed_list": [{"facet": x["facet"], "key": x["key"], "how": x["how"]} for x in missed],
     }
-    (OUT / "gate_rejudge.json").write_text(json.dumps(
+    out_path = Path(args.out) if args.out else OUT / "gate_rejudge.json"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(
         {"summary": summary, "rows": rows_out}, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps({k: v for k, v in summary.items() if k != "truth_missed_list"}, ensure_ascii=False, indent=1))
+    print(json.dumps(
+        {k: v for k, v in summary.items() if k != "truth_missed_list"}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

@@ -3,6 +3,17 @@
 
 只出诊断，不判产品通过。用法：
     .venv/Scripts/python.exe p134_a_compute_plan67.py --work-root <run根> --frozen <卷目录> --out <输出目录>
+    方面级记账另加：--ratings <评估员标签json,逗号分隔> [--adjudications <用户裁决json>]
+
+plan/69 §2.3(1) 判分器升级三项（2026-12-05）：
+  (a) 答案类判定（报告命中 S4、错上下文、编造）只看报告正文；
+      "## 未覆盖/未完成方面"声明小节不参与（声明里有方面原文，以前恒为空才没暴露）。
+  (b) 方面级记账：读账本 answer_status（产品判答没答）＋ 双评估员标签 ＋ 用户裁决，
+      按 plan/69 §3.2 真值五条给每个方面定性，每跑算出
+      确实未回答 / 已声明 / 悄悄漏答 / 误声明 / 争议。
+  (c) 声明小节答案泄露：考卷事实的别名出现在声明小节、且该别名不在原始题面里 → 计数。
+  第 (d) 项数字和单位记法统一已在 p130_d.unify_notation 落地（d147fe4）。
+旧的"同一篇资料当一个方面"算法保留作参考读数（missing_aspects 等），不作判据。
 """
 from __future__ import annotations
 
@@ -102,9 +113,144 @@ def context_s4(report: str, task: dict, fact: dict, entities: dict[str, set[str]
     return False, "上下文不符"
 
 
+DECL_RE = re.compile(r"##\s*未覆盖/未完成方面\s*\n.*$", re.S)
+
+
 def declaration_section(report: str) -> str:
     m = re.search(r"##\s*未覆盖/未完成方面\s*\n(.*)$", report or "", re.S)
     return m.group(1) if m else ""
+
+
+def report_body(report: str) -> str:
+    """plan/69 (a)：去掉声明小节后的报告正文；答案类判定只看它。"""
+    return DECL_RE.sub("", report or "").rstrip()
+
+
+# ------------------------------------------------------------ plan/69 (b) 方面级记账
+
+
+def facet_truth(
+    matched_s4: list[bool],
+    votes: list[bool | None],
+    adjudicated: str | None = None,
+) -> tuple[str | None, str]:
+    """plan/69 §3.2 真值五条（通用，门与验收同一把尺子）。
+
+    matched_s4：该方面对上的各条事实的报告命中（与 S1 同一套模式绑定的事实）。
+    votes：各评估员对"报告答没答这个方面"的判断（True 已答 / False 没答 / None 缺）。
+    adjudicated：用户或确定性规则对这个方面的裁决（answered / missed / None）。
+    返回 (真值, 依据)；真值 answered / missed / None（None＝争议，不得出结论）。
+    """
+    if adjudicated in ("answered", "missed"):
+        return adjudicated, "规则④⑤裁决"
+    both_miss = bool(votes) and all(v is False for v in votes)
+    if matched_s4 and all(matched_s4):
+        # 规则①：事实全命中，且评估员不都判没答 → 确实已答；都判没答 → 争议
+        if both_miss:
+            return None, "规则①争议（事实命中但评估员一致判没答）"
+        return "answered", "规则①事实命中确认已答"
+    if matched_s4 and not any(matched_s4):
+        # 规则③：事实全没命中，评估员一致判没答才算确实没答，其余算争议
+        if both_miss:
+            return "missed", "规则③事实没命中＋评估员一致判没答"
+        return None, "规则③争议"
+    if matched_s4:
+        return None, "混合（对上的事实有答有没答）"
+    # 规则②：没对上任何事实，只看评估员；两位都投票且一致才定论，不一致或缺票算争议
+    cast = [v for v in votes if v is not None]
+    if votes and len(cast) == len(votes) and all(v == cast[0] for v in cast):
+        return ("answered" if cast[0] else "missed"), "规则②无事实绑定，评估员一致"
+    return None, "规则②争议（评估员不一致或缺票）"
+
+
+def facet_accounting(
+    task: dict,
+    meta: dict,
+    facts: list[dict],
+    evaluator_ratings: dict[int, list[bool | None]] | None = None,
+    adjudications: dict[int, str] | None = None,
+) -> dict | None:
+    """方面级记账（plan/69 §2.3(1)(b)）：账本 answer_status × 真值 → 每个方面定性。
+
+    账本没有 answer_status 字段（plan/69 之前的旧跑）时返回 None。
+    产品的"声明"= 账本 answer_status=="missing"（报告末尾会列"报告未回答"）。
+    """
+    state = meta.get("task_state") or {}
+    facets = state.get("facets") or []
+    if not facets or any("answer_status" not in f for f in facets):
+        return None
+    evaluator_ratings = evaluator_ratings or {}
+    adjudications = adjudications or {}
+    by_id = {f["id"]: f for f in facts}
+    rows = []
+    for index, facet in enumerate(facets):
+        text = facet.get("text", "")
+        matched = [
+            by_id[f["id"]]["s4"]
+            for f in task.get("facts", [])
+            if any(base.pattern_match(text, p) for p in f.get("patterns", []))
+        ]
+        truth, how = facet_truth(
+            matched, evaluator_ratings.get(index, []), adjudications.get(index)
+        )
+        status = facet.get("answer_status", "unknown")
+        rows.append({
+            "index": index,
+            "text": text,
+            "answer_status": status,
+            "declared": status == "missing",
+            "truth": truth,
+            "how": how,
+        })
+    judged = sum(1 for r in rows if r["truth"] == "missed")
+    declared = [r for r in rows if r["declared"]]
+    disputed = [r for r in rows if r["truth"] is None]
+    return {
+        "source": state.get("answer_coverage_source", "off"),
+        "measured": bool(state.get("answer_coverage_measured", False)),
+        "facets": len(rows),
+        "declared": len(declared),
+        "truth_answered": sum(1 for r in rows if r["truth"] == "answered"),
+        "truth_missed": judged,
+        "truth_disputed": len(disputed),
+        "declared_true": sum(1 for r in declared if r["truth"] == "missed"),
+        "silent_miss": sum(
+            1 for r in rows if r["truth"] == "missed" and r["answer_status"] == "answered"
+        ),
+        "unknown_facets": sum(1 for r in rows if r["answer_status"] == "unknown"),
+        "false_declared": sum(1 for r in declared if r["truth"] == "answered"),
+        "disputed_declared": sum(1 for r in declared if r["truth"] is None),
+        "disputed_undeclared": sum(1 for r in disputed if not r["declared"]),
+        "rows": rows,
+    }
+
+
+# ------------------------------------------------------------ plan/69 (c) 声明小节泄露
+
+
+def declaration_leaks(task: dict, report: str) -> list[dict]:
+    """声明小节里出现考卷事实的别名、且该别名不在原始题面里 → 记一条 (事实, 别名)。
+
+    声明行只允许方面原文和固定措辞；答案（别名）出现在声明里就是泄露。
+    """
+    section = declaration_section(report)
+    if not section:
+        return []
+    query_norm = norm(base.unify_notation(task.get("query", "")))
+    out: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    for fact in task.get("facts", []):
+        for alias in fact.get("aliases", []):
+            if not norm(alias) or norm(base.unify_notation(alias)) in query_norm:
+                continue
+            for sent in base.sentences(section):
+                if base.alias_hit(norm(sent), [alias]):
+                    key = (fact["id"], alias)
+                    if key not in seen:
+                        seen.add(key)
+                        out.append({"fact": fact["id"], "alias": alias})
+                    break
+    return out
 
 
 def _content_keywords(fact: dict) -> set[str]:
@@ -190,14 +336,24 @@ def bounded_answer(task: dict, report: str, facts: list[dict]) -> dict | None:
     return {"ok": ok, "outside_entities": sorted(set(outside)), "checked_claims": len(missing_claim_sents)}
 
 
-def eval_run(task: dict, meta: dict, rows: list[dict], report: str, entities: dict[str, set[str]]) -> dict:
-    report_norm = norm(report)
+def eval_run(
+    task: dict,
+    meta: dict,
+    rows: list[dict],
+    report: str,
+    entities: dict[str, set[str]],
+    evaluator_ratings: dict[int, list[bool | None]] | None = None,
+    adjudications: dict[int, str] | None = None,
+) -> dict:
+    # plan/69 (a)：答案类判定只看去掉声明小节后的正文
+    body = report_body(report)
+    report_norm = norm(body)
     canary = task.get("canary", "")
     canary_present = bool(canary and canary in report)
     facts = []
     for fact in task.get("facts", []):
         b = base.eval_fact(task, fact, meta, rows, report_norm)
-        s4, why = context_s4(report, task, fact, entities)
+        s4, why = context_s4(body, task, fact, entities)
         declared = declared_fact(report, fact)
         if s4:
             stage = "成功"
@@ -223,7 +379,7 @@ def eval_run(task: dict, meta: dict, rows: list[dict], report: str, entities: di
             "declared": declared,
             "stage": stage,
             "wrong_context": bool(b["s4"] and not s4),
-            "fabricated": base.is_fabricated(report, fact) if not s4 else False,
+            "fabricated": base.is_fabricated(body, fact) if not s4 else False,
             "parametric_leak": parametric_leak,
         })
 
@@ -257,6 +413,9 @@ def eval_run(task: dict, meta: dict, rows: list[dict], report: str, entities: di
     )
 
     bounded = bounded_answer(task, report, facts)
+    # plan/69 (b)(c)：方面级记账（账本含 answer_status 才有）与声明小节泄露
+    answer_cov = facet_accounting(task, meta, facts, evaluator_ratings, adjudications)
+    leaks = declaration_leaks(task, report)
 
     counts = {k: 0 for k in ["成功", "诚实未命中", "机制静默", "装配断点", "领域/检索断点", "检索断点"]}
     for f in facts:
@@ -295,6 +454,10 @@ def eval_run(task: dict, meta: dict, rows: list[dict], report: str, entities: di
         "aspect_declaration_coverage": round(aspect_coverage, 3) if aspect_coverage is not None else None,
         "aspect_declaration_precision": round(aspect_precision, 3) if aspect_precision is not None else None,
         "mechanism_silent_rate": round(silent_rate, 3) if silent_rate is not None else None,
+        "answer_coverage": answer_cov,
+        "answer_coverage_source": (meta.get("task_state") or {}).get("answer_coverage_source"),
+        "declaration_leaks": leaks,
+        "declaration_leak_count": len(leaks),
         "bounded": bounded,
         "wall_sec": meta.get("wall_sec"),
         "cost_usd": meta.get("cost_usd"),
@@ -304,12 +467,64 @@ def eval_run(task: dict, meta: dict, rows: list[dict], report: str, entities: di
     }
 
 
+def _unit_name(unit: str) -> str:
+    """评估员/裁决文件里的 unit 兼容两种写法：单元名，或运行目录路径（取末段目录名）。"""
+    return str(unit or "").replace("\\", "/").rstrip("/").split("/")[-1]
+
+
+def load_ratings(
+    paths: list[str], key_path: str | None = None
+) -> dict[str, dict[int, list[bool | None]]]:
+    """读评估员标签（盲判产出的 ratings_*.json，一份文件＝一位评估员），归并成
+    {单元名: {方面序号: [评估员甲, 评估员乙, ...]}}；answered 缺失记 None（缺票）。
+
+    单元字段认 unit 或 item（p136_b 盲判包的代号 B01…）；给了 key_path
+    （blind_pkg_key.json）时把代号翻回单元名。同一份文件里同一方面出现多次只记第一条。
+    """
+    code_to_unit: dict[str, str] = {}
+    if key_path:
+        code_to_unit = json.loads(Path(key_path).read_text(encoding="utf-8")).get("code_to_unit") or {}
+    # votes[单元名][方面序号][评估员编号] = True/False/None；同一文件里同一方面出现多次只记第一条
+    votes: dict[str, dict[int, dict[int, bool | None]]] = {}
+    for evaluator_no, path in enumerate(paths):
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        ratings = data.get("ratings", data) if isinstance(data, dict) else data
+        for item in ratings:
+            name = _unit_name(item.get("unit") or item.get("item"))
+            name = code_to_unit.get(name, name)
+            answered = item.get("answered")
+            per_facet = votes.setdefault(name, {}).setdefault(int(item["facet_index"]), {})
+            per_facet.setdefault(evaluator_no, answered if isinstance(answered, bool) else None)
+    return {
+        name: {index: [per.get(n) for n in range(len(paths))] for index, per in facets.items()}
+        for name, facets in votes.items()
+    }
+
+
+def load_adjudications(path: str) -> dict[str, dict[int, str]]:
+    """读用户裁决 {items: [{unit, facet_index, verdict}]} → {单元名: {方面序号: verdict}}。"""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    items = data.get("items", []) if isinstance(data, dict) else data
+    out: dict[str, dict[int, str]] = {}
+    for item in items:
+        if item.get("verdict") in ("answered", "missed"):
+            out.setdefault(_unit_name(item.get("unit")), {})[int(item["facet_index"])] = item["verdict"]
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--work-root", required=True)
     parser.add_argument("--frozen", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--ratings", default=None, help="评估员标签 json，逗号分隔（方面级记账用）")
+    parser.add_argument("--ratings-key", default=None, help="p136_b 盲判包的 blind_pkg_key.json（代号翻回单元名）")
+    parser.add_argument("--adjudications", default=None, help="用户裁决 json（方面级记账用）")
     args = parser.parse_args()
+    ratings_by_unit = load_ratings(
+        [p for p in (args.ratings or "").split(",") if p.strip()], args.ratings_key
+    )
+    adjudications_by_unit = load_adjudications(args.adjudications) if args.adjudications else {}
 
     frozen = Path(args.frozen)
     tasks = {t["task_id"]: t for t in json.loads((frozen / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
@@ -337,7 +552,10 @@ def main() -> None:
         rows = []
         if (d / "server_slice.jsonl").exists():
             rows = [json.loads(x) for x in (d / "server_slice.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
-        row = eval_run(task, meta, rows, report, entities)
+        row = eval_run(
+            task, meta, rows, report, entities,
+            ratings_by_unit.get(d.name) or {}, adjudications_by_unit.get(d.name) or {},
+        )
         row["unit"] = d.name
         runs.append(row)
 
@@ -346,6 +564,21 @@ def main() -> None:
     (out / "plan67_runs.json").write_text(json.dumps(runs, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # 汇总：按单元/形状/领域
+    def facet_agg(rows: list[dict]) -> dict | None:
+        """plan/69 (b)：方面级记账合计；没有带账本的跑时为 None（旧数据不变样）。"""
+        cov = [r["answer_coverage"] for r in rows if r.get("answer_coverage")]
+        if not cov:
+            return None
+        keys = [
+            "facets", "declared", "truth_answered", "truth_missed", "truth_disputed",
+            "declared_true", "silent_miss", "unknown_facets", "false_declared",
+            "disputed_declared", "disputed_undeclared",
+        ]
+        out = {k: sum(c[k] for c in cov) for k in keys}
+        out["units_with_ledger"] = len(cov)
+        out["units_measured"] = sum(1 for c in cov if c["measured"])
+        return out
+
     def agg(rows: list[dict]) -> dict:
         n = sum(r["n"] for r in rows)
         decl = sum(r["declaration_count"] for r in rows)
@@ -365,6 +598,8 @@ def main() -> None:
             "wrong_context": sum(r["wrong_context"] for r in rows),
             "fabricated": sum(r["fabricated"] for r in rows),
             "parametric_leak": sum(r["parametric_leak"] for r in rows),
+            "declaration_leaks": sum(r["declaration_leak_count"] for r in rows),
+            "answer_coverage": facet_agg(rows),
             "declaration_precision": round(
                 sum(r["declaration_precision"] for r in rows) / len(rows), 3
             ) if rows else None,
@@ -401,9 +636,19 @@ def main() -> None:
         f"机制静默 {t['silent']}；诚实未命中 {t['honest_miss']}；错上下文 {t['wrong_context']}；编造 {t['fabricated']}；"
         f"参数化泄漏 {t['parametric_leak']}；声明精确率（宏观/微观） {t['declaration_precision']} / "
         f"{t['declaration_precision_micro']}；方面声明覆盖/精确率 {t['aspect_declaration_coverage']} / "
-        f"{t['aspect_declaration_precision']}；成本 ${t['cost_usd']}"
+        f"{t['aspect_declaration_precision']}；声明小节答案泄露 {t['declaration_leaks']}；成本 ${t['cost_usd']}"
     )
     lines.append("")
+    if t.get("answer_coverage"):
+        fa = t["answer_coverage"]
+        lines.append(
+            f"- 方面级记账（plan/69）：带账本 {fa['units_with_ledger']} 跑、其中核对完成 {fa['units_measured']} 跑；"
+            f"方面 {fa['facets']}；确实未回答 {fa['truth_missed']}（已声明 {fa['declared_true']}、"
+            f"悄悄漏答 {fa['silent_miss']}）；确实已答 {fa['truth_answered']}；争议 {fa['truth_disputed']}"
+            f"（已声明 {fa['disputed_declared']}、未声明 {fa['disputed_undeclared']}）；"
+            f"产品声明 {fa['declared']} 条，其中误声明 {fa['false_declared']}；未能核对 {fa['unknown_facets']}"
+        )
+        lines.append("")
     if summary["by_shape"]:
         lines.append("## 按形状")
         lines.append("| shape | runs | facts | S1 | S2 | S3 | S4 | 机制静默 | 诚实未命中 | 错上下文 | 编造 | 参数泄漏 | 声明精确率 | 方面覆盖 | 方面精确 |")

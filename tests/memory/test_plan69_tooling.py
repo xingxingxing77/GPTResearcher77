@@ -1,0 +1,291 @@
+# -*- coding: utf-8 -*-
+"""plan/69：跑单脚本与批跑器的接线测试（不启动服务、不调模型）。
+
+- 跑单脚本校验考卷指纹：新旧两种清单字段名都认，新卷 v3 能加载且指纹与计划一致；
+- 账本新字段（答没答）能写进运行结果；
+- 批跑器 69A 阶段：24 个单元、两组都开计划覆盖、只由开/关切换答案覆盖检查。
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import types
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "outputs" / "memory_eval_v4" / "scripts"))
+import p130_c_wm_runner as runner  # noqa: E402
+import p134_a_compute_plan67 as scorer  # noqa: E402
+import p135_a_plan67_batch as batch  # noqa: E402
+import p136_b_plan69_blind_pkg as blindpkg  # noqa: E402
+
+from gpt_researcher.context.model import FacetStatus  # noqa: E402
+from gpt_researcher.context.research_context import ResearchContext  # noqa: E402
+
+V3_FROZEN = ROOT / "outputs" / "wm_eval_shapes_v3" / "frozen"
+V3_SHA = "9cc7aff100598dc836b548d71bf63cfb814936cddd6da5218cf46688e3d8e69c"
+
+
+# ---------------------------------------------------------------- 指纹校验
+
+
+def test_verify_frozen_accepts_both_manifest_key_names(tmp_path) -> None:
+    tasks = {"tasks": [{"task_id": "T1"}]}
+    (tmp_path / "tasks.json").write_text(json.dumps(tasks), encoding="utf-8")
+    sha = hashlib.sha256((tmp_path / "tasks.json").read_bytes()).hexdigest()
+    for key in ("tasks_sha256", "tasks_json_sha256"):
+        (tmp_path / "manifest.json").write_text(json.dumps({key: sha}), encoding="utf-8")
+        assert runner.verify_frozen(tmp_path) == tasks, key
+
+
+def test_verify_frozen_rejects_missing_or_wrong_sha(tmp_path) -> None:
+    (tmp_path / "tasks.json").write_text('{"tasks": []}', encoding="utf-8")
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text("{}", encoding="utf-8")
+    with pytest.raises(AssertionError):
+        runner.verify_frozen(tmp_path)                      # 清单里没有指纹
+    manifest.write_text(json.dumps({"tasks_json_sha256": "0" * 64}), encoding="utf-8")
+    with pytest.raises(AssertionError):
+        runner.verify_frozen(tmp_path)                      # 指纹对不上
+
+
+def test_v3_frozen_volume_loads_with_pinned_sha() -> None:
+    """新卷 v3 能被跑单脚本加载，题号 SV301–SV312，指纹与 plan/69 §6 记录一致。"""
+    tasks_bytes = (V3_FROZEN / "tasks.json").read_bytes()
+    assert hashlib.sha256(tasks_bytes).hexdigest() == V3_SHA
+    data = runner.verify_frozen(V3_FROZEN)
+    assert [t["task_id"] for t in data["tasks"]] == [f"SV{301 + i}" for i in range(12)]
+
+
+# ---------------------------------------------------------------- 账本新字段落盘
+
+
+def test_task_state_dict_carries_answer_fields() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets([FacetStatus(facet_id=1, text="a"), FacetStatus(facet_id=2, text="b")])
+    ctx.record_facet_answers([("answered", "报告原句"), ("missing", "")])
+    ctx.record_answer_coverage_meta(source="llm", measured=True, seconds=9.5, error="")
+    state = runner._task_state_dict(types.SimpleNamespace(research_context=ctx))
+    assert state["answer_coverage"] == 0.5
+    assert (state["answer_coverage_source"], state["answer_coverage_measured"]) == ("llm", True)
+    assert (state["answer_coverage_seconds"], state["answer_coverage_error"]) == (9.5, "")
+    assert [f["answer_status"] for f in state["facets"]] == ["answered", "missing"]
+    assert [f["answer_quote"] for f in state["facets"]] == ["报告原句", ""]
+
+
+def test_task_state_dict_answer_coverage_none_when_not_checked() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets([FacetStatus(facet_id=1, text="a")])
+    state = runner._task_state_dict(types.SimpleNamespace(research_context=ctx))
+    assert state["answer_coverage"] is None                 # 未核对不得写成 0
+    assert state["answer_coverage_source"] == "off"
+    assert state["facets"][0]["answer_status"] == "unknown"
+
+
+# ---------------------------------------------------------------- 批跑器接线
+
+
+def _dry_run(monkeypatch, tmp_path, phase: str) -> list[dict]:
+    """批跑器空跑：不连资料袋服务、不起子进程，只记下每个单元拿到的命令与环境变量。"""
+    spec = dict(batch.PHASES[phase])
+    spec["work_root"] = tmp_path / phase
+    monkeypatch.setitem(batch.PHASES, phase, spec)
+    monkeypatch.setattr(batch, "healthz", lambda: None)
+    seen: list[dict] = []
+
+    def _fake_run(cmd, cwd=None, env=None, stdout=None, stderr=None, timeout=None):
+        seen.append({"cmd": [str(x) for x in cmd], "env": dict(env or {})})
+        return types.SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(batch.subprocess, "run", _fake_run)
+    monkeypatch.setattr(sys, "argv", ["p135_a", "--phase", phase])
+    with pytest.raises(SystemExit) as exc:
+        batch.main()
+    assert exc.value.code == 0
+    return seen
+
+
+def test_batch_69a_units_and_switches(monkeypatch, tmp_path) -> None:
+    seen = _dry_run(monkeypatch, tmp_path, "69A")
+    assert len(seen) == 24                                   # 12 题 × 开/关
+    task_ids = [f"SV{301 + i}" for i in range(12)]
+    expected_tags = [f"P69A_{t}_{s}" for s in ("off", "on") for t in task_ids]
+    # 子进程由两个线程并发拉起，调用先后不固定；单元集合按排序比，汇总清单的顺序才固定
+    assert sorted(c["cmd"][c["cmd"].index("--tag") + 1] for c in seen) == sorted(expected_tags)
+    for call in seen:
+        tag = call["cmd"][call["cmd"].index("--tag") + 1]
+        state = "on" if tag.endswith("_on") else "off"
+        env = call["env"]
+        # 两组都开着计划覆盖；答案覆盖检查只由 on/off 切换
+        assert env["WORKING_MEMORY_PLAN_COVERAGE"] == "true", tag
+        assert env["WORKING_MEMORY_ANSWER_COVERAGE"] == ("true" if state == "on" else "false"), tag
+        cmd = call["cmd"]
+        assert cmd[cmd.index("--phase") + 1] == "69a", tag
+        assert cmd[cmd.index("--frozen") + 1].replace("\\", "/").endswith("wm_eval_shapes_v3/frozen"), tag
+        assert cmd[cmd.index("--scenario") + 1] == "smoke", tag
+        assert "--working-memory" in cmd and "--working-memory-retry" in cmd, tag
+        assert env["NO_PROXY"] == "localhost,127.0.0.1,::1", tag
+        assert not any(k.upper().endswith("PROXY") and k.upper() != "NO_PROXY" for k in env), tag
+    summary = json.loads((tmp_path / "69A" / "p69a" / "batch_69A.json").read_text(encoding="utf-8"))
+    assert [r["unit"] for r in summary["rows"]] == expected_tags
+
+
+def test_batch_1a_phases_keep_old_meaning_of_on_off(monkeypatch, tmp_path) -> None:
+    """旧阶段的 on/off 仍然只切换计划覆盖，答案覆盖检查一律关闭。"""
+    seen = _dry_run(monkeypatch, tmp_path, "1A")
+    assert len(seen) == 24                                   # 6 题 × 2 遍 × 开/关
+    for call in seen:
+        cmd = call["cmd"]
+        tag = cmd[cmd.index("--tag") + 1]
+        state = "on" if "_on" in tag else "off"
+        assert call["env"]["WORKING_MEMORY_PLAN_COVERAGE"] == ("true" if state == "on" else "false"), tag
+        assert call["env"]["WORKING_MEMORY_ANSWER_COVERAGE"] == "false", tag
+        assert cmd[cmd.index("--phase") + 1] == "67a-r2", tag
+
+
+# ---------------------------------------------------------------- 提示词与校准版本一致
+
+
+def _appendix_a_prompt() -> str:
+    """从 plan/69 附录 A 取提示词原文（第一个代码块）。"""
+    text = (ROOT / "plan" / "69-答案覆盖检查与逐方面声明-2026-12-05.md").read_text(encoding="utf-8")
+    appendix = text.split("## 附录 A", 1)[1]
+    return appendix.split("```", 2)[1].strip()
+
+
+def test_product_prompt_is_the_calibrated_v1() -> None:
+    """产品里的核对提示词 = 校准重放用的提示词 v1 = 计划附录 A 的原文（逐字相同）。"""
+    import p136_a_plan69_replay as replay
+    from gpt_researcher.stages import writer as writer_mod
+
+    assert writer_mod._ANSWER_COVERAGE_PROMPT == replay.PROMPT_V1
+    assert writer_mod._ANSWER_COVERAGE_PROMPT == _appendix_a_prompt()
+    # 输入拼法也与校准重放一致：任务 → 方面清单 → 报告正文
+    built = writer_mod._build_answer_coverage_prompt("任务甲", ["方面一", "方面二"], "正文。")
+    assert built.endswith("原始任务：任务甲\n方面清单（编号从 0 开始）：\n0. 方面一\n1. 方面二\n报告正文：\n正文。")
+
+
+# ---------------------------------------------------------------- 盲判包（p136_b）
+
+BODY = "## 概况\n\n这一部分回答了第一个方面。\n\n第二段是补充说明。"
+DECLARED = BODY + "\n\n## 未覆盖/未完成方面\n\n- 第三个方面：报告未回答\n"
+
+
+def _fake_run_dir(parent: Path, name: str, report: str, *, error: str = "") -> Path:
+    d = parent / name
+    d.mkdir(parents=True)
+    (d / "report.md").write_text(report, encoding="utf-8")
+    (d / "meta.json").write_text(json.dumps({
+        "task": "SV301", "error": error,
+        "task_state": {"facets": [{"facet_id": 1, "text": "第一个方面问的是什么"},
+                                  {"facet_id": 2, "text": "第二个方面问的是什么"},
+                                  {"facet_id": 3, "text": "第三个方面问的是什么"}]},
+    }), encoding="utf-8")
+    return d
+
+
+def _frozen(tmp_path: Path) -> Path:
+    frozen = tmp_path / "frozen"
+    frozen.mkdir()
+    (frozen / "tasks.json").write_text('{"tasks": []}', encoding="utf-8")
+    return frozen
+
+
+def test_blind_package_strips_declaration_and_hides_unit_names(tmp_path) -> None:
+    work = tmp_path / "work"
+    _fake_run_dir(work, "P69A_SV301_on", DECLARED)
+    _fake_run_dir(work, "P69A_SV301_off", BODY)
+    out = tmp_path / "pkg"
+    summary = blindpkg.build_package(work, out, _frozen(tmp_path), shard_size=6)
+
+    assert summary["materials"] == 2 and summary["facets"] == 6 and summary["shards"] == 1
+    assert summary["skipped"] == 0 and summary["self_check_problems"] == []
+    items = json.loads((out / "blind_pkg_part01.json").read_text(encoding="utf-8"))
+    assert [it["item"] for it in items] == ["B01", "B02"]
+    for it in items:
+        assert list(it.keys()) == ["item", "facets", "report"]
+        assert it["report"] == BODY                           # 声明小节整段去掉，正文原样
+        assert "报告未回答" not in it["report"]
+        assert [f["index"] for f in it["facets"]] == [0, 1, 2]  # 方面序号与账本顺序一致
+        assert "answer_status" not in json.dumps(it, ensure_ascii=False)
+    key = json.loads((out / "blind_pkg_key.json").read_text(encoding="utf-8"))
+    assert sorted(key["code_to_unit"].values()) == ["P69A_SV301_off", "P69A_SV301_on"]
+    assert key["facets_total"] == 6 and key["declaration_stripped"] is True
+    prompt = (out / "blind_evaluator_prompt.md").read_text(encoding="utf-8")
+    assert "只输出 JSON" in prompt and "报告未回答" not in prompt
+
+
+def test_blind_package_shuffle_is_reproducible_and_not_grouped_by_state(tmp_path) -> None:
+    work = tmp_path / "work"
+    for n in range(301, 307):
+        _fake_run_dir(work, f"P69A_SV{n}_on", BODY)
+        _fake_run_dir(work, f"P69A_SV{n}_off", BODY)
+    frozen = _frozen(tmp_path)
+    first = blindpkg.build_package(work, tmp_path / "a", frozen, shard_size=5)
+    second = blindpkg.build_package(work, tmp_path / "b", frozen, shard_size=5)
+    key_a = json.loads((tmp_path / "a" / "blind_pkg_key.json").read_text(encoding="utf-8"))["code_to_unit"]
+    key_b = json.loads((tmp_path / "b" / "blind_pkg_key.json").read_text(encoding="utf-8"))["code_to_unit"]
+    assert key_a == key_b and len(key_a) == 12                 # 同一考卷指纹 → 同一顺序
+    assert first["shards"] == second["shards"] == 3
+    order = [name.rsplit("_", 1)[1] for name in key_a.values()]
+    assert order[:6] != ["on"] * 6 and order[:6] != ["off"] * 6  # 不是按状态成块排列
+
+
+def test_blind_package_skips_error_units_and_flags_leaks(tmp_path) -> None:
+    work = tmp_path / "work"
+    _fake_run_dir(work, "P69A_SV301_on", BODY + "\n\n批跑单元 P69A_SV301_on 的备注。\n")
+    _fake_run_dir(work, "P69A_SV301_off", BODY, error="RuntimeError: 连接断了")
+    (work / "P69A_SV302_on").mkdir()
+    (work / "P69A_SV302_on" / "meta.json").write_text(json.dumps({
+        "task": "SV302", "error": "", "task_state": {"facets": []}}), encoding="utf-8")
+    (work / "P69A_SV302_off").mkdir()
+    (work / "P69A_SV302_off" / "meta.json").write_text(json.dumps({
+        "task": "SV302", "error": "", "task_state": {"facets": [{"facet_id": 1, "text": "某方面"}]}}), encoding="utf-8")
+    (work / "P69A_SV302_off" / "report.md").write_text("", encoding="utf-8")
+    summary = blindpkg.build_package(work, tmp_path / "pkg", _frozen(tmp_path))
+    assert summary["materials"] == 1 and summary["skipped"] == 3
+    key = json.loads((tmp_path / "pkg" / "blind_pkg_key.json").read_text(encoding="utf-8"))
+    assert {s["unit"]: s["reason"] for s in key["skipped"]} == {
+        "P69A_SV301_off": "跑单报错", "P69A_SV302_on": "账本没有方面", "P69A_SV302_off": "报告正文为空",
+    }
+    # 入包的那份正文里出现了单元名 → 自检必须报出来；报告里只写代号，不把单元名带出来
+    assert summary["self_check_problems"] == ["B01 含单元名或批跑前缀"]
+
+
+def test_blind_package_main_returns_nonzero_on_self_check_problem(tmp_path, monkeypatch) -> None:
+    work = tmp_path / "work"
+    _fake_run_dir(work, "P69A_SV301_on", BODY + "\n\n单元 P69A_SV301_on。\n")
+    monkeypatch.setattr(sys, "argv", [
+        "p136_b", "--work-root", str(work), "--out", str(tmp_path / "pkg"),
+        "--frozen", str(_frozen(tmp_path)),
+    ])
+    assert blindpkg.main() == 1
+
+
+# ---------------------------------------------------------------- 评估员标签：盲判包代号与钥匙
+
+
+def test_load_ratings_translates_codes_with_key_and_votes_per_evaluator(tmp_path) -> None:
+    key = tmp_path / "key.json"
+    key.write_text(json.dumps({"code_to_unit": {"B01": "P69A_SV301_on", "B02": "P69A_SV301_off"}}), encoding="utf-8")
+    a = tmp_path / "A.json"
+    b = tmp_path / "B.json"
+    # 甲漏了 B02；乙对 B02 打了两次（重复条目只能算一票）
+    a.write_text(json.dumps({"evaluator": "A", "ratings": [
+        {"item": "B01", "facet_index": 0, "answered": True, "note": ""},
+        {"item": "B01", "facet_index": 1, "answered": False, "note": ""},
+    ]}), encoding="utf-8")
+    b.write_text(json.dumps({"evaluator": "B", "ratings": [
+        {"item": "B01", "facet_index": 0, "answered": True, "note": ""},
+        {"item": "B01", "facet_index": 1, "answered": True, "note": ""},
+        {"item": "B02", "facet_index": 0, "answered": True, "note": ""},
+        {"item": "B02", "facet_index": 0, "answered": False, "note": ""},
+    ]}), encoding="utf-8")
+    merged = scorer.load_ratings([str(a), str(b)], str(key))
+    assert merged["P69A_SV301_on"][0] == [True, True]
+    assert merged["P69A_SV301_on"][1] == [False, True]         # 两人不一致
+    assert merged["P69A_SV301_off"][0] == [None, True]         # 甲缺票，乙的第一条生效
+    assert "B01" not in merged                                  # 代号已全部翻回单元名

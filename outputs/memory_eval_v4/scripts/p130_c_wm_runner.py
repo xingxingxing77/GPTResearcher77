@@ -95,7 +95,10 @@ def verify_frozen(frozen_dir: Path | None = None) -> dict:
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     tasks_bytes = (root / "tasks.json").read_bytes()
     sha = hashlib.sha256(tasks_bytes).hexdigest()
-    assert sha == manifest["tasks_sha256"], "tasks.json 与 manifest SHA 不一致"
+    # 卷 v3（p138_e 冻结）的清单把指纹记作 tasks_json_sha256，旧卷记作 tasks_sha256；两种都认。
+    expected = manifest.get("tasks_sha256") or manifest.get("tasks_json_sha256")
+    assert expected, f"{root}/manifest.json 里没有 tasks.json 的指纹"
+    assert sha == expected, "tasks.json 与 manifest SHA 不一致"
     return json.loads(tasks_bytes.decode("utf-8"))
 
 
@@ -401,6 +404,9 @@ def _task_state_dict(researcher) -> dict | None:
             "evidence_status": getattr(facet, "evidence_status", "unknown"),
             "variant_attempted": getattr(facet, "variant_attempted", False),
             "reason": getattr(facet, "reason", ""),
+            # plan/69：答案层（报告写完后核对答没答）；旧产品没有这两个字段时保持默认值
+            "answer_status": getattr(facet, "answer_status", "unknown"),
+            "answer_quote": getattr(facet, "answer_quote", ""),
         }
         for facet in getattr(state, "facets", [])
     ]
@@ -431,6 +437,12 @@ def _task_state_dict(researcher) -> dict | None:
         "supplement_variant_attempted": getattr(state, "supplement_variant_attempted", 0),
         "supplement_empty": getattr(state, "supplement_empty", 0),
         "dropped_facets": getattr(state, "dropped_facets", 0),
+        # plan/69：答案覆盖检查账本（未核对为 None，不冒充 0%）
+        "answer_coverage": researcher.research_context.answer_coverage,
+        "answer_coverage_source": getattr(state, "answer_coverage_source", "off"),
+        "answer_coverage_measured": getattr(state, "answer_coverage_measured", False),
+        "answer_coverage_seconds": getattr(state, "answer_coverage_seconds", 0.0),
+        "answer_coverage_error": getattr(state, "answer_coverage_error", ""),
         "recovery_rate": (
             round(getattr(state, "supplement_recovered_facets", 0) / supplemented, 3)
             if supplemented

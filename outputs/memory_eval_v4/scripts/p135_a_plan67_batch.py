@@ -4,9 +4,12 @@
 用法：
     .venv/Scripts/python.exe p135_a_plan67_batch.py --phase 1A
     .venv/Scripts/python.exe p135_a_plan67_batch.py --phase 1B
+    .venv/Scripts/python.exe p135_a_plan67_batch.py --phase 69A
 
 每个单元由独立子进程执行 p130_c；工作记忆账本开启、长期记忆关闭；
-on/off 仅切换 WORKING_MEMORY_PLAN_COVERAGE。
+1A/1B 的 on/off 仅切换 WORKING_MEMORY_PLAN_COVERAGE；
+69A（plan/69 验收，形状卷 v3，SV301–SV312，单元名 P69A_<题号>_on/off）
+    两组都开着计划覆盖，on/off 仅切换 WORKING_MEMORY_ANSWER_COVERAGE。
 产物：<work-root>/<out-root>/<tag>/{report.md, meta.json, server_slice.jsonl}
 """
 from __future__ import annotations
@@ -41,6 +44,18 @@ PHASES = {
         "prefix": "P67B",
         "tasks": ["DM101", "DM103", "DM105", "DM107"],
         "passes": [1],
+    },
+    # plan/69 §3.3 验收：12 题 × 开/关 2 状态 × 1 遍 = 24 个单元，全跑不挑选。
+    "69A": {
+        "frozen": ROOT / "outputs" / "wm_eval_shapes_v3" / "frozen",
+        "work_root": ROOT / "outputs" / "wm_eval_shapes_v3" / "work",
+        "out_root": "p69a",
+        "prefix": "P69A",
+        "tasks": [f"SV{301 + i}" for i in range(12)],
+        "passes": [1],
+        "phase_tag": "69a",
+        "plan_coverage": "true",          # 两组都开着计划覆盖
+        "answer_coverage_by_state": True, # 只由 on/off 切换答案覆盖检查
     },
 }
 
@@ -95,7 +110,12 @@ def main() -> None:
     def run_unit(unit: tuple[str, str, int, str]) -> dict:
         state, task, pass_no, tag = unit
         unit_env = dict(env)
-        unit_env["WORKING_MEMORY_PLAN_COVERAGE"] = "true" if state == "on" else "false"
+        unit_env["WORKING_MEMORY_PLAN_COVERAGE"] = spec.get("plan_coverage") or (
+            "true" if state == "on" else "false"
+        )
+        unit_env["WORKING_MEMORY_ANSWER_COVERAGE"] = (
+            "true" if state == "on" else "false"
+        ) if spec.get("answer_coverage_by_state") else "false"
         log_dir = spec["work_root"] / out_root
         log_dir.mkdir(parents=True, exist_ok=True)
         log_path = log_dir / f"log_{tag}.log"
@@ -109,7 +129,7 @@ def main() -> None:
             "--out-root", out_root,
             "--work-root", str(spec["work_root"]),
             "--frozen", str(spec["frozen"]),
-            "--phase", f"67{args.phase[-1].lower()}-r2",
+            "--phase", spec.get("phase_tag") or f"67{args.phase[-1].lower()}-r2",
             "--working-memory",
             "--working-memory-retry",
         ]
@@ -118,6 +138,14 @@ def main() -> None:
 
         def read_meta() -> dict:
             return json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+
+        def answer_fields(existing: dict) -> dict:
+            """plan/69：答案覆盖检查的来源与错误，写进逐单元一行，便于分诊。"""
+            ts = existing.get("task_state") or {}
+            return {
+                "answer_coverage_source": ts.get("answer_coverage_source"),
+                "answer_coverage_error": ts.get("answer_coverage_error"),
+            }
 
         if args.resume and meta_path.exists():
             existing = read_meta()
@@ -130,6 +158,7 @@ def main() -> None:
                     "plan_coverage_source": (existing.get("task_state") or {}).get("plan_coverage_source"),
                     "plan_coverage_seconds": (existing.get("task_state") or {}).get("plan_coverage_seconds"),
                     "plan_coverage_error": (existing.get("task_state") or {}).get("plan_coverage_error"),
+                    **answer_fields(existing),
                     "skipped": True,
                 }
                 print(json.dumps(row, ensure_ascii=False), flush=True)
@@ -166,6 +195,7 @@ def main() -> None:
             "plan_coverage_source": (meta.get("task_state") or {}).get("plan_coverage_source"),
             "plan_coverage_seconds": (meta.get("task_state") or {}).get("plan_coverage_seconds"),
             "plan_coverage_error": (meta.get("task_state") or {}).get("plan_coverage_error"),
+            **answer_fields(meta),
         }
         print(json.dumps(row, ensure_ascii=False), flush=True)
         return row

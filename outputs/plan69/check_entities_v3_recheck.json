@@ -1,0 +1,60 @@
+{
+ "pass": true,
+ "draft_entities": 52,
+ "draft_dir": "outputs\\wm_eval_shapes_v3\\frozen",
+ "existing_counts": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_domains/holdout": 8
+ },
+ "per_volume": {
+  "outputs/wm_eval/frozen": {
+   "entities_json": 0,
+   "task_files": 1,
+   "from_tasks": 45,
+   "only_in_tasks": 45
+  },
+  "outputs/wm_eval_long/frozen": {
+   "entities_json": 0,
+   "task_files": 1,
+   "from_tasks": 6,
+   "only_in_tasks": 6
+  },
+  "outputs/wm_eval_long/frozen_holdout": {
+   "entities_json": 0,
+   "task_files": 1,
+   "from_tasks": 6,
+   "only_in_tasks": 6
+  },
+  "outputs/wm_eval_shapes/frozen": {
+   "entities_json": 0,
+   "task_files": 1,
+   "from_tasks": 15,
+   "only_in_tasks": 15
+  },
+  "outputs/wm_eval_shapes_v2/frozen": {
+   "entities_json": 26,
+   "task_files": 1,
+   "from_tasks": 24,
+   "only_in_tasks": 0
+  },
+  "outputs/wm_eval_domains/frozen": {
+   "entities_json": 40,
+   "task_files": 1,
+   "from_tasks": 32,
+   "only_in_tasks": 0
+  },
+  "outputs/wm_eval_domains/holdout": {
+   "entities_json": 0,
+   "task_files": 1,
+   "from_tasks": 8,
+   "only_in_tasks": 8
+  }
+ },
+ "targets_distractors_overlap": 0,
+ "problems": []
+}
