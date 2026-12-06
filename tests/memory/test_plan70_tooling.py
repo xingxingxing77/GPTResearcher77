@@ -150,6 +150,21 @@ def test_asked_pkg_materials_blind(tmp_path):
     assert summary["materials"] == 1
 
 
+def test_asked_pkg_replace_from_uses_retry(tmp_path):
+    """补跑目录里的同名单元替换首跑进包（与 p136_b 同口径）。"""
+    work = tmp_path / "work"
+    retry = tmp_path / "retry"
+    _write_unit(work, "P70A_SVX01_on", "用户问甲项目进展", ["首跑的方面"])
+    _write_unit(retry, "P70A_SVX01_on", "用户问甲项目进展", ["补跑的方面"])
+    frozen = _write_frozen(tmp_path)
+    out = tmp_path / "out"
+    summary = asked_pkg.build_package([work], out, frozen, replace_from=retry)
+    assert summary["materials"] == 1 and summary["self_check_problems"] == []
+    pkg = json.loads((out / "asked_pkg_part01.json").read_text(encoding="utf-8"))
+    texts = [f["text"] for f in pkg[0]["facets"]]
+    assert texts == ["补跑的方面"]
+
+
 # ---------------------------------------------------------------- p140_c：纯函数
 
 

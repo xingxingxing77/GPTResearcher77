@@ -44,15 +44,19 @@ EVALUATOR_PROMPT = """你是研究报告的把关评估员。给你若干份材�
 facet_index 与材料里 facets 的 index 对应。"""
 
 
-def build_package(works: list[Path], out: Path, frozen: Path, shard_size: int = 6) -> dict:
+def build_package(works: list[Path], out: Path, frozen: Path, shard_size: int = 6,
+                  replace_from: Path | None = None) -> dict:
     """读批跑输出 → 写"是不是用户问的"盲判包。返回汇总（含自检问题，空列表＝通过）。
 
     works：一个或多个批跑输出目录（旧数据校准 36 个单元跨 p69a 与 p69a_pass2 两个目录，
     合成一个包；新跑验收按遍各建各的包，评估员标签独立成套）。
+    replace_from：补跑目录；其中与首跑同名的单元替换首跑进包（补跑是一次全新的研究，
+    方面和报告都会变；评估员要判的是最终算数的那份），与 p136_b 同口径。
     """
     out.mkdir(parents=True, exist_ok=True)
     seed = hashlib.sha256(
         b"|plan70-asked-v1|".join(w.as_posix().encode() for w in works)
+        + (b"||" + replace_from.as_posix().encode() if replace_from else b"")
         + b"||" + (frozen / "tasks.json").read_bytes()
     ).hexdigest()
 
@@ -63,6 +67,8 @@ def build_package(works: list[Path], out: Path, frozen: Path, shard_size: int = 
         for d in sorted(p for p in work.iterdir() if p.is_dir()):
             if not (d / "meta.json").exists():
                 continue
+            if replace_from is not None and (replace_from / d.name / "meta.json").exists():
+                continue  # 同名补跑存在：以补跑为准，首跑不进包
             meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
             facets = (meta.get("task_state") or {}).get("facets") or []
             if not facets:
@@ -85,6 +91,30 @@ def build_package(works: list[Path], out: Path, frozen: Path, shard_size: int = 
                 continue
             loaded.append({"unit": d.name, "query": query, "facets": kept,
                            "excluded": excluded})
+    if replace_from is not None:
+        for d in sorted(p for p in replace_from.iterdir() if p.is_dir()):
+            if not (d / "meta.json").exists():
+                continue
+            meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+            facets = (meta.get("task_state") or {}).get("facets") or []
+            if not facets:
+                skipped.append({"unit": d.name, "reason": "账本没有方面（补跑）"})
+                continue
+            kept, excluded = [], []
+            for i, f in enumerate(facets):
+                pruned = scorer.strip_bracketed(f.get("text", ""))
+                if pruned is None:
+                    excluded.append({"facet_index": i, "reason": "unclosed"})
+                elif not pruned:
+                    excluded.append({"facet_index": i, "reason": "empty"})
+                else:
+                    kept.append({"index": i, "text": pruned})
+            excluded_total += len(excluded)
+            if not kept:
+                skipped.append({"unit": d.name, "reason": "剪括号后没有可评估条目（补跑）"})
+                continue
+            loaded.append({"unit": d.name, "query": meta.get("query") or "",
+                           "facets": kept, "excluded": excluded})
 
     random.Random(seed).shuffle(loaded)
     items: list[dict] = []
@@ -139,9 +169,11 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--frozen", default=str(ROOT / "outputs" / "wm_eval_shapes_v3" / "frozen"))
     ap.add_argument("--shard-size", type=int, default=6)
+    ap.add_argument("--replace-from", default=None, help="补跑目录：其中同名单元替换首跑进包")
     args = ap.parse_args()
     works = [Path(p) for p in args.work_root.split(",") if p.strip()]
-    summary = build_package(works, Path(args.out), Path(args.frozen), args.shard_size)
+    summary = build_package(works, Path(args.out), Path(args.frozen), args.shard_size,
+                            Path(args.replace_from) if args.replace_from else None)
     print(json.dumps(summary, ensure_ascii=False))
     return 1 if summary["self_check_problems"] else 0
 
