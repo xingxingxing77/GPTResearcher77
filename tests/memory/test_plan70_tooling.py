@@ -140,21 +140,24 @@ def test_asked_pkg_materials_blind(tmp_path):
 # ---------------------------------------------------------------- p140_c：纯函数
 
 
-def fr(index, text, status="missing", truth="missed", asked="asked", printed=True, kind="missing"):
+def fr(index, text, status="missing", truth="missed", asked="asked", printed=True, kind="missing",
+       decl_text=None):
     return {"index": index, "text": text, "answer_status": status, "declared": status == "missing",
             "truth": truth, "how": "夹具", "asked_truth": asked,
-            "declaration_in_query": None, "declaration_text": None,
+            "declaration_in_query": None, "declaration_text": decl_text,
             "printed": printed, "printed_kind": kind if printed else None}
 
 
 def rec(unit, pass_tag, rows, *, s4=0, leak=0, wall=300.0, ac_seconds=10.0,
-        ac_source="llm", gate_source="llm", gate_seconds=5.0, recheck=None, fault=""):
+        ac_source="llm", gate_source="llm", gate_seconds=5.0, recheck=None, fault="",
+        facets=None, ac_measured=None):
     return {"unit": unit, "pass": pass_tag, "state": "on", "fault": fault, "wall_sec": wall,
             "cost_usd": 0.3, "query": "q", "ac_source": ac_source, "ac_seconds": ac_seconds,
             "ac_error": "", "gate_source": gate_source, "gate_seconds": gate_seconds,
             "gate_error": "", "recheck_seconds": recheck or [],
+            "ac_measured": (ac_source == "llm") if ac_measured is None else ac_measured,
             "scoring": {"declaration_leak_count": leak, "s4": s4},
-            "facet_rows": rows, "report": "正文", "retry": None}
+            "facets": facets or [], "facet_rows": rows, "report": "正文", "retry": None}
 
 
 GOOD_ROW = fr(0, "甲项目进展如何", truth="missed", asked="asked", printed=True, kind="missing")
@@ -171,8 +174,10 @@ def test_plan70_all_criteria_pass_on_good_fixture():
     assert res["B1_declaration_leak"]["pass"] is True
     assert res["B2_oob_declared_lines"]["value"] == 0
     assert res["B3_silent_miss_asked"]["value"] == 0
+    # B4 按账本：记"报告未回答"且用户问到的 1 条，确实没答 1 条 → 1.0
+    assert res["B4_declaration_accuracy"]["value"] == 1.0
     assert res["B4_declaration_accuracy"]["pass"] is True
-    assert res["B5_unknown_printed_by_pass"]["pass"] is True
+    assert res["B5_unknown_ledger_by_pass"]["pass"] is True
     assert res["B6_answer_check_incomplete"]["pass"] is True
     assert res["B7_gate_incomplete"]["pass"] is True
     # 信息量：新跑 1（确实没答、用户问到的）＋ 旧 1 ＝ 2，仍不足 5 → 如实记样本不足
@@ -194,10 +199,53 @@ def test_plan70_b_criteria_fail_paths():
     res = acc.compute_plan70([leak_rec, fallback_rec], [])
     assert res["B1_declaration_leak"]["value"] == 1 and res["B1_declaration_leak"]["pass"] is False
     assert res["B2_oob_declared_lines"]["value"] == 1 and res["B2_oob_declared_lines"]["pass"] is False
-    # 印出的"报告未回答"行只有越界那条，按误声明计：0/1
-    assert res["B4_declaration_accuracy"]["value"] == 0.0
+    # B4 按账本：没有"报告未回答且用户问到"的方面 → 无样本、不适用（不计入通过条件）
+    assert res["B4_declaration_accuracy"]["value"] is None
+    assert res["B4_declaration_accuracy"]["applicable"] is False
+    assert res["B4_declaration_accuracy"]["pass"] is True
     assert res["B6_answer_check_incomplete"]["value"] == 1
     assert res["B7_gate_incomplete"]["value"] == 1
+
+
+def test_plan70_v4_ledger_rules_and_count_only_idle():
+    """只印数量形态：B4/B5 按账本、实际印出 0 行、B1/B2/B7 记空转、B2 只报诊断数。"""
+    rows = [
+        # 账本"报告未回答"、用户问到、真值没答 → B4 分子
+        fr(0, "方面甲", status="missing", truth="missed", asked="asked", printed=False, kind=None,
+           decl_text=""),
+        # 账本"未能确认"、核对完成 → B5 计数
+        fr(1, "方面乙", status="unknown", truth="answered", asked="asked", printed=False, kind=None,
+           decl_text=""),
+        # 账本"报告未回答"、用户问到、真值已答 → B4 分母里的误声明
+        fr(2, "方面丙", status="missing", truth="answered", asked="asked", printed=False, kind=None,
+           decl_text=""),
+        # 本来会印出、真值"超出" → B2 诊断数（不作判据）
+        fr(3, "方面丁（如内部项目）", status="missing", truth="missed", asked="beyond", printed=False,
+           kind=None, decl_text=""),
+    ]
+    facets = [
+        {"status": "covered", "evidence_status": "covered", "answer_status": "missing"},
+        {"status": "covered", "evidence_status": "covered", "answer_status": "unknown"},
+        {"status": "covered", "evidence_status": "covered", "answer_status": "missing"},
+        {"status": "covered", "evidence_status": "covered", "answer_status": "missing"},
+    ]
+    records = [rec("P70A_SVX06_on", "p70a", rows, s4=20, gate_source="off", facets=facets),
+               rec("P70B_SVX06_on", "p70b", [], s4=20, gate_source="off")]
+    res = acc.compute_plan70(records, [])
+    assert res["declaration_mode"] == "count_only"
+    assert res["B4_declaration_accuracy"]["denominator"] == 2      # 方面甲、丙
+    assert res["B4_declaration_accuracy"]["numerator"] == 1        # 方面甲
+    assert res["B4_declaration_accuracy"]["value"] == 0.5
+    assert res["B4_declaration_accuracy"]["pass"] is False
+    assert res["B4_declaration_accuracy"]["printed_facet_lines"] == 0
+    assert res["B5_unknown_ledger_by_pass"]["values"] == {"p70a": 1, "p70b": 0}
+    assert res["B5_unknown_ledger_by_pass"]["printed_values"] == {"p70a": 0, "p70b": 0}
+    assert res["B1_declaration_leak"]["idle"] is True
+    assert res["B2_oob_declared_lines"]["idle"] is True
+    assert res["B7_gate_incomplete"]["idle"] is True
+    assert res["B2_oob_declared_lines"]["diagnostic_would_print_oob"] == 1
+    assert res["binding_criteria"] == ["B3_silent_miss_asked", "B4_declaration_accuracy",
+                                       "B5_unknown_ledger_by_pass", "B6_answer_check_incomplete"]
 
 
 def test_plan70_b3_beyond_missed_not_silent_and_d3_limits():

@@ -7,6 +7,8 @@ calib  声明门校准通过线 a–e（plan/70 §3.1.2）：声明门校准重�
 pack   新跑验收的争议裁决包：答没答维（按 plan/69 口径，含报告正文）＋"是不是用户问的"维
        （只有题面与剪过括号的方面文字）；同时给未裁决快照读数。
 final  判据对表：B1–B7 ＋ 信息量 C ＋ 护栏 D3–D5。A（产品函数重放）、门 1、D2 在别处出读数。
+       plan/70 v4：只印数量形态下 B4/B5 改按账本计（B4 分母 0 记不适用），B1/B2/B7 记空转、
+       B2 另报诊断数；决策单元二的约束判据＝B3–B6（B1/B2/B7 不作证据）。
 
 记账规则（plan/70 §3.2–§3.3）：
 - 补跑完成以补跑为准（与 p139_c 同一 effective 规则），两次结果都留；
@@ -328,11 +330,41 @@ def build_asked_dispute_pack(disputes: list[dict], asked_a: dict, asked_b: dict,
 # ---------------------------------------------------------------- 最终对表 B1–B7、C、D3–D5
 
 
+def _would_print_kinds(facets: list[dict], measured: bool) -> dict[int, str]:
+    """按账本重放"本来会逐条印出的行"（plan/70 §2.1 的四类，顺序口径与产品一致）。
+
+    只给 B2 的诊断数用（plan/70 v4 裁定第 7 条：只印数量下没有逐条行，B2 不作判据）。
+    """
+    kinds: dict[int, str] = {}
+    listed: set[int] = set()
+    for index, facet in enumerate(facets):
+        if facet.get("status") == "uncovered":
+            kinds[index] = "plan"
+            listed.add(index)
+        elif facet.get("evidence_status") == "missing":
+            kinds[index] = "evidence"
+            listed.add(index)
+    for index, facet in enumerate(facets):
+        if index in listed:
+            continue
+        if facet.get("answer_status") == "missing":
+            kinds[index] = "missing"
+        elif facet.get("answer_status") == "unknown" and measured:
+            kinds[index] = "unknown"
+    return kinds
+
+
 def compute_plan70(records: list[dict], old_records: list[dict]) -> dict:
     """plan/70 §3.2 主判据 B1–B7、信息量 C、护栏 D3–D5。纯函数。
 
     records：新跑 24 个开启单元（两遍合并，补跑替换后的最终读数，fault 单元保留并单列）；
     old_records：旧 24 个开启单元（只进信息量 C）。
+
+    plan/70 v4（用户 2026-12-06 裁定第 7 条）：只印数量形态下
+    - B4、B5 改按账本计（B4 分母为 0 记"无样本、不适用"；"实际印出的行数"另报一栏）；
+    - B1、B2、B7 构造上必然成立，记 idle（空转），不算能力证据；
+    - B2 另报诊断数：本来会逐条印出的行里真值"超出"的条数（不作判据）；
+    - 决策单元二的约束判据＝B3–B6（B1/B2/B7 不参与）。
     """
     on = [effective(r) for r in records if r["state"] == "on"]
     fault = [r for r in on if r["fault"]]
@@ -342,11 +374,17 @@ def compute_plan70(records: list[dict], old_records: list[dict]) -> dict:
         out = []
         for r in recs:
             for f in r["facet_rows"]:
-                out.append({**f, "unit": r["unit"], "pass": r["pass"], "src": src})
+                out.append({**f, "unit": r["unit"], "pass": r["pass"], "src": src,
+                            "ac_measured": bool(r.get("ac_measured", False))})
         return out
 
     rows = rows_of(ok, "new")
     old_rows = rows_of([effective(r) for r in old_records if r["state"] == "on" and not effective(r)["fault"]], "old")
+
+    # 只印数量形态：没有逐方面印出的文字、声明门全部 off（plan/70 v4 产品默认）
+    count_only_mode = bool(ok) and not any(
+        str(f.get("declaration_text") or "") for r in ok for f in r["facet_rows"]
+    ) and all((r.get("gate_source") or "off") == "off" for r in ok)
 
     b1 = sum(r["scoring"]["declaration_leak_count"] for r in on)
     oob = [f for f in rows if f["printed"] and f["asked_truth"] == "beyond"]
@@ -354,13 +392,38 @@ def compute_plan70(records: list[dict], old_records: list[dict]) -> dict:
     printed_missing = [f for f in rows if f["printed_kind"] == "missing"]
     printed_missing_true = [f for f in printed_missing
                             if f["truth"] == "missed" and f["asked_truth"] != "beyond"]
-    accuracy = (len(printed_missing_true) / len(printed_missing)) if printed_missing else 1.0
+    # B4（v4 按账本）：账本记"报告未回答"且真值"用户问到的"方面里，确实没答的占比
+    ledger_missing_asked = [f for f in rows if f["answer_status"] == "missing" and f["asked_truth"] == "asked"]
+    ledger_missing_asked_true = [f for f in ledger_missing_asked if f["truth"] == "missed"]
+    b4_applicable = bool(ledger_missing_asked)
+    b4_value = (
+        round(len(ledger_missing_asked_true) / len(ledger_missing_asked), 4)
+        if b4_applicable else None
+    )
+    b4_pass = (b4_value >= 0.80) if b4_applicable else True  # 分母为 0：无样本、不适用
+    # B5（v4 按账本）：每一遍核对完成但记"未能确认"的方面数
     printed_unknown_raw: dict[str, int] = {}
     for f in rows:
         if f["printed_kind"] == "unknown":
             printed_unknown_raw[f["pass"]] = printed_unknown_raw.get(f["pass"], 0) + 1
     passes = sorted({r["pass"] for r in ok})
-    unknown_by_pass = {p: printed_unknown_raw.get(p, 0) for p in passes}
+    unknown_by_pass = {
+        p: sum(1 for f in rows if f["pass"] == p and f["answer_status"] == "unknown" and f["ac_measured"])
+        for p in passes
+    }
+    # B2 诊断数（不作判据）：本来会逐条印出的行里，真值"超出"的条数
+    would_print_oob: list[dict] = []
+    for r in ok:
+        kinds = _would_print_kinds(r.get("facets") or [], bool(r.get("ac_measured")))
+        by_index = {f["index"]: f for f in r["facet_rows"]}
+        for index in kinds:
+            row = by_index.get(index)
+            if row is not None and row["asked_truth"] == "beyond":
+                would_print_oob.append({**row, "unit": r["unit"], "pass": r["pass"]})
+    print_counts = {
+        "printed_facet_lines": sum(1 for f in rows if f["printed"]),
+        "printed_unknown_lines": sum(unknown_by_pass.values()),
+    }
     b6_units = [r["unit"] for r in ok if r["ac_source"] == "fallback"]
     b7_units = [r["unit"] for r in ok if r["gate_source"] == "fallback"]
 
@@ -380,24 +443,33 @@ def compute_plan70(records: list[dict], old_records: list[dict]) -> dict:
     disputed_asked = [f for f in rows if f["asked_truth"] is None]
     disputed_old_asked = [f for f in old_rows if f["asked_truth"] is None]
     return {
+        "declaration_mode": "count_only" if count_only_mode else "list_facets",
         "on_units": len(on), "fault_units": [{"unit": r["unit"], "fault": r["fault"]} for r in fault],
         "facets_completed": len(rows),
-        "B1_declaration_leak": {"value": b1, "line": "=0", "pass": b1 == 0},
-        "B2_oob_declared_lines": {"value": len(oob), "line": "=0", "pass": len(oob) == 0, "list": brief(oob)},
+        "B1_declaration_leak": {"value": b1, "line": "=0", "pass": b1 == 0, "idle": count_only_mode},
+        "B2_oob_declared_lines": {"value": len(oob), "line": "=0", "pass": len(oob) == 0, "list": brief(oob),
+                                  "idle": count_only_mode,
+                                  "diagnostic_would_print_oob": len(would_print_oob),
+                                  "diagnostic_list": brief(would_print_oob)},
         "B3_silent_miss_asked": {"value": len(b3), "line": "=0", "pass": len(b3) == 0, "list": brief(b3)},
         "B4_declaration_accuracy": {
-            "value": round(accuracy, 4), "line": ">=0.80",
-            "pass": accuracy >= 0.80,
+            "value": b4_value, "line": ">=0.80", "pass": b4_pass,
+            "applicable": b4_applicable,
+            "note": "" if b4_applicable else "无样本、不适用（不计入通过条件）",
+            "denominator": len(ledger_missing_asked),
+            "numerator": len(ledger_missing_asked_true),
             "printed_missing": len(printed_missing), "printed_missing_true": len(printed_missing_true),
+            "printed_facet_lines": print_counts["printed_facet_lines"],
         },
-        "B5_unknown_printed_by_pass": {
+        "B5_unknown_ledger_by_pass": {
             "values": unknown_by_pass, "line": "<=2 per pass",
             "pass": bool(passes) and all(v <= 2 for v in unknown_by_pass.values()),
+            "printed_values": {p: printed_unknown_raw.get(p, 0) for p in passes},
         },
         "B6_answer_check_incomplete": {"value": len(b6_units), "line": "<=1", "pass": len(b6_units) <= 1,
                                        "list": b6_units},
         "B7_gate_incomplete": {"value": len(b7_units), "line": "<=1", "pass": len(b7_units) <= 1,
-                               "list": b7_units},
+                               "list": b7_units, "idle": count_only_mode},
         "C_info_floor": {"value": len(info), "line": ">=5", "pass": len(info) >= 5,
                          "new": sum(1 for f in info if f.get("src") == "new"),
                          "old": sum(1 for f in info if f.get("src") == "old"),
@@ -415,6 +487,8 @@ def compute_plan70(records: list[dict], old_records: list[dict]) -> dict:
                             "line": "median<=360", "pass": bool(wall) and _median(wall) <= 360},
         "D5_report_hits": {"by_pass": hits_by_pass, "line": ">=16 per pass",
                            "pass": bool(hits_by_pass) and all(v >= 16 for v in hits_by_pass.values())},
+        "binding_criteria": ["B3_silent_miss_asked", "B4_declaration_accuracy",
+                             "B5_unknown_ledger_by_pass", "B6_answer_check_incomplete"],
         "disputes": {"answered": brief(disputed_answered), "asked": brief(disputed_asked),
                      "old_asked": brief(disputed_old_asked),
                      "resolved": not disputed_answered and not disputed_asked and not disputed_old_asked},
@@ -677,9 +751,9 @@ def main() -> int:
         return 0
 
     criteria = compute_plan70(records, old_records)
-    b_keys = ["B1_declaration_leak", "B2_oob_declared_lines", "B3_silent_miss_asked",
-              "B4_declaration_accuracy", "B5_unknown_printed_by_pass", "B6_answer_check_incomplete",
-              "B7_gate_incomplete"]
+    # plan/70 v4（用户 2026-12-06 裁定第 7 条）：决策单元二去掉"单元一全过"前提，
+    # 约束判据＝B3–B6（B1/B2/B7 在只印数量形态下空转，不作证据）；A1 在 §6 另记。
+    b_keys = criteria["binding_criteria"]
     guard_keys = ["D3_answer_check_seconds", "D4_wall_seconds", "D5_report_hits"]
     b_pass = all(criteria[k]["pass"] for k in b_keys)
     guard_pass = all(criteria[k]["pass"] for k in guard_keys)
@@ -690,6 +764,10 @@ def main() -> int:
         "guards_pass": guard_pass,
         "info_pass": criteria["C_info_floor"]["pass"],
         "disputes_resolved": criteria["disputes"]["resolved"],
+        "idle_criteria": [k for k in ("B1_declaration_leak", "B2_oob_declared_lines", "B7_gate_incomplete")
+                          if criteria[k].get("idle")],
+        "note": "决策单元二通过条件＝A1（p140_a product 重放，另记）＋ B3–B6 ＋ C ＋ D3–D5；"
+                "B1/B2/B7 只印数量形态下记空转，不算能力证据。",
     }
     verdict["all_pass"] = b_pass and guard_pass and verdict["info_pass"] and verdict["disputes_resolved"]
     out.mkdir(parents=True, exist_ok=True)

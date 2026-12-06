@@ -75,8 +75,9 @@ PHASES = {
         "plan_coverage": "true",
         "answer_coverage_by_state": True,
     },
-    # plan/70 §2.3(6)：新跑 24 个开启单元（第 1 遍 P70A、第 2 遍 P70B），答案覆盖检查
-    # 与声明门都开着（开关验收期默认关，按单元用环境变量打开）。评估员标签按前缀各自成套。
+    # plan/70 §2.3(6)：新跑 24 个开启单元（第 1 遍 P70A、第 2 遍 P70B），答案覆盖检查开着。
+    # plan/70 v4：声明门不采纳、验收跑的是产品默认形态（只印数量），声明门开关按默认 false，
+    # 不按单元打开。评估员标签按前缀各自成套。
     "70A": {
         "frozen": ROOT / "outputs" / "wm_eval_shapes_v3" / "frozen",
         "work_root": ROOT / "outputs" / "wm_eval_shapes_v3" / "work",
@@ -88,7 +89,7 @@ PHASES = {
         "phase_tag": "70a",
         "plan_coverage": "true",
         "answer_coverage_by_state": True,
-        "declaration_gate": "true",
+        "declaration_gate": "false",
     },
     "70B": {
         "frozen": ROOT / "outputs" / "wm_eval_shapes_v3" / "frozen",
@@ -101,7 +102,7 @@ PHASES = {
         "phase_tag": "70b",
         "plan_coverage": "true",
         "answer_coverage_by_state": True,
-        "declaration_gate": "true",
+        "declaration_gate": "false",
     },
 }
 
