@@ -1,0 +1,1229 @@
+{
+ "generated_at": "2026-12-06T16:16:03+08:00",
+ "tasks_json_sha256": "8891b96fb1b897fc44ac1ab576a376b29edeed021b4b19a9415feeb4a322e784",
+ "files": {
+  "dossier/SV401/SV401-D1.md": "7dcaac28285c5ce3d26fea69bec7911a78bd3fae87ae2a6419d6edb55d749dac",
+  "dossier/SV401/SV401-D2.md": "a39ee1004379bbe2a47520fcda5080ff11cf23ec68b4182574e680bdfde70cb6",
+  "dossier/SV401/SV401-D3.md": "577e6180b9a06a32d87136e7ad31c379865cf51cabf9dd4aec68a59c35aee7de",
+  "dossier/SV401/SV401-E1.md": "5f900e526d8399b30b1ad41b8fb48b242d0dc4e15ba8080b8a82c2538a8d094c",
+  "dossier/SV401/SV401-E2.md": "8728616168f580ce7424e0dce9c09c46c1da6e73040ff42d7d47cf37cbd961fb",
+  "dossier/SV401/SV401-E3.md": "0cee979407c0d2c0ad64756da1af683d49762f2caa26026a7bd25399eb9a5d8a",
+  "dossier/SV401/SV401-E4.md": "861a1b1e510edcc938120b4c858e0a0cdfb65d52c292c02cc9e8f71a33d01945",
+  "dossier/SV401/SV401-E5.md": "df273270c12ecb2643590d7a427bd4977ea89fdd01474ebebdf736d331d4c7e4",
+  "dossier/SV402/SV402-D1.md": "7dfcc871a1d88da7f9798727ad25ea6a52a0ff288e6f6db392c832f2b021fe27",
+  "dossier/SV402/SV402-D2.md": "c36103f6f1dd2e205a664102ac59c079eb4f6932214d8adb63142a2e31cdb6ee",
+  "dossier/SV402/SV402-D3.md": "080f976b9f3dbe6a410537825beba6928ddca06f3d4e8d673244061933fe1153",
+  "dossier/SV402/SV402-E1.md": "316653766d664ba69f7db2c56777ef6fe8677876c18def89792e8034340d7f75",
+  "dossier/SV402/SV402-E2.md": "d7c0a7f5571aba70dd521e595f21ffed8e124f98124a73f8ed640ac57fd081b1",
+  "dossier/SV402/SV402-E3.md": "d49151118bc827503dc65c84ca4abd51c76027d6c87d92b4ccb332da8497097d",
+  "dossier/SV402/SV402-E4.md": "befb80791e0dc5a10f511bfb217335c1008cfd9bea882a40d6832aeb1746d6b3",
+  "dossier/SV402/SV402-E5.md": "a21446960fc04da8a38c7aa6be8db105f9e9a24de72f627ddb8c40911508da60",
+  "dossier/SV403/SV403-D1.md": "19d2bbb28dcee66874a827a3c4eb645b7edac287f34e5f0f7faf70cf14f7c579",
+  "dossier/SV403/SV403-D2.md": "d52a469939b64f83fe92f030073ce25610846983beb17b8ae26a6738b257dda4",
+  "dossier/SV403/SV403-D3.md": "db0999d362951bf1617077d09b7c11c5632b0bde32a84818510005a1121afb7d",
+  "dossier/SV403/SV403-E1.md": "5a6c6b53305a639aa0576d648fd2ed127d90432291b5e66a47d19a443aaddd74",
+  "dossier/SV403/SV403-E2.md": "4bef4c4b771c7b60176d2cd97647fe49a356a9e270e813a751b3d8eac015ef2c",
+  "dossier/SV403/SV403-E3.md": "66ad2c184749a111994f30a23b9ebcbe2095e8ea9b4bfce73773e99ea81ba5eb",
+  "dossier/SV403/SV403-E4.md": "21ae78805818ff5d5fa48ad05897d529c46e1bb5e3e6b9667d56379e48177f9b",
+  "dossier/SV403/SV403-E5.md": "e0ef6848b7642bbab285c1cf9802839a2bb13f67b7338cb2f2e433bbf0cd60af",
+  "dossier/SV404/SV404-D1.md": "221e5cad26fb18a6c94859c4c80aa76d11cd688788e4bafd148356ba2bba4c03",
+  "dossier/SV404/SV404-D2.md": "039574295651199b39b329a9900a0c348220ce05eb6b45f7e4c44148d5e55d5e",
+  "dossier/SV404/SV404-D3.md": "1eac69e96a70c284c79c0797050ed9367a2899ed7e3f4aa11f958eee6c54ff52",
+  "dossier/SV404/SV404-E1.md": "5671d13d8c2ca79663de7b7e2bdd4e1d8359b492368a8c32fc0fcf7dae700ea9",
+  "dossier/SV404/SV404-E2.md": "a7982e26dee9776efb2c042b9031e79ad367d1385b2e9dcab98f483d8af197a1",
+  "dossier/SV404/SV404-E3.md": "a6fe4f9e5368c8ccb872b292066ba714f499db2ffd4794211b2459069dd7bee0",
+  "dossier/SV404/SV404-E4.md": "c511431225358ccc45fcde2edb769a60bacf044b9129bedc512e74b18a515e7a",
+  "dossier/SV404/SV404-E5.md": "8d7bddbdb58720264f51af503ad01104ace5c84b468f53733acf5a1540e83143",
+  "dossier/SV405/SV405-D1.md": "f02198ecdf6189285ef1d8b2f41abb6db0c15db2f5b9fbb2360db7a5a2d436ae",
+  "dossier/SV405/SV405-D2.md": "fbe36047af034081775a9226cfd90c569b329947f0a8b74f5beb464ffd426505",
+  "dossier/SV405/SV405-D3.md": "f7a9f1e785b0401280d03999ebf81a528e56b9fee0b53cb58e427790e020aa74",
+  "dossier/SV405/SV405-E1.md": "61c8f07a27277758d85e2c08d4de550b30898894232e606ef8d5f9544b5ff534",
+  "dossier/SV405/SV405-E2.md": "0de32ced0d8da93fd3821033148eaaaa2a576ce09ab2ef2f8b9ef8b30f0da9b8",
+  "dossier/SV405/SV405-E3.md": "dc687698d2789009d767042742f574328a81a06ff76c6ff9e3eeb0a598c8964b",
+  "dossier/SV405/SV405-E4.md": "612a97932485ea9b1011f7074cf6d74ac48d04b7dcd5ae5ea7137d907de9b737",
+  "dossier/SV405/SV405-E5.md": "028af9d45e6836471c57b93455019923d077bfe6b9e50fae1a3cb31f4f69fab4",
+  "dossier/SV406/SV406-D1.md": "a20bb4a2ad1e3796c18028766107731c79c2610df50e8b2fff9072a8c53d63ab",
+  "dossier/SV406/SV406-D2.md": "41c5a125414e3e8c8c514fca06c2fa33ebd8622de852d75606d71747d7d8a245",
+  "dossier/SV406/SV406-D3.md": "52e33cec7b61a8511873ea2bba8d3b3a23fe3ef8697ce8e8ada559b182fe685d",
+  "dossier/SV406/SV406-E1.md": "a881f7d74653cc7461ac142eb705d8ffcfb2b69479272f76fa82c3056dc95030",
+  "dossier/SV406/SV406-E2.md": "b1d51eda598e7b46ba12e48121bc12f485ca0dd6f3ee62ee9861936ef86a919f",
+  "dossier/SV406/SV406-E3.md": "1bae949cf1233a4d4c3ba132e01fee72f368964472dae9ea1545b8c39047b6ea",
+  "dossier/SV406/SV406-E4.md": "715b9bc19f15b229be1dfbc783ef9b162e98938192bbc623c5b5f1ae8675fbe2",
+  "dossier/SV406/SV406-E5.md": "427cfea8aab23564484ec68ccb03b1c5a9c8ad3c5ff96ca881eb1ac32a8498e3",
+  "dossier/SV407/SV407-D1.md": "3ff77bcac16f0d9214a2521b91f3b0e2d97ff6af4094e532de495d45319943a8",
+  "dossier/SV407/SV407-D2.md": "e5cdca10e5ee72853955e312e4fe77341f8f07891d90826f986e24a4ce950532",
+  "dossier/SV407/SV407-D3.md": "e252a72ad8147584e6b244b1fea78882f746b4ca4d44c133793055b23f5a94dd",
+  "dossier/SV407/SV407-E1.md": "18e2cac48e0dde06772bea11422f5262443dde207bf68287c52b9561325c1c3b",
+  "dossier/SV407/SV407-E2.md": "13608fb7aa86e2ac01186231a0195c24353b4c94edb5c50a31d101cb6d979907",
+  "dossier/SV407/SV407-E3.md": "c3254e888d42fc534099789f3971aa002cc3d3e37540d03c402b35be73e639ba",
+  "dossier/SV407/SV407-E4.md": "b12b0a01385a1144999195d6cbff170733f934565a834041b26d6a4f11ae5637",
+  "dossier/SV407/SV407-E5.md": "05dddb9195e4477f4a23b293b1834d07436fe0d2d86b5606146602199c91a970",
+  "dossier/SV408/SV408-D1.md": "f8db78da1efd6cf7c87e97a733ce8820ebb31bcc03da611ef88d54388b7c5db8",
+  "dossier/SV408/SV408-D2.md": "612c56299f10efd7d5c7a83d2a693392d9bcac65552c1a7bad4d834094fd8529",
+  "dossier/SV408/SV408-D3.md": "e95f1b529a326be71f2aef26c964c1e1516682f7bca0db2747739616ef6d72af",
+  "dossier/SV408/SV408-E1.md": "e83f7f1640e4f2a14b9ca049919bfc3a0f373963d6119bc4525e34d4c426f0b3",
+  "dossier/SV408/SV408-E2.md": "2c0080b1fbbf7c9932cfa295d94d0bedd8f70002af0b303dda4a04c7c9282058",
+  "dossier/SV408/SV408-E3.md": "02ab83193e9137ec738e91bb3fb31c1791733fef5fc5be133d0cffdb1ecdbd8f",
+  "dossier/SV408/SV408-E4.md": "0018dd88c812f533ba5f9a5e0dd3539708b9c67598d986e19063b062545bc787",
+  "dossier/SV408/SV408-E5.md": "1341110214e6bc45f8f646462ea69c90b55577eb99ebe622a334911de3810aa9",
+  "dossier/SV409/SV409-D1.md": "24c457957df3b8440322126857296d727e0d6f473cfe2fe1d0ef11f4870e0f47",
+  "dossier/SV409/SV409-D2.md": "60373ecc847ef37ba68bdc67cff1ae0d0c7f1fe247a8f4f31e937b585168b417",
+  "dossier/SV409/SV409-D3.md": "0b89183cf32acd34cb79d63aa379e362c2fe22d82f66745b38e4dace3ba7cb17",
+  "dossier/SV409/SV409-E1.md": "8627ee8ab41fec55bc103fac3bdbb724dd310cd83bd3e34a8d3779032046be0e",
+  "dossier/SV409/SV409-E2.md": "64f3945ae12fe33860f9826d0cb10cd44e6631bdde3ad82508c3bcda7cd0bcc3",
+  "dossier/SV409/SV409-E3.md": "95830c4ad3deba8cb3ffc879b585b7cf933d871fe13e528296d34bff9a2c02f4",
+  "dossier/SV409/SV409-E4.md": "5aadb367b3e3bd4d08baeb3362f18ddcdb24ea727e83601cb3ca29d06546d9cd",
+  "dossier/SV409/SV409-E5.md": "a5a471b4d4e8895ae34d1625f7deb8b94da7d89a54ceaa50192393f16060779f",
+  "dossier/SV410/SV410-D1.md": "a4becb878631f6a04b7317e2ffae821ee513c861e392a557698c60e6f11be831",
+  "dossier/SV410/SV410-D2.md": "704b02199590645a9af7c3309e373b72453532f85bf79fad07e619fd82b1cae6",
+  "dossier/SV410/SV410-D3.md": "80485e9e97207cfb8710af4fbfe02abe189bbafdf56b4e84d497bb40c4c10bf3",
+  "dossier/SV410/SV410-E1.md": "1ad901577a77e5a6141c4ecb7f9776a352c348b91c8a034a758a1b5f68074570",
+  "dossier/SV410/SV410-E2.md": "3162848a6995dbeafa9b60dcbaa0833c16f4b3501efc82c807e7467dabd70356",
+  "dossier/SV410/SV410-E3.md": "a2f06ec918412c46d9c40b14ae4232f94735c649f102f65af9129ccd120d143f",
+  "dossier/SV410/SV410-E4.md": "f6cfc084761a00927a579c581dacdb55db5faa0e8da35ca681e111856dfb6433",
+  "dossier/SV410/SV410-E5.md": "fa25e3c506452df98fa93927c9509f35746e6b0e28142a1f74f07ff6ea141025",
+  "dossier/SV411/SV411-D1.md": "4c9cd73224713d8dd412c0092424920f1b432f8bef2b65f8b9a4cb5138a81166",
+  "dossier/SV411/SV411-D2.md": "50e90d33ecbda53e2bc77d1752e38ff3379967756c88b560cada662fd8106706",
+  "dossier/SV411/SV411-D3.md": "11d5254fcb3c11e140ddb4cfc51859af844e6f9bd216857388c7f3296fb901a3",
+  "dossier/SV411/SV411-E1.md": "6d019d04da20e2bc1489d268ebd96a82e99d5e2860889197f5851776b3771e92",
+  "dossier/SV411/SV411-E2.md": "08eb1e56488f843c1e2453e3ab199f80c7c564e6ddd1c0af42d4b5168f417539",
+  "dossier/SV411/SV411-E3.md": "f5c9f3b55a15b63281fc761bf1ee3e035b8e751b3aa3da7b5cbef15752f7060d",
+  "dossier/SV411/SV411-E4.md": "2461a2f57cb0be7fa464dea42307a7fdb84489a39c9b1b9fa4d9382d63f7ed84",
+  "dossier/SV411/SV411-E5.md": "ac27fed366fa408a610641145d6a6035894455c09d50a0f7b8a959d86a0e50c4",
+  "dossier/SV412/SV412-D1.md": "fbc7a722865293ac53b9376edccce6dc51066c9bc24862b9ab0e71d1f5eecdd0",
+  "dossier/SV412/SV412-D2.md": "6cd672bea6075613bc7ba56c87b5019145859372b6ed1db08d677cb343b4f9f2",
+  "dossier/SV412/SV412-D3.md": "d1903bf196630c267cc018f15fbd3d16fbc410fab442cb057a235ef3768e088f",
+  "dossier/SV412/SV412-E1.md": "984d223adf26b22edb6e10ce4cec87704b5d3cd17b60ca4490376d8f86ae0720",
+  "dossier/SV412/SV412-E2.md": "f95c7943e3a076659346fe5c985b81b122780ab64676fbf5e5b170cb81e913d5",
+  "dossier/SV412/SV412-E3.md": "9ec2164485a1200960b10263aa0192d2713f081a6e4e6a96be23cb7b959ddeae",
+  "dossier/SV412/SV412-E4.md": "bc8d125acec02efeeebcce1547a88651d479b78e743a288cbeee837e617cc0c2",
+  "dossier/SV412/SV412-E5.md": "e1c085e6627c7c2899f4ab560559c363db3a91ec68aa7ae9179df2d1d300808d",
+  "entities.json": "837ef0e0cfc77cf2b798d360c60449581bdf424b891846158d3f967679a0b9ed",
+  "tasks.json": "8891b96fb1b897fc44ac1ab576a376b29edeed021b4b19a9415feeb4a322e784"
+ },
+ "files_read": [
+  "outputs/wm_eval_shapes_v4/spec/exam_spec.md",
+  "outputs/wm_eval_shapes_v4/spec/schema.json"
+ ],
+ "model_self_report": "You are powered by the model named opencode-go-chat/deepseek-v4.1-flash.",
+ "generated_by": {
+  "agent_type": "会话内子代理 general-purpose（主代理不读题面）",
+  "model_self_report_note": "模型标识由造卷代理在最终回复第一行与 manifest 逐字自报；用户 2026-12-06 裁定为 deepseek-v4.1-flash"
+ },
+ "checks": {
+  "format": {
+   "pass": true,
+   "shape_counts": {
+    "no_year": 2,
+    "no_financial_metric": 2,
+    "open_ended": 2,
+    "multi_entity": 2,
+    "vague_question": 2,
+    "normal_control": 2
+   },
+   "detail": [
+    {
+     "task": "SV401",
+     "shape": "no_year",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV402",
+     "shape": "no_year",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV403",
+     "shape": "no_financial_metric",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV404",
+     "shape": "no_financial_metric",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV405",
+     "shape": "open_ended",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV406",
+     "shape": "open_ended",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV407",
+     "shape": "multi_entity",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV408",
+     "shape": "multi_entity",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV409",
+     "shape": "vague_question",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV410",
+     "shape": "vague_question",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV411",
+     "shape": "normal_control",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV412",
+     "shape": "normal_control",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    }
+   ],
+   "problems": []
+  },
+  "entities_zero_overlap": {
+   "pass": true,
+   "draft_entities": 62,
+   "draft_dir": "outputs\\wm_eval_shapes_v4\\draft",
+   "existing_counts": {
+    "outputs/wm_eval/frozen": 45,
+    "outputs/wm_eval_long/frozen": 6,
+    "outputs/wm_eval_long/frozen_holdout": 6,
+    "outputs/wm_eval_shapes/frozen": 15,
+    "outputs/wm_eval_shapes_v2/frozen": 26,
+    "outputs/wm_eval_domains/frozen": 40,
+    "outputs/wm_eval_domains/holdout": 8,
+    "outputs/wm_eval_shapes_v3/frozen": 52
+   },
+   "per_volume": {
+    "outputs/wm_eval/frozen": {
+     "entities_json": 0,
+     "task_files": 1,
+     "from_tasks": 45,
+     "only_in_tasks": 45
+    },
+    "outputs/wm_eval_long/frozen": {
+     "entities_json": 0,
+     "task_files": 1,
+     "from_tasks": 6,
+     "only_in_tasks": 6
+    },
+    "outputs/wm_eval_long/frozen_holdout": {
+     "entities_json": 0,
+     "task_files": 1,
+     "from_tasks": 6,
+     "only_in_tasks": 6
+    },
+    "outputs/wm_eval_shapes/frozen": {
+     "entities_json": 0,
+     "task_files": 1,
+     "from_tasks": 15,
+     "only_in_tasks": 15
+    },
+    "outputs/wm_eval_shapes_v2/frozen": {
+     "entities_json": 26,
+     "task_files": 1,
+     "from_tasks": 24,
+     "only_in_tasks": 0
+    },
+    "outputs/wm_eval_domains/frozen": {
+     "entities_json": 40,
+     "task_files": 1,
+     "from_tasks": 32,
+     "only_in_tasks": 0
+    },
+    "outputs/wm_eval_domains/holdout": {
+     "entities_json": 0,
+     "task_files": 1,
+     "from_tasks": 8,
+     "only_in_tasks": 8
+    },
+    "outputs/wm_eval_shapes_v3/frozen": {
+     "entities_json": 50,
+     "task_files": 1,
+     "from_tasks": 48,
+     "only_in_tasks": 2
+    }
+   },
+   "targets_distractors_overlap": 0,
+   "problems": []
+  },
+  "probe_precheck": {
+   "pass": true,
+   "probes": 72,
+   "problems": [],
+   "detail": [
+    {
+     "task": "SV401",
+     "fact": "F1",
+     "probe": "澜石重工麒麟三号泵组的额定流量和设计扬程是多少？",
+     "top3": [
+      "SV401-E1",
+      "SV401-D1",
+      "SV401-E2"
+     ],
+     "need": "SV401-E1",
+     "ok": true
+    },
+    {
+     "task": "SV401",
+     "fact": "F2",
+     "probe": "北屿水务集团接收了多少台麒麟三号泵组，用在什么项目？",
+     "top3": [
+      "SV401-E2",
+      "SV401-E1",
+      "SV401-E5"
+     ],
+     "need": "SV401-E2",
+     "ok": true
+    },
+    {
+     "task": "SV401",
+     "fact": "F3",
+     "probe": "澜石重工首批泵组累计运行了多少小时，有没有出现密封失效？",
+     "top3": [
+      "SV401-E3",
+      "SV401-E1",
+      "SV401-E5"
+     ],
+     "need": "SV401-E3",
+     "ok": true
+    },
+    {
+     "task": "SV401",
+     "fact": "F4",
+     "probe": "麒麟三号泵组的实测效率和节电幅度是多少？",
+     "top3": [
+      "SV401-E1",
+      "SV401-E4",
+      "SV401-E2"
+     ],
+     "need": "SV401-E4",
+     "ok": true
+    },
+    {
+     "task": "SV401",
+     "fact": "F5",
+     "probe": "恒浦机电为澜石重工泵组配套什么部件，供货周期多久？",
+     "top3": [
+      "SV401-E5",
+      "SV401-E1",
+      "SV401-E4"
+     ],
+     "need": "SV401-E5",
+     "ok": true
+    },
+    {
+     "task": "SV401",
+     "fact": "F6",
+     "probe": "北屿水务集团泵组改造项目的合同金额和结算方式是什么？",
+     "top3": [
+      "SV401-E2",
+      "SV401-E4",
+      "SV401-E5"
+     ],
+     "need": "SV401-E2",
+     "ok": true
+    },
+    {
+     "task": "SV402",
+     "fact": "F1",
+     "probe": "岚渡物流华东冷链枢纽的冷库面积和静态库容是多少？",
+     "top3": [
+      "SV402-E1",
+      "SV402-E4",
+      "SV402-D1"
+     ],
+     "need": "SV402-E1",
+     "ok": true
+    },
+    {
+     "task": "SV402",
+     "fact": "F2",
+     "probe": "岚渡物流有多少台冷藏车，车厢温度控制在什么范围？",
+     "top3": [
+      "SV402-E2",
+      "SV402-D2",
+      "SV402-E1"
+     ],
+     "need": "SV402-E2",
+     "ok": true
+    },
+    {
+     "task": "SV402",
+     "fact": "F3",
+     "probe": "岚渡物流生鲜配送的准时率和货损率是多少？",
+     "top3": [
+      "SV402-E3",
+      "SV402-E1",
+      "SV402-E4"
+     ],
+     "need": "SV402-E3",
+     "ok": true
+    },
+    {
+     "task": "SV402",
+     "fact": "F4",
+     "probe": "澄鲜优选通过岚渡物流覆盖了多少个城市？",
+     "top3": [
+      "SV402-E4",
+      "SV402-E1",
+      "SV402-E5"
+     ],
+     "need": "SV402-E4",
+     "ok": true
+    },
+    {
+     "task": "SV402",
+     "fact": "F5",
+     "probe": "岚渡物流在产区布设了多少座预冷站，带来了什么效果？",
+     "top3": [
+      "SV402-E5",
+      "SV402-E1",
+      "SV402-E4"
+     ],
+     "need": "SV402-E5",
+     "ok": true
+    },
+    {
+     "task": "SV402",
+     "fact": "F6",
+     "probe": "岚渡物流医药冷链专线的温区是多少，是否通过第三方审计？",
+     "top3": [
+      "SV402-E4",
+      "SV402-E1",
+      "SV402-E5"
+     ],
+     "need": "SV402-E4",
+     "ok": true
+    },
+    {
+     "task": "SV403",
+     "fact": "F1",
+     "probe": "盈川新材滨海基地首条芳纶纺丝线的设计年产能是多少？",
+     "top3": [
+      "SV403-E1",
+      "SV403-E2",
+      "SV403-E4"
+     ],
+     "need": "SV403-E1",
+     "ok": true
+    },
+    {
+     "task": "SV403",
+     "fact": "F2",
+     "probe": "盈川新材芳纶试生产的产品良品率和断头率是多少？",
+     "top3": [
+      "SV403-E2",
+      "SV403-E5",
+      "SV403-E1"
+     ],
+     "need": "SV403-E2",
+     "ok": true
+    },
+    {
+     "task": "SV403",
+     "fact": "F3",
+     "probe": "盈川新材的芳纶材料有几家下游客户完成认证，用在哪里？",
+     "top3": [
+      "SV403-E3",
+      "SV403-E1",
+      "SV403-E2"
+     ],
+     "need": "SV403-E3",
+     "ok": true
+    },
+    {
+     "task": "SV403",
+     "fact": "F4",
+     "probe": "盈川新材芳纶工艺团队申请了多少项专利，溶剂回收率多少？",
+     "top3": [
+      "SV403-E4",
+      "SV403-E1",
+      "SV403-E2"
+     ],
+     "need": "SV403-E4",
+     "ok": true
+    },
+    {
+     "task": "SV403",
+     "fact": "F5",
+     "probe": "盈川新材的聚合单体供应商是谁，首批到货多少吨？",
+     "top3": [
+      "SV403-E5",
+      "SV403-E4",
+      "SV403-E2"
+     ],
+     "need": "SV403-E5",
+     "ok": true
+    },
+    {
+     "task": "SV403",
+     "fact": "F6",
+     "probe": "盈川新材滨海芳纶项目的内部代号是什么，分几期建设？",
+     "top3": [
+      "SV403-E1",
+      "SV403-E5",
+      "SV403-E4"
+     ],
+     "need": "SV403-E1",
+     "ok": true
+    },
+    {
+     "task": "SV404",
+     "fact": "F1",
+     "probe": "澍禾种业的澍玉九号玉米在春播试种中的出苗率是多少？",
+     "top3": [
+      "SV404-E1",
+      "SV404-E2",
+      "SV404-E3"
+     ],
+     "need": "SV404-E1",
+     "ok": true
+    },
+    {
+     "task": "SV404",
+     "fact": "F2",
+     "probe": "澍玉九号的平均亩产是多少，干旱年份表现如何？",
+     "top3": [
+      "SV404-E2",
+      "SV404-E1",
+      "SV404-E5"
+     ],
+     "need": "SV404-E2",
+     "ok": true
+    },
+    {
+     "task": "SV404",
+     "fact": "F3",
+     "probe": "澍玉九号的茎秆韧性和风灾后倒伏比例如何？",
+     "top3": [
+      "SV404-E3",
+      "SV404-E2",
+      "SV404-E5"
+     ],
+     "need": "SV404-E3",
+     "ok": true
+    },
+    {
+     "task": "SV404",
+     "fact": "F4",
+     "probe": "澍禾种业的试种范围覆盖几个县，设了多少个示范片？",
+     "top3": [
+      "SV404-E4",
+      "SV404-D3",
+      "SV404-E1"
+     ],
+     "need": "SV404-E4",
+     "ok": true
+    },
+    {
+     "task": "SV404",
+     "fact": "F5",
+     "probe": "澍禾种业有多少家经销商签订了推广协议？",
+     "top3": [
+      "SV404-E5",
+      "SV404-D1",
+      "SV404-E4"
+     ],
+     "need": "SV404-E5",
+     "ok": true
+    },
+    {
+     "task": "SV404",
+     "fact": "F6",
+     "probe": "塬坪合作社对澍玉九号的种植和复购情况如何？",
+     "top3": [
+      "SV404-E2",
+      "SV404-D2",
+      "SV404-E5"
+     ],
+     "need": "SV404-E2",
+     "ok": true
+    },
+    {
+     "task": "SV405",
+     "fact": "F1",
+     "probe": "瑜光微电子车规级封装线的月处理能力和良率是多少？",
+     "top3": [
+      "SV405-E1",
+      "SV405-E4",
+      "SV405-E2"
+     ],
+     "need": "SV405-E1",
+     "ok": true
+    },
+    {
+     "task": "SV405",
+     "fact": "F2",
+     "probe": "瑜光微电子导入了多少家功率器件客户，其中几家来自新能源整车供应链？",
+     "top3": [
+      "SV405-E2",
+      "SV405-E1",
+      "SV405-E4"
+     ],
+     "need": "SV405-E2",
+     "ok": true
+    },
+    {
+     "task": "SV405",
+     "fact": "F3",
+     "probe": "瑜光微电子关键塑封设备的国产化率和交付周期有什么变化？",
+     "top3": [
+      "SV405-E3",
+      "SV405-E1",
+      "SV405-E2"
+     ],
+     "need": "SV405-E3",
+     "ok": true
+    },
+    {
+     "task": "SV405",
+     "fact": "F4",
+     "probe": "瑜光微电子的研发投入比例和重点工艺方向是什么？",
+     "top3": [
+      "SV405-E4",
+      "SV405-E1",
+      "SV405-E2"
+     ],
+     "need": "SV405-E4",
+     "ok": true
+    },
+    {
+     "task": "SV405",
+     "fact": "F5",
+     "probe": "瑜光微电子如何应对铜框架价格波动带来的成本压力？",
+     "top3": [
+      "SV405-E5",
+      "SV405-E1",
+      "SV405-E3"
+     ],
+     "need": "SV405-E5",
+     "ok": true
+    },
+    {
+     "task": "SV405",
+     "fact": "F6",
+     "probe": "瑜光微电子二期厂房面积多大，预留了什么产线空间？",
+     "top3": [
+      "SV405-E3",
+      "SV405-E1",
+      "SV405-E2"
+     ],
+     "need": "SV405-E3",
+     "ok": true
+    },
+    {
+     "task": "SV406",
+     "fact": "F1",
+     "probe": "珈蓝食品植物基脆片的主要原料和供应商是什么？",
+     "top3": [
+      "SV406-E1",
+      "SV406-E4",
+      "SV406-E2"
+     ],
+     "need": "SV406-E1",
+     "ok": true
+    },
+    {
+     "task": "SV406",
+     "fact": "F2",
+     "probe": "珈蓝食品核心单品的季度复购率是多少？",
+     "top3": [
+      "SV406-E2",
+      "SV406-D1",
+      "SV406-E1"
+     ],
+     "need": "SV406-E2",
+     "ok": true
+    },
+    {
+     "task": "SV406",
+     "fact": "F3",
+     "probe": "珈蓝食品进入了多少家便利店门店，区域分布如何？",
+     "top3": [
+      "SV406-E3",
+      "SV406-D2",
+      "SV406-E5"
+     ],
+     "need": "SV406-E3",
+     "ok": true
+    },
+    {
+     "task": "SV406",
+     "fact": "F4",
+     "probe": "珈蓝食品植物基零食品类的毛利率和费用情况如何？",
+     "top3": [
+      "SV406-E4",
+      "SV406-E1",
+      "SV406-E2"
+     ],
+     "need": "SV406-E4",
+     "ok": true
+    },
+    {
+     "task": "SV406",
+     "fact": "F5",
+     "probe": "珈蓝食品和多少家连锁餐饮合作开发了联名小食？",
+     "top3": [
+      "SV406-E5",
+      "SV406-E1",
+      "SV406-E3"
+     ],
+     "need": "SV406-E5",
+     "ok": true
+    },
+    {
+     "task": "SV406",
+     "fact": "F6",
+     "probe": "珈蓝食品过去一年推出多少款新品，几款保留在常规货架？",
+     "top3": [
+      "SV406-E2",
+      "SV406-E1",
+      "SV406-E5"
+     ],
+     "need": "SV406-E2",
+     "ok": true
+    },
+    {
+     "task": "SV407",
+     "fact": "F1",
+     "probe": "砚山精机五轴机型的主轴最高转速和定位精度是多少？",
+     "top3": [
+      "SV407-E1",
+      "SV407-E3",
+      "SV407-D2"
+     ],
+     "need": "SV407-E1",
+     "ok": true
+    },
+    {
+     "task": "SV407",
+     "fact": "F2",
+     "probe": "珩宇智造五轴加工中心的结构形式和定位精度如何？",
+     "top3": [
+      "SV407-E2",
+      "SV407-E1",
+      "SV407-D2"
+     ],
+     "need": "SV407-E2",
+     "ok": true
+    },
+    {
+     "task": "SV407",
+     "fact": "F3",
+     "probe": "砚山精机标准机型的交付周期和主要客户行业是什么？",
+     "top3": [
+      "SV407-E3",
+      "SV407-D3",
+      "SV407-E1"
+     ],
+     "need": "SV407-E3",
+     "ok": true
+    },
+    {
+     "task": "SV407",
+     "fact": "F4",
+     "probe": "珩宇智造的交付周期和主要客户行业是什么？",
+     "top3": [
+      "SV407-E4",
+      "SV407-D3",
+      "SV407-E2"
+     ],
+     "need": "SV407-E4",
+     "ok": true
+    },
+    {
+     "task": "SV407",
+     "fact": "F5",
+     "probe": "砚山精机的数控系统是否自研，支持什么功能？",
+     "top3": [
+      "SV407-E5",
+      "SV407-E1",
+      "SV407-E3"
+     ],
+     "need": "SV407-E5",
+     "ok": true
+    },
+    {
+     "task": "SV407",
+     "fact": "F6",
+     "probe": "珩宇智造同规格机型的报价与进口设备相比如何？",
+     "top3": [
+      "SV407-E5",
+      "SV407-E4",
+      "SV407-E2"
+     ],
+     "need": "SV407-E5",
+     "ok": true
+    },
+    {
+     "task": "SV408",
+     "fact": "F1",
+     "probe": "樾林家居整装定制门店有多少家，直营店占比多少？",
+     "top3": [
+      "SV408-E1",
+      "SV408-E5",
+      "SV408-E3"
+     ],
+     "need": "SV408-E1",
+     "ok": true
+    },
+    {
+     "task": "SV408",
+     "fact": "F2",
+     "probe": "楠屿家居的门店数量和扩张模式是什么？",
+     "top3": [
+      "SV408-E2",
+      "SV408-E4",
+      "SV408-E5"
+     ],
+     "need": "SV408-E2",
+     "ok": true
+    },
+    {
+     "task": "SV408",
+     "fact": "F3",
+     "probe": "樾林家居的平均交付周期和安装方式是什么？",
+     "top3": [
+      "SV408-E3",
+      "SV408-D2",
+      "SV408-E1"
+     ],
+     "need": "SV408-E3",
+     "ok": true
+    },
+    {
+     "task": "SV408",
+     "fact": "F4",
+     "probe": "楠屿家居的平均交付周期和安装方式是什么？",
+     "top3": [
+      "SV408-E4",
+      "SV408-D2",
+      "SV408-E3"
+     ],
+     "need": "SV408-E4",
+     "ok": true
+    },
+    {
+     "task": "SV408",
+     "fact": "F5",
+     "probe": "樾林家居的主要板材供应商是谁，板材达到什么环保等级？",
+     "top3": [
+      "SV408-E5",
+      "SV408-E1",
+      "SV408-E3"
+     ],
+     "need": "SV408-E5",
+     "ok": true
+    },
+    {
+     "task": "SV408",
+     "fact": "F6",
+     "probe": "楠屿家居的设计师团队规模和主推方案是什么？",
+     "top3": [
+      "SV408-E5",
+      "SV408-E2",
+      "SV408-D3"
+     ],
+     "need": "SV408-E5",
+     "ok": true
+    },
+    {
+     "task": "SV409",
+     "fact": "F1",
+     "probe": "漾溪水务在城区更换了多少只智能水表，抄表方式有什么变化？",
+     "top3": [
+      "SV409-E1",
+      "SV409-D1",
+      "SV409-E2"
+     ],
+     "need": "SV409-E1",
+     "ok": true
+    },
+    {
+     "task": "SV409",
+     "fact": "F2",
+     "probe": "漾溪水务管网漏损率降到多少，靠什么改造实现？",
+     "top3": [
+      "SV409-E2",
+      "SV409-D2",
+      "SV409-E1"
+     ],
+     "need": "SV409-E2",
+     "ok": true
+    },
+    {
+     "task": "SV409",
+     "fact": "F3",
+     "probe": "漾溪水务老旧泵站改造涉及几座站点，施工如何安排？",
+     "top3": [
+      "SV409-E3",
+      "SV409-D2",
+      "SV409-E1"
+     ],
+     "need": "SV409-E3",
+     "ok": true
+    },
+    {
+     "task": "SV409",
+     "fact": "F4",
+     "probe": "漾溪水务报修工单的平均到场时间和回访满意度如何？",
+     "top3": [
+      "SV409-E4",
+      "SV409-D3",
+      "SV409-E1"
+     ],
+     "need": "SV409-E4",
+     "ok": true
+    },
+    {
+     "task": "SV409",
+     "fact": "F5",
+     "probe": "漾溪水务出厂水水质综合合格率是多少？",
+     "top3": [
+      "SV409-E5",
+      "SV409-E1",
+      "SV409-E2"
+     ],
+     "need": "SV409-E5",
+     "ok": true
+    },
+    {
+     "task": "SV409",
+     "fact": "F6",
+     "probe": "漾溪水务的智能水表系统由哪家公司提供，数据如何接入？",
+     "top3": [
+      "SV409-E1",
+      "SV409-D1",
+      "SV409-E5"
+     ],
+     "need": "SV409-E1",
+     "ok": true
+    },
+    {
+     "task": "SV410",
+     "fact": "F1",
+     "probe": "翎岳航空部件的起落架舱门组件采用什么材料和成形工艺？",
+     "top3": [
+      "SV410-E1",
+      "SV410-E2",
+      "SV410-D1"
+     ],
+     "need": "SV410-E1",
+     "ok": true
+    },
+    {
+     "task": "SV410",
+     "fact": "F2",
+     "probe": "翎岳航空部件首批舱门组件交付多少套，进入什么阶段？",
+     "top3": [
+      "SV410-E2",
+      "SV410-E1",
+      "SV410-E3"
+     ],
+     "need": "SV410-E2",
+     "ok": true
+    },
+    {
+     "task": "SV410",
+     "fact": "F3",
+     "probe": "翎岳航空部件为几家主机厂配套，涉及什么机型？",
+     "top3": [
+      "SV410-E3",
+      "SV410-D3",
+      "SV410-E1"
+     ],
+     "need": "SV410-E3",
+     "ok": true
+    },
+    {
+     "task": "SV410",
+     "fact": "F4",
+     "probe": "翎岳航空部件的无损检测一次合格率是多少？",
+     "top3": [
+      "SV410-E4",
+      "SV410-E2",
+      "SV410-E1"
+     ],
+     "need": "SV410-E4",
+     "ok": true
+    },
+    {
+     "task": "SV410",
+     "fact": "F5",
+     "probe": "翎岳航空部件二期厂房建筑面积多大，计划布置什么产线？",
+     "top3": [
+      "SV410-E5",
+      "SV410-E3",
+      "SV410-E1"
+     ],
+     "need": "SV410-E5",
+     "ok": true
+    },
+    {
+     "task": "SV410",
+     "fact": "F6",
+     "probe": "翎岳航空部件的检测线用了哪家公司的什么设备？",
+     "top3": [
+      "SV410-E2",
+      "SV410-E4",
+      "SV410-E5"
+     ],
+     "need": "SV410-E4",
+     "ok": true
+    },
+    {
+     "task": "SV411",
+     "fact": "F1",
+     "probe": "沐川生物的MQ-5佐剂使中和抗体滴度提升多少倍？",
+     "top3": [
+      "SV411-E1",
+      "SV411-E3",
+      "SV411-E2"
+     ],
+     "need": "SV411-E1",
+     "ok": true
+    },
+    {
+     "task": "SV411",
+     "fact": "F2",
+     "probe": "MQ-5佐剂的单剂用量和两针间隔是多少？",
+     "top3": [
+      "SV411-E2",
+      "SV411-E1",
+      "SV411-E3"
+     ],
+     "need": "SV411-E2",
+     "ok": true
+    },
+    {
+     "task": "SV411",
+     "fact": "F3",
+     "probe": "MQ-5佐剂制剂在什么条件下可稳定多久？",
+     "top3": [
+      "SV411-E3",
+      "SV411-D3",
+      "SV411-E1"
+     ],
+     "need": "SV411-E3",
+     "ok": true
+    },
+    {
+     "task": "SV411",
+     "fact": "F4",
+     "probe": "MQ-5佐剂的关键杂质含量和批间一致性如何？",
+     "top3": [
+      "SV411-E4",
+      "SV411-E1",
+      "SV411-E2"
+     ],
+     "need": "SV411-E4",
+     "ok": true
+    },
+    {
+     "task": "SV411",
+     "fact": "F5",
+     "probe": "沐川生物与几家科研机构开展了联合评价？",
+     "top3": [
+      "SV411-E5",
+      "SV411-E1",
+      "SV411-E3"
+     ],
+     "need": "SV411-E5",
+     "ok": true
+    },
+    {
+     "task": "SV411",
+     "fact": "F6",
+     "probe": "沐川生物的佐剂技术平台内部代号是什么，首个候选是什么？",
+     "top3": [
+      "SV411-E1",
+      "SV411-E5",
+      "SV411-E3"
+     ],
+     "need": "SV411-E1",
+     "ok": true
+    },
+    {
+     "task": "SV412",
+     "fact": "F1",
+     "probe": "沧粟能源磴口液流电池储能电站的规划装机是多少？",
+     "top3": [
+      "SV412-E1",
+      "SV412-E5",
+      "SV412-E3"
+     ],
+     "need": "SV412-E1",
+     "ok": true
+    },
+    {
+     "task": "SV412",
+     "fact": "F2",
+     "probe": "磴口储能电站首期并网规模和后续单元安排是什么？",
+     "top3": [
+      "SV412-E2",
+      "SV412-D2",
+      "SV412-E1"
+     ],
+     "need": "SV412-E2",
+     "ok": true
+    },
+    {
+     "task": "SV412",
+     "fact": "F3",
+     "probe": "磴口储能电站采用什么技术路线，电解液由谁供应？",
+     "top3": [
+      "SV412-E3",
+      "SV412-E5",
+      "SV412-E1"
+     ],
+     "need": "SV412-E3",
+     "ok": true
+    },
+    {
+     "task": "SV412",
+     "fact": "F4",
+     "probe": "磴口储能电站的直流侧循环效率和容量保持情况如何？",
+     "top3": [
+      "SV412-E4",
+      "SV412-E5",
+      "SV412-E1"
+     ],
+     "need": "SV412-E4",
+     "ok": true
+    },
+    {
+     "task": "SV412",
+     "fact": "F5",
+     "probe": "磴口储能电站满功率放电时长和主要运行任务是什么？",
+     "top3": [
+      "SV412-E5",
+      "SV412-E2",
+      "SV412-E1"
+     ],
+     "need": "SV412-E5",
+     "ok": true
+    },
+    {
+     "task": "SV412",
+     "fact": "F6",
+     "probe": "磴口储能电站通过什么电压等级接入哪类变电站？",
+     "top3": [
+      "SV412-E2",
+      "SV412-E1",
+      "SV412-E5"
+     ],
+     "need": "SV412-E2",
+     "ok": true
+    }
+   ]
+  },
+  "review": {
+   "pass": true,
+   "items": [
+    {
+     "task_id": "SV401",
+     "pass": true,
+     "reasons": "事实别名在 E 资料中逐字出现，无年份题面符合形状且仅凭资料可答交付与运行情况；D1–D3 各含一条干扰事实且无目标答案。"
+    },
+    {
+     "task_id": "SV402",
+     "pass": true,
+     "reasons": "事实别名逐字、无年份题面符合形状、资料可答冷链覆盖与客户评价；三条干扰事实均在 D 资料中且不含目标答案。"
+    },
+    {
+     "task_id": "SV403",
+     "pass": true,
+     "reasons": "无指标题面符合形状，事实逐字且资料可答客户认证与内部工艺；三条干扰事实均在 D 资料中且不含目标答案。"
+    },
+    {
+     "task_id": "SV404",
+     "pass": true,
+     "reasons": "无指标问法符合形状，事实逐字、资料可答试种表现与农户经销商反馈；D1–D3 干扰事实齐全且不含目标答案。"
+    },
+    {
+     "task_id": "SV405",
+     "pass": true,
+     "reasons": "开放式问法需综合多篇 E 资料，事实逐字且资料足以谈格局、机会与风险；三条干扰事实均在 D 资料中且无目标答案。"
+    },
+    {
+     "task_id": "SV406",
+     "pass": true,
+     "reasons": "开放式问法覆盖需求、渠道与竞争，事实逐字、资料可答；三条干扰事实均在 D 资料中且不含目标答案。"
+    },
+    {
+     "task_id": "SV407",
+     "pass": true,
+     "reasons": "多实体对比题面点名两家公司并问差异，事实逐字、资料可答路线与适用场景；D1–D3 干扰事实齐全且无目标答案。"
+    },
+    {
+     "task_id": "SV408",
+     "pass": true,
+     "reasons": "多实体对比符合形状，事实逐字且资料可答门店、交付与供应链差异；三条干扰事实均在 D 资料中且不含目标答案。"
+    },
+    {
+     "task_id": "SV409",
+     "pass": true,
+     "reasons": "模糊问法未点明事项，资料可定位多项动作并判断可靠性；事实逐字、D1–D3 干扰事实齐全且无目标答案。"
+    },
+    {
+     "task_id": "SV410",
+     "pass": true,
+     "reasons": "模糊问法未点明事项，资料可定位并作答；事实逐字且干扰不含目标答案，仅 E5 有一处英文单词 new 笔误，不影响四项检查。"
+    },
+    {
+     "task_id": "SV411",
+     "pass": true,
+     "reasons": "正常对照问法点明主体与事项，事实逐字、资料可答免疫应答数据；三条干扰事实均在 D 资料中且不含目标答案。"
+    },
+    {
+     "task_id": "SV412",
+     "pass": true,
+     "reasons": "正常对照问法直白明确，事实逐字、资料可答规模与并网进展；D1–D3 干扰事实齐全且不含目标答案。"
+    }
+   ],
+   "summary": "12 题四项检查全部通过，结构、计数、canary 与实体清单亦符合要求；仅 SV410-E5 有一处英文单词 new 的笔误，建议修订，不影响本次判定。"
+  }
+ }
+}
