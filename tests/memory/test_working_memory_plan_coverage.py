@@ -10,6 +10,9 @@ import asyncio
 import json
 import logging
 
+import pytest
+
+import gpt_researcher.context.research_context as research_context_mod
 from gpt_researcher.config.variables.default import DEFAULT_CONFIG
 from gpt_researcher.context.model import FacetStatus, SubQueryStatus
 from gpt_researcher.context.research_context import ResearchContext
@@ -217,7 +220,13 @@ def test_plan_coverage_counts_supplemented() -> None:
     assert ctx.plan_coverage == 1.0
 
 
-def test_derive_facet_evidence_and_declaration() -> None:
+@pytest.fixture
+def list_facets(monkeypatch):
+    """逐条列出形态：断言逐行内容的测试用它；产品默认是只印数量。"""
+    monkeypatch.setattr(research_context_mod, "_DECLARATION_LIST_FACETS", True)
+
+
+def test_derive_facet_evidence_and_declaration(list_facets) -> None:
     ctx = ResearchContext(core_query="q")
     ctx.set_facets(
         [
@@ -251,7 +260,7 @@ def test_derive_facet_evidence_and_declaration() -> None:
     assert "已覆盖有证据" not in declaration
 
 
-def test_declaration_fallback_source() -> None:
+def test_declaration_fallback_source(list_facets) -> None:
     ctx = ResearchContext(core_query="q")
     ctx.set_facets([FacetStatus(facet_id=1, text="某方面", reason="cap")])
     ctx.record_plan_coverage_meta(
@@ -262,6 +271,50 @@ def test_declaration_fallback_source() -> None:
     declaration = ctx.coverage_declaration()
     assert "覆盖检查未完成" in declaration
     assert "超出补充上限" in declaration
+
+
+def test_declaration_default_count_only_keeps_fixed_lines() -> None:
+    """产品默认形态（plan/70 v4）：四类方面行合并成一行数量；不带方面文字的固定行照印。"""
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets(
+        [
+            FacetStatus(facet_id=1, text="没补上", reason="cap"),
+            FacetStatus(facet_id=2, text="补了但没搜到", status="supplemented",
+                        supplement_queries=["补了但没搜到"]),
+            FacetStatus(facet_id=3, text="覆盖了", covered_by=[1], status="covered"),
+        ]
+    )
+    ctx._state.sub_queries = [
+        SubQueryStatus(query_id=1, text="计划一", status="done", evidence_refs=[7]),
+        SubQueryStatus(query_id=2, text="补了但没搜到", status="done",
+                       evidence_refs=[], attempts=2, zero_reason="no_evidence"),
+    ]
+    ctx.record_plan_coverage_meta(
+        source="llm", measured=True, seconds=1.0, error="",
+        backfill_reasons=["backfilled"], dropped_facets=2, supplement_count=1,
+    )
+    ctx.derive_facet_evidence()
+    declaration = ctx.coverage_declaration()
+    assert declaration == (
+        "## 未覆盖/未完成方面\n\n"
+        "- 有 2 个方面未能覆盖或未能确认是否已回答（为避免列出您没有问到的内容，此处不逐条列出）\n"
+        "- 另有 2 个方面未展开"
+    )
+
+
+def test_declaration_default_count_only_with_plan_fallback() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets([FacetStatus(facet_id=1, text="某方面", reason="cap")])
+    ctx.record_plan_coverage_meta(
+        source="fallback", measured=False, seconds=60.0, error="TimeoutError",
+        backfill_reasons=["check_failed"], dropped_facets=0, supplement_count=0,
+    )
+    declaration = ctx.coverage_declaration()
+    assert declaration == (
+        "## 未覆盖/未完成方面\n\n"
+        "- 覆盖检查未完成（超时或解析失败），以下方面未经逐项核对\n"
+        "- 有 1 个方面未能覆盖或未能确认是否已回答（为避免列出您没有问到的内容，此处不逐条列出）"
+    )
 
 
 # ---------------------------------------------------------------- P1.5 词表安全

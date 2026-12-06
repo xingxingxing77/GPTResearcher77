@@ -141,6 +141,9 @@ class FacetStatus:
     # unknown / answered / missing；整次核对没做或没完成时全部保持 unknown。
     answer_status: str = "unknown"
     answer_quote: str = ""  # 判"已答"的方面存模型摘的报告原句
+    # plan/70 修法一：声明门结果（True/False；未判定为 None）与实际印出的方面文字。
+    declaration_in_query: bool | None = None
+    declaration_text: str = ""
 
 
 @dataclass
@@ -177,6 +180,10 @@ class TaskState:
     answer_coverage_measured: bool = False
     answer_coverage_seconds: float = 0.0
     answer_coverage_error: str = ""
+    # plan/70：声明门账本（四态：llm / fallback / skipped / off）
+    declaration_gate_source: str = "off"
+    declaration_gate_seconds: float = 0.0
+    declaration_gate_error: str = ""
 
 
 @dataclass

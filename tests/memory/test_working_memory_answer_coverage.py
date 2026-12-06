@@ -11,6 +11,9 @@ from __future__ import annotations
 import asyncio
 import json
 
+import pytest
+
+import gpt_researcher.context.research_context as research_context_mod
 from gpt_researcher.config.variables.default import DEFAULT_CONFIG
 from gpt_researcher.context.model import FacetStatus
 from gpt_researcher.context.research_context import ResearchContext
@@ -19,6 +22,13 @@ from gpt_researcher.stages.writer import ReportGenerator
 
 HEADING = "## 未覆盖/未完成方面"
 SUMMARY_LINE = "- 答案覆盖检查未完成（超时或解析失败），报告是否回答了其余方面未经逐项核对"
+COUNT_LINE = "- 有 {n} 个方面未能覆盖或未能确认是否已回答（为避免列出您没有问到的内容，此处不逐条列出）"
+
+
+@pytest.fixture
+def list_facets(monkeypatch):
+    """逐条列出形态（plan/70 机制全开前的打印形态）：断言逐行内容的测试用它。"""
+    monkeypatch.setattr(research_context_mod, "_DECLARATION_LIST_FACETS", True)
 
 # 每组：查询、3 个方面、报告正文（答了前两个方面）、正文中能当摘句的 3 句话
 SHAPES = {
@@ -209,7 +219,7 @@ def test_all_answered_has_no_declaration(monkeypatch) -> None:
         assert researcher.research_context.answer_coverage == 1.0, name
 
 
-def test_partial_missing_lists_only_missing_in_order(monkeypatch) -> None:
+def test_partial_missing_lists_only_missing_in_order(monkeypatch, list_facets) -> None:
     for name, shape in SHAPES.items():
         reply = _reply([_answered(0, shape["quotes"][0]), _answered(1, shape["quotes"][1]), _missing(2)])
         researcher, report, _ = _run_shape(monkeypatch, shape, reply)
@@ -220,7 +230,7 @@ def test_partial_missing_lists_only_missing_in_order(monkeypatch) -> None:
         assert abs(researcher.research_context.answer_coverage - 2 / 3) < 1e-9, name
 
 
-def test_missing_reported_in_facet_order(monkeypatch) -> None:
+def test_missing_reported_in_facet_order(monkeypatch, list_facets) -> None:
     shape = SHAPES["多实体对比"]
     reply = _reply([_missing(0), _answered(1, shape["quotes"][1]), _missing(2)])
     researcher, report, _ = _run_shape(monkeypatch, shape, reply)
@@ -230,6 +240,23 @@ def test_missing_reported_in_facet_order(monkeypatch) -> None:
     ]
     _assert_body_untouched(report, shape["body"])
     _assert_no_missing_left_undeclared(researcher)
+
+
+def test_default_count_only_prints_number_and_ledger(monkeypatch) -> None:
+    """产品默认形态（plan/70 v4）：只印一行数量，不出现任何方面文字，账本记未判定/没印。"""
+    shape = SHAPES["多实体对比"]
+    reply = _reply([_answered(0, shape["quotes"][0]), _missing(1), _missing(2)])
+    researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+    _assert_body_untouched(report, shape["body"])
+    lines = _declaration_lines(report)
+    assert lines == [COUNT_LINE.format(n=2)]
+    assert all(text not in report for text in shape["facets"]), "只印数量下不得出现方面文字"
+    state = researcher.research_context.state
+    assert (state.declaration_gate_source, state.declaration_gate_seconds,
+            state.declaration_gate_error) == ("off", 0.0, "")
+    for facet in state.facets:
+        assert facet.declaration_in_query is None
+        assert facet.declaration_text == ""
 
 
 def test_timeout_only_summary_line_and_180s_constant(monkeypatch) -> None:
@@ -266,7 +293,7 @@ def test_parse_failure_and_count_mismatch_only_summary(monkeypatch) -> None:
             assert researcher.research_context.answer_coverage is None, (name, error)
 
 
-def test_quote_mismatch_only_that_facet_unknown(monkeypatch) -> None:
+def test_quote_mismatch_only_that_facet_unknown(monkeypatch, list_facets) -> None:
     """原句对不上：只把该方面记 unknown 并写"未能确认"，其余方面照常，不作废整次核对。"""
     for name, shape in SHAPES.items():
         reply = _reply([_answered(0, shape["quotes"][0]), _answered(1, "这句不在报告里"), _missing(2)])
@@ -285,7 +312,7 @@ def test_quote_mismatch_only_that_facet_unknown(monkeypatch) -> None:
         _assert_no_missing_left_undeclared(researcher)
 
 
-def test_empty_quote_on_answered_is_unknown(monkeypatch) -> None:
+def test_empty_quote_on_answered_is_unknown(monkeypatch, list_facets) -> None:
     for name, shape in SHAPES.items():
         reply = _reply([_answered(0, ""), _answered(1, shape["quotes"][1]), _missing(2)])
         researcher, report, _ = _run_shape(monkeypatch, shape, reply)
@@ -377,7 +404,7 @@ def test_off_when_switch_disabled_or_no_facets(monkeypatch) -> None:
 # ---------------------------------------------------------------- 与计划层声明的关系
 
 
-def test_plan_level_listed_facet_not_duplicated(monkeypatch) -> None:
+def test_plan_level_listed_facet_not_duplicated(monkeypatch, list_facets) -> None:
     """计划层已经列出的方面（计划没覆盖/没检索到证据），答案层不再重复列一行。"""
     shape = SHAPES["多实体对比"]
     researcher = _make_researcher(shape)
@@ -394,7 +421,7 @@ def test_plan_level_listed_facet_not_duplicated(monkeypatch) -> None:
     _assert_body_untouched(report, shape["body"])
 
 
-def test_plan_level_line_comes_before_answer_lines(monkeypatch) -> None:
+def test_plan_level_line_comes_before_answer_lines(monkeypatch, list_facets) -> None:
     shape = SHAPES["无年份"]
     researcher = _make_researcher(shape)
     facets = researcher.research_context.state.facets
@@ -417,7 +444,7 @@ def test_unknown_facet_not_declared_when_check_incomplete(monkeypatch) -> None:
     assert not any("未能确认" in ln for ln in lines)
 
 
-def test_existing_lines_keep_their_place(monkeypatch) -> None:
+def test_existing_lines_keep_their_place(monkeypatch, list_facets) -> None:
     """既有三类行（计划覆盖检查未完成、方面未展开、计划层方面行）位置不变，答案层接在后面。"""
     shape = SHAPES["无指标"]
     researcher = _make_researcher(shape)

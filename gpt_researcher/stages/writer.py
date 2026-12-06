@@ -21,6 +21,7 @@ from ..actions import (
     write_report_introduction,
 )
 from ..context.research_context import DECLARATION_HEADING
+from ..context import research_context as research_context_mod
 from ..utils.llm import construct_subtopics, create_chat_completion
 
 logger = logging.getLogger("research")
@@ -52,6 +53,24 @@ facet_index 从 0 开始，与方面清单顺序一致；条数必须等于方�
 # 其中 3 次超过 100 秒；180 秒在实测最大值上留约 50% 余量（用户 2026-12-05 裁定）。
 # 超时只让这次核对记 fallback，不拒绝交付报告。回滚：调小本常量。
 _ANSWER_COVERAGE_TIMEOUT_S = 180
+
+# plan/70 修法一：声明门提示词（plan/70 附录 B v2 原文；校准第 2 轮 a–d 通过后定稿）。
+# 无示例、无实体/年份/指标/题型词；改写需新预注册。
+_DECLARATION_GATE_PROMPT = """你是研究报告的声明把关员。给你用户的原始问题，和若干条准备写进报告末尾"未覆盖/未完成方面"的条目。逐条判断：这条问的事，是不是用户原始问题所问的。
+
+判定规则：
+1. 一条算"用户问到的"，当且仅当它问的事能由原始问题的字面意思直接展开得到。对"怎么样、如何、有哪些"这类泛问法做通常意义的展开（现状、原因、成效、问题、后续安排等），算用户问到的。
+2. 条目里出现了原始问题没有提到的具体事物——具体的项目、产品、业务、事件、地点、机构、数字或专有名称，也就是只看原始问题、不看任何资料就想不出来的东西——算"超出"。条目里表示问题维度或展开方向的常用词（现状、规模、进展、原因、影响、问题、反馈、风险、后续安排等）不算具体事物；条目问得细不细、展开到第几层，都不影响判断。
+3. 只依据原始问题和这一条的文字判断，不要用自己的知识补充，也不要评价这一条问得好不好。
+4. 每一条都要给出结论，一个都不能漏。
+
+只输出 JSON，不要解释：
+{"items": [{"item_index": 0, "asked_by_user": true}, {"item_index": 1, "asked_by_user": false}]}
+item_index 从 0 开始，与条目清单顺序一致；条数必须等于条目数。"""
+
+# plan/70：声明门等待上限。校准重放实测最大 300 秒（含 2 次超时截断），
+# 用户 2026-12-06 定为 300 秒。超时只让这次门记 fallback（声明只印数量），不拒绝交付报告。
+_DECLARATION_GATE_TIMEOUT_S = 300
 
 # 原句校验前统一写法的开关。回滚＝改成 False，退回原文子串比对。
 _ANSWER_QUOTE_NORMALIZE = True
@@ -131,6 +150,101 @@ def _parse_answer_coverage(raw: str, count: int) -> tuple[list[tuple[bool, str]]
             return None, "parse_failed"
         by_index[index] = (answered, str(item.get("quote") or ""))
     return [by_index[i] for i in range(count)], ""
+
+
+def _strip_declaration_brackets(text: str) -> str | None:
+    """plan/70 修法一第 1 步：去掉方面原文里的中英文括号及其内容。
+
+    括号（中英文都算）连同里面的内容去掉，括号前后的空白收成一个空格；
+    括号不闭合（含多余的右括号）返回 None；剪完为空返回空串。
+    纯标点操作，不含任何题面词；与判分器 p134_a_compute_plan67.strip_bracketed
+    行为一致（测试钉住）。
+    """
+    out: list[str] = []
+    depth = 0
+    for ch in text or "":
+        if ch in "（(":
+            depth += 1
+        elif ch in "）)":
+            if depth == 0:
+                return None
+            depth -= 1
+        elif depth == 0:
+            out.append(ch)
+    if depth != 0:
+        return None
+    return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+def _build_declaration_gate_prompt(query: str, items: list[str]) -> str:
+    """plan/70 附录 B 的输入拼法：原始问题 ＋ 编号从 0 开始的条目清单。"""
+    return (
+        _DECLARATION_GATE_PROMPT
+        + "\n\n"
+        + f"原始问题：{query}\n条目清单（编号从 0 开始）：\n"
+        + "\n".join(f"{i}. {text}" for i, text in enumerate(items))
+    )
+
+
+def _parse_declaration_gate(raw: str, count: int) -> tuple[list[bool] | None, str]:
+    """解析声明门输出，返回 (按条目顺序的"用户问到的"列表, 失败原因)。
+
+    列表为 None 表示整次作废：格式解析失败 / 条数对不上 / 编号对不上。
+    """
+    try:
+        parsed = json_repair.loads(raw or "")
+    except Exception:
+        return None, "parse_failed"
+    if not isinstance(parsed, dict):
+        return None, "parse_failed"
+    items = parsed.get("items")
+    if not isinstance(items, list):
+        return None, "parse_failed"
+    if len(items) != count:
+        return None, "count_mismatch"
+    by_index: dict[int, bool] = {}
+    for item in items:
+        if not isinstance(item, dict):
+            return None, "parse_failed"
+        index = item.get("item_index")
+        asked = item.get("asked_by_user")
+        if type(index) is not int or not 0 <= index < count or index in by_index:
+            return None, "index_mismatch"
+        if not isinstance(asked, bool):
+            return None, "parse_failed"
+        by_index[index] = asked
+    return [by_index[i] for i in range(count)], ""
+
+
+async def confirm_declaration_items(query: str, items_text_list: list[str], llm_call) -> tuple[list[bool] | None, dict]:
+    """plan/70 修法一第 2 步：逐条确认条目是不是用户原始问题问到的事。
+
+    模块级函数：产品写报告流程与重放脚本都调它，保证是同一份逻辑。
+    llm_call 是 async (prompt: str) -> str。等待上限 _DECLARATION_GATE_TIMEOUT_S；
+    超时、出错、空文本、解析失败、条数或编号对不上 → 返回 (None, meta) 整次作废。
+    返回 (按条目顺序的 bool 列表, meta{source, seconds, error})；
+    source 取值：llm / fallback（skipped 只在没有任何条目时由调用方处理）。
+    """
+    items = [str(text or "") for text in (items_text_list or [])]
+    if not items:
+        return [], {"source": "skipped", "seconds": 0.0, "error": ""}
+    prompt = _build_declaration_gate_prompt(query, items)
+    started = time.monotonic()
+    try:
+        raw = await asyncio.wait_for(llm_call(prompt), timeout=_DECLARATION_GATE_TIMEOUT_S)
+    except Exception as exc:  # noqa: BLE001 —— 分诊需要留下错误名
+        return None, {
+            "source": "fallback",
+            "seconds": round(time.monotonic() - started, 1),
+            "error": type(exc).__name__,
+        }
+    elapsed = round(time.monotonic() - started, 1)
+    if not str(raw or "").strip():
+        return None, {"source": "fallback", "seconds": elapsed, "error": "empty_response"}
+    verdicts, reason = _parse_declaration_gate(raw, len(items))
+    if verdicts is None:
+        return None, {"source": "fallback", "seconds": elapsed, "error": reason}
+    return verdicts, {"source": "llm", "seconds": elapsed, "error": ""}
 
 
 class ReportGenerator:
@@ -249,13 +363,14 @@ class ReportGenerator:
             logger.warning("答案覆盖检查异常（已忽略，不影响交付报告）", exc_info=True)
 
         # plan/65 r2：确定性追加"未覆盖/未完成方面"声明（不调 LLM、不改报告提示词）；
-        # 只列方面原文与原因，不列答案，判分器把该小节排除出 S4。
+        # plan/70 修法一：产品默认只印数量（不调模型）；机制全开时先剪括号再逐条确认。
+        # 只列方面文字与原因，不列答案，判分器把该小节排除出 S4。
         try:
             cfg = self.researcher.cfg
             if getattr(cfg, "working_memory_ledger", False) and getattr(
                 cfg, "working_memory_plan_coverage", True
             ):
-                declaration = self.researcher.research_context.coverage_declaration()
+                declaration = await self._build_coverage_declaration()
                 if declaration and report:
                     report = report.rstrip() + "\n\n" + declaration + "\n"
         except Exception:
@@ -270,6 +385,68 @@ class ReportGenerator:
             )
 
         return report
+
+    def _declaration_llm_call(self):
+        """声明门用的模型入口（与答案核对同一后端与参数；成本回调照挂）。"""
+        cfg = self.researcher.cfg
+
+        async def llm_call(prompt: str) -> str:
+            response = await create_chat_completion(
+                messages=[{"role": "user", "content": prompt}],
+                model=cfg.fast_llm_model,
+                llm_provider=cfg.fast_llm_provider,
+                temperature=0.2,
+                max_tokens=8192,
+                llm_kwargs=getattr(cfg, "llm_kwargs", None),
+                cost_callback=self.researcher.add_costs,
+            )
+            return str(response or "")
+
+        return llm_call
+
+    async def _build_coverage_declaration(self) -> str:
+        """plan/70 修法一：印声明之前把关，按形态返回声明小节文本。
+
+        - `_DECLARATION_LIST_FACETS=False`（产品默认）：只印数量，不调模型；
+        - 常量 True、声明门开关关：逐条列方面原文（plan/70 之前的行为）；
+        - 常量 True、开关开：剪括号 → 逐条确认 → 只印判"用户问到的"（用剪过的文字）；
+          门没做成（超时/出错/解析失败/条数对不上）→ 只印数量，不印任何方面文字。
+        """
+        ctx = self.researcher.research_context
+        cfg = self.researcher.cfg
+        entries = ctx.declaration_entries()
+        # 只印数量排在最前：不管声明门开关是开是关，都不调模型（plan/70 v4 裁定第 6 条）。
+        if not research_context_mod._DECLARATION_LIST_FACETS:
+            ctx.record_declaration_gate(source="off", seconds=0.0, error="")
+            ctx.record_declaration_listing(printed=False)
+            return ctx.coverage_declaration(count_only=True)
+        if not getattr(cfg, "working_memory_declaration_gate", False):
+            ctx.record_declaration_gate(source="off", seconds=0.0, error="")
+            ctx.record_declaration_listing(printed=True)
+            return ctx.coverage_declaration(count_only=False)
+        items: list[tuple[int, str]] = []
+        for entry in entries:
+            pruned = _strip_declaration_brackets(entry["text"])
+            if pruned:
+                items.append((entry["index"], pruned))
+        if not items:
+            ctx.record_declaration_gate(source="skipped", seconds=0.0, error="")
+            ctx.record_declaration_listing(printed=False)
+            return ctx.coverage_declaration(count_only=False)
+        verdicts, meta = await confirm_declaration_items(
+            self.researcher.query,
+            [text for _, text in items],
+            self._declaration_llm_call(),
+        )
+        ctx.record_declaration_gate(
+            source=meta["source"], seconds=meta["seconds"], error=meta["error"]
+        )
+        if verdicts is None:
+            ctx.record_declaration_listing(printed=False)
+            return ctx.coverage_declaration(count_only=True)
+        ctx.record_declaration_verdicts(items, verdicts)
+        printed = [(index, text) for (index, text), ok in zip(items, verdicts) if ok]
+        return ctx.coverage_declaration(entries=printed, count_only=False)
 
     async def _check_answer_coverage(self, report: str) -> None:
         """plan/69：拿着方面清单逐个核对报告正文答了没有；结果只进账本，不改正文。

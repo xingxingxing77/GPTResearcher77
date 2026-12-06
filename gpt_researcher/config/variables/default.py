@@ -45,6 +45,9 @@ DEFAULT_CONFIG: BaseConfig = {
     # 验收期间默认 false（要有关闭组做对照）；验收通过的提交改为默认 true，
     # 之后只作回滚用（环境变量 WORKING_MEMORY_ANSWER_COVERAGE=false）。
     "WORKING_MEMORY_ANSWER_COVERAGE": False,
+    # plan/70：印声明之前逐条确认"是不是用户问的事"。校准两轮未过 → 不采纳，
+    # 保持默认 false；只作回滚/将来翻案用（环境变量 WORKING_MEMORY_DECLARATION_GATE=true）。
+    "WORKING_MEMORY_DECLARATION_GATE": False,
     "MEMORY_DB_PATH": "~/.gpt_researcher/episodic.sqlite3",
     "MEMORY_SCOPE": "default",
     # 情景记忆混合检索（plan/17 D4；原开关与阈值不动）

@@ -1,0 +1,673 @@
+{
+ "range": "工作区相对 HEAD",
+ "volumes": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_domains/holdout": 8,
+  "outputs/wm_eval_shapes_v3/frozen": 52
+ },
+ "product": {
+  "added_lines": 286,
+  "entity_hits": [],
+  "year_hits": [
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 72,
+    "text": "# 用户 2026-12-06 定为 300 秒。超时只让这次门记 fallback（声明只印数量），不拒绝交付报告。",
+    "years": [
+     "2026"
+    ],
+    "kind": "#注释"
+   }
+  ],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "gpt_researcher/config/variables/default.py",
+    "line": 50,
+    "literal": "WORKING_MEMORY_DECLARATION_GATE",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/model.py",
+    "line": 184,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 53,
+    "literal": "\"- 有 {n} 个方面未能覆盖或未能确认是否已回答\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 54,
+    "literal": "\"（为避免列出您没有问到的内容，此处不逐条列出）\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 379,
+    "literal": "plan",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 379,
+    "literal": "计划未覆盖",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 380,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 380,
+    "literal": "已规划但未检索到证据",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 381,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 381,
+    "literal": "报告未回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 382,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 382,
+    "literal": "未能确认报告是否回答",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 401,
+    "literal": "index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 401,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 401,
+    "literal": "plan",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 401,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 401,
+    "literal": "suffix",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 404,
+    "literal": "index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 404,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 404,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 404,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 404,
+    "literal": "suffix",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 411,
+    "literal": "index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 411,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 411,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 411,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 411,
+    "literal": "suffix",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 413,
+    "literal": "index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 413,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 413,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 413,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 413,
+    "literal": "suffix",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 437,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 438,
+    "literal": "- 覆盖检查未完成（超时或解析失败），以下方面未经逐项核对",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 444,
+    "literal": "index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 444,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 448,
+    "literal": "index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 451,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 452,
+    "literal": "- {text}：{marker}{entry['suffix']}",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 59,
+    "literal": "_DECLARATION_GATE_PROMPT = \"\"\"你是研究报告的声明把关员。给你用户的原始问题，和若干条准备写进报告末尾\"未覆盖/未完成方面\"的条目。逐条判断：这条问的事，是不是用户原始问题所问的。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 61,
+    "literal": "判定规则：",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 62,
+    "literal": "1. 一条算\"用户问到的\"，当且仅当它问的事能由原始问题的字面意思直接展开得到。对\"怎么样、如何、有哪些\"这类泛问法做通常意义的展开（现状、原因、成效、问题、后续安排等），算用户问到的。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 63,
+    "literal": "2. 条目里出现了原始问题没有提到的具体事物——具体的项目、产品、业务、事件、地点、机构、数字或专有名称，也就是只看原始问题、不看任何资料就想不出来的东西——算\"超出\"。条目里表示问题维度或展开方向的常用词（现状、规模、进展、原因、影响、问题、反馈、风险、后续安排等）不算具体事物；条目问得细不细、展开到第几层，都不影响判断。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 64,
+    "literal": "3. 只依据原始问题和这一条的文字判断，不要用自己的知识补充，也不要评价这一条问得好不好。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 65,
+    "literal": "4. 每一条都要给出结论，一个都不能漏。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 67,
+    "literal": "只输出 JSON，不要解释：",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 68,
+    "literal": "{\"items\": [{\"item_index\": 0, \"asked_by_user\": true}, {\"item_index\": 1, \"asked_by_user\": false}]}",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 69,
+    "literal": "item_index 从 0 开始，与条目清单顺序一致；条数必须等于条目数。\"\"\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 166,
+    "literal": "（(",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 168,
+    "literal": "）)",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 185,
+    "literal": ".join(f",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 197,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 199,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 200,
+    "literal": "items",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 202,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 204,
+    "literal": "count_mismatch",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 208,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 209,
+    "literal": "item_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 210,
+    "literal": "asked_by_user",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 212,
+    "literal": "index_mismatch",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 214,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 230,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 230,
+    "literal": "skipped",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 230,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 230,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 237,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 237,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 238,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 239,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 243,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 243,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 243,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 243,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 243,
+    "literal": "empty_response",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 246,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 246,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 246,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 246,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 247,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 247,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 247,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 247,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 395,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 395,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 395,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 400,
+    "literal": "llm_kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 420,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 423,
+    "literal": "working_memory_declaration_gate",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 424,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 429,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 431,
+    "literal": "index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 433,
+    "literal": "skipped",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 442,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 442,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 442,
+    "literal": "error",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 1,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "tests": {
+  "added_lines": 34,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 25,
+    "literal": "- 有 {n} 个方面未能覆盖或未能确认是否已回答（为避免列出您没有问到的内容，此处不逐条列出）",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 31,
+    "literal": "_DECLARATION_LIST_FACETS",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 247,
+    "literal": "多实体对比",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 248,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 250,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 253,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 253,
+    "literal": "只印数量下不得出现方面文字",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 256,
+    "literal": "off",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ }
+}

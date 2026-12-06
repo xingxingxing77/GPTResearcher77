@@ -41,6 +41,19 @@ logger = logging.getLogger("research")
 # 报告末尾声明小节的标题（固定文案）。写报告与判分都按它定位这一小节。
 DECLARATION_HEADING = "未覆盖/未完成方面"
 
+# plan/70 修法一：声明小节的两种形态。
+# False（产品默认）：只印数量，不逐条列方面文字，也不调模型；
+# True：逐条列出（声明门关＝方面原文直列；门开＝剪括号＋逐条确认）。
+# 只印数量是验收期产品默认行为（plan/70 v4 用户裁定第 6、8 条）：
+# 回退成逐条列出会把"声明出现用户没问到的内容"放回去，恢复需新预注册。
+_DECLARATION_LIST_FACETS = False
+
+# 只印数量形态的固定措辞；N＝本来会逐条印出的方面行数之和（plan/70 §2.1.2）。
+_DECLARATION_COUNT_LINE = (
+    "- 有 {n} 个方面未能覆盖或未能确认是否已回答"
+    "（为避免列出您没有问到的内容，此处不逐条列出）"
+)
+
 __all__ = ["DECLARATION_HEADING", "ContextDeps", "ResearchContext"]
 
 
@@ -334,19 +347,49 @@ class ResearchContext:
             self._state.facets
         )
 
-    def coverage_declaration(self) -> str:
-        """报告末尾的确定性"未覆盖/未完成方面"小节；无需声明时返回空串。
+    def record_declaration_gate(self, *, source: str, seconds: float, error: str) -> None:
+        """plan/70：记录声明门的来源、耗时与错误（四态：llm / fallback / skipped / off）。"""
+        st = self._state
+        st.declaration_gate_source = source
+        st.declaration_gate_seconds = seconds
+        st.declaration_gate_error = error
 
-        plan/65 r2 列计划层（计划没覆盖、已规划但没检索到证据）；
-        plan/69 加答案层（报告写完后核对出的"报告未回答"与"未能确认"）。
-        只列方面原文与固定措辞，不列答案。
+    def record_declaration_listing(self, *, printed: bool) -> None:
+        """plan/70：没走声明门时，按"是否逐条印出"写方面级声明账（未判定）。
+
+        printed=True：方面原文逐条印出（声明门关闭的旧行为），
+        printed=False：只印数量，没有任何方面文字（产品默认）。
+        """
+        for facet in self._state.facets:
+            facet.declaration_in_query = None
+            facet.declaration_text = facet.text if printed else ""
+
+    def record_declaration_verdicts(
+        self, items: Iterable[tuple[int, str]], verdicts: Iterable[bool]
+    ) -> None:
+        """plan/70：把声明门的逐条结论写进方面账（items＝(方面序号, 剪过括号的文字)）。"""
+        for (index, text), verdict in zip(items, verdicts):
+            if not 0 <= index < len(self._state.facets):
+                continue
+            facet = self._state.facets[index]
+            facet.declaration_in_query = bool(verdict)
+            facet.declaration_text = text if verdict else ""
+
+    _DECLARATION_MARKERS = {
+        "plan": "计划未覆盖",
+        "evidence": "已规划但未检索到证据",
+        "missing": "报告未回答",
+        "unknown": "未能确认报告是否回答",
+    }
+
+    def declaration_entries(self) -> list[dict]:
+        """plan/70：声明小节里按方面逐条列出的候选行（确定性，顺序＝现有声明的顺序）。
+
+        每个条目：{index（方面序号，列表序）, kind（plan/evidence/missing/unknown）,
+        text（方面原文）, suffix（计划层的固定后缀）}。
         """
         st = self._state
-        if not st.facets and not st.dropped_facets:
-            return ""
-        lines: list[str] = []
-        if st.plan_coverage_source == "fallback":
-            lines.append("- 覆盖检查未完成（超时或解析失败），以下方面未经逐项核对")
+        entries: list[dict] = []
         listed: set[int] = set()
         for index, facet in enumerate(st.facets):
             if facet.status == "uncovered":
@@ -355,19 +398,58 @@ class ResearchContext:
                     "cap": "（超出补充上限）",
                     "no_candidate": "（方面原文不可用）",
                 }.get(facet.reason, "")
-                lines.append(f"- {facet.text}：计划未覆盖{suffix}")
+                entries.append({"index": index, "kind": "plan", "text": facet.text, "suffix": suffix})
                 listed.add(index)
             elif facet.evidence_status == "missing":
-                lines.append(f"- {facet.text}：已规划但未检索到证据")
+                entries.append({"index": index, "kind": "evidence", "text": facet.text, "suffix": ""})
                 listed.add(index)
         # 答案层：按方面顺序，只列模型判未答、且计划层没有列出的方面
         for index, facet in enumerate(st.facets):
             if index in listed:
                 continue
             if facet.answer_status == "missing":
-                lines.append(f"- {facet.text}：报告未回答")
+                entries.append({"index": index, "kind": "missing", "text": facet.text, "suffix": ""})
             elif facet.answer_status == "unknown" and st.answer_coverage_measured:
-                lines.append(f"- {facet.text}：未能确认报告是否回答")
+                entries.append({"index": index, "kind": "unknown", "text": facet.text, "suffix": ""})
+        return entries
+
+    def coverage_declaration(
+        self,
+        *,
+        entries: Iterable[tuple[int, str]] | None = None,
+        count_only: bool | None = None,
+    ) -> str:
+        """报告末尾的确定性"未覆盖/未完成方面"小节；无需声明时返回空串。
+
+        plan/65 r2 列计划层（计划没覆盖、已规划但没检索到证据）；
+        plan/69 加答案层（报告写完后核对出的"报告未回答"与"未能确认"）；
+        plan/70 修法一：count_only=True（产品默认）只印一行数量，
+        entries 给定时只印其中列出的方面（声明门判过的用剪过括号的文字）。
+        只列方面文字与固定措辞，不列答案。
+        """
+        st = self._state
+        if not st.facets and not st.dropped_facets:
+            return ""
+        candidates = self.declaration_entries()
+        if count_only is None:
+            count_only = not _DECLARATION_LIST_FACETS
+        lines: list[str] = []
+        if st.plan_coverage_source == "fallback":
+            lines.append("- 覆盖检查未完成（超时或解析失败），以下方面未经逐项核对")
+        if count_only:
+            if candidates:
+                lines.append(_DECLARATION_COUNT_LINE.format(n=len(candidates)))
+        else:
+            if entries is None:
+                chosen = {entry["index"]: entry["text"] for entry in candidates}
+            else:
+                chosen = {int(index): str(text) for index, text in entries}
+            for entry in candidates:
+                text = chosen.get(entry["index"])
+                if not text:
+                    continue
+                marker = self._DECLARATION_MARKERS[entry["kind"]]
+                lines.append(f"- {text}：{marker}{entry['suffix']}")
         if st.dropped_facets:
             lines.append(f"- 另有 {st.dropped_facets} 个方面未展开")
         if st.answer_coverage_source == "fallback":
