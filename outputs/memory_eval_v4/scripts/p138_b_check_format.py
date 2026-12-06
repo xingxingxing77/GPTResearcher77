@@ -35,7 +35,7 @@ def main() -> int:
                     help="卷根目录（含 draft/ 与 spec/），默认 v3")
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
-    base = Path(args.base)
+    base = Path(args.base).resolve()
     DRAFT, SPEC, OUT = base / "draft", base / "spec", Path(args.out)
     problems: list[str] = []
     manifest = json.loads((DRAFT / "manifest.json").read_text(encoding="utf-8"))
