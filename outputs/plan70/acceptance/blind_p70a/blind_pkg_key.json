@@ -1,0 +1,26 @@
+{
+ "work_root": "outputs\\wm_eval_shapes_v3\\work\\p70a",
+ "frozen_sha256": "9cc7aff100598dc836b548d71bf63cfb814936cddd6da5218cf46688e3d8e69c",
+ "code_to_unit": {
+  "B01": "P70A_SV305_on",
+  "B02": "P70A_SV307_on",
+  "B03": "P70A_SV309_on",
+  "B04": "P70A_SV302_on",
+  "B05": "P70A_SV308_on",
+  "B06": "P70A_SV312_on",
+  "B07": "P70A_SV303_on",
+  "B08": "P70A_SV304_on",
+  "B09": "P70A_SV311_on",
+  "B10": "P70A_SV310_on",
+  "B11": "P70A_SV301_on",
+  "B12": "P70A_SV306_on"
+ },
+ "skipped": [],
+ "replaced_by_retry": [
+  "P70A_SV301_on",
+  "P70A_SV304_on"
+ ],
+ "facets_total": 66,
+ "declaration_stripped": true,
+ "note": "这份对应关系只给判分用，不交给评估员"
+}

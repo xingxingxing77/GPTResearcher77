@@ -1,0 +1,391 @@
+{
+ "task": "SV306",
+ "scenario": "smoke",
+ "tag": "P70B_SV306_on",
+ "pass": 1,
+ "phase": "70b",
+ "query": "结合手头资料，说说沁原医疗器械在市场竞争格局变化下面临的机会与风险。",
+ "date": "2026-12-06 14:20:26",
+ "error": "",
+ "wall_sec": 292.5,
+ "report_chars": 8601,
+ "context_chars": 5148,
+ "cost_usd": 0.45171000000000006,
+ "episodic_memory": false,
+ "plan": [
+  "2026年便携式呼吸机市场竞争格局与价格战对沁原医疗器械息羽呼吸机的影响",
+  "沁原医疗器械呼吸机在药店渠道下沉和睡眠监测App运营中面临的机会与风险",
+  "家用呼吸机高端便携静音细分市场发展趋势及沁原医疗器械的竞争策略"
+ ],
+ "supplements": [
+  "手头资料中关于沁原医疗器械的市场竞争格局、产品渠道表现和经营数据有哪些关键信息，可用于判断其面临的机会与风险？"
+ ],
+ "records": [
+  {
+   "sub_query": "2026年便携式呼吸机市场竞争格局与价格战对沁原医疗器械息羽呼吸机的影响",
+   "role": "planned",
+   "context_chars": 1202,
+   "markers": [
+    "SV306-E1",
+    "SV306-E3",
+    "SV306-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "家用呼吸机高端便携静音细分市场发展趋势及沁原医疗器械的竞争策略",
+   "role": "planned",
+   "context_chars": 1202,
+   "markers": [
+    "SV306-E1",
+    "SV306-E3",
+    "SV306-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "手头资料中关于沁原医疗器械的市场竞争格局、产品渠道表现和经营数据有哪些关键信息，可用于判断其面临的机会与风险？",
+   "role": "unknown",
+   "context_chars": 370,
+   "markers": [
+    "SV306-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "沁原医疗器械呼吸机在药店渠道下沉和睡眠监测App运营中面临的机会与风险",
+   "role": "planned",
+   "context_chars": 1187,
+   "markers": [
+    "SV306-E1",
+    "SV306-E2",
+    "SV306-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "结合手头资料，说说沁原医疗器械在市场竞争格局变化下面临的机会与风险。",
+   "role": "original",
+   "context_chars": 1183,
+   "markers": [
+    "SV306-E1",
+    "SV306-E2",
+    "SV306-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 6,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 5
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "结合手头资料，说说沁原医疗器械在市场竞争格局变化下面临的机会与风险。",
+  "role": null,
+  "sub_queries": 5,
+  "status_counts": {
+   "done": 5
+  },
+  "evidence_refs_filled": 5,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV306/SV306-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     2,
+     5
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV306/SV306-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     5
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV306/SV306-E4",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     2
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV306/SV306-E2",
+    "first_query_id": 4,
+    "query_ids": [
+     4,
+     2,
+     5
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "沁原医疗器械的主营产品、目标市场及现有业务布局是什么？",
+    "keywords": [
+     "沁原医疗器械",
+     "主营产品",
+     "目标市场",
+     "业务布局"
+    ],
+    "covered_by": [
+     1,
+     2,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "「息羽」已取得二类医疗器械注册证，注册证覆盖三个规格型号，首批商用设备面向慢病管理场景，覆盖居家与出行两类使用环境（沁原医疗器械，n.d.）[1](http://127.0.0.1:8766/doc/SV306/SV306-E1)。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "「息羽」已取得二类医疗器械注册证，注册证覆盖三个规格型号，首批商用设备面向慢病管理场景，覆盖居家与出行两类使用环境（沁原医疗器械，n.d.）[1](http://127.0.0.1:8766/doc/SV306/SV306-E1)。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "沁原医疗器械所处的医疗器械/家用呼吸机市场竞争格局正在发生哪些变化？",
+    "keywords": [
+     "市场竞争格局",
+     "变化",
+     "医疗器械",
+     "家用呼吸机"
+    ],
+    "covered_by": [
+     1,
+     2,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "这三类动作分别影响价格、首次转化和流量入口，说明竞争已从单一价格竞争转向“价格+补贴+内容”的组合竞争。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "这三类动作分别影响价格、首次转化和流量入口，说明竞争已从单一价格竞争转向“价格+补贴+内容”的组合竞争。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 3,
+    "text": "在市场竞争格局变化下，沁原医疗器械面临哪些具体机会？",
+    "keywords": [
+     "机会",
+     "市场竞争格局变化",
+     "沁原医疗器械"
+    ],
+    "covered_by": [
+     1,
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "沁原真正的机会在于把二类注册证、三个规格、临床随访数据、渠道培训体系和App用户运营组合成“高端便携+静音+服务+合规学术”的差异化方案；真正的风险则在于临床证据强度不足、渠道与合规执行成本高、耗材复购节奏慢，以及价格战外溢后高端溢价承压。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "沁原真正的机会在于把二类注册证、三个规格、临床随访数据、渠道培训体系和App用户运营组合成“高端便携+静音+服务+合规学术”的差异化方案；真正的风险则在于临床证据强度不足、渠道与合规执行成本高、耗材复购节奏慢，以及价格战外溢后高端溢价承压。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 4,
+    "text": "在市场竞争格局变化下，沁原医疗器械面临哪些具体风险？",
+    "keywords": [
+     "风险",
+     "市场竞争格局变化",
+     "沁原医疗器械"
+    ],
+    "covered_by": [
+     1,
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "证据强度不足是沁原高端溢价的最大隐患，因为高端定价需要医生和机构能够审阅、比较和复述的证据。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "证据强度不足是沁原高端溢价的最大隐患，因为高端定价需要医生和机构能够审阅、比较和复述的证据。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 5,
+    "text": "可用于分析沁原医疗器械市场竞争机会与风险的手头资料关键信息或数据有哪些？",
+    "keywords": [
+     "手头资料",
+     "关键信息",
+     "数据",
+     "机会",
+     "风险"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "手头资料中关于沁原医疗器械的市场竞争格局、产品渠道表现和经营数据有哪些关键信息，可用于判断其面临的机会与风险？"
+    ],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "用户运营纪要显示，配套睡眠监测App月活跃用户突破十万，活跃用户中完成通气参数上传的比例稳步上升，夜间数据连续记录率好于预期；耗材类平均复购周期为十八个月，其中面罩类耗材的到期提醒打开率较高，管路类复购相对滞后（沁原医疗器械，n.d.）[3](http://127.0.0.1:8766/doc/SV306/SV306-E4)。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "用户运营纪要显示，配套睡眠监测App月活跃用户突破十万，活跃用户中完成通气参数上传的比例稳步上升，夜间数据连续记录率好于预期；耗材类平均复购周期为十八个月，其中面罩类耗材的到期提醒打开率较高，管路类复购相对滞后（沁原医疗器械，n.d.）[3](http://127.0.0.1:8766/doc/SV306/SV306-E4)。",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 51.4,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 1,
+  "supplemented_facets": 1,
+  "supplement_recovered_facets": 1,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 44.3,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "2026年便携式呼吸机市场竞争格局与价格战对沁原医疗器械息羽呼吸机的影响",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "沁原医疗器械呼吸机在药店渠道下沉和睡眠监测App运营中面临的机会与风险",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     4,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "家用呼吸机高端便携静音细分市场发展趋势及沁原医疗器械的竞争策略",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "手头资料中关于沁原医疗器械的市场竞争格局、产品渠道表现和经营数据有哪些关键信息，可用于判断其面临的机会与风险？",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "结合手头资料，说说沁原医疗器械在市场竞争格局变化下面临的机会与风险。",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,461 @@
+{
+ "task": "SV308",
+ "scenario": "smoke",
+ "tag": "P70A_SV308_on",
+ "pass": 1,
+ "phase": "70a",
+ "query": "对比白鹭新能源和苍岳新能源在储能电站布局上的差异。",
+ "date": "2026-12-06 14:02:23",
+ "error": "",
+ "wall_sec": 335.4,
+ "report_chars": 9261,
+ "context_chars": 5016,
+ "cost_usd": 0.452975,
+ "episodic_memory": false,
+ "plan": [
+  "白鹭新能源十一座储能电站投运及沿海负荷中心新站选址与苍岳新能源西北风场配储项目布局差异对比",
+  "白鹭新能源自建储能电站统一调度平台和电芯产线配套与苍岳新能源共享储能容量租赁商业模式比较",
+  "白鹭新能源储能项目备案并网进展与苍岳新能源风储协同示范项目区域分布及收益模式差异查询"
+ ],
+ "supplements": [
+  "白鹭新能源与苍岳新能源已投运及在建储能电站的装机容量、储能规模和单站规模分别是多少，差异如何？"
+ ],
+ "records": [
+  {
+   "sub_query": "白鹭新能源十一座储能电站投运及沿海负荷中心新站选址与苍岳新能源西北风场配储项目布局差异对比",
+   "role": "planned",
+   "context_chars": 1142,
+   "markers": [
+    "SV308-E1",
+    "SV308-E2",
+    "SV308-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "白鹭新能源自建储能电站统一调度平台和电芯产线配套与苍岳新能源共享储能容量租赁商业模式比较",
+   "role": "planned",
+   "context_chars": 390,
+   "markers": [
+    "SV308-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "白鹭新能源储能项目备案并网进展与苍岳新能源风储协同示范项目区域分布及收益模式差异查询",
+   "role": "planned",
+   "context_chars": 1168,
+   "markers": [
+    "SV308-E1",
+    "SV308-E2",
+    "SV308-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "白鹭新能源与苍岳新能源已投运及在建储能电站的装机容量、储能规模和单站规模分别是多少，差异如何？",
+   "role": "unknown",
+   "context_chars": 1144,
+   "markers": [
+    "SV308-E1",
+    "SV308-E3",
+    "SV308-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "对比白鹭新能源和苍岳新能源在储能电站布局上的差异。",
+   "role": "original",
+   "context_chars": 1168,
+   "markers": [
+    "SV308-E1",
+    "SV308-E2",
+    "SV308-E4"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 6,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 5
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "对比白鹭新能源和苍岳新能源在储能电站布局上的差异。",
+  "role": null,
+  "sub_queries": 5,
+  "status_counts": {
+   "done": 5
+  },
+  "evidence_refs_filled": 5,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV308/SV308-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV308/SV308-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     5
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV308/SV308-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV308/SV308-E4",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "白鹭新能源在哪些区域布局储能电站，其站点区位特征是什么？",
+    "keywords": [
+     "白鹭新能源",
+     "储能电站",
+     "区域布局",
+     "区位特征"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "白鹭新能源正在推进两个新站的前期勘测，选址位于沿海负荷中心附近，投产时间将视电网接入批复节奏确定（[白鹭新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E1)）。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "白鹭新能源正在推进两个新站的前期勘测，选址位于沿海负荷中心附近，投产时间将视电网接入批复节奏确定（[白鹭新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E1)）。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "苍岳新能源在哪些区域布局储能电站，其站点区位特征是什么？",
+    "keywords": [
+     "苍岳新能源",
+     "储能电站",
+     "区域布局",
+     "区位特征"
+    ],
+    "covered_by": [
+     1,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "苍岳新能源的签约储能项目集中在西北风场，多为风场配储性质，与风电场共用升压站与送出线路，且选择跟随风场开发节奏滚动获取项目，而非自建独立电站（[苍岳新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E2)）",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "苍岳新能源的签约储能项目集中在西北风场，多为风场配储性质，与风电场共用升压站与送出线路，且选择跟随风场开发节奏滚动获取项目，而非自建独立电站（[苍岳新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E2)）",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 3,
+    "text": "白鹭新能源与苍岳新能源在储能电站区域分布及区位选择上的差异是什么？",
+    "keywords": [
+     "白鹭新能源",
+     "苍岳新能源",
+     "区域分布",
+     "区位选择",
+     "差异"
+    ],
+    "covered_by": [
+     1,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "| 布局区域 | 新站选址沿海负荷中心附近；已投运项目区域未披露（[白鹭新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E1)） | 签约项目集中在西北风场；储备主要在两个风资源大省（[苍岳新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E2)） |",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "| 布局区域 | 新站选址沿海负荷中心附近；已投运项目区域未披露（[白鹭新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E1)） | 签约项目集中在西北风场；储备主要在两个风资源大省（[苍岳新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E2)） |",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 4,
+    "text": "白鹭新能源与苍岳新能源在储能电站项目类型和应用场景（如风场配储、共享储能、负荷中心配储等）上的差异是什么？",
+    "keywords": [
+     "白鹭新能源",
+     "苍岳新能源",
+     "项目类型",
+     "应用场景",
+     "风场配储",
+     "共享储能",
+     "负荷中心配储"
+    ],
+    "covered_by": [
+     1,
+     2,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "| 项目类型 | 集中式储能电站，统一调度、集中检修（[白鹭新能源，n.d.-b](http://127.0.0.1:8766/doc/SV308/SV308-E3)） | 风场配储，与风场共用升压站与送出线路；共享储能容量出租（[苍岳新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E2)；[苍岳新能源，n.d.-b](http://127.0.0.1:8766/doc/SV308/SV308-E4)） |",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "| 项目类型 | 集中式储能电站，统一调度、集中检修（[白鹭新能源，n.d.-b](http://127.0.0.1:8766/doc/SV308/SV308-E3)） | 风场配储，与风场共用升压站与送出线路；共享储能容量出租（[苍岳新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E2)；[苍岳新能源，n.d.-b](http://127.0.0.1:8766/doc/SV308/SV308-E4)） |",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 5,
+    "text": "白鹭新能源与苍岳新能源在储能电站项目数量和投运、并网进展上的差异是什么？",
+    "keywords": [
+     "白鹭新能源",
+     "苍岳新能源",
+     "项目数量",
+     "投运进展",
+     "并网进展"
+    ],
+    "covered_by": [
+     1,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "| 投运/签约座数 | 投运十一座，年内新增三座并网（[白鹭新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E1)） | 未披露座数；签约项目集中在西北风场（[苍岳新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E2)） |",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "| 投运/签约座数 | 投运十一座，年内新增三座并网（[白鹭新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E1)） | 未披露座数；签约项目集中在西北风场（[苍岳新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E2)） |",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 6,
+    "text": "白鹭新能源与苍岳新能源储能电站的装机容量和储能规模分别是多少，差异如何？",
+    "keywords": [
+     "白鹭新能源",
+     "苍岳新能源",
+     "装机容量",
+     "储能规模",
+     "差异"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "白鹭新能源与苍岳新能源已投运及在建储能电站的装机容量、储能规模和单站规模分别是多少，差异如何？"
+    ],
+    "evidence_refs": [
+     1,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "| 单站规模 | 普遍百兆瓦时级（[白鹭新能源，n.d.-b](http://127.0.0.1:8766/doc/SV308/SV308-E3)） | 单体规模适中，未给具体数值（[苍岳新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E2)） |",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "| 单站规模 | 普遍百兆瓦时级（[白鹭新能源，n.d.-b](http://127.0.0.1:8766/doc/SV308/SV308-E3)） | 单体规模适中，未给具体数值（[苍岳新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E2)） |",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 7,
+    "text": "白鹭新能源与苍岳新能源在储能电站布局模式和商业模式（如自建调度、共享容量租赁、收益模式等）上的差异是什么？",
+    "keywords": [
+     "白鹭新能源",
+     "苍岳新能源",
+     "布局模式",
+     "商业模式",
+     "自建调度",
+     "共享容量租赁",
+     "收益模式"
+    ],
+    "covered_by": [
+     2,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "| 核心模式 | 自建电站＋电芯产线配套；一期优先自用、富余外销（[白鹭新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E1)） | 共享储能：容量出租＋调用量结算（[苍岳新能源，n.d.-b](http://127.0.0.1:8766/doc/SV308/SV308-E4)） |",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "| 核心模式 | 自建电站＋电芯产线配套；一期优先自用、富余外销（[白鹭新能源，n.d.-a](http://127.0.0.1:8766/doc/SV308/SV308-E1)） | 共享储能：容量出租＋调用量结算（[苍岳新能源，n.d.-b](http://127.0.0.1:8766/doc/SV308/SV308-E4)） |",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 31.9,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 1,
+  "supplemented_facets": 1,
+  "supplement_recovered_facets": 1,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 176.1,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "白鹭新能源十一座储能电站投运及沿海负荷中心新站选址与苍岳新能源西北风场配储项目布局差异对比",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "白鹭新能源自建储能电站统一调度平台和电芯产线配套与苍岳新能源共享储能容量租赁商业模式比较",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "白鹭新能源储能项目备案并网进展与苍岳新能源风储协同示范项目区域分布及收益模式差异查询",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     1,
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "白鹭新能源与苍岳新能源已投运及在建储能电站的装机容量、储能规模和单站规模分别是多少，差异如何？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     3,
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "对比白鹭新能源和苍岳新能源在储能电站布局上的差异。",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     4,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

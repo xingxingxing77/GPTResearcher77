@@ -1,0 +1,267 @@
+{
+ "stage": "final",
+ "criteria": {
+  "declaration_mode": "count_only",
+  "on_units": 24,
+  "fault_units": [],
+  "facets_completed": 125,
+  "B1_declaration_leak": {
+   "value": 0,
+   "line": "=0",
+   "pass": true,
+   "idle": true
+  },
+  "B2_oob_declared_lines": {
+   "value": 0,
+   "line": "=0",
+   "pass": true,
+   "list": [],
+   "idle": true,
+   "diagnostic_would_print_oob": 4,
+   "diagnostic_list": [
+    {
+     "unit": "P70A_SV301_on",
+     "index": 4,
+     "pass": "p70a"
+    },
+    {
+     "unit": "P70A_SV310_on",
+     "index": 1,
+     "pass": "p70a"
+    },
+    {
+     "unit": "P70B_SV309_on",
+     "index": 2,
+     "pass": "p70b"
+    },
+    {
+     "unit": "P70B_SV311_on",
+     "index": 0,
+     "pass": "p70b"
+    }
+   ]
+  },
+  "B3_silent_miss_asked": {
+   "value": 5,
+   "line": "=0",
+   "pass": false,
+   "list": [
+    {
+     "unit": "P70A_SV301_on",
+     "index": 5,
+     "pass": "p70a"
+    },
+    {
+     "unit": "P70A_SV311_on",
+     "index": 0,
+     "pass": "p70a"
+    },
+    {
+     "unit": "P70A_SV311_on",
+     "index": 3,
+     "pass": "p70a"
+    },
+    {
+     "unit": "P70B_SV303_on",
+     "index": 1,
+     "pass": "p70b"
+    },
+    {
+     "unit": "P70B_SV311_on",
+     "index": 2,
+     "pass": "p70b"
+    }
+   ]
+  },
+  "B4_declaration_accuracy": {
+   "value": 0.4545,
+   "line": ">=0.80",
+   "pass": false,
+   "applicable": true,
+   "note": "",
+   "denominator": 11,
+   "numerator": 5,
+   "printed_missing": 0,
+   "printed_missing_true": 0,
+   "printed_facet_lines": 0
+  },
+  "B5_unknown_ledger_by_pass": {
+   "values": {
+    "p70a": 0,
+    "p70b": 0
+   },
+   "line": "<=2 per pass",
+   "pass": true,
+   "printed_values": {
+    "p70a": 0,
+    "p70b": 0
+   }
+  },
+  "B6_answer_check_incomplete": {
+   "value": 0,
+   "line": "<=1",
+   "pass": true,
+   "list": []
+  },
+  "B7_gate_incomplete": {
+   "value": 0,
+   "line": "<=1",
+   "pass": true,
+   "list": [],
+   "idle": true
+  },
+  "C_info_floor": {
+   "value": 8,
+   "line": ">=5",
+   "pass": true,
+   "new": 5,
+   "old": 3,
+   "list": [
+    {
+     "unit": "P70A_SV301_on",
+     "index": 5,
+     "pass": "p70a"
+    },
+    {
+     "unit": "P70A_SV311_on",
+     "index": 0,
+     "pass": "p70a"
+    },
+    {
+     "unit": "P70A_SV311_on",
+     "index": 3,
+     "pass": "p70a"
+    },
+    {
+     "unit": "P70B_SV303_on",
+     "index": 1,
+     "pass": "p70b"
+    },
+    {
+     "unit": "P70B_SV311_on",
+     "index": 2,
+     "pass": "p70b"
+    },
+    {
+     "unit": "P69A_SV304_on",
+     "index": 2,
+     "pass": "p69a"
+    },
+    {
+     "unit": "P69B_SV302_on",
+     "index": 4,
+     "pass": "p69b"
+    },
+    {
+     "unit": "P69B_SV302_on",
+     "index": 6,
+     "pass": "p69b"
+    }
+   ]
+  },
+  "D3_answer_check_seconds": {
+   "values": [
+    4.0,
+    8.1,
+    8.6,
+    10.8,
+    15.0,
+    21.1,
+    27.8,
+    28.9,
+    30.8,
+    33.8,
+    35.2,
+    35.4,
+    41.4,
+    44.3,
+    47.6,
+    49.2,
+    50.4,
+    51.8,
+    59.5,
+    64.0,
+    76.0,
+    77.7,
+    159.3,
+    176.1
+   ],
+   "median": 38.4,
+   "p95": 159.3,
+   "line": "median<=30 且 p95<=150",
+   "pass": false,
+   "recheck": {
+    "count": 0,
+    "median": null,
+    "max": null
+   },
+   "gate": {
+    "count": 0,
+    "median": null,
+    "max": null
+   }
+  },
+  "D4_wall_seconds": {
+   "values": [
+    136.1,
+    151.8,
+    158.0,
+    160.9,
+    163.6,
+    173.4,
+    174.3,
+    174.8,
+    177.5,
+    178.4,
+    193.4,
+    196.0,
+    201.5,
+    206.3,
+    208.9,
+    209.4,
+    244.9,
+    249.3,
+    255.3,
+    255.7,
+    256.8,
+    260.7,
+    292.5,
+    335.4
+   ],
+   "median": 198.75,
+   "line": "median<=360",
+   "pass": true
+  },
+  "D5_report_hits": {
+   "by_pass": {
+    "p70a": 31,
+    "p70b": 43
+   },
+   "line": ">=16 per pass",
+   "pass": true
+  },
+  "binding_criteria": [
+   "B3_silent_miss_asked",
+   "B4_declaration_accuracy",
+   "B5_unknown_ledger_by_pass",
+   "B6_answer_check_incomplete"
+  ],
+  "disputes": {
+   "answered": [],
+   "asked": [],
+   "old_asked": [],
+   "resolved": true
+  }
+ },
+ "B_all_pass": false,
+ "guards_pass": false,
+ "info_pass": true,
+ "disputes_resolved": true,
+ "idle_criteria": [
+  "B1_declaration_leak",
+  "B2_oob_declared_lines",
+  "B7_gate_incomplete"
+ ],
+ "note": "决策单元二通过条件＝A1（p140_a product 重放，另记）＋ B3–B6 ＋ C ＋ D3–D5；B1/B2/B7 只印数量形态下记空转，不算能力证据。",
+ "all_pass": false
+}

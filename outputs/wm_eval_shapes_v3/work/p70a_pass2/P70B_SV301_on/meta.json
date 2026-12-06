@@ -1,0 +1,484 @@
+{
+ "task": "SV301",
+ "scenario": "smoke",
+ "tag": "P70B_SV301_on",
+ "pass": 1,
+ "phase": "70b",
+ "query": "蓝湾微芯的旗舰芯片项目进展到哪一步了？",
+ "date": "2026-12-06 14:12:15",
+ "error": "",
+ "wall_sec": 206.3,
+ "report_chars": 6688,
+ "context_chars": 7070,
+ "cost_usd": 0.36825,
+ "episodic_memory": false,
+ "plan": [
+  "蓝湾微芯 QLX-1103 青鸾三号芯片流片完成后验证进展到哪一步了",
+  "蓝湾微芯青鸾三号样机测试结果和技术开放日有什么最新安排",
+  "蓝湾微芯青鸾三号小批量样片寄送和封测产能锁定进展如何"
+ ],
+ "supplements": [
+  "蓝湾微芯青鸾三号芯片项目当前整体进展到哪个阶段？",
+  "蓝湾微芯青鸾三号芯片是否已经量产或正式发布？"
+ ],
+ "records": [
+  {
+   "sub_query": "蓝湾微芯 QLX-1103 青鸾三号芯片流片完成后验证进展到哪一步了",
+   "role": "planned",
+   "context_chars": 1325,
+   "markers": [
+    "SV301-E1",
+    "SV301-E2",
+    "SV301-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "蓝湾微芯青鸾三号小批量样片寄送和封测产能锁定进展如何",
+   "role": "planned",
+   "context_chars": 426,
+   "markers": [
+    "SV301-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "蓝湾微芯青鸾三号样机测试结果和技术开放日有什么最新安排",
+   "role": "planned",
+   "context_chars": 1325,
+   "markers": [
+    "SV301-E1",
+    "SV301-E2",
+    "SV301-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "蓝湾微芯青鸾三号芯片项目当前整体进展到哪个阶段？",
+   "role": "unknown",
+   "context_chars": 1325,
+   "markers": [
+    "SV301-E1",
+    "SV301-E2",
+    "SV301-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "蓝湾微芯青鸾三号芯片是否已经量产或正式发布？",
+   "role": "unknown",
+   "context_chars": 1325,
+   "markers": [
+    "SV301-E1",
+    "SV301-E2",
+    "SV301-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "蓝湾微芯的旗舰芯片项目进展到哪一步了？",
+   "role": "original",
+   "context_chars": 1339,
+   "markers": [
+    "SV301-E1",
+    "SV301-E2",
+    "SV301-E4"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 7,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 6
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "蓝湾微芯的旗舰芯片项目进展到哪一步了？",
+  "role": null,
+  "sub_queries": 6,
+  "status_counts": {
+   "done": 6
+  },
+  "evidence_refs_filled": 6,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV301/SV301-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV301/SV301-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV301/SV301-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     4,
+     5
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV301/SV301-E4",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     6
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "蓝湾微芯的旗舰芯片项目具体指哪个芯片型号或项目名称？",
+    "keywords": [
+     "蓝湾微芯",
+     "旗舰芯片",
+     "型号",
+     "项目名称"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "蓝湾微芯已对外确认，旗舰芯片项目代号 QLX-1103 的青鸾三号已于公告所称的“上个月”完成流片，样机正在公司实验室进行整体验证；公司同时放出了部分测试截图，供合作伙伴先行评估。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "蓝湾微芯已对外确认，旗舰芯片项目代号 QLX-1103 的青鸾三号已于公告所称的“上个月”完成流片，样机正在公司实验室进行整体验证；公司同时放出了部分测试截图，供合作伙伴先行评估。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "蓝湾微芯旗舰芯片在流片完成后验证进行到哪一步？",
+    "keywords": [
+     "流片",
+     "验证",
+     "进展"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "根据现有资料，蓝湾微芯旗舰芯片项目青鸾三号（项目代号 QLX-1103）已经完成流片，当前处于“样机实验室整体验证—小批量样片准备—客户适配与量产爬坡准备”并行推进的阶段，但尚未进入正式量产交付。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "根据现有资料，蓝湾微芯旗舰芯片项目青鸾三号（项目代号 QLX-1103）已经完成流片，当前处于“样机实验室整体验证—小批量样片准备—客户适配与量产爬坡准备”并行推进的阶段，但尚未进入正式量产交付。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 3,
+    "text": "蓝湾微芯旗舰芯片的样机测试结果如何？",
+    "keywords": [
+     "样机测试",
+     "结果"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "评测节选显示，在标准推理负载下，青鸾三号的能效比达到每瓦14.6万亿次运算，较上一代提升明显，也高于评测库中同尺寸产品的平均水平；评测组按整数与半精度两种口径分别记录读数，结论方向一致。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "评测节选显示，在标准推理负载下，青鸾三号的能效比达到每瓦14.6万亿次运算，较上一代提升明显，也高于评测库中同尺寸产品的平均水平；评测组按整数与半精度两种口径分别记录读数，结论方向一致。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 4,
+    "text": "蓝湾微芯旗舰芯片是否有技术开放日，最新安排是什么？",
+    "keywords": [
+     "技术开放日",
+     "安排"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "公司计划在验证结束后组织一次面向核心客户的技术开放日，现场演示典型负载下的整机表现，并收集首批反馈用于后续迭代；技术开放日报名通道将对媒体开放有限名额，报名结果按回执顺序确认，未入选者自动顺延至下一场。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "公司计划在验证结束后组织一次面向核心客户的技术开放日，现场演示典型负载下的整机表现，并收集首批反馈用于后续迭代；技术开放日报名通道将对媒体开放有限名额，报名结果按回执顺序确认，未入选者自动顺延至下一场。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 5,
+    "text": "蓝湾微芯旗舰芯片的小批量样片寄送进展如何？",
+    "keywords": [
+     "小批量样片",
+     "寄送"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "公告披露，蓝湾微芯已与两家封测厂签订产能备忘录，青鸾三号的小批量样片将在下阶段陆续寄出。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "公告披露，蓝湾微芯已与两家封测厂签订产能备忘录，青鸾三号的小批量样片将在下阶段陆续寄出。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 6,
+    "text": "蓝湾微芯旗舰芯片的封测产能锁定进展如何？",
+    "keywords": [
+     "封测",
+     "产能锁定"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "供应链简报显示，为匹配青鸾三号的量产节奏，蓝湾微芯在封装侧锁定月产3000片晶圆的产能，覆盖未来两个季度的滚动需求；晶圆代工侧与代工厂确认了优先排期窗口，紧急插单需提前两周报备。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "供应链简报显示，为匹配青鸾三号的量产节奏，蓝湾微芯在封装侧锁定月产3000片晶圆的产能，覆盖未来两个季度的滚动需求；晶圆代工侧与代工厂确认了优先排期窗口，紧急插单需提前两周报备。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 7,
+    "text": "蓝湾微芯旗舰芯片项目当前整体处于哪个阶段？",
+    "keywords": [
+     "整体阶段",
+     "当前进展"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "蓝湾微芯青鸾三号芯片项目当前整体进展到哪个阶段？"
+    ],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "因此，项目不是“停留在设计阶段”，也不是“已经量产”，而是处于流片后验证与量产准备并行的关键过渡期。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "因此，项目不是“停留在设计阶段”，也不是“已经量产”，而是处于流片后验证与量产准备并行的关键过渡期。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 8,
+    "text": "蓝湾微芯旗舰芯片是否已经量产或正式发布？",
+    "keywords": [
+     "量产",
+     "正式发布"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "蓝湾微芯青鸾三号芯片是否已经量产或正式发布？"
+    ],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "但严格来说，项目尚未进入量产交付：样片仍待陆续寄出，技术开放日尚未举办，量产爬坡仍待确认，能效优势也仍是实验室",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "但严格来说，项目尚未进入量产交付：样片仍待陆续寄出，技术开放日尚未举办，量产爬坡仍待确认，能效优势也仍是实验室",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 35.9,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 2,
+  "supplemented_facets": 2,
+  "supplement_recovered_facets": 2,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 76.0,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "蓝湾微芯 QLX-1103 青鸾三号芯片流片完成后验证进展到哪一步了",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "蓝湾微芯青鸾三号样机测试结果和技术开放日有什么最新安排",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "蓝湾微芯青鸾三号小批量样片寄送和封测产能锁定进展如何",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "蓝湾微芯青鸾三号芯片项目当前整体进展到哪个阶段？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "蓝湾微芯青鸾三号芯片是否已经量产或正式发布？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 6,
+    "text": "蓝湾微芯的旗舰芯片项目进展到哪一步了？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     4,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

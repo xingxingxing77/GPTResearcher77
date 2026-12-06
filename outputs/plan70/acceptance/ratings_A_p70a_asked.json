@@ -1,0 +1,82 @@
+{
+  "evaluator": "A",
+  "ratings": [
+    {"item": "Q01", "facet_index": 0, "asked_by_user": true, "note": "用户问的就是蓝湾微芯旗舰芯片项目，先确认具体指哪款芯片属于该问题的直接展开。"},
+    {"item": "Q01", "facet_index": 1, "asked_by_user": true, "note": "直接回答用户所问的项目处于研发或量产哪个阶段。"},
+    {"item": "Q01", "facet_index": 2, "asked_by_user": true, "note": "流片、样机验证是芯片项目进展的常规阶段，属“进展到哪一步”的直接展开。"},
+    {"item": "Q01", "facet_index": 3, "asked_by_user": true, "note": "样片与封测产能准备是芯片项目进展的常规阶段，属直接展开。"},
+    {"item": "Q01", "facet_index": 4, "asked_by_user": false, "note": "技术开放日是原始问题未提到的具体事件，不看资料想不出来。"},
+    {"item": "Q01", "facet_index": 5, "asked_by_user": true, "note": "询问最近进展的发布时间与来源，紧扣用户所问的项目进展。"},
+    {"item": "Q01", "facet_index": 6, "asked_by_user": true, "note": "风险与待解决约束属于“进展到哪一步”的通常展开。"},
+
+    {"item": "Q02", "facet_index": 0, "asked_by_user": true, "note": "问白鹭新能源储能电站布局的区域与区位，属对比问题的直接展开。"},
+    {"item": "Q02", "facet_index": 1, "asked_by_user": true, "note": "问苍岳新能源储能电站布局的区域与区位，属对比问题的直接展开。"},
+    {"item": "Q02", "facet_index": 2, "asked_by_user": true, "note": "直接对比两家在区域分布与区位选择上的差异。"},
+    {"item": "Q02", "facet_index": 3, "asked_by_user": true, "note": "项目类型与应用场景是对比布局差异的通常维度。"},
+    {"item": "Q02", "facet_index": 4, "asked_by_user": true, "note": "项目数量与投运并网进展是对比布局差异的通常维度。"},
+    {"item": "Q02", "facet_index": 5, "asked_by_user": true, "note": "装机容量与储能规模是对比布局差异的通常维度。"},
+    {"item": "Q02", "facet_index": 6, "asked_by_user": true, "note": "布局模式与商业模式是对比布局差异的通常维度。"},
+
+    {"item": "Q03", "facet_index": 0, "asked_by_user": true, "note": "问项目整体建设进度与关键节点，是用户所问建设进度的直接展开。"},
+    {"item": "Q03", "facet_index": 1, "asked_by_user": true, "note": "问客户签约总体情况，正是用户所问签约情况的直接展开。"},
+    {"item": "Q03", "facet_index": 2, "asked_by_user": false, "note": "出现原始问题未提的衡远云计算和两千个机柜这一具体合同。"},
+    {"item": "Q03", "facet_index": 3, "asked_by_user": true, "note": "签约机柜的上架与交付批次属于签约情况的通常展开。"},
+    {"item": "Q03", "facet_index": 4, "asked_by_user": false, "note": "出现原始问题未提的一号数据中心和2026年12月这一具体节点。"},
+
+    {"item": "Q04", "facet_index": 0, "asked_by_user": true, "note": "先确认新冷库具体指哪个库，属用户问题的直接展开。"},
+    {"item": "Q04", "facet_index": 1, "asked_by_user": true, "note": "直接回答新冷库项目建设进度。"},
+    {"item": "Q04", "facet_index": 2, "asked_by_user": true, "note": "预计完工投用时间属于“建得如何”的通常展开。"},
+
+    {"item": "Q05", "facet_index": 0, "asked_by_user": true, "note": "累计总票房是用户所问票房表现的直接内容。"},
+    {"item": "Q05", "facet_index": 1, "asked_by_user": true, "note": "首周票房与后续走势属票房表现的通常展开。"},
+    {"item": "Q05", "facet_index": 2, "asked_by_user": true, "note": "排片与上座率是票房表现的常规维度。"},
+    {"item": "Q05", "facet_index": 3, "asked_by_user": true, "note": "同期市场排名属于票房表现比较的通常展开。"},
+    {"item": "Q05", "facet_index": 4, "asked_by_user": true, "note": "评分平台评分属于用户所问观众反馈的通常展开。"},
+    {"item": "Q05", "facet_index": 5, "asked_by_user": true, "note": "好评与差评直接对应所问的观众反馈。"},
+    {"item": "Q05", "facet_index": 6, "asked_by_user": true, "note": "二刷讨论属于观众反馈的常见维度。"},
+
+    {"item": "Q06", "facet_index": 0, "asked_by_user": false, "note": "问的是产品与业务定位这一背景信息，不是用户问的机会与风险。"},
+    {"item": "Q06", "facet_index": 1, "asked_by_user": false, "note": "家用便携式呼吸机是原始问题未提的具体产品类别。"},
+    {"item": "Q06", "facet_index": 2, "asked_by_user": true, "note": "直接问竞争格局变化下的市场机会。"},
+    {"item": "Q06", "facet_index": 3, "asked_by_user": true, "note": "直接问竞争格局变化下的风险。"},
+    {"item": "Q06", "facet_index": 4, "asked_by_user": true, "note": "问的是用户明确要求的“结合手头资料”的证据与依据。"},
+
+    {"item": "Q07", "facet_index": 0, "asked_by_user": true, "note": "直接问青梧咖啡的门店扩张策略。"},
+    {"item": "Q07", "facet_index": 1, "asked_by_user": true, "note": "直接问拾光咖啡的门店扩张策略。"},
+    {"item": "Q07", "facet_index": 2, "asked_by_user": true, "note": "直接对比两家门店扩张策略的差异。"},
+    {"item": "Q07", "facet_index": 3, "asked_by_user": true, "note": "直接问青梧咖啡的产品策略。"},
+    {"item": "Q07", "facet_index": 4, "asked_by_user": true, "note": "直接问拾光咖啡的产品策略。"},
+    {"item": "Q07", "facet_index": 5, "asked_by_user": true, "note": "直接对比两家产品策略的差异。"},
+
+    {"item": "Q08", "facet_index": 0, "asked_by_user": true, "note": "问项目整体进度与里程碑，是用户问题的直接展开。"},
+    {"item": "Q08", "facet_index": 1, "asked_by_user": true, "note": "问最近公开披露的推进进展，紧扣用户所问。"},
+    {"item": "Q08", "facet_index": 2, "asked_by_user": false, "note": "出现原始问题未提的西片区计量分区这一具体对象。"},
+    {"item": "Q08", "facet_index": 3, "asked_by_user": false, "note": "出现原始问题未提的东片区计量分区划分评审这一具体事项。"},
+    {"item": "Q08", "facet_index": 4, "asked_by_user": false, "note": "智能水表更换工程是原始问题未提的具体子工程。"},
+    {"item": "Q08", "facet_index": 5, "asked_by_user": false, "note": "管网漏损治理专项第三方复核是原始问题未提的具体事项。"},
+    {"item": "Q08", "facet_index": 6, "asked_by_user": true, "note": "问题、风险与滞后事项属于“推进得如何”的通常展开。"},
+    {"item": "Q08", "facet_index": 7, "asked_by_user": true, "note": "下一步计划与预计完成时间属于通常展开。"},
+
+    {"item": "Q09", "facet_index": 0, "asked_by_user": true, "note": "条目文字与原始问题完全一致，就是用户所问。"},
+
+    {"item": "Q10", "facet_index": 0, "asked_by_user": true, "note": "直接问整体经营趋势向好还是承压。"},
+    {"item": "Q10", "facet_index": 1, "asked_by_user": true, "note": "客流变化是经营趋势的常规维度。"},
+    {"item": "Q10", "facet_index": 2, "asked_by_user": false, "note": "夜游项目是原始问题未提的具体业务。"},
+    {"item": "Q10", "facet_index": 3, "asked_by_user": false, "note": "酒店业务入住率是原始问题未提的具体业务。"},
+    {"item": "Q10", "facet_index": 4, "asked_by_user": false, "note": "对旅行社渠道的依赖是原始问题未提的具体经营结构。"},
+    {"item": "Q10", "facet_index": 5, "asked_by_user": false, "note": "组团社回款风险是原始问题未提的具体风险项。"},
+    {"item": "Q10", "facet_index": 6, "asked_by_user": false, "note": "二次消费增长是原始问题未提的具体经营指标。"},
+    {"item": "Q10", "facet_index": 7, "asked_by_user": false, "note": "联营商户分成是原始问题未提的具体经营安排。"},
+    {"item": "Q10", "facet_index": 8, "asked_by_user": false, "note": "演艺项目淡季上座率是原始问题未提的具体业务。"},
+    {"item": "Q10", "facet_index": 9, "asked_by_user": true, "note": "营收与利润变化是经营趋势的直接内容。"},
+    {"item": "Q10", "facet_index": 10, "asked_by_user": true, "note": "继续问剩余的主要经营风险，属用户所问风险的通常展开。"},
+
+    {"item": "Q11", "facet_index": 0, "asked_by_user": false, "note": "引入原始问题未提及的公司名骏驰租车。"},
+    {"item": "Q11", "facet_index": 1, "asked_by_user": false, "note": "同样出现原始问题未提及的公司名骏驰租车。"},
+    {"item": "Q11", "facet_index": 2, "asked_by_user": false, "note": "问题本身相关，但出现原始问题未提的具体公司名骏驰租车。"},
+    {"item": "Q11", "facet_index": 3, "asked_by_user": false, "note": "同样出现原始问题未提的具体公司名骏驰租车。"},
+    {"item": "Q11", "facet_index": 4, "asked_by_user": false, "note": "同样出现原始问题未提的具体公司名骏驰租车。"},
+
+    {"item": "Q12", "facet_index": 0, "asked_by_user": true, "note": "直接问智能工厂改造项目的整体进展。"}
+  ]
+}

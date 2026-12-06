@@ -1,0 +1,266 @@
+{
+ "task": "SV305",
+ "scenario": "smoke",
+ "tag": "P70B_SV305_on",
+ "pass": 1,
+ "phase": "70b",
+ "query": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+ "date": "2026-12-06 14:17:37",
+ "error": "",
+ "wall_sec": 201.5,
+ "report_chars": 6390,
+ "context_chars": 4044,
+ "cost_usd": 0.32931000000000005,
+ "episodic_memory": false,
+ "plan": [
+  "鹿鸣文旅2026年夜游项目带动下入园人数和餐饮文创消费的经营趋势",
+  "鹿鸣文旅2026年酒店入住率偏低与旅行社渠道依赖带来的主要经营风险",
+  "鹿鸣文旅2026年二次消费结构、演艺淡季上座率和直营渠道转型进展"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "鹿鸣文旅2026年二次消费结构、演艺淡季上座率和直营渠道转型进展",
+   "role": "planned",
+   "context_chars": 1217,
+   "markers": [
+    "SV305-E1",
+    "SV305-E2",
+    "SV305-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鹿鸣文旅2026年酒店入住率偏低与旅行社渠道依赖带来的主要经营风险",
+   "role": "planned",
+   "context_chars": 1218,
+   "markers": [
+    "SV305-E1",
+    "SV305-E2",
+    "SV305-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "鹿鸣文旅2026年夜游项目带动下入园人数和餐饮文创消费的经营趋势",
+   "role": "planned",
+   "context_chars": 388,
+   "markers": [
+    "SV305-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+   "role": "original",
+   "context_chars": 1218,
+   "markers": [
+    "SV305-E1",
+    "SV305-E2",
+    "SV305-E4"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV305/SV305-E2",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     2,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV305/SV305-E4",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     2,
+     4
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV305/SV305-E1",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     2,
+     4
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV305/SV305-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "鹿鸣文旅目前的经营趋势是什么？",
+    "keywords": [
+     "鹿鸣文旅",
+     "目前",
+     "经营趋势"
+    ],
+    "covered_by": [
+     1,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "总体看，鹿鸣文旅呈现“收入端有增量、消费结构有改善、盈利质量与现金流质量仍承压”的分化格局：夜游项目带动入园人数环比上升两成，二次消费占比提高到34%，暑期IP联名项目又提供事件型增量；但酒店平均入住率不足五成、旅行社渠道依赖超过六成、小型组团社坏账风险、联名项目保底分成固定支出等问题，仍在侵蚀利润与回款质量（鹿鸣文旅，n.d.-a，[2](http://127.0.0.1:8766/doc/SV305/SV305-E1)；鹿鸣文旅，n.d.-b，[3](http://127.0.0.1:8766/doc/SV305/SV305-E2)；鹿鸣文旅，n.d.-d，[4](http://127.0.0.1:8766/doc/SV305/SV305-E4)）。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "总体看，鹿鸣文旅呈现“收入端有增量、消费结构有改善、盈利质量与现金流质量仍承压”的分化格局：夜游项目带动入园人数环比上升两成，二次消费占比提高到34%，暑期IP联名项目又提供事件型增量；但酒店平均入住率不足五成、旅行社渠道依赖超过六成、小型组团社坏账风险、联名项目保底分成固定支出等问题，仍在侵蚀利润与回款质量（鹿鸣文旅，n.d.-a，[2](http://127.0.0.1:8766/doc/SV305/SV305-E1)；鹿鸣文旅，n.d.-b，[3](http://127.0.0.1:8766/doc/SV305/SV305-E2)；鹿鸣文旅，n.d.-d，[4](http://127.0.0.1:8766/doc/SV305/SV305-E4)）。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "鹿鸣文旅目前的主要风险有哪些？",
+    "keywords": [
+     "鹿鸣文旅",
+     "目前",
+     "主要风险"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "第二，当前最优先的风险是旅行社渠道回款与酒店低入住率，而不是夜场排队本身。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "第二，当前最优先的风险是旅行社渠道回款与酒店低入住率，而不是夜场排队本身。",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 47.8,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 8.6,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "鹿鸣文旅2026年夜游项目带动下入园人数和餐饮文创消费的经营趋势",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "鹿鸣文旅2026年酒店入住率偏低与旅行社渠道依赖带来的主要经营风险",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     3,
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "鹿鸣文旅2026年二次消费结构、演艺淡季上座率和直营渠道转型进展",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     2,
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

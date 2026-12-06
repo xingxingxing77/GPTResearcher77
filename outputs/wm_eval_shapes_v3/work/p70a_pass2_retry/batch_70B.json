@@ -1,0 +1,29 @@
+{
+ "parallel": 1,
+ "states": [
+  "on"
+ ],
+ "rows": [
+  {
+   "unit": "P70B_SV307_on",
+   "task": "SV307",
+   "state": "on",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 163.7,
+   "error": "",
+   "report_chars": 5153,
+   "cost_usd": 0.27544,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 18.8,
+   "plan_coverage_error": "",
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  }
+ ],
+ "budget_cap": 1.1,
+ "cost_usd": 0.2754,
+ "cost_scope": "本轮已完成单元的累计花费（含 --resume 跳过的既有单元）；触发熔断的单元不计"
+}

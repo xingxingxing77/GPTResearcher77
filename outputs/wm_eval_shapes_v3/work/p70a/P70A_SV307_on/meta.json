@@ -1,0 +1,377 @@
+{
+ "task": "SV307",
+ "scenario": "smoke",
+ "tag": "P70A_SV307_on",
+ "pass": 1,
+ "phase": "70a",
+ "query": "青梧咖啡和拾光咖啡在门店扩张与产品策略上有哪些不同？",
+ "date": "2026-12-06 13:58:24",
+ "error": "",
+ "wall_sec": 178.4,
+ "report_chars": 7754,
+ "context_chars": 3928,
+ "cost_usd": 0.311775,
+ "episodic_memory": false,
+ "plan": [
+  "青梧咖啡和拾光咖啡门店扩张模式对比 直营加盟 门店数量 选址策略 2026年",
+  "青梧咖啡和拾光咖啡产品策略对比 平价美式 手冲单品 客单价 菜单更新 外卖场景",
+  "青梧咖啡与拾光咖啡扩张速度和产品线差异 中央工厂 城市烘焙坊 门店店型 最新信息"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "青梧咖啡和拾光咖啡门店扩张模式对比 直营加盟 门店数量 选址策略 2026年",
+   "role": "planned",
+   "context_chars": 1197,
+   "markers": [
+    "SV307-E1",
+    "SV307-E2",
+    "SV307-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "青梧咖啡和拾光咖啡产品策略对比 平价美式 手冲单品 客单价 菜单更新 外卖场景",
+   "role": "planned",
+   "context_chars": 392,
+   "markers": [
+    "SV307-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "青梧咖啡与拾光咖啡扩张速度和产品线差异 中央工厂 城市烘焙坊 门店店型 最新信息",
+   "role": "planned",
+   "context_chars": 1168,
+   "markers": [
+    "SV307-E2",
+    "SV307-E3",
+    "SV307-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "青梧咖啡和拾光咖啡在门店扩张与产品策略上有哪些不同？",
+   "role": "original",
+   "context_chars": 1168,
+   "markers": [
+    "SV307-E2",
+    "SV307-E3",
+    "SV307-E4"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "青梧咖啡和拾光咖啡在门店扩张与产品策略上有哪些不同？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV307/SV307-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV307/SV307-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV307/SV307-E4",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV307/SV307-E3",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "青梧咖啡在门店扩张方面采取了什么策略？",
+    "keywords": [
+     "青梧咖啡",
+     "门店扩张",
+     "策略"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "青梧咖啡门店数为四百二十家，覆盖四十余座城市，新店选址向写字楼与高校周边倾斜，标准店型装修周期压缩到二十一天；同时开放县域加盟，首批十个县域名额已全部签约，首份样本协议编号为 QW-SG-0773。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "青梧咖啡门店数为四百二十家，覆盖四十余座城市，新店选址向写字楼与高校周边倾斜，标准店型装修周期压缩到二十一天；同时开放县域加盟，首批十个县域名额已全部签约，首份样本协议编号为 QW-SG-0773。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "拾光咖啡在门店扩张方面采取了什么策略？",
+    "keywords": [
+     "拾光咖啡",
+     "门店扩张",
+     "策略"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "拾光咖啡则坚持直营，门店只有八十六家，全部布局在一二线城市核心商圈，暂不开放任何形式的加盟；店型以三十至五十平米的小店为主，配备手冲吧台与六席卡座。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "拾光咖啡则坚持直营，门店只有八十六家，全部布局在一二线城市核心商圈，暂不开放任何形式的加盟；店型以三十至五十平米的小店为主，配备手冲吧台与六席卡座。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 3,
+    "text": "青梧咖啡与拾光咖啡的门店扩张策略有哪些不同？",
+    "keywords": [
+     "青梧咖啡",
+     "拾光咖啡",
+     "门店扩张",
+     "差异"
+    ],
+    "covered_by": [
+     1,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "策略推断是：青梧咖啡把县域加盟当作“增量复制单元”，其扩张边界不在门店数量本身，而在加盟治理能力；拾光咖啡把核心商圈直营店当作“品质控制单元”，其扩张边界不在选址意愿，而在自有现金流和核心商圈容量。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "策略推断是：青梧咖啡把县域加盟当作“增量复制单元”，其扩张边界不在门店数量本身，而在加盟治理能力；拾光咖啡把核心商圈直营店当作“品质控制单元”，其扩张边界不在选址意愿，而在自有现金流和核心商圈容量。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 4,
+    "text": "青梧咖啡在产品策略方面采取了什么策略？",
+    "keywords": [
+     "青梧咖啡",
+     "产品策略",
+     "产品"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "媒体对比稿给出的产品事实是：青梧咖啡主打九点九元的平价美式，SKU精简，出杯速度快，高峰时段的单店出品效率成为其核心指标；拾光咖啡以手冲单品为主打，客单价三十元左右，菜单按产季更换，每季保留三款经典款兜底。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "媒体对比稿给出的产品事实是：青梧咖啡主打九点九元的平价美式，SKU精简，出杯速度快，高峰时段的单店出品效率成为其核心指标；拾光咖啡以手冲单品为主打，客单价三十元左右，菜单按产季更换，每季保留三款经典款兜底。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 5,
+    "text": "拾光咖啡在产品策略方面采取了什么策略？",
+    "keywords": [
+     "拾光咖啡",
+     "产品策略",
+     "产品"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "媒体对比稿给出的产品事实是：青梧咖啡主打九点九元的平价美式，SKU精简，出杯速度快，高峰时段的单店出品效率成为其核心指标；拾光咖啡以手冲单品为主打，客单价三十元左右，菜单按产季更换，每季保留三款经典款兜底。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "媒体对比稿给出的产品事实是：青梧咖啡主打九点九元的平价美式，SKU精简，出杯速度快，高峰时段的单店出品效率成为其核心指标；拾光咖啡以手冲单品为主打，客单价三十元左右，菜单按产季更换，每季保留三款经典款兜底。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 6,
+    "text": "青梧咖啡与拾光咖啡的产品策略有哪些不同？",
+    "keywords": [
+     "青梧咖啡",
+     "拾光咖啡",
+     "产品策略",
+     "差异"
+    ],
+    "covered_by": [
+     2,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "策略推断是：青梧咖啡用低价、精简SKU和出杯速度做高频效率，产品策略的目标是让门店在高峰时段快速放量；拾光咖啡用中高客单、产季菜单和三款经典款做品质复购，产品策略的目标是让顾客为风味和到店体验重复购买。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "策略推断是：青梧咖啡用低价、精简SKU和出杯速度做高频效率，产品策略的目标是让门店在高峰时段快速放量；拾光咖啡用中高客单、产季菜单和三款经典款做品质复购，产品策略的目标是让顾客为风味和到店体验重复购买。",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 15.3,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 28.9,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "青梧咖啡和拾光咖啡门店扩张模式对比 直营加盟 门店数量 选址策略 2026年",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "青梧咖啡和拾光咖啡产品策略对比 平价美式 手冲单品 客单价 菜单更新 外卖场景",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "青梧咖啡与拾光咖啡扩张速度和产品线差异 中央工厂 城市烘焙坊 门店店型 最新信息",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     1,
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "青梧咖啡和拾光咖啡在门店扩张与产品策略上有哪些不同？",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     1,
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

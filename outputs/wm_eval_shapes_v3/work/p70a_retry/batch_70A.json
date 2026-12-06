@@ -1,0 +1,47 @@
+{
+ "parallel": 2,
+ "states": [
+  "on"
+ ],
+ "rows": [
+  {
+   "unit": "P70A_SV301_on",
+   "task": "SV301",
+   "state": "on",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 260.2,
+   "error": "",
+   "report_chars": 4660,
+   "cost_usd": 0.3123,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 33.6,
+   "plan_coverage_error": "",
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  },
+  {
+   "unit": "P70A_SV304_on",
+   "task": "SV304",
+   "state": "on",
+   "pass": 1,
+   "exit": 0,
+   "wall_sec": 252.7,
+   "error": "",
+   "report_chars": 9546,
+   "cost_usd": 0.409825,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 56.8,
+   "plan_coverage_error": "",
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  }
+ ],
+ "budget_cap": 1.8,
+ "cost_usd": 0.7221,
+ "cost_scope": "本轮已完成单元的累计花费（含 --resume 跳过的既有单元）；触发熔断的单元不计"
+}
