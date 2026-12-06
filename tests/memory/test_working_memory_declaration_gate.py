@@ -172,6 +172,8 @@ def test_all_verdicts_asked_prints_all_in_order(monkeypatch, list_facets) -> Non
         researcher = _make_researcher(shape)
         report, calls = _write(monkeypatch, researcher, _gate_reply([True, True, True]))
         assert len(calls) == 1, name
+        # 声明门与答案核对共用同一个输出上限常量（v6/v7：65536，防思考吃光正文）
+        assert calls[0]["max_tokens"] == writer_mod._ANSWER_COVERAGE_MAX_TOKENS == 65536, name
         _assert_body_untouched(report)
         lines = _declaration_lines(report)
         expected = [

@@ -351,7 +351,8 @@ def test_prompt_input_is_query_facets_and_body(monkeypatch) -> None:
         assert tail.rstrip().endswith(shape["body"].rstrip()), name   # 正文在最后
         assert HEADING not in tail, name                              # 送进去的正文不含声明小节
         kwargs = captured["llm"]
-        assert kwargs["max_tokens"] == 8192 and kwargs["temperature"] == 0.2, name
+        assert kwargs["max_tokens"] == writer_mod._ANSWER_COVERAGE_MAX_TOKENS == 65536, name
+        assert kwargs["temperature"] == 0.2, name
         assert kwargs["model"] == "fake-model" and kwargs["llm_provider"] == "fake", name
         assert callable(kwargs["cost_callback"]), name                # 花费必须记账
 

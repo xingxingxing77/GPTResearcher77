@@ -264,7 +264,7 @@ async def call_llm(prompt: str, recorder: CostRecorder) -> tuple[str, float, str
                 model=model,
                 llm_provider="openai",
                 temperature=0.2,
-                max_tokens=8192,
+                max_tokens=product_writer._ANSWER_COVERAGE_MAX_TOKENS,
                 llm_kwargs=llm_kwargs,
                 cost_callback=recorder,
             ),

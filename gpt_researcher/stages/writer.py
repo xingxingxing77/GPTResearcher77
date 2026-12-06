@@ -57,6 +57,12 @@ facet_index 从 0 开始，与方面清单顺序一致；条数必须等于方�
 # 超时只让这次核对记 fallback，不拒绝交付报告。回滚：调小本常量。
 _ANSWER_COVERAGE_TIMEOUT_S = 180
 
+# plan/70 v6/v7：答案核对与声明门两处调用的输出上限。思考型模型把"思考＋正文"
+# 算在同一份额度里；8192 会被思考吃满、正文为空（A1 实测 24 次里 2 次）。
+# 65536 是"思考＋JSON 正文"够用的天花板（端点实测接受 16384/32768/65536），
+# 不是模型最大。回滚：调小本常量（但不要低于 8192）。
+_ANSWER_COVERAGE_MAX_TOKENS = 65536
+
 # plan/70 修法一：声明门提示词（plan/70 附录 B v2 原文；校准第 2 轮 a–d 通过后定稿）。
 # 无示例、无实体/年份/指标/题型词；改写需新预注册。
 _DECLARATION_GATE_PROMPT = """你是研究报告的声明把关员。给你用户的原始问题，和若干条准备写进报告末尾"未覆盖/未完成方面"的条目。逐条判断：这条问的事，是不是用户原始问题所问的。
@@ -439,7 +445,7 @@ class ReportGenerator:
                 model=cfg.fast_llm_model,
                 llm_provider=cfg.fast_llm_provider,
                 temperature=0.2,
-                max_tokens=8192,
+                max_tokens=_ANSWER_COVERAGE_MAX_TOKENS,
                 llm_kwargs=getattr(cfg, "llm_kwargs", None),
                 cost_callback=self.researcher.add_costs,
             )
@@ -526,7 +532,7 @@ class ReportGenerator:
                 model=cfg.fast_llm_model,
                 llm_provider=cfg.fast_llm_provider,
                 temperature=0.2,
-                max_tokens=8192,
+                max_tokens=_ANSWER_COVERAGE_MAX_TOKENS,
                 llm_kwargs=getattr(cfg, "llm_kwargs", None),
                 cost_callback=self.researcher.add_costs,
             )
