@@ -189,13 +189,18 @@ def _appendix_a_prompt() -> str:
     return appendix.split("```", 2)[1].strip()
 
 
-def test_product_prompt_is_the_calibrated_v1() -> None:
-    """产品里的核对提示词 = 校准重放用的提示词 v1 = 计划附录 A 的原文（逐字相同）。"""
+def test_product_prompt_is_the_calibrated_v1_plus_plan70_sentence() -> None:
+    """产品提示词 = 校准过的原版 v1 ＋ plan/70 附录 A 的加严一句（逐字相同，无示例）。"""
     import p136_a_plan69_replay as replay
     from gpt_researcher.stages import writer as writer_mod
 
-    assert writer_mod._ANSWER_COVERAGE_PROMPT == replay.PROMPT_V1
-    assert writer_mod._ANSWER_COVERAGE_PROMPT == _appendix_a_prompt()
+    anchor = "判“未回答”时 quote 留空。"
+    suffix = "摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。"
+    expected = replay.PROMPT_V1.replace(anchor, anchor + suffix)
+    assert expected.count(suffix) == 1
+    assert writer_mod._ANSWER_COVERAGE_PROMPT == expected
+    assert writer_mod._ANSWER_COVERAGE_PROMPT == _appendix_a_prompt().replace(anchor, anchor + suffix)
+    assert "示例" not in writer_mod._ANSWER_COVERAGE_PROMPT
     # 输入拼法也与校准重放一致：任务 → 方面清单 → 报告正文
     built = writer_mod._build_answer_coverage_prompt("任务甲", ["方面一", "方面二"], "正文。")
     assert built.endswith("原始任务：任务甲\n方面清单（编号从 0 开始）：\n0. 方面一\n1. 方面二\n报告正文：\n正文。")

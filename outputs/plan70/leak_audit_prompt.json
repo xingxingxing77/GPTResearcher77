@@ -1,0 +1,645 @@
+{
+ "range": "工作区相对 HEAD",
+ "volumes": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_domains/holdout": 8,
+  "outputs/wm_eval_shapes_v3/frozen": 52
+ },
+ "product": {
+  "added_lines": 108,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 334,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 335,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 336,
+    "literal": "raw",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 337,
+    "literal": "verified_by",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 342,
+    "literal": "l1",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 342,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 347,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 49,
+    "literal": "4. 判“已回答”时，从报告正文原样摘录一句能回答该方面的话；判“未回答”时 quote 留空。摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 174,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 174,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 175,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 176,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 177,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 181,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 181,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 181,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 181,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 181,
+    "literal": "empty_response",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 181,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 184,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 184,
+    "literal": "fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 184,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 184,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 184,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 190,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 192,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 194,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 195,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 195,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 195,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 195,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 195,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 525,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 525,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 525,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 530,
+    "literal": "llm_kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 540,
+    "literal": "答案覆盖检查未完成（%.1fs）：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 540,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 540,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 543,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 544,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 544,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 548,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 551,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 552,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 552,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 553,
+    "literal": "raw",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 554,
+    "literal": "verified_by",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 554,
+    "literal": "l1",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 554,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 560,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 560,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 564,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 566,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 567,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 568,
+    "literal": "unknown",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "tests": {
+  "added_lines": 66,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 197,
+    "literal": "判“未回答”时 quote 留空。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 198,
+    "literal": "摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_plan69_tooling.py",
+    "line": 203,
+    "literal": "示例",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 218,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 219,
+    "literal": "l1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 315,
+    "literal": "这句不在报告里",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 317,
+    "literal": "l1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 574,
+    "literal": "摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 576,
+    "literal": "判“未回答”时 quote 留空。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 578,
+    "literal": "示例",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 580,
+    "literal": "_ANSWER_QUOTE_SIM_THRESHOLD",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 581,
+    "literal": "_ANSWER_QUOTE_RECHECK",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 587,
+    "literal": "answers",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 588,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 588,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 588,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 588,
+    "literal": "报告里的原句。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 589,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 589,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 589,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 589,
+    "literal": "改写过的句子。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 590,
+    "literal": "facet_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 590,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 590,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 593,
+    "literal": "报告里的原句。别的内容。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 595,
+    "literal": "问题",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 597,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 597,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 597,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 598,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 598,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 598,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 600,
+    "literal": "quotes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 600,
+    "literal": "报告里的原句。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 600,
+    "literal": "改写过的句子。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 605,
+    "literal": "不是 JSON",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 611,
+    "literal": "连接断了",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 613,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 613,
+    "literal": "empty_response",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 613,
+    "literal": "RuntimeError",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 615,
+    "literal": "正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 617,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 618,
+    "literal": "source",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 618,
+    "literal": "fallback",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ }
+}

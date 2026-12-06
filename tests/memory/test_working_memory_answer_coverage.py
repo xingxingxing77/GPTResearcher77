@@ -215,6 +215,8 @@ def test_all_answered_has_no_declaration(monkeypatch) -> None:
         state = researcher.research_context.state
         assert [f.answer_status for f in state.facets] == ["answered"] * 3, name
         assert [f.answer_quote for f in state.facets] == shape["quotes"], name
+        assert [f.answer_quote_raw for f in state.facets] == shape["quotes"], name
+        assert [f.answer_verified_by for f in state.facets] == ["l1"] * 3, name
         assert state.answer_coverage_source == "llm" and state.answer_coverage_measured is True, name
         assert researcher.research_context.answer_coverage == 1.0, name
 
@@ -309,6 +311,10 @@ def test_quote_mismatch_only_that_facet_unknown(monkeypatch, list_facets) -> Non
         facets = state.facets
         assert [f.answer_status for f in facets] == ["answered", "unknown", "missing"], name
         assert facets[0].answer_quote == shape["quotes"][0] and facets[1].answer_quote == "", name
+        # plan/70 修法二：判了已答但原句对不上，模型原样摘句仍留存，确认层级为空
+        assert facets[1].answer_quote_raw == "这句不在报告里", name
+        assert facets[1].answer_verified_by == "", name
+        assert facets[0].answer_verified_by == "l1", name
         _assert_no_missing_left_undeclared(researcher)
 
 
@@ -559,3 +565,54 @@ def test_parse_rejects_non_bool_answered_and_bad_shapes() -> None:
     for reply, count, reason in cases:
         rows, got = writer_mod._parse_answer_coverage(reply, count)
         assert rows is None and got == reason, (reply, reason)
+
+
+# ---------------------------------------------------------------- plan/70 修法二：加严命令与摘句留存
+
+
+def test_hardened_prompt_has_sentence_once_and_no_dead_layers() -> None:
+    suffix = "摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。"
+    assert writer_mod._ANSWER_COVERAGE_PROMPT.count(suffix) == 1
+    anchor = "判“未回答”时 quote 留空。"
+    assert writer_mod._ANSWER_COVERAGE_PROMPT.index(suffix) > writer_mod._ANSWER_COVERAGE_PROMPT.index(anchor)
+    assert "示例" not in writer_mod._ANSWER_COVERAGE_PROMPT
+    # plan/70 §3.1.1 规则 3/4 判定不加第 2、3 层：不实现、不留死代码
+    assert not hasattr(writer_mod, "_ANSWER_QUOTE_SIM_THRESHOLD")
+    assert not hasattr(writer_mod, "_ANSWER_QUOTE_RECHECK")
+
+
+def test_check_answer_coverage_llm_keeps_raw_quotes_and_statuses() -> None:
+    async def llm_call(prompt: str) -> str:
+        assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
+        return json.dumps({"answers": [
+            {"facet_index": 0, "answered": True, "quote": "报告里的原句。"},
+            {"facet_index": 1, "answered": True, "quote": "改写过的句子。"},
+            {"facet_index": 2, "answered": False, "quote": ""},
+        ]}, ensure_ascii=False)
+
+    body = "报告里的原句。别的内容。"
+    statuses, meta = asyncio.run(
+        writer_mod.check_answer_coverage_llm("问题", ["甲", "乙", "丙"], body, llm_call)
+    )
+    assert statuses == ["answered", "unknown", "missing"]
+    assert (meta["source"], meta["error"]) == ("llm", "")
+    # 判了已答、原句对不上的，原样摘句也留存（供事后复核）
+    assert meta["quotes"] == ["报告里的原句。", "改写过的句子。", ""]
+
+
+def test_check_answer_coverage_llm_failure_paths() -> None:
+    async def bad_json(prompt: str) -> str:
+        return "不是 JSON"
+
+    async def empty(prompt: str) -> str:
+        return ""
+
+    async def boom(prompt: str) -> str:
+        raise RuntimeError("连接断了")
+
+    for fn, error in ((bad_json, "parse_failed"), (empty, "empty_response"), (boom, "RuntimeError")):
+        statuses, meta = asyncio.run(
+            writer_mod.check_answer_coverage_llm("q", ["甲"], "正文", fn)
+        )
+        assert statuses is None and meta["error"] == error
+        assert meta["source"] == "fallback"

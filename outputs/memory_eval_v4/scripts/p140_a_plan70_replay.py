@@ -39,6 +39,20 @@ from gpt_researcher.utils.llm import create_chat_completion  # noqa: E402
 
 DECL_RE = re.compile(r"##\s*未覆盖/未完成方面\s*\n.*$", re.S)
 
+# plan/69 附录 A 提示词 v1 原文（plan/70 修法二之前的版本；冻结在此，
+# 产品提示词已换成加严版 v2，取证重放的 v1 必须仍用这份原文）。
+ANSWER_COVERAGE_PROMPT_V1 = """你是研究报告的答案覆盖检查器。给定原始任务、任务拆出的方面清单和报告正文，逐个判断：报告正文是否回答了该方面。
+
+判定规则：
+1. 报告正文里有针对该方面的具体陈述，才算已回答。只是出现相关的话题、名词或小标题，而没有给出该方面所要的具体信息，算未回答。
+2. 只看报告正文。不要用你自己的知识替报告补答，也不要评价回答对不对、全不全。
+3. 方面清单里的每一个方面都要给出结论，一个都不能漏。
+4. 判“已回答”时，从报告正文原样摘录一句能回答该方面的话；判“未回答”时 quote 留空。
+
+只输出 JSON，不要解释：
+{"answers": [{"facet_index": 0, "answered": true, "quote": "报告原句"}, {"facet_index": 1, "answered": false, "quote": ""}]}
+facet_index 从 0 开始，与方面清单顺序一致；条数必须等于方面数。"""
+
 # plan/70 附录 B 提示词 v1（原文；校准通过的版本回填 plan/70 §6）
 GATE_PROMPT_V1 = """你是研究报告的声明把关员。给你用户的原始问题，和若干条准备写进报告末尾"未覆盖/未完成方面"的条目。逐条判断：这条问的事，是不是用户原始问题所问的。
 
@@ -123,11 +137,8 @@ def strip_declaration(report: str) -> str:
 
 
 def build_prompt_v2() -> str:
-    """命令 v2：产品 v1 提示词规则 4 末尾追加附录 A 那一句，其余不动。"""
-    anchor = "判“未回答”时 quote 留空。"
-    v1 = product_writer._ANSWER_COVERAGE_PROMPT
-    assert v1.count(anchor) == 1, "产品 v1 提示词的规则 4 锚点不唯一，请人工核对附录 A 拼法"
-    return v1.replace(anchor, anchor + PROMPT_V2_SUFFIX)
+    """命令 v2：产品现行提示词（plan/70 修法二起＝v1 规则 4 末尾加严一句）。"""
+    return product_writer._ANSWER_COVERAGE_PROMPT
 
 
 def quote_coverage(quote: str, report_body: str) -> float:
@@ -274,13 +285,11 @@ def parse_gate(raw: str, count: int) -> tuple[list[bool] | None, str]:
 def build_full_input(prompt_text: str, query: str, facet_texts: list[str], body: str) -> str:
     """提示词正文 ＋ 与产品 _build_answer_coverage_prompt 完全相同的输入拼装。
 
-    v1 直接用产品拼装；v2 的输入部分取自产品拼装结果，保证两版输入逐字一致、
-    只有提示词正文不同（2026-12-05 修正：此前 v2 漏拼输入，模型只收到规则）。
+    输入部分一律从产品拼装结果里截取（产品提示词前缀之后的整段），
+    v1 用冻结常量、v2 用产品现行提示词，两版只有提示词正文不同、输入逐字一致。
     """
-    full_v1 = product_writer._build_answer_coverage_prompt(query, facet_texts, body)
-    if prompt_text == product_writer._ANSWER_COVERAGE_PROMPT:
-        return full_v1
-    input_part = full_v1[len(product_writer._ANSWER_COVERAGE_PROMPT) + 2:]
+    full_product = product_writer._build_answer_coverage_prompt(query, facet_texts, body)
+    input_part = full_product[len(product_writer._ANSWER_COVERAGE_PROMPT) + 2:]
     return prompt_text + "\n\n" + input_part
 
 
@@ -336,7 +345,7 @@ async def run_forensic(out_dir: Path, concurrency: int = 2, versions: tuple[str,
     for u in units:
         if "v1" in versions:
             jobs.append((u, "v1", build_full_input(
-                product_writer._ANSWER_COVERAGE_PROMPT, u["query"], [f["text"] for f in u["facets"]], u["body"])))
+                ANSWER_COVERAGE_PROMPT_V1, u["query"], [f["text"] for f in u["facets"]], u["body"])))
         if "v2" in versions:
             jobs.append((u, "v2", build_full_input(
                 prompt_v2, u["query"], [f["text"] for f in u["facets"]], u["body"])))
@@ -494,15 +503,19 @@ async def run_gate_calib(out_dir: Path, concurrency: int = 2, prompt_version: st
 # ---------------------------------------------------------------- product 模式（A1/A2）
 
 
-async def run_product(out_dir: Path, concurrency: int = 2) -> dict:
+async def run_product(out_dir: Path, concurrency: int = 2, skip_a2: bool = False) -> dict:
     """直接调产品抽出来的两个模块级函数（步骤 3 之后才存在；缺了就报错停下）。
 
     产品函数返回 None（整次作废）的单元按分诊补跑一次，两次结果都留；补跑仍作废的单元
-    单列 excluded，不进 A1/A2 计数。
+    单列 excluded，不进 A1/A2 计数。--skip-a2：只跑 A1（plan/70 v4：声明门不采纳，
+    A2 没有可对账的读数，不运行）。A1 只依赖 check_answer_coverage_llm，
+    A2 才依赖 confirm_declaration_items。
     """
-    confirm = getattr(product_writer, "confirm_declaration_items", None)
     check = getattr(product_writer, "check_answer_coverage_llm", None)
-    missing = [n for n, f in (("confirm_declaration_items", confirm), ("check_answer_coverage_llm", check)) if f is None]
+    confirm = getattr(product_writer, "confirm_declaration_items", None)
+    missing = [n for n, f in (("check_answer_coverage_llm", check),) if f is None]
+    if not skip_a2 and confirm is None:
+        missing.append("confirm_declaration_items")
     if missing:
         raise SystemExit(f"产品模块还没有可重放的函数：{missing}（先做步骤 3 产品编码）")
 
@@ -568,9 +581,9 @@ async def run_product(out_dir: Path, concurrency: int = 2) -> dict:
         return row
 
     a1_units = load_units(ON_PASS_ROOTS, on_only=True)
-    a2_units = load_units(ON_PASS_ROOTS, on_only=False)
+    a2_units = [] if skip_a2 else load_units(ON_PASS_ROOTS, on_only=False)
     a1 = await asyncio.gather(*(a1_one(u) for u in a1_units))
-    a2 = await asyncio.gather(*(a2_one(u) for u in a2_units))
+    a2 = [] if skip_a2 else await asyncio.gather(*(a2_one(u) for u in a2_units))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "product_replay_rows.json").write_text(
         json.dumps({"A1": a1, "A2": a2}, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -602,6 +615,7 @@ async def run_product(out_dir: Path, concurrency: int = 2) -> dict:
             },
         },
         "A2": {
+            "skipped": skip_a2,
             "units": len(a2),
             "excluded_units": [r["unit"] for r in a2 if not r["parse_ok"]],
             "empty_input_units": [r["unit"] for r in a2 if r["empty_input"]],
@@ -622,6 +636,7 @@ def main() -> None:
     ap.add_argument("--concurrency", type=int, default=2)
     ap.add_argument("--versions", default="v1,v2", help="forensic 模式跑哪几版命令（逗号分隔；v2 单独重跑用 v2）")
     ap.add_argument("--gate-prompt", default="v1", choices=["v1", "v2"], help="gate-calib 用哪版声明门提示词")
+    ap.add_argument("--skip-a2", action="store_true", help="product 模式只跑 A1（A2 不运行）")
     ap.add_argument("--rows", default=None, help="recompute-forensic：已存的 forensic_rows.json（不重调模型）")
     args = ap.parse_args()
     load_env()
@@ -641,7 +656,7 @@ def main() -> None:
         assert saved_units == {u["unit"] for u in units}, "存档单元集合与现算不一致"
         summarize_forensic(units, saved["results"], versions, out_dir)
     else:
-        asyncio.run(run_product(out_dir, args.concurrency))
+        asyncio.run(run_product(out_dir, args.concurrency, skip_a2=args.skip_a2))
 
 
 if __name__ == "__main__":

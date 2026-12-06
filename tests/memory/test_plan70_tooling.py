@@ -22,12 +22,12 @@ import p140_c_plan70_acceptance as acc  # noqa: E402
 # ---------------------------------------------------------------- p140_a：命令 v2 与解析
 
 
-def test_prompt_v2_appends_rule4_sentence_once():
-    v1 = replay.product_writer._ANSWER_COVERAGE_PROMPT
+def test_prompt_v2_is_frozen_v1_plus_suffix_once():
+    v1 = replay.ANSWER_COVERAGE_PROMPT_V1
     v2 = replay.build_prompt_v2()
-    assert replay.PROMPT_V2_SUFFIX in v2
+    assert v2 == replay.product_writer._ANSWER_COVERAGE_PROMPT
     assert v2.count(replay.PROMPT_V2_SUFFIX) == 1
-    # 其余不动：v2 = v1 在规则 4 末尾（锚点句之后）插一句，前中后三段逐一相等
+    # 其余不动：v2 = 冻结的 v1 在规则 4 末尾（锚点句之后）插一句，前中后三段逐一相等
     anchor = "判“未回答”时 quote 留空。"
     head, sep, tail = v1.partition(anchor)
     assert sep == anchor
@@ -35,18 +35,26 @@ def test_prompt_v2_appends_rule4_sentence_once():
     assert "示例" not in v2
 
 
+def test_frozen_v1_matches_plan69_appendix():
+    """p140_a 冻结的 v1 必须仍是 plan/69 附录 A 原文（产品换成加严版后，v1 重放不能变）。"""
+    text = (ROOT / "plan" / "69-答案覆盖检查与逐方面声明-2026-12-05.md").read_text(encoding="utf-8")
+    appendix = text.split("## 附录 A", 1)[1].split("```", 2)[1].strip()
+    assert replay.ANSWER_COVERAGE_PROMPT_V1 == appendix
+
+
 def test_forensic_full_input_v2_shares_product_assembly():
-    """v2 的输入部分必须与产品拼装逐字一致（2026-12-05 v2 漏拼输入事故的回归钉）。"""
+    """两版的输入部分必须与产品拼装逐字一致（2026-12-05 v2 漏拼输入事故的回归钉）。"""
     u_query, u_facets, u_body = "甲项目进展如何", ["甲项目进展", "乙方面"], "报告正文。"
-    full_v1 = replay.product_writer._build_answer_coverage_prompt(u_query, u_facets, u_body)
+    product_full = replay.product_writer._build_answer_coverage_prompt(u_query, u_facets, u_body)
+    input_part = product_full[len(replay.product_writer._ANSWER_COVERAGE_PROMPT) + 2:]
     v2_text = replay.build_prompt_v2()
     full_v2 = replay.build_full_input(v2_text, u_query, u_facets, u_body)
+    full_v1 = replay.build_full_input(replay.ANSWER_COVERAGE_PROMPT_V1, u_query, u_facets, u_body)
     # 两版只有提示词正文不同；输入部分（原始任务/方面清单/报告正文）逐字相同
-    assert full_v2 == v2_text + "\n\n" + full_v1[len(replay.product_writer._ANSWER_COVERAGE_PROMPT) + 2:]
-    assert full_v2.endswith(full_v1[len(replay.product_writer._ANSWER_COVERAGE_PROMPT) + 2:])
+    assert full_v2 == v2_text + "\n\n" + input_part
+    assert full_v1 == replay.ANSWER_COVERAGE_PROMPT_V1 + "\n\n" + input_part
+    assert full_v2.endswith(input_part) and full_v1.endswith(input_part)
     assert "原始任务：甲项目进展如何" in full_v2 and "报告正文：" in full_v2
-    # v1 走产品原拼装
-    assert replay.build_full_input(replay.product_writer._ANSWER_COVERAGE_PROMPT, u_query, u_facets, u_body) == full_v1
 
 
 def test_parse_gate_ok_and_failures():

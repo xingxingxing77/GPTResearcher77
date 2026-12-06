@@ -36,14 +36,17 @@ def _no_source_refusal(query: str) -> str:
     )
 
 
-# plan/69 附录 A：答案覆盖检查提示词 v1（校准重放门通过的版本；无示例、无实体/指标/题型词）。
+# plan/69 附录 A：答案覆盖检查提示词 v1；plan/70 修法二按 §3.1.1 规则 2 换成加严版 v2
+# （附录 A：规则 4 末尾追加一句"摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。"，
+# 其余不动、无示例；校准重放 v2 误降级 0、v1 误降级 11，规则 3/4 判定不加第 2、3 层）。
+# 无实体/指标/题型词；改写需新预注册。
 _ANSWER_COVERAGE_PROMPT = """你是研究报告的答案覆盖检查器。给定原始任务、任务拆出的方面清单和报告正文，逐个判断：报告正文是否回答了该方面。
 
 判定规则：
 1. 报告正文里有针对该方面的具体陈述，才算已回答。只是出现相关的话题、名词或小标题，而没有给出该方面所要的具体信息，算未回答。
 2. 只看报告正文。不要用你自己的知识替报告补答，也不要评价回答对不对、全不全。
 3. 方面清单里的每一个方面都要给出结论，一个都不能漏。
-4. 判“已回答”时，从报告正文原样摘录一句能回答该方面的话；判“未回答”时 quote 留空。
+4. 判“已回答”时，从报告正文原样摘录一句能回答该方面的话；判“未回答”时 quote 留空。摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。
 
 只输出 JSON，不要解释：
 {"answers": [{"facet_index": 0, "answered": true, "quote": "报告原句"}, {"facet_index": 1, "answered": false, "quote": ""}]}
@@ -150,6 +153,46 @@ def _parse_answer_coverage(raw: str, count: int) -> tuple[list[tuple[bool, str]]
             return None, "parse_failed"
         by_index[index] = (answered, str(item.get("quote") or ""))
     return [by_index[i] for i in range(count)], ""
+
+
+async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_body: str, llm_call) -> tuple[list[str] | None, dict]:
+    """plan/70 修法二第 2 步：调模型核对"报告答没答每个方面"，并逐方面校验原句。
+
+    模块级函数：产品写报告流程与重放脚本都调它，保证是同一份逻辑。
+    llm_call 是 async (prompt: str) -> str。等待上限 _ANSWER_COVERAGE_TIMEOUT_S；
+    超时、出错、空文本、解析失败、条数或编号对不上 → 返回 (None, meta) 整次作废。
+    返回 (按方面顺序的状态列表 answered/missing/unknown, meta{source, seconds, error, quotes})；
+    quotes 是模型的原样摘句（与方面顺序对齐，供账本留存），校验没过也保留。
+    """
+    facets = [str(text or "") for text in (facet_texts or [])]
+    prompt = _build_answer_coverage_prompt(query, facets, report_body)
+    started = time.monotonic()
+    try:
+        raw = await asyncio.wait_for(llm_call(prompt), timeout=_ANSWER_COVERAGE_TIMEOUT_S)
+    except Exception as exc:  # noqa: BLE001 —— 分诊需要留下错误名
+        return None, {
+            "source": "fallback",
+            "seconds": round(time.monotonic() - started, 1),
+            "error": type(exc).__name__,
+            "quotes": [],
+        }
+    elapsed = round(time.monotonic() - started, 1)
+    if not str(raw or "").strip():
+        return None, {"source": "fallback", "seconds": elapsed, "error": "empty_response", "quotes": []}
+    rows, reason = _parse_answer_coverage(raw, len(facets))
+    if rows is None:
+        return None, {"source": "fallback", "seconds": elapsed, "error": reason, "quotes": []}
+    statuses: list[str] = []
+    quotes: list[str] = []
+    for answered, quote in rows:
+        quotes.append(str(quote or ""))
+        if not answered:
+            statuses.append("missing")
+        elif _quote_in_report(quote, report_body):
+            statuses.append("answered")
+        else:
+            statuses.append("unknown")
+    return statuses, {"source": "llm", "seconds": elapsed, "error": "", "quotes": quotes}
 
 
 def _strip_declaration_brackets(text: str) -> str | None:
@@ -454,7 +497,8 @@ class ReportGenerator:
         账本四态：off（开关关闭或没有方面）/ skipped（报告为空或是固定拒答文案）/
         llm（核对完成）/ fallback（超时、空文本、解析失败、条数或编号对不上）。
         整次核对作废时不逐方面猜，方面保持 unknown，声明小节只追加一句总括。
-        原句对不上只把该方面记 unknown，其余方面照常。
+        原句对不上只把该方面记 unknown，其余方面照常；模型原样摘句留存进账本
+        （plan/70：answer_quote_raw，校验没过也存，不进报告、不进声明）。
         """
         cfg = self.researcher.cfg
         enabled = (
@@ -476,62 +520,52 @@ class ReportGenerator:
             ctx.record_answer_coverage_meta(source="skipped", measured=False, seconds=0.0, error="")
             return
 
-        def fallback(seconds: float, error: str) -> None:
-            ctx.record_answer_coverage_meta(
-                source="fallback", measured=False, seconds=seconds, error=error
+        async def llm_call(prompt: str) -> str:
+            response = await create_chat_completion(
+                messages=[{"role": "user", "content": prompt}],
+                model=cfg.fast_llm_model,
+                llm_provider=cfg.fast_llm_provider,
+                temperature=0.2,
+                max_tokens=8192,
+                llm_kwargs=getattr(cfg, "llm_kwargs", None),
+                cost_callback=self.researcher.add_costs,
             )
+            return str(response or "")
 
-        prompt = _build_answer_coverage_prompt(query, [f.text for f in facets], body)
-        started = time.monotonic()
-        try:
-            response = await asyncio.wait_for(
-                create_chat_completion(
-                    messages=[{"role": "user", "content": prompt}],
-                    model=cfg.fast_llm_model,
-                    llm_provider=cfg.fast_llm_provider,
-                    temperature=0.2,
-                    max_tokens=8192,
-                    llm_kwargs=getattr(cfg, "llm_kwargs", None),
-                    cost_callback=self.researcher.add_costs,
-                ),
-                timeout=_ANSWER_COVERAGE_TIMEOUT_S,
-            )
-        except Exception as exc:
-            elapsed = round(time.monotonic() - started, 1)
+        statuses, meta = await check_answer_coverage_llm(
+            query, [f.text for f in facets], body, llm_call
+        )
+        if statuses is None:
             logger.warning(
-                f"答案覆盖检查失败（{elapsed}s）：{type(exc).__name__}: {exc}"
+                "答案覆盖检查未完成（%.1fs）：%s", meta["seconds"], meta["error"]
             )
-            fallback(elapsed, type(exc).__name__)
-            return
-        elapsed = round(time.monotonic() - started, 1)
-        raw = str(response or "")
-        if not raw.strip():
-            logger.warning(f"答案覆盖检查返回空文本（{elapsed}s）")
-            fallback(elapsed, "empty_response")
-            return
-        rows, reason = _parse_answer_coverage(raw, len(facets))
-        if rows is None:
-            logger.warning(f"答案覆盖检查结果不可用（{elapsed}s）：{reason}")
-            fallback(elapsed, reason)
+            ctx.record_answer_coverage_meta(
+                source=meta["source"], measured=False,
+                seconds=meta["seconds"], error=meta["error"],
+            )
             return
 
-        answers: list[tuple[str, str]] = []
-        for answered, quote in rows:
-            if not answered:
-                answers.append(("missing", ""))
-            elif _quote_in_report(quote, body):
-                answers.append(("answered", quote))
-            else:
-                answers.append(("unknown", ""))
+        quotes = list(meta.get("quotes") or [""] * len(statuses))
+        answers = [
+            {
+                "status": status,
+                "quote": quotes[i] if status == "answered" else "",
+                "raw": quotes[i],
+                "verified_by": "l1" if status == "answered" else "",
+            }
+            for i, status in enumerate(statuses)
+        ]
         ctx.record_facet_answers(answers)
-        ctx.record_answer_coverage_meta(source="llm", measured=True, seconds=elapsed, error="")
+        ctx.record_answer_coverage_meta(
+            source="llm", measured=True, seconds=meta["seconds"], error=""
+        )
         logger.info(
             "答案覆盖检查耗时 %.1fs：方面 %d，已答 %d，未答 %d，未能核对 %d",
-            elapsed,
-            len(answers),
-            sum(1 for s, _ in answers if s == "answered"),
-            sum(1 for s, _ in answers if s == "missing"),
-            sum(1 for s, _ in answers if s == "unknown"),
+            meta["seconds"],
+            len(statuses),
+            sum(1 for s in statuses if s == "answered"),
+            sum(1 for s in statuses if s == "missing"),
+            sum(1 for s in statuses if s == "unknown"),
         )
 
     async def write_report_conclusion(self, report_content: str) -> str:

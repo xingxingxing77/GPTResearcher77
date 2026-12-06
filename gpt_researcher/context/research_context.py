@@ -321,15 +321,31 @@ class ResearchContext:
         st.answer_coverage_seconds = seconds
         st.answer_coverage_error = error
 
-    def record_facet_answers(self, answers: Iterable[tuple[str, str]]) -> int:
-        """plan/69：按方面顺序写入答案层结论 (answer_status, answer_quote)。
+    def record_facet_answers(self, answers: Iterable[Any]) -> int:
+        """plan/69：按方面顺序写入答案层结论。
 
-        整次核对没完成的跑不会调到这里，方面保持 unknown。返回写入的方面数。
+        answers 每项为 (状态, 摘句) 二元组，或带 status/quote/raw/verified_by 的字典
+        （plan/70 修法二：模型原样摘句留存，校验没过也存）。整次核对没完成的跑
+        不会调到这里，方面保持 unknown。返回写入的方面数。
         """
         written = 0
-        for facet, (status, quote) in zip(self._state.facets, answers):
+        for facet, item in zip(self._state.facets, answers):
+            if isinstance(item, dict):
+                status = item.get("status")
+                quote = str(item.get("quote") or "")
+                raw = str(item.get("raw") or "")
+                verified = str(item.get("verified_by") or "")
+            else:
+                status, quote = item
+                quote = str(quote or "")
+                raw = quote
+                verified = "l1" if status == "answered" else ""
             facet.answer_status = status if status in ("answered", "missing", "unknown") else "unknown"
             facet.answer_quote = quote if facet.answer_status == "answered" else ""
+            facet.answer_quote_raw = raw
+            facet.answer_verified_by = (
+                verified if facet.answer_status == "answered" and verified else ""
+            )
             written += 1
         return written
 

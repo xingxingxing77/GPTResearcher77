@@ -141,6 +141,10 @@ class FacetStatus:
     # unknown / answered / missing；整次核对没做或没完成时全部保持 unknown。
     answer_status: str = "unknown"
     answer_quote: str = ""  # 判"已答"的方面存模型摘的报告原句
+    # plan/70 修法二：模型原样摘句（校验过没过都存；不进报告、不进声明）与确认层级
+    # （l1＝统一写法后精确子串；l2/l3 未实现，留作扩展；没确认为空）。
+    answer_quote_raw: str = ""
+    answer_verified_by: str = ""
     # plan/70 修法一：声明门结果（True/False；未判定为 None）与实际印出的方面文字。
     declaration_in_query: bool | None = None
     declaration_text: str = ""
