@@ -36,6 +36,15 @@ def wait_healthz(client: httpx.Client, deadline_s: float = 20.0) -> None:
 
 
 def main() -> int:
+    global DRAFT, OUT, PORT
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base", default=str(ROOT / "outputs/wm_eval_shapes_v3"),
+                    help="卷根目录（含 draft/），默认 v3")
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--port", type=int, default=PORT)
+    args = ap.parse_args()
+    DRAFT, OUT, PORT = Path(args.base) / "draft", Path(args.out), args.port
     problems: list[str] = []
     detail = []
     proc = subprocess.Popen(

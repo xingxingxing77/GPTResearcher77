@@ -96,13 +96,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--draft", default=str(ROOT / "outputs/wm_eval_shapes_v3/draft"))
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--extra-volume", action="append", default=[],
+                    help="额外参与比对的既有卷目录（可重复），如 v4 造卷时加 outputs/wm_eval_shapes_v3/frozen")
     args = ap.parse_args()
     draft_dir = Path(args.draft)
     draft = load_entities(draft_dir)
     problems: list[dict] = []
     per_dir: dict[str, int] = {}
     per_volume: dict[str, dict] = {}
-    for rel in EXISTING:
+    for rel in list(EXISTING) + list(args.extra_volume):
         existing, sources = load_entities_with_sources(ROOT / rel)
         per_dir[rel] = len(existing)
         per_volume[rel] = sources

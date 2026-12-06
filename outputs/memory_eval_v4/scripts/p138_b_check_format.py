@@ -28,6 +28,15 @@ REQUIRED_DFACT = {"id", "aliases", "entity"}
 
 
 def main() -> int:
+    global DRAFT, SPEC, OUT
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base", default=str(ROOT / "outputs/wm_eval_shapes_v3"),
+                    help="卷根目录（含 draft/ 与 spec/），默认 v3")
+    ap.add_argument("--out", default=str(OUT))
+    args = ap.parse_args()
+    base = Path(args.base)
+    DRAFT, SPEC, OUT = base / "draft", base / "spec", Path(args.out)
     problems: list[str] = []
     manifest = json.loads((DRAFT / "manifest.json").read_text(encoding="utf-8"))
     allowed_prefixes = (str(SPEC), str(DRAFT))

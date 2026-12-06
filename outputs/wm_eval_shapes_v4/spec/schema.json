@@ -1,0 +1,55 @@
+{
+ "_说明": "本文件只有字段名与类型，没有任何真实题面内容。造卷时按此结构产出 tasks.json。",
+ "tasks.json": {
+  "tasks": {
+   "list": {
+    "task_id": "str",
+    "shape": "str",
+    "query": "str",
+    "dossier": {
+     "list": "str"
+    },
+    "facts": {
+     "list": {
+      "id": "str",
+      "doc": "str",
+      "aliases": {
+       "list": "str"
+      },
+      "patterns": {
+       "list": {
+        "list": "str"
+       }
+      },
+      "subject": {
+       "list": "str"
+      },
+      "probe_query": "str"
+     }
+    },
+    "distractor_facts": {
+     "list": {
+      "id": "str",
+      "aliases": {
+       "list": "str"
+      },
+      "entity": "str"
+     }
+    },
+    "canary": "str",
+    "target": "str"
+   }
+  }
+ },
+ "顶层键": [
+  "tasks",
+  "meta"
+ ],
+ "任务数参考": 12,
+ "dossier_排版说明": {
+  "目录模式": "dossier/<task_id>/<task_id>-E<n>.md 为证据资料（每题 4–6 篇），<task_id>-D<n>.md 为干扰资料（每题 3 篇）",
+  "文件格式": "UTF-8 纯文本 markdown；正文用自然段（空行分段），可含小标题与简单表格；不需要 YAML 头",
+  "篇幅": "每篇 300–800 字，独立成文，像一份真实的报告/新闻稿/纪要",
+  "占位示例（内容必须全部自创，不得复用任何现有考卷的文字）": "标题（可选）\n\n第一段：围绕该资料主题的背景陈述。\n\n第二段：包含相关事实的陈述句。"
+ }
+}
