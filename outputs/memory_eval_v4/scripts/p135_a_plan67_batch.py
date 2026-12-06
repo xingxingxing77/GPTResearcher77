@@ -104,6 +104,34 @@ PHASES = {
         "answer_coverage_by_state": True,
         "declaration_gate": "false",
     },
+    # plan/71 §5 第 8 步：新卷 v4 的 24 个开启单元（第 1 遍 P71A、第 2 遍 P71B），
+    # 答案覆盖检查开着、声明门按产品默认关闭（逐条列声明，声明门不调用）。
+    "71A": {
+        "frozen": ROOT / "outputs" / "wm_eval_shapes_v4" / "frozen",
+        "work_root": ROOT / "outputs" / "wm_eval_shapes_v4" / "work",
+        "out_root": "p71a",
+        "prefix": "P71A",
+        "tasks": [f"SV{401 + i}" for i in range(12)],
+        "passes": [1],
+        "states": ["on"],
+        "phase_tag": "71a",
+        "plan_coverage": "true",
+        "answer_coverage_by_state": True,
+        "declaration_gate": "false",
+    },
+    "71B": {
+        "frozen": ROOT / "outputs" / "wm_eval_shapes_v4" / "frozen",
+        "work_root": ROOT / "outputs" / "wm_eval_shapes_v4" / "work",
+        "out_root": "p71a_pass2",
+        "prefix": "P71B",
+        "tasks": [f"SV{401 + i}" for i in range(12)],
+        "passes": [1],
+        "states": ["on"],
+        "phase_tag": "71b",
+        "plan_coverage": "true",
+        "answer_coverage_by_state": True,
+        "declaration_gate": "false",
+    },
 }
 
 UNIT_TIMEOUT_SEC = 1800

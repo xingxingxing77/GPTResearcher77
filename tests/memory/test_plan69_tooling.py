@@ -199,6 +199,26 @@ def test_batch_70a_70b_runs_default_declaration_mode(monkeypatch, tmp_path) -> N
         assert summary["states"] == ["on"] and [r["unit"] for r in summary["rows"]] == expected
 
 
+def test_batch_71a_71b_uses_v4_and_default_declaration_mode(monkeypatch, tmp_path) -> None:
+    """plan/71：新卷 v4 两遍各 12 个开启单元；答案覆盖开着，声明门按默认 false。"""
+    for phase, prefix, out_root, tag in (("71A", "P71A", "p71a", "71a"),
+                                         ("71B", "P71B", "p71a_pass2", "71b")):
+        seen = _dry_run(monkeypatch, tmp_path, phase)
+        expected = [f"{prefix}_SV{401 + i}_on" for i in range(12)]
+        assert len(seen) == 12
+        assert sorted(c["cmd"][c["cmd"].index("--tag") + 1] for c in seen) == sorted(expected)
+        for call in seen:
+            cmd = call["cmd"]
+            assert cmd[cmd.index("--phase") + 1] == tag
+            assert cmd[cmd.index("--out-root") + 1] == out_root
+            assert cmd[cmd.index("--frozen") + 1].replace("\\", "/").endswith("wm_eval_shapes_v4/frozen")
+            assert call["env"]["WORKING_MEMORY_PLAN_COVERAGE"] == "true"
+            assert call["env"]["WORKING_MEMORY_ANSWER_COVERAGE"] == "true"
+            assert call["env"]["WORKING_MEMORY_DECLARATION_GATE"] == "false"
+        summary = json.loads((tmp_path / phase / out_root / f"batch_{phase}.json").read_text(encoding="utf-8"))
+        assert summary["states"] == ["on"] and [r["unit"] for r in summary["rows"]] == expected
+
+
 def test_runner_llm_backend_switch(monkeypatch) -> None:
     """plan/70 v5：有 OPENCODE_* 走 opencodego（带会话头），没有回退 ARK。"""
     monkeypatch.setenv("OPENCODE_BASE_URL", "https://opencode.ai/zen/go/v1")
