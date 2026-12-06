@@ -1,0 +1,8 @@
+{
+  "purpose": "plan/70 步骤 2/5 探针子代理模型自报（AGENTS 造卷/评估员模型裁定）",
+  "when": "2026-12-05",
+  "probe_model_self_report": "e7e546f8-4793-4503-8016-0445e2d018af/GLM-5.3-Flash",
+  "expected": "GLM-5.3-Flash",
+  "match": true,
+  "note": "探针只输出模型标识，未读任何文件；API 地址为子代理从仓库配置推测，非系统注入，不作为证据。"
+}

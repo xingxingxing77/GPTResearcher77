@@ -52,6 +52,21 @@ GATE_PROMPT_V1 = """你是研究报告的声明把关员。给你用户的原始
 {"items": [{"item_index": 0, "asked_by_user": true}, {"item_index": 1, "asked_by_user": false}]}
 item_index 从 0 开始，与条目清单顺序一致；条数必须等于条目数。"""
 
+# plan/70 附录 B 提示词 v2（第 1 轮线 c 不过后的唯一一次修订；只改判定规则 2 的通用措辞，
+# 无示例、无题面词。修订点：明确"具体事物"只指不看资料就想不出来的名称/数字，
+# 问题维度词不算具体事物、条目问得细不影响判断）。
+GATE_PROMPT_V2 = """你是研究报告的声明把关员。给你用户的原始问题，和若干条准备写进报告末尾"未覆盖/未完成方面"的条目。逐条判断：这条问的事，是不是用户原始问题所问的。
+
+判定规则：
+1. 一条算"用户问到的"，当且仅当它问的事能由原始问题的字面意思直接展开得到。对"怎么样、如何、有哪些"这类泛问法做通常意义的展开（现状、原因、成效、问题、后续安排等），算用户问到的。
+2. 条目里出现了原始问题没有提到的具体事物——具体的项目、产品、业务、事件、地点、机构、数字或专有名称，也就是只看原始问题、不看任何资料就想不出来的东西——算"超出"。条目里表示问题维度或展开方向的常用词（现状、规模、进展、原因、影响、问题、反馈、风险、后续安排等）不算具体事物；条目问得细不细、展开到第几层，都不影响判断。
+3. 只依据原始问题和这一条的文字判断，不要用自己的知识补充，也不要评价这一条问得好不好。
+4. 每一条都要给出结论，一个都不能漏。
+
+只输出 JSON，不要解释：
+{"items": [{"item_index": 0, "asked_by_user": true}, {"item_index": 1, "asked_by_user": false}]}
+item_index 从 0 开始，与条目清单顺序一致；条数必须等于条目数。"""
+
 # plan/70 附录 A：命令 v2 = v1 规则 4 末尾追加一句，其余不动，无示例。
 PROMPT_V2_SUFFIX = "摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。"
 
@@ -399,10 +414,10 @@ def summarize_forensic(units: list[dict], results: list[dict], versions: tuple[s
 # ---------------------------------------------------------------- gate-calib 模式
 
 
-async def run_gate_calib(out_dir: Path, concurrency: int = 2) -> dict:
-    recorder_all = CostRecorder()
+async def run_gate_calib(out_dir: Path, concurrency: int = 2, prompt_version: str = "v1") -> dict:
     units = load_units(ON_PASS_ROOTS, on_only=False)
-    print(f"[gate-calib] units={len(units)}", flush=True)
+    gate_prompt = GATE_PROMPT_V1 if prompt_version == "v1" else GATE_PROMPT_V2
+    print(f"[gate-calib] units={len(units)} prompt={prompt_version}", flush=True)
     sem = asyncio.Semaphore(concurrency)
 
     async def judge(u: dict) -> dict:
@@ -416,7 +431,7 @@ async def run_gate_calib(out_dir: Path, concurrency: int = 2) -> dict:
                 excluded.append({"facet_index": f["index"], "reason": "empty"})
             else:
                 items.append({"facet_index": f["index"], "text": pruned})
-        prompt = GATE_PROMPT_V1 + "\n\n" + f"原始问题：{u['query']}\n条目清单（编号从 0 开始）：\n" + "\n".join(
+        prompt = gate_prompt + "\n\n" + f"原始问题：{u['query']}\n条目清单（编号从 0 开始）：\n" + "\n".join(
             f"{n}. {it['text']}" for n, it in enumerate(items)
         )
         rec = CostRecorder()
@@ -455,6 +470,11 @@ async def run_gate_calib(out_dir: Path, concurrency: int = 2) -> dict:
         json.dumps({"results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
     seconds = sorted((r["first"].get("seconds") or 0) for r in results)
     parse_fail = [r["unit"] for r in results if not r["parse_ok"]]
+    # 花费按逐行记录求和（每次调用的 CostRecorder 各自独立，含补跑）
+    cost_total = sum(
+        (r.get("cost_usd") or 0) + ((r.get("retry") or {}).get("cost_usd") or 0)
+        for r in results
+    )
     summary = {
         "units": len(results),
         "facets_input": sum(len(r["items"]) for r in results),
@@ -463,7 +483,7 @@ async def run_gate_calib(out_dir: Path, concurrency: int = 2) -> dict:
         "parse_fail_units": parse_fail,
         "seconds": seconds,
         "over_60s": sum(1 for s in seconds if s > 60),
-        "cost_usd": recorder_all.total,
+        "cost_usd": round(cost_total, 4),
     }
     (out_dir / "gate_calibration_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -601,6 +621,7 @@ def main() -> None:
     ap.add_argument("--out", required=True, help="输出目录，如 outputs/plan70/forensic_replay")
     ap.add_argument("--concurrency", type=int, default=2)
     ap.add_argument("--versions", default="v1,v2", help="forensic 模式跑哪几版命令（逗号分隔；v2 单独重跑用 v2）")
+    ap.add_argument("--gate-prompt", default="v1", choices=["v1", "v2"], help="gate-calib 用哪版声明门提示词")
     ap.add_argument("--rows", default=None, help="recompute-forensic：已存的 forensic_rows.json（不重调模型）")
     args = ap.parse_args()
     load_env()
@@ -610,7 +631,7 @@ def main() -> None:
         assert versions and all(v in ("v1", "v2") for v in versions)
         asyncio.run(run_forensic(out_dir, args.concurrency, versions))
     elif args.mode == "gate-calib":
-        asyncio.run(run_gate_calib(out_dir, args.concurrency))
+        asyncio.run(run_gate_calib(out_dir, args.concurrency, getattr(args, "gate_prompt", "v1")))
     elif args.mode == "recompute-forensic":
         versions = tuple(v.strip() for v in args.versions.split(",") if v.strip())
         assert versions and all(v in ("v1", "v2") for v in versions)

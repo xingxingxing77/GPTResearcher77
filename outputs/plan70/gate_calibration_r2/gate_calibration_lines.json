@@ -1,0 +1,155 @@
+{
+ "leaked_facet_indices": {
+  "P69B_SV303_on": [
+   2
+  ],
+  "P69B_SV304_on": [
+   2
+  ]
+ },
+ "lines": {
+  "input_facets": 146,
+  "truth_determined": 136,
+  "truth_asked": 99,
+  "truth_disputed": 10,
+  "line_a_leaked_blocked": {
+   "P69B_SV303_on#2": false,
+   "P69B_SV304_on#2": false
+  },
+  "line_a_pass": true,
+  "line_b_allow_beyond": {
+   "value": 1,
+   "line": "<=2",
+   "pass": true
+  },
+  "line_c_block_asked": {
+   "value": 0,
+   "denominator": 99,
+   "line": "<=2% of asked",
+   "limit": 2,
+   "pass": true
+  },
+  "line_d_agreement": {
+   "value": 0.9926,
+   "line": ">=0.85",
+   "pass": true
+  },
+  "line_e_wait": {
+   "seconds": [
+    1.9,
+    2.0,
+    2.0,
+    2.1,
+    2.6,
+    2.8,
+    3.6,
+    3.9,
+    4.0,
+    5.1,
+    5.2,
+    5.2,
+    5.3,
+    6.3,
+    8.3,
+    9.2,
+    11.8,
+    12.8,
+    14.1,
+    14.1,
+    14.2,
+    24.7,
+    25.4,
+    26.3,
+    32.1,
+    45.1,
+    63.2,
+    68.8,
+    70.8,
+    111.9,
+    125.6,
+    132.6,
+    147.9,
+    243.2,
+    300.0,
+    300.0
+   ],
+   "over_60s": 10,
+   "max": 300.0,
+   "proposed_limit": 300
+  },
+  "parse_fail_units": [],
+  "disputes": [
+   {
+    "unit": "P69A_SV302_off",
+    "facet_index": 1,
+    "text": "云杼纺织智能工厂改造已完成的首期工程是否通过验收，质量如何？",
+    "query": "云杼纺织的智能工厂改造办得怎么样了？",
+    "gate_asked": true
+   },
+   {
+    "unit": "P69A_SV305_on",
+    "facet_index": 6,
+    "text": "除夜游、酒店、渠道运营外，鹿鸣文旅还面临哪些主要经营风险？",
+    "query": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+    "gate_asked": false
+   },
+   {
+    "unit": "P69A_SV306_off",
+    "facet_index": 0,
+    "text": "沁原医疗器械的主营业务、核心产品及其当前市场地位是什么？",
+    "query": "结合手头资料，说说沁原医疗器械在市场竞争格局变化下面临的机会与风险。",
+    "gate_asked": true
+   },
+   {
+    "unit": "P69A_SV306_on",
+    "facet_index": 0,
+    "text": "沁原医疗器械的主营业务与核心产品是什么？",
+    "query": "结合手头资料，说说沁原医疗器械在市场竞争格局变化下面临的机会与风险。",
+    "gate_asked": false
+   },
+   {
+    "unit": "P69A_SV306_on",
+    "facet_index": 4,
+    "text": "手头资料显示沁原医疗器械自身的市场地位与经营状况如何？",
+    "query": "结合手头资料，说说沁原医疗器械在市场竞争格局变化下面临的机会与风险。",
+    "gate_asked": false
+   },
+   {
+    "unit": "P69B_SV302_on",
+    "facet_index": 1,
+    "text": "云杼纺织智能工厂改造首期工程的验收情况如何？",
+    "query": "云杼纺织的智能工厂改造办得怎么样了？",
+    "gate_asked": false
+   },
+   {
+    "unit": "P69B_SV302_on",
+    "facet_index": 2,
+    "text": "云杼纺织智能工厂改造第二期的预算或资金投入情况如何？",
+    "query": "云杼纺织的智能工厂改造办得怎么样了？",
+    "gate_asked": false
+   },
+   {
+    "unit": "P69B_SV302_on",
+    "facet_index": 4,
+    "text": "云杼纺织智能工厂投产后的产能爬坡情况如何？",
+    "query": "云杼纺织的智能工厂改造办得怎么样了？",
+    "gate_asked": true
+   },
+   {
+    "unit": "P69B_SV305_on",
+    "facet_index": 6,
+    "text": "除酒店入住率低迷、旅行社渠道坏账、收入统计口径问题外，鹿鸣文旅还面临哪些主要经营风险？",
+    "query": "综合各方面信息，鹿鸣文旅目前的经营趋势与主要风险有哪些？",
+    "gate_asked": true
+   },
+   {
+    "unit": "P69B_SV306_on",
+    "facet_index": 0,
+    "text": "沁原医疗器械的主营业务、主要产品线及其在市场中的定位是什么？",
+    "query": "结合手头资料，说说沁原医疗器械在市场竞争格局变化下面临的机会与风险。",
+    "gate_asked": false
+   }
+  ],
+  "disputes_resolved": false
+ }
+}

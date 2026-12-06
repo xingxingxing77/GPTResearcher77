@@ -243,7 +243,7 @@ def compute_calib_lines(gate_rows: dict, asked_truth: dict) -> dict:
             if truth is None:
                 disputed += 1
                 disputes.append({"unit": unit, "facet_index": idx, "text": row["text"],
-                                 "gate_asked": gate_asked})
+                                 "query": r.get("query", ""), "gate_asked": gate_asked})
                 continue
             determined += 1
             if truth == "asked":
