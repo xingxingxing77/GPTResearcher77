@@ -208,6 +208,8 @@ def test_runner_llm_backend_switch(monkeypatch) -> None:
     assert env["FAST_LLM"] == env["SMART_LLM"] == env["STRATEGIC_LLM"] == "openai:deepseek-v4.1-flash"
     assert env["OPENAI_BASE_URL"] == "https://opencode.ai/zen/go/v1"
     assert "x-opencode-session" in env["LLM_KWARGS"] and "p70a_sv301_on" in env["LLM_KWARGS"]
+    # 思考型模型输出额度必须覆盖思考链＋正文（AGENTS §4/§7）
+    assert env["FAST_TOKEN_LIMIT"] == env["SMART_TOKEN_LIMIT"] == env["STRATEGIC_TOKEN_LIMIT"] == "65536"
     monkeypatch.delenv("OPENCODE_BASE_URL", raising=False)
     monkeypatch.delenv("OPENCODE_API_KEY", raising=False)
     monkeypatch.setenv("ARK_BASE_URL", "https://ark.example/api")

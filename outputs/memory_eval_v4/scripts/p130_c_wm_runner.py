@@ -45,6 +45,11 @@ def _llm_env_overrides(task_id: str) -> dict:
             "FAST_LLM": f"openai:{model}",
             "SMART_LLM": f"openai:{model}",
             "STRATEGIC_LLM": f"openai:{model}",
+            # 思考型模型：思考与正文共享输出额度；额度不足会正文为空（AGENTS §4/§7）。
+            # opencodego 端点实测接受 65536（16384/32768/65536 均 200）。
+            "FAST_TOKEN_LIMIT": "65536",
+            "SMART_TOKEN_LIMIT": "65536",
+            "STRATEGIC_TOKEN_LIMIT": "65536",
             "LLM_KWARGS": json.dumps(
                 {
                     "default_headers": {

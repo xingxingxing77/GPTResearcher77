@@ -1,0 +1,973 @@
+{
+ "A1": [
+  {
+   "kind": "A1",
+   "unit": "P69A_SV301_on",
+   "cost_usd": 0.02533,
+   "meta": {
+    "source": "llm",
+    "seconds": 6.1,
+    "error": "",
+    "quotes": [
+     "公司确认青鸾三号已于公告前一个月完成流片，样机正在公司实验室进行整体验证，并同步放出部分测试截图供合作伙伴先行评估 ([1](http://127.0.0.1:8766/doc/SV301/SV301-E1))。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69A_SV302_on",
+   "cost_usd": 0.073575,
+   "meta": {
+    "source": "llm",
+    "seconds": 38.4,
+    "error": "",
+    "quotes": [
+     "截至2026年12月，该项目首期工程已收尾并通过全部14项验收，1.2亿元二期预算已获批且治理机制健全，首批产品实现零退货交付并获客户正面评价，360名一线员工完成转岗且未裁员——整体处于健康推进状态。",
+     "具体表现为：首期工程14项验收全部通过，二期1.2亿元预算已获董事会批准，首批智能坯布交付获得客户正面评价且零批次退货，360名一线员工完成转岗且未裁员。",
+     "但须客观指出：截至本报告日，公开材料仅披露了测算框架，未披露回收期、收益率等量化结果；染整环节尚未实施 ([1](http://127.0.0.1:8766/doc/SV302/SV302-E1))，订单仍以打样与小批量为主 ([3](http://127.0.0.1:8766/doc/SV302/SV302-E4))，两组敏感变量本身尚不稳定。",
+     "董事会审议通过的第二期预算与采购框架披露，改造总投入为1.2亿元，其中设备购置占比过半，其余投向工业软件、车间网络与数据中台建设 ([2](http://127.0.0.1:8766/doc/SV302/SV302-E3))。",
+     "首批智能坯布已交付南屿服饰公司，用于其秋季系列的打样与小批量生产；交付匹数与订单约定一致，客户对布面一致性给出正面评价，未发生批次退货 ([3](http://127.0.0.1:8766/doc/SV302/SV302-E4))。",
+     "染整工艺复杂度通常高于织造，评估结果将直接决定二期节奏"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 4,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 5,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69A_SV303_on",
+   "cost_usd": 0.08921,
+   "meta": {
+    "source": "llm",
+    "seconds": 44.0,
+    "error": "",
+    "quotes": [
+     "总体而言，澄江水务智慧水务项目推进情况良好：分区计量已在西片区通过技术验证并启动复制，智能水表更换达12万只并带动抄收模式转型，漏损率降至9.3%达标，运维响应与数据治理机制同步建立。",
+     "总体而言，澄江水务智慧水务项目推进情况良好：分区计量已在西片区通过技术验证并启动复制，智能水表更换达12万只并带动抄收模式转型，漏损率降至9.3%达标，运维响应与数据治理机制同步建立。",
+     "经过两轮分区诊断与堵漏修复，管网漏损率降至9.3%，达到考核目标线以内；贡献最大的三项措施为夜间流量分析定位、大表校验和老旧阀门更换，其中夜间流量分析帮助锁定了14个可疑管段 ([2](http://127.0.0.1:8766/doc/SV303/SV303-E2))。",
+     "",
+     "西片区DMA已试运行而东片区尚未评审 ([1](http://127.0.0.1:8766/doc/SV303/SV303-E1))，西片区夜间工单占比最高 ([1](http://127.0.0.1:8766/doc/SV303/SV303-E1))，说明片区间进展与负荷不均衡，机动班次支援属短期调配手段，长期需通过分区推广与排班优化解决。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 3,
+     "status": "missing",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 4,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69A_SV304_on",
+   "cost_usd": 0.082885,
+   "meta": {
+    "source": "llm",
+    "seconds": 39.7,
+    "error": "",
+    "quotes": [
+     "具体而言：三号自动立体库已在岚山港区正式启用，首批托盘货物完成入库（入库批次号 LS-CF-1189）([8](http://127.0.0.1:8766/doc/SV304/SV304-E1))；",
+     "针对“岚山冷链的新冷库项目建得如何了”这一查询，基于近期公开信息可形成明确判断：**项目主体工程已建成并投入运营，核心性能指标通过验收，自动化系统处于联调收尾阶段，商业化放量尚未全面启动**。",
+     "",
+     "需要说明的是，**现有公开信息未披露项目的具体投资金额与财务测算**，投资规模只能以8万吨库容、四巷道堆垛机、自动化分拣线及车队扩编等产能口径作为间接参照，后续需以公司正式披露为准。",
+     "针对“岚山冷链的新冷库项目建得如何了”这一查询，基于近期公开信息可形成明确判断：**项目主体工程已建成并投入运营，核心性能指标通过验收，自动化系统处于联调收尾阶段，商业化放量尚未全面启动**。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "missing",
+     "truth": "missed"
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 4,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69A_SV305_on",
+   "cost_usd": 0.10374,
+   "meta": {
+    "source": "llm",
+    "seconds": 57.2,
+    "error": "",
+    "quotes": [
+     "综合来看，鹿鸣文旅的经营趋势**整体向好且方向明确**：夜游项目带动入园人数环比上升约20%，二次消费占比升至34%，门票依赖度持续下降，叠加暑期IP联名项目的确定性增量，公司正处于业态升级的良性周期。",
+     "综合来看，鹿鸣文旅的经营趋势**整体向好且方向明确**：夜游项目带动入园人数环比上升约20%，二次消费占比升至34%，门票依赖度持续下降，叠加暑期IP联名项目的确定性增量，公司正处于业态升级的良性周期。",
+     "两座配套酒店**平均入住率不足五成**，旺季与淡季差距明显，酒店业务已对整体利润形成拖累",
+     "**门票对旅行社渠道的依赖度仍超过六成**，散客与直营线上渠道占比偏低；同时旅行社结算账期偏长，**坏账风险集中在小型组团社**",
+     "| 运营承载 | 夜场动线拥堵、投诉上升 | 中 | 引导岗、分时段预约放行、散场加开接驳 |",
+     "演艺场次上座率在淡季波动明显",
+     "二次消费分析明确提示，**二次消费的增长部分来自联营商户分成，口径上应与自营收入区分，避免重复统计**"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 4,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 5,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 6,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69A_SV306_on",
+   "cost_usd": 0.064455,
+   "meta": {
+    "source": "llm",
+    "seconds": 24.3,
+    "error": "",
+    "quotes": [
+     "沁原恰在此时以“便携+静音”为核心卖点的便携式呼吸机「息羽」取得二类医疗器械注册证并分批上市",
+     "市场监测简报显示，主要竞品降价幅度已达一成半（约15%），部分型号同步加码以旧换新补贴，补贴额度按旧机评估残值分档；但价格战目前集中在中低端型号，对便携与静音两个高端细分“暂未形成直接冲击”",
+     "换言之，沁原新品的主打卖点正落在竞品尚未发动价格攻击的细分上。",
+     "按残值分档的换新机制一旦延伸覆盖高端型号，将直接冲击「息羽」的目标客群——慢病用户的换机决策对补贴敏感。",
+     "睡眠监测App月活跃用户突破10万，参数上传比例稳步上升，夜间数据连续记录率好于预期"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 4,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69A_SV307_on",
+   "cost_usd": 0.094335,
+   "meta": {
+    "source": "llm",
+    "seconds": 46.5,
+    "error": "",
+    "quotes": [
+     "其一，扩张组织上：青梧以“类直营管控的县域联营加盟”换取下沉市场渗透（420家门店、40余城、21天装修周期、三日一配的县域配送），拾光以纯直营与自有现金流换取出品稳定（86家门店、核心商圈、四个层级晋升体系）。",
+     "拾光咖啡则明确坚持直营，管理层表态“宁可慢一点，也要保证每家店的出品稳定”，公司没有引入外部资本的打算，扩张资金全部来自自有现金流（[3](http://127.0.0.1:8766/doc/SV307/SV307-E2)）。",
+     "青梧主打9.9元平价美式，SKU精简，出杯速度快，高峰时段的单店出品效率是其核心指标（[7](http://127.0.0.1:8766/doc/SV307/SV307-E3)）。",
+     "拾光以手冲单品为主打，客单价约30元，菜单按产季更换，每季保留三款经典款兜底（[7](http://127.0.0.1:8766/doc/SV307/SV307-E3)）——“产季更换＋经典款兜底”的结构既制造新鲜感，又用经典款稳住复购基本盘，是典型的精品咖啡运营手法。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69A_SV308_on",
+   "cost_usd": 0.032505,
+   "meta": {
+    "source": "llm",
+    "seconds": 9.5,
+    "error": "",
+    "quotes": [
+     "基于双方现有披露信息，两家企业在储能电站布局上呈现出两条清晰分化的战略路径：**白鹭新能源**采取“自建自持、集中式独立储能、贴近沿海负荷中心、电芯制造—电站运营一体化”的重资产布局；**苍岳新能源**则采取“依附西北风场、以风场配储切入、共享储能运营、系统集成能力输出”的轻资产布局。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69A_SV309_on",
+   "cost_usd": 0.032915,
+   "meta": {
+    "source": "llm",
+    "seconds": 9.1,
+    "error": "",
+    "quotes": [
+     "综合来看，截至本报告日（2026年12月5日），蓁莽植保近期的“动静不小”是**有实证支撑的实质性产品周期启动**，而非单纯营销造势：新机交付 ([2](http://127.0.0.1:8766/doc/SV309/SV309-E1))、效能实测 ([1](http://127.0.0.1:8766/doc/SV309/SV309-E2)) 与第三方抽检 ([3](http://127.0.0.1:8766/doc/SV309/SV309-E4)) 三条证据链相互咬合，叠加31县服务网络与老客户增购为主的订单结构，显示其正沿“小批量交付—数据背书—服务下沉”的稳健路径推进。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69A_SV310_on",
+   "cost_usd": 0.06342,
+   "meta": {
+    "source": "llm",
+    "seconds": 26.4,
+    "error": "",
+    "quotes": [
+     "**骏驰租车近期确实出现了状况，且并非单一事件，而是“高管离职、系统故障、监管约谈、区域网点纠纷”四类问题在相近时间窗口内集中显现**。",
+     "报道援引知情人士称，骏驰租车多名高管在近三个月内相继离职，涉及运营与财务两条线，其中两位为副总裁级；报道将离职潮与业务调整方向分歧相关联，公司对此未正面回应，仅在投资者沟通会上表示“管理层稳定” ([1](http://127.0.0.1:8766/doc/SV310/SV310-E2))。",
+     "整体判断：公司处于“问题集中暴露—整改同步推进”阶段，尚无证据显示事态失控，但未来一至两个季度的执行连续性值得持续观察。",
+     "用户在社交平台的反馈集中在取车排队与押金退转变慢两个话题 ([11](http://127.0.0.1:8766/doc/SV310/SV310-E3))。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69A_SV311_on",
+   "cost_usd": 0.09237,
+   "meta": {
+    "source": "llm",
+    "seconds": 45.3,
+    "error": "",
+    "quotes": [
+     "据望舒影业首周战报，《潮汐来客》上映首周票房为1.3亿元，其中周五单日贡献最高、周六次之、工作日走量平稳（[1](http://127.0.0.1:8766/doc/SV311/SV311-E1)）。",
+     "从走势结构看，“周五峰值—周六次高—工作日平稳”的形态传递出两个信号：其一，首日冲量与宣发动作强相关——物料编号WS-FILM-3312项下的路演场次已全部完成，主创先后到访八座城市（[1](http://127.0.0.1:8766/doc/SV311/SV311-E1)），周五峰值应是路演预热与首映声量集中释放的结果；其二，工作日走量平稳说明首波营销事件之后仍有观众持续入场，观影决策更多由口碑而非事件营销驱动，这与第二周观测稿“口碑曲线整体平稳、未出现明显滑坡”的描述相互印证（[2](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+     "上映第二周的口碑观测稿显示，观众评分平台均分为7.6分，评价样本已超过十万条，好评率与评分走势一致，样本地域分布与票房产出基本匹配（[2](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+     "好评集中在美术与配乐两个维度，海边小镇的场景被认为“有记忆点”（[2](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+     "负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[2](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 4,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69A_SV312_on",
+   "cost_usd": 0.03533,
+   "meta": {
+    "source": "llm",
+    "seconds": 12.0,
+    "error": "",
+    "quotes": [
+     "根据工程进度通报，一号数据中心已进入机电安装阶段，桥架与冷水管路完成过半，土建结构已通过主体分部验收，幕墙封闭完成后将转入室内装修与弱电布线",
+     "千帐云数据与衡远云计算签订首期托管合同",
+     "规模为两千个机柜，交付分三个批次：首批次与机电安装节点联动，后续批次按客户上架节奏滚动交付"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69B_SV301_on",
+   "cost_usd": 0.02742,
+   "meta": {
+    "source": "llm",
+    "seconds": 5.4,
+    "error": "",
+    "quotes": [
+     "综合公告、第三方评测、客户沟通纪要与供应链简报四类信息，本报告的核心判断是：蓝湾微芯的旗舰芯片项目——代号 QLX-1103 的“青鸾三号”——目前处于**“流片完成、样片实验室验证”**阶段，即芯片研发流程中介于设计定型与量产爬坡之间的关键过渡期([1](http://127.0.0.1:8766/doc/SV301/SV301-E1))。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69B_SV302_on",
+   "cost_usd": 0.12804,
+   "meta": {
+    "source": "llm",
+    "seconds": 69.4,
+    "error": "",
+    "quotes": [
+     "本报告的明确判断是：云杼纺织的智能工厂改造目前处于“首期验证成功、二期资金到位、商业转化启动”的三重利好叠加期。",
+     "首期验收清单共十四项全部通过，其中数据链路的稳定性测试重复了两轮。",
+     "董事会审议通过智能工厂改造第二期预算与采购框架，改造总投入为一点二亿元，其中设备购置占比过半，其余投向工业软件、车间网络与数据中台建设（[2](http://127.0.0.1:8766/doc/SV302/SV302-E3)）。",
+     "",
+     "",
+     "首批智能坯布已交付南屿服饰公司，用于其秋季系列的打样与小批量生产；交付匹数与订单约定一致，客户对布面一致性给出正面评价，未发生批次退货。",
+     "",
+     "染整通常比织造更依赖工艺参数与化学品管理，通报明确实施顺序以工艺稳定性评估为准（[1](http://127.0.0.1:8766/doc/SV302/SV302-E1)），若评估不达标，二期进度可能后移。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 3,
+     "status": "missing",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 4,
+     "status": "missing",
+     "truth": "missed"
+    },
+    {
+     "facet_index": 5,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 6,
+     "status": "missing",
+     "truth": "missed"
+    },
+    {
+     "facet_index": 7,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69B_SV303_on",
+   "cost_usd": 0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": []
+   },
+   "retry": {
+    "meta": {
+     "source": "llm",
+     "seconds": 150.5,
+     "error": "",
+     "quotes": [
+      "",
+      "据月度通报，工单编号 CJ-SW-0355 对应的分区计量系统已在澄江西片区完成试运行；试运行期间数据回传稳定，夜间最小流量曲线可正常绘制，计量分区边界与图纸一致，且未出现跨区窜流现象 [1](http://127.0.0.1:8766/doc/SV303/SV303-E1)。",
+      "智能水表已更换12万只，覆盖老城区与两个新建片区的居民用户 [3](http://127.0.0.1:8766/doc/SV303/SV303-E3)。",
+      "经过两轮分区诊断与堵漏修复，管网漏损率降至9.3%，达到考核目标线以内 [2](http://127.0.0.1:8766/doc/SV303/SV303-E2)。",
+      "调度平台已完成验收：调度大屏接入47个泵站，泵站液位、电耗与运行状态三类数据均按5分钟粒度上送，异常数据自动标红并推送给值班员 [7](http://127.0.0.1:8766/doc/SV303/SV303-E4)。",
+      "备用电源演练定于下旬，音频告警的验收样例由运维班组提供 [7](http://127.0.0.1:8766/doc/SV303/SV303-E4)。"
+     ]
+    },
+    "cost_usd": 0.12225
+   },
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "missing",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 4,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 5,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69B_SV304_on",
+   "cost_usd": 0.052815,
+   "meta": {
+    "source": "llm",
+    "seconds": 23.3,
+    "error": "",
+    "quotes": [
+     "三号自动立体库已在岚山港区正式启用，首批托盘货物同步入库，入库批次号为 LS-CF-1189。",
+     "综合现有信息，岚山冷链三号自动立体库项目的硬件建设已基本完成并进入初始运营：库体已启用并完成首批托盘入库（批次号 LS-CF-1189）[1]，温控系统通过72小时满载验收[5]，自动分拣线完成单机调试[2]，首批客户渔歌食品已入驻[3]。",
+     "",
+     "验收报告显示，连续72小时满载测试中，库内温度波动控制在正负0.5摄氏度，满足高端水产客户的存储要求；稳定性归因于变频压缩机组与分区风幕的组合方案，化霜策略做了错峰处理，避免多区同时化霜拉高负荷[5]。",
+     "剩余库容将在设备联调完成后分批开放预订，并优先满足老客户的长期协议[1]。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "missing",
+     "truth": "missed"
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 4,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69B_SV305_on",
+   "cost_usd": 0.135435,
+   "meta": {
+    "source": "llm",
+    "seconds": 66.9,
+    "error": "",
+    "quotes": [
+     "综合经营月报、二次消费结构分析、IP联名签约公告与配套设施及渠道结构评估四份文件，本报告的核心判断是：鹿鸣文旅正处于**增长动能切换期**——收入结构正由“门票单一驱动”向“夜游＋二次消费＋IP联名”的多轮驱动演进，趋势整体向好；但增长的质量与可持续性受到三方面约束：旅行社渠道依赖度过高带来的渠道与坏账风险、配套酒店资产低效带来的利润拖累、以及联营分成与自营收入口径混用带来的数据失真风险。",
+     "月报显示，夜游项目上线后入园人数环比上升约两成（20%）；尽管夜场票价低于日场，但显著带动了餐饮与文创摊位消费，夜场单客停留时长也明显高于日场 ([1](http://127.0.0.1:8766/doc/SV305/SV305-E1))。",
+     "两座配套酒店平均入住率不足五成，旺季与淡季差距明显，对整体利润形成拖累 ([5](http://127.0.0.1:8766/doc/SV305/SV305-E4))。",
+     "门票对旅行社渠道依赖超过六成 ([5](http://127.0.0.1:8766/doc/SV305/SV305-E4))，意味着客源结构高度受制于外部渠道；同时旅行社结算账期偏长，坏账风险集中在小型组团社 ([5](http://127.0.0.1:8766/doc/SV305/SV305-E4))。",
+     "随着演艺场次与文创品类扩充，二次消费占比提高到34%，门票依赖度进一步下降，其中文创与餐饮贡献了增量的大头 ([2](http://127.0.0.1:8766/doc/SV305/SV305-E2))。",
+     "分析明确提醒，二次消费的增长部分来自联营商户分成，口径上应与自营收入区分，避免重复统计 ([2](http://127.0.0.1:8766/doc/SV305/SV305-E2))。",
+     "若淡季收入回落而成本刚性维持，利润波动将被放大。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 4,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 5,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 6,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69B_SV306_on",
+   "cost_usd": 0.12408,
+   "meta": {
+    "source": "llm",
+    "seconds": 59.9,
+    "error": "",
+    "quotes": [
+     "对刚取得二类医疗器械注册证、覆盖三个规格型号、面向居家与出行两类使用环境的「息羽」而言 [1](http://127.0.0.1:8766/doc/SV306/SV306-E1)，这意味着上市初期的定价空间尚未被竞品价格动作直接压缩。",
+     "当前竞争格局可概括为三条主线：中低端价格战升级、竞品合规与质量事件集中暴露、沁原自身资产与短板并存。",
+     "市场监测简报记录，主要竞品降价幅度达到一成半，部分型号以旧换新补贴同步加码，补贴额度按旧机评估残值分档；简报明确判断，价格战主要集中在中低端型号，对便携与静音两个高端细分暂未形成直接冲击 [4](http://127.0.0.1:8766/doc/SV306/SV306-E3)。",
+     "竞品降价一成半并加码以旧换新补贴 [4](http://127.0.0.1:8766/doc/SV306/SV306-E3)，当前虽限于中低端，但“补贴额度按旧机评估残值分档”的设计天然具有向上渗透的弹性——高端用户的旧机残值更高，补贴杠杆撬动换机的能力更强。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69B_SV307_on",
+   "cost_usd": 0.12751,
+   "meta": {
+    "source": "llm",
+    "seconds": 63.5,
+    "error": "",
+    "quotes": [
+     "青梧咖啡现有门店420家、覆盖40余座城市，并已启动县域加盟（[3](http://127.0.0.1:8766/doc/SV307/SV307-E1)）；拾光咖啡坚持纯直营，门店86家，全部位于一二线城市核心商圈（[2](http://127.0.0.1:8766/doc/SV307/SV307-E2)）。",
+     "青梧咖啡现有门店420家、覆盖40余座城市，并已启动县域加盟（[3](http://127.0.0.1:8766/doc/SV307/SV307-E1)）；拾光咖啡坚持纯直营，门店86家，全部位于一二线城市核心商圈（[2](http://127.0.0.1:8766/doc/SV307/SV307-E2)）。",
+     "",
+     "青梧咖啡现有门店420家、覆盖40余座城市，并已启动县域加盟（[3](http://127.0.0.1:8766/doc/SV307/SV307-E1)）；拾光咖啡坚持纯直营，门店86家，全部位于一二线城市核心商圈（[2](http://127.0.0.1:8766/doc/SV307/SV307-E2)）。",
+     "青梧主打9.9元平价美式、SKU精简、以高峰时段出品效率为核心指标；拾光以手冲单品为主打、客单价约30元、菜单按产季更换（[9](http://127.0.0.1:8766/doc/SV307/SV307-E3)）。",
+     "青梧主打9.9元平价美式、SKU精简、以高峰时段出品效率为核心指标；拾光以手冲单品为主打、客单价约30元、菜单按产季更换（[9](http://127.0.0.1:8766/doc/SV307/SV307-E3)）。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "missing",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 4,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 5,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69B_SV308_on",
+   "cost_usd": 0.03149,
+   "meta": {
+    "source": "llm",
+    "seconds": 9.3,
+    "error": "",
+    "quotes": [
+     "基于现有披露信息，两家企业在储能电站布局上呈现的不是程度差异，而是战略路线的根本分野：**白鹭新能源走“自建独立电站＋电芯自产”的重资产垂直一体化路线**，投运电站已达十一座、单站规模普遍为百兆瓦时级，新增选址向沿海负荷中心靠拢 ([1](http://127.0.0.1:8766/doc/SV308/SV308-E1)、[4](http://127.0.0.1:8766/doc/SV308/SV308-E3))；**苍岳新能源走“风场配储＋共享储能”的轻资产路线**，项目集中于西北风资源大省，跟随风场开发节奏滚动获取项目，以系统集成能力与共享储能运营机制为核心卖点 ([3](http://127.0.0.1:8766/doc/SV308/SV308-E2)、[2](http://127.0.0.1:8766/doc/SV308/SV308-E4))。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69B_SV309_on",
+   "cost_usd": 0.041985,
+   "meta": {
+    "source": "llm",
+    "seconds": 16.8,
+    "error": "",
+    "quotes": [
+     "针对“有家做打药无人机的公司最近动静不小”这一查询，综合现有信息判断，最吻合的主体是**蓁莽植保**：该公司在近期同一时间窗口内密集释放了两类信息——新款机型「掠影四号」启动小批量交付，以及作业效能实测笔记对外披露，二者共同构成“产品上市+效能背书”的组合动作 [1][3]。",
+     "根据通稿信息，蓁莽植保新款无人机「掠影四号」已开始小批量交付，首批发货以老客户增购为主，样机序列号 ZM-UAV-0457 已完成出厂前全项测试；交付计划随产能爬坡逐月放量，首批客户可优先预约到厂提机并参加操作复训 [1]。",
+     "本报告的核心观点是：蓁莽植保此轮“动静”的实质，是**以老客户增购为起点的新品商业化爬坡，配套服务网络下沉与交付体验设计同步推进**，整体节奏稳健、信息透明度高于同业常规水平；但产能放量的兑现度、复杂地块的效能折减、以及尚未正式发布的药效评估数据，是判断本轮交付能否转化为口碑与持续复购的三个关键变量 [1][3]。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69B_SV310_on",
+   "cost_usd": 0.095595,
+   "meta": {
+    "source": "llm",
+    "seconds": 54.5,
+    "error": "",
+    "quotes": [
+     "媒体稿援引知情人士称，多名高管在近三个月内相继离职，涉及运营与财务两条线，其中两位为副总裁级；报道将离职潮归因于业务调整方向分歧 ([1](http://127.0.0.1:8766/doc/SV310/SV310-E2))。",
+     "押金存管拟采用银行专户模式，专户余额按在租车辆动态校验，挪用通道被系统层面切断 ([2](http://127.0.0.1:8766/doc/SV310/SV310-E4))。",
+     "华南多地部分网点因保证金纠纷暂停收车，车源交接与结算节奏被打乱，涉及网点十余家 ([9](http://127.0.0.1:8766/doc/SV310/SV310-E3))。",
+     "综合研判，公司正处于“风险集中释放—整改密集落地”的中场阶段：短期经营与声誉明确承压，中期走向取决于整改执行与人事补位。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "unknown",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69B_SV311_on",
+   "cost_usd": 0.098075,
+   "meta": {
+    "source": "llm",
+    "seconds": 50.8,
+    "error": "",
+    "quotes": [
+     "影片上映首周票房为一亿三千万元，单日走势为周五贡献最高、周六次之、工作日走量平稳（[1](http://127.0.0.1:8766/doc/SV311/SV311-E1)）。",
+     "评分平台均分为七点六分，评价样本已超过十万条，好评率与评分走势一致，样本地域分布与票房产出基本匹配（[2](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  },
+  {
+   "kind": "A1",
+   "unit": "P69B_SV312_on",
+   "cost_usd": 0.0334,
+   "meta": {
+    "source": "llm",
+    "seconds": 7.2,
+    "error": "",
+    "quotes": [
+     "根据工程进度通报，一号数据中心当前已进入机电安装阶段，桥架与冷水管路完成过半；土建结构已通过主体分部验收，幕墙封闭完成后将转入室内装修与弱电布线（[1](http://127.0.0.1:8766/doc/SV312/SV312-E1)）。",
+     "签约公告确认，千帐云数据与衡远云计算签订首期托管合同，规模为2,000个机柜，交付分三个批次：首批次与机电安装节点联动，后续批次按客户上架节奏滚动交付（[3](http://127.0.0.1:8766/doc/SV312/SV312-E3)）。"
+    ]
+   },
+   "retry": null,
+   "parse_ok": true,
+   "rows": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ]
+  }
+ ],
+ "A2": []
+}
