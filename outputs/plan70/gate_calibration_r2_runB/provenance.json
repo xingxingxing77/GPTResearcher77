@@ -1,0 +1,8 @@
+{
+ "what": "声明门校准第 2 轮（提示词 v2）的第二次完整运行——2026-12-06 上午一次被中断的后台启动实际没有死掉，在主会话提交 17ae916 之后又跑完并把磁盘上的 rows/summary 覆盖；本目录就是那多出来的一遍，从工作区抢救入库。",
+ "primary_run": "outputs/plan70/gate_calibration_r2/（提交 17ae916 里的那一遍，主会话据此出通过线：146 条、0 解析失败、$1.3455）",
+ "this_run_cost_usd": 1.7059,
+ "diff_note": "本遍里 P69A_SV310_off 的 6 条输入两次尝试都等到 300 秒被掐断、无结果（parse_fail）；主遍同单元 2 次超时但补跑成功。按 AGENTS 两次结果都留的规矩两遍都保留；校准结论用主遍，本遍只作分诊证据。",
+ "corrected_round2_cost_usd": 3.0514,
+ "corrected_calibration_cost_usd": 4.6325
+}

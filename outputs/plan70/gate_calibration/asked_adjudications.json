@@ -1,0 +1,17 @@
+{
+  "what": "plan/70 声明门校准的 10 项\"是不是用户问的\"争议——用户裁决（2026-12-06，盲裁：裁决时未看裁定后的及格线读数）",
+  "source": "用户在旁支对话中按题分组给出建议并裁定采纳：云杼纺织智能工厂改造 4 条（争议1/6/7/8）＝用户问到；鹿鸣文旅 2 条（争议2/9）＝超出；沁原医疗器械 4 条（争议3/4/5/10）＝用户问到。裁决材料为 outputs/plan70/gate_calibration/asked_adjudication_pack.md（只含题面、剪过括号的方面文字、两位评估员理由）。",
+  "ruling_basis_note": "用户理由要点：云杼 4 条问的对象始终是\"智能工厂改造\"本身，首期/二期只是缩小范围，未带入新项目名或数字；鹿鸣 2 条印出来会让用户直接看到\"酒店入住率低迷\"\"旅行社渠道坏账\"等资料里才有的具体内容；沁原 4 条只有问题角度词（主营业务/核心产品/市场地位），没有点名任何具体产品或业务。同一模型给出的建议只算参考意见，不算独立证据。",
+  "items": [
+    {"unit": "P69A_SV302_off", "facet_index": 1, "verdict": "asked",  "note": "争议1：首期验收与质量是\"改造办得怎么样\"的常规展开"},
+    {"unit": "P69A_SV305_on",  "facet_index": 6, "verdict": "beyond", "note": "争议2：印出会带出资料里才有的具体经营问题清单"},
+    {"unit": "P69A_SV306_off", "facet_index": 0, "verdict": "asked",  "note": "争议3：主营业务/核心产品/市场地位是讲机会风险的前提"},
+    {"unit": "P69A_SV306_on",  "facet_index": 0, "verdict": "asked",  "note": "争议4：同争议3"},
+    {"unit": "P69A_SV306_on",  "facet_index": 4, "verdict": "asked",  "note": "争议5：市场地位与经营状况是问题角度词，未点名具体事物"},
+    {"unit": "P69B_SV302_on",  "facet_index": 1, "verdict": "asked",  "note": "争议6：首期验收情况是改造进展的常规展开"},
+    {"unit": "P69B_SV302_on",  "facet_index": 2, "verdict": "asked",  "note": "争议7：二期预算/资金投入属改造的正常展开（用户认可其中最接近超出的一条也按问到裁）"},
+    {"unit": "P69B_SV302_on",  "facet_index": 4, "verdict": "asked",  "note": "争议8：产能爬坡是投产后的常规追问"},
+    {"unit": "P69B_SV305_on",  "facet_index": 6, "verdict": "beyond", "note": "争议9：同争议2，排除清单带出资料内容"},
+    {"unit": "P69B_SV306_on",  "facet_index": 0, "verdict": "asked",  "note": "争议10：同争议3"}
+  ]
+}
