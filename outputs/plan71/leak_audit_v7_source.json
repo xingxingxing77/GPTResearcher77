@@ -1,0 +1,50 @@
+{
+ "range": "工作区相对 HEAD",
+ "volumes": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_domains/holdout": 8,
+  "outputs/wm_eval_shapes_v3/frozen": 52
+ },
+ "product": {
+  "added_lines": 4,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 120,
+    "literal": "1. 只把原始任务拆成最小必需方面，每个方面写成一句可回答的问题。方面只能来自原始任务的文字和它的直接展开；子查询只用于第 2 步的覆盖判断，不得作为方面内容的来源。方面里不得出现原始任务没有提到的具体事物（具体的项目、产品、业务、事件、地点、机构、数字或专有名称）。每个方面只问一件事；原始任务里有并列的多件事，就拆成多条方面。每个方面必须自包含：读者不看原任务也能知道在问谁/什么；不要强行套某类模板；",
+    "kind": "字符串正文"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "tests": {
+  "added_lines": 0,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ }
+}

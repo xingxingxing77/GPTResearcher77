@@ -287,27 +287,44 @@ def test_gate_timeout_constant_and_fallback(monkeypatch, list_facets) -> None:
     assert (state.declaration_gate_source, state.declaration_gate_error) == ("fallback", "TimeoutError")
 
 
-def test_gate_switch_off_keeps_old_listing_behavior(monkeypatch, list_facets) -> None:
+def test_gate_switch_off_keeps_listing_with_pruned_text(monkeypatch, list_facets) -> None:
     for name, shape in SHAPES.items():
         researcher = _make_researcher(shape, working_memory_declaration_gate=False)
         report, calls = _write(monkeypatch, researcher, "不该被调用")
         assert calls == [], name                                   # 开关关闭不调模型
         _assert_body_untouched(report)
         lines = _declaration_lines(report)
-        # 与 plan/70 之前完全一样：方面原文（含括号）逐条列出
-        assert lines == [f"- {text}：报告未回答" for text in shape["facets"]], name
+        # plan/71 第 5 步起：逐条列出，但用剪过括号的文字；判"超出"的概念不参与（门关）
+        pruned = [writer_mod._strip_declaration_brackets(text) for text in shape["facets"]]
+        assert lines == [f"- {text}：报告未回答" for text in pruned], name
         state = researcher.research_context.state
         assert (state.declaration_gate_source, state.declaration_gate_seconds,
                 state.declaration_gate_error) == ("off", 0.0, "")
-        assert [f.declaration_text for f in state.facets] == shape["facets"], name
+        assert [f.declaration_text for f in state.facets] == pruned, name
         assert all(f.declaration_in_query is None for f in state.facets), name
+
+
+def test_default_listing_uses_pruned_text_and_ledger(monkeypatch) -> None:
+    """plan/71 默认形态：逐条列出、剪过括号、报告正文不变、账本记实际印出的文字。"""
+    raw = "甲（乙）丙"
+    shape = {"query": "用户问题是什么？", "facets": [raw, "第二个方面", "第三个方面"]}
+    researcher = _make_researcher(shape, working_memory_declaration_gate=False)
+    report, calls = _write(monkeypatch, researcher, "不该被调用")
+    assert calls == []
+    _assert_body_untouched(report)
+    assert _declaration_lines(report)[0] == "- 甲丙：报告未回答"
+    assert raw not in report
+    state = researcher.research_context.state
+    assert state.facets[0].declaration_text == "甲丙"
+    assert state.facets[0].declaration_in_query is None
 
 
 # ---------------------------------------------------------------- 产品默认：只印数量
 
 
-def test_default_count_only_never_calls_model(monkeypatch) -> None:
-    """常量 False 排在最前：声明门开关开或关都不调模型，只印一行数量。"""
+def test_count_only_mode_never_calls_model(monkeypatch) -> None:
+    """回滚形态（常量 False 排在最前）：声明门开关开或关都不调模型，只印一行数量。"""
+    monkeypatch.setattr(research_context_mod, "_DECLARATION_LIST_FACETS", False)
     for gate in (True, False):
         for name, shape in SHAPES.items():
             researcher = _make_researcher(shape, working_memory_declaration_gate=gate)

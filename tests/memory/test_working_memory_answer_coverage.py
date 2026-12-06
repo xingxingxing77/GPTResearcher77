@@ -244,8 +244,9 @@ def test_missing_reported_in_facet_order(monkeypatch, list_facets) -> None:
     _assert_no_missing_left_undeclared(researcher)
 
 
-def test_default_count_only_prints_number_and_ledger(monkeypatch) -> None:
-    """产品默认形态（plan/70 v4）：只印一行数量，不出现任何方面文字，账本记未判定/没印。"""
+def test_count_only_mode_prints_number_and_ledger(monkeypatch) -> None:
+    """回滚形态（常量 False）：只印一行数量，不出现任何方面文字，账本记未判定/没印。"""
+    monkeypatch.setattr(research_context_mod, "_DECLARATION_LIST_FACETS", False)
     shape = SHAPES["多实体对比"]
     reply = _reply([_answered(0, shape["quotes"][0]), _missing(1), _missing(2)])
     researcher, report, _ = _run_shape(monkeypatch, shape, reply)
@@ -580,6 +581,12 @@ def test_hardened_prompt_has_sentence_once_and_no_dead_layers() -> None:
     # plan/70 §3.1.1 规则 3/4 判定不加第 2、3 层：不实现、不留死代码
     assert not hasattr(writer_mod, "_ANSWER_QUOTE_SIM_THRESHOLD")
     assert not hasattr(writer_mod, "_ANSWER_QUOTE_RECHECK")
+
+
+def test_prompt_does_not_have_lax_multipart_rule() -> None:
+    """plan/71 第 4 步试过“多问句先看主问题”，回归把 2 个真没答翻成已答，已撤回。"""
+    assert "先看它的主问题" not in writer_mod._ANSWER_COVERAGE_PROMPT
+    assert "示例" not in writer_mod._ANSWER_COVERAGE_PROMPT
 
 
 def test_check_answer_coverage_llm_keeps_raw_quotes_and_statuses() -> None:

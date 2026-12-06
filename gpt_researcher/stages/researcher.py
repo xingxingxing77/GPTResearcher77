@@ -117,7 +117,7 @@ def _plan_variant_retries(
 
 
 _PLAN_COVERAGE_PROMPT = """你是研究计划的覆盖检查器。给定原始任务和已生成的子查询，请：
-1. 把原始任务拆成最小必需方面，每个方面写成一句可回答的问题；方面可以是实体、时间、数值、地点、风险、趋势、对比维度、约束等任务实际包含的结构，不要强行套某类模板；每个方面必须自包含：读者不看原任务也能知道在问谁/什么；
+1. 只把原始任务拆成最小必需方面，每个方面写成一句可回答的问题。方面只能来自原始任务的文字和它的直接展开；子查询只用于第 2 步的覆盖判断，不得作为方面内容的来源。方面里不得出现原始任务没有提到的具体事物（具体的项目、产品、业务、事件、地点、机构、数字或专有名称）。每个方面只问一件事；原始任务里有并列的多件事，就拆成多条方面。每个方面必须自包含：读者不看原任务也能知道在问谁/什么；不要强行套某类模板；
 2. 判断每条子查询覆盖了哪些方面；
 3. 对没有被子查询覆盖的方面，给出最多 2 条补充子查询；不要重复已有子查询；
    每个未覆盖方面都必须落到某条补充子查询上，不要留空。
@@ -138,6 +138,8 @@ _SUPPLEMENT_MAX = 2
 # 掐掉 4 个（思考模型尾部延迟，非并发问题）；120s ≈ 已见成功最大值的 3 倍，
 # 超时样本的真实耗时未知，赌输了由 plan/68 主判据拦截回滚。回滚：改回 60。
 _PLAN_COVERAGE_TIMEOUT_S = 120
+# plan/71：计划覆盖调用与核对调用共用 65536 输出上限（思考模型 8192 会被思考吃满、正文为空）。
+_PLAN_COVERAGE_MAX_TOKENS = 65536
 
 
 def _normalize_query_text(text: str) -> str:
@@ -517,7 +519,7 @@ class ResearchConductor:
                     model=cfg.fast_llm_model,
                     llm_provider=cfg.fast_llm_provider,
                     temperature=0.2,
-                    max_tokens=8192,
+                    max_tokens=_PLAN_COVERAGE_MAX_TOKENS,
                     llm_kwargs=cfg.llm_kwargs,
                     cost_callback=self.researcher.add_costs,
                 ),

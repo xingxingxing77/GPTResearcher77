@@ -39,7 +39,8 @@ def _no_source_refusal(query: str) -> str:
 # plan/69 附录 A：答案覆盖检查提示词 v1；plan/70 修法二按 §3.1.1 规则 2 换成加严版 v2
 # （附录 A：规则 4 末尾追加一句"摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。"，
 # 其余不动、无示例；校准重放 v2 误降级 0、v1 误降级 11，规则 3/4 判定不加第 2、3 层）。
-# 无实体/指标/题型词；改写需新预注册。
+# plan/71 第 4 步尝试过“多问句方面先看主问题”的通用修法，回归发现会把 2 个真没答的
+# 方面翻成已答（违反“翻案 0”），已撤回；误声明的通用修法改为源头方面原子化（第 3 步）。
 _ANSWER_COVERAGE_PROMPT = """你是研究报告的答案覆盖检查器。给定原始任务、任务拆出的方面清单和报告正文，逐个判断：报告正文是否回答了该方面。
 
 判定规则：
@@ -470,9 +471,15 @@ class ReportGenerator:
             ctx.record_declaration_listing(printed=False)
             return ctx.coverage_declaration(count_only=True)
         if not getattr(cfg, "working_memory_declaration_gate", False):
+            # 开关关闭：逐条列方面文字（plan/71 起用剪过括号的文字；门关闭不调模型）。
+            printed = []
+            for entry in entries:
+                pruned = _strip_declaration_brackets(entry["text"])
+                if pruned:
+                    printed.append((entry["index"], pruned))
             ctx.record_declaration_gate(source="off", seconds=0.0, error="")
-            ctx.record_declaration_listing(printed=True)
-            return ctx.coverage_declaration(count_only=False)
+            ctx.record_declaration_listing(printed=True, texts=dict(printed))
+            return ctx.coverage_declaration(entries=printed, count_only=False)
         items: list[tuple[int, str]] = []
         for entry in entries:
             pruned = _strip_declaration_brackets(entry["text"])

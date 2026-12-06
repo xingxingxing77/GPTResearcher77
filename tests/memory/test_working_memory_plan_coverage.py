@@ -273,8 +273,9 @@ def test_declaration_fallback_source(list_facets) -> None:
     assert "超出补充上限" in declaration
 
 
-def test_declaration_default_count_only_keeps_fixed_lines() -> None:
-    """产品默认形态（plan/70 v4）：四类方面行合并成一行数量；不带方面文字的固定行照印。"""
+def test_declaration_count_only_keeps_fixed_lines(monkeypatch) -> None:
+    """回滚形态（常量 False）：四类方面行合并成一行数量；不带方面文字的固定行照印。"""
+    monkeypatch.setattr(research_context_mod, "_DECLARATION_LIST_FACETS", False)
     ctx = ResearchContext(core_query="q")
     ctx.set_facets(
         [
@@ -302,7 +303,8 @@ def test_declaration_default_count_only_keeps_fixed_lines() -> None:
     )
 
 
-def test_declaration_default_count_only_with_plan_fallback() -> None:
+def test_declaration_count_only_with_plan_fallback(monkeypatch) -> None:
+    monkeypatch.setattr(research_context_mod, "_DECLARATION_LIST_FACETS", False)
     ctx = ResearchContext(core_query="q")
     ctx.set_facets([FacetStatus(facet_id=1, text="某方面", reason="cap")])
     ctx.record_plan_coverage_meta(
@@ -369,6 +371,16 @@ class _FakeConductor:
     logger = logging.getLogger("test-plan68")
 
 
+def test_plan_coverage_prompt_source_and_atomicity() -> None:
+    """plan/71：方面只从原始任务展开、一条只问一件事；子查询只作覆盖映射；无示例。"""
+    prompt = researcher_mod._PLAN_COVERAGE_PROMPT
+    assert "方面只能来自原始任务的文字和它的直接展开" in prompt
+    assert "子查询只用于第 2 步的覆盖判断" in prompt
+    assert "每个方面只问一件事" in prompt
+    assert "示例" not in prompt
+    assert researcher_mod._PLAN_COVERAGE_MAX_TOKENS == 65536
+
+
 def test_plan68_timeout_is_shape_independent(monkeypatch) -> None:
     """四组异形查询（无年份/无指标/开放式/多实体）：
 
@@ -382,8 +394,14 @@ def test_plan68_timeout_is_shape_independent(monkeypatch) -> None:
         coro.close()
         raise asyncio.TimeoutError()
 
-    async def _fake_llm(**kwargs):
-        return "{}"
+    def _fake_llm(**kwargs):
+        captured["max_tokens"] = kwargs.get("max_tokens")
+        captured["prompt"] = kwargs["messages"][0]["content"]
+
+        async def _coro():
+            return "{}"
+
+        return _coro()
 
     monkeypatch.setattr(asyncio, "wait_for", _capture_wait_for)
     monkeypatch.setattr(
@@ -399,6 +417,10 @@ def test_plan68_timeout_is_shape_independent(monkeypatch) -> None:
         )
         assert captured["timeout"] == researcher_mod._PLAN_COVERAGE_TIMEOUT_S
         assert researcher_mod._PLAN_COVERAGE_TIMEOUT_S == 120
+        assert captured["max_tokens"] == researcher_mod._PLAN_COVERAGE_MAX_TOKENS == 65536
+        assert "已生成子查询（编号从 1 开始）：" in captured["prompt"]
+        assert "1. 已有子查询" in captured["prompt"]
+        assert "每个方面只问一件事" in captured["prompt"]
         assert meta["source"] == "fallback", shape
         assert meta["measured"] is False, shape
         assert meta["error"] == "TimeoutError", shape

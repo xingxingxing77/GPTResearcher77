@@ -23,15 +23,16 @@ import p140_c_plan70_acceptance as acc  # noqa: E402
 
 
 def test_prompt_v2_is_frozen_v1_plus_suffix_once():
+    """plan/70 的加严一句只出现一次；plan/71 又多了一句“多问句先看主问题”。"""
     v1 = replay.ANSWER_COVERAGE_PROMPT_V1
     v2 = replay.build_prompt_v2()
     assert v2 == replay.product_writer._ANSWER_COVERAGE_PROMPT
     assert v2.count(replay.PROMPT_V2_SUFFIX) == 1
-    # 其余不动：v2 = 冻结的 v1 在规则 4 末尾（锚点句之后）插一句，前中后三段逐一相等
+    assert "先看它的主问题" not in v2  # plan/71 的多问句规则回归不过，已撤回
+    # 以冻结的 v1 为底：在规则 4 末尾插入 plan/70 的加严句
     anchor = "判“未回答”时 quote 留空。"
-    head, sep, tail = v1.partition(anchor)
-    assert sep == anchor
-    assert v2 == head + anchor + replay.PROMPT_V2_SUFFIX + tail
+    expected = v1.replace(anchor, anchor + replay.PROMPT_V2_SUFFIX, 1)
+    assert v2 == expected
     assert "示例" not in v2
 
 

@@ -231,16 +231,19 @@ def _appendix_a_prompt() -> str:
 
 
 def test_product_prompt_is_the_calibrated_v1_plus_plan70_sentence() -> None:
-    """产品提示词 = 校准过的原版 v1 ＋ plan/70 附录 A 的加严一句（逐字相同，无示例）。"""
+    """产品提示词 = 校准过的原版 v1 ＋ plan/70 加严一句 ＋ plan/71 多问句主问题一句（无示例）。"""
     import p136_a_plan69_replay as replay
     from gpt_researcher.stages import writer as writer_mod
 
     anchor = "判“未回答”时 quote 留空。"
     suffix = "摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。"
-    expected = replay.PROMPT_V1.replace(anchor, anchor + suffix)
+    def expected_from(base: str) -> str:
+        return base.replace(anchor, anchor + suffix, 1)
+
+    expected = expected_from(replay.PROMPT_V1)
     assert expected.count(suffix) == 1
     assert writer_mod._ANSWER_COVERAGE_PROMPT == expected
-    assert writer_mod._ANSWER_COVERAGE_PROMPT == _appendix_a_prompt().replace(anchor, anchor + suffix)
+    assert writer_mod._ANSWER_COVERAGE_PROMPT == expected_from(_appendix_a_prompt())
     assert "示例" not in writer_mod._ANSWER_COVERAGE_PROMPT
     # 输入拼法也与校准重放一致：任务 → 方面清单 → 报告正文
     built = writer_mod._build_answer_coverage_prompt("任务甲", ["方面一", "方面二"], "正文。")

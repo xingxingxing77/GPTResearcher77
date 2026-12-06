@@ -42,11 +42,11 @@ logger = logging.getLogger("research")
 DECLARATION_HEADING = "未覆盖/未完成方面"
 
 # plan/70 修法一：声明小节的两种形态。
-# False（产品默认）：只印数量，不逐条列方面文字，也不调模型；
-# True：逐条列出（声明门关＝方面原文直列；门开＝剪括号＋逐条确认）。
-# 只印数量是验收期产品默认行为（plan/70 v4 用户裁定第 6、8 条）：
-# 回退成逐条列出会把"声明出现用户没问到的内容"放回去，恢复需新预注册。
-_DECLARATION_LIST_FACETS = False
+# False：只印数量，不逐条列方面文字，也不调模型；
+# True：逐条列出（声明门关＝剪过括号的方面文字直列；门开＝剪括号＋逐条确认）。
+# plan/71 第 5 步（2026-12-06）：方面源头修正后，默认改回逐条列出；
+# 只印数量保留为回滚形态（改回 False 即可），不删除。
+_DECLARATION_LIST_FACETS = True
 
 # 只印数量形态的固定措辞；N＝本来会逐条印出的方面行数之和（plan/70 §2.1.2）。
 _DECLARATION_COUNT_LINE = (
@@ -370,15 +370,22 @@ class ResearchContext:
         st.declaration_gate_seconds = seconds
         st.declaration_gate_error = error
 
-    def record_declaration_listing(self, *, printed: bool) -> None:
-        """plan/70：没走声明门时，按"是否逐条印出"写方面级声明账（未判定）。
+    def record_declaration_listing(
+        self, *, printed: bool, texts: dict[int, str] | None = None
+    ) -> None:
+        """plan/70/71：没走声明门时，按"是否逐条印出"写方面级声明账（未判定）。
 
-        printed=True：方面原文逐条印出（声明门关闭的旧行为），
-        printed=False：只印数量，没有任何方面文字（产品默认）。
+        printed=True：逐条印出；texts 给定时写实际印出的文字（剪过括号），
+        没给就用方面原文；printed=False：只印数量，没有任何方面文字。
         """
-        for facet in self._state.facets:
+        for index, facet in enumerate(self._state.facets):
             facet.declaration_in_query = None
-            facet.declaration_text = facet.text if printed else ""
+            if not printed:
+                facet.declaration_text = ""
+            elif texts is not None:
+                facet.declaration_text = texts.get(index, "")
+            else:
+                facet.declaration_text = facet.text
 
     def record_declaration_verdicts(
         self, items: Iterable[tuple[int, str]], verdicts: Iterable[bool]
