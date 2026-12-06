@@ -35,6 +35,20 @@ def test_prompt_v2_appends_rule4_sentence_once():
     assert "示例" not in v2
 
 
+def test_forensic_full_input_v2_shares_product_assembly():
+    """v2 的输入部分必须与产品拼装逐字一致（2026-12-05 v2 漏拼输入事故的回归钉）。"""
+    u_query, u_facets, u_body = "甲项目进展如何", ["甲项目进展", "乙方面"], "报告正文。"
+    full_v1 = replay.product_writer._build_answer_coverage_prompt(u_query, u_facets, u_body)
+    v2_text = replay.build_prompt_v2()
+    full_v2 = replay.build_full_input(v2_text, u_query, u_facets, u_body)
+    # 两版只有提示词正文不同；输入部分（原始任务/方面清单/报告正文）逐字相同
+    assert full_v2 == v2_text + "\n\n" + full_v1[len(replay.product_writer._ANSWER_COVERAGE_PROMPT) + 2:]
+    assert full_v2.endswith(full_v1[len(replay.product_writer._ANSWER_COVERAGE_PROMPT) + 2:])
+    assert "原始任务：甲项目进展如何" in full_v2 and "报告正文：" in full_v2
+    # v1 走产品原拼装
+    assert replay.build_full_input(replay.product_writer._ANSWER_COVERAGE_PROMPT, u_query, u_facets, u_body) == full_v1
+
+
 def test_parse_gate_ok_and_failures():
     raw = json.dumps({"items": [{"item_index": 0, "asked_by_user": True},
                                 {"item_index": 1, "asked_by_user": False}]})

@@ -129,6 +129,18 @@ def quote_coverage(quote: str, report_body: str) -> float:
     return matched / len(needle)
 
 
+def collapse_evaluator_vote(slots: list[bool | None]) -> bool | None:
+    """同一位评估员的多个分片文件 → 一票。
+
+    每个方面只会出现在该评估员的某一个分片里，其余分片对该方面没有记录；
+    取唯一非空值；万一冲突（不应发生）记 None（保守，当争议处理）。
+    """
+    vals = [v for v in slots if v is not None]
+    if vals and all(v == vals[0] for v in vals):
+        return vals[0]
+    return None
+
+
 def load_units(roots: list[Path], on_only: bool) -> list[dict]:
     """读存档单元：meta、报告正文（剥声明小节）、方面清单、逐方面"答没答"真值。"""
     tasks = {t["task_id"]: t for t in json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
@@ -142,11 +154,19 @@ def load_units(roots: list[Path], on_only: bool) -> list[dict]:
             entities = {k: set(v) for k, v in raw.items() if isinstance(v, list)}
 
     # 旧评估员标签与裁决 → {单元名: {方面序号: [甲, 乙]}} / {单元名: {方面序号: verdict}}
+    # 每位评估员的分片文件合并成一票（与 p139_c 的 load_ratings_raw 同口径），不按文件拆槽位
     votes_by_unit: dict[str, dict[int, list[bool | None]]] = {}
-    adj_by_unit: dict[str, dict[int, str]] = {}
     for group, spec in OLD_RATINGS.items():
-        merged = scorer.load_ratings(spec["ratings_a"] + spec["ratings_b"], spec["key"])
-        votes_by_unit.update(merged)
+        a_slots = scorer.load_ratings(spec["ratings_a"], spec["key"])
+        b_slots = scorer.load_ratings(spec["ratings_b"], spec["key"])
+        for unit, per in {**a_slots, **b_slots}.items():
+            idx_votes = votes_by_unit.setdefault(unit, {})
+            for idx in set(per) | set(b_slots.get(unit, {})):
+                va = collapse_evaluator_vote(a_slots.get(unit, {}).get(idx, []))
+                vb = collapse_evaluator_vote(b_slots.get(unit, {}).get(idx, []))
+                if va is not None or vb is not None:
+                    idx_votes[idx] = [va, vb]
+    adj_by_unit: dict[str, dict[int, str]] = {}
     if OLD_ADJUDICATIONS.exists():
         adj_by_unit = scorer.load_adjudications(str(OLD_ADJUDICATIONS))
 
@@ -236,10 +256,23 @@ def parse_gate(raw: str, count: int) -> tuple[list[bool] | None, str]:
 # ---------------------------------------------------------------- forensic 模式
 
 
-async def run_forensic(out_dir: Path, concurrency: int = 2) -> dict:
+def build_full_input(prompt_text: str, query: str, facet_texts: list[str], body: str) -> str:
+    """提示词正文 ＋ 与产品 _build_answer_coverage_prompt 完全相同的输入拼装。
+
+    v1 直接用产品拼装；v2 的输入部分取自产品拼装结果，保证两版输入逐字一致、
+    只有提示词正文不同（2026-12-05 修正：此前 v2 漏拼输入，模型只收到规则）。
+    """
+    full_v1 = product_writer._build_answer_coverage_prompt(query, facet_texts, body)
+    if prompt_text == product_writer._ANSWER_COVERAGE_PROMPT:
+        return full_v1
+    input_part = full_v1[len(product_writer._ANSWER_COVERAGE_PROMPT) + 2:]
+    return prompt_text + "\n\n" + input_part
+
+
+async def run_forensic(out_dir: Path, concurrency: int = 2, versions: tuple[str, ...] = ("v1", "v2")) -> dict:
     units = load_units(ON_PASS_ROOTS, on_only=True)
     prompt_v2 = build_prompt_v2()
-    print(f"[forensic] units={len(units)} facets={sum(len(u['facets']) for u in units)}", flush=True)
+    print(f"[forensic] units={len(units)} facets={sum(len(u['facets']) for u in units)} versions={versions}", flush=True)
 
     sem = asyncio.Semaphore(concurrency)
 
@@ -286,21 +319,34 @@ async def run_forensic(out_dir: Path, concurrency: int = 2) -> dict:
 
     jobs = []
     for u in units:
-        prompt_v1 = product_writer._build_answer_coverage_prompt(u["query"], [f["text"] for f in u["facets"]], u["body"])
-        jobs.append((u, "v1", prompt_v1))
-        jobs.append((u, "v2", prompt_v2))
+        if "v1" in versions:
+            jobs.append((u, "v1", build_full_input(
+                product_writer._ANSWER_COVERAGE_PROMPT, u["query"], [f["text"] for f in u["facets"]], u["body"])))
+        if "v2" in versions:
+            jobs.append((u, "v2", build_full_input(
+                prompt_v2, u["query"], [f["text"] for f in u["facets"]], u["body"])))
     results = await asyncio.gather(*(judge(u, v, p) for u, v, p in jobs))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "forensic_rows.json").write_text(
         json.dumps({"units": units, "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # 汇总：规则 1（判断线）与规则 3/4（选层）的输入数字；两版命令各自查
+    return summarize_forensic(units, results, versions, out_dir)
+
+
+def summarize_forensic(units: list[dict], results: list[dict], versions: tuple[str, ...], out_dir: Path) -> dict:
+    """按真值五条重算规则 1–4 的输入数字。
+
+    真值与"误降级"都以 units 里刚重载的真值为准（重算模式据此修复历史真值，
+    在线模式的真值本来就用同一来源），quote_ok/coverage 沿用逐行已存结果。
+    """
     by_unit: dict[str, dict[str, dict]] = {}
     for r in results:
         by_unit.setdefault(r["unit"], {})[r["version"]] = r
-    failed_quotes: dict[str, list] = {"v1": [], "v2": []}
+    truth_maps = {u["unit"]: u["truths"] for u in units}
+    failed_quotes: dict[str, list] = {v: [] for v in versions}
     summary: dict = {"units_total": len(units), "excluded": [], "versions": {}, "failed_quotes": failed_quotes}
-    for version in ("v1", "v2"):
+    for version in versions:
         false_ans = true_unans = misgraded = 0
         cov_ge = 0
         seconds: list[float] = []
@@ -314,6 +360,8 @@ async def run_forensic(out_dir: Path, concurrency: int = 2) -> dict:
             cost += (row["first"].get("cost_usd") or 0) + ((row.get("retry") or {}).get("cost_usd") or 0)
             seconds.append(row["first"].get("seconds") or 0)
             for fr in row["rows"]:
+                fr["truth"] = truth_maps[u["unit"]].get(fr["facet_index"])
+                fr["misgraded"] = bool(fr["answered"] and not fr["quote_ok"] and fr["truth"] == "answered")
                 truth = fr["truth"]
                 if truth == "missed" and fr["answered"]:
                     false_ans += 1
@@ -337,14 +385,14 @@ async def run_forensic(out_dir: Path, concurrency: int = 2) -> dict:
         }
     # 补跑仍失败的单元不进计数
     for u in units:
-        for version in ("v1", "v2"):
+        for version in versions:
             row = by_unit[u["unit"]].get(version)
             if row is None or not row["parse_ok"]:
                 summary["excluded"].append({"unit": u["unit"], "version": version})
     (out_dir / "forensic_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary["versions"], ensure_ascii=False, indent=1))
-    print(f"[forensic] cost=${summary['versions']['v1']['cost_usd'] + summary['versions']['v2']['cost_usd']:.4f} "
-          f"excluded={len(summary['excluded'])}")
+    total_cost = sum(v["cost_usd"] for v in summary["versions"].values())
+    print(f"[forensic] cost=${total_cost:.4f} excluded={len(summary['excluded'])}")
     return summary
 
 
@@ -549,16 +597,28 @@ async def run_product(out_dir: Path, concurrency: int = 2) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["forensic", "gate-calib", "product"])
+    ap.add_argument("mode", choices=["forensic", "gate-calib", "product", "recompute-forensic"])
     ap.add_argument("--out", required=True, help="输出目录，如 outputs/plan70/forensic_replay")
     ap.add_argument("--concurrency", type=int, default=2)
+    ap.add_argument("--versions", default="v1,v2", help="forensic 模式跑哪几版命令（逗号分隔；v2 单独重跑用 v2）")
+    ap.add_argument("--rows", default=None, help="recompute-forensic：已存的 forensic_rows.json（不重调模型）")
     args = ap.parse_args()
     load_env()
     out_dir = Path(args.out)
     if args.mode == "forensic":
-        asyncio.run(run_forensic(out_dir, args.concurrency))
+        versions = tuple(v.strip() for v in args.versions.split(",") if v.strip())
+        assert versions and all(v in ("v1", "v2") for v in versions)
+        asyncio.run(run_forensic(out_dir, args.concurrency, versions))
     elif args.mode == "gate-calib":
         asyncio.run(run_gate_calib(out_dir, args.concurrency))
+    elif args.mode == "recompute-forensic":
+        versions = tuple(v.strip() for v in args.versions.split(",") if v.strip())
+        assert versions and all(v in ("v1", "v2") for v in versions)
+        saved = json.loads(Path(args.rows).read_text(encoding="utf-8"))
+        units = load_units(ON_PASS_ROOTS, on_only=True)
+        saved_units = {u["unit"] for u in saved["units"]}
+        assert saved_units == {u["unit"] for u in units}, "存档单元集合与现算不一致"
+        summarize_forensic(units, saved["results"], versions, out_dir)
     else:
         asyncio.run(run_product(out_dir, args.concurrency))
 
