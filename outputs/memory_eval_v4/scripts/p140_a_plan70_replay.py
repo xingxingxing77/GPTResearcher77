@@ -108,11 +108,33 @@ REPLAY_TIMEOUT_S = 300  # 重放安全上限（为拿耗时分布，非产品口
 
 
 def load_env() -> None:
+    """模型后端（plan/70 v5）：有 OPENCODE_* 就走 opencodego，否则回退火山引擎 ARK。"""
     from dotenv import load_dotenv
     load_dotenv(ROOT / ".env")
+    opencode_base = (os.environ.get("OPENCODE_BASE_URL") or "").strip()
+    opencode_key = (os.environ.get("OPENCODE_API_KEY") or "").strip()
+    if opencode_base and opencode_key:
+        os.environ["OPENAI_BASE_URL"] = opencode_base.rstrip("/")
+        os.environ["OPENAI_API_KEY"] = opencode_key
+        return
     base_url = os.environ["ARK_BASE_URL"].rstrip("/")
     os.environ["OPENAI_BASE_URL"] = base_url + "/v3"
     os.environ["OPENAI_API_KEY"] = os.environ["ARK_API_KEY"]
+
+
+def llm_backend() -> tuple[str, dict]:
+    """当前模型名与 LLM 附加参数（opencodego 需要会话头；ARK 不需要）。"""
+    if (os.environ.get("OPENCODE_BASE_URL") or "").strip() and (
+        os.environ.get("OPENCODE_API_KEY") or ""
+    ).strip():
+        model = (os.environ.get("OPENCODE_MODEL") or "deepseek-v4.1-flash").strip()
+        return model, {
+            "default_headers": {
+                "x-opencode-session": "gpt-researcher-plan70",
+                "User-Agent": "gpt-researcher/plan70",
+            }
+        }
+    return "glm-5.3-flash", {}
 
 
 class CostRecorder:
@@ -233,15 +255,17 @@ def load_units(roots: list[Path], on_only: bool) -> list[dict]:
 
 async def call_llm(prompt: str, recorder: CostRecorder) -> tuple[str, float, str]:
     """单次调用：返回 (原始返回, 耗时, 错误名)；错误时原始返回为空串。"""
+    model, llm_kwargs = llm_backend()
     started = time.monotonic()
     try:
         resp = await asyncio.wait_for(
             create_chat_completion(
                 messages=[{"role": "user", "content": prompt}],
-                model="glm-5.3-flash",
+                model=model,
                 llm_provider="openai",
                 temperature=0.2,
                 max_tokens=8192,
+                llm_kwargs=llm_kwargs,
                 cost_callback=recorder,
             ),
             timeout=REPLAY_TIMEOUT_S,

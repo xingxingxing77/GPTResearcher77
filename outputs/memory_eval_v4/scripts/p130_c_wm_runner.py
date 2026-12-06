@@ -33,6 +33,39 @@ _CTX: contextvars.ContextVar[dict] = contextvars.ContextVar("wm_ctx", default={}
 RUN_STATE: dict = {"plan": [], "records": []}
 
 
+def _llm_env_overrides(task_id: str) -> dict:
+    """plan/70 v5：模型后端环境。优先 opencodego（OPENCODE_*），没有就回退 ARK。"""
+    opencode_base = (os.environ.get("OPENCODE_BASE_URL") or "").strip()
+    opencode_key = (os.environ.get("OPENCODE_API_KEY") or "").strip()
+    if opencode_base and opencode_key:
+        model = (os.environ.get("OPENCODE_MODEL") or "deepseek-v4.1-flash").strip()
+        return {
+            "OPENAI_BASE_URL": opencode_base.rstrip("/"),
+            "OPENAI_API_KEY": opencode_key,
+            "FAST_LLM": f"openai:{model}",
+            "SMART_LLM": f"openai:{model}",
+            "STRATEGIC_LLM": f"openai:{model}",
+            "LLM_KWARGS": json.dumps(
+                {
+                    "default_headers": {
+                        "x-opencode-session": f"gpt-researcher-{task_id.lower()}",
+                        "User-Agent": "gpt-researcher/plan70",
+                    }
+                },
+                ensure_ascii=False,
+            ),
+        }
+    base = os.environ["ARK_BASE_URL"].rstrip("/")
+    return {
+        "OPENAI_BASE_URL": base + "/v3",
+        "OPENAI_API_KEY": os.environ["ARK_API_KEY"],
+        "FAST_LLM": "openai:glm-5.3-flash",
+        "SMART_LLM": "openai:glm-5.3-flash",
+        "STRATEGIC_LLM": "openai:glm-5.3-flash",
+        "LLM_KWARGS": "{}",
+    }
+
+
 def load_env(
     task_id: str,
     memory: bool = False,
@@ -46,15 +79,9 @@ def load_env(
         if "PROXY" in key.upper() and key.upper() != "NO_PROXY":
             os.environ.pop(key, None)
     os.environ["NO_PROXY"] = "localhost,127.0.0.1,::1"
-    base = os.environ["ARK_BASE_URL"].rstrip("/")
-    os.environ["OPENAI_BASE_URL"] = base + "/v3"
-    os.environ["OPENAI_API_KEY"] = os.environ["ARK_API_KEY"]
+    os.environ.update(_llm_env_overrides(task_id))
     os.environ.update(
         {
-            "FAST_LLM": "openai:glm-5.3-flash",
-            "SMART_LLM": "openai:glm-5.3-flash",
-            "STRATEGIC_LLM": "openai:glm-5.3-flash",
-            "LLM_KWARGS": "{}",
             "EMBEDDING": "ollama:bge-m3",
             "RETRIEVER": "custom",
             "RETRIEVER_ENDPOINT": f"{SERVER}/search",

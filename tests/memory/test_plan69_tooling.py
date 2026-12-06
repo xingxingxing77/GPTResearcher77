@@ -199,6 +199,25 @@ def test_batch_70a_70b_runs_default_declaration_mode(monkeypatch, tmp_path) -> N
         assert summary["states"] == ["on"] and [r["unit"] for r in summary["rows"]] == expected
 
 
+def test_runner_llm_backend_switch(monkeypatch) -> None:
+    """plan/70 v5：有 OPENCODE_* 走 opencodego（带会话头），没有回退 ARK。"""
+    monkeypatch.setenv("OPENCODE_BASE_URL", "https://opencode.ai/zen/go/v1")
+    monkeypatch.setenv("OPENCODE_API_KEY", "oc_test")
+    monkeypatch.setenv("OPENCODE_MODEL", "deepseek-v4.1-flash")
+    env = runner._llm_env_overrides("P70A_SV301_on")
+    assert env["FAST_LLM"] == env["SMART_LLM"] == env["STRATEGIC_LLM"] == "openai:deepseek-v4.1-flash"
+    assert env["OPENAI_BASE_URL"] == "https://opencode.ai/zen/go/v1"
+    assert "x-opencode-session" in env["LLM_KWARGS"] and "p70a_sv301_on" in env["LLM_KWARGS"]
+    monkeypatch.delenv("OPENCODE_BASE_URL", raising=False)
+    monkeypatch.delenv("OPENCODE_API_KEY", raising=False)
+    monkeypatch.setenv("ARK_BASE_URL", "https://ark.example/api")
+    monkeypatch.setenv("ARK_API_KEY", "ark_test")
+    env2 = runner._llm_env_overrides("P70A_SV301_on")
+    assert env2["FAST_LLM"] == "openai:glm-5.3-flash"
+    assert env2["OPENAI_BASE_URL"] == "https://ark.example/api/v3"
+    assert env2["LLM_KWARGS"] == "{}"
+
+
 # ---------------------------------------------------------------- 提示词与校准版本一致
 
 

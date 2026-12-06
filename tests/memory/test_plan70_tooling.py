@@ -42,6 +42,19 @@ def test_frozen_v1_matches_plan69_appendix():
     assert replay.ANSWER_COVERAGE_PROMPT_V1 == appendix
 
 
+def test_replay_llm_backend_switch(monkeypatch):
+    """plan/70 v5：p140_a 重放也按 OPENCODE_* 切后端，没有才回退 ARK。"""
+    monkeypatch.setenv("OPENCODE_BASE_URL", "https://opencode.ai/zen/go/v1")
+    monkeypatch.setenv("OPENCODE_API_KEY", "oc_test")
+    monkeypatch.setenv("OPENCODE_MODEL", "deepseek-v4.1-flash")
+    model, kwargs = replay.llm_backend()
+    assert model == "deepseek-v4.1-flash"
+    assert kwargs["default_headers"]["x-opencode-session"] == "gpt-researcher-plan70"
+    monkeypatch.delenv("OPENCODE_BASE_URL", raising=False)
+    monkeypatch.delenv("OPENCODE_API_KEY", raising=False)
+    assert replay.llm_backend() == ("glm-5.3-flash", {})
+
+
 def test_forensic_full_input_v2_shares_product_assembly():
     """两版的输入部分必须与产品拼装逐字一致（2026-12-05 v2 漏拼输入事故的回归钉）。"""
     u_query, u_facets, u_body = "甲项目进展如何", ["甲项目进展", "乙方面"], "报告正文。"
