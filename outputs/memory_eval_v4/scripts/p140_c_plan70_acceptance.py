@@ -487,8 +487,12 @@ def compute_plan70(records: list[dict], old_records: list[dict]) -> dict:
                             "line": "median<=360", "pass": bool(wall) and _median(wall) <= 360},
         "D5_report_hits": {"by_pass": hits_by_pass, "line": ">=16 per pass",
                            "pass": bool(hits_by_pass) and all(v >= 16 for v in hits_by_pass.values())},
-        "binding_criteria": ["B3_silent_miss_asked", "B4_declaration_accuracy",
-                             "B5_unknown_ledger_by_pass", "B6_answer_check_incomplete"],
+        "binding_criteria": (["B3_silent_miss_asked", "B4_declaration_accuracy",
+                              "B5_unknown_ledger_by_pass", "B6_answer_check_incomplete"]
+                             if count_only_mode else
+                             ["B1_declaration_leak", "B2_oob_declared_lines",
+                              "B3_silent_miss_asked", "B4_declaration_accuracy",
+                              "B5_unknown_ledger_by_pass", "B6_answer_check_incomplete"]),
         "disputes": {"answered": brief(disputed_answered), "asked": brief(disputed_asked),
                      "old_asked": brief(disputed_old_asked),
                      "resolved": not disputed_answered and not disputed_asked and not disputed_old_asked},
@@ -645,6 +649,7 @@ def main() -> int:
     ap.add_argument("--asked-adjudications", default=None, help="是不是用户问的维用户裁决 json")
     ap.add_argument("--retry-roots", default=None, help="补跑目录，逗号分隔=目录:遍标签")
     ap.add_argument("--old-work-roots", default="outputs/wm_eval_shapes_v3/work/p69a:p69a,outputs/wm_eval_shapes_v3/work/p69a_pass2:p69b")
+    ap.add_argument("--old-frozen", default=None, help="旧数据用的考卷目录（默认与 --frozen 同；新卷 v4 时传 v3）")
     ap.add_argument("--old-ratings-a", default=None)
     ap.add_argument("--old-ratings-b", default=None)
     ap.add_argument("--old-ratings-key", default=None)
@@ -724,7 +729,7 @@ def main() -> int:
             (_split(args.old_asked_ratings_a), _split(args.old_asked_ratings_b), args.old_asked_ratings_key),
         ], "asked_by_user")
         old_records = load_records(
-            parse_roots(args.old_work_roots), frozen,
+            parse_roots(args.old_work_roots), Path(args.old_frozen) if args.old_frozen else frozen,
             old_answered_a, old_answered_b, _adj(args.old_adjudications, ("answered", "missed")),
             old_asked_a, old_asked_b, _adj(args.old_asked_adjudications, ("asked", "beyond")),
             parse_roots(args.old_retry_roots),
@@ -766,8 +771,8 @@ def main() -> int:
         "disputes_resolved": criteria["disputes"]["resolved"],
         "idle_criteria": [k for k in ("B1_declaration_leak", "B2_oob_declared_lines", "B7_gate_incomplete")
                           if criteria[k].get("idle")],
-        "note": "决策单元二通过条件＝A1（p140_a product 重放，另记）＋ B3–B6 ＋ C ＋ D3–D5；"
-                "B1/B2/B7 只印数量形态下记空转，不算能力证据。",
+        "note": "能力判据＝A1＋B1–B6＋C＋D5（性能 D3/D4 只作读数）；"
+                "只印数量形态下 B1/B2/B7 记空转；逐条形态下 B1/B2 是真判据，B7 因声明门关闭不适用。",
     }
     verdict["all_pass"] = b_pass and guard_pass and verdict["info_pass"] and verdict["disputes_resolved"]
     out.mkdir(parents=True, exist_ok=True)
