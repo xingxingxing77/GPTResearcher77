@@ -1,0 +1,328 @@
+{
+ "task": "SV410",
+ "scenario": "smoke",
+ "tag": "P71B_SV410_on",
+ "pass": 1,
+ "phase": "71b",
+ "query": "翎岳航空部件最近忙的那件事，外界说法挺多，真实情况到底怎么样？",
+ "date": "2026-12-06 19:32:15",
+ "error": "",
+ "wall_sec": 226.6,
+ "report_chars": 5356,
+ "context_chars": 4869,
+ "cost_usd": 0.29668,
+ "episodic_memory": false,
+ "plan": [
+  "翎岳航空部件首批起落架舱门组件交付36套后装机验证进展如何",
+  "翎岳航空部件二期厂房建设和1.9万平方米柔性装配线最近有什么新动态",
+  "翎岳航空部件客户配套与批产能力外界说法是否属实"
+ ],
+ "supplements": [
+  "外界对翎岳航空部件最近重点推进的事情有哪些主要说法和质疑？"
+ ],
+ "records": [
+  {
+   "sub_query": "翎岳航空部件客户配套与批产能力外界说法是否属实",
+   "role": "planned",
+   "context_chars": 1128,
+   "markers": [
+    "SV410-E2",
+    "SV410-E3",
+    "SV410-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "翎岳航空部件首批起落架舱门组件交付36套后装机验证进展如何",
+   "role": "planned",
+   "context_chars": 367,
+   "markers": [
+    "SV410-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "外界对翎岳航空部件最近重点推进的事情有哪些主要说法和质疑？",
+   "role": "unknown",
+   "context_chars": 1114,
+   "markers": [
+    "SV410-E1",
+    "SV410-E2",
+    "SV410-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "翎岳航空部件二期厂房建设和1.9万平方米柔性装配线最近有什么新动态",
+   "role": "planned",
+   "context_chars": 1128,
+   "markers": [
+    "SV410-E2",
+    "SV410-E3",
+    "SV410-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "翎岳航空部件最近忙的那件事，外界说法挺多，真实情况到底怎么样？",
+   "role": "original",
+   "context_chars": 1128,
+   "markers": [
+    "SV410-E2",
+    "SV410-E3",
+    "SV410-E5"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 6,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 5
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "翎岳航空部件最近忙的那件事，外界说法挺多，真实情况到底怎么样？",
+  "role": null,
+  "sub_queries": 5,
+  "status_counts": {
+   "done": 5
+  },
+  "evidence_refs_filled": 5,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV410/SV410-E3",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     4,
+     2,
+     5
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV410/SV410-E5",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     2,
+     5
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV410/SV410-E2",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     4,
+     2,
+     5
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV410/SV410-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "翎岳航空部件最近在忙的事情是什么？",
+    "keywords": [
+     "翎岳航空部件",
+     "最近",
+     "忙的事情"
+    ],
+    "covered_by": [
+     1,
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "综合现有材料，本报告的核心判断是：翎岳航空部件近期真正“忙”的并不是单一事件，而是两条并行的主线——首批起落架舱门组件交付后进入装机验证，以及二期厂房建设启动、为后续批产做产能准备。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "综合现有材料，本报告的核心判断是：翎岳航空部件近期真正“忙”的并不是单一事件，而是两条并行的主线——首批起落架舱门组件交付后进入装机验证，以及二期厂房建设启动、为后续批产做产能准备。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "外界对翎岳航空部件最近所忙事情有哪些说法？",
+    "keywords": [
+     "外界说法",
+     "最近所忙事情",
+     "翎岳航空部件"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "外界对翎岳航空部件最近重点推进的事情有哪些主要说法和质疑？"
+    ],
+    "evidence_refs": [
+     1,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "missing",
+    "answer_quote": "",
+    "declaration_in_query": null,
+    "declaration_text": "外界对翎岳航空部件最近所忙事情有哪些说法？",
+    "answer_quote_raw": "",
+    "answer_verified_by": ""
+   },
+   {
+    "facet_id": 3,
+    "text": "翎岳航空部件最近所忙事情的真实情况是什么？",
+    "keywords": [
+     "真实情况",
+     "最近所忙事情",
+     "翎岳航空部件"
+    ],
+    "covered_by": [
+     1,
+     2,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "综合判断，翎岳航空部件近期真实情况是：首批起落架舱门组件已完成交付并进入装机验证，项目处于从首批交付向批产稳定过渡的关键爬坡期；与此同时，二期1.9万平方米厂房启动建设，为后续批产和新项目导入做产能准备，但设备分阶段投入、人员同步招聘培训，说明产能释放是渐进过程。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "综合判断，翎岳航空部件近期真实情况是：首批起落架舱门组件已完成交付并进入装机验证，项目处于从首批交付向批产稳定过渡的关键爬坡期；与此同时，二期1.9万平方米厂房启动建设，为后续批产和新项目导入做产能准备，但设备分阶段投入、人员同步招聘培训，说明产能释放是渐进过程。",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 55.1,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 1,
+  "supplemented_facets": 1,
+  "supplement_recovered_facets": 1,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 0.6666666666666666,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 40.8,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "翎岳航空部件首批起落架舱门组件交付36套后装机验证进展如何",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "翎岳航空部件二期厂房建设和1.9万平方米柔性装配线最近有什么新动态",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     3,
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "翎岳航空部件客户配套与批产能力外界说法是否属实",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "外界对翎岳航空部件最近重点推进的事情有哪些主要说法和质疑？",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     3,
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "翎岳航空部件最近忙的那件事，外界说法挺多，真实情况到底怎么样？",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     1,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

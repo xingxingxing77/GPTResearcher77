@@ -1,0 +1,293 @@
+{
+ "task": "SV404",
+ "scenario": "smoke",
+ "tag": "P71A_SV404_on",
+ "pass": 1,
+ "phase": "71a",
+ "query": "澍禾种业新推的玉米品种在试种区表现怎么样，农户和经销商那边有什么反馈？",
+ "date": "2026-12-06 19:01:30",
+ "error": "",
+ "wall_sec": 250.5,
+ "report_chars": 8914,
+ "context_chars": 2255,
+ "cost_usd": 0.33223,
+ "episodic_memory": false,
+ "plan": [
+  "澍禾种业澍玉九号玉米新品种在试种区的出苗率抗逆性和熟期表现怎么样",
+  "种植农户对澍玉九号玉米试种田的苗情长势和田间管理有什么反馈",
+  "经销商对澍禾种业澍玉九号示范田观摩和供种推广政策有什么评价反馈"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "种植农户对澍玉九号玉米试种田的苗情长势和田间管理有什么反馈",
+   "role": "planned",
+   "context_chars": 1133,
+   "markers": [
+    "SV404-D3",
+    "SV404-E1",
+    "SV404-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "澍禾种业澍玉九号玉米新品种在试种区的出苗率抗逆性和熟期表现怎么样",
+   "role": "planned",
+   "context_chars": 376,
+   "markers": [
+    "SV404-E4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "澍禾种业新推的玉米品种在试种区表现怎么样，农户和经销商那边有什么反馈？",
+   "role": "original",
+   "context_chars": 377,
+   "markers": [
+    "SV404-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "经销商对澍禾种业澍玉九号示范田观摩和供种推广政策有什么评价反馈",
+   "role": "planned",
+   "context_chars": 366,
+   "markers": [
+    "SV404-D1"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "澍禾种业新推的玉米品种在试种区表现怎么样，农户和经销商那边有什么反馈？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV404/SV404-E1",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV404/SV404-D3",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV404/SV404-E2",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV404/SV404-E4",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8766/doc/SV404/SV404-E5",
+    "first_query_id": 4,
+    "query_ids": [
+     4
+    ]
+   },
+   {
+    "citation_id": 6,
+    "url": "http://127.0.0.1:8766/doc/SV404/SV404-D1",
+    "first_query_id": 3,
+    "query_ids": [
+     3
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "澍禾种业新推出的玉米品种在试种区的表现怎么样？",
+    "keywords": [
+     "澍禾种业",
+     "新推出玉米品种",
+     "试种区",
+     "表现"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "出苗率94.5%、平均亩产812公斤、塬坪合作社连续两季扩大面积、23家经销商签约，是当前材料中最有决策参考价值的四个事实。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "出苗率94.5%、平均亩产812公斤、塬坪合作社连续两季扩大面积、23家经销商签约，是当前材料中最有决策参考价值的四个事实。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "农户对澍禾种业新推出的玉米品种有什么反馈？",
+    "keywords": [
+     "农户",
+     "澍禾种业",
+     "新推出玉米品种",
+     "反馈"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "材料显示，塬坪合作社连续两季扩大种植面积，农户复购意愿明显；合作社负责人表示，稳产性和脱水速度是社员最看重的两点，收获后晾晒和销售都比较省心。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "材料显示，塬坪合作社连续两季扩大种植面积，农户复购意愿明显；合作社负责人表示，稳产性和脱水速度是社员最看重的两点，收获后晾晒和销售都比较省心。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 3,
+    "text": "经销商对澍禾种业新推出的玉米品种有什么反馈？",
+    "keywords": [
+     "经销商",
+     "澍禾种业",
+     "新推出玉米品种",
+     "反馈"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     6
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "区域内已有23家经销商签订推广协议。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "区域内已有23家经销商签订推广协议。",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 10.8,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 20.0,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "澍禾种业澍玉九号玉米新品种在试种区的出苗率抗逆性和熟期表现怎么样",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "种植农户对澍玉九号玉米试种田的苗情长势和田间管理有什么反馈",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "经销商对澍禾种业澍玉九号示范田观摩和供种推广政策有什么评价反馈",
+    "status": "done",
+    "evidence_refs": [
+     6
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "澍禾种业新推的玉米品种在试种区表现怎么样，农户和经销商那边有什么反馈？",
+    "status": "done",
+    "evidence_refs": [
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

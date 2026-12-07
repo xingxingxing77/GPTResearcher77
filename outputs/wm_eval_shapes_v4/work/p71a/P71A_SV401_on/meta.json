@@ -1,0 +1,273 @@
+{
+ "task": "SV401",
+ "scenario": "smoke",
+ "tag": "P71A_SV401_on",
+ "pass": 1,
+ "phase": "71a",
+ "query": "澜石重工的麒麟系列泵组在市政供水项目上交付情况怎么样，现场运行表现如何？",
+ "date": "2026-12-06 18:57:17",
+ "error": "",
+ "wall_sec": 221.8,
+ "report_chars": 7479,
+ "context_chars": 3243,
+ "cost_usd": 0.3601,
+ "episodic_memory": false,
+ "plan": [
+  "澜石重工麒麟三号泵组在北屿水务城东加压泵站改造项目的交付进展怎么样 2026年现场运行表现如何",
+  "澜石重工麒麟系列泵组在市政供水项目中的交付案例和现场运行反馈有哪些 恒浦机电配套密封使用情况如何",
+  "城东加压泵站12台麒麟三号泵组分批到货后调试供水和振动监测运行情况怎么样 2026年"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "澜石重工麒麟三号泵组在北屿水务城东加压泵站改造项目的交付进展怎么样 2026年现场运行表现如何",
+   "role": "planned",
+   "context_chars": 1233,
+   "markers": [
+    "SV401-E1",
+    "SV401-E2",
+    "SV401-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "澜石重工麒麟系列泵组在市政供水项目中的交付案例和现场运行反馈有哪些 恒浦机电配套密封使用情况如何",
+   "role": "planned",
+   "context_chars": 382,
+   "markers": [
+    "SV401-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "城东加压泵站12台麒麟三号泵组分批到货后调试供水和振动监测运行情况怎么样 2026年",
+   "role": "planned",
+   "context_chars": 392,
+   "markers": [
+    "SV401-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "澜石重工的麒麟系列泵组在市政供水项目上交付情况怎么样，现场运行表现如何？",
+   "role": "original",
+   "context_chars": 1233,
+   "markers": [
+    "SV401-E1",
+    "SV401-E2",
+    "SV401-E5"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "澜石重工的麒麟系列泵组在市政供水项目上交付情况怎么样，现场运行表现如何？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV401/SV401-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV401/SV401-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV401/SV401-E5",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV401/SV401-D1",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8766/doc/SV401/SV401-E3",
+    "first_query_id": 3,
+    "query_ids": [
+     3
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "澜石重工的麒麟系列泵组在市政供水项目上的交付情况怎么样？",
+    "keywords": [
+     "澜石重工",
+     "麒麟系列泵组",
+     "市政供水项目",
+     "交付情况"
+    ],
+    "covered_by": [
+     1,
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "北屿水务集团城东加压泵站改造项目首批接收了12台麒麟三号泵组，用于城东加压泵站改造；项目采取分批到货、分批安装的方式，以降低对居民用水的影响",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "北屿水务集团城东加压泵站改造项目首批接收了12台麒麟三号泵组，用于城东加压泵站改造；项目采取分批到货、分批安装的方式，以降低对居民用水的影响",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "澜石重工的麒麟系列泵组在市政供水项目上的现场运行表现如何？",
+    "keywords": [
+     "澜石重工",
+     "麒麟系列泵组",
+     "市政供水项目",
+     "现场运行表现"
+    ],
+    "covered_by": [
+     1,
+     2,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "运维团队季度回访显示，截至回访时首批机组已累计运行8600小时，未出现密封失效；值班人员反馈机组切换过程平稳，振动值没有明显上升，控制柜显示的电流曲线也没有异常波动",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "运维团队季度回访显示，截至回访时首批机组已累计运行8600小时，未出现密封失效；值班人员反馈机组切换过程平稳，振动值没有明显上升，控制柜显示的电流曲线也没有异常波动",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 20.8,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 7.4,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "澜石重工麒麟三号泵组在北屿水务城东加压泵站改造项目的交付进展怎么样 2026年现场运行表现如何",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "澜石重工麒麟系列泵组在市政供水项目中的交付案例和现场运行反馈有哪些 恒浦机电配套密封使用情况如何",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "城东加压泵站12台麒麟三号泵组分批到货后调试供水和振动监测运行情况怎么样 2026年",
+    "status": "done",
+    "evidence_refs": [
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "澜石重工的麒麟系列泵组在市政供水项目上交付情况怎么样，现场运行表现如何？",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     3,
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,2678 @@
+{
+ "units": [
+  "P70A_SV302_on",
+  "P70A_SV303_on",
+  "P70A_SV304_on",
+  "P70A_SV311_on",
+  "P70A_SV312_on",
+  "P70B_SV308_on"
+ ],
+ "caps": [
+  8192,
+  16384,
+  32768,
+  65536
+ ],
+ "repeats": 2,
+ "report_guard": {
+  "P70A_SV302_on": {
+   "report_sha256": "85df133ccef6aebdd0d9002212288cb47147b5b893790c7d14f6ac5f000754c4",
+   "report_chars": 5429,
+   "report_hits": 4
+  },
+  "P70A_SV303_on": {
+   "report_sha256": "fe897261821c92541538211ca9c6fbd8bf8ecf9a9db066fe869061305d67ac87",
+   "report_chars": 7042,
+   "report_hits": 2
+  },
+  "P70A_SV304_on": {
+   "report_sha256": "1fcdd352e73ea62ddadc9403c2d825ffb513c39de9ff3368d6610264b4c493f6",
+   "report_chars": 9484,
+   "report_hits": 0
+  },
+  "P70A_SV311_on": {
+   "report_sha256": "e0960fafab31a97d34e51cecd53d38061878dc8ed208fdb807792fbc74e4890d",
+   "report_chars": 7616,
+   "report_hits": 0
+  },
+  "P70A_SV312_on": {
+   "report_sha256": "4fa55dd6312d5fcb1f77b8e8b7b61f6a9baeee05dfdb5e12f12f3359b331c624",
+   "report_chars": 6992,
+   "report_hits": 2
+  },
+  "P70B_SV308_on": {
+   "report_sha256": "f65264fe50a230a193c438f6b3510bf736eb8d6d808ce0e3b4a2c7d3269025de",
+   "report_chars": 10118,
+   "report_hits": 4
+  }
+ },
+ "guard_ok": true,
+ "arms": [
+  {
+   "summary": {
+    "cap": 8192,
+    "calls": 12,
+    "parse_fail": [
+     "P70A_SV312_on#1"
+    ],
+    "empty_or_parse_rate": 0.0833,
+    "seconds": [
+     2.1,
+     4.2,
+     21.5,
+     28.0,
+     41.0,
+     48.3,
+     51.2,
+     52.1,
+     88.0,
+     89.9,
+     177.4,
+     347.4
+    ],
+    "median": 49.75,
+    "p95": 347.4,
+    "max": 347.4,
+    "status_counts": {
+     "answered": 42,
+     "missing": 15,
+     "unknown": 0
+    },
+    "flips": [],
+    "false_missing": [
+     {
+      "unit": "P70A_SV303_on",
+      "index": 0
+     },
+     {
+      "unit": "P70A_SV303_on",
+      "index": 7
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 1
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV303_on",
+      "index": 0
+     },
+     {
+      "unit": "P70A_SV303_on",
+      "index": 7
+     },
+     {
+      "unit": "P70A_SV304_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 1
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV312_on",
+      "index": 1
+     },
+     {
+      "unit": "P70A_SV312_on",
+      "index": 2
+     }
+    ],
+    "cost_usd": 1.05187
+   },
+   "rows": [
+    {
+     "unit": "P70A_SV302_on",
+     "repeat": 1,
+     "seconds": 4.2,
+     "meta": {
+      "source": "llm",
+      "seconds": 4.2,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，云杼纺织智能工厂改造呈现出“首期工程收尾、第二期预算启动、下游客户小批量验证”三条线并行的格局。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV303_on",
+     "repeat": 1,
+     "seconds": 48.3,
+     "meta": {
+      "source": "llm",
+      "seconds": 48.3,
+      "error": "",
+      "quotes": [
+       "",
+       "其中，西片区分区计量系统完成试运行，漏损率降至9.3%，智能水表更换达到12万只，抢修平均到场时间缩短至40分钟以内，均是可量化节点（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)；[2](http://127.0.0.1:8766/doc/SV303/SV303-E2)；[3](http://127.0.0.1:8766/doc/SV303/SV303-E3)）。",
+       "工单编号CJ-SW-0355对应的分区计量系统已在澄江西片区完成试运行。",
+       "下月安排中才包括东片区计量分区划分评审，意味着东片区尚未进入同等验证阶段（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)）。",
+       "智能水表已更换12万只，覆盖老城区与两个新建片区的居民用户（[3](http://127.0.0.1:8766/doc/SV303/SV303-E3)）。",
+       "东片区计量分区划分评审、抢修工单系统移动端灰度、漏损治理专项第三方复核均列入下月安排（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)）。",
+       "东片区计量分区划分仍待评审，抢修工单系统移动端仍处于灰度前阶段，漏损治理专项第三方复核仍待实施；换表后的首月账单波动投诉、西片区夜间工单占比最高、远传失败表计人工补抄等问题，说明项目已从技术建设问题转向运营质量、客户体验和区域负荷配置问题。",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 7,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV304_on",
+     "repeat": 1,
+     "seconds": 28.0,
+     "meta": {
+      "source": "llm",
+      "seconds": 28.0,
+      "error": "",
+      "quotes": [
+       "三号自动立体库已在岚山港区启用，首批托盘货物同步入库，主要承接远洋渔获与冷冻肉类的中转存储；库内配备四巷道堆垛机，进出库动线与码头闸口直连（[1](http://127.0.0.1:8766/doc/SV304/SV304-E1)）。",
+       "**主体设施已建成并启用，温控验收已通过，首批客户和首批托盘货物已入库，项目已从建设阶段进入运营爬坡阶段；但设备联调、分拣线与立体库对接、剩余库容分批开放、意向客户签约转化尚未完成，当前不能视为全面达产。**",
+       "截至本报告撰写日（2026年12月6日），岚山冷链新冷库项目已经不再是“是否建成”的问题，而是“建成后如何达产”的问题。三号自动立体库已在岚山港区启用，首批托盘货物同步入库，入库批次号为 LS-CF-1189，说明项目主体设施已进入实际运营阶段（[1](http://127.0.0.1:8766/doc/SV304/SV304-E1)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV311_on",
+     "repeat": 1,
+     "seconds": 51.2,
+     "meta": {
+      "source": "llm",
+      "seconds": 51.2,
+      "error": "",
+      "quotes": [
+       "",
+       "",
+       "",
+       "",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "观测稿提到，二刷观众更关注细节伏笔，衍生话题阅读量持续走高，灯塔意象的解读帖热度最高（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 1,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV312_on",
+     "repeat": 1,
+     "seconds": 347.4,
+     "meta": {
+      "source": "fallback",
+      "seconds": 347.4,
+      "error": "count_mismatch",
+      "quotes": []
+     },
+     "parse_ok": false,
+     "rows": []
+    },
+    {
+     "unit": "P70B_SV308_on",
+     "repeat": 1,
+     "seconds": 177.4,
+     "meta": {
+      "source": "llm",
+      "seconds": 177.4,
+      "error": "",
+      "quotes": [
+       "白鹭新能源的商业模式更接近“自建资产运营+制造外溢”。",
+       "苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "白鹭新能源的区域布局呈现“存量投运+沿海负荷中心扩张”的特征。",
+       "苍岳新能源的区域布局则明显集中在西北风场。",
+       "白鹭新能源更接近“资产锚定型”布局，即以自建投运电站为核心，以电芯制造配套和统一运维平台为支撑，并向沿海负荷中心继续扩张；苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "从布局逻辑看，白鹭是在已有投运资产基础上向负荷中心延伸，苍岳是在风资源区域跟随风场滚动获取配储项目。",
+       "白鹭以自建投运资产为核心，配套电芯制造和统一运维平台，新增项目向沿海负荷中心延伸，布局确定性和资产控制力更强；苍岳以西北风场配储项目为入口，采用跟随风场滚动获取、与风场共用升压站和送出线路的轻资产方式，并以共享储能容量出租、调用量结算和辅助服务市场试点形成收益机制，扩张弹性和资本效率更高。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV302_on",
+     "repeat": 2,
+     "seconds": 2.1,
+     "meta": {
+      "source": "llm",
+      "seconds": 2.1,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，云杼纺织智能工厂改造呈现出“首期工程收尾、第二期预算启动、下游客户小批量验证”三条线并行的格局。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV303_on",
+     "repeat": 2,
+     "seconds": 52.1,
+     "meta": {
+      "source": "llm",
+      "seconds": 52.1,
+      "error": "",
+      "quotes": [
+       "",
+       "其中，西片区分区计量系统完成试运行，漏损率降至9.3%，智能水表更换达到12万只，抢修平均到场时间缩短至40分钟以内，均是可量化节点（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)；[2](http://127.0.0.1:8766/doc/SV303/SV303-E2)；[3](http://127.0.0.1:8766/doc/SV303/SV303-E3)）。",
+       "工单编号CJ-SW-0355对应的分区计量系统已在澄江西片区完成试运行。",
+       "下月安排中才包括东片区计量分区划分评审，意味着东片区尚未进入同等验证阶段（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)）。",
+       "智能水表已更换12万只，覆盖老城区与两个新建片区的居民用户（[3](http://127.0.0.1:8766/doc/SV303/SV303-E3)）。",
+       "东片区计量分区划分评审、抢修工单系统移动端灰度、漏损治理专项第三方复核均列入下月安排（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)）。",
+       "但东片区计量分区评审、移动端灰度、第三方复核尚未完成，换表首月账单投诉和西片区夜间工单压力已经显现。",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 7,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV304_on",
+     "repeat": 2,
+     "seconds": 21.5,
+     "meta": {
+      "source": "llm",
+      "seconds": 21.5,
+      "error": "",
+      "quotes": [
+       "三号自动立体库已在岚山港区启用，首批托盘货物同步入库，主要承接远洋渔获与冷冻肉类的中转存储；库内配备四巷道堆垛机，进出库动线与码头闸口直连（[1](http://127.0.0.1:8766/doc/SV304/SV304-E1)）。",
+       "综合现有材料，岚山冷链新冷库项目“建得如何”的答案是：**主体设施已建成并启用，温控验收已通过，首批客户和首批托盘货物已入库，项目已从建设阶段进入运营爬坡阶段；但设备联调、分拣线与立体库对接、剩余库容分批开放、意向客户签约转化尚未完成，当前不能视为全面达产。**",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV311_on",
+     "repeat": 2,
+     "seconds": 41.0,
+     "meta": {
+      "source": "llm",
+      "seconds": 40.9,
+      "error": "",
+      "quotes": [
+       "",
+       "",
+       "",
+       "",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "观测稿提到，二刷观众更关注细节伏笔，衍生话题阅读量持续走高，灯塔意象的解读帖热度最高（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 1,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV312_on",
+     "repeat": 2,
+     "seconds": 88.0,
+     "meta": {
+      "source": "llm",
+      "seconds": 88.0,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，基于已披露材料，千帐云数据一号数据中心处于“土建主体完成、机电安装中段、转序条件待具备”的阶段：项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成（[1](http://127.0.0.1:8766/doc/SV312/SV312-E1)）。",
+       "",
+       "",
+       "合同分三个批次、首批与机电安装节点联动、后续按客户上架节奏滚动交付，意味着收入将随交付批次和客户上架逐步确认，而非一次性确认（[3](http://127.0.0.1:8766/doc/SV312/SV312-E3)）。",
+       "截至2026年12月6日，基于已披露材料，千帐云数据一号数据中心处于“土建主体完成、机电安装中段、转序条件待具备”的阶段：项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成（[1](http://127.0.0.1:8766/doc/SV312/SV312-E1)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70B_SV308_on",
+     "repeat": 2,
+     "seconds": 89.9,
+     "meta": {
+      "source": "llm",
+      "seconds": 89.9,
+      "error": "",
+      "quotes": [
+       "白鹭新能源更接近“资产锚定型”布局，即以自建投运电站为核心，以电芯制造配套和统一运维平台为支撑，并向沿海负荷中心继续扩张；",
+       "苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "白鹭新能源的区域布局呈现“存量投运+沿海负荷中心扩张”的特征。",
+       "苍岳新能源的区域布局则明显集中在西北风场。",
+       "白鹭新能源更接近“资产锚定型”布局，即以自建投运电站为核心，以电芯制造配套和统一运维平台为支撑，并向沿海负荷中心继续扩张；苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "白鹭向负荷中心布局，苍岳依托风资源侧布局",
+       "白鹭以自建投运资产为核心，配套电芯制造和统一运维平台，新增项目向沿海负荷中心延伸，布局确定性和资产控制力更强；苍岳以西北风场配储项目为入口，采用跟随风场滚动获取、与风场共用升压站和送出线路的轻资产方式，并以共享储能容量出租、调用量结算和辅助服务市场试点形成收益机制，扩张弹性和资本效率更高。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    }
+   ],
+   "guard": {
+    "P70A_SV302_on": {
+     "report_sha256": "85df133ccef6aebdd0d9002212288cb47147b5b893790c7d14f6ac5f000754c4",
+     "report_chars": 5429,
+     "report_hits": 4
+    },
+    "P70A_SV303_on": {
+     "report_sha256": "fe897261821c92541538211ca9c6fbd8bf8ecf9a9db066fe869061305d67ac87",
+     "report_chars": 7042,
+     "report_hits": 2
+    },
+    "P70A_SV304_on": {
+     "report_sha256": "1fcdd352e73ea62ddadc9403c2d825ffb513c39de9ff3368d6610264b4c493f6",
+     "report_chars": 9484,
+     "report_hits": 0
+    },
+    "P70A_SV311_on": {
+     "report_sha256": "e0960fafab31a97d34e51cecd53d38061878dc8ed208fdb807792fbc74e4890d",
+     "report_chars": 7616,
+     "report_hits": 0
+    },
+    "P70A_SV312_on": {
+     "report_sha256": "4fa55dd6312d5fcb1f77b8e8b7b61f6a9baeee05dfdb5e12f12f3359b331c624",
+     "report_chars": 6992,
+     "report_hits": 2
+    },
+    "P70B_SV308_on": {
+     "report_sha256": "f65264fe50a230a193c438f6b3510bf736eb8d6d808ce0e3b4a2c7d3269025de",
+     "report_chars": 10118,
+     "report_hits": 4
+    }
+   }
+  },
+  {
+   "summary": {
+    "cap": 16384,
+    "calls": 12,
+    "parse_fail": [],
+    "empty_or_parse_rate": 0.0,
+    "seconds": [
+     2.7,
+     2.8,
+     19.6,
+     31.8,
+     42.9,
+     47.5,
+     67.6,
+     80.4,
+     119.8,
+     130.8,
+     137.1,
+     147.9
+    ],
+    "median": 57.55,
+    "p95": 147.9,
+    "max": 147.9,
+    "status_counts": {
+     "answered": 47,
+     "missing": 15,
+     "unknown": 0
+    },
+    "flips": [],
+    "false_missing": [
+     {
+      "unit": "P70A_SV303_on",
+      "index": 0
+     },
+     {
+      "unit": "P70A_SV303_on",
+      "index": 7
+     },
+     {
+      "unit": "P70A_SV304_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 1
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV312_on",
+      "index": 1
+     },
+     {
+      "unit": "P70A_SV312_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV303_on",
+      "index": 0
+     },
+     {
+      "unit": "P70A_SV304_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 1
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 2
+     }
+    ],
+    "cost_usd": 1.274185
+   },
+   "rows": [
+    {
+     "unit": "P70A_SV302_on",
+     "repeat": 1,
+     "seconds": 2.7,
+     "meta": {
+      "source": "llm",
+      "seconds": 2.7,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，云杼纺织智能工厂改造呈现出“首期工程收尾、第二期预算启动、下游客户小批量验证”三条线并行的格局。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV303_on",
+     "repeat": 1,
+     "seconds": 42.9,
+     "meta": {
+      "source": "llm",
+      "seconds": 42.9,
+      "error": "",
+      "quotes": [
+       "",
+       "其中，西片区分区计量系统完成试运行，漏损率降至9.3%，智能水表更换达到12万只，抢修平均到场时间缩短至40分钟以内，均是可量化节点（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)；[2](http://127.0.0.1:8766/doc/SV303/SV303-E2)；[3](http://127.0.0.1:8766/doc/SV303/SV303-E3)）。",
+       "工单编号CJ-SW-0355对应的分区计量系统已在澄江西片区完成试运行。",
+       "下月安排中才包括东片区计量分区划分评审，意味着东片区尚未进入同等验证阶段（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)）。",
+       "智能水表已更换12万只，覆盖老城区与两个新建片区的居民用户（[3](http://127.0.0.1:8766/doc/SV303/SV303-E3)）。",
+       "东片区计量分区划分仍待评审，抢修工单系统移动端仍处于灰度前阶段，漏损治理专项第三方复核仍待实施；换表后的首月账单波动投诉、西片区夜间工单占比最高、远传失败表计人工补抄等问题，说明项目已从技术建设问题转向运营质量、客户体验和区域负荷配置问题。",
+       "换表后的首月账单波动投诉、西片区夜间工单占比最高、远传失败表计人工补抄等问题，说明项目已从技术建设问题转向运营质量、客户体验和区域负荷配置问题。",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 7,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV304_on",
+     "repeat": 1,
+     "seconds": 31.8,
+     "meta": {
+      "source": "llm",
+      "seconds": 31.8,
+      "error": "",
+      "quotes": [
+       "三号自动立体库已在岚山港区启用，首批托盘货物同步入库，入库批次号为 LS-CF-1189，说明项目主体设施已进入实际运营阶段（[1](http://127.0.0.1:8766/doc/SV304/SV304-E1)）。",
+       "三号库已完成主体建设、启用和关键温控验收，但系统联调、客户签约转化和产能爬坡尚未完成，当前处于“投运初期+分批释放产能”的阶段，不能等同于全面达产。",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV311_on",
+     "repeat": 1,
+     "seconds": 67.6,
+     "meta": {
+      "source": "llm",
+      "seconds": 67.6,
+      "error": "",
+      "quotes": [
+       "",
+       "",
+       "",
+       "",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "观测稿提到，二刷观众更关注细节伏笔，衍生话题阅读量持续走高，灯塔意象的解读帖热度最高（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 1,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV312_on",
+     "repeat": 1,
+     "seconds": 119.8,
+     "meta": {
+      "source": "llm",
+      "seconds": 119.8,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，基于已披露材料，千帐云数据一号数据中心处于“土建主体完成、机电安装中段、转序条件待具备”的阶段：项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成（[1](http://127.0.0.1:8766/doc/SV312/SV312-E1)）。",
+       "",
+       "",
+       "合同分三个批次、首批与机电安装节点联动、后续按客户上架节奏滚动交付，意味着收入将随交付批次和客户上架逐步确认，而非一次性确认（[3](http://127.0.0.1:8766/doc/SV312/SV312-E3)）。",
+       "截至2026年12月6日，基于已披露材料，千帐云数据一号数据中心处于“土建主体完成、机电安装中段、转序条件待具备”的阶段：项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成（[1](http://127.0.0.1:8766/doc/SV312/SV312-E1)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70B_SV308_on",
+     "repeat": 1,
+     "seconds": 130.8,
+     "meta": {
+      "source": "llm",
+      "seconds": 130.8,
+      "error": "",
+      "quotes": [
+       "白鹭新能源更接近“资产锚定型”布局，即以自建投运电站为核心，以电芯制造配套和统一运维平台为支撑，并向沿海负荷中心继续扩张；",
+       "苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "白鹭新能源的区域布局呈现“存量投运+沿海负荷中心扩张”的特征。",
+       "苍岳新能源的区域布局则明显集中在西北风场。",
+       "前者更接近“资产选址+并网推进”，后者更接近“项目跟随+联合投标”。",
+       "从布局逻辑看，白鹭是在已有投运资产基础上向负荷中心延伸，苍岳是在风资源区域跟随风场滚动获取配储项目。",
+       "从布局逻辑看，白鹭是在已有投运资产基础上向负荷中心延伸，苍岳是在风资源区域跟随风场滚动获取配储项目。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV302_on",
+     "repeat": 2,
+     "seconds": 2.8,
+     "meta": {
+      "source": "llm",
+      "seconds": 2.8,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，云杼纺织智能工厂改造呈现出“首期工程收尾、第二期预算启动、下游客户小批量验证”三条线并行的格局。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV303_on",
+     "repeat": 2,
+     "seconds": 80.4,
+     "meta": {
+      "source": "llm",
+      "seconds": 80.4,
+      "error": "",
+      "quotes": [
+       "",
+       "其中，西片区分区计量系统完成试运行，漏损率降至9.3%，智能水表更换达到12万只，抢修平均到场时间缩短至40分钟以内，均是可量化节点（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)；[2](http://127.0.0.1:8766/doc/SV303/SV303-E2)；[3](http://127.0.0.1:8766/doc/SV303/SV303-E3)）。",
+       "工单编号CJ-SW-0355对应的分区计量系统已在澄江西片区完成试运行。",
+       "下月安排中才包括东片区计量分区划分评审，意味着东片区尚未进入同等验证阶段（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)）。",
+       "智能水表已更换12万只，覆盖老城区与两个新建片区的居民用户（[3](http://127.0.0.1:8766/doc/SV303/SV303-E3)）。",
+       "东片区计量分区划分评审、抢修工单系统移动端灰度、漏损治理专项第三方复核均列入下月安排（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)）。",
+       "换表后的首月账单波动投诉、西片区夜间工单占比最高、远传失败表计人工补抄等问题，说明项目已从技术建设问题转向运营质量、客户体验和区域负荷配置问题。",
+       "东片区计量分区划分评审、抢修工单系统移动端灰度、漏损治理专项第三方复核均列入下月安排（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 7,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV304_on",
+     "repeat": 2,
+     "seconds": 19.6,
+     "meta": {
+      "source": "llm",
+      "seconds": 19.6,
+      "error": "",
+      "quotes": [
+       "三号自动立体库已在岚山港区启用",
+       "三号库已完成主体建设、启用和关键温控验收，但系统联调、客户签约转化和产能爬坡尚未完成，当前处于“投运初期+分批释放产能”的阶段，不能等同于全面达产。",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV311_on",
+     "repeat": 2,
+     "seconds": 47.5,
+     "meta": {
+      "source": "llm",
+      "seconds": 47.5,
+      "error": "",
+      "quotes": [
+       "",
+       "",
+       "",
+       "",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "观测稿提到，二刷观众更关注细节伏笔，衍生话题阅读量持续走高，灯塔意象的解读帖热度最高（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 1,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV312_on",
+     "repeat": 2,
+     "seconds": 147.9,
+     "meta": {
+      "source": "llm",
+      "seconds": 147.9,
+      "error": "",
+      "quotes": [
+       "项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成",
+       "商务端已实现“从0到1”的锚定签约：衡远云计算首期托管合同为2000个机柜，分三个批次交付，首批次与机电安装节点联动",
+       "合同分三个批次、首批与机电安装节点联动、后续按客户上架节奏滚动交付",
+       "合同分三个批次、首批与机电安装节点联动、后续按客户上架节奏滚动交付",
+       "截至2026年12月6日，基于已披露材料，千帐云数据一号数据中心处于“土建主体完成、机电安装中段、转序条件待具备”的阶段：项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70B_SV308_on",
+     "repeat": 2,
+     "seconds": 137.1,
+     "meta": {
+      "source": "llm",
+      "seconds": 137.1,
+      "error": "",
+      "quotes": [
+       "白鹭新能源更接近“资产锚定型”布局，即以自建投运电站为核心，以电芯制造配套和统一运维平台为支撑，并向沿海负荷中心继续扩张",
+       "苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "白鹭新能源的区域布局呈现“存量投运+沿海负荷中心扩张”的特征。",
+       "苍岳新能源的区域布局则明显集中在西北风场。",
+       "基于现有资料，白鹭新能源与苍岳新能源的储能布局并非同一发展逻辑下的规模差异，而是两种路线差异：白鹭新能源更接近“资产锚定型”布局，即以自建投运电站为核心，以电芯制造配套和统一运维平台为支撑，并向沿海负荷中心继续扩张；苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "从布局逻辑看，白鹭是在已有投运资产基础上向负荷中心延伸，苍岳是在风资源区域跟随风场滚动获取配储项目。",
+       "从布局逻辑看，白鹭是在已有投运资产基础上向负荷中心延伸，苍岳是在风资源区域跟随风场滚动获取配储项目。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    }
+   ],
+   "guard": {
+    "P70A_SV302_on": {
+     "report_sha256": "85df133ccef6aebdd0d9002212288cb47147b5b893790c7d14f6ac5f000754c4",
+     "report_chars": 5429,
+     "report_hits": 4
+    },
+    "P70A_SV303_on": {
+     "report_sha256": "fe897261821c92541538211ca9c6fbd8bf8ecf9a9db066fe869061305d67ac87",
+     "report_chars": 7042,
+     "report_hits": 2
+    },
+    "P70A_SV304_on": {
+     "report_sha256": "1fcdd352e73ea62ddadc9403c2d825ffb513c39de9ff3368d6610264b4c493f6",
+     "report_chars": 9484,
+     "report_hits": 0
+    },
+    "P70A_SV311_on": {
+     "report_sha256": "e0960fafab31a97d34e51cecd53d38061878dc8ed208fdb807792fbc74e4890d",
+     "report_chars": 7616,
+     "report_hits": 0
+    },
+    "P70A_SV312_on": {
+     "report_sha256": "4fa55dd6312d5fcb1f77b8e8b7b61f6a9baeee05dfdb5e12f12f3359b331c624",
+     "report_chars": 6992,
+     "report_hits": 2
+    },
+    "P70B_SV308_on": {
+     "report_sha256": "f65264fe50a230a193c438f6b3510bf736eb8d6d808ce0e3b4a2c7d3269025de",
+     "report_chars": 10118,
+     "report_hits": 4
+    }
+   }
+  },
+  {
+   "summary": {
+    "cap": 32768,
+    "calls": 12,
+    "parse_fail": [],
+    "empty_or_parse_rate": 0.0,
+    "seconds": [
+     3.0,
+     4.0,
+     20.0,
+     26.3,
+     34.5,
+     50.8,
+     54.5,
+     65.8,
+     86.3,
+     92.6,
+     101.0,
+     143.2
+    ],
+    "median": 52.65,
+    "p95": 143.2,
+    "max": 143.2,
+    "status_counts": {
+     "answered": 46,
+     "missing": 16,
+     "unknown": 0
+    },
+    "flips": [],
+    "false_missing": [
+     {
+      "unit": "P70A_SV303_on",
+      "index": 0
+     },
+     {
+      "unit": "P70A_SV303_on",
+      "index": 7
+     },
+     {
+      "unit": "P70A_SV304_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 1
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV303_on",
+      "index": 0
+     },
+     {
+      "unit": "P70A_SV303_on",
+      "index": 7
+     },
+     {
+      "unit": "P70A_SV304_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 1
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV312_on",
+      "index": 1
+     },
+     {
+      "unit": "P70A_SV312_on",
+      "index": 2
+     }
+    ],
+    "cost_usd": 1.086565
+   },
+   "rows": [
+    {
+     "unit": "P70A_SV302_on",
+     "repeat": 1,
+     "seconds": 3.0,
+     "meta": {
+      "source": "llm",
+      "seconds": 3.0,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，云杼纺织智能工厂改造呈现出“首期工程收尾、第二期预算启动、下游客户小批量验证”三条线并行的格局。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV303_on",
+     "repeat": 1,
+     "seconds": 34.5,
+     "meta": {
+      "source": "llm",
+      "seconds": 34.5,
+      "error": "",
+      "quotes": [
+       "",
+       "其中，西片区分区计量系统完成试运行，漏损率降至9.3%，智能水表更换达到12万只，抢修平均到场时间缩短至40分钟以内，均是可量化节点",
+       "试运行期间，数据回传稳定，夜间最小流量曲线可正常绘制，计量分区边界与图纸一致，未出现跨区窜流现象",
+       "下月安排中才包括东片区计量分区划分评审，意味着东片区尚未进入同等验证阶段",
+       "智能水表已更换12万只，覆盖老城区与两个新建片区的居民用户",
+       "漏损治理专项第三方复核列入下月安排；进场计划已排定，范围覆盖全部计量分区，费用列入年度专项预算",
+       "这说明换表的技术推进较快，但客户沟通压力已经显现。",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 7,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV304_on",
+     "repeat": 1,
+     "seconds": 20.0,
+     "meta": {
+      "source": "llm",
+      "seconds": 19.9,
+      "error": "",
+      "quotes": [
+       "三号自动立体库已在岚山港区启用，首批托盘货物同步入库，主要承接远洋渔获与冷冻肉类的中转存储；库内配备四巷道堆垛机，进出库动线与码头闸口直连（[1](http://127.0.0.1:8766/doc/SV304/SV304-E1)）。",
+       "三号自动立体库已在岚山港区启用，首批托盘货物同步入库，入库批次号为 LS-CF-1189，说明项目主体设施已进入实际运营阶段（[1](http://127.0.0.1:8766/doc/SV304/SV304-E1)）。",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV311_on",
+     "repeat": 1,
+     "seconds": 65.8,
+     "meta": {
+      "source": "llm",
+      "seconds": 65.8,
+      "error": "",
+      "quotes": [
+       "",
+       "",
+       "",
+       "",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "观测稿提到，二刷观众更关注细节伏笔，衍生话题阅读量持续走高，灯塔意象的解读帖热度最高（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 1,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV312_on",
+     "repeat": 1,
+     "seconds": 101.0,
+     "meta": {
+      "source": "llm",
+      "seconds": 101.0,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，基于已披露材料，千帐云数据一号数据中心处于“土建主体完成、机电安装中段、转序条件待具备”的阶段：项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成（[1](http://127.0.0.1:8766/doc/SV312/SV312-E1)）。",
+       "商务端已实现“从0到1”的锚定签约：衡远云计算首期托管合同为2000个机柜，分三个批次交付，首批次与机电安装节点联动（[3](http://127.0.0.1:8766/doc/SV312/SV312-E3)）。",
+       "商务端已实现“从0到1”的锚定签约：衡远云计算首期托管合同为2000个机柜，分三个批次交付，首批次与机电安装节点联动（[3](http://127.0.0.1:8766/doc/SV312/SV312-E3)）。",
+       "合同分三个批次、首批与机电安装节点联动、后续按客户上架节奏滚动交付，意味着收入将随交付批次和客户上架逐步确认，而非一次性确认（[3](http://127.0.0.1:8766/doc/SV312/SV312-E3)）。",
+       "截至2026年12月6日，基于已披露材料，千帐云数据一号数据中心处于“土建主体完成、机电安装中段、转序条件待具备”的阶段：项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成（[1](http://127.0.0.1:8766/doc/SV312/SV312-E1)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70B_SV308_on",
+     "repeat": 1,
+     "seconds": 143.2,
+     "meta": {
+      "source": "llm",
+      "seconds": 143.2,
+      "error": "",
+      "quotes": [
+       "白鹭新能源更接近“资产锚定型”布局，即以自建投运电站为核心，以电芯制造配套和统一运维平台为支撑，并向沿海负荷中心继续扩张",
+       "苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "同时，公司正在推进两个新站的前期勘测，选址位于沿海负荷中心附近，投产时间将视电网接入批复节奏确定",
+       "苍岳新能源的区域布局则明显集中在西北风场。",
+       "前者更接近“资产选址+并网推进”，后者更接近“项目跟随+联合投标”。",
+       "白鹭向负荷中心布局，苍岳依托风资源侧布局",
+       "从布局逻辑看，白鹭是在已有投运资产基础上向负荷中心延伸，苍岳是在风资源区域跟随风场滚动获取配储项目。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV302_on",
+     "repeat": 2,
+     "seconds": 4.0,
+     "meta": {
+      "source": "llm",
+      "seconds": 4.0,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，云杼纺织智能工厂改造呈现出“首期工程收尾、第二期预算启动、下游客户小批量验证”三条线并行的格局。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV303_on",
+     "repeat": 2,
+     "seconds": 50.8,
+     "meta": {
+      "source": "llm",
+      "seconds": 50.8,
+      "error": "",
+      "quotes": [
+       "",
+       "其中，西片区分区计量系统完成试运行，漏损率降至9.3%，智能水表更换达到12万只，抢修平均到场时间缩短至40分钟以内，均是可量化节点",
+       "工单编号CJ-SW-0355对应的分区计量系统已在澄江西片区完成试运行。",
+       "下月安排中才包括东片区计量分区划分评审，意味着东片区尚未进入同等验证阶段",
+       "智能水表已更换12万只，覆盖老城区与两个新建片区的居民用户",
+       "漏损治理专项第三方复核列入下月安排；进场计划已排定，范围覆盖全部计量分区，费用列入年度专项预算",
+       "换表后的首月账单波动投诉、西片区夜间工单占比最高、远传失败表计人工补抄等问题，说明项目已从技术建设问题转向运营质量、客户体验和区域负荷配置问题。",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 7,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV304_on",
+     "repeat": 2,
+     "seconds": 26.3,
+     "meta": {
+      "source": "llm",
+      "seconds": 26.3,
+      "error": "",
+      "quotes": [
+       "三号自动立体库已在岚山港区启用，首批托盘货物同步入库，主要承接远洋渔获与冷冻肉类的中转存储；库内配备四巷道堆垛机，进出库动线与码头闸口直连（[1](http://127.0.0.1:8766/doc/SV304/SV304-E1)）。",
+       "综合现有材料，岚山冷链新冷库项目“建得如何”的答案是：**主体设施已建成并启用，温控验收已通过，首批客户和首批托盘货物已入库，项目已从建设阶段进入运营爬坡阶段；但设备联调、分拣线与立体库对接、剩余库容分批开放、意向客户签约转化尚未完成，当前不能视为全面达产。**",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV311_on",
+     "repeat": 2,
+     "seconds": 54.5,
+     "meta": {
+      "source": "llm",
+      "seconds": 54.5,
+      "error": "",
+      "quotes": [
+       "",
+       "",
+       "",
+       "",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "观测稿提到，二刷观众更关注细节伏笔，衍生话题阅读量持续走高，灯塔意象的解读帖热度最高（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 1,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV312_on",
+     "repeat": 2,
+     "seconds": 86.3,
+     "meta": {
+      "source": "llm",
+      "seconds": 86.3,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，基于已披露材料，千帐云数据一号数据中心处于“土建主体完成、机电安装中段、转序条件待具备”的阶段：项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成（[1](http://127.0.0.1:8766/doc/SV312/SV312-E1)）。",
+       "",
+       "",
+       "合同分三个批次、首批与机电安装节点联动、后续按客户上架节奏滚动交付，意味着收入将随交付批次和客户上架逐步确认，而非一次性确认（[3](http://127.0.0.1:8766/doc/SV312/SV312-E3)）。",
+       "截至2026年12月6日，基于已披露材料，千帐云数据一号数据中心处于“土建主体完成、机电安装中段、转序条件待具备”的阶段：项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成（[1](http://127.0.0.1:8766/doc/SV312/SV312-E1)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70B_SV308_on",
+     "repeat": 2,
+     "seconds": 92.6,
+     "meta": {
+      "source": "llm",
+      "seconds": 92.6,
+      "error": "",
+      "quotes": [
+       "白鹭新能源的商业模式更接近“自建资产运营+制造外溢”。",
+       "苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "白鹭新能源的区域布局呈现“存量投运+沿海负荷中心扩张”的特征。",
+       "苍岳新能源的区域布局则明显集中在西北风场。",
+       "基于现有资料，白鹭新能源与苍岳新能源的储能布局并非同一发展逻辑下的规模差异，而是两种路线差异：白鹭新能源更接近“资产锚定型”布局，即以自建投运电站为核心，以电芯制造配套和统一运维平台为支撑，并向沿海负荷中心继续扩张；苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "从布局逻辑看，白鹭是在已有投运资产基础上向负荷中心延伸，苍岳是在风资源区域跟随风场滚动获取配储项目。",
+       "从布局逻辑看，白鹭是在已有投运资产基础上向负荷中心延伸，苍岳是在风资源区域跟随风场滚动获取配储项目。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    }
+   ],
+   "guard": {
+    "P70A_SV302_on": {
+     "report_sha256": "85df133ccef6aebdd0d9002212288cb47147b5b893790c7d14f6ac5f000754c4",
+     "report_chars": 5429,
+     "report_hits": 4
+    },
+    "P70A_SV303_on": {
+     "report_sha256": "fe897261821c92541538211ca9c6fbd8bf8ecf9a9db066fe869061305d67ac87",
+     "report_chars": 7042,
+     "report_hits": 2
+    },
+    "P70A_SV304_on": {
+     "report_sha256": "1fcdd352e73ea62ddadc9403c2d825ffb513c39de9ff3368d6610264b4c493f6",
+     "report_chars": 9484,
+     "report_hits": 0
+    },
+    "P70A_SV311_on": {
+     "report_sha256": "e0960fafab31a97d34e51cecd53d38061878dc8ed208fdb807792fbc74e4890d",
+     "report_chars": 7616,
+     "report_hits": 0
+    },
+    "P70A_SV312_on": {
+     "report_sha256": "4fa55dd6312d5fcb1f77b8e8b7b61f6a9baeee05dfdb5e12f12f3359b331c624",
+     "report_chars": 6992,
+     "report_hits": 2
+    },
+    "P70B_SV308_on": {
+     "report_sha256": "f65264fe50a230a193c438f6b3510bf736eb8d6d808ce0e3b4a2c7d3269025de",
+     "report_chars": 10118,
+     "report_hits": 4
+    }
+   }
+  },
+  {
+   "summary": {
+    "cap": 65536,
+    "calls": 12,
+    "parse_fail": [],
+    "empty_or_parse_rate": 0.0,
+    "seconds": [
+     2.4,
+     3.7,
+     19.8,
+     21.6,
+     35.1,
+     40.6,
+     45.2,
+     76.9,
+     88.4,
+     107.5,
+     112.2,
+     145.9
+    ],
+    "median": 42.900000000000006,
+    "p95": 145.9,
+    "max": 145.9,
+    "status_counts": {
+     "answered": 48,
+     "missing": 14,
+     "unknown": 0
+    },
+    "flips": [],
+    "false_missing": [
+     {
+      "unit": "P70A_SV303_on",
+      "index": 0
+     },
+     {
+      "unit": "P70A_SV303_on",
+      "index": 7
+     },
+     {
+      "unit": "P70A_SV304_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV312_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV303_on",
+      "index": 0
+     },
+     {
+      "unit": "P70A_SV303_on",
+      "index": 7
+     },
+     {
+      "unit": "P70A_SV304_on",
+      "index": 2
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 1
+     },
+     {
+      "unit": "P70A_SV311_on",
+      "index": 2
+     }
+    ],
+    "cost_usd": 1.127845
+   },
+   "rows": [
+    {
+     "unit": "P70A_SV302_on",
+     "repeat": 1,
+     "seconds": 3.7,
+     "meta": {
+      "source": "llm",
+      "seconds": 3.7,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，云杼纺织智能工厂改造呈现出“首期工程收尾、第二期预算启动、下游客户小批量验证”三条线并行的格局。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV303_on",
+     "repeat": 1,
+     "seconds": 45.2,
+     "meta": {
+      "source": "llm",
+      "seconds": 45.2,
+      "error": "",
+      "quotes": [
+       "",
+       "其中，西片区分区计量系统完成试运行，漏损率降至9.3%，智能水表更换达到12万只，抢修平均到场时间缩短至40分钟以内，均是可量化节点",
+       "工单编号CJ-SW-0355对应的分区计量系统已在澄江西片区完成试运行。",
+       "下月安排中才包括东片区计量分区划分评审，意味着东片区尚未进入同等验证阶段",
+       "智能水表已更换12万只，覆盖老城区与两个新建片区的居民用户",
+       "漏损治理专项第三方复核列入下月安排；进场计划已排定，范围覆盖全部计量分区，费用列入年度专项预算",
+       "换表后的首月账单波动投诉、西片区夜间工单占比最高、远传失败表计人工补抄等问题，说明项目已从技术建设问题转向运营质量、客户体验和区域负荷配置问题。",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 7,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV304_on",
+     "repeat": 1,
+     "seconds": 21.6,
+     "meta": {
+      "source": "llm",
+      "seconds": 21.6,
+      "error": "",
+      "quotes": [
+       "三号自动立体库已在岚山港区启用，首批托盘货物同步入库，入库批次号为 LS-CF-1189，说明项目主体设施已进入实际运营阶段（[1](http://127.0.0.1:8766/doc/SV304/SV304-E1)）。",
+       "因此，更准确的判断是：**三号库已完成主体建设、启用和关键温控验收，但系统联调、客户签约转化和产能爬坡尚未完成，当前处于“投运初期+分批释放产能”的阶段，不能等同于全面达产。**",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV311_on",
+     "repeat": 1,
+     "seconds": 88.4,
+     "meta": {
+      "source": "llm",
+      "seconds": 88.4,
+      "error": "",
+      "quotes": [
+       "",
+       "战报披露，《潮汐来客》上映首周票房为一亿三千万元，周五单日贡献最高，周六次之，工作日走量平稳（[1](http://127.0.0.1:8766/doc/SV311/SV311-E1)）。",
+       "",
+       "",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "口碑观测稿称，观众评分平台均分为七点六分，好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。",
+       "观测稿提到，二刷观众更关注细节伏笔，衍生话题阅读量持续走高，灯塔意象的解读帖热度最高（[3](http://127.0.0.1:8766/doc/SV311/SV311-E2)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV312_on",
+     "repeat": 1,
+     "seconds": 112.2,
+     "meta": {
+      "source": "llm",
+      "seconds": 112.2,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，基于已披露材料，千帐云数据一号数据中心处于“土建主体完成、机电安装中段、转序条件待具备”的阶段：项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成（[1](http://127.0.0.1:8766/doc/SV312/SV312-E1)）。",
+       "商务端已实现“从0到1”的锚定签约：衡远云计算首期托管合同为2000个机柜，分三个批次交付，首批次与机电安装节点联动（[3](http://127.0.0.1:8766/doc/SV312/SV312-E3)）。",
+       "",
+       "合同分三个批次、首批与机电安装节点联动、后续按客户上架节奏滚动交付，意味着收入将随交付批次和客户上架逐步确认，而非一次性确认（[3](http://127.0.0.1:8766/doc/SV312/SV312-E3)）。",
+       "截至2026年12月6日，基于已披露材料，千帐云数据一号数据中心处于“土建主体完成、机电安装中段、转序条件待具备”的阶段：项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成（[1](http://127.0.0.1:8766/doc/SV312/SV312-E1)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70B_SV308_on",
+     "repeat": 1,
+     "seconds": 145.9,
+     "meta": {
+      "source": "llm",
+      "seconds": 145.9,
+      "error": "",
+      "quotes": [
+       "白鹭新能源更接近“资产锚定型”布局，即以自建投运电站为核心，以电芯制造配套和统一运维平台为支撑，并向沿海负荷中心继续扩张；苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "白鹭新能源更接近“资产锚定型”布局，即以自建投运电站为核心，以电芯制造配套和统一运维平台为支撑，并向沿海负荷中心继续扩张；苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "白鹭新能源的区域布局呈现“存量投运+沿海负荷中心扩张”的特征。",
+       "苍岳新能源的区域布局则明显集中在西北风场。",
+       "从布局逻辑看，白鹭是在已有投运资产基础上向负荷中心延伸，苍岳是在风资源区域跟随风场滚动获取配储项目。",
+       "从布局逻辑看，白鹭是在已有投运资产基础上向负荷中心延伸，苍岳是在风资源区域跟随风场滚动获取配储项目。",
+       "从布局逻辑看，白鹭是在已有投运资产基础上向负荷中心延伸，苍岳是在风资源区域跟随风场滚动获取配储项目。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV302_on",
+     "repeat": 2,
+     "seconds": 2.4,
+     "meta": {
+      "source": "llm",
+      "seconds": 2.4,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，云杼纺织智能工厂改造呈现出“首期工程收尾、第二期预算启动、下游客户小批量验证”三条线并行的格局。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV303_on",
+     "repeat": 2,
+     "seconds": 35.1,
+     "meta": {
+      "source": "llm",
+      "seconds": 35.1,
+      "error": "",
+      "quotes": [
+       "",
+       "其中，西片区分区计量系统完成试运行，漏损率降至9.3%，智能水表更换达到12万只，抢修平均到场时间缩短至40分钟以内，均是可量化节点",
+       "工单编号CJ-SW-0355对应的分区计量系统已在澄江西片区完成试运行。",
+       "下月安排中才包括东片区计量分区划分评审，意味着东片区尚未进入同等验证阶段",
+       "智能水表已更换12万只，覆盖老城区与两个新建片区的居民用户",
+       "漏损治理专项第三方复核列入下月安排；进场计划已排定，范围覆盖全部计量分区，费用列入年度专项预算",
+       "换表首月账单投诉是客户体验的集中风险",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 7,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV304_on",
+     "repeat": 2,
+     "seconds": 19.8,
+     "meta": {
+      "source": "llm",
+      "seconds": 19.8,
+      "error": "",
+      "quotes": [
+       "三号自动立体库已在岚山港区启用，首批托盘货物同步入库，入库批次号为 LS-CF-1189，说明项目主体设施已进入实际运营阶段（[1](http://127.0.0.1:8766/doc/SV304/SV304-E1)）。",
+       "因此，更准确的判断是：**三号库已完成主体建设、启用和关键温控验收，但系统联调、客户签约转化和产能爬坡尚未完成，当前处于“投运初期+分批释放产能”的阶段，不能等同于全面达产。**",
+       ""
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV311_on",
+     "repeat": 2,
+     "seconds": 40.6,
+     "meta": {
+      "source": "llm",
+      "seconds": 40.6,
+      "error": "",
+      "quotes": [
+       "",
+       "",
+       "",
+       "",
+       "观众评分平台均分为七点六分",
+       "好评集中在美术与配乐，海边小镇的场景被认为有记忆点；负面反馈集中在节奏拖沓，中段文戏被认为可以压缩，个别观众提到结尾字幕过长",
+       "二刷观众更关注细节伏笔，衍生话题阅读量持续走高，灯塔意象的解读帖热度最高"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 1,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "missing",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "missing",
+       "truth": "missed"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70A_SV312_on",
+     "repeat": 2,
+     "seconds": 107.5,
+     "meta": {
+      "source": "llm",
+      "seconds": 107.5,
+      "error": "",
+      "quotes": [
+       "截至2026年12月6日，基于已披露材料，千帐云数据一号数据中心处于“土建主体完成、机电安装中段、转序条件待具备”的阶段：项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成（[1](http://127.0.0.1:8766/doc/SV312/SV312-E1)）。",
+       "商务端已实现“从0到1”的锚定签约：衡远云计算首期托管合同为2000个机柜，分三个批次交付，首批次与机电安装节点联动（[3](http://127.0.0.1:8766/doc/SV312/SV312-E3)）。",
+       "商务端已实现“从0到1”的锚定签约：衡远云计算首期托管合同为2000个机柜，分三个批次交付，首批次与机电安装节点联动（[3](http://127.0.0.1:8766/doc/SV312/SV312-E3)）。",
+       "合同分三个批次、首批与机电安装节点联动、后续按客户上架节奏滚动交付，意味着收入将随交付批次和客户上架逐步确认，而非一次性确认（[3](http://127.0.0.1:8766/doc/SV312/SV312-E3)）。",
+       "截至2026年12月6日，基于已披露材料，千帐云数据一号数据中心处于“土建主体完成、机电安装中段、转序条件待具备”的阶段：项目已进入机电安装，桥架与冷水管路完成过半，土建结构已通过主体分部验收，但幕墙封闭、室内装修、弱电布线、配电关键路径及消防联动演练等仍未显示完成（[1](http://127.0.0.1:8766/doc/SV312/SV312-E1)）。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    },
+    {
+     "unit": "P70B_SV308_on",
+     "repeat": 2,
+     "seconds": 76.9,
+     "meta": {
+      "source": "llm",
+      "seconds": 76.9,
+      "error": "",
+      "quotes": [
+       "白鹭新能源更接近“资产锚定型”布局，即以自建投运电站为核心，以电芯制造配套和统一运维平台为支撑，并向沿海负荷中心继续扩张；苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "白鹭新能源更接近“资产锚定型”布局，即以自建投运电站为核心，以电芯制造配套和统一运维平台为支撑，并向沿海负荷中心继续扩张；苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "白鹭新能源的区域布局呈现“存量投运+沿海负荷中心扩张”的特征。",
+       "苍岳新能源的区域布局则明显集中在西北风场。",
+       "白鹭新能源更接近“资产锚定型”布局，即以自建投运电站为核心，以电芯制造配套和统一运维平台为支撑，并向沿海负荷中心继续扩张；苍岳新能源更接近“项目滚动型”布局，即跟随西北风场开发节奏获取配储项目，以系统集成和联合投标为项目入口，同时以共享储能容量出租和调用结算提升收益弹性。",
+       "从布局逻辑看，白鹭是在已有投运资产基础上向负荷中心延伸，苍岳是在风资源区域跟随风场滚动获取配储项目。",
+       "前者更接近“资产选址+并网推进”，后者更接近“项目跟随+联合投标”。"
+      ]
+     },
+     "parse_ok": true,
+     "rows": [
+      {
+       "index": 0,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 1,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 2,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 3,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 4,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 5,
+       "status": "answered",
+       "truth": "answered"
+      },
+      {
+       "index": 6,
+       "status": "answered",
+       "truth": "answered"
+      }
+     ]
+    }
+   ],
+   "guard": {
+    "P70A_SV302_on": {
+     "report_sha256": "85df133ccef6aebdd0d9002212288cb47147b5b893790c7d14f6ac5f000754c4",
+     "report_chars": 5429,
+     "report_hits": 4
+    },
+    "P70A_SV303_on": {
+     "report_sha256": "fe897261821c92541538211ca9c6fbd8bf8ecf9a9db066fe869061305d67ac87",
+     "report_chars": 7042,
+     "report_hits": 2
+    },
+    "P70A_SV304_on": {
+     "report_sha256": "1fcdd352e73ea62ddadc9403c2d825ffb513c39de9ff3368d6610264b4c493f6",
+     "report_chars": 9484,
+     "report_hits": 0
+    },
+    "P70A_SV311_on": {
+     "report_sha256": "e0960fafab31a97d34e51cecd53d38061878dc8ed208fdb807792fbc74e4890d",
+     "report_chars": 7616,
+     "report_hits": 0
+    },
+    "P70A_SV312_on": {
+     "report_sha256": "4fa55dd6312d5fcb1f77b8e8b7b61f6a9baeee05dfdb5e12f12f3359b331c624",
+     "report_chars": 6992,
+     "report_hits": 2
+    },
+    "P70B_SV308_on": {
+     "report_sha256": "f65264fe50a230a193c438f6b3510bf736eb8d6d808ce0e3b4a2c7d3269025de",
+     "report_chars": 10118,
+     "report_hits": 4
+    }
+   }
+  }
+ ]
+}

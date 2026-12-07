@@ -1,0 +1,297 @@
+{
+ "task": "SV408",
+ "scenario": "smoke",
+ "tag": "P71B_SV408_on",
+ "pass": 1,
+ "phase": "71b",
+ "query": "樾林家居和楠屿家居在整装定制业务上的打法有什么差异？",
+ "date": "2026-12-06 19:28:26",
+ "error": "",
+ "wall_sec": 213.6,
+ "report_chars": 10241,
+ "context_chars": 3792,
+ "cost_usd": 0.317765,
+ "episodic_memory": false,
+ "plan": [
+  "樾林家居和楠屿家居在整装定制业务模式上有什么区别",
+  "樾林家居设计驱动与自有安装交付体系 楠屿家居套餐化设计和集中采购打法 对比",
+  "樾林家居 楠屿家居 整装定制 供应链 设计团队 交付周期 差异"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "樾林家居和楠屿家居在整装定制业务模式上有什么区别",
+   "role": "planned",
+   "context_chars": 1133,
+   "markers": [
+    "SV408-E1",
+    "SV408-E2",
+    "SV408-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "樾林家居 楠屿家居 整装定制 供应链 设计团队 交付周期 差异",
+   "role": "planned",
+   "context_chars": 389,
+   "markers": [
+    "SV408-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "樾林家居设计驱动与自有安装交付体系 楠屿家居套餐化设计和集中采购打法 对比",
+   "role": "planned",
+   "context_chars": 1133,
+   "markers": [
+    "SV408-E1",
+    "SV408-E2",
+    "SV408-E5"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "樾林家居和楠屿家居在整装定制业务上的打法有什么差异？",
+   "role": "original",
+   "context_chars": 1134,
+   "markers": [
+    "SV408-E1",
+    "SV408-E3",
+    "SV408-E5"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "樾林家居和楠屿家居在整装定制业务上的打法有什么差异？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8766/doc/SV408/SV408-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8766/doc/SV408/SV408-E5",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     4
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8766/doc/SV408/SV408-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8766/doc/SV408/SV408-E3",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     4
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "樾林家居在整装定制业务上的打法是什么？",
+    "keywords": [
+     "樾林家居",
+     "整装定制",
+     "打法"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "樾林家居以“设计驱动＋交付确定性”为核心，通过直营门店承担品牌展示和复杂订单设计，并以自有安装队、材料标准和节点管理构建质量可控的交付体系；",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "樾林家居以“设计驱动＋交付确定性”为核心，通过直营门店承担品牌展示和复杂订单设计，并以自有安装队、材料标准和节点管理构建质量可控的交付体系；",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "楠屿家居在整装定制业务上的打法是什么？",
+    "keywords": [
+     "楠屿家居",
+     "整装定制",
+     "打法"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "楠屿家居则以“套餐效率＋加盟扩张”为核心，通过套餐化产品、集中采购和区域督导实现较低门槛的区域覆盖。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "楠屿家居则以“套餐效率＋加盟扩张”为核心，通过套餐化产品、集中采购和区域督导实现较低门槛的区域覆盖。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 3,
+    "text": "樾林家居与楠屿家居在整装定制业务上的打法差异是什么？",
+    "keywords": [
+     "樾林家居",
+     "楠屿家居",
+     "整装定制",
+     "打法",
+     "差异"
+    ],
+    "covered_by": [
+     1,
+     2,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "简言之，樾林更接近“价值型、质量锚定型”打法，楠屿更接近“效率型、规模复制型”打法",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "简言之，樾林更接近“价值型、质量锚定型”打法，楠屿更接近“效率型、规模复制型”打法",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 17.9,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 11.7,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "樾林家居和楠屿家居在整装定制业务模式上有什么区别",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "樾林家居设计驱动与自有安装交付体系 楠屿家居套餐化设计和集中采购打法 对比",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     1,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "樾林家居 楠屿家居 整装定制 供应链 设计团队 交付周期 差异",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "樾林家居和楠屿家居在整装定制业务上的打法有什么差异？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}
