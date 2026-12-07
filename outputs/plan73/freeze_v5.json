@@ -1,0 +1,1010 @@
+{
+ "exam": "形状卷 v5（SV501–SV512）",
+ "frozen_dir": "outputs\\wm_eval_shapes_v5\\frozen",
+ "tasks_json_sha256": "f8f84ff4e6eb08ded0904e7eae223042823d337bdf68a7aa937b5c21a436a567",
+ "sha_matches_manifest": true,
+ "v4_sha256": "8891b96fb1b897fc44ac1ab576a376b29edeed021b4b19a9415feeb4a322e784",
+ "new_sha_differs_from_v4": true,
+ "file_count": 99,
+ "model_self_report": "You are powered by the model named opencode-go-chat/deepseek-v4.1-flash.",
+ "files_read": [
+  "outputs/wm_eval_shapes_v5/spec/exam_spec.md",
+  "outputs/wm_eval_shapes_v5/spec/schema.json"
+ ],
+ "checks": {
+  "format": true,
+  "entities_zero_overlap": true,
+  "probe_precheck": true,
+  "review": true
+ },
+ "format": {
+  "pass": true,
+  "shape_counts": {
+   "no_year": 2,
+   "no_financial_metric": 2,
+   "open_ended": 2,
+   "multi_entity": 2,
+   "vague_question": 2,
+   "normal_control": 2
+  },
+  "detail": [
+   {
+    "task": "SV501",
+    "shape": "no_year",
+    "facts": 6,
+    "evidence": 5,
+    "distractors": 3,
+    "issues": []
+   },
+   {
+    "task": "SV502",
+    "shape": "no_year",
+    "facts": 6,
+    "evidence": 5,
+    "distractors": 3,
+    "issues": []
+   },
+   {
+    "task": "SV503",
+    "shape": "no_financial_metric",
+    "facts": 6,
+    "evidence": 5,
+    "distractors": 3,
+    "issues": []
+   },
+   {
+    "task": "SV504",
+    "shape": "no_financial_metric",
+    "facts": 6,
+    "evidence": 5,
+    "distractors": 3,
+    "issues": []
+   },
+   {
+    "task": "SV505",
+    "shape": "open_ended",
+    "facts": 6,
+    "evidence": 5,
+    "distractors": 3,
+    "issues": []
+   },
+   {
+    "task": "SV506",
+    "shape": "open_ended",
+    "facts": 6,
+    "evidence": 5,
+    "distractors": 3,
+    "issues": []
+   },
+   {
+    "task": "SV507",
+    "shape": "multi_entity",
+    "facts": 6,
+    "evidence": 5,
+    "distractors": 3,
+    "issues": []
+   },
+   {
+    "task": "SV508",
+    "shape": "multi_entity",
+    "facts": 6,
+    "evidence": 5,
+    "distractors": 3,
+    "issues": []
+   },
+   {
+    "task": "SV509",
+    "shape": "vague_question",
+    "facts": 6,
+    "evidence": 5,
+    "distractors": 3,
+    "issues": []
+   },
+   {
+    "task": "SV510",
+    "shape": "vague_question",
+    "facts": 6,
+    "evidence": 5,
+    "distractors": 3,
+    "issues": []
+   },
+   {
+    "task": "SV511",
+    "shape": "normal_control",
+    "facts": 6,
+    "evidence": 5,
+    "distractors": 3,
+    "issues": []
+   },
+   {
+    "task": "SV512",
+    "shape": "normal_control",
+    "facts": 6,
+    "evidence": 5,
+    "distractors": 3,
+    "issues": []
+   }
+  ],
+  "problems": []
+ },
+ "entities_hits": [],
+ "probe": {
+  "pass": true,
+  "probes": 72,
+  "problems": [],
+  "detail": [
+   {
+    "task": "SV501",
+    "fact": "F1",
+    "probe": "岚犀冷链在东部港口城的自动化立体冷库有多大？",
+    "top3": [
+     "SV501-E1",
+     "SV501-E2",
+     "SV501-E3"
+    ],
+    "need": "SV501-E1",
+    "ok": true
+   },
+   {
+    "task": "SV501",
+    "fact": "F2",
+    "probe": "岚犀冷链的隧道式速冻机把单批次冻结时间从多少缩短到多少？",
+    "top3": [
+     "SV501-E2",
+     "SV501-E1",
+     "SV501-E5"
+    ],
+    "need": "SV501-E2",
+    "ok": true
+   },
+   {
+    "task": "SV501",
+    "fact": "F3",
+    "probe": "岚犀冷链库区屋顶光伏的装机容量是多少？",
+    "top3": [
+     "SV501-E3",
+     "SV501-E1",
+     "SV501-E2"
+    ],
+    "need": "SV501-E3",
+    "ok": true
+   },
+   {
+    "task": "SV501",
+    "fact": "F4",
+    "probe": "岚犀冷链投入了多少台双温区挂车跑干线？",
+    "top3": [
+     "SV501-E4",
+     "SV501-E1",
+     "SV501-E2"
+    ],
+    "need": "SV501-E4",
+    "ok": true
+   },
+   {
+    "task": "SV501",
+    "fact": "F5",
+    "probe": "岚犀冷链改造后的干线货损率降到了多少？",
+    "top3": [
+     "SV501-E4",
+     "SV501-E2",
+     "SV501-D3"
+    ],
+    "need": "SV501-E4",
+    "ok": true
+   },
+   {
+    "task": "SV501",
+    "fact": "F6",
+    "probe": "岚犀冷链的数字月台调度系统把货车等待时间从多少降到多少？",
+    "top3": [
+     "SV501-E5",
+     "SV501-E1",
+     "SV501-E4"
+    ],
+    "need": "SV501-E5",
+    "ok": true
+   },
+   {
+    "task": "SV502",
+    "fact": "F1",
+    "probe": "沐坂精机的五轴联动磨床定位精度能达到多少？",
+    "top3": [
+     "SV502-E1",
+     "SV502-E2",
+     "SV502-D1"
+    ],
+    "need": "SV502-E1",
+    "ok": true
+   },
+   {
+    "task": "SV502",
+    "fact": "F2",
+    "probe": "沐坂精机新机型的高速主轴最高转速是多少？",
+    "top3": [
+     "SV502-E2",
+     "SV502-E3",
+     "SV502-D2"
+    ],
+    "need": "SV502-E2",
+    "ok": true
+   },
+   {
+    "task": "SV502",
+    "fact": "F3",
+    "probe": "沐坂精机的在线测量系统测量节拍是多少秒？",
+    "top3": [
+     "SV502-E3",
+     "SV502-E2",
+     "SV502-E4"
+    ],
+    "need": "SV502-E3",
+    "ok": true
+   },
+   {
+    "task": "SV502",
+    "fact": "F4",
+    "probe": "沐坂精机上线在线测量后废品率降到多少？",
+    "top3": [
+     "SV502-E3",
+     "SV502-E2",
+     "SV502-E5"
+    ],
+    "need": "SV502-E3",
+    "ok": true
+   },
+   {
+    "task": "SV502",
+    "fact": "F5",
+    "probe": "沐坂精机标准机型的交付周期缩短到了多少周？",
+    "top3": [
+     "SV502-E4",
+     "SV502-D3",
+     "SV502-E2"
+    ],
+    "need": "SV502-E4",
+    "ok": true
+   },
+   {
+    "task": "SV502",
+    "fact": "F6",
+    "probe": "沐坂精机的数字孪生调试平台把现场试切次数降到多少次？",
+    "top3": [
+     "SV502-E5",
+     "SV502-E3",
+     "SV502-E2"
+    ],
+    "need": "SV502-E5",
+    "ok": true
+   },
+   {
+    "task": "SV503",
+    "fact": "F1",
+    "probe": "榕纹生物的低温蛋白酶在多少摄氏度附近仍有较高活性？",
+    "top3": [
+     "SV503-E1",
+     "SV503-E5",
+     "SV503-E4"
+    ],
+    "need": "SV503-E1",
+    "ok": true
+   },
+   {
+    "task": "SV503",
+    "fact": "F2",
+    "probe": "榕纹生物沿海基地的发酵罐单罐容积有多大？",
+    "top3": [
+     "SV503-E2",
+     "SV503-E1",
+     "SV503-D1"
+    ],
+    "need": "SV503-E2",
+    "ok": true
+   },
+   {
+    "task": "SV503",
+    "fact": "F3",
+    "probe": "榕纹生物改用陶瓷膜过滤后收率提升了多少？",
+    "top3": [
+     "SV503-E3",
+     "SV503-E1",
+     "SV503-E2"
+    ],
+    "need": "SV503-E3",
+    "ok": true
+   },
+   {
+    "task": "SV503",
+    "fact": "F4",
+    "probe": "榕纹生物的液体低温蛋白酶存放 90 天后酶活还剩多少？",
+    "top3": [
+     "SV503-E1",
+     "SV503-E5",
+     "SV503-E4"
+    ],
+    "need": "SV503-E4",
+    "ok": true
+   },
+   {
+    "task": "SV503",
+    "fact": "F5",
+    "probe": "榕纹生物新工艺让发酵废水的 COD 下降了多少？",
+    "top3": [
+     "SV503-E4",
+     "SV503-D1",
+     "SV503-D3"
+    ],
+    "need": "SV503-E4",
+    "ok": true
+   },
+   {
+    "task": "SV503",
+    "fact": "F6",
+    "probe": "榕纹生物的低温蛋白酶联合验证覆盖了多少家养殖场？",
+    "top3": [
+     "SV503-E5",
+     "SV503-E1",
+     "SV503-E4"
+    ],
+    "need": "SV503-E5",
+    "ok": true
+   },
+   {
+    "task": "SV504",
+    "fact": "F1",
+    "probe": "珀屿新材的再生料掺比做到了多少？",
+    "top3": [
+     "SV504-E1",
+     "SV504-E3",
+     "SV504-D1"
+    ],
+    "need": "SV504-E1",
+    "ok": true
+   },
+   {
+    "task": "SV504",
+    "fact": "F2",
+    "probe": "珀屿新材熔体过滤器的过滤精度是多少微米？",
+    "top3": [
+     "SV504-E2",
+     "SV504-E1",
+     "SV504-E3"
+    ],
+    "need": "SV504-E2",
+    "ok": true
+   },
+   {
+    "task": "SV504",
+    "fact": "F3",
+    "probe": "珀屿新材再生纤维的断裂强度达到多少？",
+    "top3": [
+     "SV504-E3",
+     "SV504-E1",
+     "SV504-E5"
+    ],
+    "need": "SV504-E3",
+    "ok": true
+   },
+   {
+    "task": "SV504",
+    "fact": "F4",
+    "probe": "珀屿新材用原液着色让染色环节节水多少？",
+    "top3": [
+     "SV504-E4",
+     "SV504-D3",
+     "SV504-E1"
+    ],
+    "need": "SV504-E4",
+    "ok": true
+   },
+   {
+    "task": "SV504",
+    "fact": "F5",
+    "probe": "珀屿新材送样的面料经过多少次水洗测试？",
+    "top3": [
+     "SV504-E4",
+     "SV504-E1",
+     "SV504-E2"
+    ],
+    "need": "SV504-E4",
+    "ok": true
+   },
+   {
+    "task": "SV504",
+    "fact": "F6",
+    "probe": "珀屿新材与回收企业共建了多少个回收点？",
+    "top3": [
+     "SV504-E5",
+     "SV504-E1",
+     "SV504-E2"
+    ],
+    "need": "SV504-E5",
+    "ok": true
+   },
+   {
+    "task": "SV505",
+    "fact": "F1",
+    "probe": "汀鹭物流把多少欧洲订单从空运改走铁路干线？",
+    "top3": [
+     "SV505-E1",
+     "SV505-E4",
+     "SV505-E2"
+    ],
+    "need": "SV505-E1",
+    "ok": true
+   },
+   {
+    "task": "SV505",
+    "fact": "F2",
+    "probe": "汀鹭物流自营海外仓的总面积有多大？",
+    "top3": [
+     "SV505-E2",
+     "SV505-E4",
+     "SV505-E1"
+    ],
+    "need": "SV505-E2",
+    "ok": true
+   },
+   {
+    "task": "SV505",
+    "fact": "F3",
+    "probe": "汀鹭物流的关务团队用什么系统做商品归类？",
+    "top3": [
+     "SV505-E3",
+     "SV505-E4",
+     "SV505-E1"
+    ],
+    "need": "SV505-E3",
+    "ok": true
+   },
+   {
+    "task": "SV505",
+    "fact": "F4",
+    "probe": "汀鹭物流在旺季协调了多少架次临时包机？",
+    "top3": [
+     "SV505-E4",
+     "SV505-D3",
+     "SV505-E2"
+    ],
+    "need": "SV505-E4",
+    "ok": true
+   },
+   {
+    "task": "SV505",
+    "fact": "F5",
+    "probe": "汀鹭物流的退货处理时效做到了几天？",
+    "top3": [
+     "SV505-E4",
+     "SV505-E1",
+     "SV505-E2"
+    ],
+    "need": "SV505-E4",
+    "ok": true
+   },
+   {
+    "task": "SV505",
+    "fact": "F6",
+    "probe": "汀鹭物流的数字化货代平台接入了多少家中小卖家？",
+    "top3": [
+     "SV505-E5",
+     "SV505-E2",
+     "SV505-E4"
+    ],
+    "need": "SV505-E5",
+    "ok": true
+   },
+   {
+    "task": "SV506",
+    "fact": "F1",
+    "probe": "屿岚酿造的低度果酒酒精度是多少度？",
+    "top3": [
+     "SV506-E1",
+     "SV506-E2",
+     "SV506-E5"
+    ],
+    "need": "SV506-E1",
+    "ok": true
+   },
+   {
+    "task": "SV506",
+    "fact": "F2",
+    "probe": "屿岚酿造自建果园的面积有多大？",
+    "top3": [
+     "SV506-E2",
+     "SV506-E1",
+     "SV506-E4"
+    ],
+    "need": "SV506-E2",
+    "ok": true
+   },
+   {
+    "task": "SV506",
+    "fact": "F3",
+    "probe": "屿岚酿造的果酒发酵温度控制在多少摄氏度？",
+    "top3": [
+     "SV506-E3",
+     "SV506-E1",
+     "SV506-E2"
+    ],
+    "need": "SV506-E3",
+    "ok": true
+   },
+   {
+    "task": "SV506",
+    "fact": "F4",
+    "probe": "屿岚酿造的电商直播单场最高卖出多少单？",
+    "top3": [
+     "SV506-E4",
+     "SV506-E1",
+     "SV506-E2"
+    ],
+    "need": "SV506-E4",
+    "ok": true
+   },
+   {
+    "task": "SV506",
+    "fact": "F5",
+    "probe": "屿岚酿造的玻璃瓶轻量化后减重多少？",
+    "top3": [
+     "SV506-E4",
+     "SV506-E2",
+     "SV506-E1"
+    ],
+    "need": "SV506-E4",
+    "ok": true
+   },
+   {
+    "task": "SV506",
+    "fact": "F6",
+    "probe": "屿岚酿造在县域市场发展了多少家经销商？",
+    "top3": [
+     "SV506-E5",
+     "SV506-D2",
+     "SV506-E1"
+    ],
+    "need": "SV506-E5",
+    "ok": true
+   },
+   {
+    "task": "SV507",
+    "fact": "F1",
+    "probe": "珉川仪器的颗粒物监测仪检出限是多少？",
+    "top3": [
+     "SV507-E1",
+     "SV507-E5",
+     "SV507-E2"
+    ],
+    "need": "SV507-E1",
+    "ok": true
+   },
+   {
+    "task": "SV507",
+    "fact": "F2",
+    "probe": "珉川仪器的标定实验室每年能标定多少台设备？",
+    "top3": [
+     "SV507-E2",
+     "SV507-D3",
+     "SV507-E1"
+    ],
+    "need": "SV507-E2",
+    "ok": true
+   },
+   {
+    "task": "SV507",
+    "fact": "F3",
+    "probe": "澜哨电子的前向毫米波雷达探测距离是多少？",
+    "top3": [
+     "SV507-E3",
+     "SV507-D2",
+     "SV507-E5"
+    ],
+    "need": "SV507-E3",
+    "ok": true
+   },
+   {
+    "task": "SV507",
+    "fact": "F4",
+    "probe": "澜哨电子的雷达模组通过了多少项车规验证？",
+    "top3": [
+     "SV507-E4",
+     "SV507-E3",
+     "SV507-E5"
+    ],
+    "need": "SV507-E4",
+    "ok": true
+   },
+   {
+    "task": "SV507",
+    "fact": "F5",
+    "probe": "珉川仪器和澜哨电子的售后响应时间分别是多少？",
+    "top3": [
+     "SV507-E5",
+     "SV507-E1",
+     "SV507-E3"
+    ],
+    "need": "SV507-E5",
+    "ok": true
+   },
+   {
+    "task": "SV507",
+    "fact": "F6",
+    "probe": "澜哨电子的雷达模组良率提升到了多少？",
+    "top3": [
+     "SV507-E5",
+     "SV507-E4",
+     "SV507-E3"
+    ],
+    "need": "SV507-E5",
+    "ok": true
+   },
+   {
+    "task": "SV508",
+    "fact": "F1",
+    "probe": "昆屿重工新一代矿用自卸车的载重是多少？",
+    "top3": [
+     "SV508-E1",
+     "SV508-E5",
+     "SV508-E2"
+    ],
+    "need": "SV508-E1",
+    "ok": true
+   },
+   {
+    "task": "SV508",
+    "fact": "F2",
+    "probe": "昆屿重工的远程运维平台接入了多少台设备？",
+    "top3": [
+     "SV508-E2",
+     "SV508-E5",
+     "SV508-E1"
+    ],
+    "need": "SV508-E2",
+    "ok": true
+   },
+   {
+    "task": "SV508",
+    "fact": "F3",
+    "probe": "岫桓水务的无人值守泵站覆盖了多少座？",
+    "top3": [
+     "SV508-E3",
+     "SV508-D2",
+     "SV508-E5"
+    ],
+    "need": "SV508-E3",
+    "ok": true
+   },
+   {
+    "task": "SV508",
+    "fact": "F4",
+    "probe": "岫桓水务的水质在线监测多久上传一次数据？",
+    "top3": [
+     "SV508-E4",
+     "SV508-E3",
+     "SV508-E5"
+    ],
+    "need": "SV508-E4",
+    "ok": true
+   },
+   {
+    "task": "SV508",
+    "fact": "F5",
+    "probe": "昆屿重工和岫桓水务的备件到场时间分别是多少？",
+    "top3": [
+     "SV508-E5",
+     "SV508-E1",
+     "SV508-E3"
+    ],
+    "need": "SV508-E5",
+    "ok": true
+   },
+   {
+    "task": "SV508",
+    "fact": "F6",
+    "probe": "岫桓水务的故障预警准确率达到了多少？",
+    "top3": [
+     "SV508-E5",
+     "SV508-E3",
+     "SV508-D3"
+    ],
+    "need": "SV508-E5",
+    "ok": true
+   },
+   {
+    "task": "SV509",
+    "fact": "F1",
+    "probe": "织谷纺科三层复合面料的透湿量是多少？",
+    "top3": [
+     "SV509-E1",
+     "SV509-E5",
+     "SV509-D1"
+    ],
+    "need": "SV509-E1",
+    "ok": true
+   },
+   {
+    "task": "SV509",
+    "fact": "F2",
+    "probe": "织谷纺科的面料在往复磨耗试验中能承受多少转？",
+    "top3": [
+     "SV509-E2",
+     "SV509-E5",
+     "SV509-D2"
+    ],
+    "need": "SV509-E2",
+    "ok": true
+   },
+   {
+    "task": "SV509",
+    "fact": "F3",
+    "probe": "织谷纺科的无氟防泼水整理初始拒水等级是多少？",
+    "top3": [
+     "SV509-E3",
+     "SV509-D3",
+     "SV509-E5"
+    ],
+    "need": "SV509-E3",
+    "ok": true
+   },
+   {
+    "task": "SV509",
+    "fact": "F4",
+    "probe": "织谷纺科的数码直喷打样周期缩短到了几天？",
+    "top3": [
+     "SV509-E4",
+     "SV509-E5",
+     "SV509-E1"
+    ],
+    "need": "SV509-E4",
+    "ok": true
+   },
+   {
+    "task": "SV509",
+    "fact": "F5",
+    "probe": "织谷纺科与纱厂联合开发了什么纱线？",
+    "top3": [
+     "SV509-E5",
+     "SV509-E3",
+     "SV509-E2"
+    ],
+    "need": "SV509-E5",
+    "ok": true
+   },
+   {
+    "task": "SV509",
+    "fact": "F6",
+    "probe": "织谷纺科首批采用新纱线的面料订单有多少米？",
+    "top3": [
+     "SV509-E5",
+     "SV509-E2",
+     "SV509-E1"
+    ],
+    "need": "SV509-E5",
+    "ok": true
+   },
+   {
+    "task": "SV510",
+    "fact": "F1",
+    "probe": "荟壤农业的连栋玻璃温室面积有多大？",
+    "top3": [
+     "SV510-E1",
+     "SV510-D2",
+     "SV510-E2"
+    ],
+    "need": "SV510-E1",
+    "ok": true
+   },
+   {
+    "task": "SV510",
+    "fact": "F2",
+    "probe": "荟壤农业的温室夜间温度维持在多少摄氏度？",
+    "top3": [
+     "SV510-E2",
+     "SV510-E1",
+     "SV510-E5"
+    ],
+    "need": "SV510-E2",
+    "ok": true
+   },
+   {
+    "task": "SV510",
+    "fact": "F3",
+    "probe": "荟壤农业的温室装了多少盏补光灯？",
+    "top3": [
+     "SV510-E3",
+     "SV510-E2",
+     "SV510-E5"
+    ],
+    "need": "SV510-E3",
+    "ok": true
+   },
+   {
+    "task": "SV510",
+    "fact": "F4",
+    "probe": "荟壤农业的番茄每平方米产量达到多少公斤？",
+    "top3": [
+     "SV510-E4",
+     "SV510-E1",
+     "SV510-E3"
+    ],
+    "need": "SV510-E4",
+    "ok": true
+   },
+   {
+    "task": "SV510",
+    "fact": "F5",
+    "probe": "荟壤农业的温室主要用什么方式防治病虫害？",
+    "top3": [
+     "SV510-E4",
+     "SV510-D1",
+     "SV510-E1"
+    ],
+    "need": "SV510-E4",
+    "ok": true
+   },
+   {
+    "task": "SV510",
+    "fact": "F6",
+    "probe": "荟壤农业的供暖能耗下降了多少？",
+    "top3": [
+     "SV510-E5",
+     "SV510-D3",
+     "SV510-D1"
+    ],
+    "need": "SV510-E5",
+    "ok": true
+   },
+   {
+    "task": "SV511",
+    "fact": "F1",
+    "probe": "沅栗食品的液氮速冻让菜品中心温度多久降到零下 18 摄氏度？",
+    "top3": [
+     "SV511-E1",
+     "SV511-D1",
+     "SV511-E2"
+    ],
+    "need": "SV511-E1",
+    "ok": true
+   },
+   {
+    "task": "SV511",
+    "fact": "F2",
+    "probe": "沅栗食品预制菜复热后的汁水保留率是多少？",
+    "top3": [
+     "SV511-E2",
+     "SV511-E1",
+     "SV511-E4"
+    ],
+    "need": "SV511-E2",
+    "ok": true
+   },
+   {
+    "task": "SV511",
+    "fact": "F3",
+    "probe": "沅栗食品的低钠配方减盐幅度是多少？",
+    "top3": [
+     "SV511-E3",
+     "SV511-D3",
+     "SV511-E2"
+    ],
+    "need": "SV511-E3",
+    "ok": true
+   },
+   {
+    "task": "SV511",
+    "fact": "F4",
+    "probe": "沅栗食品用什么包装来延长保质期？",
+    "top3": [
+     "SV511-E4",
+     "SV511-D2",
+     "SV511-E2"
+    ],
+    "need": "SV511-E4",
+    "ok": true
+   },
+   {
+    "task": "SV511",
+    "fact": "F5",
+    "probe": "沅栗食品的预制菜保质期做到了多久？",
+    "top3": [
+     "SV511-D2",
+     "SV511-E4",
+     "SV511-E2"
+    ],
+    "need": "SV511-E4",
+    "ok": true
+   },
+   {
+    "task": "SV511",
+    "fact": "F6",
+    "probe": "沅栗食品的中央厨房单日能生产多少份预制菜？",
+    "top3": [
+     "SV511-E5",
+     "SV511-D2",
+     "SV511-E2"
+    ],
+    "need": "SV511-E5",
+    "ok": true
+   },
+   {
+    "task": "SV512",
+    "fact": "F1",
+    "probe": "渠野动力电动叉车的主力车型配多少伏电池包？",
+    "top3": [
+     "SV512-E1",
+     "SV512-E2",
+     "SV512-E3"
+    ],
+    "need": "SV512-E1",
+    "ok": true
+   },
+   {
+    "task": "SV512",
+    "fact": "F2",
+    "probe": "渠野动力的电池包快充多久能充到 80%？",
+    "top3": [
+     "SV512-E3",
+     "SV512-E2",
+     "SV512-D1"
+    ],
+    "need": "SV512-E2",
+    "ok": true
+   },
+   {
+    "task": "SV512",
+    "fact": "F3",
+    "probe": "渠野动力电池包的循环寿命是多少次？",
+    "top3": [
+     "SV512-E3",
+     "SV512-E1",
+     "SV512-E4"
+    ],
+    "need": "SV512-E3",
+    "ok": true
+   },
+   {
+    "task": "SV512",
+    "fact": "F4",
+    "probe": "渠野动力的换电过程需要多长时间？",
+    "top3": [
+     "SV512-E3",
+     "SV512-E4",
+     "SV512-D3"
+    ],
+    "need": "SV512-E4",
+    "ok": true
+   },
+   {
+    "task": "SV512",
+    "fact": "F5",
+    "probe": "渠野动力的热失控预警能提前多久发出警报？",
+    "top3": [
+     "SV512-E4",
+     "SV512-E3",
+     "SV512-E2"
+    ],
+    "need": "SV512-E4",
+    "ok": true
+   },
+   {
+    "task": "SV512",
+    "fact": "F6",
+    "probe": "渠野动力的车队管理平台接入了多少台叉车？",
+    "top3": [
+     "SV512-E5",
+     "SV512-E2",
+     "SV512-E3"
+    ],
+    "need": "SV512-E5",
+    "ok": true
+   }
+  ]
+ },
+ "review": {
+  "pass": true,
+  "model_self_report": "You are powered by the model named opencode-go-chat/deepseek-v4.1-flash.",
+  "tasks_reviewed": 12,
+  "tasks_passed": 12
+ },
+ "freeze_note": "Windows 上 os.rename(draft->frozen) 报 PermissionError（目录被某个句柄占着），改用 copytree 复制到 frozen 并按 manifest 逐字节校验 tasks.json 的 SHA；校验一致后才删除 draft。内容与脚本冻结等价。",
+ "health_check": true
+}

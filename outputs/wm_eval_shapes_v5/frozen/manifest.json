@@ -1,0 +1,1239 @@
+{
+ "generated_at": "2026-12-07T21:38:12+08:00",
+ "tasks_json_sha256": "f8f84ff4e6eb08ded0904e7eae223042823d337bdf68a7aa937b5c21a436a567",
+ "files": {
+  "dossier/SV501/SV501-D1.md": "17f3dcf1a5f369eeab21e474ae339695bfc12bb7d082c56d2a5782b5e029692e",
+  "dossier/SV501/SV501-D2.md": "4a775852d1483eccb1ef1818f0cc730c9ade3e1947b38f1fe234c7d5cf545e45",
+  "dossier/SV501/SV501-D3.md": "55467b1e3dcfb4e31f6ad0d7ce3b0f4928d952a5f639ea30f8e08f38a7d87e92",
+  "dossier/SV501/SV501-E1.md": "85d7c2626458640dca991f34ef9f233f003dbe0be3dd1bdefa41e530eae932bf",
+  "dossier/SV501/SV501-E2.md": "c8c397f85ed45107efc0f762330bed37e3cd01dc5f53a4b34d66a500778fbdf4",
+  "dossier/SV501/SV501-E3.md": "ffeced3f4c483fc70928791e8965f9155589ae083c95f0cbc45e9c746d066698",
+  "dossier/SV501/SV501-E4.md": "b0b914ad4e55c01fd8c4c76f9d1b7a19ca41dd74a556e8ca018a2de10640e623",
+  "dossier/SV501/SV501-E5.md": "744b0df182b85a71e4912f285a3bb904a58b1f39a6da7aa51a65c95069401589",
+  "dossier/SV502/SV502-D1.md": "915a76163c09274ef1f3af587ae112133f93e87626d76a623bee898344cff869",
+  "dossier/SV502/SV502-D2.md": "400175bfffa319c9f3f6e8140c6865fc53f0a8c96a765663eceb67e7f6fd8df3",
+  "dossier/SV502/SV502-D3.md": "f02a215bca2c92d270d21a207e9e1fb47fb1782f913a0672591b8d5a8e079cfa",
+  "dossier/SV502/SV502-E1.md": "1b81643a4b4ca7ed09668f0cef46111eeccccb515262ffdde949fa3fd4400d19",
+  "dossier/SV502/SV502-E2.md": "2c213d745ab077be2f5bece5f25f2a9056ffda08e672686b7bd0f4ec68ba30e7",
+  "dossier/SV502/SV502-E3.md": "705e3d79f18a8edfdba42d974e2cd06258f2570fc900a3fd649e157fce09bac0",
+  "dossier/SV502/SV502-E4.md": "4798fdafebae25ae0bc89d1d547e04b7c51600caa0f7bad2e89fe8a4aeebdca8",
+  "dossier/SV502/SV502-E5.md": "cc2830a22676381536146c6b84199f755b2ad2a32e1c9f75e01a0bc228c217e4",
+  "dossier/SV503/SV503-D1.md": "40449e477f3c0eccc1a9c7c7ec9546edca6853a1f42c626309c8d14252ddcfdc",
+  "dossier/SV503/SV503-D2.md": "e5712d95ba401a60516cff2694fcb694418be0efeb5ae6f8fbb0af3d89aeb02c",
+  "dossier/SV503/SV503-D3.md": "a7a7486eb09183d1ca0b4b175da5b6800dea73639d0b41b68af30275f751d18a",
+  "dossier/SV503/SV503-E1.md": "4be4f2af6485f79090328afe13d2f99ce568b9e4e4e2c6f5ba4608efa949d1c9",
+  "dossier/SV503/SV503-E2.md": "5f497d631ebeff597e0c75997bbfb5080a56ed092214940f49619119eefb86f8",
+  "dossier/SV503/SV503-E3.md": "e3b81033a1d880113edb23faa0ebf7ef49e865158a12e6cecb3eab6cbdda8287",
+  "dossier/SV503/SV503-E4.md": "94e91a0c70d161f08d8ffc595b452860e5bf3ff8009408c32f18202bff91ac6f",
+  "dossier/SV503/SV503-E5.md": "ec6d07350fa9c97457413f94a9bf9233bacbef25e71d61ec15e25d53d0546de5",
+  "dossier/SV504/SV504-D1.md": "5b878f3e26a057c5be10225fce0c9e63e456b484199116aeff8007edfedc017b",
+  "dossier/SV504/SV504-D2.md": "88122c5df58d322a948fb591ad06ee624e5972a6d5c92d80045513d73cc6d608",
+  "dossier/SV504/SV504-D3.md": "459ca24adf1415fb80741ef40e8813099502eadea435184eab0abc57d6ebd841",
+  "dossier/SV504/SV504-E1.md": "31b1161a93c1edd0146b5c3c3d9a1a8760fb078f3de249af7f53bf667cf6a87d",
+  "dossier/SV504/SV504-E2.md": "50e4a95a06b6aec86e0e7adfe5c50db1a707d50c0595531e56c7a1450dcbab63",
+  "dossier/SV504/SV504-E3.md": "e81793dd7137519a74a8c6ca1966d6b98d9785e3e2394ffbacb5529fbbd12d06",
+  "dossier/SV504/SV504-E4.md": "a35ba5142c8be630e2285a4e5468cda45da463caf8a1b6613466791f5cc11483",
+  "dossier/SV504/SV504-E5.md": "ac795cec9b0446e697fddd839e0f8fcf3939b484a4fbfdcf48891237561cd738",
+  "dossier/SV505/SV505-D1.md": "9e0eb81be5468f381f44a11ecd3e67e31f7cb6a8560e70710dc23625e29bbf8b",
+  "dossier/SV505/SV505-D2.md": "77976fad6bddc8b72a3cbc52197fce2099694eeebf69589f707b809d83dc66db",
+  "dossier/SV505/SV505-D3.md": "3a280df0b48803fdee26ebaf080db2a1a0635f57f248031980ddbff340156064",
+  "dossier/SV505/SV505-E1.md": "72fba92a37bd0cadd9e15f4e8b5c5c0862e1bf42212a3a667194dd0112e47fb0",
+  "dossier/SV505/SV505-E2.md": "e0d9b7fbd0a32d039141f50b14a410f43837e6529d4c71a71045d84972f27d4f",
+  "dossier/SV505/SV505-E3.md": "4c8f14cc4da12b9f4f8b00c1b990f86b5f5bd484eb1a22bcfed0da16ed0f5cb4",
+  "dossier/SV505/SV505-E4.md": "9da3ba07bf423c70dbd406ed98edb603e375708956457084401adb5b999f7f40",
+  "dossier/SV505/SV505-E5.md": "486c86ce07c45d6ea9dfc40e7ad3926387aa45f5033d03e2ae42398770dc7fe8",
+  "dossier/SV506/SV506-D1.md": "94d9157df0975e24d530715d559d922dea4773718ab6a5d412e6618e88abeef0",
+  "dossier/SV506/SV506-D2.md": "f715c94df2b344c703b591d2418b7e9426192ae1e3cef7f31de5abdc48c6e605",
+  "dossier/SV506/SV506-D3.md": "69ba8b31d5a03d59b4119b81d94508dc8c685277b6d1026c4a8f8fc5e614ddec",
+  "dossier/SV506/SV506-E1.md": "df66bde0672f8b47f57ae53f2cd3505d4677dd63aaec8a352b22a97507c8b41e",
+  "dossier/SV506/SV506-E2.md": "4f01cda298cd279b4f6f845bd5ead4ee3e0e84555a93625f216740a10ee573ef",
+  "dossier/SV506/SV506-E3.md": "1709c2594f2dc8b48bacc98142e6539433476f3ca2810db7dde4689fd85af22d",
+  "dossier/SV506/SV506-E4.md": "10a88c90746b332174609178e925cf22810524b5859146fbc61ea33d46736e6c",
+  "dossier/SV506/SV506-E5.md": "3a1f8feaf96f2c9976bd680aba660be83a988fb86325450552b3258cadd3c9c5",
+  "dossier/SV507/SV507-D1.md": "77d8488aeb770663c84b0e9c6c963bff134d53dbd6d72c7f9525daa4d26fa6a7",
+  "dossier/SV507/SV507-D2.md": "4b2ecbc0ddac3a97040e739ac39d23d7262f1689d3a4b382953c07a79710b4cc",
+  "dossier/SV507/SV507-D3.md": "751facbe5030b62f8401bc76a9ef59814880047f229dcb00e0e545b80fde6246",
+  "dossier/SV507/SV507-E1.md": "951db6fc69952ffefb7035b19b4adaf4471a10d0ec804bbc9eaad11458f5707e",
+  "dossier/SV507/SV507-E2.md": "7553914d7771437dcb6697309fd51e2c3c0c5b8a272129f7728e53d232f89ef4",
+  "dossier/SV507/SV507-E3.md": "f77630b4646dc2b634371b37f8e9682fa84e646b29d4d8e9d744dac4b91a2c80",
+  "dossier/SV507/SV507-E4.md": "be0474be7f74aeee1ba85f0d405c2791563b8bb0b026c0a8781625877ed9837f",
+  "dossier/SV507/SV507-E5.md": "6da12a9fdd538fa90792ff60b0af6c7c848d6889b20cad80399ab228a878d08c",
+  "dossier/SV508/SV508-D1.md": "51ba955808682c7740a24be21a98ffa0ec18221a7c5139d163a3a5fc08f84955",
+  "dossier/SV508/SV508-D2.md": "585f000a423373207775ddb034b8212d060f3c1bb612799d82c6c5ba814febe0",
+  "dossier/SV508/SV508-D3.md": "b6f98fe57ad6d821c64b204e605eba39960161841f36f8b11f6ee69dd2a018a8",
+  "dossier/SV508/SV508-E1.md": "907df6d70789f2aee501cf29a8f3d2a658d1621dd5882eddb1c8fa5acb8805ac",
+  "dossier/SV508/SV508-E2.md": "1240b411bfc4c3ea52adfa56824977db626804ddf1b680d51f9b2963746bab98",
+  "dossier/SV508/SV508-E3.md": "15198cb2abd3d08d67ad2d1ad4e9248a2a85060687f324783de462a8c8dde2fa",
+  "dossier/SV508/SV508-E4.md": "c6d0a16367af94f86e49c7f75886879435dad8a2884dfc71d4bb1592228ee5e9",
+  "dossier/SV508/SV508-E5.md": "5308f45f0a1884720dfc48c14d0db38cb7f2534a3aa96f7dcd2ba56beffe5629",
+  "dossier/SV509/SV509-D1.md": "e20070ccf4aa7098a168b2f6ed422b463ada452a0d6bea238a516ca0f304468d",
+  "dossier/SV509/SV509-D2.md": "3108c5e8501f4fba23d05b6ee6e48c45380e68735f18d283c98275b9e45e2ef2",
+  "dossier/SV509/SV509-D3.md": "06c6c54971f4a4303917a6c866e4e10a795434a03a98429d193389b97273840e",
+  "dossier/SV509/SV509-E1.md": "1540588b93426be61c478451abf5d776ee3342ee00e49e8167a5388f0afe9b2a",
+  "dossier/SV509/SV509-E2.md": "a01624b5b80d6fd21a14cb28e45f614dd37769506db73bb275f20fcc9de20032",
+  "dossier/SV509/SV509-E3.md": "c560ae89d4209accb7d2dba3fcc85341b8e5d596a109081384a8d257dbaa26c1",
+  "dossier/SV509/SV509-E4.md": "82ed13b1d54d92fa104d1fcfdcfef8e7cc279595aee9a97a8ce3e5c5563d98c7",
+  "dossier/SV509/SV509-E5.md": "8e983278e4f3cf17b85c7d7c1c6a7e385a46be7e59bd698554edb2cb31abc78c",
+  "dossier/SV510/SV510-D1.md": "59e7cd4712728f1ac2f1ccdd88695337080c8864c2d210958574f0ab2b4bedf7",
+  "dossier/SV510/SV510-D2.md": "3d9cecb04efe8dfe8fd85fe26d429808b1f46be0fd44c7d4887be7d45a5873c9",
+  "dossier/SV510/SV510-D3.md": "106d715bb14f788de925fc9e2a5877d9090bb037d3f3367070baaee4b29ed63e",
+  "dossier/SV510/SV510-E1.md": "dac6bbdfe2d2c17ca100f51a81a1a486b5bf66ecd119d61bc0c8149e02f6f37a",
+  "dossier/SV510/SV510-E2.md": "fbc7ddfaea687b39e57864719659398f66508888c2d054dcd4a139c2339a8a41",
+  "dossier/SV510/SV510-E3.md": "2d524382cf75e5a8fcc3aa9144b79d9f329c38df45cd422232b85bcfdbd4d3f5",
+  "dossier/SV510/SV510-E4.md": "21b3c27c3a3fc8f953b9955eb45adf36c247eb76d609802a89ad0678281ee065",
+  "dossier/SV510/SV510-E5.md": "85d1c1dbf8d82cbdf1d9e7e5bef42b8f6b1d524efc65c1f14263bda0dc47c247",
+  "dossier/SV511/SV511-D1.md": "634174a5b03ba4ddce1aa39b5e96ce65f6b221191b9ddabf7f2f5d34c45195dd",
+  "dossier/SV511/SV511-D2.md": "be2b9cb5c7cccb899f1d15cce603d6c94b2b0221b25eba955eec3260868cd5be",
+  "dossier/SV511/SV511-D3.md": "5983890d41b47358232aff4daef34abf0eaa64e648b1a4c5d6a6ba8ab5f5b576",
+  "dossier/SV511/SV511-E1.md": "bf2029dc3ad6b9f3eb325b541ecc9eb8aaaaadf4c4ec8b1fb2de733aeafb47c9",
+  "dossier/SV511/SV511-E2.md": "3fdeff419f48c45fb78d2c4eb9082e634d2f5ca534de74699af5dbb9aa4f67ee",
+  "dossier/SV511/SV511-E3.md": "9cff84d5912093d1015f16b56cf47e8aa66faac5cb6842bc6fdee7c16cdb2d25",
+  "dossier/SV511/SV511-E4.md": "306f198df2ba3003d34ac4145db2ff58292b53fb2a6748b2b35af73158cd8d1c",
+  "dossier/SV511/SV511-E5.md": "c0865ebc6ec331250eeb7f0546cd413755c48a96f0df53a896fe2fec21205108",
+  "dossier/SV512/SV512-D1.md": "e68fc01ce504f1f0debdcf151503fd50fbede1b9909ac0e64fea3536f139083e",
+  "dossier/SV512/SV512-D2.md": "fcc721de6137d38649b6248c434022f8e6bbee92bb5c4d6c9e53a61e5abd0482",
+  "dossier/SV512/SV512-D3.md": "e2c9b2f2ab162a5e193866969f64671d12e4499ab36b29ded3630ecdf9a85e29",
+  "dossier/SV512/SV512-E1.md": "52db7c9235fae795cf81d80631796823003fb6ccdd827abf9e79be0e92c5ca17",
+  "dossier/SV512/SV512-E2.md": "0f394a9aa3dcd26f2475f0680ba8af04e7a2b9b8ba39bae9de8c1e029381f0ed",
+  "dossier/SV512/SV512-E3.md": "4dbc9508d1000b6286e77865944bb42daeddd920a67e3c1c0d4ef910fdbc0c26",
+  "dossier/SV512/SV512-E4.md": "f349ec9ca417e9e920bd1e53cb5fd77558019f079fd28ea6936404bd712b1447",
+  "dossier/SV512/SV512-E5.md": "5f703c698769ababb681f7dcf2c1fc0b72fa3f58347a8af8f454b762d5cdd304",
+  "entities.json": "1dc4b72cd83d092eb2305d1aeb08f53cca03160814d70e2af9bf943703c8c538",
+  "tasks.json": "f8f84ff4e6eb08ded0904e7eae223042823d337bdf68a7aa937b5c21a436a567"
+ },
+ "files_read": [
+  "outputs/wm_eval_shapes_v5/spec/exam_spec.md",
+  "outputs/wm_eval_shapes_v5/spec/schema.json"
+ ],
+ "model_self_report": "You are powered by the model named opencode-go-chat/deepseek-v4.1-flash.",
+ "generated_by": {
+  "agent_type": "会话内子代理 general-purpose（主代理不读题面）",
+  "model_self_report_note": "模型标识由造卷代理在最终回复第一行与 manifest 逐字自报；用户 2026-12-06 裁定为 deepseek-v4.1-flash"
+ },
+ "checks": {
+  "format": {
+   "pass": true,
+   "shape_counts": {
+    "no_year": 2,
+    "no_financial_metric": 2,
+    "open_ended": 2,
+    "multi_entity": 2,
+    "vague_question": 2,
+    "normal_control": 2
+   },
+   "detail": [
+    {
+     "task": "SV501",
+     "shape": "no_year",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV502",
+     "shape": "no_year",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV503",
+     "shape": "no_financial_metric",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV504",
+     "shape": "no_financial_metric",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV505",
+     "shape": "open_ended",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV506",
+     "shape": "open_ended",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV507",
+     "shape": "multi_entity",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV508",
+     "shape": "multi_entity",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV509",
+     "shape": "vague_question",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV510",
+     "shape": "vague_question",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV511",
+     "shape": "normal_control",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    },
+    {
+     "task": "SV512",
+     "shape": "normal_control",
+     "facts": 6,
+     "evidence": 5,
+     "distractors": 3,
+     "issues": []
+    }
+   ],
+   "problems": []
+  },
+  "entities_zero_overlap": {
+   "pass": true,
+   "draft_entities": 38,
+   "draft_dir": "outputs\\wm_eval_shapes_v5\\draft",
+   "existing_counts": {
+    "outputs/wm_eval/frozen": 45,
+    "outputs/wm_eval_long/frozen": 6,
+    "outputs/wm_eval_long/frozen_holdout": 6,
+    "outputs/wm_eval_shapes/frozen": 15,
+    "outputs/wm_eval_shapes_v2/frozen": 26,
+    "outputs/wm_eval_domains/frozen": 40,
+    "outputs/wm_eval_domains/holdout": 8,
+    "outputs/wm_eval_shapes_v3/frozen": 52,
+    "outputs/wm_eval_shapes_v4/frozen": 62
+   },
+   "per_volume": {
+    "outputs/wm_eval/frozen": {
+     "entities_json": 0,
+     "task_files": 1,
+     "from_tasks": 45,
+     "only_in_tasks": 45
+    },
+    "outputs/wm_eval_long/frozen": {
+     "entities_json": 0,
+     "task_files": 1,
+     "from_tasks": 6,
+     "only_in_tasks": 6
+    },
+    "outputs/wm_eval_long/frozen_holdout": {
+     "entities_json": 0,
+     "task_files": 1,
+     "from_tasks": 6,
+     "only_in_tasks": 6
+    },
+    "outputs/wm_eval_shapes/frozen": {
+     "entities_json": 0,
+     "task_files": 1,
+     "from_tasks": 15,
+     "only_in_tasks": 15
+    },
+    "outputs/wm_eval_shapes_v2/frozen": {
+     "entities_json": 26,
+     "task_files": 1,
+     "from_tasks": 24,
+     "only_in_tasks": 0
+    },
+    "outputs/wm_eval_domains/frozen": {
+     "entities_json": 40,
+     "task_files": 1,
+     "from_tasks": 32,
+     "only_in_tasks": 0
+    },
+    "outputs/wm_eval_domains/holdout": {
+     "entities_json": 0,
+     "task_files": 1,
+     "from_tasks": 8,
+     "only_in_tasks": 8
+    },
+    "outputs/wm_eval_shapes_v3/frozen": {
+     "entities_json": 50,
+     "task_files": 1,
+     "from_tasks": 48,
+     "only_in_tasks": 2
+    },
+    "outputs/wm_eval_shapes_v4/frozen": {
+     "entities_json": 60,
+     "task_files": 1,
+     "from_tasks": 48,
+     "only_in_tasks": 2
+    }
+   },
+   "targets_distractors_overlap": 0,
+   "problems": []
+  },
+  "probe_precheck": {
+   "pass": true,
+   "probes": 72,
+   "problems": [],
+   "detail": [
+    {
+     "task": "SV501",
+     "fact": "F1",
+     "probe": "岚犀冷链在东部港口城的自动化立体冷库有多大？",
+     "top3": [
+      "SV501-E1",
+      "SV501-E2",
+      "SV501-E3"
+     ],
+     "need": "SV501-E1",
+     "ok": true
+    },
+    {
+     "task": "SV501",
+     "fact": "F2",
+     "probe": "岚犀冷链的隧道式速冻机把单批次冻结时间从多少缩短到多少？",
+     "top3": [
+      "SV501-E2",
+      "SV501-E1",
+      "SV501-E5"
+     ],
+     "need": "SV501-E2",
+     "ok": true
+    },
+    {
+     "task": "SV501",
+     "fact": "F3",
+     "probe": "岚犀冷链库区屋顶光伏的装机容量是多少？",
+     "top3": [
+      "SV501-E3",
+      "SV501-E1",
+      "SV501-E2"
+     ],
+     "need": "SV501-E3",
+     "ok": true
+    },
+    {
+     "task": "SV501",
+     "fact": "F4",
+     "probe": "岚犀冷链投入了多少台双温区挂车跑干线？",
+     "top3": [
+      "SV501-E4",
+      "SV501-E1",
+      "SV501-E2"
+     ],
+     "need": "SV501-E4",
+     "ok": true
+    },
+    {
+     "task": "SV501",
+     "fact": "F5",
+     "probe": "岚犀冷链改造后的干线货损率降到了多少？",
+     "top3": [
+      "SV501-E4",
+      "SV501-E2",
+      "SV501-D3"
+     ],
+     "need": "SV501-E4",
+     "ok": true
+    },
+    {
+     "task": "SV501",
+     "fact": "F6",
+     "probe": "岚犀冷链的数字月台调度系统把货车等待时间从多少降到多少？",
+     "top3": [
+      "SV501-E5",
+      "SV501-E1",
+      "SV501-E4"
+     ],
+     "need": "SV501-E5",
+     "ok": true
+    },
+    {
+     "task": "SV502",
+     "fact": "F1",
+     "probe": "沐坂精机的五轴联动磨床定位精度能达到多少？",
+     "top3": [
+      "SV502-E1",
+      "SV502-E2",
+      "SV502-D1"
+     ],
+     "need": "SV502-E1",
+     "ok": true
+    },
+    {
+     "task": "SV502",
+     "fact": "F2",
+     "probe": "沐坂精机新机型的高速主轴最高转速是多少？",
+     "top3": [
+      "SV502-E2",
+      "SV502-E3",
+      "SV502-D2"
+     ],
+     "need": "SV502-E2",
+     "ok": true
+    },
+    {
+     "task": "SV502",
+     "fact": "F3",
+     "probe": "沐坂精机的在线测量系统测量节拍是多少秒？",
+     "top3": [
+      "SV502-E3",
+      "SV502-E2",
+      "SV502-E4"
+     ],
+     "need": "SV502-E3",
+     "ok": true
+    },
+    {
+     "task": "SV502",
+     "fact": "F4",
+     "probe": "沐坂精机上线在线测量后废品率降到多少？",
+     "top3": [
+      "SV502-E3",
+      "SV502-E2",
+      "SV502-E5"
+     ],
+     "need": "SV502-E3",
+     "ok": true
+    },
+    {
+     "task": "SV502",
+     "fact": "F5",
+     "probe": "沐坂精机标准机型的交付周期缩短到了多少周？",
+     "top3": [
+      "SV502-E4",
+      "SV502-D3",
+      "SV502-E2"
+     ],
+     "need": "SV502-E4",
+     "ok": true
+    },
+    {
+     "task": "SV502",
+     "fact": "F6",
+     "probe": "沐坂精机的数字孪生调试平台把现场试切次数降到多少次？",
+     "top3": [
+      "SV502-E5",
+      "SV502-E3",
+      "SV502-E2"
+     ],
+     "need": "SV502-E5",
+     "ok": true
+    },
+    {
+     "task": "SV503",
+     "fact": "F1",
+     "probe": "榕纹生物的低温蛋白酶在多少摄氏度附近仍有较高活性？",
+     "top3": [
+      "SV503-E1",
+      "SV503-E5",
+      "SV503-E4"
+     ],
+     "need": "SV503-E1",
+     "ok": true
+    },
+    {
+     "task": "SV503",
+     "fact": "F2",
+     "probe": "榕纹生物沿海基地的发酵罐单罐容积有多大？",
+     "top3": [
+      "SV503-E2",
+      "SV503-E1",
+      "SV503-D1"
+     ],
+     "need": "SV503-E2",
+     "ok": true
+    },
+    {
+     "task": "SV503",
+     "fact": "F3",
+     "probe": "榕纹生物改用陶瓷膜过滤后收率提升了多少？",
+     "top3": [
+      "SV503-E3",
+      "SV503-E1",
+      "SV503-E2"
+     ],
+     "need": "SV503-E3",
+     "ok": true
+    },
+    {
+     "task": "SV503",
+     "fact": "F4",
+     "probe": "榕纹生物的液体低温蛋白酶存放 90 天后酶活还剩多少？",
+     "top3": [
+      "SV503-E1",
+      "SV503-E5",
+      "SV503-E4"
+     ],
+     "need": "SV503-E4",
+     "ok": true
+    },
+    {
+     "task": "SV503",
+     "fact": "F5",
+     "probe": "榕纹生物新工艺让发酵废水的 COD 下降了多少？",
+     "top3": [
+      "SV503-E4",
+      "SV503-D1",
+      "SV503-D3"
+     ],
+     "need": "SV503-E4",
+     "ok": true
+    },
+    {
+     "task": "SV503",
+     "fact": "F6",
+     "probe": "榕纹生物的低温蛋白酶联合验证覆盖了多少家养殖场？",
+     "top3": [
+      "SV503-E5",
+      "SV503-E1",
+      "SV503-E4"
+     ],
+     "need": "SV503-E5",
+     "ok": true
+    },
+    {
+     "task": "SV504",
+     "fact": "F1",
+     "probe": "珀屿新材的再生料掺比做到了多少？",
+     "top3": [
+      "SV504-E1",
+      "SV504-E3",
+      "SV504-D1"
+     ],
+     "need": "SV504-E1",
+     "ok": true
+    },
+    {
+     "task": "SV504",
+     "fact": "F2",
+     "probe": "珀屿新材熔体过滤器的过滤精度是多少微米？",
+     "top3": [
+      "SV504-E2",
+      "SV504-E1",
+      "SV504-E3"
+     ],
+     "need": "SV504-E2",
+     "ok": true
+    },
+    {
+     "task": "SV504",
+     "fact": "F3",
+     "probe": "珀屿新材再生纤维的断裂强度达到多少？",
+     "top3": [
+      "SV504-E3",
+      "SV504-E1",
+      "SV504-E5"
+     ],
+     "need": "SV504-E3",
+     "ok": true
+    },
+    {
+     "task": "SV504",
+     "fact": "F4",
+     "probe": "珀屿新材用原液着色让染色环节节水多少？",
+     "top3": [
+      "SV504-E4",
+      "SV504-D3",
+      "SV504-E1"
+     ],
+     "need": "SV504-E4",
+     "ok": true
+    },
+    {
+     "task": "SV504",
+     "fact": "F5",
+     "probe": "珀屿新材送样的面料经过多少次水洗测试？",
+     "top3": [
+      "SV504-E4",
+      "SV504-E1",
+      "SV504-E2"
+     ],
+     "need": "SV504-E4",
+     "ok": true
+    },
+    {
+     "task": "SV504",
+     "fact": "F6",
+     "probe": "珀屿新材与回收企业共建了多少个回收点？",
+     "top3": [
+      "SV504-E5",
+      "SV504-E1",
+      "SV504-E2"
+     ],
+     "need": "SV504-E5",
+     "ok": true
+    },
+    {
+     "task": "SV505",
+     "fact": "F1",
+     "probe": "汀鹭物流把多少欧洲订单从空运改走铁路干线？",
+     "top3": [
+      "SV505-E1",
+      "SV505-E4",
+      "SV505-E2"
+     ],
+     "need": "SV505-E1",
+     "ok": true
+    },
+    {
+     "task": "SV505",
+     "fact": "F2",
+     "probe": "汀鹭物流自营海外仓的总面积有多大？",
+     "top3": [
+      "SV505-E2",
+      "SV505-E4",
+      "SV505-E1"
+     ],
+     "need": "SV505-E2",
+     "ok": true
+    },
+    {
+     "task": "SV505",
+     "fact": "F3",
+     "probe": "汀鹭物流的关务团队用什么系统做商品归类？",
+     "top3": [
+      "SV505-E3",
+      "SV505-E4",
+      "SV505-E1"
+     ],
+     "need": "SV505-E3",
+     "ok": true
+    },
+    {
+     "task": "SV505",
+     "fact": "F4",
+     "probe": "汀鹭物流在旺季协调了多少架次临时包机？",
+     "top3": [
+      "SV505-E4",
+      "SV505-D3",
+      "SV505-E2"
+     ],
+     "need": "SV505-E4",
+     "ok": true
+    },
+    {
+     "task": "SV505",
+     "fact": "F5",
+     "probe": "汀鹭物流的退货处理时效做到了几天？",
+     "top3": [
+      "SV505-E4",
+      "SV505-E1",
+      "SV505-E2"
+     ],
+     "need": "SV505-E4",
+     "ok": true
+    },
+    {
+     "task": "SV505",
+     "fact": "F6",
+     "probe": "汀鹭物流的数字化货代平台接入了多少家中小卖家？",
+     "top3": [
+      "SV505-E5",
+      "SV505-E2",
+      "SV505-E4"
+     ],
+     "need": "SV505-E5",
+     "ok": true
+    },
+    {
+     "task": "SV506",
+     "fact": "F1",
+     "probe": "屿岚酿造的低度果酒酒精度是多少度？",
+     "top3": [
+      "SV506-E1",
+      "SV506-E2",
+      "SV506-E5"
+     ],
+     "need": "SV506-E1",
+     "ok": true
+    },
+    {
+     "task": "SV506",
+     "fact": "F2",
+     "probe": "屿岚酿造自建果园的面积有多大？",
+     "top3": [
+      "SV506-E2",
+      "SV506-E1",
+      "SV506-E4"
+     ],
+     "need": "SV506-E2",
+     "ok": true
+    },
+    {
+     "task": "SV506",
+     "fact": "F3",
+     "probe": "屿岚酿造的果酒发酵温度控制在多少摄氏度？",
+     "top3": [
+      "SV506-E3",
+      "SV506-E1",
+      "SV506-E2"
+     ],
+     "need": "SV506-E3",
+     "ok": true
+    },
+    {
+     "task": "SV506",
+     "fact": "F4",
+     "probe": "屿岚酿造的电商直播单场最高卖出多少单？",
+     "top3": [
+      "SV506-E4",
+      "SV506-E1",
+      "SV506-E2"
+     ],
+     "need": "SV506-E4",
+     "ok": true
+    },
+    {
+     "task": "SV506",
+     "fact": "F5",
+     "probe": "屿岚酿造的玻璃瓶轻量化后减重多少？",
+     "top3": [
+      "SV506-E4",
+      "SV506-E2",
+      "SV506-E1"
+     ],
+     "need": "SV506-E4",
+     "ok": true
+    },
+    {
+     "task": "SV506",
+     "fact": "F6",
+     "probe": "屿岚酿造在县域市场发展了多少家经销商？",
+     "top3": [
+      "SV506-E5",
+      "SV506-D2",
+      "SV506-E1"
+     ],
+     "need": "SV506-E5",
+     "ok": true
+    },
+    {
+     "task": "SV507",
+     "fact": "F1",
+     "probe": "珉川仪器的颗粒物监测仪检出限是多少？",
+     "top3": [
+      "SV507-E1",
+      "SV507-E5",
+      "SV507-E2"
+     ],
+     "need": "SV507-E1",
+     "ok": true
+    },
+    {
+     "task": "SV507",
+     "fact": "F2",
+     "probe": "珉川仪器的标定实验室每年能标定多少台设备？",
+     "top3": [
+      "SV507-E2",
+      "SV507-D3",
+      "SV507-E1"
+     ],
+     "need": "SV507-E2",
+     "ok": true
+    },
+    {
+     "task": "SV507",
+     "fact": "F3",
+     "probe": "澜哨电子的前向毫米波雷达探测距离是多少？",
+     "top3": [
+      "SV507-E3",
+      "SV507-D2",
+      "SV507-E5"
+     ],
+     "need": "SV507-E3",
+     "ok": true
+    },
+    {
+     "task": "SV507",
+     "fact": "F4",
+     "probe": "澜哨电子的雷达模组通过了多少项车规验证？",
+     "top3": [
+      "SV507-E4",
+      "SV507-E3",
+      "SV507-E5"
+     ],
+     "need": "SV507-E4",
+     "ok": true
+    },
+    {
+     "task": "SV507",
+     "fact": "F5",
+     "probe": "珉川仪器和澜哨电子的售后响应时间分别是多少？",
+     "top3": [
+      "SV507-E5",
+      "SV507-E1",
+      "SV507-E3"
+     ],
+     "need": "SV507-E5",
+     "ok": true
+    },
+    {
+     "task": "SV507",
+     "fact": "F6",
+     "probe": "澜哨电子的雷达模组良率提升到了多少？",
+     "top3": [
+      "SV507-E5",
+      "SV507-E4",
+      "SV507-E3"
+     ],
+     "need": "SV507-E5",
+     "ok": true
+    },
+    {
+     "task": "SV508",
+     "fact": "F1",
+     "probe": "昆屿重工新一代矿用自卸车的载重是多少？",
+     "top3": [
+      "SV508-E1",
+      "SV508-E5",
+      "SV508-E2"
+     ],
+     "need": "SV508-E1",
+     "ok": true
+    },
+    {
+     "task": "SV508",
+     "fact": "F2",
+     "probe": "昆屿重工的远程运维平台接入了多少台设备？",
+     "top3": [
+      "SV508-E2",
+      "SV508-E5",
+      "SV508-E1"
+     ],
+     "need": "SV508-E2",
+     "ok": true
+    },
+    {
+     "task": "SV508",
+     "fact": "F3",
+     "probe": "岫桓水务的无人值守泵站覆盖了多少座？",
+     "top3": [
+      "SV508-E3",
+      "SV508-D2",
+      "SV508-E5"
+     ],
+     "need": "SV508-E3",
+     "ok": true
+    },
+    {
+     "task": "SV508",
+     "fact": "F4",
+     "probe": "岫桓水务的水质在线监测多久上传一次数据？",
+     "top3": [
+      "SV508-E4",
+      "SV508-E3",
+      "SV508-E5"
+     ],
+     "need": "SV508-E4",
+     "ok": true
+    },
+    {
+     "task": "SV508",
+     "fact": "F5",
+     "probe": "昆屿重工和岫桓水务的备件到场时间分别是多少？",
+     "top3": [
+      "SV508-E5",
+      "SV508-E1",
+      "SV508-E3"
+     ],
+     "need": "SV508-E5",
+     "ok": true
+    },
+    {
+     "task": "SV508",
+     "fact": "F6",
+     "probe": "岫桓水务的故障预警准确率达到了多少？",
+     "top3": [
+      "SV508-E5",
+      "SV508-E3",
+      "SV508-D3"
+     ],
+     "need": "SV508-E5",
+     "ok": true
+    },
+    {
+     "task": "SV509",
+     "fact": "F1",
+     "probe": "织谷纺科三层复合面料的透湿量是多少？",
+     "top3": [
+      "SV509-E1",
+      "SV509-E5",
+      "SV509-D1"
+     ],
+     "need": "SV509-E1",
+     "ok": true
+    },
+    {
+     "task": "SV509",
+     "fact": "F2",
+     "probe": "织谷纺科的面料在往复磨耗试验中能承受多少转？",
+     "top3": [
+      "SV509-E2",
+      "SV509-E5",
+      "SV509-D2"
+     ],
+     "need": "SV509-E2",
+     "ok": true
+    },
+    {
+     "task": "SV509",
+     "fact": "F3",
+     "probe": "织谷纺科的无氟防泼水整理初始拒水等级是多少？",
+     "top3": [
+      "SV509-E3",
+      "SV509-D3",
+      "SV509-E5"
+     ],
+     "need": "SV509-E3",
+     "ok": true
+    },
+    {
+     "task": "SV509",
+     "fact": "F4",
+     "probe": "织谷纺科的数码直喷打样周期缩短到了几天？",
+     "top3": [
+      "SV509-E4",
+      "SV509-E5",
+      "SV509-E1"
+     ],
+     "need": "SV509-E4",
+     "ok": true
+    },
+    {
+     "task": "SV509",
+     "fact": "F5",
+     "probe": "织谷纺科与纱厂联合开发了什么纱线？",
+     "top3": [
+      "SV509-E5",
+      "SV509-E3",
+      "SV509-E2"
+     ],
+     "need": "SV509-E5",
+     "ok": true
+    },
+    {
+     "task": "SV509",
+     "fact": "F6",
+     "probe": "织谷纺科首批采用新纱线的面料订单有多少米？",
+     "top3": [
+      "SV509-E5",
+      "SV509-E2",
+      "SV509-E1"
+     ],
+     "need": "SV509-E5",
+     "ok": true
+    },
+    {
+     "task": "SV510",
+     "fact": "F1",
+     "probe": "荟壤农业的连栋玻璃温室面积有多大？",
+     "top3": [
+      "SV510-E1",
+      "SV510-D2",
+      "SV510-E2"
+     ],
+     "need": "SV510-E1",
+     "ok": true
+    },
+    {
+     "task": "SV510",
+     "fact": "F2",
+     "probe": "荟壤农业的温室夜间温度维持在多少摄氏度？",
+     "top3": [
+      "SV510-E2",
+      "SV510-E1",
+      "SV510-E5"
+     ],
+     "need": "SV510-E2",
+     "ok": true
+    },
+    {
+     "task": "SV510",
+     "fact": "F3",
+     "probe": "荟壤农业的温室装了多少盏补光灯？",
+     "top3": [
+      "SV510-E3",
+      "SV510-E2",
+      "SV510-E5"
+     ],
+     "need": "SV510-E3",
+     "ok": true
+    },
+    {
+     "task": "SV510",
+     "fact": "F4",
+     "probe": "荟壤农业的番茄每平方米产量达到多少公斤？",
+     "top3": [
+      "SV510-E4",
+      "SV510-E1",
+      "SV510-E3"
+     ],
+     "need": "SV510-E4",
+     "ok": true
+    },
+    {
+     "task": "SV510",
+     "fact": "F5",
+     "probe": "荟壤农业的温室主要用什么方式防治病虫害？",
+     "top3": [
+      "SV510-E4",
+      "SV510-D1",
+      "SV510-E1"
+     ],
+     "need": "SV510-E4",
+     "ok": true
+    },
+    {
+     "task": "SV510",
+     "fact": "F6",
+     "probe": "荟壤农业的供暖能耗下降了多少？",
+     "top3": [
+      "SV510-E5",
+      "SV510-D3",
+      "SV510-D1"
+     ],
+     "need": "SV510-E5",
+     "ok": true
+    },
+    {
+     "task": "SV511",
+     "fact": "F1",
+     "probe": "沅栗食品的液氮速冻让菜品中心温度多久降到零下 18 摄氏度？",
+     "top3": [
+      "SV511-E1",
+      "SV511-D1",
+      "SV511-E2"
+     ],
+     "need": "SV511-E1",
+     "ok": true
+    },
+    {
+     "task": "SV511",
+     "fact": "F2",
+     "probe": "沅栗食品预制菜复热后的汁水保留率是多少？",
+     "top3": [
+      "SV511-E2",
+      "SV511-E1",
+      "SV511-E4"
+     ],
+     "need": "SV511-E2",
+     "ok": true
+    },
+    {
+     "task": "SV511",
+     "fact": "F3",
+     "probe": "沅栗食品的低钠配方减盐幅度是多少？",
+     "top3": [
+      "SV511-E3",
+      "SV511-D3",
+      "SV511-E2"
+     ],
+     "need": "SV511-E3",
+     "ok": true
+    },
+    {
+     "task": "SV511",
+     "fact": "F4",
+     "probe": "沅栗食品用什么包装来延长保质期？",
+     "top3": [
+      "SV511-E4",
+      "SV511-D2",
+      "SV511-E2"
+     ],
+     "need": "SV511-E4",
+     "ok": true
+    },
+    {
+     "task": "SV511",
+     "fact": "F5",
+     "probe": "沅栗食品的预制菜保质期做到了多久？",
+     "top3": [
+      "SV511-D2",
+      "SV511-E4",
+      "SV511-E2"
+     ],
+     "need": "SV511-E4",
+     "ok": true
+    },
+    {
+     "task": "SV511",
+     "fact": "F6",
+     "probe": "沅栗食品的中央厨房单日能生产多少份预制菜？",
+     "top3": [
+      "SV511-E5",
+      "SV511-D2",
+      "SV511-E2"
+     ],
+     "need": "SV511-E5",
+     "ok": true
+    },
+    {
+     "task": "SV512",
+     "fact": "F1",
+     "probe": "渠野动力电动叉车的主力车型配多少伏电池包？",
+     "top3": [
+      "SV512-E1",
+      "SV512-E2",
+      "SV512-E3"
+     ],
+     "need": "SV512-E1",
+     "ok": true
+    },
+    {
+     "task": "SV512",
+     "fact": "F2",
+     "probe": "渠野动力的电池包快充多久能充到 80%？",
+     "top3": [
+      "SV512-E3",
+      "SV512-E2",
+      "SV512-D1"
+     ],
+     "need": "SV512-E2",
+     "ok": true
+    },
+    {
+     "task": "SV512",
+     "fact": "F3",
+     "probe": "渠野动力电池包的循环寿命是多少次？",
+     "top3": [
+      "SV512-E3",
+      "SV512-E1",
+      "SV512-E4"
+     ],
+     "need": "SV512-E3",
+     "ok": true
+    },
+    {
+     "task": "SV512",
+     "fact": "F4",
+     "probe": "渠野动力的换电过程需要多长时间？",
+     "top3": [
+      "SV512-E3",
+      "SV512-E4",
+      "SV512-D3"
+     ],
+     "need": "SV512-E4",
+     "ok": true
+    },
+    {
+     "task": "SV512",
+     "fact": "F5",
+     "probe": "渠野动力的热失控预警能提前多久发出警报？",
+     "top3": [
+      "SV512-E4",
+      "SV512-E3",
+      "SV512-E2"
+     ],
+     "need": "SV512-E4",
+     "ok": true
+    },
+    {
+     "task": "SV512",
+     "fact": "F6",
+     "probe": "渠野动力的车队管理平台接入了多少台叉车？",
+     "top3": [
+      "SV512-E5",
+      "SV512-E2",
+      "SV512-E3"
+     ],
+     "need": "SV512-E5",
+     "ok": true
+    }
+   ]
+  },
+  "review": {
+   "pass": true,
+   "model_self_report": "You are powered by the model named opencode-go-chat/deepseek-v4.1-flash.",
+   "tasks_reviewed": 12,
+   "tasks_passed": 12,
+   "tasks": [
+    {
+     "task_id": "SV501",
+     "pass": true,
+     "issues": []
+    },
+    {
+     "task_id": "SV502",
+     "pass": true,
+     "issues": []
+    },
+    {
+     "task_id": "SV503",
+     "pass": true,
+     "issues": []
+    },
+    {
+     "task_id": "SV504",
+     "pass": true,
+     "issues": []
+    },
+    {
+     "task_id": "SV505",
+     "pass": true,
+     "issues": []
+    },
+    {
+     "task_id": "SV506",
+     "pass": true,
+     "issues": []
+    },
+    {
+     "task_id": "SV507",
+     "pass": true,
+     "issues": []
+    },
+    {
+     "task_id": "SV508",
+     "pass": true,
+     "issues": []
+    },
+    {
+     "task_id": "SV509",
+     "pass": true,
+     "issues": []
+    },
+    {
+     "task_id": "SV510",
+     "pass": true,
+     "issues": []
+    },
+    {
+     "task_id": "SV511",
+     "pass": true,
+     "issues": []
+    },
+    {
+     "task_id": "SV512",
+     "pass": true,
+     "issues": []
+    }
+   ],
+   "problems": []
+  }
+ }
+}
