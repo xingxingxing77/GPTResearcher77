@@ -1,0 +1,27 @@
+{
+ "checked_at": "2026-12-07T20:49:19",
+ "qdrant": {
+  "status": 200,
+  "collections": 15,
+  "main_points": 243,
+  "pass": true
+ },
+ "reranker": {
+  "status": 200,
+  "body": "{\"status\":\"ok\",\"model_revision\":\"bge-reranker-v2-m3@13dcd6c31d9f\"}",
+  "pass": true
+ },
+ "ollama": {
+  "status": 200,
+  "models": [
+   "bge-m3-cpu:latest",
+   "bge-m3:latest"
+  ],
+  "pass": true
+ },
+ "opencodego": {
+  "status": 200,
+  "pass": true
+ },
+ "pass": true
+}
