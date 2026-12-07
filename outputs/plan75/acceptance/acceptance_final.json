@@ -1,0 +1,213 @@
+{
+ "stage": "final",
+ "criteria": {
+  "declaration_mode": "list_facets",
+  "on_units": 24,
+  "fault_units": [],
+  "facets_completed": 86,
+  "B1_declaration_leak": {
+   "value": 0,
+   "line": "=0",
+   "pass": true,
+   "idle": false
+  },
+  "B2_oob_declared_lines": {
+   "value": 0,
+   "line": "=0",
+   "pass": true,
+   "list": [],
+   "idle": false,
+   "diagnostic_would_print_oob": 0,
+   "diagnostic_list": []
+  },
+  "B3_silent_miss_asked": {
+   "value": 0,
+   "line": "=0",
+   "pass": true,
+   "list": []
+  },
+  "B4_declaration_accuracy": {
+   "value": 0.8,
+   "line": ">=0.80",
+   "pass": true,
+   "applicable": true,
+   "note": "",
+   "denominator": 5,
+   "numerator": 4,
+   "printed_missing": 5,
+   "printed_missing_true": 4,
+   "printed_facet_lines": 5
+  },
+  "B5_unknown_ledger_by_pass": {
+   "values": {
+    "p75a": 0,
+    "p75b": 0
+   },
+   "line": "<=2 per pass",
+   "pass": true,
+   "printed_values": {
+    "p75a": 0,
+    "p75b": 0
+   }
+  },
+  "B6_answer_check_incomplete": {
+   "value": 0,
+   "line": "<=1",
+   "pass": true,
+   "list": []
+  },
+  "B7_gate_incomplete": {
+   "value": 0,
+   "line": "<=1",
+   "pass": true,
+   "list": [],
+   "idle": false
+  },
+  "C_info_floor": {
+   "value": 7,
+   "line": ">=5",
+   "pass": true,
+   "new": 4,
+   "old": 3,
+   "list": [
+    {
+     "unit": "P75A_SV503_on",
+     "index": 1,
+     "pass": "p75a"
+    },
+    {
+     "unit": "P75A_SV509_on",
+     "index": 0,
+     "pass": "p75a"
+    },
+    {
+     "unit": "P75A_SV511_on",
+     "index": 4,
+     "pass": "p75a"
+    },
+    {
+     "unit": "P75B_SV511_on",
+     "index": 4,
+     "pass": "p75b"
+    },
+    {
+     "unit": "P69A_SV304_on",
+     "index": 2,
+     "pass": "p69a"
+    },
+    {
+     "unit": "P69B_SV302_on",
+     "index": 4,
+     "pass": "p69b"
+    },
+    {
+     "unit": "P69B_SV302_on",
+     "index": 6,
+     "pass": "p69b"
+    }
+   ]
+  },
+  "D3_answer_check_seconds": {
+   "values": [
+    11.8,
+    12.0,
+    13.3,
+    14.7,
+    14.7,
+    14.9,
+    18.2,
+    18.4,
+    18.4,
+    18.8,
+    25.5,
+    27.4,
+    27.6,
+    29.5,
+    35.8,
+    45.4,
+    48.7,
+    50.8,
+    56.1,
+    56.3,
+    70.7,
+    71.8,
+    81.9,
+    104.9
+   ],
+   "median": 27.5,
+   "p95": 81.9,
+   "line": "median<=30 且 p95<=150",
+   "pass": true,
+   "recheck": {
+    "count": 0,
+    "median": null,
+    "max": null
+   },
+   "gate": {
+    "count": 0,
+    "median": null,
+    "max": null
+   }
+  },
+  "D4_wall_seconds": {
+   "values": [
+    145.3,
+    164.5,
+    191.7,
+    192.7,
+    203.3,
+    204.4,
+    209.6,
+    221.7,
+    234.3,
+    234.5,
+    236.6,
+    238.4,
+    239.5,
+    263.1,
+    268.5,
+    281.5,
+    281.9,
+    314.6,
+    318.2,
+    323.5,
+    339.3,
+    344.0,
+    349.4,
+    355.6
+   ],
+   "median": 238.95,
+   "line": "median<=360",
+   "pass": true
+  },
+  "D5_report_hits": {
+   "by_pass": {
+    "p75a": 40,
+    "p75b": 39
+   },
+   "line": ">=16 per pass",
+   "pass": true
+  },
+  "binding_criteria": [
+   "B1_declaration_leak",
+   "B2_oob_declared_lines",
+   "B3_silent_miss_asked",
+   "B4_declaration_accuracy",
+   "B5_unknown_ledger_by_pass",
+   "B6_answer_check_incomplete"
+  ],
+  "disputes": {
+   "answered": [],
+   "asked": [],
+   "old_asked": [],
+   "resolved": true
+  }
+ },
+ "B_all_pass": true,
+ "guards_pass": true,
+ "info_pass": true,
+ "disputes_resolved": true,
+ "idle_criteria": [],
+ "note": "能力判据＝A1＋B1–B6＋C＋D5（性能 D3/D4 只作读数）；只印数量形态下 B1/B2/B7 记空转；逐条形态下 B1/B2 是真判据，B7 因声明门关闭不适用。",
+ "all_pass": true
+}

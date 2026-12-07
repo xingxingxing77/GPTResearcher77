@@ -42,9 +42,9 @@ DEFAULT_CONFIG: BaseConfig = {
     # plan/65：计划后一次覆盖检查 + 最多 2 条补充子查询
     "WORKING_MEMORY_PLAN_COVERAGE": True,
     # plan/69：报告写完后一次"答了没有"核对 + 报告末尾逐方面声明。
-    # 验收期间默认 false（要有关闭组做对照）；验收通过的提交改为默认 true，
-    # 之后只作回滚用（环境变量 WORKING_MEMORY_ANSWER_COVERAGE=false）。
-    "WORKING_MEMORY_ANSWER_COVERAGE": False,
+    # plan/75 形状卷 v5 两遍验收全过（悄悄漏答 0），默认开启；
+    # 之后开关只作回滚用（环境变量 WORKING_MEMORY_ANSWER_COVERAGE=false）。
+    "WORKING_MEMORY_ANSWER_COVERAGE": True,
     # plan/70：印声明之前逐条确认"是不是用户问的事"。校准两轮未过 → 不采纳，
     # 保持默认 false；只作回滚/将来翻案用（环境变量 WORKING_MEMORY_DECLARATION_GATE=true）。
     "WORKING_MEMORY_DECLARATION_GATE": False,

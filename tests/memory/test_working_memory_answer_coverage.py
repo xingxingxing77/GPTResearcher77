@@ -371,8 +371,9 @@ def test_prompt_excludes_declaration_section_model_may_have_written(monkeypatch)
     assert researcher.research_context.state.facets[0].answer_status == "answered"
 
 
-def test_config_default_off_during_acceptance() -> None:
-    assert DEFAULT_CONFIG["WORKING_MEMORY_ANSWER_COVERAGE"] is False
+def test_config_default_on_after_v5_acceptance() -> None:
+    """plan/75 形状卷 v5 两遍验收全过（悄悄漏答 0），答案覆盖检查落默认开。"""
+    assert DEFAULT_CONFIG["WORKING_MEMORY_ANSWER_COVERAGE"] is True
 
 
 # ---------------------------------------------------------------- 不核对的情况
