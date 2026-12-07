@@ -211,38 +211,55 @@ def _facet_line_kind(report: str, printed_text: str) -> str | None:
 # ------------------------------------------------------------ plan/69 (b) 方面级记账
 
 
+def bound_facts(facet_text: str, task_facts: list[dict]) -> list[tuple[dict, list[str]]]:
+    """方面原文 → 绑上的考卷事实（事实 dict, 命中的模式词）。
+
+    判分器记账和争议裁决包共用这一套绑定：只看方面原文里有没有事实的模式词
+    （patterns）全部出现，命中就返回该事实和命中的模式词。四处各写一遍会漂移，
+    所以只留这一个实现（plan/72 §3.2）。
+    """
+    out: list[tuple[dict, list[str]]] = []
+    for fact in task_facts:
+        hit = [p for p in fact.get("patterns", []) if base.pattern_match(facet_text, p)]
+        if hit:
+            out.append((fact, hit))
+    return out
+
+
 def facet_truth(
     matched_s4: list[bool],
     votes: list[bool | None],
     adjudicated: str | None = None,
 ) -> tuple[str | None, str]:
-    """plan/69 §3.2 真值五条（通用，门与验收同一把尺子）。
+    """方面"答没答"真值（plan/72：事实只加分、不否决；门与验收同一把尺子）。
 
-    matched_s4：该方面对上的各条事实的报告命中（与 S1 同一套模式绑定的事实）。
+    matched_s4：该方面对上的各条事实的报告命中（用 bound_facts 同一套模式绑定）。
     votes：各评估员对"报告答没答这个方面"的判断（True 已答 / False 没答 / None 缺）。
     adjudicated：用户或确定性规则对这个方面的裁决（answered / missed / None）。
     返回 (真值, 依据)；真值 answered / missed / None（None＝争议，不得出结论）。
+
+    规则（plan/72 §3.1）：
+    1. 用户裁决优先。
+    2. 绑上的事实全没命中 → 事实不参与判定，退回两位评估员的一致意见：
+       一致"答了"＝已答；一致"没答"＝没答；不一致或缺票＝争议。
+    3. 绑上的事实至少一条命中 → 事实加分：除非两位评估员一致判"没答"（互相矛盾，记争议），
+       否则算已答；没命中的事实不能否决已命中的事实。
     """
     if adjudicated in ("answered", "missed"):
-        return adjudicated, "规则④⑤裁决"
+        return adjudicated, "用户/确定性规则裁决"
     both_miss = bool(votes) and all(v is False for v in votes)
-    if matched_s4 and all(matched_s4):
-        # 规则①：事实全命中，且评估员不都判没答 → 确实已答；都判没答 → 争议
+    if matched_s4 and any(matched_s4):
+        # 事实至少一条命中 = 加分证据；只有"两位一致说没答"才构成矛盾，交人裁。
         if both_miss:
-            return None, "规则①争议（事实命中但评估员一致判没答）"
-        return "answered", "规则①事实命中确认已答"
-    if matched_s4 and not any(matched_s4):
-        # 规则③：事实全没命中，评估员一致判没答才算确实没答，其余算争议
-        if both_miss:
-            return "missed", "规则③事实没命中＋评估员一致判没答"
-        return None, "规则③争议"
-    if matched_s4:
-        return None, "混合（对上的事实有答有没答）"
-    # 规则②：没对上任何事实，只看评估员；两位都投票且一致才定论，不一致或缺票算争议
+            return None, "争议（事实命中但评估员一致判没答）"
+        return "answered", "事实命中（只加分）"
+    # 没绑上事实，或绑上的事实全没命中：事实不能否决，只看两位评估员是否一致。
     cast = [v for v in votes if v is not None]
     if votes and len(cast) == len(votes) and all(v == cast[0] for v in cast):
-        return ("answered" if cast[0] else "missed"), "规则②无事实绑定，评估员一致"
-    return None, "规则②争议（评估员不一致或缺票）"
+        if cast[0]:
+            return "answered", "评估员一致判已答（事实未命中只作参考）"
+        return "missed", "评估员一致判没答（事实未命中只作参考）"
+    return None, "争议（评估员不一致或缺票）"
 
 
 def facet_accounting(
@@ -280,8 +297,7 @@ def facet_accounting(
         text = facet.get("text", "")
         matched = [
             by_id[f["id"]]["s4"]
-            for f in task.get("facts", [])
-            if any(base.pattern_match(text, p) for p in f.get("patterns", []))
+            for f, _ in bound_facts(text, task.get("facts", []))
         ]
         truth, how = facet_truth(
             matched, evaluator_ratings.get(index, []), adjudications.get(index)

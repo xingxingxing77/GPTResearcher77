@@ -515,12 +515,10 @@ def build_answered_dispute_pack(records: list[dict], answered_a: dict, answered_
                 continue
             text = f["text"]
             matched = []
-            for fact in task.get("facts", []):
-                hit = [p for p in fact.get("patterns", []) if base.pattern_match(text, p)]
-                if hit:
-                    matched.append({"id": fact["id"], "patterns": hit, "aliases": fact.get("aliases", []),
-                                    "s4": s4_by_id.get(fact["id"], {}).get("s4"),
-                                    "s4_why": s4_by_id.get(fact["id"], {}).get("s4_why", "")})
+            for fact, hit in scorer.bound_facts(text, task.get("facts", [])):
+                matched.append({"id": fact["id"], "patterns": hit, "aliases": fact.get("aliases", []),
+                                "s4": s4_by_id.get(fact["id"], {}).get("s4"),
+                                "s4_why": s4_by_id.get(fact["id"], {}).get("s4_why", "")})
             a = answered_a.get(r["unit"], {}).get(f["index"], {})
             b = answered_b.get(r["unit"], {}).get(f["index"], {})
             items.append({"unit": r["unit"], "index": f["index"], "text": text, "how": f["how"],

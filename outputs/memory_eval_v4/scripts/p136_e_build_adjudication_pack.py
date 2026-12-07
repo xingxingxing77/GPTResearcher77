@@ -48,7 +48,7 @@ COMPUTED_DIRS = {
 def main() -> None:
     import sys
     sys.path.insert(0, str(ROOT / "outputs" / "memory_eval_v4" / "scripts"))
-    import p130_d_wm_compute as base
+    import p134_a_compute_plan67 as scorer
 
     ratings = {}
     for tag in ("A", "B"):
@@ -81,14 +81,12 @@ def main() -> None:
         unit_facts = {x["id"]: x for x in summary["units"].get(unit, {}).get("facts", [])}
 
         matched = []
-        for fact in task.get("facts", []):
-            hit_patterns = [p for p in fact.get("patterns", []) if base.pattern_match(facet["text"], p)]
-            if hit_patterns:
-                sf = unit_facts.get(fact["id"], {})
-                matched.append({
-                    "id": fact["id"], "patterns": hit_patterns, "aliases": fact.get("aliases", []),
-                    "s4": sf.get("s4"), "s4_why": sf.get("s4_why", ""),
-                })
+        for fact, hit_patterns in scorer.bound_facts(facet["text"], task.get("facts", [])):
+            sf = unit_facts.get(fact["id"], {})
+            matched.append({
+                "id": fact["id"], "patterns": hit_patterns, "aliases": fact.get("aliases", []),
+                "s4": sf.get("s4"), "s4_why": sf.get("s4_why", ""),
+            })
 
         eva = ratings.get(("A", f"outputs/{'wm_eval_shapes_v2' if 'SV' in unit or True else 'wm_eval_domains'}/work/{group}/{unit}", fidx))
         # 评估员评分的 unit 键 = 盲判包里的完整相对路径，直接按 (组目录名, 单元名, 序号) 反查

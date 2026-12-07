@@ -38,7 +38,7 @@ def test_prompt_v2_is_frozen_v1_plus_suffix_once():
 
 def test_frozen_v1_matches_plan69_appendix():
     """p140_a 冻结的 v1 必须仍是 plan/69 附录 A 原文（产品换成加严版后，v1 重放不能变）。"""
-    text = (ROOT / "plan" / "69-答案覆盖检查与逐方面声明-2026-12-05.md").read_text(encoding="utf-8")
+    text = (ROOT / "方案" / "Plan" / "05-工作记忆评测与实现" / "69-答案覆盖检查与逐方面声明-2026-12-05.md").read_text(encoding="utf-8")
     appendix = text.split("## 附录 A", 1)[1].split("```", 2)[1].strip()
     assert replay.ANSWER_COVERAGE_PROMPT_V1 == appendix
 

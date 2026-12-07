@@ -1,0 +1,28 @@
+{
+ "plan": "plan/72 判分器事实只加分（任务栏 6.1）",
+ "generated_at": "2026-12-07T20:17:12",
+ "R1": {
+  "items": 5,
+  "match_user_verdict": 5,
+  "fact_veto_disputes_gone": 4,
+  "expected_fact_veto_disputes_gone": 4,
+  "pass": true
+ },
+ "R2": {
+  "facets": 125,
+  "answered_to_missed": 0,
+  "new_disputes": 0,
+  "new_disputes_with_unanimous_votes": 0,
+  "missed_to_answered": 0,
+  "dispute_to_answered": 0,
+  "missed_to_dispute": 0,
+  "dispute_to_missed": 0,
+  "dispute_stays_dispute": 2,
+  "pass": true
+ },
+ "notes": [
+  "R1 的 5 条 = plan/71 的 6 条用户裁决去掉“生鲜客户对温控的评价”（属任务栏 6.2 的产品核对规则）。",
+  "R2 的旧 24 个单元 = plan/70 两遍开启单元（125 条小问题）；剩下 2 条争议都是两位评估员不一致、没有绑定事实。",
+  "门 1：386 passed（383 条原有 + 3 条本计划新增 U1/U2/U3）。"
+ ]
+}

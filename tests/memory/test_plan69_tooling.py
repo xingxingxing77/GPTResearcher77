@@ -245,7 +245,7 @@ def test_runner_llm_backend_switch(monkeypatch) -> None:
 
 def _appendix_a_prompt() -> str:
     """从 plan/69 附录 A 取提示词原文（第一个代码块）。"""
-    text = (ROOT / "plan" / "69-答案覆盖检查与逐方面声明-2026-12-05.md").read_text(encoding="utf-8")
+    text = (ROOT / "方案" / "Plan" / "05-工作记忆评测与实现" / "69-答案覆盖检查与逐方面声明-2026-12-05.md").read_text(encoding="utf-8")
     appendix = text.split("## 附录 A", 1)[1]
     return appendix.split("```", 2)[1].strip()
 

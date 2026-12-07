@@ -1,0 +1,136 @@
+{
+ "stage": "replay",
+ "generated_at": "2026-12-07T20:17:12",
+ "R1": {
+  "items": 5,
+  "match_user_verdict": 5,
+  "fact_veto_disputes_gone": 4,
+  "expected_fact_veto_disputes_gone": 4,
+  "pass": true,
+  "details": [
+   {
+    "unit": "P71A_SV408_on",
+    "index": 0,
+    "text": "樾林家居在整装定制业务上的打法是什么？",
+    "before": null,
+    "after": "answered",
+    "votes": [
+     true,
+     true
+    ],
+    "adjudicated": "answered",
+    "final_verdict": "answered",
+    "match_user_verdict": true,
+    "fact_veto_dispute_gone": true
+   },
+   {
+    "unit": "P71A_SV408_on",
+    "index": 2,
+    "text": "樾林家居与楠屿家居在整装定制业务上的打法差异是什么？",
+    "before": null,
+    "after": "answered",
+    "votes": [
+     true,
+     true
+    ],
+    "adjudicated": "answered",
+    "final_verdict": "answered",
+    "match_user_verdict": true,
+    "fact_veto_dispute_gone": true
+   },
+   {
+    "unit": "P71B_SV403_on",
+    "index": 0,
+    "text": "盈川新材在滨海基地投运的芳纶装置，其下游客户认证有什么新情况？",
+    "before": null,
+    "after": "answered",
+    "votes": [
+     true,
+     true
+    ],
+    "adjudicated": "answered",
+    "final_verdict": "answered",
+    "match_user_verdict": true,
+    "fact_veto_dispute_gone": true
+   },
+   {
+    "unit": "P71B_SV403_on",
+    "index": 1,
+    "text": "盈川新材在滨海基地投运的芳纶装置，其内部工艺有什么新情况？",
+    "before": null,
+    "after": "answered",
+    "votes": [
+     true,
+     true
+    ],
+    "adjudicated": "answered",
+    "final_verdict": "answered",
+    "match_user_verdict": true,
+    "fact_veto_dispute_gone": true
+   },
+   {
+    "unit": "P71B_SV410_on",
+    "index": 1,
+    "text": "外界对翎岳航空部件最近所忙事情有哪些说法？",
+    "before": null,
+    "after": null,
+    "votes": [
+     false,
+     true
+    ],
+    "adjudicated": "missed",
+    "final_verdict": "missed",
+    "match_user_verdict": true,
+    "fact_veto_dispute_gone": false
+   }
+  ]
+ },
+ "R2": {
+  "facets": 125,
+  "answered_to_missed": 0,
+  "new_disputes": 0,
+  "new_disputes_with_unanimous_votes": 0,
+  "missed_to_answered": 0,
+  "dispute_to_answered": 0,
+  "missed_to_dispute": 0,
+  "dispute_to_missed": 0,
+  "dispute_stays_dispute": 2,
+  "pass": true,
+  "details": {
+   "answered_to_missed": [],
+   "answered_to_dispute": [],
+   "missed_to_answered": [],
+   "dispute_to_answered": [],
+   "missed_to_dispute": [],
+   "dispute_to_missed": [],
+   "dispute_stays_dispute": [
+    {
+     "unit": "P70A_SV301_on",
+     "index": 5,
+     "text": "蓝湾微芯旗舰芯片项目最近一次公开进展的发布时间和信息来源是什么？",
+     "votes": [
+      true,
+      false
+     ],
+     "matched": [],
+     "before": null,
+     "after": null,
+     "how_after": "争议（评估员不一致或缺票）"
+    },
+    {
+     "unit": "P70B_SV310_on",
+     "index": 4,
+     "text": "骏驰租车最近状况的信息更新或发生时间范围是什么？",
+     "votes": [
+      true,
+      false
+     ],
+     "matched": [],
+     "before": null,
+     "after": null,
+     "how_after": "争议（评估员不一致或缺票）"
+    }
+   ]
+  }
+ }
+}
