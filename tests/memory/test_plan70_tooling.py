@@ -23,17 +23,21 @@ import p140_c_plan70_acceptance as acc  # noqa: E402
 
 
 def test_prompt_v2_is_frozen_v1_plus_suffix_once():
-    """plan/70 的加严一句只出现一次；plan/71 又多了一句“多问句先看主问题”。"""
+    """plan/70 的加严句只出现一次；plan/73 起产品提示词在 v2 之后补两条通用规则。"""
     v1 = replay.ANSWER_COVERAGE_PROMPT_V1
-    v2 = replay.build_prompt_v2()
-    assert v2 == replay.product_writer._ANSWER_COVERAGE_PROMPT
-    assert v2.count(replay.PROMPT_V2_SUFFIX) == 1
-    assert "先看它的主问题" not in v2  # plan/71 的多问句规则回归不过，已撤回
+    product = replay.product_writer._ANSWER_COVERAGE_PROMPT
+    assert product.count(replay.PROMPT_V2_SUFFIX) == 1
+    assert "先看它的主问题" not in product  # plan/71 的多问句规则回归不过，已撤回
     # 以冻结的 v1 为底：在规则 4 末尾插入 plan/70 的加严句
     anchor = "判“未回答”时 quote 留空。"
     expected = v1.replace(anchor, anchor + replay.PROMPT_V2_SUFFIX, 1)
-    assert v2 == expected
-    assert "示例" not in v2
+    base_rules = expected.split("\n\n只输出 JSON", 1)[0]
+    assert product.startswith(base_rules)
+    assert "示例" not in product
+    # plan/73 起产品提示词在 v2 的规则部分之后补规则 5、6 和 basis 字段
+    assert "报告正文明确说“没有该信息 / 资料未提供 / 无法确认”时，算未回答" in product
+    assert "这类推测时，不算已回答" in product
+    assert '"basis": "direct"' in product
 
 
 def test_frozen_v1_matches_plan69_appendix():

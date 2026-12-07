@@ -1,0 +1,46 @@
+{
+ "plan": "plan/73 产品核对：报告说没有该信息就算没答（任务栏 6.2）",
+ "valid_run": "outputs/plan73/a1_replay.json",
+ "invalid_run": "outputs/plan73/a1_replay_run1_invalid_queue_timeout.json",
+ "invalid_run_reason": "并发排队时间被算进产品 180 秒核对等待，17/24 单元在轮到模型前就超时；已把并发闸移到核对函数外面，只让真实模型调用受 180 秒限制后重跑。两次结果都留。",
+ "units": 24,
+ "parse_fail": [],
+ "criteria": {
+  "unknown_but_truth_answered": 0,
+  "unknown_line": "<=1",
+  "unknown_pass": true,
+  "truth_missed_but_answered": 0,
+  "flip_line": "=0",
+  "flip_pass": true
+ },
+ "status_counts": {
+  "answered": 107,
+  "missing": 18,
+  "unknown": 0
+ },
+ "basis_counts": {
+  "direct": 106,
+  "absence": 18,
+  "existence": 1
+ },
+ "truth_vs_status": {
+  "answered->answered": 107,
+  "answered->missing": 10,
+  "missed->missing": 8
+ },
+ "false_miss": {
+  "count": 10,
+  "note": "真值已答却记没答；旧 24 个单元里有 10 条，多是多问句方面里报告明确说某一部分没给；6.4 的原子方面不预期同样高，需在 6.4 用声明准确率≥0.80 把关。"
+ },
+ "targets_note": "p143_a 自带的 plan/71 六个误声明目标全部判 missing（真值 answered），是上一条“部分信息缺失”的同一批；6.2 判据不要求这六个翻正（报告 105 v6 已撤销该要求）。",
+ "seconds": {
+  "median_seconds": 71.7,
+  "max_seconds": 161.6
+ },
+ "cost_usd": {
+  "valid_run": 2.40589,
+  "invalid_run": 0.80548,
+  "total": 3.21137
+ },
+ "gate1": "395 passed（383 条原有 + 12 条本计划新增/改写）"
+}

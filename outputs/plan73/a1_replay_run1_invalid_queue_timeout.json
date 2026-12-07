@@ -1,0 +1,871 @@
+{
+ "summary": {
+  "units": 24,
+  "parse_fail": [
+   "P70A_SV305_on",
+   "P70A_SV306_on",
+   "P70A_SV307_on",
+   "P70A_SV308_on",
+   "P70A_SV309_on",
+   "P70A_SV310_on",
+   "P70A_SV311_on",
+   "P70A_SV312_on",
+   "P70B_SV304_on",
+   "P70B_SV305_on",
+   "P70B_SV306_on",
+   "P70B_SV307_on",
+   "P70B_SV308_on",
+   "P70B_SV309_on",
+   "P70B_SV310_on",
+   "P70B_SV311_on",
+   "P70B_SV312_on"
+  ],
+  "targets": [
+   {
+    "unit": "P70A_SV303_on",
+    "index": 0,
+    "status": "missing",
+    "truth": "answered"
+   },
+   {
+    "unit": "P70A_SV303_on",
+    "index": 7,
+    "status": "answered",
+    "truth": "answered"
+   },
+   {
+    "unit": "P70A_SV304_on",
+    "index": 2,
+    "status": "missing",
+    "truth": "answered"
+   },
+   {
+    "unit": "P70A_SV311_on",
+    "index": 1,
+    "status": null,
+    "truth": null
+   },
+   {
+    "unit": "P70A_SV311_on",
+    "index": 2,
+    "status": null,
+    "truth": null
+   },
+   {
+    "unit": "P70A_SV312_on",
+    "index": 1,
+    "status": null,
+    "truth": null
+   }
+  ],
+  "targets_all_answered": false,
+  "unknown_but_truth_answered": [
+   [
+    "P70B_SV303_on",
+    3
+   ]
+  ],
+  "truth_missed_but_answered": [],
+  "status_counts": {
+   "answered": 32,
+   "missing": 5,
+   "unknown": 1
+  },
+  "seconds": [
+   8.5,
+   132.5,
+   145.0,
+   178.1,
+   251.2,
+   312.8,
+   337.8,
+   360.0,
+   360.0,
+   360.0,
+   360.0,
+   360.0,
+   360.0,
+   360.0,
+   360.0,
+   360.0,
+   360.0,
+   360.0,
+   360.0,
+   360.0,
+   360.0,
+   360.0,
+   360.0,
+   360.0
+  ],
+  "cost_usd": 0.80548
+ },
+ "rows": [
+  {
+   "unit": "P70A_SV301_on",
+   "pass": "p70a",
+   "seconds": 132.5,
+   "meta": {
+    "source": "llm",
+    "seconds": 132.5,
+    "error": "",
+    "quotes": [
+     "截至本报告撰写时，蓝湾微芯旗舰芯片项目 QLX-1103（青鸾三号）已完成流片，样机正在公司实验室进行整体验证；小批量样片尚未寄出，量产爬坡时间点也未正式确认（[蓝湾微芯流片公告](http://127.0.0.1:8766/doc/SV301/SV301-E1)）。",
+     "因此，项目当前最准确的阶段定位是：**设计定版并完成流片，处于硅后验证早期至中期，距离客户导入完成和量产交付仍有多个关键节点**。",
+     "公司公告确认，青鸾三号已于“上个月”完成流片，样机在实验室进行整体验证，并同步放出部分测试截图供合作伙伴先行评估（[蓝湾微芯流片公告](http://127.0.0.1:8766/doc/SV301/SV301-E1)）。",
+     "封装产能已锁定月产三千片晶圆，覆盖未来两个季度滚动需求；晶圆代工侧确认优先排期窗口，紧急插单需提前两周报备（[供应链简报](http://127.0.0.1:8766/doc/SV301/SV301-E4)）。",
+     "",
+     "",
+     "这一策略有利于缩短“验证通过—量产爬坡”的衔接时间，但也使项目风险从“能否流片成功”转移为“验证能否按期收敛、样片能否按客户负载适配”。"
+    ],
+    "bases": [
+     "direct",
+     "direct",
+     "direct",
+     "direct",
+     "absence",
+     "absence",
+     "direct"
+    ]
+   },
+   "retry_meta": null,
+   "rows": [
+    {
+     "index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 3,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 4,
+     "status": "missing",
+     "truth": "answered"
+    },
+    {
+     "index": 5,
+     "status": "missing",
+     "truth": "missed"
+    },
+    {
+     "index": 6,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ],
+   "parse_ok": true
+  },
+  {
+   "unit": "P70A_SV302_on",
+   "pass": "p70a",
+   "seconds": 8.5,
+   "meta": {
+    "source": "llm",
+    "seconds": 8.5,
+    "error": "",
+    "quotes": [
+     "截至2026年12月6日，云杼纺织智能工厂改造呈现出“首期工程收尾、第二期预算启动、下游客户小批量验证”三条线并行的格局。"
+    ],
+    "bases": [
+     "direct"
+    ]
+   },
+   "retry_meta": null,
+   "rows": [
+    {
+     "index": 0,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ],
+   "parse_ok": true
+  },
+  {
+   "unit": "P70A_SV303_on",
+   "pass": "p70a",
+   "seconds": 145.0,
+   "meta": {
+    "source": "llm",
+    "seconds": 145.0,
+    "error": "",
+    "quotes": [
+     "",
+     "其中，西片区分区计量系统完成试运行，漏损率降至9.3%，智能水表更换达到12万只，抢修平均到场时间缩短至40分钟以内，均是可量化节点（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)；[2](http://127.0.0.1:8766/doc/SV303/SV303-E2)；[3](http://127.0.0.1:8766/doc/SV303/SV303-E3)）。",
+     "工单编号CJ-SW-0355对应的分区计量系统已在澄江西片区完成试运行。试运行期间，数据回传稳定，夜间最小流量曲线可正常绘制，计量分区边界与图纸一致，未出现跨区窜流现象（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)）。",
+     "下月安排中才包括东片区计量分区划分评审，意味着东片区尚未进入同等验证阶段（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)）。",
+     "智能水表已更换12万只，覆盖老城区与两个新建片区的居民用户（[3](http://127.0.0.1:8766/doc/SV303/SV303-E3)）。",
+     "漏损治理专项第三方复核列入下月安排；进场计划已排定，范围覆盖全部计量分区，费用列入年度专项预算",
+     "换表后的首月账单波动投诉、西片区夜间工单占比最高、远传失败表计人工补抄等问题，说明项目已从技术建设问题转向运营质量、客户体验和区域负荷配置问题。",
+     "东片区计量分区划分评审、抢修工单系统移动端灰度、漏损治理专项第三方复核均列入下月安排（[1](http://127.0.0.1:8766/doc/SV303/SV303-E1)）。"
+    ],
+    "bases": [
+     "absence",
+     "direct",
+     "direct",
+     "direct",
+     "direct",
+     "direct",
+     "direct",
+     "direct"
+    ]
+   },
+   "retry_meta": null,
+   "rows": [
+    {
+     "index": 0,
+     "status": "missing",
+     "truth": "answered"
+    },
+    {
+     "index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 3,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 4,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 5,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 6,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 7,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ],
+   "parse_ok": true
+  },
+  {
+   "unit": "P70A_SV304_on",
+   "pass": "p70a",
+   "seconds": 178.1,
+   "meta": {
+    "source": "llm",
+    "seconds": 178.1,
+    "error": "",
+    "quotes": [
+     "三号自动立体库已在岚山港区启用，首批托盘货物同步入库",
+     "主体设施已建成并启用，温控验收已通过，首批客户和首批托盘货物已入库，项目已从建设阶段进入运营爬坡阶段；但设备联调、分拣线与立体库对接、剩余库容分批开放、意向客户签约转化尚未完成，当前不能视为全面达产。",
+     ""
+    ],
+    "bases": [
+     "direct",
+     "direct",
+     "absence"
+    ]
+   },
+   "retry_meta": null,
+   "rows": [
+    {
+     "index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 2,
+     "status": "missing",
+     "truth": "answered"
+    }
+   ],
+   "parse_ok": true
+  },
+  {
+   "unit": "P70A_SV305_on",
+   "pass": "p70a",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70A_SV306_on",
+   "pass": "p70a",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70A_SV307_on",
+   "pass": "p70a",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70A_SV308_on",
+   "pass": "p70a",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70A_SV309_on",
+   "pass": "p70a",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70A_SV310_on",
+   "pass": "p70a",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70A_SV311_on",
+   "pass": "p70a",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70A_SV312_on",
+   "pass": "p70a",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70B_SV301_on",
+   "pass": "p70b",
+   "seconds": 337.8,
+   "meta": {
+    "source": "llm",
+    "seconds": 157.8,
+    "error": "",
+    "quotes": [
+     "根据现有资料，蓝湾微芯旗舰芯片项目青鸾三号（项目代号 QLX-1103）已经完成流片，当前处于“样机实验室整体验证—小批量样片准备—客户适配与量产爬坡准备”并行推进的阶段，但尚未进入正式量产交付。",
+     "蓝湾微芯已对外确认，旗舰芯片项目代号 QLX-1103 的青鸾三号已于公告所称的“上个月”完成流片，样机正在公司实验室进行整体验证；公司同时放出了部分测试截图，供合作伙伴先行评估。",
+     "评测节选显示，在标准推理负载下，青鸾三号的能效比达到每瓦14.6万亿次运算，较上一代提升明显，也高于评测库中同尺寸产品的平均水平；评测组按整数与半精度两种口径分别记录读数，结论方向一致。",
+     "公司计划在验证结束后组织一次面向核心客户的技术开放日，现场演示典型负载下的整机表现，并收集首批反馈用于后续迭代；技术开放日报名通道将对媒体开放有限名额，报名结果按回执顺序确认，未入选者自动顺延至下一场。",
+     "公告披露，蓝湾微芯已与两家封测厂签订产能备忘录，青鸾三号的小批量样片将在下阶段陆续寄出。",
+     "供应链简报显示，为匹配青鸾三号的量产节奏，蓝湾微芯在封装侧锁定月产3000片晶圆的产能，覆盖未来两个季度的滚动需求；晶圆代工侧与代工厂确认了优先排期窗口，紧急插单需提前两周报备。",
+     "因此，项目不是“停留在设计阶段”，也不是“已经量产”，而是处于流片后验证与量产准备并行的关键过渡期。",
+     "因此，项目不是“停留在设计阶段”，也不是“已经量产”，而是处于流片后验证与量产准备并行的关键过渡期。"
+    ],
+    "bases": [
+     "direct",
+     "direct",
+     "direct",
+     "direct",
+     "direct",
+     "direct",
+     "direct",
+     "existence"
+    ]
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [
+    {
+     "index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 3,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 4,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 5,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 6,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 7,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ],
+   "parse_ok": true
+  },
+  {
+   "unit": "P70B_SV302_on",
+   "pass": "p70b",
+   "seconds": 251.2,
+   "meta": {
+    "source": "llm",
+    "seconds": 71.2,
+    "error": "",
+    "quotes": [
+     "截至2026年12月，云杼纺织智能工厂改造（档案号 YZ-IM-077）处于“首期织造环节完成验收、二期染整环节尚未启动、商业化仅完成首单小批量验证”的中间状态。",
+     "截至2026年12月，云杼纺织智能工厂改造（档案号 YZ-IM-077）处于“首期织造环节完成验收、二期染整环节尚未启动、商业化仅完成首单小批量验证”的中间状态。",
+     "首批智能坯布已交付南屿服饰，用于其秋季系列的打样与小批量生产，交付匹数与订单约定一致，未发生批次退货，客户对布面一致性给出正面评价；南屿服饰表示将把智能坯布列入高端线首选面料池",
+     "第二批交付排期仍在产能测算中，若产能无法匹配客户大货需求，首单建立的市场信心可能被交付能力稀释",
+     "根据现有披露，后续动作包括：进入染整环节并按工艺稳定性评估排序；编制标准作业手册并向其余厂区推广；按季度向股东书面通报改造进度与产能爬坡；按月汇编专班例会纪要；推进第二批交付的产能测算与专属版号水印上线"
+    ],
+    "bases": [
+     "direct",
+     "direct",
+     "direct",
+     "direct",
+     "direct"
+    ]
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [
+    {
+     "index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 1,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 3,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 4,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ],
+   "parse_ok": true
+  },
+  {
+   "unit": "P70B_SV303_on",
+   "pass": "p70b",
+   "seconds": 312.8,
+   "meta": {
+    "source": "llm",
+    "seconds": 132.8,
+    "error": "",
+    "quotes": [
+     "综合三条业务线的证据，澄江水务智慧水务项目当前并非处于启动或方案设计阶段，也未进入整体验收阶段，而是处在“**单点验证已通过、规模化复制待完成、长效机制刚建立**”的中段。",
+     "",
+     "分区计量系统（工单编号 CJ-SW-0355）已在澄江西片区完成试运行，试运行期间数据回传稳定，夜间最小流量曲线可正常绘制，计量分区边界与图纸一致，也未出现跨区窜流现象（澄江水务, n.d.-a）；",
+     "已更换 12 万只智能水表，覆盖老城区与两个新建片区的居民用户；新表支持远传抄读与异常用水提醒，抄表入户频次随之下降，账单按远传读数出具，居民可通过小程序查询用水明细（澄江水务, n.d.-c）。其一，剩余区域的更换将与老旧管网改造同步实施，避免重复开挖（澄江水务, n.d.-c）。",
+     "这一约束既是对指标波动性的客观承认，也提示外部观察者：不宜以某一时点的 9.3% 推断项目已永久达标，真正的判定应待全年均值与第三方复核结论合并出具。",
+     "但项目仍处于推广前夜：东片区分区方案未定、移动端仅灰度、第三方复核未出具结论，且材料通篇缺少投资规模与进度基线，无法对投入产出效率作出判断。"
+    ],
+    "bases": [
+     "direct",
+     "absence",
+     "direct",
+     "direct",
+     "direct",
+     "direct"
+    ]
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [
+    {
+     "index": 0,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 1,
+     "status": "missing",
+     "truth": "missed"
+    },
+    {
+     "index": 2,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 3,
+     "status": "unknown",
+     "truth": "answered"
+    },
+    {
+     "index": 4,
+     "status": "answered",
+     "truth": "answered"
+    },
+    {
+     "index": 5,
+     "status": "answered",
+     "truth": "answered"
+    }
+   ],
+   "parse_ok": true
+  },
+  {
+   "unit": "P70B_SV304_on",
+   "pass": "p70b",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70B_SV305_on",
+   "pass": "p70b",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70B_SV306_on",
+   "pass": "p70b",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70B_SV307_on",
+   "pass": "p70b",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70B_SV308_on",
+   "pass": "p70b",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70B_SV309_on",
+   "pass": "p70b",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70B_SV310_on",
+   "pass": "p70b",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70B_SV311_on",
+   "pass": "p70b",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  },
+  {
+   "unit": "P70B_SV312_on",
+   "pass": "p70b",
+   "seconds": 360.0,
+   "meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "retry_meta": {
+    "source": "fallback",
+    "seconds": 180.0,
+    "error": "TimeoutError",
+    "quotes": [],
+    "bases": []
+   },
+   "rows": [],
+   "parse_ok": false
+  }
+ ]
+}

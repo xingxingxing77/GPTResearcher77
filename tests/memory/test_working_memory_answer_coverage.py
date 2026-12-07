@@ -542,6 +542,75 @@ def test_quote_in_report_raw_mode_when_normalization_off(monkeypatch) -> None:
     assert writer_mod._normalize_quote_text("Ａ Ｂ") == "Ａ Ｂ"
 
 
+# ---------------------------------------------------------------- plan/73：报告说没有该信息就算没答
+
+
+def _coverage_run(facet: str, body: str, answered: bool, basis: str, quote: str):
+    async def llm_call(prompt: str) -> str:
+        assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
+        return json.dumps({"answers": [
+            {"facet_index": 0, "answered": answered, "basis": basis, "quote": quote},
+        ]}, ensure_ascii=False)
+
+    return asyncio.run(
+        writer_mod.check_answer_coverage_llm("问题", [facet], body, llm_call)
+    )
+
+
+def test_denial_quote_is_missing_not_answered() -> None:
+    """U2 否认句：模型说答了、依据是“报告说没有”，核对函数判未答。"""
+    body = "报告未提供质保条款的具体内容。其他内容。"
+    statuses, meta = _coverage_run(
+        "质保条款的具体内容是什么", body, True, "absence", "报告未提供质保条款的具体内容。"
+    )
+    assert statuses == ["missing"] and meta["bases"] == ["absence"]
+
+
+def test_existence_question_denial_is_answered() -> None:
+    """U2 存在性问句：小问题问“有没有披露”，报告答“没有披露”就是已答。"""
+    body = "报告未披露质保条款。"
+    statuses, meta = _coverage_run(
+        "报告有没有披露质保条款", body, True, "existence", "报告未披露质保条款。"
+    )
+    assert statuses == ["answered"] and meta["bases"] == ["existence"]
+
+
+def test_hedge_is_missing_not_answered() -> None:
+    """U2 可能性陈述：只给“可能 / 也许 / 值得关注”不算回答。"""
+    body = "客户评价可能较好，具体反馈尚待观察。"
+    statuses, _meta = _coverage_run(
+        "客户对服务的评价如何", body, True, "hedge", "客户评价可能较好，具体反馈尚待观察。"
+    )
+    assert statuses == ["missing"]
+
+
+def test_partial_answer_without_denial_stays_answered() -> None:
+    """U3 部分回答：只答了一部分、没有否认其余，仍按“具体陈述”判已答。"""
+    body = "公司公布了收入和利润。"
+    statuses, _meta = _coverage_run(
+        "公司的收入和利润情况如何", body, True, "direct", "公司公布了收入和利润。"
+    )
+    assert statuses == ["answered"]
+
+
+SHAPE_FACETS = [
+    "公司海外渠道的打法是什么",              # 无年份
+    "管理层的战略思路是什么",                # 无指标
+    "市场对这款产品的反应如何",              # 开放式
+    "甲公司与乙公司的交付能力差异是什么",    # 多实体对比
+]
+
+
+@pytest.mark.parametrize("facet", SHAPE_FACETS)
+def test_absence_rule_is_shape_independent(facet: str) -> None:
+    """U1：四种异形下，报告说没有该信息都判未答；存在性回答都判已答。"""
+    body = "报告未提供相关信息。报告没有披露这件事。"
+    denied, _ = _coverage_run(facet, body, True, "absence", "报告未提供相关信息。")
+    existed, _ = _coverage_run(facet, body, True, "existence", "报告没有披露这件事。")
+    assert denied == ["missing"]
+    assert existed == ["answered"]
+
+
 # ---------------------------------------------------------------- 解析规则
 
 
@@ -552,7 +621,22 @@ def test_parse_accepts_out_of_order_indexes_and_code_fence() -> None:
                      {"facet_index": 1, "answered": True, "quote": "另一句"}]}, ensure_ascii=False
     ) + "\n```"
     rows, reason = writer_mod._parse_answer_coverage(reply, 3)
-    assert reason == "" and rows == [(True, "原句"), (True, "另一句"), (False, "")]
+    assert reason == "" and rows == [
+        (True, "原句", "direct"), (True, "另一句", "direct"), (False, "", "direct")]
+
+
+def test_parse_reads_basis_and_defaults_unknown_to_direct() -> None:
+    reply = json.dumps({"answers": [
+        {"facet_index": 0, "answered": True, "basis": "absence", "quote": "q0"},
+        {"facet_index": 1, "answered": True, "basis": "existence", "quote": "q1"},
+        {"facet_index": 2, "answered": True, "basis": "hedge", "quote": "q2"},
+        {"facet_index": 3, "answered": False, "basis": "不认识", "quote": ""},
+        {"facet_index": 4, "answered": True, "quote": "q4"},
+    ]}, ensure_ascii=False)
+    rows, reason = writer_mod._parse_answer_coverage(reply, 5)
+    assert reason == "" and rows == [
+        (True, "q0", "absence"), (True, "q1", "existence"), (True, "q2", "hedge"),
+        (False, "", "direct"), (True, "q4", "direct")]
 
 
 def test_parse_rejects_non_bool_answered_and_bad_shapes() -> None:

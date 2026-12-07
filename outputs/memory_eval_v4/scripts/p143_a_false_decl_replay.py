@@ -87,33 +87,35 @@ async def main() -> int:
     costs: list[float] = []
 
     async def one(r: dict) -> dict:
-        async def llm_call(prompt: str) -> str:
-            async with sem:
+        # 并发闸放在核对函数外面：产品的 180 秒等待上限只量真实模型调用，
+        # 不把排队等并发的时间算进去（plan/73 重放时发现排队会把 17/24 单元误判超时）。
+        async with sem:
+            async def llm_call(prompt: str) -> str:
                 raw, _sec, err = await replay.call_llm(prompt, _Recorder(costs))
-            if err:
-                raise RuntimeError(err)
-            return raw
+                if err:
+                    raise RuntimeError(err)
+                return raw
 
-        body = replay.strip_declaration(r["report"])
-        facets = [f["text"] for f in r["facet_rows"]]
-        started = time.monotonic()
-        statuses, meta = await product_writer.check_answer_coverage_llm(
-            r["query"], facets, body, llm_call
-        )
-        retry_meta = None
-        if statuses is None:  # 分诊补跑一次，两次结果都留
-            retry_meta, meta = meta, None
+            body = replay.strip_declaration(r["report"])
+            facets = [f["text"] for f in r["facet_rows"]]
+            started = time.monotonic()
             statuses, meta = await product_writer.check_answer_coverage_llm(
                 r["query"], facets, body, llm_call
             )
-        seconds = round(time.monotonic() - started, 1)
-        rows = []
-        if statuses is not None:
-            for i, f in enumerate(r["facet_rows"]):
-                rows.append({"index": f["index"], "status": statuses[i], "truth": f["truth"]})
-        return {"unit": r["unit"], "pass": r["pass"], "seconds": seconds,
-                "meta": meta, "retry_meta": retry_meta, "rows": rows,
-                "parse_ok": statuses is not None}
+            retry_meta = None
+            if statuses is None:  # 分诊补跑一次，两次结果都留
+                retry_meta, meta = meta, None
+                statuses, meta = await product_writer.check_answer_coverage_llm(
+                    r["query"], facets, body, llm_call
+                )
+            seconds = round(time.monotonic() - started, 1)
+            rows = []
+            if statuses is not None:
+                for i, f in enumerate(r["facet_rows"]):
+                    rows.append({"index": f["index"], "status": statuses[i], "truth": f["truth"]})
+            return {"unit": r["unit"], "pass": r["pass"], "seconds": seconds,
+                    "meta": meta, "retry_meta": retry_meta, "rows": rows,
+                    "parse_ok": statuses is not None}
 
     class _Recorder:
         def __init__(self, sink):

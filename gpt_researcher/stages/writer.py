@@ -48,9 +48,17 @@ _ANSWER_COVERAGE_PROMPT = """你是研究报告的答案覆盖检查器。给定
 2. 只看报告正文。不要用你自己的知识替报告补答，也不要评价回答对不对、全不全。
 3. 方面清单里的每一个方面都要给出结论，一个都不能漏。
 4. 判“已回答”时，从报告正文原样摘录一句能回答该方面的话；判“未回答”时 quote 留空。摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。
+5. 报告正文明确说“没有该信息 / 资料未提供 / 无法确认”时，算未回答；但如果方面本身问的就是“有没有 / 是否披露 / 是否存在”，报告回答“没有 / 未披露 / 不存在”就是回答了该方面，算已回答。
+6. 报告只给“可能 / 也许 / 值得关注 / 尚待观察”这类推测时，不算已回答。
+
+每条结论还要给一个 basis（依据类型）：
+- direct：报告给了具体陈述，直接回答了该方面；
+- absence：报告明确说没有该信息、资料未提供或无法确认（方面本身不是问“有没有 / 是否披露”时用这个）；
+- hedge：报告只给了可能性或推测；
+- existence：方面本身问的是“有没有 / 是否披露 / 是否存在”，报告回答“没有 / 未披露 / 不存在”。
 
 只输出 JSON，不要解释：
-{"answers": [{"facet_index": 0, "answered": true, "quote": "报告原句"}, {"facet_index": 1, "answered": false, "quote": ""}]}
+{"answers": [{"facet_index": 0, "answered": true, "basis": "direct", "quote": "报告原句"}, {"facet_index": 1, "answered": false, "basis": "absence", "quote": ""}]}
 facet_index 从 0 开始，与方面清单顺序一致；条数必须等于方面数。"""
 
 # plan/69：答案覆盖检查等待上限。校准重放对本次调用实测 21 次：2.2–118.1 秒，
@@ -131,11 +139,15 @@ def _build_answer_coverage_prompt(query: str, facets: list[str], report_body: st
     return _ANSWER_COVERAGE_PROMPT + "\n\n" + "\n".join(lines)
 
 
-def _parse_answer_coverage(raw: str, count: int) -> tuple[list[tuple[bool, str]] | None, str]:
-    """解析答案覆盖检查的 JSON，返回 (按方面顺序的 (答没答, 摘句) 列表, 失败原因)。
+_BASIS_KINDS = ("direct", "absence", "hedge", "existence")
+
+
+def _parse_answer_coverage(raw: str, count: int) -> tuple[list[tuple[bool, str, str]] | None, str]:
+    """解析答案覆盖检查的 JSON，返回 (按方面顺序的 (答没答, 摘句, 依据类型) 列表, 失败原因)。
 
     列表为 None 表示整次核对作废：格式解析失败 / 条数对不上 / 编号对不上。
     编号不要求按顺序输出，但必须与 0..count-1 一一对应。
+    basis 可省略或写法不认识：按 direct（直接回答）处理，不让旧输出或小毛病整次作废。
     """
     try:
         parsed = json_repair.loads(raw or "")
@@ -148,7 +160,7 @@ def _parse_answer_coverage(raw: str, count: int) -> tuple[list[tuple[bool, str]]
         return None, "parse_failed"
     if len(answers) != count:
         return None, "count_mismatch"
-    by_index: dict[int, tuple[bool, str]] = {}
+    by_index: dict[int, tuple[bool, str, str]] = {}
     for item in answers:
         if not isinstance(item, dict):
             return None, "parse_failed"
@@ -158,7 +170,10 @@ def _parse_answer_coverage(raw: str, count: int) -> tuple[list[tuple[bool, str]]
             return None, "index_mismatch"
         if not isinstance(answered, bool):
             return None, "parse_failed"
-        by_index[index] = (answered, str(item.get("quote") or ""))
+        basis = item.get("basis")
+        if not isinstance(basis, str) or basis not in _BASIS_KINDS:
+            basis = "direct"
+        by_index[index] = (answered, str(item.get("quote") or ""), basis)
     return [by_index[i] for i in range(count)], ""
 
 
@@ -168,8 +183,12 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
     模块级函数：产品写报告流程与重放脚本都调它，保证是同一份逻辑。
     llm_call 是 async (prompt: str) -> str。等待上限 _ANSWER_COVERAGE_TIMEOUT_S；
     超时、出错、空文本、解析失败、条数或编号对不上 → 返回 (None, meta) 整次作废。
-    返回 (按方面顺序的状态列表 answered/missing/unknown, meta{source, seconds, error, quotes})；
+    返回 (按方面顺序的状态列表 answered/missing/unknown, meta{source, seconds, error, quotes, bases})；
     quotes 是模型的原样摘句（与方面顺序对齐，供账本留存），校验没过也保留。
+
+    plan/73：报告自己说"没有该信息 / 资料未提供 / 无法确认"时，模型标 basis=absence，
+    核对函数判未答；只给推测标 basis=hedge，也判未答；方面本身问"有没有 / 是否披露"、
+    报告答"没有 / 未披露"时模型标 basis=existence，按已回答走原句校验。
     """
     facets = [str(text or "") for text in (facet_texts or [])]
     prompt = _build_answer_coverage_prompt(query, facets, report_body)
@@ -182,24 +201,32 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
             "seconds": round(time.monotonic() - started, 1),
             "error": type(exc).__name__,
             "quotes": [],
+            "bases": [],
         }
     elapsed = round(time.monotonic() - started, 1)
     if not str(raw or "").strip():
-        return None, {"source": "fallback", "seconds": elapsed, "error": "empty_response", "quotes": []}
+        return None, {"source": "fallback", "seconds": elapsed, "error": "empty_response",
+                      "quotes": [], "bases": []}
     rows, reason = _parse_answer_coverage(raw, len(facets))
     if rows is None:
-        return None, {"source": "fallback", "seconds": elapsed, "error": reason, "quotes": []}
+        return None, {"source": "fallback", "seconds": elapsed, "error": reason,
+                      "quotes": [], "bases": []}
     statuses: list[str] = []
     quotes: list[str] = []
-    for answered, quote in rows:
+    bases: list[str] = []
+    for answered, quote, basis in rows:
         quotes.append(str(quote or ""))
+        bases.append(basis)
         if not answered:
+            statuses.append("missing")
+        elif basis in ("absence", "hedge"):
             statuses.append("missing")
         elif _quote_in_report(quote, report_body):
             statuses.append("answered")
         else:
             statuses.append("unknown")
-    return statuses, {"source": "llm", "seconds": elapsed, "error": "", "quotes": quotes}
+    return statuses, {"source": "llm", "seconds": elapsed, "error": "",
+                      "quotes": quotes, "bases": bases}
 
 
 def _strip_declaration_brackets(text: str) -> str | None:
