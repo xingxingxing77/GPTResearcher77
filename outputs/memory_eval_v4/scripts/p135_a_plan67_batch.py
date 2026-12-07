@@ -132,6 +132,34 @@ PHASES = {
         "answer_coverage_by_state": True,
         "declaration_gate": "false",
     },
+    # plan/75 §1：形状卷 v5 两遍 24 个开启单元（P75A/P75B），SV501–SV512；
+    # 答案覆盖检查开着、声明门按产品默认关闭（逐条列声明，声明门不调用）。
+    "75A": {
+        "frozen": ROOT / "outputs" / "wm_eval_shapes_v5" / "frozen",
+        "work_root": ROOT / "outputs" / "wm_eval_shapes_v5" / "work",
+        "out_root": "p75a",
+        "prefix": "P75A",
+        "tasks": [f"SV{501 + i}" for i in range(12)],
+        "passes": [1],
+        "states": ["on"],
+        "phase_tag": "75a",
+        "plan_coverage": "true",
+        "answer_coverage_by_state": True,
+        "declaration_gate": "false",
+    },
+    "75B": {
+        "frozen": ROOT / "outputs" / "wm_eval_shapes_v5" / "frozen",
+        "work_root": ROOT / "outputs" / "wm_eval_shapes_v5" / "work",
+        "out_root": "p75a_pass2",
+        "prefix": "P75B",
+        "tasks": [f"SV{501 + i}" for i in range(12)],
+        "passes": [1],
+        "states": ["on"],
+        "phase_tag": "75b",
+        "plan_coverage": "true",
+        "answer_coverage_by_state": True,
+        "declaration_gate": "false",
+    },
 }
 
 UNIT_TIMEOUT_SEC = 1800
