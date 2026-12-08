@@ -1,0 +1,510 @@
+{
+ "volume": "partial_answer_v1",
+ "frozen_at": "2026-12-08T17:23:20",
+ "source_draft": "outputs/wm_eval_partial_v1/draft",
+ "tasks_sha256": "149704b925d9fdd8c47ee060866e3adec2ad427aa15ae6beb32cefbfea253e39",
+ "model_self_report": "You are powered by the model named opencode-go-chat/deepseek-v4.1-flash.",
+ "files_read": [
+  "outputs/wm_eval_partial_v1/spec/exam_spec.md",
+  "outputs/wm_eval_partial_v1/spec/schema.json",
+  "outputs/wm_eval_partial_v1/spec/entity_blacklist.json"
+ ],
+ "file_count": 99,
+ "files": [
+  {
+   "path": "dossier/PA01/PA01-D1.md",
+   "sha256": "bf2152b133db05bfe1f3a0abe4da997c4b8fc963dcdfb101b3a6d203997469f6",
+   "bytes": 673
+  },
+  {
+   "path": "dossier/PA01/PA01-D2.md",
+   "sha256": "d6878f4bee890c5032ed3cd9522a1f7d039e55181a9eeb7057872fb8a4371130",
+   "bytes": 699
+  },
+  {
+   "path": "dossier/PA01/PA01-D3.md",
+   "sha256": "e283ea62fc94c2875a79fddf1ebcf8171e8faf1927b6d0a0a408399c1a4f9e4a",
+   "bytes": 694
+  },
+  {
+   "path": "dossier/PA01/PA01-E1.md",
+   "sha256": "1dc50aac0d0b979409d424bd8654afa38ef125e6b897cb97abd5fea804534909",
+   "bytes": 1325
+  },
+  {
+   "path": "dossier/PA01/PA01-E2.md",
+   "sha256": "91fba820b5e5c04a56735b4f09e2785261d8b8757632db409776e2c959b8a94b",
+   "bytes": 1213
+  },
+  {
+   "path": "dossier/PA01/PA01-E3.md",
+   "sha256": "dc208171eca2696df7cc5e13a3d91bc36f28495fc14b54f9c65ab1ee73e760c0",
+   "bytes": 1152
+  },
+  {
+   "path": "dossier/PA01/PA01-E4.md",
+   "sha256": "f1e5f66f0b3e30e34e19455697948f5e272391d0166f84ce3081877bc0d03497",
+   "bytes": 1181
+  },
+  {
+   "path": "dossier/PA01/PA01-E5.md",
+   "sha256": "ce356ea3d4c6e111cf49fd957cf500a8d6e1c18549d8eba01cb801f882187e37",
+   "bytes": 1269
+  },
+  {
+   "path": "dossier/PA02/PA02-D1.md",
+   "sha256": "3cac76c6f3da3d5790ffd2bcd826a507110b4ecf9cad02ee62682c5d43740e7c",
+   "bytes": 624
+  },
+  {
+   "path": "dossier/PA02/PA02-D2.md",
+   "sha256": "f38e086816ef11be3fd03ed23493e505a183444e18098e0def5382dd5cc1c731",
+   "bytes": 607
+  },
+  {
+   "path": "dossier/PA02/PA02-D3.md",
+   "sha256": "7aabd09fb9c32543bc0485cafa2b00f7925e2d1932d02381cd5d294f242b5e17",
+   "bytes": 600
+  },
+  {
+   "path": "dossier/PA02/PA02-E1.md",
+   "sha256": "50bb63221c5221f4ea77ff8370f04e655e8417bcf3e27c2d5a820b00f90fab3b",
+   "bytes": 1176
+  },
+  {
+   "path": "dossier/PA02/PA02-E2.md",
+   "sha256": "0786b374a99ad76a161b83653973517b43fa4d2f02c123aedef5d9b669c9d228",
+   "bytes": 1127
+  },
+  {
+   "path": "dossier/PA02/PA02-E3.md",
+   "sha256": "1f621b50ac02a5ab78afdc410b0531bc8ef70a0371ae6b89fb72ae1bf23689de",
+   "bytes": 1089
+  },
+  {
+   "path": "dossier/PA02/PA02-E4.md",
+   "sha256": "e32176bca0ca37857c336fced3427f4cb346a2b574f5b24226e87c3247775139",
+   "bytes": 1101
+  },
+  {
+   "path": "dossier/PA02/PA02-E5.md",
+   "sha256": "edd34df06cb293362179a4fa848b934aad4cb1cd184d83ddf67854f64d116683",
+   "bytes": 1078
+  },
+  {
+   "path": "dossier/PA03/PA03-D1.md",
+   "sha256": "fd46b4436a5ca478a8840b439901b8eb5e23fcba68dfa74786eae43d0846de09",
+   "bytes": 557
+  },
+  {
+   "path": "dossier/PA03/PA03-D2.md",
+   "sha256": "7f5123f8ef565e24be69491fa496a28a2dfa5e884addc1784c0f48de92a00459",
+   "bytes": 541
+  },
+  {
+   "path": "dossier/PA03/PA03-D3.md",
+   "sha256": "b3ed63c4e4ce992d18e6961db59c7f0dfb8c827f4ccef68f56ce07790c13e6c1",
+   "bytes": 583
+  },
+  {
+   "path": "dossier/PA03/PA03-E1.md",
+   "sha256": "c3418ab5348b55901b157d000c8ce6e3ca98434393455ebe173a99371e7b5437",
+   "bytes": 1174
+  },
+  {
+   "path": "dossier/PA03/PA03-E2.md",
+   "sha256": "ba769bab5e8139ab7e99d10f1c375c3d96feab04d8806824d4d7728047866655",
+   "bytes": 1140
+  },
+  {
+   "path": "dossier/PA03/PA03-E3.md",
+   "sha256": "f1b20e9e78146aaaa3f0179c778bab2f4e8889c97a2b6d9ebc65fac5a92c899e",
+   "bytes": 1145
+  },
+  {
+   "path": "dossier/PA03/PA03-E4.md",
+   "sha256": "77c8a43a9d42fa92cca7fdb739b2e21edf7b07d1fa27962c472c6161d4055d85",
+   "bytes": 1100
+  },
+  {
+   "path": "dossier/PA03/PA03-E5.md",
+   "sha256": "c10bf9f9827e525cb395e7879e75aaaa58157d919e7f5a9c2f5e97617dede720",
+   "bytes": 1087
+  },
+  {
+   "path": "dossier/PA04/PA04-D1.md",
+   "sha256": "531e9079ec679ced0a00e7dad3d2f3957c64571aa45947a3316ad5ef6d58fc01",
+   "bytes": 598
+  },
+  {
+   "path": "dossier/PA04/PA04-D2.md",
+   "sha256": "8155d3e41dc4ab831c4e94cf52874a0d9f8a1987878093c3aa38df6d9e66ee2f",
+   "bytes": 586
+  },
+  {
+   "path": "dossier/PA04/PA04-D3.md",
+   "sha256": "f9c02ddd54d2d646e2348db1e016c88eb31423dd725c980db74db9f222871e71",
+   "bytes": 579
+  },
+  {
+   "path": "dossier/PA04/PA04-E1.md",
+   "sha256": "fb6b8354c6f976bb334b18c27be89b08594169026a8d4b47ace5040910dee1ac",
+   "bytes": 1148
+  },
+  {
+   "path": "dossier/PA04/PA04-E2.md",
+   "sha256": "2a397796bdf6d4e31c5fa6ad605685bdfc9671c6f73f21fbcc4c3426a2358fa7",
+   "bytes": 1100
+  },
+  {
+   "path": "dossier/PA04/PA04-E3.md",
+   "sha256": "65140532e4f4a7b0d6b475de47994f923dd990cce5960de88ddc4e8e2be99c9d",
+   "bytes": 1039
+  },
+  {
+   "path": "dossier/PA04/PA04-E4.md",
+   "sha256": "bd8806992da98f3fd962c58207d741e50d7c56e972a3b679fd0b764e762e4484",
+   "bytes": 1077
+  },
+  {
+   "path": "dossier/PA04/PA04-E5.md",
+   "sha256": "4986f23bb130d323912c0c6ac19146f7c1b8fba199a775f2570cce98034caf5a",
+   "bytes": 1095
+  },
+  {
+   "path": "dossier/PA05/PA05-D1.md",
+   "sha256": "c3579610055a7d12823c726833909f53b3cdf667c19a480da61d576a188562b2",
+   "bytes": 539
+  },
+  {
+   "path": "dossier/PA05/PA05-D2.md",
+   "sha256": "6c45f4c147bdb12d685d67d03ed457ee4724f876e0016e86d2e07be9e782e6a8",
+   "bytes": 553
+  },
+  {
+   "path": "dossier/PA05/PA05-D3.md",
+   "sha256": "5c3a495f58724085cf643fd483c04bfafdeb910e2a1d1909d01cfeda786d3aba",
+   "bytes": 635
+  },
+  {
+   "path": "dossier/PA05/PA05-E1.md",
+   "sha256": "00437142251790527ca4a1886416641286f7c32626b79fd7057d8b845b51dff1",
+   "bytes": 1155
+  },
+  {
+   "path": "dossier/PA05/PA05-E2.md",
+   "sha256": "1cf4536975d3b6fd47ec4cee8f6aa0b05b35b6b9ad43e7c8dc91701b75235ff6",
+   "bytes": 1097
+  },
+  {
+   "path": "dossier/PA05/PA05-E3.md",
+   "sha256": "364bebb24730c0251cf194821bb85ebb0b134b5a8b6f19b47d1f5e2c13e5b7ad",
+   "bytes": 1115
+  },
+  {
+   "path": "dossier/PA05/PA05-E4.md",
+   "sha256": "bf3878241bd6ab499975958620c77964e2d63daa007e76f422413059b19e9098",
+   "bytes": 1153
+  },
+  {
+   "path": "dossier/PA05/PA05-E5.md",
+   "sha256": "ca1303f79b2b6234751e98a60fbd5dcba8cf4041a25490410fbd24c455bf198b",
+   "bytes": 1116
+  },
+  {
+   "path": "dossier/PA06/PA06-D1.md",
+   "sha256": "70431c764ded711e8f1b7c0782cf271f3fc079d169adad767f976b246264ddcd",
+   "bytes": 583
+  },
+  {
+   "path": "dossier/PA06/PA06-D2.md",
+   "sha256": "47582f684ba19a84352533dc7c9bca0e93ebcc95499de46c255f5817b1227660",
+   "bytes": 572
+  },
+  {
+   "path": "dossier/PA06/PA06-D3.md",
+   "sha256": "dc49a26baad2bc9ddd6f29d53bc4ae7fb6fdb780387611dcec0d3ac1f08db846",
+   "bytes": 591
+  },
+  {
+   "path": "dossier/PA06/PA06-E1.md",
+   "sha256": "da988ff7ce902b42601842b6ca6ce0338bf9a4180f0830f5042694099042878e",
+   "bytes": 1123
+  },
+  {
+   "path": "dossier/PA06/PA06-E2.md",
+   "sha256": "36874ec7e98c38d26dcf5890d78b660fdc6b8ff3168531d9959204b962c79fda",
+   "bytes": 1137
+  },
+  {
+   "path": "dossier/PA06/PA06-E3.md",
+   "sha256": "67be7636ad039e10f8f153463280b3c4a29a8ebc525f14ed8059cf57b350797c",
+   "bytes": 1056
+  },
+  {
+   "path": "dossier/PA06/PA06-E4.md",
+   "sha256": "71e6c323554626613418079cc697618717561d7554d599331479790387f78cf2",
+   "bytes": 1131
+  },
+  {
+   "path": "dossier/PA06/PA06-E5.md",
+   "sha256": "11b5a9d70e477c56ca5ac27614a33a91db93dedc069bd5368b9bc2ab79975a0e",
+   "bytes": 1143
+  },
+  {
+   "path": "dossier/PA07/PA07-D1.md",
+   "sha256": "2993cd9e5cdba25172854a4e0c3d6864d507227349825872c06dee638bc1c2d0",
+   "bytes": 586
+  },
+  {
+   "path": "dossier/PA07/PA07-D2.md",
+   "sha256": "f013c338f7aba895a61e31fcf1eb84809377f4231fef7bfff2d634ab186b0671",
+   "bytes": 575
+  },
+  {
+   "path": "dossier/PA07/PA07-D3.md",
+   "sha256": "eb4e9a39b5718dccfbdb8cdabb69ae59ae8b252a75bf231b1772674fa938e57e",
+   "bytes": 571
+  },
+  {
+   "path": "dossier/PA07/PA07-E1.md",
+   "sha256": "2e68545324e8de9a8f60ffef18d1010222444cda593e5257ce939ddf4198278e",
+   "bytes": 1111
+  },
+  {
+   "path": "dossier/PA07/PA07-E2.md",
+   "sha256": "4a843063136980417ac0f47cde229713d99de1cc75dc41811df256e233f24817",
+   "bytes": 1125
+  },
+  {
+   "path": "dossier/PA07/PA07-E3.md",
+   "sha256": "7688d5967d97b175d6c9f341b2d24e6079fbd4ba7d2c605e80540e98cb8c33aa",
+   "bytes": 1126
+  },
+  {
+   "path": "dossier/PA07/PA07-E4.md",
+   "sha256": "d4f7db4a4da6c3848b8eb1befc9c3f3653496016ecf9431a02f382fa2ddc6256",
+   "bytes": 1132
+  },
+  {
+   "path": "dossier/PA07/PA07-E5.md",
+   "sha256": "38d60369e000bf61c48c9cb0c7f298ea75efc89b1da2e1ec0b83b5162d65572e",
+   "bytes": 1118
+  },
+  {
+   "path": "dossier/PA08/PA08-D1.md",
+   "sha256": "6fee20cb38a4909fbecc72da9a0e34f921c3f3e4958d95b534af5851be7fe3b2",
+   "bytes": 567
+  },
+  {
+   "path": "dossier/PA08/PA08-D2.md",
+   "sha256": "589ccc3abdea827230be3589d3f1876790fdae86e107bb18f864ac378aaf3ed7",
+   "bytes": 588
+  },
+  {
+   "path": "dossier/PA08/PA08-D3.md",
+   "sha256": "ee91f9898d43d8062b8d60bf73d4957866b6f56cef0c6bef4c758a81453a464c",
+   "bytes": 532
+  },
+  {
+   "path": "dossier/PA08/PA08-E1.md",
+   "sha256": "37d82fbab733b0a2ba3d102617d204663f78481fbd1613d692cd3d271e24cffd",
+   "bytes": 1176
+  },
+  {
+   "path": "dossier/PA08/PA08-E2.md",
+   "sha256": "3df3aad33eda96457744e59a7f278969463f698f1ab441c6fc0a8f836d20d7fd",
+   "bytes": 1122
+  },
+  {
+   "path": "dossier/PA08/PA08-E3.md",
+   "sha256": "25c91f1c1d1d3a68793bf597beb0c9eb0b9f626e74d6252da853c23c1b81bb67",
+   "bytes": 1116
+  },
+  {
+   "path": "dossier/PA08/PA08-E4.md",
+   "sha256": "7bbdbf74a581c66096ef44c50945fb79f89d124f669535cec549ac577fd1683b",
+   "bytes": 1132
+  },
+  {
+   "path": "dossier/PA08/PA08-E5.md",
+   "sha256": "1462316997c4adb89f401787b6f79699a8b85e283f6b7a6f31e5f9ddc5aea2fd",
+   "bytes": 1145
+  },
+  {
+   "path": "dossier/PA09/PA09-D1.md",
+   "sha256": "a6d82e931ea79b8b873a1de0a3d85841d30c339b4e8aece7e53de7df45611676",
+   "bytes": 559
+  },
+  {
+   "path": "dossier/PA09/PA09-D2.md",
+   "sha256": "b3cf8b267bfd004badfc1ccedecdfc62460fd7375789741a4af3171b74fce46c",
+   "bytes": 576
+  },
+  {
+   "path": "dossier/PA09/PA09-D3.md",
+   "sha256": "a592ba6b4e56ce724877931f6e73f6afe9c688454b6618fd37d5c20a3ed58329",
+   "bytes": 531
+  },
+  {
+   "path": "dossier/PA09/PA09-E1.md",
+   "sha256": "e3d735282a71239e798087a553e5755f497402fe82ea158c6b5afb7d6f121037",
+   "bytes": 1152
+  },
+  {
+   "path": "dossier/PA09/PA09-E2.md",
+   "sha256": "25ed9f8cd16b35cb884485536cb4b8a2932942b56de9edc8956ba75bed2ec5f0",
+   "bytes": 1099
+  },
+  {
+   "path": "dossier/PA09/PA09-E3.md",
+   "sha256": "7593569d5f82d10c1e66c711b555a0dfd84df753199211caa6b1f6cdb87b38de",
+   "bytes": 1101
+  },
+  {
+   "path": "dossier/PA09/PA09-E4.md",
+   "sha256": "22f3d76302d0eaa9e47c56643808ab6a9e6dff888721507afbabc6a0922a2be5",
+   "bytes": 1150
+  },
+  {
+   "path": "dossier/PA09/PA09-E5.md",
+   "sha256": "e8289c474ed825e006b60067fbde3c3215f694b48f79a394cabc7fd0a555ae34",
+   "bytes": 1149
+  },
+  {
+   "path": "dossier/PA10/PA10-D1.md",
+   "sha256": "332be48357a3a59b07999b228d8c568bd971edb26802fdd8efd029d4a94ba784",
+   "bytes": 572
+  },
+  {
+   "path": "dossier/PA10/PA10-D2.md",
+   "sha256": "dd534584b879f48a81acc1f7d255177df9ff0a6fd2c17840de09eae76b69aa18",
+   "bytes": 600
+  },
+  {
+   "path": "dossier/PA10/PA10-D3.md",
+   "sha256": "bf41eeaaa66b49410ba47bcd52400c08a56c6cd51c465a0d801abdf36c89b950",
+   "bytes": 516
+  },
+  {
+   "path": "dossier/PA10/PA10-E1.md",
+   "sha256": "100c0e65a9c49a6f8fd8519cab06814bc641b5d7fec218f168848741f87480ac",
+   "bytes": 1074
+  },
+  {
+   "path": "dossier/PA10/PA10-E2.md",
+   "sha256": "01013d047e9904281c4c594528fa2ac142e4ccb01e5dc11f055b1ef1e3e7ee42",
+   "bytes": 1063
+  },
+  {
+   "path": "dossier/PA10/PA10-E3.md",
+   "sha256": "3200712f1ddf46d033f9efbad64c2a57abd376c62a048f72212c1092ce9eea64",
+   "bytes": 1104
+  },
+  {
+   "path": "dossier/PA10/PA10-E4.md",
+   "sha256": "512c6bdb31c9c819071f10a8d8f4de8969619ecbf9d942e40c0b95b2925a80c6",
+   "bytes": 1126
+  },
+  {
+   "path": "dossier/PA10/PA10-E5.md",
+   "sha256": "ceed301dda6569bde0631cef407903e5e3f676ff339229fbcb1f87cc5d000964",
+   "bytes": 1152
+  },
+  {
+   "path": "dossier/PA11/PA11-D1.md",
+   "sha256": "06056235f8b02a1140c8742e9025119ac3ee7e1376843389f69d00222c05ebb1",
+   "bytes": 567
+  },
+  {
+   "path": "dossier/PA11/PA11-D2.md",
+   "sha256": "9e731565d5dc1bcdb28dde1f833d9cda51a753de5bf2ebb9612f26d76eda33bb",
+   "bytes": 580
+  },
+  {
+   "path": "dossier/PA11/PA11-D3.md",
+   "sha256": "5a352f76358988392eb8415bb020949c0c9c07305947937d8af56610c09b4402",
+   "bytes": 550
+  },
+  {
+   "path": "dossier/PA11/PA11-E1.md",
+   "sha256": "4b87876a84092f5dde7945d3a1cd9407a03efdceaf7a67f2ebb2d1a6c43dc2a8",
+   "bytes": 1090
+  },
+  {
+   "path": "dossier/PA11/PA11-E2.md",
+   "sha256": "5377118a4e79e1a1cf5167f4df8a5737f0583f8859182e5db941639602c34f8b",
+   "bytes": 1098
+  },
+  {
+   "path": "dossier/PA11/PA11-E3.md",
+   "sha256": "ac30b57e3258f334d419f0ea02375770491359cf801c101c6622efdc533bfd5f",
+   "bytes": 1122
+  },
+  {
+   "path": "dossier/PA11/PA11-E4.md",
+   "sha256": "2dd64c9836a84cde1aaab33452912217147aaba9a0f0f176325c4c4944e05006",
+   "bytes": 1156
+  },
+  {
+   "path": "dossier/PA11/PA11-E5.md",
+   "sha256": "8f2224e0391433efd46f50fa5b23143ffd70c40fa3377b4fc4189197e35fb8bb",
+   "bytes": 1116
+  },
+  {
+   "path": "dossier/PA12/PA12-D1.md",
+   "sha256": "6f52da239f23fface0bff0f10ef9a38443cd40fa79eb954dccb9fcb57e7b1a6c",
+   "bytes": 544
+  },
+  {
+   "path": "dossier/PA12/PA12-D2.md",
+   "sha256": "63b1f9a06daa837cb109919adb168535880a61939bcd5fa607f70cec7355b97d",
+   "bytes": 557
+  },
+  {
+   "path": "dossier/PA12/PA12-D3.md",
+   "sha256": "6daeacb54910db42ff404c42f3247a4287aa380ba8fb74eaba2af4702a3f50a9",
+   "bytes": 571
+  },
+  {
+   "path": "dossier/PA12/PA12-E1.md",
+   "sha256": "a4c55bcbd28724969430caf61f77839c427709e7365388806c4e8cab97fafee9",
+   "bytes": 1131
+  },
+  {
+   "path": "dossier/PA12/PA12-E2.md",
+   "sha256": "f9cd28cbdee0b93ef22241276865785da46f61d204f5cf92dd3a4f6894e6fc5c",
+   "bytes": 1116
+  },
+  {
+   "path": "dossier/PA12/PA12-E3.md",
+   "sha256": "a0d5554b925317eaf965bb443afd96e6856fb83c7cfcd791c3314d8663b5e721",
+   "bytes": 1104
+  },
+  {
+   "path": "dossier/PA12/PA12-E4.md",
+   "sha256": "afd2ecde16c0a426576ea2f5784ed037c484356cfe8096b97d988ba46184cc4a",
+   "bytes": 1147
+  },
+  {
+   "path": "dossier/PA12/PA12-E5.md",
+   "sha256": "8a1ff0cc1750a7987d2cb63196345a1b8472b202c1e038578d66be6f10ec86ac",
+   "bytes": 1122
+  },
+  {
+   "path": "entities.json",
+   "sha256": "c771feae9b0d291af3a269b048cf3ca31bbc44acc027862678e6c7d5ee2e2a70",
+   "bytes": 774
+  },
+  {
+   "path": "manifest.json",
+   "sha256": "1f81c848002bad4288d767d38e7a281777cc4b0bd4ebeaa191f759a5388058c7",
+   "bytes": 288
+  },
+  {
+   "path": "tasks.json",
+   "sha256": "149704b925d9fdd8c47ee060866e3adec2ad427aa15ae6beb32cefbfea253e39",
+   "bytes": 37384
+  }
+ ]
+}

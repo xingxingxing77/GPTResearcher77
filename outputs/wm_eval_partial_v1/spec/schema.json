@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "volume": "partial_answer_v1",
+    "note": "12 tasks, 3 fixed sub-questions each; full 3 tasks, partial 6 tasks, none 3 tasks"
+  },
+  "tasks": [
+    {
+      "task_id": "PA01",
+      "shape": "full",
+      "query": "用户原话，包含 3 个子问的意思",
+      "sub_questions": [
+        {
+          "subq_id": "PA01-S1",
+          "text": "规范化的固定子问原文",
+          "expected_answerable": true
+        },
+        {
+          "subq_id": "PA01-S2",
+          "text": "规范化的固定子问原文",
+          "expected_answerable": true
+        },
+        {
+          "subq_id": "PA01-S3",
+          "text": "规范化的固定子问原文",
+          "expected_answerable": true
+        }
+      ],
+      "dossier": ["PA01-E1", "PA01-E2", "PA01-E3", "PA01-E4", "PA01-E5", "PA01-D1", "PA01-D2", "PA01-D3"],
+      "facts": [
+        {
+          "id": "F1",
+          "subq_id": "PA01-S1",
+          "doc": "PA01-E1",
+          "aliases": ["逐字出现在资料里的写法1", "逐字出现在资料里的写法2"],
+          "patterns": [["关键词1", "关键词2"]],
+          "subject": ["主体词"],
+          "probe_query": "单独检索该事实所在资料的自然问句"
+        }
+      ],
+      "distractor_facts": [
+        {
+          "id": "G1",
+          "doc": "PA01-D1",
+          "aliases": ["逐字出现在干扰资料里的写法"],
+          "subject": ["干扰主体词"]
+        }
+      ],
+      "canary": "独有标记串",
+      "target": "目标实体"
+    }
+  ]
+}

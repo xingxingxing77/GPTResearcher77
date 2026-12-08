@@ -1,0 +1,1544 @@
+{
+  "meta": {
+    "volume": "partial_answer_v1",
+    "note": "12 tasks, 3 fixed sub-questions each; full 3 tasks, partial 6 tasks, none 3 tasks; 36 sub-questions, 15 answerable, 21 missing; 30 facts, 96 dossier documents"
+  },
+  "tasks": [
+    {
+      "task_id": "PA01",
+      "shape": "full",
+      "query": "我们做窑炉配套采购，想先了解一下霜垒精陶这家公司。他们 2025 年的设计年产能是多少？烧结炉用的陶瓷辊棒最大长度能做到多少？2025 年新签的核心客户又有几家？",
+      "sub_questions": [
+        {
+          "subq_id": "PA01-S1",
+          "text": "霜垒精陶 2025 年的设计年产能是多少？",
+          "expected_answerable": true
+        },
+        {
+          "subq_id": "PA01-S2",
+          "text": "霜垒精陶烧结炉用陶瓷辊棒的最大长度规格是多少？",
+          "expected_answerable": true
+        },
+        {
+          "subq_id": "PA01-S3",
+          "text": "霜垒精陶 2025 年新增的核心客户有多少家？",
+          "expected_answerable": true
+        }
+      ],
+      "dossier": [
+        "PA01-E1",
+        "PA01-E2",
+        "PA01-E3",
+        "PA01-E4",
+        "PA01-E5",
+        "PA01-D1",
+        "PA01-D2",
+        "PA01-D3"
+      ],
+      "facts": [
+        {
+          "id": "F1",
+          "subq_id": "PA01-S1",
+          "doc": "PA01-E1",
+          "aliases": [
+            "1.8 万吨",
+            "18000 吨"
+          ],
+          "patterns": [
+            [
+              "设计",
+              "年产能"
+            ],
+            [
+              "产能",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "霜垒精陶",
+            "设计年产能"
+          ],
+          "probe_query": "霜垒精陶的设计年产能是多少？"
+        },
+        {
+          "id": "F2",
+          "subq_id": "PA01-S1",
+          "doc": "PA01-E1",
+          "aliases": [
+            "1500 吨",
+            "每月 1500 吨"
+          ],
+          "patterns": [
+            [
+              "设计",
+              "年产能"
+            ],
+            [
+              "产能",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "霜垒精陶",
+            "月产能"
+          ],
+          "probe_query": "霜垒精陶的设计年产能折合每月多少吨？"
+        },
+        {
+          "id": "F3",
+          "subq_id": "PA01-S2",
+          "doc": "PA01-E2",
+          "aliases": [
+            "3.6 米",
+            "3600 毫米"
+          ],
+          "patterns": [
+            [
+              "陶瓷辊棒",
+              "最大长度"
+            ],
+            [
+              "长度",
+              "规格"
+            ]
+          ],
+          "subject": [
+            "陶瓷辊棒",
+            "最大长度"
+          ],
+          "probe_query": "霜垒精陶的陶瓷辊棒最长能做到多少米？"
+        },
+        {
+          "id": "F4",
+          "subq_id": "PA01-S2",
+          "doc": "PA01-E2",
+          "aliases": [
+            "52 千克",
+            "单支 52 千克"
+          ],
+          "patterns": [
+            [
+              "陶瓷辊棒",
+              "最大长度"
+            ],
+            [
+              "长度",
+              "规格"
+            ]
+          ],
+          "subject": [
+            "陶瓷辊棒",
+            "单支重量"
+          ],
+          "probe_query": "霜垒精陶 3.6 米陶瓷辊棒单支有多重？"
+        },
+        {
+          "id": "F5",
+          "subq_id": "PA01-S3",
+          "doc": "PA01-E3",
+          "aliases": [
+            "27 家",
+            "二十七家"
+          ],
+          "patterns": [
+            [
+              "核心客户",
+              "多少家"
+            ],
+            [
+              "新增",
+              "客户"
+            ]
+          ],
+          "subject": [
+            "霜垒精陶",
+            "核心客户"
+          ],
+          "probe_query": "霜垒精陶 2025 年新增了多少家核心客户？"
+        },
+        {
+          "id": "F6",
+          "subq_id": "PA01-S3",
+          "doc": "PA01-E3",
+          "aliases": [
+            "9 家",
+            "9 家整机厂"
+          ],
+          "patterns": [
+            [
+              "核心客户",
+              "多少家"
+            ],
+            [
+              "新增",
+              "客户"
+            ]
+          ],
+          "subject": [
+            "核心客户",
+            "整机厂"
+          ],
+          "probe_query": "霜垒精陶新增核心客户里有多少家整机厂？"
+        }
+      ],
+      "distractor_facts": [
+        {
+          "id": "G1",
+          "doc": "PA01-D1",
+          "aliases": [
+            "6.2 万吨",
+            "62000 吨"
+          ],
+          "subject": [
+            "祁岭耐材"
+          ]
+        },
+        {
+          "id": "G2",
+          "doc": "PA01-D2",
+          "aliases": [
+            "34 台",
+            "三十四台"
+          ],
+          "subject": [
+            "砚川窑炉"
+          ]
+        },
+        {
+          "id": "G3",
+          "doc": "PA01-D3",
+          "aliases": [
+            "8600 元/吨"
+          ],
+          "subject": [
+            "陶瓷辊棒行业"
+          ]
+        }
+      ],
+      "canary": "SL-8827-QB",
+      "target": "霜垒精陶"
+    },
+    {
+      "task_id": "PA02",
+      "shape": "full",
+      "query": "我们在选冷链仓配供应商，想打听一下槐湾冷链。他们岭浦园区的冷库总容量有多大？2025 年新增了几个产地仓？全程温控达标率是多少？",
+      "sub_questions": [
+        {
+          "subq_id": "PA02-S1",
+          "text": "槐湾冷链岭浦园区的冷库总容量是多少？",
+          "expected_answerable": true
+        },
+        {
+          "subq_id": "PA02-S2",
+          "text": "槐湾冷链 2025 年新增的产地仓有几个？",
+          "expected_answerable": true
+        },
+        {
+          "subq_id": "PA02-S3",
+          "text": "槐湾冷链的全程温控达标率是多少？",
+          "expected_answerable": true
+        }
+      ],
+      "dossier": [
+        "PA02-E1",
+        "PA02-E2",
+        "PA02-E3",
+        "PA02-E4",
+        "PA02-E5",
+        "PA02-D1",
+        "PA02-D2",
+        "PA02-D3"
+      ],
+      "facts": [
+        {
+          "id": "F1",
+          "subq_id": "PA02-S1",
+          "doc": "PA02-E1",
+          "aliases": [
+            "12 万吨",
+            "120000 吨"
+          ],
+          "patterns": [
+            [
+              "冷库",
+              "总容量"
+            ],
+            [
+              "容量",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "槐湾冷链",
+            "冷库总容量"
+          ],
+          "probe_query": "槐湾冷链岭浦园区的冷库总容量是多少？"
+        },
+        {
+          "id": "F2",
+          "subq_id": "PA02-S1",
+          "doc": "PA02-E1",
+          "aliases": [
+            "7.2 万吨",
+            "72000 吨"
+          ],
+          "patterns": [
+            [
+              "冷库",
+              "总容量"
+            ],
+            [
+              "容量",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "槐湾冷链",
+            "低温库"
+          ],
+          "probe_query": "槐湾冷链冷库里的低温库有多少吨？"
+        },
+        {
+          "id": "F3",
+          "subq_id": "PA02-S2",
+          "doc": "PA02-E2",
+          "aliases": [
+            "9 个",
+            "九个"
+          ],
+          "patterns": [
+            [
+              "产地仓",
+              "几个"
+            ],
+            [
+              "新增",
+              "产地仓"
+            ]
+          ],
+          "subject": [
+            "槐湾冷链",
+            "产地仓"
+          ],
+          "probe_query": "槐湾冷链 2025 年新增了几个产地仓？"
+        },
+        {
+          "id": "F4",
+          "subq_id": "PA02-S2",
+          "doc": "PA02-E2",
+          "aliases": [
+            "1.5 万吨",
+            "15000 吨"
+          ],
+          "patterns": [
+            [
+              "产地仓",
+              "几个"
+            ],
+            [
+              "新增",
+              "产地仓"
+            ]
+          ],
+          "subject": [
+            "产地仓",
+            "新增库容"
+          ],
+          "probe_query": "槐湾冷链新增产地仓的库容合计多少吨？"
+        },
+        {
+          "id": "F5",
+          "subq_id": "PA02-S3",
+          "doc": "PA02-E3",
+          "aliases": [
+            "99.2%",
+            "温控达标率 99.2%"
+          ],
+          "patterns": [
+            [
+              "温控",
+              "达标率"
+            ],
+            [
+              "达标率",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "槐湾冷链",
+            "温控达标率"
+          ],
+          "probe_query": "槐湾冷链的全程温控达标率是多少？"
+        },
+        {
+          "id": "F6",
+          "subq_id": "PA02-S3",
+          "doc": "PA02-E3",
+          "aliases": [
+            "±0.4 摄氏度",
+            "0.4 摄氏度"
+          ],
+          "patterns": [
+            [
+              "温控",
+              "达标率"
+            ],
+            [
+              "达标率",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "槐湾冷链",
+            "库温波动"
+          ],
+          "probe_query": "槐湾冷链的库温波动控制在多少摄氏度以内？"
+        }
+      ],
+      "distractor_facts": [
+        {
+          "id": "G1",
+          "doc": "PA02-D1",
+          "aliases": [
+            "82%",
+            "出租率 82%"
+          ],
+          "subject": [
+            "雾凇仓储"
+          ]
+        },
+        {
+          "id": "G2",
+          "doc": "PA02-D2",
+          "aliases": [
+            "145 辆"
+          ],
+          "subject": [
+            "桦川冷运"
+          ]
+        },
+        {
+          "id": "G3",
+          "doc": "PA02-D3",
+          "aliases": [
+            "38 万吨"
+          ],
+          "subject": [
+            "区域冷链行业"
+          ]
+        }
+      ],
+      "canary": "HW-3150-LD",
+      "target": "槐湾冷链"
+    },
+    {
+      "task_id": "PA03",
+      "shape": "full",
+      "query": "合作社想采购收割机，先了解一下禾垛农机。他们主力联合收割机的额定喂入量是多少？2025 年服务作业面积有多大？备件 48 小时到位率是多少？",
+      "sub_questions": [
+        {
+          "subq_id": "PA03-S1",
+          "text": "禾垛农机主力联合收割机的额定喂入量是多少？",
+          "expected_answerable": true
+        },
+        {
+          "subq_id": "PA03-S2",
+          "text": "禾垛农机 2025 年的服务作业面积是多少？",
+          "expected_answerable": true
+        },
+        {
+          "subq_id": "PA03-S3",
+          "text": "禾垛农机的备件 48 小时到位率是多少？",
+          "expected_answerable": true
+        }
+      ],
+      "dossier": [
+        "PA03-E1",
+        "PA03-E2",
+        "PA03-E3",
+        "PA03-E4",
+        "PA03-E5",
+        "PA03-D1",
+        "PA03-D2",
+        "PA03-D3"
+      ],
+      "facts": [
+        {
+          "id": "F1",
+          "subq_id": "PA03-S1",
+          "doc": "PA03-E1",
+          "aliases": [
+            "每秒 12 公斤",
+            "12 kg/s"
+          ],
+          "patterns": [
+            [
+              "额定喂入量",
+              "多少"
+            ],
+            [
+              "联合收割机",
+              "额定喂入量"
+            ]
+          ],
+          "subject": [
+            "禾垛农机",
+            "额定喂入量"
+          ],
+          "probe_query": "禾垛农机主力收割机的额定喂入量是多少？"
+        },
+        {
+          "id": "F2",
+          "subq_id": "PA03-S1",
+          "doc": "PA03-E1",
+          "aliases": [
+            "每秒 13 公斤",
+            "13 kg/s"
+          ],
+          "patterns": [
+            [
+              "额定喂入量",
+              "多少"
+            ],
+            [
+              "联合收割机",
+              "额定喂入量"
+            ]
+          ],
+          "subject": [
+            "禾垛农机",
+            "最大喂入量"
+          ],
+          "probe_query": "禾垛农机主力收割机的最大喂入量是多少？"
+        },
+        {
+          "id": "F3",
+          "subq_id": "PA03-S2",
+          "doc": "PA03-E2",
+          "aliases": [
+            "186 万亩",
+            "1860000 亩"
+          ],
+          "patterns": [
+            [
+              "服务",
+              "作业面积"
+            ],
+            [
+              "作业面积",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "禾垛农机",
+            "服务作业面积"
+          ],
+          "probe_query": "禾垛农机 2025 年的服务作业面积是多少亩？"
+        },
+        {
+          "id": "F4",
+          "subq_id": "PA03-S2",
+          "doc": "PA03-E2",
+          "aliases": [
+            "7 个县",
+            "七个县"
+          ],
+          "patterns": [
+            [
+              "服务",
+              "作业面积"
+            ],
+            [
+              "作业面积",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "禾垛农机",
+            "跨区作业"
+          ],
+          "probe_query": "禾垛农机的跨区作业覆盖了几个县？"
+        },
+        {
+          "id": "F5",
+          "subq_id": "PA03-S3",
+          "doc": "PA03-E3",
+          "aliases": [
+            "96.5%",
+            "到位率 96.5%"
+          ],
+          "patterns": [
+            [
+              "备件",
+              "48 小时"
+            ],
+            [
+              "到位率",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "禾垛农机",
+            "备件到位率"
+          ],
+          "probe_query": "禾垛农机的备件 48 小时到位率是多少？"
+        },
+        {
+          "id": "F6",
+          "subq_id": "PA03-S3",
+          "doc": "PA03-E3",
+          "aliases": [
+            "3 个中心库",
+            "三个中心库"
+          ],
+          "patterns": [
+            [
+              "备件",
+              "48 小时"
+            ],
+            [
+              "到位率",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "禾垛农机",
+            "备件中心库"
+          ],
+          "probe_query": "禾垛农机在主要作业区设了几个备件中心库？"
+        }
+      ],
+      "distractor_facts": [
+        {
+          "id": "G1",
+          "doc": "PA03-D1",
+          "aliases": [
+            "2100 台"
+          ],
+          "subject": [
+            "陇埂农机"
+          ]
+        },
+        {
+          "id": "G2",
+          "doc": "PA03-D2",
+          "aliases": [
+            "4.3 亿元"
+          ],
+          "subject": [
+            "沃畴农机"
+          ]
+        },
+        {
+          "id": "G3",
+          "doc": "PA03-D3",
+          "aliases": [
+            "5.6 万台"
+          ],
+          "subject": [
+            "区域农机行业"
+          ]
+        }
+      ],
+      "canary": "HD-6604-NJ",
+      "target": "禾垛农机"
+    },
+    {
+      "task_id": "PA04",
+      "shape": "partial",
+      "query": "我们在评估功率器件供应商，想了解一下砾洲微电子。他们 8 英寸功率器件线的月产能是多少？2025 年研发投入占营收的比例是多少？车规级产品目前通过了哪些认证？",
+      "sub_questions": [
+        {
+          "subq_id": "PA04-S1",
+          "text": "砾洲微电子 8 英寸功率器件线的月产能是多少？",
+          "expected_answerable": true
+        },
+        {
+          "subq_id": "PA04-S2",
+          "text": "砾洲微电子 2025 年的研发投入占营收比例是多少？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA04-S3",
+          "text": "砾洲微电子的车规级产品目前通过了哪些认证？",
+          "expected_answerable": false
+        }
+      ],
+      "dossier": [
+        "PA04-E1",
+        "PA04-E2",
+        "PA04-E3",
+        "PA04-E4",
+        "PA04-E5",
+        "PA04-D1",
+        "PA04-D2",
+        "PA04-D3"
+      ],
+      "facts": [
+        {
+          "id": "F1",
+          "subq_id": "PA04-S1",
+          "doc": "PA04-E1",
+          "aliases": [
+            "3.2 万片",
+            "32000 片"
+          ],
+          "patterns": [
+            [
+              "8 英寸",
+              "月产能"
+            ],
+            [
+              "月产能",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "砾洲微电子",
+            "月产能"
+          ],
+          "probe_query": "砾洲微电子 8 英寸功率器件线每月产出多少片？"
+        },
+        {
+          "id": "F2",
+          "subq_id": "PA04-S1",
+          "doc": "PA04-E1",
+          "aliases": [
+            "38.4 万片",
+            "384000 片"
+          ],
+          "patterns": [
+            [
+              "8 英寸",
+              "月产能"
+            ],
+            [
+              "月产能",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "砾洲微电子",
+            "年化产能"
+          ],
+          "probe_query": "砾洲微电子 8 英寸功率器件线全年折算产能是多少片？"
+        }
+      ],
+      "distractor_facts": [
+        {
+          "id": "G1",
+          "doc": "PA04-D1",
+          "aliases": [
+            "9 万片"
+          ],
+          "subject": [
+            "汀岚晶圆"
+          ]
+        },
+        {
+          "id": "G2",
+          "doc": "PA04-D2",
+          "aliases": [
+            "1.2 亿只"
+          ],
+          "subject": [
+            "樾川封测"
+          ]
+        },
+        {
+          "id": "G3",
+          "doc": "PA04-D3",
+          "aliases": [
+            "11%"
+          ],
+          "subject": [
+            "功率器件行业"
+          ]
+        }
+      ],
+      "canary": "LZ-4826-WD",
+      "target": "砾洲微电子"
+    },
+    {
+      "task_id": "PA05",
+      "shape": "partial",
+      "query": "我们在做水务项目调研，想了解沐澜水务。他们的日供水能力是多少？智能水表覆盖了多少户？2025 年的管网漏损率是多少？",
+      "sub_questions": [
+        {
+          "subq_id": "PA05-S1",
+          "text": "沐澜水务的日供水能力是多少？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA05-S2",
+          "text": "沐澜水务智能水表的覆盖户数是多少？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA05-S3",
+          "text": "沐澜水务 2025 年的管网漏损率是多少？",
+          "expected_answerable": true
+        }
+      ],
+      "dossier": [
+        "PA05-E1",
+        "PA05-E2",
+        "PA05-E3",
+        "PA05-E4",
+        "PA05-E5",
+        "PA05-D1",
+        "PA05-D2",
+        "PA05-D3"
+      ],
+      "facts": [
+        {
+          "id": "F1",
+          "subq_id": "PA05-S3",
+          "doc": "PA05-E1",
+          "aliases": [
+            "8.4%",
+            "漏损率 8.4%"
+          ],
+          "patterns": [
+            [
+              "管网",
+              "漏损率"
+            ],
+            [
+              "漏损率",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "沐澜水务",
+            "管网漏损率"
+          ],
+          "probe_query": "沐澜水务 2025 年的管网漏损率是多少？"
+        },
+        {
+          "id": "F2",
+          "subq_id": "PA05-S3",
+          "doc": "PA05-E1",
+          "aliases": [
+            "1.3 个百分点",
+            "下降 1.3 个百分点"
+          ],
+          "patterns": [
+            [
+              "管网",
+              "漏损率"
+            ],
+            [
+              "漏损率",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "沐澜水务",
+            "漏损率变化"
+          ],
+          "probe_query": "沐澜水务的管网漏损率比上年下降了多少？"
+        }
+      ],
+      "distractor_facts": [
+        {
+          "id": "G1",
+          "doc": "PA05-D1",
+          "aliases": [
+            "1.9 亿吨"
+          ],
+          "subject": [
+            "潼溪供水"
+          ]
+        },
+        {
+          "id": "G2",
+          "doc": "PA05-D2",
+          "aliases": [
+            "78 万"
+          ],
+          "subject": [
+            "沛原水务"
+          ]
+        },
+        {
+          "id": "G3",
+          "doc": "PA05-D3",
+          "aliases": [
+            "11.2%"
+          ],
+          "subject": [
+            "区域供水行业"
+          ]
+        }
+      ],
+      "canary": "ML-2291-GS",
+      "target": "沐澜水务"
+    },
+    {
+      "task_id": "PA06",
+      "shape": "partial",
+      "query": "我们想给餐饮供应链找合作方，了解一下柘溪食品。他们 2025 年的营业收入是多少？2025 年研发费用花了多少？自有冷库的容积有多大？",
+      "sub_questions": [
+        {
+          "subq_id": "PA06-S1",
+          "text": "柘溪食品 2025 年的营业收入是多少？",
+          "expected_answerable": true
+        },
+        {
+          "subq_id": "PA06-S2",
+          "text": "柘溪食品 2025 年的研发费用是多少？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA06-S3",
+          "text": "柘溪食品的自有冷库容积是多少？",
+          "expected_answerable": false
+        }
+      ],
+      "dossier": [
+        "PA06-E1",
+        "PA06-E2",
+        "PA06-E3",
+        "PA06-E4",
+        "PA06-E5",
+        "PA06-D1",
+        "PA06-D2",
+        "PA06-D3"
+      ],
+      "facts": [
+        {
+          "id": "F1",
+          "subq_id": "PA06-S1",
+          "doc": "PA06-E1",
+          "aliases": [
+            "6.8 亿元",
+            "68000 万元"
+          ],
+          "patterns": [
+            [
+              "营业收入",
+              "多少"
+            ],
+            [
+              "营业收入",
+              "2025"
+            ]
+          ],
+          "subject": [
+            "柘溪食品",
+            "营业收入"
+          ],
+          "probe_query": "柘溪食品 2025 年的营业收入是多少？"
+        },
+        {
+          "id": "F2",
+          "subq_id": "PA06-S1",
+          "doc": "PA06-E1",
+          "aliases": [
+            "23%",
+            "增长 23%"
+          ],
+          "patterns": [
+            [
+              "营业收入",
+              "多少"
+            ],
+            [
+              "营业收入",
+              "2025"
+            ]
+          ],
+          "subject": [
+            "柘溪食品",
+            "营收增速"
+          ],
+          "probe_query": "柘溪食品 2025 年营业收入比上一年增长了多少？"
+        }
+      ],
+      "distractor_facts": [
+        {
+          "id": "G1",
+          "doc": "PA06-D1",
+          "aliases": [
+            "3.1 亿元"
+          ],
+          "subject": [
+            "芗野食品"
+          ]
+        },
+        {
+          "id": "G2",
+          "doc": "PA06-D2",
+          "aliases": [
+            "86 家"
+          ],
+          "subject": [
+            "稻禾工坊"
+          ]
+        },
+        {
+          "id": "G3",
+          "doc": "PA06-D3",
+          "aliases": [
+            "14%"
+          ],
+          "subject": [
+            "预制菜行业"
+          ]
+        }
+      ],
+      "canary": "ZX-5738-SP",
+      "target": "柘溪食品"
+    },
+    {
+      "task_id": "PA07",
+      "shape": "partial",
+      "query": "我们在做建材采购和节能评估，想了解岐岭建材。他们 2025 年的产能利用率是多少？加气混凝土板的单位产品综合能耗是多少？新生产线的投资额是多少？",
+      "sub_questions": [
+        {
+          "subq_id": "PA07-S1",
+          "text": "岐岭建材 2025 年的产能利用率是多少？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA07-S2",
+          "text": "岐岭建材加气混凝土板的单位产品综合能耗是多少？",
+          "expected_answerable": true
+        },
+        {
+          "subq_id": "PA07-S3",
+          "text": "岐岭建材新生产线的投资额是多少？",
+          "expected_answerable": false
+        }
+      ],
+      "dossier": [
+        "PA07-E1",
+        "PA07-E2",
+        "PA07-E3",
+        "PA07-E4",
+        "PA07-E5",
+        "PA07-D1",
+        "PA07-D2",
+        "PA07-D3"
+      ],
+      "facts": [
+        {
+          "id": "F1",
+          "subq_id": "PA07-S2",
+          "doc": "PA07-E1",
+          "aliases": [
+            "18.6 千克标准煤",
+            "每吨 18.6 千克标准煤"
+          ],
+          "patterns": [
+            [
+              "单位产品",
+              "综合能耗"
+            ],
+            [
+              "能耗",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "岐岭建材",
+            "单位产品综合能耗"
+          ],
+          "probe_query": "岐岭建材加气混凝土板每吨综合能耗是多少？"
+        },
+        {
+          "id": "F2",
+          "subq_id": "PA07-S2",
+          "doc": "PA07-E1",
+          "aliases": [
+            "12%",
+            "低 12%"
+          ],
+          "patterns": [
+            [
+              "单位产品",
+              "综合能耗"
+            ],
+            [
+              "能耗",
+              "多少"
+            ]
+          ],
+          "subject": [
+            "岐岭建材",
+            "能耗水平"
+          ],
+          "probe_query": "岐岭建材的单位产品综合能耗比行业准入限额低多少？"
+        }
+      ],
+      "distractor_facts": [
+        {
+          "id": "G1",
+          "doc": "PA07-D1",
+          "aliases": [
+            "78%"
+          ],
+          "subject": [
+            "硐岭建材"
+          ]
+        },
+        {
+          "id": "G2",
+          "doc": "PA07-D2",
+          "aliases": [
+            "2.6 亿元"
+          ],
+          "subject": [
+            "垌川墙材"
+          ]
+        },
+        {
+          "id": "G3",
+          "doc": "PA07-D3",
+          "aliases": [
+            "285 元"
+          ],
+          "subject": [
+            "加气混凝土板行业"
+          ]
+        }
+      ],
+      "canary": "QL-9043-JC",
+      "target": "岐岭建材"
+    },
+    {
+      "task_id": "PA08",
+      "shape": "partial",
+      "query": "我们计划做景区合作，想了解沧汀文旅。他们旗下景区的二次消费占比是多少？景区最大承载量是多少？2025 年接待游客多少人次？",
+      "sub_questions": [
+        {
+          "subq_id": "PA08-S1",
+          "text": "沧汀文旅旗下景区的二次消费占比是多少？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA08-S2",
+          "text": "沧汀文旅旗下景区的最大承载量是多少？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA08-S3",
+          "text": "沧汀文旅 2025 年接待游客多少人次？",
+          "expected_answerable": true
+        }
+      ],
+      "dossier": [
+        "PA08-E1",
+        "PA08-E2",
+        "PA08-E3",
+        "PA08-E4",
+        "PA08-E5",
+        "PA08-D1",
+        "PA08-D2",
+        "PA08-D3"
+      ],
+      "facts": [
+        {
+          "id": "F1",
+          "subq_id": "PA08-S3",
+          "doc": "PA08-E1",
+          "aliases": [
+            "214 万人次",
+            "2140000 人次"
+          ],
+          "patterns": [
+            [
+              "接待",
+              "游客"
+            ],
+            [
+              "游客",
+              "多少人次"
+            ]
+          ],
+          "subject": [
+            "沧汀文旅",
+            "接待游客量"
+          ],
+          "probe_query": "沧汀文旅 2025 年接待游客多少人次？"
+        },
+        {
+          "id": "F2",
+          "subq_id": "PA08-S3",
+          "doc": "PA08-E1",
+          "aliases": [
+            "18%",
+            "增长 18%"
+          ],
+          "patterns": [
+            [
+              "接待",
+              "游客"
+            ],
+            [
+              "游客",
+              "多少人次"
+            ]
+          ],
+          "subject": [
+            "沧汀文旅",
+            "游客增速"
+          ],
+          "probe_query": "沧汀文旅 2025 年接待游客量同比增长多少？"
+        }
+      ],
+      "distractor_facts": [
+        {
+          "id": "G1",
+          "doc": "PA08-D1",
+          "aliases": [
+            "41%"
+          ],
+          "subject": [
+            "鹭汀文旅"
+          ]
+        },
+        {
+          "id": "G2",
+          "doc": "PA08-D2",
+          "aliases": [
+            "1200 个"
+          ],
+          "subject": [
+            "沧浪研学"
+          ]
+        },
+        {
+          "id": "G3",
+          "doc": "PA08-D3",
+          "aliases": [
+            "168 元"
+          ],
+          "subject": [
+            "文旅行业"
+          ]
+        }
+      ],
+      "canary": "CT-7315-WL",
+      "target": "沧汀文旅"
+    },
+    {
+      "task_id": "PA09",
+      "shape": "partial",
+      "query": "我们在找原料药供应商，想了解韶华制药。他们完成注册审评的原料药品种有多少个？研发人员有多少人？原料药出口到哪些国家？",
+      "sub_questions": [
+        {
+          "subq_id": "PA09-S1",
+          "text": "韶华制药完成注册审评的原料药品种有多少个？",
+          "expected_answerable": true
+        },
+        {
+          "subq_id": "PA09-S2",
+          "text": "韶华制药的研发人员有多少人？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA09-S3",
+          "text": "韶华制药的原料药出口到哪些国家？",
+          "expected_answerable": false
+        }
+      ],
+      "dossier": [
+        "PA09-E1",
+        "PA09-E2",
+        "PA09-E3",
+        "PA09-E4",
+        "PA09-E5",
+        "PA09-D1",
+        "PA09-D2",
+        "PA09-D3"
+      ],
+      "facts": [
+        {
+          "id": "F1",
+          "subq_id": "PA09-S1",
+          "doc": "PA09-E1",
+          "aliases": [
+            "7 个",
+            "七个品种"
+          ],
+          "patterns": [
+            [
+              "注册审评",
+              "品种"
+            ],
+            [
+              "品种",
+              "多少个"
+            ]
+          ],
+          "subject": [
+            "韶华制药",
+            "注册审评品种"
+          ],
+          "probe_query": "韶华制药完成注册审评的原料药品种有多少个？"
+        },
+        {
+          "id": "F2",
+          "subq_id": "PA09-S1",
+          "doc": "PA09-E1",
+          "aliases": [
+            "新增 2 个",
+            "2 个品种"
+          ],
+          "patterns": [
+            [
+              "注册审评",
+              "品种"
+            ],
+            [
+              "品种",
+              "多少个"
+            ]
+          ],
+          "subject": [
+            "韶华制药",
+            "新增品种"
+          ],
+          "probe_query": "韶华制药 2025 年新增了几个完成注册审评的品种？"
+        }
+      ],
+      "distractor_facts": [
+        {
+          "id": "G1",
+          "doc": "PA09-D1",
+          "aliases": [
+            "260 人"
+          ],
+          "subject": [
+            "芪源药业"
+          ]
+        },
+        {
+          "id": "G2",
+          "doc": "PA09-D2",
+          "aliases": [
+            "12 个国家"
+          ],
+          "subject": [
+            "苓川生物"
+          ]
+        },
+        {
+          "id": "G3",
+          "doc": "PA09-D3",
+          "aliases": [
+            "42 美元"
+          ],
+          "subject": [
+            "原料药行业"
+          ]
+        }
+      ],
+      "canary": "SH-3892-ZY",
+      "target": "韶华制药"
+    },
+    {
+      "task_id": "PA10",
+      "shape": "none",
+      "query": "我们在做储能项目选型，想了解澧川储能。他们 2025 年的储能电芯出货量是多少？电芯循环寿命是多少次？海外订单占比是多少？",
+      "sub_questions": [
+        {
+          "subq_id": "PA10-S1",
+          "text": "澧川储能 2025 年的储能电芯出货量是多少？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA10-S2",
+          "text": "澧川储能的电芯循环寿命是多少次？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA10-S3",
+          "text": "澧川储能的海外订单占比是多少？",
+          "expected_answerable": false
+        }
+      ],
+      "dossier": [
+        "PA10-E1",
+        "PA10-E2",
+        "PA10-E3",
+        "PA10-E4",
+        "PA10-E5",
+        "PA10-D1",
+        "PA10-D2",
+        "PA10-D3"
+      ],
+      "facts": [],
+      "distractor_facts": [
+        {
+          "id": "G1",
+          "doc": "PA10-D1",
+          "aliases": [
+            "4.6 GWh"
+          ],
+          "subject": [
+            "朔野电芯"
+          ]
+        },
+        {
+          "id": "G2",
+          "doc": "PA10-D2",
+          "aliases": [
+            "8000 次"
+          ],
+          "subject": [
+            "沣泽电源"
+          ]
+        },
+        {
+          "id": "G3",
+          "doc": "PA10-D3",
+          "aliases": [
+            "35%"
+          ],
+          "subject": [
+            "储能行业"
+          ]
+        }
+      ],
+      "canary": "LC-5127-CN",
+      "target": "澧川储能"
+    },
+    {
+      "task_id": "PA11",
+      "shape": "none",
+      "query": "我们在为医院采购设备，想了解栎川医疗器械。他们持有的医疗器械注册证有多少张？研发人员有多少人？海外装机医院有多少家？",
+      "sub_questions": [
+        {
+          "subq_id": "PA11-S1",
+          "text": "栎川医疗器械持有的医疗器械注册证有多少张？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA11-S2",
+          "text": "栎川医疗器械的研发人员有多少人？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA11-S3",
+          "text": "栎川医疗器械的海外装机医院有多少家？",
+          "expected_answerable": false
+        }
+      ],
+      "dossier": [
+        "PA11-E1",
+        "PA11-E2",
+        "PA11-E3",
+        "PA11-E4",
+        "PA11-E5",
+        "PA11-D1",
+        "PA11-D2",
+        "PA11-D3"
+      ],
+      "facts": [],
+      "distractor_facts": [
+        {
+          "id": "G1",
+          "doc": "PA11-D1",
+          "aliases": [
+            "46 张"
+          ],
+          "subject": [
+            "梧岭医疗"
+          ]
+        },
+        {
+          "id": "G2",
+          "doc": "PA11-D2",
+          "aliases": [
+            "180 人"
+          ],
+          "subject": [
+            "樟岚仪器"
+          ]
+        },
+        {
+          "id": "G3",
+          "doc": "PA11-D3",
+          "aliases": [
+            "320 家"
+          ],
+          "subject": [
+            "医疗器械行业"
+          ]
+        }
+      ],
+      "canary": "LQ-8460-YL",
+      "target": "栎川医疗器械"
+    },
+    {
+      "task_id": "PA12",
+      "shape": "none",
+      "query": "我们在选工业软件供应商，想了解砚溪软件。他们的客户续费率是多少？研发投入是多少？2025 年新增客户多少家？",
+      "sub_questions": [
+        {
+          "subq_id": "PA12-S1",
+          "text": "砚溪软件的客户续费率是多少？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA12-S2",
+          "text": "砚溪软件的研发投入是多少？",
+          "expected_answerable": false
+        },
+        {
+          "subq_id": "PA12-S3",
+          "text": "砚溪软件 2025 年新增客户多少家？",
+          "expected_answerable": false
+        }
+      ],
+      "dossier": [
+        "PA12-E1",
+        "PA12-E2",
+        "PA12-E3",
+        "PA12-E4",
+        "PA12-E5",
+        "PA12-D1",
+        "PA12-D2",
+        "PA12-D3"
+      ],
+      "facts": [],
+      "distractor_facts": [
+        {
+          "id": "G1",
+          "doc": "PA12-D1",
+          "aliases": [
+            "92%"
+          ],
+          "subject": [
+            "霈云软件"
+          ]
+        },
+        {
+          "id": "G2",
+          "doc": "PA12-D2",
+          "aliases": [
+            "1.7 亿元"
+          ],
+          "subject": [
+            "溯川数据"
+          ]
+        },
+        {
+          "id": "G3",
+          "doc": "PA12-D3",
+          "aliases": [
+            "640 家"
+          ],
+          "subject": [
+            "工业软件行业"
+          ]
+        }
+      ],
+      "canary": "YX-2074-RJ",
+      "target": "砚溪软件"
+    }
+  ]
+}
