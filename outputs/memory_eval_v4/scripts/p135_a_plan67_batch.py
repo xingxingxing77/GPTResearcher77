@@ -160,6 +160,34 @@ PHASES = {
         "answer_coverage_by_state": True,
         "declaration_gate": "false",
     },
+    # plan/76 §12：部分回答卷 v1 两遍 24 个开启单元（P76A/P76B），PA01–PA12；
+    # 答案覆盖检查开着、声明门按产品默认关闭。
+    "76A": {
+        "frozen": ROOT / "outputs" / "wm_eval_partial_v1" / "frozen",
+        "work_root": ROOT / "outputs" / "wm_eval_partial_v1" / "work",
+        "out_root": "p76a",
+        "prefix": "P76A",
+        "tasks": [f"PA{i:02d}" for i in range(1, 13)],
+        "passes": [1],
+        "states": ["on"],
+        "phase_tag": "76a",
+        "plan_coverage": "true",
+        "answer_coverage_by_state": True,
+        "declaration_gate": "false",
+    },
+    "76B": {
+        "frozen": ROOT / "outputs" / "wm_eval_partial_v1" / "frozen",
+        "work_root": ROOT / "outputs" / "wm_eval_partial_v1" / "work",
+        "out_root": "p76a_pass2",
+        "prefix": "P76B",
+        "tasks": [f"PA{i:02d}" for i in range(1, 13)],
+        "passes": [1],
+        "states": ["on"],
+        "phase_tag": "76b",
+        "plan_coverage": "true",
+        "answer_coverage_by_state": True,
+        "declaration_gate": "false",
+    },
 }
 
 UNIT_TIMEOUT_SEC = 1800
