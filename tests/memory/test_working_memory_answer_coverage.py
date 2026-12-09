@@ -133,12 +133,12 @@ def _reply(answers: list[dict]) -> str:
     return json.dumps({"answers": answers}, ensure_ascii=False)
 
 
-def _answered(index: int, quote: str) -> dict:
-    return {"facet_index": index, "answered": True, "quote": quote}
+def _answered(index: int, quote: str, basis: str = "direct") -> dict:
+    return {"facet_index": index, "coverage": "full", "basis": basis, "quote": quote}
 
 
-def _missing(index: int) -> dict:
-    return {"facet_index": index, "answered": False, "quote": ""}
+def _missing(index: int, basis: str = "absence") -> dict:
+    return {"facet_index": index, "coverage": "none", "basis": basis, "quote": ""}
 
 
 def _write(monkeypatch, researcher, body: str, llm_reply, timeout: bool = False) -> tuple[str, dict]:
@@ -546,11 +546,11 @@ def test_quote_in_report_raw_mode_when_normalization_off(monkeypatch) -> None:
 # ---------------------------------------------------------------- plan/73：报告说没有该信息就算没答
 
 
-def _coverage_run(facet: str, body: str, answered: bool, basis: str, quote: str):
+def _coverage_run(facet: str, body: str, coverage: str, basis: str, quote: str):
     async def llm_call(prompt: str) -> str:
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
         return json.dumps({"answers": [
-            {"facet_index": 0, "answered": answered, "basis": basis, "quote": quote},
+            {"facet_index": 0, "coverage": coverage, "basis": basis, "quote": quote},
         ]}, ensure_ascii=False)
 
     return asyncio.run(
@@ -562,7 +562,7 @@ def test_denial_quote_is_missing_not_answered() -> None:
     """U2 否认句：模型说答了、依据是“报告说没有”，核对函数判未答。"""
     body = "报告未提供质保条款的具体内容。其他内容。"
     statuses, meta = _coverage_run(
-        "质保条款的具体内容是什么", body, True, "absence", "报告未提供质保条款的具体内容。"
+        "质保条款的具体内容是什么", body, "none", "absence", "报告未提供质保条款的具体内容。"
     )
     assert statuses == ["missing"] and meta["bases"] == ["absence"]
 
@@ -571,7 +571,7 @@ def test_existence_question_denial_is_answered() -> None:
     """U2 存在性问句：小问题问“有没有披露”，报告答“没有披露”就是已答。"""
     body = "报告未披露质保条款。"
     statuses, meta = _coverage_run(
-        "报告有没有披露质保条款", body, True, "existence", "报告未披露质保条款。"
+        "报告有没有披露质保条款", body, "full", "existence", "报告未披露质保条款。"
     )
     assert statuses == ["answered"] and meta["bases"] == ["existence"]
 
@@ -580,18 +580,50 @@ def test_hedge_is_missing_not_answered() -> None:
     """U2 可能性陈述：只给“可能 / 也许 / 值得关注”不算回答。"""
     body = "客户评价可能较好，具体反馈尚待观察。"
     statuses, _meta = _coverage_run(
-        "客户对服务的评价如何", body, True, "hedge", "客户评价可能较好，具体反馈尚待观察。"
+        "客户对服务的评价如何", body, "none", "hedge", "客户评价可能较好，具体反馈尚待观察。"
     )
     assert statuses == ["missing"]
 
 
-def test_partial_answer_without_denial_stays_answered() -> None:
-    """U3 部分回答：只答了一部分、没有否认其余，仍按“具体陈述”判已答。"""
-    body = "公司公布了收入和利润。"
-    statuses, _meta = _coverage_run(
-        "公司的收入和利润情况如何", body, True, "direct", "公司公布了收入和利润。"
+def test_partial_answer_with_verified_quote_is_answered() -> None:
+    """plan/77：模型给出 partial 且具体回答原句可验证时，对外记已答。"""
+    body = "报告给出了收入数据，未提供利润数据。"
+    statuses, meta = _coverage_run(
+        "公司的收入和利润情况如何", body, "partial", "direct", "报告给出了收入数据"
     )
     assert statuses == ["answered"]
+    assert meta["coverages"] == ["partial"]
+
+
+@pytest.mark.parametrize(
+    ("body", "quote"),
+    [
+        ("报告给出了收入数据，未提供利润数据。", ""),
+        ("报告给出了收入数据，未提供利润数据。", "报告给出了收入情况"),
+        ("报告给出了收入数据，未提供利润数据。", "这句不在报告里"),
+    ],
+)
+def test_partial_with_invalid_quote_is_unknown(body: str, quote: str) -> None:
+    """plan/77：partial 声称有答案，但原句为空、被改写或找不到时记 unknown。"""
+    statuses, meta = _coverage_run(
+        "公司的收入和利润情况如何", body, "partial", "direct", quote
+    )
+    assert statuses == ["unknown"]
+    assert meta["coverages"] == ["partial"]
+
+
+def test_invalid_coverage_is_unknown_not_fallback() -> None:
+    """plan/77：coverage 不合法时只把该方面记 unknown，不作废整次结果。"""
+    statuses, meta = _coverage_run(
+        "公司的收入和利润情况如何",
+        "报告给出了收入数据。",
+        "maybe",
+        "direct",
+        "报告给出了收入数据。",
+    )
+    assert statuses == ["unknown"]
+    assert meta["source"] == "llm"
+    assert meta["coverages"] == ["maybe"]
 
 
 SHAPE_FACETS = [
@@ -606,8 +638,8 @@ SHAPE_FACETS = [
 def test_absence_rule_is_shape_independent(facet: str) -> None:
     """U1：四种异形下，报告说没有该信息都判未答；存在性回答都判已答。"""
     body = "报告未提供相关信息。报告没有披露这件事。"
-    denied, _ = _coverage_run(facet, body, True, "absence", "报告未提供相关信息。")
-    existed, _ = _coverage_run(facet, body, True, "existence", "报告没有披露这件事。")
+    denied, _ = _coverage_run(facet, body, "none", "absence", "报告未提供相关信息。")
+    existed, _ = _coverage_run(facet, body, "full", "existence", "报告没有披露这件事。")
     assert denied == ["missing"]
     assert existed == ["answered"]
 
@@ -617,34 +649,40 @@ def test_absence_rule_is_shape_independent(facet: str) -> None:
 
 def test_parse_accepts_out_of_order_indexes_and_code_fence() -> None:
     reply = "```json\n" + json.dumps(
-        {"answers": [{"facet_index": 2, "answered": False, "quote": ""},
-                     {"facet_index": 0, "answered": True, "quote": "原句"},
-                     {"facet_index": 1, "answered": True, "quote": "另一句"}]}, ensure_ascii=False
+        {"answers": [{"facet_index": 2, "coverage": "none", "basis": "absence", "quote": ""},
+                     {"facet_index": 0, "coverage": "full", "basis": "direct", "quote": "原句"},
+                     {"facet_index": 1, "coverage": "partial", "basis": "direct", "quote": "另一句"}]},
+        ensure_ascii=False,
     ) + "\n```"
     rows, reason = writer_mod._parse_answer_coverage(reply, 3)
     assert reason == "" and rows == [
-        (True, "原句", "direct"), (True, "另一句", "direct"), (False, "", "direct")]
+        ("full", "原句", "direct"),
+        ("partial", "另一句", "direct"),
+        ("none", "", "absence"),
+    ]
 
 
 def test_parse_reads_basis_and_defaults_unknown_to_direct() -> None:
     reply = json.dumps({"answers": [
-        {"facet_index": 0, "answered": True, "basis": "absence", "quote": "q0"},
-        {"facet_index": 1, "answered": True, "basis": "existence", "quote": "q1"},
-        {"facet_index": 2, "answered": True, "basis": "hedge", "quote": "q2"},
-        {"facet_index": 3, "answered": False, "basis": "不认识", "quote": ""},
-        {"facet_index": 4, "answered": True, "quote": "q4"},
+        {"facet_index": 0, "coverage": "full", "basis": "absence", "quote": "q0"},
+        {"facet_index": 1, "coverage": "partial", "basis": "existence", "quote": "q1"},
+        {"facet_index": 2, "coverage": "none", "basis": "hedge", "quote": "q2"},
+        {"facet_index": 3, "coverage": "none", "basis": "不认识", "quote": ""},
+        {"facet_index": 4, "coverage": "full", "quote": "q4"},
     ]}, ensure_ascii=False)
     rows, reason = writer_mod._parse_answer_coverage(reply, 5)
     assert reason == "" and rows == [
-        (True, "q0", "absence"), (True, "q1", "existence"), (True, "q2", "hedge"),
-        (False, "", "direct"), (True, "q4", "direct")]
+        ("full", "q0", "absence"),
+        ("partial", "q1", "existence"),
+        ("none", "q2", "hedge"),
+        ("none", "", "direct"),
+        ("full", "q4", "direct"),
+    ]
 
 
-def test_parse_rejects_non_bool_answered_and_bad_shapes() -> None:
+def test_parse_keeps_invalid_coverage_for_facet_unknown_and_rejects_bad_shapes() -> None:
     cases = [
-        (_reply([{"facet_index": 0, "answered": "false", "quote": ""}]), 1, "parse_failed"),
-        (_reply([{"facet_index": 0, "quote": ""}]), 1, "parse_failed"),
-        (_reply([{"facet_index": True, "answered": False, "quote": ""}]), 1, "index_mismatch"),
+        (_reply([{"facet_index": True, "coverage": "none", "quote": ""}]), 1, "index_mismatch"),
         (_reply(["不是对象"]), 1, "parse_failed"),
         ("[1, 2, 3]", 3, "parse_failed"),
         ('{"answers": "x"}', 1, "parse_failed"),
@@ -653,6 +691,16 @@ def test_parse_rejects_non_bool_answered_and_bad_shapes() -> None:
         rows, got = writer_mod._parse_answer_coverage(reply, count)
         assert rows is None and got == reason, (reply, reason)
 
+    rows, reason = writer_mod._parse_answer_coverage(
+        _reply([{"facet_index": 0, "coverage": "maybe", "quote": ""}]), 1
+    )
+    assert reason == "" and rows == [("maybe", "", "direct")]
+
+    rows, reason = writer_mod._parse_answer_coverage(
+        _reply([{"facet_index": 0, "quote": ""}]), 1
+    )
+    assert reason == "" and rows == [("", "", "direct")]
+
 
 # ---------------------------------------------------------------- plan/70 修法二：加严命令与摘句留存
 
@@ -660,8 +708,15 @@ def test_parse_rejects_non_bool_answered_and_bad_shapes() -> None:
 def test_hardened_prompt_has_sentence_once_and_no_dead_layers() -> None:
     suffix = "摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。"
     assert writer_mod._ANSWER_COVERAGE_PROMPT.count(suffix) == 1
-    anchor = "判“未回答”时 quote 留空。"
-    assert writer_mod._ANSWER_COVERAGE_PROMPT.index(suffix) > writer_mod._ANSWER_COVERAGE_PROMPT.index(anchor)
+    multipart = (
+        "如果一条小问题包含多个待答点，先逐个看待答点是否在报告中有具体回答。"
+        "只要至少一个待答点有具体回答，整条小问题按“已回答”处理，"
+        "使用该具体回答的原句作为依据；只有所有待答点都没有具体回答时，才判未回答。"
+        "某个待答点明确没有资料，不得覆盖另一个待答点已经给出的具体回答。"
+    )
+    assert writer_mod._ANSWER_COVERAGE_PROMPT.count(multipart) == 1
+    assert writer_mod._ANSWER_COVERAGE_PROMPT.index(multipart) > writer_mod._ANSWER_COVERAGE_PROMPT.index(suffix)
+    assert "coverage 为 none 时 quote 留空。" in writer_mod._ANSWER_COVERAGE_PROMPT
     assert "示例" not in writer_mod._ANSWER_COVERAGE_PROMPT
     # plan/70 §3.1.1 规则 3/4 判定不加第 2、3 层：不实现、不留死代码
     assert not hasattr(writer_mod, "_ANSWER_QUOTE_SIM_THRESHOLD")
@@ -678,9 +733,9 @@ def test_check_answer_coverage_llm_keeps_raw_quotes_and_statuses() -> None:
     async def llm_call(prompt: str) -> str:
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
         return json.dumps({"answers": [
-            {"facet_index": 0, "answered": True, "quote": "报告里的原句。"},
-            {"facet_index": 1, "answered": True, "quote": "改写过的句子。"},
-            {"facet_index": 2, "answered": False, "quote": ""},
+            {"facet_index": 0, "coverage": "full", "basis": "direct", "quote": "报告里的原句。"},
+            {"facet_index": 1, "coverage": "partial", "basis": "direct", "quote": "改写过的句子。"},
+            {"facet_index": 2, "coverage": "none", "basis": "absence", "quote": ""},
         ]}, ensure_ascii=False)
 
     body = "报告里的原句。别的内容。"
@@ -689,6 +744,7 @@ def test_check_answer_coverage_llm_keeps_raw_quotes_and_statuses() -> None:
     )
     assert statuses == ["answered", "unknown", "missing"]
     assert (meta["source"], meta["error"]) == ("llm", "")
+    assert meta["coverages"] == ["full", "partial", "none"]
     # 判了已答、原句对不上的，原样摘句也留存（供事后复核）
     assert meta["quotes"] == ["报告里的原句。", "改写过的句子。", ""]
 
