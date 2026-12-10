@@ -262,13 +262,17 @@ def test_product_prompt_is_the_calibrated_v1_plus_plan70_sentence() -> None:
 
     expected = expected_from(replay.PROMPT_V1)
     assert expected.count(suffix) == 1
-    # 判定规则部分以校准 v1＋plan/70 加严句为底；plan/73 在其后补规则 5、6 和 basis 字段。
+    # 判定规则部分以校准 v1＋plan/70 加严句为底；plan/80 在其后补 slot 与确认字段。
     base_rules = expected.split("\n\n只输出 JSON", 1)[0]
     assert writer_mod._ANSWER_COVERAGE_PROMPT.startswith(base_rules)
     assert writer_mod._ANSWER_COVERAGE_PROMPT.count(suffix) == 1
     assert "报告正文明确说“没有该信息 / 资料未提供 / 无法确认”时，算未回答" in writer_mod._ANSWER_COVERAGE_PROMPT
     assert "这类推测时，不算已回答" in writer_mod._ANSWER_COVERAGE_PROMPT
-    assert '"basis": "direct"' in writer_mod._ANSWER_COVERAGE_PROMPT
+    assert '"slots": [{"slot":' in writer_mod._ANSWER_COVERAGE_PROMPT
+    assert '"state": "met"' in writer_mod._ANSWER_COVERAGE_PROMPT
+    assert '"kind": "direct"' in writer_mod._ANSWER_COVERAGE_PROMPT
+    assert '"confirmation_required": false' in writer_mod._ANSWER_COVERAGE_PROMPT
+    assert '"confirmation_quote": ""' in writer_mod._ANSWER_COVERAGE_PROMPT
     assert writer_mod._ANSWER_COVERAGE_PROMPT.endswith('facet_index 从 0 开始，与方面清单顺序一致；条数必须等于方面数。')
     assert "示例" not in writer_mod._ANSWER_COVERAGE_PROMPT
     # 输入拼法也与校准重放一致：任务 → 方面清单 → 报告正文

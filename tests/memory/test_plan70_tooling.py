@@ -34,10 +34,14 @@ def test_prompt_v2_is_frozen_v1_plus_suffix_once():
     base_rules = expected.split("\n\n只输出 JSON", 1)[0]
     assert product.startswith(base_rules)
     assert "示例" not in product
-    # plan/73 起产品提示词在 v2 的规则部分之后补规则 5、6 和 basis 字段
+    # plan/80 起产品提示词在 v2 的规则部分之后补 slot 与确认字段
     assert "报告正文明确说“没有该信息 / 资料未提供 / 无法确认”时，算未回答" in product
     assert "这类推测时，不算已回答" in product
-    assert '"basis": "direct"' in product
+    assert '"slots": [{"slot":' in product
+    assert '"state": "met"' in product
+    assert '"kind": "direct"' in product
+    assert '"confirmation_required": false' in product
+    assert '"confirmation_quote": ""' in product
 
 
 def test_frozen_v1_matches_plan69_appendix():

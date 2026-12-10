@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+from dataclasses import asdict
 
 import pytest
 
@@ -582,6 +583,23 @@ def test_record_facet_answers_ignores_extra_rows() -> None:
     assert ctx.state.facets[0].answer_status == "missing"
 
 
+def test_record_facet_answers_saves_serializable_slots() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets([FacetStatus(facet_id=1, text="甲乙丙丁")])
+    slots = [
+        _slot("甲乙", "met", "报告原句。"),
+        _slot("丙丁", "unmet"),
+    ]
+    ctx.record_facet_answers([{
+        "status": "answered",
+        "quote": "报告原句。",
+        "raw": "报告原句。",
+        "verified_by": "l1",
+        "slots": slots,
+    }])
+    assert asdict(ctx.state.facets[0])["slots"] == slots
+
+
 # ---------------------------------------------------------------- 原句校验的写法统一
 
 
@@ -771,6 +789,7 @@ def test_coverage_uses_multiword_connectors_without_deleting_single_chars() -> N
         "参与和共享以及技术方案",
         [_slot("参与和共享", "unmet")],
     ) == ["技术方案"]
+    assert writer_mod._coverage_residual_segments("怎样的部署方式", []) == ["部署方式"]
     assert writer_mod._coverage_residual_segments(
         "参与和共享资料",
         [],
