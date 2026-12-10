@@ -40,6 +40,8 @@ logger = logging.getLogger("research")
 
 # 报告末尾声明小节的标题（固定文案）。写报告与判分都按它定位这一小节。
 DECLARATION_HEADING = "未覆盖/未完成方面"
+CONFIRMATION_HEADING = "需要确认的信息"
+CONFIRMATION_VERIFIED_BY = "confirmation"
 
 # plan/70 修法一：声明小节的两种形态。
 # False：只印数量，不逐条列方面文字，也不调模型；
@@ -54,7 +56,13 @@ _DECLARATION_COUNT_LINE = (
     "（为避免列出您没有问到的内容，此处不逐条列出）"
 )
 
-__all__ = ["DECLARATION_HEADING", "ContextDeps", "ResearchContext"]
+__all__ = [
+    "CONFIRMATION_HEADING",
+    "CONFIRMATION_VERIFIED_BY",
+    "DECLARATION_HEADING",
+    "ContextDeps",
+    "ResearchContext",
+]
 
 
 @dataclass
@@ -324,9 +332,10 @@ class ResearchContext:
     def record_facet_answers(self, answers: Iterable[Any]) -> int:
         """plan/69：按方面顺序写入答案层结论。
 
-        answers 每项为 (状态, 摘句) 二元组，或带 status/quote/raw/verified_by 的字典
-        （plan/70 修法二：模型原样摘句留存，校验没过也存）。整次核对没完成的跑
-        不会调到这里，方面保持 unknown。返回写入的方面数。
+        answers 每项为 (状态, 摘句) 二元组，或带 status/quote/raw/verified_by/
+        confirmation_required/confirmation_quote 的字典（plan/70 修法二：模型原样
+        摘句留存，校验没过也存）。整次核对没完成的跑不会调到这里，方面保持 unknown。
+        返回写入的方面数。
         """
         written = 0
         for facet, item in zip(self._state.facets, answers):
@@ -335,11 +344,19 @@ class ResearchContext:
                 quote = str(item.get("quote") or "")
                 raw = str(item.get("raw") or "")
                 verified = str(item.get("verified_by") or "")
+                confirmation_required = bool(item.get("confirmation_required", False))
+                confirmation_quote = str(item.get("confirmation_quote") or "")
             else:
                 status, quote = item
                 quote = str(quote or "")
                 raw = quote
                 verified = "l1" if status == "answered" else ""
+                confirmation_required = False
+                confirmation_quote = ""
+            if status == "answered" and confirmation_required:
+                quote = confirmation_quote
+                raw = confirmation_quote
+                verified = CONFIRMATION_VERIFIED_BY
             facet.answer_status = status if status in ("answered", "missing", "unknown") else "unknown"
             facet.answer_quote = quote if facet.answer_status == "answered" else ""
             facet.answer_quote_raw = raw
@@ -435,6 +452,35 @@ class ResearchContext:
             elif facet.answer_status == "unknown" and st.answer_coverage_measured:
                 entries.append({"index": index, "kind": "unknown", "text": facet.text, "suffix": ""})
         return entries
+
+    def confirmation_entries(self) -> list[dict]:
+        """已答但只说明“资料未确认”的方面，按方面顺序返回。"""
+        return [
+            {
+                "index": index,
+                "text": facet.text,
+                "confirmation_required": True,
+                "confirmation_quote": facet.answer_quote,
+            }
+            for index, facet in enumerate(self._state.facets)
+            if (
+                facet.answer_status == "answered"
+                and facet.answer_verified_by == CONFIRMATION_VERIFIED_BY
+                and bool(facet.answer_quote)
+            )
+        ]
+
+    def confirmation_declaration(self) -> str:
+        """报告末尾的“需要确认的信息”小节；没有确认条目不输出空小节。"""
+        entries = self.confirmation_entries()
+        if not entries:
+            return ""
+        lines = [
+            f"- {entry['text']}：公开资料尚未确认，需进一步核实。"
+            f"原文：{entry['confirmation_quote']}"
+            for entry in entries
+        ]
+        return f"## {CONFIRMATION_HEADING}\n\n" + "\n".join(lines)
 
     def coverage_declaration(
         self,

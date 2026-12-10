@@ -350,6 +350,36 @@ def test_default_count_only_no_section_when_nothing_to_declare(monkeypatch) -> N
     assert calls == [] and HEADING not in report
 
 
+def test_confirmation_only_skips_declaration_gate(monkeypatch, list_facets) -> None:
+    shape = {
+        "query": "公开资料是否披露后续安排？",
+        "facets": ["是否披露后续安排", "普通方面", "另一个普通方面"],
+    }
+    researcher = _make_researcher(shape)
+    confirmation_quote = "公开资料尚未披露后续安排，需进一步核实。"
+    facets = researcher.research_context.state.facets
+    facets[0].answer_status = "answered"
+    facets[0].answer_quote = confirmation_quote
+    facets[0].answer_verified_by = "confirmation"
+    for facet in facets[1:]:
+        facet.answer_status = "answered"
+        facet.answer_quote = "已有明确回答。"
+        facet.answer_verified_by = "l1"
+    report, calls = _write(
+        monkeypatch,
+        researcher,
+        "不该调用声明门",
+        body=f"{confirmation_quote}\n\n已有明确回答。",
+    )
+    assert calls == []
+    assert "## 需要确认的信息" in report
+    assert (
+        f"- {shape['facets'][0]}：公开资料尚未确认，需进一步核实。"
+        f"原文：{confirmation_quote}"
+    ) in report
+    assert "## 未覆盖/未完成方面" not in report
+
+
 # ---------------------------------------------------------------- 确认函数（模块级）
 
 def test_confirm_prompt_and_parse_roundtrip() -> None:

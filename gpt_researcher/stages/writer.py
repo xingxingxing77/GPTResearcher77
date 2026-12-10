@@ -20,7 +20,7 @@ from ..actions import (
     write_conclusion,
     write_report_introduction,
 )
-from ..context.research_context import DECLARATION_HEADING
+from ..context.research_context import CONFIRMATION_VERIFIED_BY, DECLARATION_HEADING
 from ..context import research_context as research_context_mod
 from ..utils.llm import construct_subtopics, create_chat_completion
 
@@ -48,17 +48,18 @@ _ANSWER_COVERAGE_PROMPT = """你是研究报告的答案覆盖检查器。给定
 2. 只看报告正文。不要用你自己的知识替报告补答，也不要评价回答对不对、全不全。
 3. 方面清单里的每一个方面都要给出结论，一个都不能漏。
 4. 判“已回答”时，从报告正文原样摘录一句能回答该方面的话；判“未回答”时 quote 留空。摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。
-5. 报告正文明确说“没有该信息 / 资料未提供 / 无法确认”时，算未回答；但如果方面本身问的就是“有没有 / 是否披露 / 是否存在”，报告回答“没有 / 未披露 / 不存在”就是回答了该方面，算已回答。
+5. 报告正文明确说“没有该信息 / 资料未提供 / 无法确认”时，算未回答；但如果方面本身问的就是“有没有 / 是否披露 / 是否存在”，报告回答“没有 / 不存在”就是回答了该方面，算已回答。
 6. 报告只给“可能 / 也许 / 值得关注 / 尚待观察”这类推测时，不算已回答。
+7. 如果方面本身是存在性问句，而报告只说当前资料未披露、无法确认或需进一步核实，因而不能确定“有”还是“没有”：answered 仍为 true，confirmation_required 为 true，confirmation_quote 必须逐字摘录报告正文里的原句；其他情况下 confirmation_required 为 false，confirmation_quote 留空。
 
 每条结论还要给一个 basis（依据类型）：
 - direct：报告给了具体陈述，直接回答了该方面；
 - absence：报告明确说没有该信息、资料未提供或无法确认（方面本身不是问“有没有 / 是否披露”时用这个）；
 - hedge：报告只给了可能性或推测；
-- existence：方面本身问的是“有没有 / 是否披露 / 是否存在”，报告回答“没有 / 未披露 / 不存在”。
+- existence：方面本身问的是“有没有 / 是否披露 / 是否存在”，报告明确回答“没有 / 不存在”，或只说明资料未披露、无法确认并已标记为待确认。
 
 只输出 JSON，不要解释：
-{"answers": [{"facet_index": 0, "answered": true, "basis": "direct", "quote": "报告原句"}, {"facet_index": 1, "answered": false, "basis": "absence", "quote": ""}]}
+{"answers": [{"facet_index": 0, "answered": true, "basis": "direct", "quote": "报告原句", "confirmation_required": false, "confirmation_quote": ""}, {"facet_index": 1, "answered": true, "basis": "existence", "quote": "报告中的不确定原句", "confirmation_required": true, "confirmation_quote": "报告中的不确定原句"}]}
 facet_index 从 0 开始，与方面清单顺序一致；条数必须等于方面数。"""
 
 # plan/69：答案覆盖检查等待上限。校准重放对本次调用实测 21 次：2.2–118.1 秒，
@@ -131,6 +132,12 @@ def _quote_in_report(quote: str, report_body: str) -> bool:
     return bool(needle) and needle in _normalize_quote_text(report_body)
 
 
+def _confirmation_quote_in_report(quote: str, report_body: str) -> bool:
+    """确认原句必须逐字出现在报告正文，不接受改写。"""
+    text = str(quote or "")
+    return bool(text.strip()) and text in (report_body or "")
+
+
 def _build_answer_coverage_prompt(query: str, facets: list[str], report_body: str) -> str:
     lines = [f"原始任务：{query}", "方面清单（编号从 0 开始）："]
     lines += [f"{i}. {text}" for i, text in enumerate(facets)]
@@ -142,12 +149,13 @@ def _build_answer_coverage_prompt(query: str, facets: list[str], report_body: st
 _BASIS_KINDS = ("direct", "absence", "hedge", "existence")
 
 
-def _parse_answer_coverage(raw: str, count: int) -> tuple[list[tuple[bool, str, str]] | None, str]:
-    """解析答案覆盖检查的 JSON，返回 (按方面顺序的 (答没答, 摘句, 依据类型) 列表, 失败原因)。
+def _parse_answer_coverage(raw: str, count: int) -> tuple[list[dict] | None, str]:
+    """解析答案覆盖检查的 JSON，返回按方面顺序的结论列表与失败原因。
 
     列表为 None 表示整次核对作废：格式解析失败 / 条数对不上 / 编号对不上。
     编号不要求按顺序输出，但必须与 0..count-1 一一对应。
     basis 可省略或写法不认识：按 direct（直接回答）处理，不让旧输出或小毛病整次作废。
+    confirmation_required 可省略，默认 false；出现时必须是布尔值。
     """
     try:
         parsed = json_repair.loads(raw or "")
@@ -160,7 +168,7 @@ def _parse_answer_coverage(raw: str, count: int) -> tuple[list[tuple[bool, str, 
         return None, "parse_failed"
     if len(answers) != count:
         return None, "count_mismatch"
-    by_index: dict[int, tuple[bool, str, str]] = {}
+    by_index: dict[int, dict] = {}
     for item in answers:
         if not isinstance(item, dict):
             return None, "parse_failed"
@@ -173,7 +181,16 @@ def _parse_answer_coverage(raw: str, count: int) -> tuple[list[tuple[bool, str, 
         basis = item.get("basis")
         if not isinstance(basis, str) or basis not in _BASIS_KINDS:
             basis = "direct"
-        by_index[index] = (answered, str(item.get("quote") or ""), basis)
+        confirmation_required = item.get("confirmation_required", False)
+        if not isinstance(confirmation_required, bool):
+            return None, "parse_failed"
+        by_index[index] = {
+            "answered": answered,
+            "quote": str(item.get("quote") or ""),
+            "basis": basis,
+            "confirmation_required": confirmation_required,
+            "confirmation_quote": str(item.get("confirmation_quote") or ""),
+        }
     return [by_index[i] for i in range(count)], ""
 
 
@@ -183,12 +200,15 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
     模块级函数：产品写报告流程与重放脚本都调它，保证是同一份逻辑。
     llm_call 是 async (prompt: str) -> str。等待上限 _ANSWER_COVERAGE_TIMEOUT_S；
     超时、出错、空文本、解析失败、条数或编号对不上 → 返回 (None, meta) 整次作废。
-    返回 (按方面顺序的状态列表 answered/missing/unknown, meta{source, seconds, error, quotes, bases})；
-    quotes 是模型的原样摘句（与方面顺序对齐，供账本留存），校验没过也保留。
+    返回 (按方面顺序的状态列表 answered/missing/unknown, meta{source, seconds, error,
+    quotes, bases, confirmation_required, confirmation_quotes})；摘句字段均与方面顺序
+    对齐并保留模型原样输出，校验没过也保留。
 
     plan/73：报告自己说"没有该信息 / 资料未提供 / 无法确认"时，模型标 basis=absence，
     核对函数判未答；只给推测标 basis=hedge，也判未答；方面本身问"有没有 / 是否披露"、
-    报告答"没有 / 未披露"时模型标 basis=existence，按已回答走原句校验。
+    报告答确定“没有”时模型标 basis=existence，按已回答走原句校验。存在性问句只给
+    “资料未披露 / 无法确认 / 需进一步核实”时仍记 answered，但 confirmation_quote
+    必须逐字出现在报告正文；找不到则整条记 unknown。
     """
     facets = [str(text or "") for text in (facet_texts or [])]
     prompt = _build_answer_coverage_prompt(query, facets, report_body)
@@ -202,22 +222,41 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
             "error": type(exc).__name__,
             "quotes": [],
             "bases": [],
+            "confirmation_required": [],
+            "confirmation_quotes": [],
         }
     elapsed = round(time.monotonic() - started, 1)
     if not str(raw or "").strip():
         return None, {"source": "fallback", "seconds": elapsed, "error": "empty_response",
-                      "quotes": [], "bases": []}
+                      "quotes": [], "bases": [], "confirmation_required": [],
+                      "confirmation_quotes": []}
     rows, reason = _parse_answer_coverage(raw, len(facets))
     if rows is None:
         return None, {"source": "fallback", "seconds": elapsed, "error": reason,
-                      "quotes": [], "bases": []}
+                      "quotes": [], "bases": [], "confirmation_required": [],
+                      "confirmation_quotes": []}
     statuses: list[str] = []
     quotes: list[str] = []
     bases: list[str] = []
-    for answered, quote, basis in rows:
+    confirmation_required: list[bool] = []
+    confirmation_quotes: list[str] = []
+    for row in rows:
+        answered = row["answered"]
+        quote = row["quote"]
+        basis = row["basis"]
+        needs_confirmation = row["confirmation_required"]
+        confirmation_quote = row["confirmation_quote"]
         quotes.append(str(quote or ""))
         bases.append(basis)
-        if not answered:
+        confirmation_required.append(needs_confirmation)
+        confirmation_quotes.append(confirmation_quote)
+        if needs_confirmation and not _confirmation_quote_in_report(
+            confirmation_quote, report_body
+        ):
+            statuses.append("unknown")
+        elif needs_confirmation:
+            statuses.append("answered")
+        elif not answered:
             statuses.append("missing")
         elif basis in ("absence", "hedge"):
             statuses.append("missing")
@@ -225,8 +264,15 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
             statuses.append("answered")
         else:
             statuses.append("unknown")
-    return statuses, {"source": "llm", "seconds": elapsed, "error": "",
-                      "quotes": quotes, "bases": bases}
+    return statuses, {
+        "source": "llm",
+        "seconds": elapsed,
+        "error": "",
+        "quotes": quotes,
+        "bases": bases,
+        "confirmation_required": confirmation_required,
+        "confirmation_quotes": confirmation_quotes,
+    }
 
 
 def _strip_declaration_brackets(text: str) -> str | None:
@@ -452,6 +498,12 @@ class ReportGenerator:
                     report = report.rstrip() + "\n\n" + declaration + "\n"
         except Exception:
             pass
+        try:
+            confirmation = self.researcher.research_context.confirmation_declaration()
+            if confirmation and report:
+                report = report.rstrip() + "\n\n" + confirmation + "\n"
+        except Exception:
+            pass
 
         if self.researcher.verbose:
             await stream_output(
@@ -586,15 +638,29 @@ class ReportGenerator:
             return
 
         quotes = list(meta.get("quotes") or [""] * len(statuses))
-        answers = [
-            {
+        confirmations = list(
+            meta.get("confirmation_required") or [False] * len(statuses)
+        )
+        confirmation_quotes = list(
+            meta.get("confirmation_quotes") or [""] * len(statuses)
+        )
+        answers = []
+        for i, status in enumerate(statuses):
+            confirmed_answer = status == "answered" and confirmations[i]
+            answers.append({
                 "status": status,
-                "quote": quotes[i] if status == "answered" else "",
-                "raw": quotes[i],
-                "verified_by": "l1" if status == "answered" else "",
-            }
-            for i, status in enumerate(statuses)
-        ]
+                "quote": (
+                    confirmation_quotes[i] if confirmed_answer else quotes[i]
+                ) if status == "answered" else "",
+                "raw": confirmation_quotes[i] if confirmations[i] else quotes[i],
+                "verified_by": (
+                    CONFIRMATION_VERIFIED_BY
+                    if confirmed_answer
+                    else "l1" if status == "answered" else ""
+                ),
+                "confirmation_required": confirmations[i],
+                "confirmation_quote": confirmation_quotes[i],
+            })
         ctx.record_facet_answers(answers)
         ctx.record_answer_coverage_meta(
             source="llm", measured=True, seconds=meta["seconds"], error=""

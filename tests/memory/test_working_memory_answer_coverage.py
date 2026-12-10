@@ -21,6 +21,8 @@ from gpt_researcher.stages import writer as writer_mod
 from gpt_researcher.stages.writer import ReportGenerator
 
 HEADING = "## 未覆盖/未完成方面"
+CONFIRMATION_HEADING = "## 需要确认的信息"
+CONFIRMATION_TEXT = "公开资料尚未确认，需进一步核实"
 SUMMARY_LINE = "- 答案覆盖检查未完成（超时或解析失败），报告是否回答了其余方面未经逐项核对"
 COUNT_LINE = "- 有 {n} 个方面未能覆盖或未能确认是否已回答（为避免列出您没有问到的内容，此处不逐条列出）"
 
@@ -546,11 +548,26 @@ def test_quote_in_report_raw_mode_when_normalization_off(monkeypatch) -> None:
 # ---------------------------------------------------------------- plan/73：报告说没有该信息就算没答
 
 
-def _coverage_run(facet: str, body: str, answered: bool, basis: str, quote: str):
+def _coverage_run(
+    facet: str,
+    body: str,
+    answered: bool,
+    basis: str,
+    quote: str,
+    confirmation_required: bool = False,
+    confirmation_quote: str = "",
+):
     async def llm_call(prompt: str) -> str:
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
         return json.dumps({"answers": [
-            {"facet_index": 0, "answered": answered, "basis": basis, "quote": quote},
+            {
+                "facet_index": 0,
+                "answered": answered,
+                "basis": basis,
+                "quote": quote,
+                "confirmation_required": confirmation_required,
+                "confirmation_quote": confirmation_quote,
+            },
         ]}, ensure_ascii=False)
 
     return asyncio.run(
@@ -569,11 +586,12 @@ def test_denial_quote_is_missing_not_answered() -> None:
 
 def test_existence_question_denial_is_answered() -> None:
     """U2 存在性问句：小问题问“有没有披露”，报告答“没有披露”就是已答。"""
-    body = "报告未披露质保条款。"
+    body = "报告明确说明不存在质保条款。"
     statuses, meta = _coverage_run(
-        "报告有没有披露质保条款", body, True, "existence", "报告未披露质保条款。"
+        "报告是否存在质保条款", body, True, "existence", "报告明确说明不存在质保条款。"
     )
     assert statuses == ["answered"] and meta["bases"] == ["existence"]
+    assert meta["confirmation_required"] == [False]
 
 
 def test_hedge_is_missing_not_answered() -> None:
@@ -612,6 +630,205 @@ def test_absence_rule_is_shape_independent(facet: str) -> None:
     assert existed == ["answered"]
 
 
+EXISTENCE_CONFIRMATION_SHAPES = {
+    "无年份": {
+        "facet": "公开资料是否提供持续服务",
+        "body": "现有资料确认提供持续服务。",
+        "answered": True,
+        "basis": "existence",
+        "confirmation_required": False,
+        "confirmation_quote": "",
+    },
+    "无指标": {
+        "facet": "公开资料是否存在这项安排",
+        "body": "报告明确说明这项安排不存在。",
+        "answered": True,
+        "basis": "existence",
+        "confirmation_required": False,
+        "confirmation_quote": "",
+    },
+    "开放式": {
+        "facet": "公开资料是否披露后续安排",
+        "body": "公开资料尚未披露后续安排，需进一步核实。",
+        "answered": False,
+        "basis": "existence",
+        "confirmation_required": True,
+        "confirmation_quote": "公开资料尚未披露后续安排，需进一步核实。",
+    },
+    "多实体对比": {
+        "facet": "甲机构与乙机构是否具备协作机制",
+        "body": "甲机构与乙机构的协作机制仍需现场确认。",
+        "answered": False,
+        "basis": "existence",
+        "confirmation_required": True,
+        "confirmation_quote": "甲机构与乙机构的协作机制仍需现场确认。",
+    },
+}
+
+
+@pytest.mark.parametrize(
+    "case", EXISTENCE_CONFIRMATION_SHAPES.values(), ids=EXISTENCE_CONFIRMATION_SHAPES.keys()
+)
+def test_existence_shapes_mark_only_uncertain_answers_for_confirmation(case: dict) -> None:
+    statuses, meta = _coverage_run(
+        case["facet"],
+        case["body"],
+        case["answered"],
+        case["basis"],
+        case["confirmation_quote"] or case["body"],
+        case["confirmation_required"],
+        case["confirmation_quote"],
+    )
+    assert statuses == ["answered"]
+    assert meta["confirmation_required"] == [case["confirmation_required"]]
+    assert meta["confirmation_quotes"] == [case["confirmation_quote"]]
+
+
+def test_normal_non_existence_answer_has_no_confirmation() -> None:
+    body = "报告给出了具体交付步骤和参与人员。"
+    statuses, meta = _coverage_run(
+        "交付过程如何安排", body, True, "direct", body, False, ""
+    )
+    assert statuses == ["answered"]
+    assert meta["confirmation_required"] == [False]
+    assert meta["confirmation_quotes"] == [""]
+
+
+@pytest.mark.parametrize(
+    ("confirmation_quote", "label"),
+    [
+        ("", "空说明"),
+        ("公开资料未披露此项安排，需要核实。", "被改写"),
+        ("公开资料尚未披露该项目的后续安排,需进一步核实。", "标点被改写"),
+        ("另一份资料给出了确定结论。", "找不到"),
+    ],
+)
+def test_invalid_confirmation_quote_forces_unknown(
+    confirmation_quote: str, label: str
+) -> None:
+    body = "公开资料尚未披露该项目的后续安排，需进一步核实。"
+    statuses, meta = _coverage_run(
+        "公开资料是否披露后续安排",
+        body,
+        True,
+        "existence",
+        body,
+        True,
+        confirmation_quote,
+    )
+    assert statuses == ["unknown"], label
+    assert meta["confirmation_required"] == [True], label
+    assert meta["confirmation_quotes"] == [confirmation_quote], label
+
+
+def test_invalid_confirmation_downgrades_facet_in_final_report(
+    monkeypatch, list_facets
+) -> None:
+    shape = {
+        "query": "公开资料是否披露后续安排？",
+        "facets": ["是否披露后续安排"],
+        "body": "公开资料尚未披露后续安排，需进一步核实。",
+        "quotes": ["公开资料尚未披露后续安排，需进一步核实。"],
+    }
+    rewritten = "公开资料未披露此项安排，需要核实。"
+    reply = _reply([
+        {
+            "facet_index": 0,
+            "answered": True,
+            "basis": "existence",
+            "quote": shape["quotes"][0],
+            "confirmation_required": True,
+            "confirmation_quote": rewritten,
+        }
+    ])
+    researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+    assert researcher.research_context.state.facets[0].answer_status == "unknown"
+    assert f"- {shape['facets'][0]}：未能确认报告是否回答" in report
+    assert CONFIRMATION_HEADING not in report
+    assert rewritten not in report
+
+
+def test_confirmation_false_ignores_stray_confirmation_quote(monkeypatch, list_facets) -> None:
+    shape = {
+        "query": "公开资料是否披露该事项？",
+        "facets": ["是否披露该事项"],
+        "body": "报告明确说明该事项存在。",
+        "quotes": ["报告明确说明该事项存在。"],
+    }
+    reply = _reply([
+        {
+            "facet_index": 0,
+            "answered": True,
+            "basis": "existence",
+            "quote": shape["quotes"][0],
+            "confirmation_required": False,
+            "confirmation_quote": "这条说明不应打印",
+        }
+    ])
+    researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+    assert report == shape["body"]
+    assert CONFIRMATION_HEADING not in report
+    assert "这条说明不应打印" not in report
+    assert researcher.research_context.state.facets[0].answer_status == "answered"
+
+
+def test_default_report_prints_verified_confirmation_after_existing_declaration(
+    monkeypatch, list_facets
+) -> None:
+    shape = {
+        "query": "公开资料是否披露后续安排，协作范围如何？",
+        "facets": ["是否披露后续安排", "协作范围是什么"],
+        "body": "公开资料尚未披露后续安排，需进一步核实。协作范围另见附页。",
+        "quotes": ["公开资料尚未披露后续安排，需进一步核实。"],
+    }
+    reply = _reply([
+        {
+            "facet_index": 0,
+            "answered": True,
+            "basis": "existence",
+            "quote": shape["quotes"][0],
+            "confirmation_required": True,
+            "confirmation_quote": shape["quotes"][0],
+        },
+        {
+            "facet_index": 1,
+            "answered": False,
+            "basis": "absence",
+            "quote": "",
+            "confirmation_required": False,
+            "confirmation_quote": "",
+        },
+    ])
+    researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+    _assert_body_untouched(report, shape["body"])
+    assert report.index(HEADING) < report.index(CONFIRMATION_HEADING)
+    assert f"- {shape['facets'][0]}：{CONFIRMATION_TEXT}。原文：{shape['quotes'][0]}" in report
+    assert f"- {shape['facets'][0]}：报告未回答" not in report
+    assert f"- {shape['facets'][1]}：报告未回答" in report
+    state = researcher.research_context.state
+    assert [f.answer_status for f in state.facets] == ["answered", "missing"]
+    assert state.facets[0].answer_quote == shape["quotes"][0]
+    assert state.facets[0].answer_verified_by == "confirmation"
+    assert researcher.research_context.answer_coverage == 0.5
+
+
+def test_no_empty_confirmation_section_without_required_rows(monkeypatch, list_facets) -> None:
+    shape = {
+        "query": "交付安排如何？",
+        "facets": ["交付步骤是什么"],
+        "body": "报告给出了完整交付步骤。",
+        "quotes": ["报告给出了完整交付步骤。"],
+    }
+    researcher, report, _ = _run_shape(
+        monkeypatch,
+        shape,
+        _reply([_answered(0, shape["quotes"][0])]),
+    )
+    assert report == shape["body"]
+    assert CONFIRMATION_HEADING not in report
+    assert researcher.research_context.state.facets[0].answer_status == "answered"
+
+
 # ---------------------------------------------------------------- 解析规则
 
 
@@ -623,7 +840,13 @@ def test_parse_accepts_out_of_order_indexes_and_code_fence() -> None:
     ) + "\n```"
     rows, reason = writer_mod._parse_answer_coverage(reply, 3)
     assert reason == "" and rows == [
-        (True, "原句", "direct"), (True, "另一句", "direct"), (False, "", "direct")]
+        {"answered": True, "quote": "原句", "basis": "direct",
+         "confirmation_required": False, "confirmation_quote": ""},
+        {"answered": True, "quote": "另一句", "basis": "direct",
+         "confirmation_required": False, "confirmation_quote": ""},
+        {"answered": False, "quote": "", "basis": "direct",
+         "confirmation_required": False, "confirmation_quote": ""},
+    ]
 
 
 def test_parse_reads_basis_and_defaults_unknown_to_direct() -> None:
@@ -636,14 +859,25 @@ def test_parse_reads_basis_and_defaults_unknown_to_direct() -> None:
     ]}, ensure_ascii=False)
     rows, reason = writer_mod._parse_answer_coverage(reply, 5)
     assert reason == "" and rows == [
-        (True, "q0", "absence"), (True, "q1", "existence"), (True, "q2", "hedge"),
-        (False, "", "direct"), (True, "q4", "direct")]
+        {"answered": True, "quote": "q0", "basis": "absence",
+         "confirmation_required": False, "confirmation_quote": ""},
+        {"answered": True, "quote": "q1", "basis": "existence",
+         "confirmation_required": False, "confirmation_quote": ""},
+        {"answered": True, "quote": "q2", "basis": "hedge",
+         "confirmation_required": False, "confirmation_quote": ""},
+        {"answered": False, "quote": "", "basis": "direct",
+         "confirmation_required": False, "confirmation_quote": ""},
+        {"answered": True, "quote": "q4", "basis": "direct",
+         "confirmation_required": False, "confirmation_quote": ""},
+    ]
 
 
 def test_parse_rejects_non_bool_answered_and_bad_shapes() -> None:
     cases = [
         (_reply([{"facet_index": 0, "answered": "false", "quote": ""}]), 1, "parse_failed"),
         (_reply([{"facet_index": 0, "quote": ""}]), 1, "parse_failed"),
+        (_reply([{"facet_index": 0, "answered": True, "quote": "q",
+                  "confirmation_required": "true"}]), 1, "parse_failed"),
         (_reply([{"facet_index": True, "answered": False, "quote": ""}]), 1, "index_mismatch"),
         (_reply(["不是对象"]), 1, "parse_failed"),
         ("[1, 2, 3]", 3, "parse_failed"),
@@ -691,6 +925,8 @@ def test_check_answer_coverage_llm_keeps_raw_quotes_and_statuses() -> None:
     assert (meta["source"], meta["error"]) == ("llm", "")
     # 判了已答、原句对不上的，原样摘句也留存（供事后复核）
     assert meta["quotes"] == ["报告里的原句。", "改写过的句子。", ""]
+    assert meta["confirmation_required"] == [False, False, False]
+    assert meta["confirmation_quotes"] == ["", "", ""]
 
 
 def test_check_answer_coverage_llm_failure_paths() -> None:

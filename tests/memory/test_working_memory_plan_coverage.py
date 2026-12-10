@@ -319,6 +319,50 @@ def test_declaration_count_only_with_plan_fallback(monkeypatch) -> None:
     )
 
 
+def test_confirmation_declaration_is_separate_and_omitted_when_empty() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets(
+        [
+            FacetStatus(facet_id=1, text="待核实方面（原文括号）", covered_by=[1], status="covered"),
+            FacetStatus(facet_id=2, text="普通已答方面", covered_by=[1], status="covered"),
+        ]
+    )
+    ctx.record_facet_answers(
+        [
+            {
+                "status": "answered",
+                "quote": "公开资料尚未披露该项安排，需进一步核实。",
+                "raw": "公开资料尚未披露该项安排，需进一步核实。",
+                "verified_by": "confirmation",
+                "confirmation_required": True,
+                "confirmation_quote": "公开资料尚未披露该项安排，需进一步核实。",
+            },
+            {
+                "status": "answered",
+                "quote": "报告给出了明确安排。",
+                "raw": "报告给出了明确安排。",
+                "verified_by": "l1",
+                "confirmation_required": False,
+                "confirmation_quote": "",
+            },
+        ]
+    )
+    assert ctx.coverage_declaration() == ""
+    assert ctx.confirmation_declaration() == (
+        "## 需要确认的信息\n\n"
+        "- 待核实方面（原文括号）：公开资料尚未确认，需进一步核实。"
+        "原文：公开资料尚未披露该项安排，需进一步核实。"
+    )
+
+    ctx.record_facet_answers(
+        [
+            {"status": "answered", "quote": "甲", "verified_by": "l1"},
+            {"status": "answered", "quote": "乙", "verified_by": "l1"},
+        ]
+    )
+    assert ctx.confirmation_declaration() == ""
+
+
 # ---------------------------------------------------------------- P1.5 词表安全
 
 
