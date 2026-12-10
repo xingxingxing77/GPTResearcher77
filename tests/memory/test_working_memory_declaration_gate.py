@@ -5,7 +5,7 @@
 开关关闭。每种情形都断言：报告正文逐字节不变；印出的每一行都是"剪过的方面文字＋
 固定措辞"；判"超出"的方面在声明里一个字都不出现（AGENTS §0.5.7）。
 
-另测回滚形态：只印数量——不调模型、只印一行数量、账本记未判定/没印。
+另测产品默认形态（plan/70 v4）：只印数量——不调模型、只印一行数量、账本记未判定/没印。
 """
 
 from __future__ import annotations
@@ -186,37 +186,6 @@ def test_all_verdicts_asked_prints_all_in_order(monkeypatch, list_facets) -> Non
         assert state.declaration_gate_source == "llm" and state.declaration_gate_error == "", name
 
 
-def test_default_gate_keeps_partial_unknown_and_missing(monkeypatch) -> None:
-    shape = {
-        "query": "请说明收入、利润、交付安排和续约情况。",
-        "facets": ["收入、利润和现金流情况", "交付时间安排", "客户续约情况"],
-    }
-    researcher = _make_researcher(shape)
-    ctx = researcher.research_context
-    ctx.record_facet_answers(
-        [
-            {
-                "status": "answered",
-                "quote": "报告只给出了收入情况。",
-                "unmet_slots": ["利润和现金流情况"],
-            },
-            {"status": "unknown", "quote": "", "unmet_slots": []},
-            {"status": "missing", "quote": "", "unmet_slots": []},
-        ]
-    )
-    ctx.record_answer_coverage_meta(source="llm", measured=True, seconds=1.0, error="")
-
-    report, calls = _write(monkeypatch, researcher, _gate_reply([True, True, True]))
-
-    assert research_context_mod._DECLARATION_LIST_FACETS is True
-    assert len(calls) == 1
-    assert _declaration_lines(report) == [
-        "- 收入、利润和现金流情况：部分回答，缺 利润和现金流情况",
-        "- 交付时间安排：未能确认报告是否回答",
-        "- 客户续约情况：报告未回答",
-    ]
-
-
 def test_partial_verdicts_prints_only_asked_in_order(monkeypatch, list_facets) -> None:
     for name, shape in SHAPES.items():
         researcher = _make_researcher(shape)
@@ -350,7 +319,7 @@ def test_default_listing_uses_pruned_text_and_ledger(monkeypatch) -> None:
     assert state.facets[0].declaration_in_query is None
 
 
-# ---------------------------------------------------------------- 回滚形态：只印数量
+# ---------------------------------------------------------------- 产品默认：只印数量
 
 
 def test_count_only_mode_never_calls_model(monkeypatch) -> None:
@@ -372,7 +341,7 @@ def test_count_only_mode_never_calls_model(monkeypatch) -> None:
                 assert facet.declaration_text == ""
 
 
-def test_default_has_no_section_when_nothing_to_declare(monkeypatch) -> None:
+def test_default_count_only_no_section_when_nothing_to_declare(monkeypatch) -> None:
     shape = {"query": "用户问题是什么？", "facets": ["一个方面"]}
     researcher = _make_researcher(shape)
     for facet in researcher.research_context.state.facets:
