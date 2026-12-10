@@ -807,6 +807,32 @@ def test_coverage_accepts_sv301_time_and_source_segments() -> None:
     ) == []
 
 
+def test_coverage_accepts_sv310_quoted_information_slot() -> None:
+    facet = "骏驰租车“最近”的状况对应哪个时间范围？"
+    assert writer_mod._coverage_residual_segments(
+        facet,
+        [_slot("“最近”的状况对应哪个时间范围", "unmet")],
+    ) == []
+
+
+@pytest.mark.parametrize(
+    "decorated_slot",
+    [
+        '"发布时间"',
+        "（发布时间）",
+        "《发布时间》",
+        "—发布时间—",
+        "发布时间·",
+        "发布时间……",
+    ],
+)
+def test_coverage_strips_decorative_punctuation(decorated_slot: str) -> None:
+    assert writer_mod._coverage_residual_segments(
+        decorated_slot,
+        [_slot("发布时间", "unmet")],
+    ) == []
+
+
 def test_source_slot_with_unmet_time_is_not_coverage_incomplete() -> None:
     facet = "蓝湾微芯旗舰芯片项目最近一次公开进展的发布时间和信息来源是什么？"
     statuses, meta = _coverage_run(
@@ -899,6 +925,14 @@ def test_coverage_known_boundary_same_segment_multiple_bits_can_be_missed() -> N
     assert writer_mod._coverage_residual_segments(
         "发布时间来源",
         [_slot("发布时间", "unmet")],
+    ) == []
+
+
+def test_coverage_known_boundary_subject_only_slot_can_pass() -> None:
+    """已知漏检：只给主语 slot 时，同一片段内的信息位仍可能漏检。"""
+    assert writer_mod._coverage_residual_segments(
+        "骏驰租车“最近”的状况对应哪个时间范围？",
+        [_slot("骏驰租车", "unmet")],
     ) == []
 
 

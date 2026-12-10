@@ -157,6 +157,10 @@ _COVERAGE_QUESTION_TOKENS = (
     "是什么", "是多少", "如何", "怎样的", "有哪些", "是否", "有没有",
     "多少", "哪", "什么", "谁", "何时", "由谁", "怎样", "怎么", "吗", "呢",
 )
+_COVERAGE_DECORATIVE_PUNCT_RE = re.compile(
+    r"""(?:\.{2,})|["'`＂＇“”‘’「」『』()\[\]{}<>（）［］｛｝【】〔〕《》〈〉—–―‒−－﹣·・•‧∙⋅…⋯-]"""
+)
+_COVERAGE_SEGMENT_SPLIT_RE = re.compile(r"[,，、:：;；.。?？!！\s]+")
 
 
 def _parse_answer_coverage(raw: str, count: int) -> tuple[list[dict] | None, str]:
@@ -215,20 +219,15 @@ def _coverage_residual_segments(facet_text: str, slots: list[dict]) -> list[str]
     """返回没有 slot 触及的信息片段；保留子串双向触及语义。"""
     marked_chunks: list[str] = []
     for chunk in re.split(r"\s+", facet_text or ""):
-        normalized = _normalize_quote_text(chunk)
+        normalized = _COVERAGE_DECORATIVE_PUNCT_RE.sub(
+            "", _normalize_quote_text(chunk)
+        )
         for connector in sorted(_COVERAGE_CONNECTORS, key=len, reverse=True):
             normalized = normalized.replace(connector, "\n")
         marked_chunks.append(normalized)
 
-    chars: list[str] = []
-    for char in "\n".join(marked_chunks):
-        if char.isspace() or unicodedata.category(char).startswith("P"):
-            chars.append("\n")
-        else:
-            chars.append(char)
-
     segments: list[str] = []
-    for raw_segment in "".join(chars).splitlines():
+    for raw_segment in _COVERAGE_SEGMENT_SPLIT_RE.split("\n".join(marked_chunks)):
         segment = raw_segment
         for token in sorted(_COVERAGE_QUESTION_TOKENS, key=len, reverse=True):
             segment = segment.replace(token, "")
@@ -237,7 +236,9 @@ def _coverage_residual_segments(facet_text: str, slots: list[dict]) -> list[str]
 
     normalized_slots: list[str] = []
     for slot in slots:
-        normalized_slot = _normalize_quote_text(str(slot.get("slot") or ""))
+        normalized_slot = _COVERAGE_DECORATIVE_PUNCT_RE.sub(
+            "", _normalize_quote_text(str(slot.get("slot") or ""))
+        )
         for token in sorted(_COVERAGE_QUESTION_TOKENS, key=len, reverse=True):
             normalized_slot = normalized_slot.replace(token, "")
         if normalized_slot:
