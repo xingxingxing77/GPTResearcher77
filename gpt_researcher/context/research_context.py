@@ -97,6 +97,7 @@ class ResearchContext:
             role=role,
             constraints=list(constraints or []),
         )
+        self._facet_unmet_slots: dict[int, list[str]] = {}
         self._learning_keys: set[tuple[str, str]] = set()
         self._trust: TrustSelector | None = None
         if deps is not None:
@@ -228,6 +229,7 @@ class ResearchContext:
     def set_facets(self, facets: Iterable[FacetStatus]) -> None:
         """写入原查询的必需方面账本。"""
         self._state.facets = list(facets)
+        self._facet_unmet_slots = {}
 
     def record_plan_coverage_meta(
         self,
@@ -324,28 +326,37 @@ class ResearchContext:
     def record_facet_answers(self, answers: Iterable[Any]) -> int:
         """plan/69：按方面顺序写入答案层结论。
 
-        answers 每项为 (状态, 摘句) 二元组，或带 status/quote/raw/verified_by 的字典
+        answers 每项为 (状态, 摘句) 二元组，或带 status/quote/raw/unmet_slots/verified_by 的字典
         （plan/70 修法二：模型原样摘句留存，校验没过也存）。整次核对没完成的跑
         不会调到这里，方面保持 unknown。返回写入的方面数。
         """
         written = 0
+        self._facet_unmet_slots = {}
         for facet, item in zip(self._state.facets, answers):
             if isinstance(item, dict):
                 status = item.get("status")
                 quote = str(item.get("quote") or "")
                 raw = str(item.get("raw") or "")
                 verified = str(item.get("verified_by") or "")
+                raw_slots = item.get("unmet_slots")
+                unmet_slots = (
+                    [str(slot).strip() for slot in raw_slots if str(slot).strip()]
+                    if isinstance(raw_slots, list)
+                    else []
+                )
             else:
                 status, quote = item
                 quote = str(quote or "")
                 raw = quote
                 verified = "l1" if status == "answered" else ""
+                unmet_slots = []
             facet.answer_status = status if status in ("answered", "missing", "unknown") else "unknown"
             facet.answer_quote = quote if facet.answer_status == "answered" else ""
             facet.answer_quote_raw = raw
             facet.answer_verified_by = (
                 verified if facet.answer_status == "answered" and verified else ""
             )
+            self._facet_unmet_slots[written] = unmet_slots
             written += 1
         return written
 
@@ -403,12 +414,13 @@ class ResearchContext:
         "evidence": "已规划但未检索到证据",
         "missing": "报告未回答",
         "unknown": "未能确认报告是否回答",
+        "partial": "部分回答，缺 ",
     }
 
     def declaration_entries(self) -> list[dict]:
         """plan/70：声明小节里按方面逐条列出的候选行（确定性，顺序＝现有声明的顺序）。
 
-        每个条目：{index（方面序号，列表序）, kind（plan/evidence/missing/unknown）,
+        每个条目：{index（方面序号，列表序）, kind（plan/evidence/missing/unknown/partial）,
         text（方面原文）, suffix（计划层的固定后缀）}。
         """
         st = self._state
@@ -426,14 +438,29 @@ class ResearchContext:
             elif facet.evidence_status == "missing":
                 entries.append({"index": index, "kind": "evidence", "text": facet.text, "suffix": ""})
                 listed.add(index)
-        # 答案层：按方面顺序，只列模型判未答、且计划层没有列出的方面
+        # 答案层：未答/未知沿用去重；已答但有缺口的方面始终保留部分回答条目。
         for index, facet in enumerate(st.facets):
-            if index in listed:
-                continue
-            if facet.answer_status == "missing":
-                entries.append({"index": index, "kind": "missing", "text": facet.text, "suffix": ""})
-            elif facet.answer_status == "unknown" and st.answer_coverage_measured:
-                entries.append({"index": index, "kind": "unknown", "text": facet.text, "suffix": ""})
+            if index not in listed:
+                if facet.answer_status == "missing":
+                    entries.append(
+                        {"index": index, "kind": "missing", "text": facet.text, "suffix": ""}
+                    )
+                elif facet.answer_status == "unknown" and st.answer_coverage_measured:
+                    entries.append(
+                        {"index": index, "kind": "unknown", "text": facet.text, "suffix": ""}
+                    )
+            if facet.answer_status == "answered":
+                unmet_slots = self._facet_unmet_slots.get(index, [])
+                if unmet_slots:
+                    entries.append(
+                        {
+                            "index": index,
+                            "kind": "partial",
+                            "text": facet.text,
+                            "suffix": "",
+                            "unmet_slots": list(unmet_slots),
+                        }
+                    )
         return entries
 
     def coverage_declaration(
@@ -446,7 +473,7 @@ class ResearchContext:
 
         plan/65 r2 列计划层（计划没覆盖、已规划但没检索到证据）；
         plan/69 加答案层（报告写完后核对出的"报告未回答"与"未能确认"）；
-        plan/70 修法一：count_only=True（产品默认）只印一行数量，
+        plan/70 修法一：count_only=True（回滚形态）只印一行数量，
         entries 给定时只印其中列出的方面（声明门判过的用剪过括号的文字）。
         只列方面文字与固定措辞，不列答案。
         """
@@ -472,6 +499,8 @@ class ResearchContext:
                 if not text:
                     continue
                 marker = self._DECLARATION_MARKERS[entry["kind"]]
+                if entry["kind"] == "partial":
+                    marker += "、".join(entry.get("unmet_slots") or [])
                 lines.append(f"- {text}：{marker}{entry['suffix']}")
         if st.dropped_facets:
             lines.append(f"- 另有 {st.dropped_facets} 个方面未展开")

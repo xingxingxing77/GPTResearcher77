@@ -44,6 +44,7 @@ SHAPES = {
             "目前共有 3 家原料供应商，分别位于不同的省份。",
             "以上是原料部分的介绍。",
         ],
+        "gaps": ["东北平原", "原料供应商共有几家", "质检流程包括哪些环节"],
     },
     "无指标": {
         "query": "公司创始人的从业背景是什么？研发团队的规模有多大？",
@@ -57,6 +58,7 @@ SHAPES = {
             "创始人的专业背景是机械工程。",
             "研发团队的情况另见附页。",
         ],
+        "gaps": ["软件公司", "专业背景是什么", "研发团队分布在哪些城市"],
     },
     "开放式": {
         "query": "综合来看，这个开源项目的长期价值体现在哪些方面？",
@@ -70,6 +72,7 @@ SHAPES = {
             "社区每周都有新的贡献者加入，讨论区的问题响应及时。",
             "综合来看项目前景积极。",
         ],
+        "gaps": ["生态兼容", "社区活跃度如何", "项目的主要风险有哪些"],
     },
     "多实体对比": {
         "query": "方案 A 和方案 B 在部署成本、维护难度上有什么差异？",
@@ -83,6 +86,7 @@ SHAPES = {
             "维护难度上，方案 A 只需一名兼职管理员，方案 B 需要专职团队。",
             "以上对比仅供参照。",
         ],
+        "gaps": ["部署成本", "维护难度差异", "两个方案各自适合什么团队"],
     },
 }
 
@@ -134,22 +138,30 @@ def _reply(answers: list[dict]) -> str:
 
 
 def _answered(
-    index: int, quote: str, coverage: str = "full", basis: str = "direct"
+    index: int,
+    quote: str,
+    coverage: str = "full",
+    basis: str = "direct",
+    unmet_slots: list[str] | None = None,
 ) -> dict:
     return {
         "facet_index": index,
         "coverage": coverage,
-        "quote_satisfies_request": True,
+        "unmet_slots": list(unmet_slots or []),
         "basis": basis,
         "quote": quote,
     }
+
+
+def _partial(index: int, quote: str, unmet_slots: list[str], basis: str = "direct") -> dict:
+    return _answered(index, quote, coverage="partial", basis=basis, unmet_slots=unmet_slots)
 
 
 def _missing(index: int, basis: str = "absence") -> dict:
     return {
         "facet_index": index,
         "coverage": "none",
-        "quote_satisfies_request": False,
+        "unmet_slots": [],
         "basis": basis,
         "quote": "",
     }
@@ -196,19 +208,25 @@ def _assert_body_untouched(report: str, body: str) -> None:
 
 
 def _assert_no_missing_left_undeclared(researcher) -> None:
-    """账本里判未答的方面，必须都在声明小节里有对应的一行；没判未答的不得出现。"""
+    """未答、未能确认和已答但有缺口的方面都必须逐条出现。"""
     report = researcher._last_report
     lines = _declaration_lines(report)
-    for facet in researcher.research_context.state.facets:
-        expected = f"- {facet.text}：报告未回答"
+    ctx = researcher.research_context
+    for index, facet in enumerate(ctx.state.facets):
+        slots = ctx._facet_unmet_slots.get(index, [])
         if facet.answer_status == "missing":
-            assert expected in lines, facet.text
+            expected = f"- {facet.text}：报告未回答"
+        elif facet.answer_status == "unknown":
+            expected = f"- {facet.text}：未能确认报告是否回答"
+        elif facet.answer_status == "answered" and slots:
+            expected = f"- {facet.text}：部分回答，缺 {'、'.join(slots)}"
         else:
-            assert expected not in lines, facet.text
-        # 声明行只可能是两种固定措辞套方面原文
-        for line in lines:
-            if facet.text in line:
-                assert line in (expected, f"- {facet.text}：未能确认报告是否回答"), line
+            expected = ""
+        matching = [line for line in lines if facet.text in line]
+        if expected:
+            assert expected in matching, facet.text
+        else:
+            assert matching == [], facet.text
 
 
 def _run_shape(monkeypatch, shape: dict, llm_reply, timeout: bool = False, **flags):
@@ -235,13 +253,29 @@ def test_all_answered_has_no_declaration(monkeypatch) -> None:
         assert researcher.research_context.answer_coverage == 1.0, name
 
 
-def test_partial_missing_lists_only_missing_in_order(monkeypatch, list_facets) -> None:
+def test_partial_answer_and_missing_are_both_visible_in_order(
+    monkeypatch, list_facets
+) -> None:
     for name, shape in SHAPES.items():
-        reply = _reply([_answered(0, shape["quotes"][0]), _answered(1, shape["quotes"][1]), _missing(2)])
+        reply = _reply(
+            [
+                _answered(0, shape["quotes"][0]),
+                _partial(1, shape["quotes"][1], [shape["gaps"][1]]),
+                _missing(2),
+            ]
+        )
         researcher, report, _ = _run_shape(monkeypatch, shape, reply)
         _assert_body_untouched(report, shape["body"])
         lines = _declaration_lines(report)
-        assert lines == [f"- {shape['facets'][2]}：报告未回答"], name
+        assert lines == [
+            f"- {shape['facets'][1]}：部分回答，缺 {shape['gaps'][1]}",
+            f"- {shape['facets'][2]}：报告未回答",
+        ], name
+        assert [f.answer_status for f in researcher.research_context.state.facets] == [
+            "answered",
+            "answered",
+            "missing",
+        ], name
         _assert_no_missing_left_undeclared(researcher)
         assert abs(researcher.research_context.answer_coverage - 2 / 3) < 1e-9, name
 
@@ -567,7 +601,7 @@ def _coverage_run(
     facet: str,
     body: str,
     coverage: str,
-    quote_satisfies_request=_MISSING_FIELD,
+    unmet_slots=_MISSING_FIELD,
     basis: str = "direct",
     quote: str = "",
 ):
@@ -579,8 +613,8 @@ def _coverage_run(
             "basis": basis,
             "quote": quote,
         }
-        if quote_satisfies_request is not _MISSING_FIELD:
-            item["quote_satisfies_request"] = quote_satisfies_request
+        if unmet_slots is not _MISSING_FIELD:
+            item["unmet_slots"] = unmet_slots
         return json.dumps({"answers": [item]}, ensure_ascii=False)
 
     return asyncio.run(
@@ -588,51 +622,109 @@ def _coverage_run(
     )
 
 
-@pytest.mark.parametrize("coverage", ["full", "partial"])
-def test_verified_quote_that_satisfies_request_is_answered(coverage: str) -> None:
+def test_full_with_empty_slots_and_valid_quote_is_answered() -> None:
     body = "报告给出了收入数据，未提供利润数据。"
     statuses, meta = _coverage_run(
         "公司的收入和利润情况如何",
         body,
-        coverage,
-        True,
+        "full",
+        [],
         "direct",
-        "报告给出了收入数据",
+        "报告给出了收入数据，未提供利润数据。",
     )
     assert statuses == ["answered"]
-    assert meta["coverages"] == [coverage]
-    assert meta["quote_satisfies_requests"] == [True]
+    assert meta["coverages"] == ["full"]
+    assert meta["unmet_slots"] == [[]]
 
 
-@pytest.mark.parametrize("coverage", ["full", "partial"])
-def test_existing_but_insufficient_quote_is_missing(coverage: str) -> None:
+def test_partial_with_valid_slots_and_quote_is_answered() -> None:
+    body = "报告给收入数据，但利润部分只说下一阶段计划改善。"
+    statuses, meta = _coverage_run(
+        "公司的收入和利润情况如何",
+        body,
+        "partial",
+        ["  利润 情况如何  "],
+        "direct",
+        "报告给收入数据，但利润部分只说下一阶段计划改善。",
+    )
+    assert statuses == ["answered"]
+    assert meta["unmet_slots"] == [["  利润 情况如何  "]]
+    assert writer_mod._valid_unmet_slots(
+        meta["unmet_slots"][0], "公司的收入和利润情况如何"
+    ) == ["利润 情况如何"]
+
+
+def test_none_is_missing() -> None:
     body = "下一阶段计划扩大覆盖范围。"
     statuses, meta = _coverage_run(
         "产品上市后的实际表现如何",
         body,
-        coverage,
-        False,
+        "none",
+        [],
         "direct",
         body,
     )
     assert statuses == ["missing"]
-    assert meta["quote_satisfies_requests"] == [False]
+    assert meta["bases"] == ["direct"]
 
 
-@pytest.mark.parametrize("placeholder", [_MISSING_FIELD, None, "true", 1])
-def test_missing_or_non_bool_quote_satisfaction_is_unknown(placeholder) -> None:
+@pytest.mark.parametrize("slots", [[], None, "利润情况如何"])
+def test_partial_without_valid_nonempty_slots_is_unknown(slots) -> None:
     body = "报告给出了收入数据。"
     statuses, meta = _coverage_run(
-        "公司的收入情况如何",
+        "公司的收入和利润情况如何",
         body,
-        "full",
-        placeholder,
+        "partial",
+        slots,
         "direct",
         body,
     )
     assert statuses == ["unknown"]
-    expected = None if placeholder is _MISSING_FIELD else placeholder
-    assert meta["quote_satisfies_requests"] == [expected]
+    assert meta["unmet_slots"] == [[] if slots is None else slots]
+
+
+def test_full_with_nonempty_slots_is_unknown() -> None:
+    body = "报告给出了收入数据，也给出了利润数据。"
+    statuses, meta = _coverage_run(
+        "公司的收入和利润情况如何",
+        body,
+        "full",
+        ["利润情况如何"],
+        "direct",
+        body,
+    )
+    assert statuses == ["unknown"]
+    assert meta["unmet_slots"] == [["利润情况如何"]]
+
+
+@pytest.mark.parametrize("slot", ["盈利表现", "收入利润"])
+def test_partial_with_rewritten_or_foreign_slot_is_unknown(slot: str) -> None:
+    body = "报告给出了收入数据。"
+    statuses, meta = _coverage_run(
+        "公司的收入和利润情况如何",
+        body,
+        "partial",
+        [slot],
+        "direct",
+        body,
+    )
+    assert statuses == ["unknown"]
+    assert meta["unmet_slots"] == [[slot]]
+
+
+@pytest.mark.parametrize("slot", ["", " ", "利"])
+def test_partial_with_empty_or_short_slot_is_unknown(slot: str) -> None:
+    body = "报告给出了收入数据。"
+    statuses, meta = _coverage_run(
+        "公司的收入和利润情况如何",
+        body,
+        "partial",
+        [slot],
+        "direct",
+        body,
+    )
+    assert statuses == ["unknown"]
+    assert meta["unmet_slots"] == [[slot]]
 
 
 @pytest.mark.parametrize("coverage", ["maybe", ""])
@@ -642,7 +734,7 @@ def test_invalid_coverage_is_unknown_not_fallback(coverage: str) -> None:
         "公司的收入情况如何",
         body,
         coverage,
-        True,
+        [],
         "direct",
         body,
     )
@@ -651,25 +743,22 @@ def test_invalid_coverage_is_unknown_not_fallback(coverage: str) -> None:
     assert meta["coverages"] == [coverage]
 
 
-@pytest.mark.parametrize("coverage", ["full", "partial"])
 @pytest.mark.parametrize(
     "quote",
     ["", "报告提供了收入数据", "这句不在报告里"],
 )
-def test_invalid_quote_for_full_or_partial_is_unknown(
-    coverage: str, quote: str
-) -> None:
+def test_invalid_quote_for_partial_is_unknown(quote: str) -> None:
     body = "报告给出了收入数据，未提供利润数据。"
     statuses, meta = _coverage_run(
         "公司的收入和利润情况如何",
         body,
-        coverage,
-        True,
+        "partial",
+        ["利润情况如何"],
         "direct",
         quote,
     )
     assert statuses == ["unknown"]
-    assert meta["coverages"] == [coverage]
+    assert meta["coverages"] == ["partial"]
 
 
 def test_denial_quote_is_missing_not_answered() -> None:
@@ -679,7 +768,7 @@ def test_denial_quote_is_missing_not_answered() -> None:
         "质保条款的具体内容是什么",
         body,
         "none",
-        False,
+        [],
         "absence",
         "报告未提供质保条款的具体内容。",
     )
@@ -693,7 +782,7 @@ def test_existence_question_denial_is_answered() -> None:
         "报告有没有披露质保条款",
         body,
         "full",
-        True,
+        [],
         "existence",
         "报告未披露质保条款。",
     )
@@ -707,7 +796,7 @@ def test_hedge_is_missing_not_answered() -> None:
         "客户对服务的评价如何",
         body,
         "none",
-        False,
+        [],
         "hedge",
         "客户评价可能较好，具体反馈尚待观察。",
     )
@@ -721,7 +810,7 @@ def test_basis_does_not_override_explicit_quote_judgment(basis: str) -> None:
         "公司的收入情况如何",
         body,
         "full",
-        True,
+        [],
         basis,
         body,
     )
@@ -742,54 +831,73 @@ def test_absence_rule_is_shape_independent(facet: str) -> None:
     """U1：四种异形下，报告说没有该信息都判未答；存在性回答都判已答。"""
     body = "报告未提供相关信息。报告没有披露这件事。"
     denied, _ = _coverage_run(
-        facet, body, "none", False, "absence", "报告未提供相关信息。"
+        facet, body, "none", [], "absence", "报告未提供相关信息。"
     )
     existed, _ = _coverage_run(
-        facet, body, "full", True, "existence", "报告没有披露这件事。"
+        facet, body, "full", [], "existence", "报告没有披露这件事。"
     )
     assert denied == ["missing"]
     assert existed == ["answered"]
 
 
+@pytest.mark.parametrize("facet", SHAPE_FACETS)
+def test_partial_slot_comes_from_facet_original_for_each_shape(facet: str) -> None:
+    body = "报告只给出了一条相关说明。"
+    statuses, meta = _coverage_run(
+        facet,
+        body,
+        "partial",
+        [facet],
+        "direct",
+        body,
+    )
+    assert statuses == ["answered"]
+    assert meta["unmet_slots"] == [[facet]]
+
+
 @pytest.mark.parametrize(
-    ("facet", "body", "quote"),
+    ("facet", "body", "quote", "slot"),
     [
         (
             "该设备何时完成安装并投入使用？",
             "项目于春季启动，设备安装已完成，并于随后投入使用。",
             "项目于春季启动，设备安装已完成",
+            "何时完成安装并投入使用",
         ),
         (
             "项目整体建设周期是多长？",
             "准备阶段耗时两个月，主体施工阶段耗时五个月；整体周期未披露。",
             "准备阶段耗时两个月，主体施工阶段耗时五个月",
+            "整体建设周期是多长",
         ),
         (
             "年度目标完成了多少？",
             "项目仍处于推进阶段，完成数据尚未公布。",
             "项目仍处于推进阶段，完成数据尚未公布。",
+            "年度目标完成了多少",
         ),
         (
             "产品上市后的实际表现如何？",
             "产品已上市；下一阶段计划扩大覆盖范围。",
             "下一阶段计划扩大覆盖范围。",
+            "产品上市后的实际表现如何",
         ),
     ],
 )
-def test_related_but_insufficient_quotes_are_missing(
-    facet: str, body: str, quote: str
+def test_related_but_insufficient_quotes_keep_visible_slot(
+    facet: str, body: str, quote: str, slot: str
 ) -> None:
     statuses, meta = _coverage_run(
         facet,
         body,
         "partial",
-        False,
+        [slot],
         "direct",
         quote,
     )
-    assert statuses == ["missing"]
+    assert statuses == ["answered"]
     assert meta["quotes"] == [quote]
-    assert meta["quote_satisfies_requests"] == [False]
+    assert meta["unmet_slots"] == [[slot]]
 
 
 # ---------------------------------------------------------------- 解析规则
@@ -798,42 +906,42 @@ def test_related_but_insufficient_quotes_are_missing(
 def test_parse_accepts_out_of_order_indexes_and_code_fence() -> None:
     reply = "```json\n" + json.dumps(
         {"answers": [
-            {"facet_index": 2, "coverage": "none", "quote_satisfies_request": False,
+            {"facet_index": 2, "coverage": "none", "unmet_slots": [],
              "basis": "absence", "quote": ""},
-            {"facet_index": 0, "coverage": "full", "quote_satisfies_request": True,
+            {"facet_index": 0, "coverage": "full", "unmet_slots": [],
              "basis": "direct", "quote": "原句"},
-            {"facet_index": 1, "coverage": "partial", "quote_satisfies_request": True,
+            {"facet_index": 1, "coverage": "partial", "unmet_slots": ["缺口"],
              "basis": "direct", "quote": "另一句"},
         ]}, ensure_ascii=False
     ) + "\n```"
     rows, reason = writer_mod._parse_answer_coverage(reply, 3)
     assert reason == "" and rows == [
-        ("full", True, "原句", "direct"),
-        ("partial", True, "另一句", "direct"),
-        ("none", False, "", "absence"),
+        ("full", [], "原句", "direct"),
+        ("partial", ["缺口"], "另一句", "direct"),
+        ("none", [], "", "absence"),
     ]
 
 
 def test_parse_reads_fields_and_defaults_unknown_basis_to_direct() -> None:
     reply = json.dumps({"answers": [
-        {"facet_index": 0, "coverage": "full", "quote_satisfies_request": True,
+        {"facet_index": 0, "coverage": "full", "unmet_slots": [],
          "basis": "absence", "quote": "q0"},
-        {"facet_index": 1, "coverage": "partial", "quote_satisfies_request": False,
+        {"facet_index": 1, "coverage": "partial", "unmet_slots": ["缺口"],
          "basis": "existence", "quote": "q1"},
-        {"facet_index": 2, "coverage": "none", "quote_satisfies_request": None,
+        {"facet_index": 2, "coverage": "none",
          "basis": "hedge", "quote": "q2"},
-        {"facet_index": 3, "coverage": "none", "quote_satisfies_request": False,
+        {"facet_index": 3, "coverage": "none",
          "basis": "不认识", "quote": ""},
-        {"facet_index": 4, "coverage": "full", "quote_satisfies_request": True,
+        {"facet_index": 4, "coverage": "full", "unmet_slots": [],
          "quote": "q4"},
     ]}, ensure_ascii=False)
     rows, reason = writer_mod._parse_answer_coverage(reply, 5)
     assert reason == "" and rows == [
-        ("full", True, "q0", "absence"),
-        ("partial", False, "q1", "existence"),
-        ("none", None, "q2", "hedge"),
-        ("none", False, "", "direct"),
-        ("full", True, "q4", "direct"),
+        ("full", [], "q0", "absence"),
+        ("partial", ["缺口"], "q1", "existence"),
+        ("none", [], "q2", "hedge"),
+        ("none", [], "", "direct"),
+        ("full", [], "q4", "direct"),
     ]
 
 
@@ -852,18 +960,18 @@ def test_parse_keeps_invalid_facet_judgments_and_rejects_bad_shapes() -> None:
         _reply([{
             "facet_index": 0,
             "coverage": "maybe",
-            "quote_satisfies_request": "true",
+            "unmet_slots": "缺口",
             "quote": "",
         }]),
         1,
     )
-    assert reason == "" and rows == [("maybe", "true", "", "direct")]
+    assert reason == "" and rows == [("maybe", "缺口", "", "direct")]
 
     rows, reason = writer_mod._parse_answer_coverage(
         _reply([{"facet_index": 0, "quote": ""}]),
         1,
     )
-    assert reason == "" and rows == [("", None, "", "direct")]
+    assert reason == "" and rows == [("", [], "", "direct")]
 
 
 # ---------------------------------------------------------------- plan/70 修法二：加严命令与摘句留存
@@ -874,10 +982,11 @@ def test_hardened_prompt_has_sentence_once_and_no_dead_layers() -> None:
     assert writer_mod._ANSWER_COVERAGE_PROMPT.count(suffix) == 1
     anchor = "判“未回答”时 quote 留空。"
     assert writer_mod._ANSWER_COVERAGE_PROMPT.index(suffix) > writer_mod._ANSWER_COVERAGE_PROMPT.index(anchor)
-    assert "对象、属性、时间、数量或状态" in writer_mod._ANSWER_COVERAGE_PROMPT
-    assert "只说计划、预计、拟实施安排，或只是阶段性综述" in writer_mod._ANSWER_COVERAGE_PROMPT
+    assert "先按方面原文列出待答信息位" in writer_mod._ANSWER_COVERAGE_PROMPT
+    assert "只说计划、预计、拟实施安排、阶段性综述" in writer_mod._ANSWER_COVERAGE_PROMPT
     assert "如果方面本身就在问计划或预期" in writer_mod._ANSWER_COVERAGE_PROMPT
-    assert '"quote_satisfies_request": true' in writer_mod._ANSWER_COVERAGE_PROMPT
+    assert '"unmet_slots": ["方面原文中未满足的连续片段"]' in writer_mod._ANSWER_COVERAGE_PROMPT
+    assert "quote_satisfies_request" not in writer_mod._ANSWER_COVERAGE_PROMPT
     assert "示例" not in writer_mod._ANSWER_COVERAGE_PROMPT
     # plan/70 §3.1.1 规则 3/4 判定不加第 2、3 层：不实现、不留死代码
     assert not hasattr(writer_mod, "_ANSWER_QUOTE_SIM_THRESHOLD")
@@ -894,25 +1003,73 @@ def test_check_answer_coverage_llm_keeps_raw_quotes_and_statuses() -> None:
     async def llm_call(prompt: str) -> str:
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
         return json.dumps({"answers": [
-            {"facet_index": 0, "coverage": "full", "quote_satisfies_request": True,
+            {"facet_index": 0, "coverage": "full", "unmet_slots": [],
              "basis": "direct", "quote": "报告里的原句。"},
-            {"facet_index": 1, "coverage": "partial", "quote_satisfies_request": True,
-             "basis": "hedge", "quote": "改写过的句子。"},
-            {"facet_index": 2, "coverage": "none", "quote_satisfies_request": False,
+            {"facet_index": 1, "coverage": "partial", "unmet_slots": ["乙部分"],
+             "basis": "hedge", "quote": "报告里的原句。"},
+            {"facet_index": 2, "coverage": "none", "unmet_slots": [],
              "basis": "absence", "quote": ""},
         ]}, ensure_ascii=False)
 
     body = "报告里的原句。别的内容。"
     statuses, meta = asyncio.run(
-        writer_mod.check_answer_coverage_llm("问题", ["甲", "乙", "丙"], body, llm_call)
+        writer_mod.check_answer_coverage_llm(
+            "问题", ["甲部分和乙部分", "乙部分和丙部分", "丙部分"], body, llm_call
+        )
     )
-    assert statuses == ["answered", "unknown", "missing"]
+    assert statuses == ["answered", "answered", "missing"]
     assert (meta["source"], meta["error"]) == ("llm", "")
-    # 判了已答、原句对不上的，原样摘句也留存（供事后复核）
-    assert meta["quote_satisfies_requests"] == [True, True, False]
     assert meta["coverages"] == ["full", "partial", "none"]
-    assert meta["quotes"] == ["报告里的原句。", "改写过的句子。", ""]
+    assert meta["unmet_slots"] == [[], ["乙部分"], []]
+    assert meta["quotes"] == ["报告里的原句。", "报告里的原句。", ""]
     assert meta["bases"] == ["direct", "hedge", "absence"]
+
+
+def test_meta_keeps_coverages_slots_quotes_and_bases_in_facet_order() -> None:
+    async def llm_call(prompt: str) -> str:
+        return json.dumps(
+            {
+                "answers": [
+                    {
+                        "facet_index": 2,
+                        "coverage": "none",
+                        "unmet_slots": [],
+                        "basis": "absence",
+                        "quote": "",
+                    },
+                    {
+                        "facet_index": 0,
+                        "coverage": "partial",
+                        "unmet_slots": ["第三项"],
+                        "basis": "direct",
+                        "quote": "第一项已有结果。",
+                    },
+                    {
+                        "facet_index": 1,
+                        "coverage": "full",
+                        "unmet_slots": [],
+                        "basis": "existence",
+                        "quote": "第二项已披露。",
+                    },
+                ]
+            },
+            ensure_ascii=False,
+        )
+
+    body = "第一项已有结果。第二项已披露。"
+    statuses, meta = asyncio.run(
+        writer_mod.check_answer_coverage_llm(
+            "问题",
+            ["第一项和第三项", "第二项", "第四项"],
+            body,
+            llm_call,
+        )
+    )
+    assert statuses == ["answered", "answered", "missing"]
+    assert meta["coverages"] == ["partial", "full", "none"]
+    assert meta["unmet_slots"] == [["第三项"], [], []]
+    assert meta["quotes"] == ["第一项已有结果。", "第二项已披露。", ""]
+    assert meta["bases"] == ["direct", "existence", "absence"]
 
 
 def test_check_answer_coverage_llm_failure_paths() -> None:
@@ -931,5 +1088,5 @@ def test_check_answer_coverage_llm_failure_paths() -> None:
         )
         assert statuses is None and meta["error"] == error
         assert meta["source"] == "fallback"
-        assert meta["quote_satisfies_requests"] == []
         assert meta["coverages"] == []
+        assert meta["unmet_slots"] == []

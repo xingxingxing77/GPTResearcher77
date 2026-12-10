@@ -222,7 +222,7 @@ def test_plan_coverage_counts_supplemented() -> None:
 
 @pytest.fixture
 def list_facets(monkeypatch):
-    """逐条列出形态：断言逐行内容的测试用它；产品默认是只印数量。"""
+    """逐条列出形态：断言逐行内容的测试用它；这也是产品默认行为。"""
     monkeypatch.setattr(research_context_mod, "_DECLARATION_LIST_FACETS", True)
 
 
@@ -258,6 +258,42 @@ def test_derive_facet_evidence_and_declaration(list_facets) -> None:
     assert "没补上：计划未覆盖" in declaration
     assert "补了但没搜到：已规划但未检索到证据" in declaration
     assert "已覆盖有证据" not in declaration
+
+
+def test_partial_unknown_and_missing_are_visible_by_default() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets(
+        [
+            FacetStatus(facet_id=1, text="收入、利润和现金流情况", covered_by=[1], status="covered"),
+            FacetStatus(facet_id=2, text="交付时间安排", covered_by=[1], status="covered"),
+            FacetStatus(facet_id=3, text="客户续约情况", covered_by=[1], status="covered"),
+        ]
+    )
+    ctx.record_facet_answers(
+        [
+            {
+                "status": "answered",
+                "quote": "报告只给出了收入情况。",
+                "unmet_slots": ["利润和现金流情况"],
+            },
+            {"status": "unknown", "quote": "", "unmet_slots": []},
+            {"status": "missing", "quote": "", "unmet_slots": []},
+        ]
+    )
+    ctx.record_answer_coverage_meta(source="llm", measured=True, seconds=1.0, error="")
+
+    assert research_context_mod._DECLARATION_LIST_FACETS is True
+    assert [(entry["index"], entry["kind"]) for entry in ctx.declaration_entries()] == [
+        (0, "partial"),
+        (1, "unknown"),
+        (2, "missing"),
+    ]
+    assert ctx.coverage_declaration(count_only=False) == (
+        "## 未覆盖/未完成方面\n\n"
+        "- 收入、利润和现金流情况：部分回答，缺 利润和现金流情况\n"
+        "- 交付时间安排：未能确认报告是否回答\n"
+        "- 客户续约情况：报告未回答"
+    )
 
 
 def test_declaration_fallback_source(list_facets) -> None:
@@ -339,6 +375,7 @@ def test_fallback_facets_split_questions() -> None:
 
 def test_plan_coverage_default_on() -> None:
     assert DEFAULT_CONFIG["WORKING_MEMORY_PLAN_COVERAGE"] is True
+    assert research_context_mod._DECLARATION_LIST_FACETS is True
 
 
 # ---------------------------------------------------------------- plan/68 超时形状无关

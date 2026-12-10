@@ -36,8 +36,8 @@ def _no_source_refusal(query: str) -> str:
     )
 
 
-# plan/78：保留全文和原句校验，并增加“原句是否满足方面所问信息位”的独立判断。
-# 这里只描述通用的方面原文、报告正文和原句关系。
+# plan/78：保留全文和原句校验，并记录方面原文中未被原句满足的连续信息片段。
+# 这里只描述通用的方面原文、报告正文、原句和缺口关系。
 _ANSWER_COVERAGE_PROMPT = """你是研究报告的答案覆盖检查器。给定原始任务、任务拆出的方面清单和报告正文，逐个判断：报告正文是否回答了该方面。
 
 判定规则：
@@ -49,13 +49,12 @@ _ANSWER_COVERAGE_PROMPT = """你是研究报告的答案覆盖检查器。给定
 6. 报告只给“可能 / 也许 / 值得关注 / 尚待观察”这类推测时，不算已回答。
 
 plan/78 信息位判断（本节与上文冲突时，以本节为准）：
-7. 先判断原句能否直接回答方面中问的对象、属性、时间、数量或状态。只是出现相关话题或只回答部分侧面，不算满足该方面。
-8. coverage 只能取 full、partial、none：full 表示方面中的所有待答点都得到具体回答；partial 表示至少一个待答点得到具体回答，但不是所有待答点都得到具体回答；none 表示没有任何待答点得到具体回答。
-9. quote_satisfies_request 只判断给出的原句是否直接满足该方面所问的信息位。有关但不满足、只说计划、预计、拟实施安排，或只是阶段性综述时，应填 false。
-10. 如果方面本身就在问计划或预期，计划或预期陈述可以成为回答。
-11. coverage 为 full 或 partial 时，从报告正文原样摘录支撑结论的句子，并给出 quote_satisfies_request；即使原句有关但不够满足，也要摘录并填 false。coverage 为 none 时 quote 留空。
-12. 报告正文明确说“没有该信息 / 资料未提供 / 无法确认”时，对应待答点未回答；除非方面本身问的就是“有没有 / 是否披露 / 是否存在”，此时“没有 / 未披露 / 不存在”是具体回答。
-13. 报告只给“可能 / 也许 / 值得关注 / 尚待观察”这类推测时，不算具体回答。
+7. 先按方面原文列出待答信息位，再判断原句覆盖了哪些、遗漏了哪些。
+8. coverage 只能取 full、partial、none：full 表示方面中的所有待答信息位都得到具体回答；partial 表示至少一个信息位得到具体回答，但不是所有信息位都得到具体回答；none 表示没有任何信息位得到具体回答。
+9. unmet_slots 只列方面原文中没有被原句满足的连续片段，不写自由解释或答案内容。每个片段必须能在方面原文中找到，去掉首尾空白后至少 2 个字。
+10. 只回答部分侧面，或原句只说计划、预计、拟实施安排、阶段性综述时，未覆盖的方面原文片段必须写入 unmet_slots。
+11. 如果方面本身就在问计划或预期，计划或预期陈述可以成为回答。判断只依赖方面原文和报告原句。
+12. coverage 为 full 或 partial 时，从报告正文原样摘录支撑结论的句子；coverage 为 none 时 quote 留空。
 
 每条结论还要给一个 basis（依据类型）：
 - direct：报告给了具体陈述，直接回答了该方面；
@@ -64,7 +63,7 @@ plan/78 信息位判断（本节与上文冲突时，以本节为准）：
 - existence：方面本身问的是“有没有 / 是否披露 / 是否存在”，报告回答“没有 / 未披露 / 不存在”。
 
 只输出 JSON，不要解释：
-{"answers": [{"facet_index": 0, "coverage": "full", "quote_satisfies_request": true, "basis": "direct", "quote": "报告原句"}, {"facet_index": 1, "coverage": "none", "quote_satisfies_request": false, "basis": "absence", "quote": ""}]}
+{"answers": [{"facet_index": 0, "coverage": "partial", "unmet_slots": ["方面原文中未满足的连续片段"], "basis": "direct", "quote": "报告原句"}, {"facet_index": 1, "coverage": "none", "unmet_slots": [], "basis": "absence", "quote": ""}]}
 facet_index 从 0 开始，与方面清单顺序一致；条数必须等于方面数。"""
 
 # plan/69：答案覆盖检查等待上限。校准重放对本次调用实测 21 次：2.2–118.1 秒，
@@ -156,7 +155,7 @@ def _parse_answer_coverage(
     列表为 None 表示整次核对作废：格式解析失败 / 条数对不上 / 编号对不上。
     编号不要求按顺序输出，但必须与 0..count-1 一一对应。
     coverage 不合法时保留为空串，由逐方面状态转换记 unknown，不作废整次核对。
-    quote_satisfies_request 缺失或非布尔值同样保留原值，由状态转换记 unknown。
+    unmet_slots 缺省或 null 时保留为空列表，由状态转换结合 coverage 判断。
     basis 可省略或写法不认识：按 direct（直接回答）处理，不让旧输出或小毛病整次作废。
     """
     try:
@@ -180,17 +179,40 @@ def _parse_answer_coverage(
         coverage = item.get("coverage")
         if not isinstance(coverage, str):
             coverage = ""
-        satisfies_request = item.get("quote_satisfies_request")
+        unmet_slots = item.get("unmet_slots")
+        if unmet_slots is None:
+            unmet_slots = []
+        elif isinstance(unmet_slots, list):
+            unmet_slots = list(unmet_slots)
         basis = item.get("basis")
         if not isinstance(basis, str) or basis not in _BASIS_KINDS:
             basis = "direct"
         by_index[index] = (
             coverage,
-            satisfies_request,
+            unmet_slots,
             str(item.get("quote") or ""),
             basis,
         )
     return [by_index[i] for i in range(count)], ""
+
+
+def _valid_unmet_slots(value: object, facet: str) -> list[str] | None:
+    """返回去掉首尾空白后的合法缺口；非空列表内任一项非法时返回 None。"""
+    if not isinstance(value, list) or not value:
+        return None
+    normalized_facet = _normalize_quote_text(facet)
+    slots: list[str] = []
+    for raw_slot in value:
+        if not isinstance(raw_slot, str):
+            return None
+        slot = raw_slot.strip()
+        if len(slot) < 2:
+            return None
+        normalized_slot = _normalize_quote_text(slot)
+        if not normalized_slot or normalized_slot not in normalized_facet:
+            return None
+        slots.append(slot)
+    return slots
 
 
 async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_body: str, llm_call) -> tuple[list[str] | None, dict]:
@@ -200,12 +222,12 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
     llm_call 是 async (prompt: str) -> str。等待上限 _ANSWER_COVERAGE_TIMEOUT_S；
     超时、出错、空文本、解析失败、条数或编号对不上 → 返回 (None, meta) 整次作废。
     返回 (按方面顺序的状态列表 answered/missing/unknown,
-    meta{source, seconds, error, quote_satisfies_requests, coverages, quotes, bases})；
+    meta{source, seconds, error, coverages, unmet_slots, quotes, bases})；
     quotes 是模型的原样摘句（与方面顺序对齐，供账本留存），校验没过也保留。
 
-    coverage=none 判 missing；full/partial 只有在原句可验证且
-    quote_satisfies_request=true 时判 answered，false 判 missing，
-    原句无效或判断值缺失/非布尔时判 unknown。basis 只记录依据类型，不覆盖结果。
+    coverage=none 判 missing；full 必须无缺口，partial 必须有合法非空缺口，
+    且 full/partial 的原句都必须逐字可验证才判 answered。
+    basis 只记录依据类型，不覆盖 coverage 或缺口判断。
     """
     facets = [str(text or "") for text in (facet_texts or [])]
     prompt = _build_answer_coverage_prompt(query, facets, report_body)
@@ -217,44 +239,50 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
             "source": "fallback",
             "seconds": round(time.monotonic() - started, 1),
             "error": type(exc).__name__,
-            "quote_satisfies_requests": [],
             "coverages": [],
+            "unmet_slots": [],
             "quotes": [],
             "bases": [],
         }
     elapsed = round(time.monotonic() - started, 1)
     if not str(raw or "").strip():
         return None, {"source": "fallback", "seconds": elapsed, "error": "empty_response",
-                      "quote_satisfies_requests": [], "coverages": [],
+                      "coverages": [], "unmet_slots": [],
                       "quotes": [], "bases": []}
     rows, reason = _parse_answer_coverage(raw, len(facets))
     if rows is None:
         return None, {"source": "fallback", "seconds": elapsed, "error": reason,
-                      "quote_satisfies_requests": [], "coverages": [],
+                      "coverages": [], "unmet_slots": [],
                       "quotes": [], "bases": []}
     statuses: list[str] = []
-    quote_satisfies_requests: list[object] = []
     coverages: list[str] = []
+    unmet_slots: list[object] = []
     quotes: list[str] = []
     bases: list[str] = []
-    for coverage, satisfies_request, quote, basis in rows:
+    for (coverage, slots_value, quote, basis), facet in zip(rows, facets):
         coverages.append(coverage)
-        quote_satisfies_requests.append(satisfies_request)
+        unmet_slots.append(slots_value)
         quotes.append(str(quote or ""))
         bases.append(basis)
         if coverage == "none":
             statuses.append("missing")
-        elif coverage not in ("full", "partial") or not _quote_in_report(quote, report_body):
-            statuses.append("unknown")
-        elif type(satisfies_request) is not bool:
-            statuses.append("unknown")
-        elif not satisfies_request:
-            statuses.append("missing")
+        elif coverage == "full":
+            if slots_value != [] or not _quote_in_report(quote, report_body):
+                statuses.append("unknown")
+            else:
+                statuses.append("answered")
+        elif coverage == "partial":
+            if not _valid_unmet_slots(slots_value, facet) or not _quote_in_report(
+                quote, report_body
+            ):
+                statuses.append("unknown")
+            else:
+                statuses.append("answered")
         else:
-            statuses.append("answered")
+            statuses.append("unknown")
     return statuses, {"source": "llm", "seconds": elapsed, "error": "",
-                      "quote_satisfies_requests": quote_satisfies_requests,
-                      "coverages": coverages, "quotes": quotes, "bases": bases}
+                      "coverages": coverages, "unmet_slots": unmet_slots,
+                      "quotes": quotes, "bases": bases}
 
 
 def _strip_declaration_brackets(text: str) -> str | None:
@@ -468,7 +496,7 @@ class ReportGenerator:
             logger.warning("答案覆盖检查异常（已忽略，不影响交付报告）", exc_info=True)
 
         # plan/65 r2：确定性追加"未覆盖/未完成方面"声明（不调 LLM、不改报告提示词）；
-        # plan/70 修法一：产品默认只印数量（不调模型）；机制全开时先剪括号再逐条确认。
+        # 产品默认逐条列出；回滚形态只印数量，声明门启用时先剪括号再逐条确认。
         # 只列方面文字与原因，不列答案，判分器把该小节排除出 S4。
         try:
             cfg = self.researcher.cfg
@@ -512,7 +540,7 @@ class ReportGenerator:
     async def _build_coverage_declaration(self) -> str:
         """plan/70 修法一：印声明之前把关，按形态返回声明小节文本。
 
-        - `_DECLARATION_LIST_FACETS=False`（产品默认）：只印数量，不调模型；
+        - `_DECLARATION_LIST_FACETS=False`（回滚形态）：只印数量，不调模型；
         - 常量 True、声明门开关关：逐条列方面原文（plan/70 之前的行为）；
         - 常量 True、开关开：剪括号 → 逐条确认 → 只印判"用户问到的"（用剪过的文字）；
           门没做成（超时/出错/解析失败/条数对不上）→ 只印数量，不印任何方面文字。
@@ -614,11 +642,13 @@ class ReportGenerator:
             return
 
         quotes = list(meta.get("quotes") or [""] * len(statuses))
+        unmet_slots = list(meta.get("unmet_slots") or [[]] * len(statuses))
         answers = [
             {
                 "status": status,
                 "quote": quotes[i] if status == "answered" else "",
                 "raw": quotes[i],
+                "unmet_slots": unmet_slots[i],
                 "verified_by": "l1" if status == "answered" else "",
             }
             for i, status in enumerate(statuses)
