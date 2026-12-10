@@ -129,16 +129,55 @@ class _FakeResearcher:
         return None
 
 
+def _slot(
+    text: str,
+    state: str,
+    quote: str = "",
+    kind: str = "direct",
+    confirmation_required: bool = False,
+    confirmation_quote: str = "",
+) -> dict:
+    return {
+        "slot": text,
+        "state": state,
+        "quote": quote,
+        "kind": kind,
+        "confirmation_required": confirmation_required,
+        "confirmation_quote": confirmation_quote,
+    }
+
+
 def _reply(answers: list[dict]) -> str:
     return json.dumps({"answers": answers}, ensure_ascii=False)
 
 
-def _answered(index: int, quote: str) -> dict:
-    return {"facet_index": index, "answered": True, "quote": quote}
+def _facet_slots(index: int, *slots: dict) -> dict:
+    return {"facet_index": index, "slots": list(slots)}
 
 
-def _missing(index: int) -> dict:
-    return {"facet_index": index, "answered": False, "quote": ""}
+def _answered(
+    index: int,
+    slot: str,
+    quote: str,
+    kind: str = "direct",
+    confirmation_required: bool = False,
+    confirmation_quote: str = "",
+) -> dict:
+    return _facet_slots(
+        index,
+        _slot(
+            slot,
+            "met",
+            quote,
+            kind,
+            confirmation_required,
+            confirmation_quote,
+        ),
+    )
+
+
+def _missing(index: int, slot: str) -> dict:
+    return _facet_slots(index, _slot(slot, "unmet"))
 
 
 def _write(monkeypatch, researcher, body: str, llm_reply, timeout: bool = False) -> tuple[str, dict]:
@@ -209,7 +248,10 @@ def _run_shape(monkeypatch, shape: dict, llm_reply, timeout: bool = False, **fla
 
 def test_all_answered_has_no_declaration(monkeypatch) -> None:
     for name, shape in SHAPES.items():
-        reply = _reply([_answered(i, q) for i, q in enumerate(shape["quotes"])])
+        reply = _reply([
+            _answered(i, shape["facets"][i], quote)
+            for i, quote in enumerate(shape["quotes"])
+        ])
         researcher, report, _ = _run_shape(monkeypatch, shape, reply)
         assert report == shape["body"], name          # 正文原样，无声明小节
         state = researcher.research_context.state
@@ -223,7 +265,11 @@ def test_all_answered_has_no_declaration(monkeypatch) -> None:
 
 def test_partial_missing_lists_only_missing_in_order(monkeypatch, list_facets) -> None:
     for name, shape in SHAPES.items():
-        reply = _reply([_answered(0, shape["quotes"][0]), _answered(1, shape["quotes"][1]), _missing(2)])
+        reply = _reply([
+            _answered(0, shape["facets"][0], shape["quotes"][0]),
+            _answered(1, shape["facets"][1], shape["quotes"][1]),
+            _missing(2, shape["facets"][2]),
+        ])
         researcher, report, _ = _run_shape(monkeypatch, shape, reply)
         _assert_body_untouched(report, shape["body"])
         lines = _declaration_lines(report)
@@ -234,7 +280,11 @@ def test_partial_missing_lists_only_missing_in_order(monkeypatch, list_facets) -
 
 def test_missing_reported_in_facet_order(monkeypatch, list_facets) -> None:
     shape = SHAPES["多实体对比"]
-    reply = _reply([_missing(0), _answered(1, shape["quotes"][1]), _missing(2)])
+    reply = _reply([
+        _missing(0, shape["facets"][0]),
+        _answered(1, shape["facets"][1], shape["quotes"][1]),
+        _missing(2, shape["facets"][2]),
+    ])
     researcher, report, _ = _run_shape(monkeypatch, shape, reply)
     assert _declaration_lines(report) == [
         f"- {shape['facets'][0]}：报告未回答",
@@ -248,7 +298,11 @@ def test_count_only_mode_prints_number_and_ledger(monkeypatch) -> None:
     """回滚形态（常量 False）：只印一行数量，不出现任何方面文字，账本记未判定/没印。"""
     monkeypatch.setattr(research_context_mod, "_DECLARATION_LIST_FACETS", False)
     shape = SHAPES["多实体对比"]
-    reply = _reply([_answered(0, shape["quotes"][0]), _missing(1), _missing(2)])
+    reply = _reply([
+        _answered(0, shape["facets"][0], shape["quotes"][0]),
+        _missing(1, shape["facets"][1]),
+        _missing(2, shape["facets"][2]),
+    ])
     researcher, report, _ = _run_shape(monkeypatch, shape, reply)
     _assert_body_untouched(report, shape["body"])
     lines = _declaration_lines(report)
@@ -279,10 +333,12 @@ def test_parse_failure_and_count_mismatch_only_summary(monkeypatch) -> None:
     bad_replies = {
         "不是 JSON": "parse_failed",
         json.dumps({"result": []}): "parse_failed",
-        _reply([_missing(0), _missing(1)]): "count_mismatch",           # 少一条
-        _reply([_missing(0), _missing(1), _missing(2), _missing(3)]): "count_mismatch",
-        _reply([_missing(0), _missing(0), _missing(2)]): "index_mismatch",  # 编号重复
-        _reply([_missing(0), _missing(1), _missing(5)]): "index_mismatch",  # 编号越界
+        _reply([{"facet_index": i, "slots": []} for i in range(2)]): "count_mismatch",
+        _reply([{"facet_index": i, "slots": []} for i in range(4)]): "count_mismatch",
+        _reply([{"facet_index": 0, "slots": []}, {"facet_index": 0, "slots": []},
+                {"facet_index": 2, "slots": []}]): "index_mismatch",
+        _reply([{"facet_index": 0, "slots": []}, {"facet_index": 1, "slots": []},
+                {"facet_index": 5, "slots": []}]): "index_mismatch",
         "": "empty_response",
     }
     for name, shape in SHAPES.items():
@@ -299,7 +355,11 @@ def test_parse_failure_and_count_mismatch_only_summary(monkeypatch) -> None:
 def test_quote_mismatch_only_that_facet_unknown(monkeypatch, list_facets) -> None:
     """原句对不上：只把该方面记 unknown 并写"未能确认"，其余方面照常，不作废整次核对。"""
     for name, shape in SHAPES.items():
-        reply = _reply([_answered(0, shape["quotes"][0]), _answered(1, "这句不在报告里"), _missing(2)])
+        reply = _reply([
+            _answered(0, shape["facets"][0], shape["quotes"][0]),
+            _answered(1, shape["facets"][1], "这句不在报告里"),
+            _missing(2, shape["facets"][2]),
+        ])
         researcher, report, _ = _run_shape(monkeypatch, shape, reply)
         _assert_body_untouched(report, shape["body"])
         # 两类行都按方面清单的顺序排列（"未能确认"的在前，因为它排在清单靠前）
@@ -321,7 +381,11 @@ def test_quote_mismatch_only_that_facet_unknown(monkeypatch, list_facets) -> Non
 
 def test_empty_quote_on_answered_is_unknown(monkeypatch, list_facets) -> None:
     for name, shape in SHAPES.items():
-        reply = _reply([_answered(0, ""), _answered(1, shape["quotes"][1]), _missing(2)])
+        reply = _reply([
+            _answered(0, shape["facets"][0], ""),
+            _answered(1, shape["facets"][1], shape["quotes"][1]),
+            _missing(2, shape["facets"][2]),
+        ])
         researcher, report, _ = _run_shape(monkeypatch, shape, reply)
         assert researcher.research_context.state.facets[0].answer_status == "unknown", name
         assert f"- {shape['facets'][0]}：未能确认报告是否回答" in _declaration_lines(report), name
@@ -340,7 +404,9 @@ def test_llm_exception_is_fallback_not_delivery_failure(monkeypatch) -> None:
 
 def test_prompt_input_is_query_facets_and_body(monkeypatch) -> None:
     for name, shape in SHAPES.items():
-        reply = _reply([_missing(i) for i in range(3)])
+        reply = _reply([
+            _missing(i, shape["facets"][i]) for i in range(3)
+        ])
         _, _, captured = _run_shape(monkeypatch, shape, reply)
         prompt = captured["llm"]["messages"][0]["content"]
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT), name
@@ -362,7 +428,11 @@ def test_prompt_excludes_declaration_section_model_may_have_written(monkeypatch)
     """正文里若已带同名声明小节，送进核对和比对原句的正文都要把它去掉。"""
     shape = SHAPES["开放式"]
     body_with_decl = shape["body"] + f"\n\n{HEADING}\n\n- {shape['facets'][2]}：报告未回答\n"
-    reply = _reply([_answered(0, shape["quotes"][0]), _missing(1), _missing(2)])
+    reply = _reply([
+        _answered(0, shape["facets"][0], shape["quotes"][0]),
+        _missing(1, shape["facets"][1]),
+        _missing(2, shape["facets"][2]),
+    ])
     researcher = _make_researcher(shape)
     report, captured = _write(monkeypatch, researcher, body_with_decl, reply)
     prompt = captured["llm"]["messages"][0]["content"]
@@ -421,7 +491,11 @@ def test_plan_level_listed_facet_not_duplicated(monkeypatch, list_facets) -> Non
     facets[2].status = "uncovered"
     facets[2].covered_by = []
     facets[0].evidence_status = "missing"
-    reply = _reply([_missing(0), _answered(1, shape["quotes"][1]), _missing(2)])
+    reply = _reply([
+        _missing(0, shape["facets"][0]),
+        _answered(1, shape["facets"][1], shape["quotes"][1]),
+        _missing(2, shape["facets"][2]),
+    ])
     report, _ = _write(monkeypatch, researcher, shape["body"], reply)
     assert _declaration_lines(report) == [
         f"- {shape['facets'][0]}：已规划但未检索到证据",
@@ -436,7 +510,11 @@ def test_plan_level_line_comes_before_answer_lines(monkeypatch, list_facets) -> 
     facets = researcher.research_context.state.facets
     facets[2].status = "uncovered"
     facets[2].covered_by = []
-    reply = _reply([_missing(0), _answered(1, shape["quotes"][1]), _missing(2)])
+    reply = _reply([
+        _missing(0, shape["facets"][0]),
+        _answered(1, shape["facets"][1], shape["quotes"][1]),
+        _missing(2, shape["facets"][2]),
+    ])
     report, _ = _write(monkeypatch, researcher, shape["body"], reply)
     assert _declaration_lines(report) == [
         f"- {shape['facets'][2]}：计划未覆盖",
@@ -466,7 +544,11 @@ def test_existing_lines_keep_their_place(monkeypatch, list_facets) -> None:
         source="fallback", measured=False, seconds=60.0, error="TimeoutError",
         backfill_reasons=[], dropped_facets=2, supplement_count=0,
     )
-    reply = _reply([_missing(0), _missing(1), _missing(2)])
+    reply = _reply([
+        _missing(0, shape["facets"][0]),
+        _missing(1, shape["facets"][1]),
+        _missing(2, shape["facets"][2]),
+    ])
     report, _ = _write(monkeypatch, researcher, shape["body"], reply)
     assert _declaration_lines(report) == [
         "- 覆盖检查未完成（超时或解析失败），以下方面未经逐项核对",
@@ -543,108 +625,177 @@ def test_quote_in_report_raw_mode_when_normalization_off(monkeypatch) -> None:
     assert writer_mod._normalize_quote_text("Ａ Ｂ") == "Ａ Ｂ"
 
 
-# ---------------------------------------------------------------- plan/73：报告说没有该信息就算没答
+# ---------------------------------------------------------------- plan/80：slot 聚合与校验
 
 
-def _coverage_run(facet: str, body: str, answered: bool, basis: str, quote: str):
+def _coverage_run(facet: str, body: str, slots: list[dict]):
     async def llm_call(prompt: str) -> str:
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
-        return json.dumps({"answers": [
-            {"facet_index": 0, "answered": answered, "basis": basis, "quote": quote},
-        ]}, ensure_ascii=False)
+        return _reply([_facet_slots(0, *slots)])
 
     return asyncio.run(
         writer_mod.check_answer_coverage_llm("问题", [facet], body, llm_call)
     )
 
 
-def test_denial_quote_is_missing_not_answered() -> None:
-    """U2 否认句：模型说答了、依据是“报告说没有”，核对函数判未答。"""
-    body = "报告未提供质保条款的具体内容。其他内容。"
+@pytest.mark.parametrize(
+    ("states", "expected"),
+    [
+        (["met"], "answered"),
+        (["met", "unmet"], "answered"),
+        (["met", "unknown"], "answered"),
+        (["met", "unmet", "unknown"], "answered"),
+        (["unknown"], "unknown"),
+        (["unmet"], "missing"),
+    ],
+)
+def test_six_slot_aggregation_branches(states: list[str], expected: str) -> None:
+    slots = [
+        _slot(f"甲{'乙' if i == 0 else chr(0x4E00 + i)}", state)
+        for i, state in enumerate(states)
+    ]
+    assert writer_mod._aggregate_answer_slots(slots) == expected
+
+
+@pytest.mark.parametrize("kind", ["direct", "absence", "hedge", "existence"])
+def test_kind_does_not_change_slot_aggregation(kind: str) -> None:
     statuses, meta = _coverage_run(
-        "质保条款的具体内容是什么", body, True, "absence", "报告未提供质保条款的具体内容。"
-    )
-    assert statuses == ["missing"] and meta["bases"] == ["absence"]
-
-
-def test_existence_question_denial_is_answered() -> None:
-    """U2 存在性问句：小问题问“有没有披露”，报告答“没有披露”就是已答。"""
-    body = "报告未披露质保条款。"
-    statuses, meta = _coverage_run(
-        "报告有没有披露质保条款", body, True, "existence", "报告未披露质保条款。"
-    )
-    assert statuses == ["answered"] and meta["bases"] == ["existence"]
-
-
-def test_hedge_is_missing_not_answered() -> None:
-    """U2 可能性陈述：只给“可能 / 也许 / 值得关注”不算回答。"""
-    body = "客户评价可能较好，具体反馈尚待观察。"
-    statuses, _meta = _coverage_run(
-        "客户对服务的评价如何", body, True, "hedge", "客户评价可能较好，具体反馈尚待观察。"
-    )
-    assert statuses == ["missing"]
-
-
-def test_partial_answer_without_denial_stays_answered() -> None:
-    """U3 部分回答：只答了一部分、没有否认其余，仍按“具体陈述”判已答。"""
-    body = "公司公布了收入和利润。"
-    statuses, _meta = _coverage_run(
-        "公司的收入和利润情况如何", body, True, "direct", "公司公布了收入和利润。"
+        "供应商情况",
+        "供应商已经披露。",
+        [_slot("供应商", "met", "供应商已经披露。", kind)],
     )
     assert statuses == ["answered"]
+    assert meta["slot_errors"] == [""]
+    assert meta["slots"][0][0]["kind"] == kind
 
 
-SHAPE_FACETS = [
-    "公司海外渠道的打法是什么",              # 无年份
-    "管理层的战略思路是什么",                # 无指标
-    "市场对这款产品的反应如何",              # 开放式
-    "甲公司与乙公司的交付能力差异是什么",    # 多实体对比
-]
+def test_confirmation_defaults_and_legal_existence_confirmation() -> None:
+    facet = "是否披露供应安排"
+    body = "公开资料尚未确认供应安排，仍需进一步核实。"
+    default_statuses, default_meta = _coverage_run(
+        facet,
+        body,
+        [{
+            "slot": "供应安排",
+            "state": "met",
+            "quote": "公开资料尚未确认供应安排，仍需进一步核实。",
+            "kind": "existence",
+        }],
+    )
+    assert default_statuses == ["answered"]
+    assert default_meta["slots"][0][0]["confirmation_required"] is False
+    assert default_meta["slots"][0][0]["confirmation_quote"] == ""
+
+    statuses, meta = _coverage_run(
+        facet,
+        body,
+        [_slot(
+            "供应安排",
+            "met",
+            "公开资料尚未确认供应安排，仍需进一步核实。",
+            "existence",
+            True,
+            "公开资料尚未确认供应安排，仍需进一步核实。",
+        )],
+    )
+    assert statuses == ["answered"]
+    assert meta["slot_errors"] == [""]
 
 
-@pytest.mark.parametrize("facet", SHAPE_FACETS)
-def test_absence_rule_is_shape_independent(facet: str) -> None:
-    """U1：四种异形下，报告说没有该信息都判未答；存在性回答都判已答。"""
-    body = "报告未提供相关信息。报告没有披露这件事。"
-    denied, _ = _coverage_run(facet, body, True, "absence", "报告未提供相关信息。")
-    existed, _ = _coverage_run(facet, body, True, "existence", "报告没有披露这件事。")
-    assert denied == ["missing"]
-    assert existed == ["answered"]
+@pytest.mark.parametrize(
+    ("slots", "error"),
+    [
+        ([], "empty_slots"),
+        ([_slot("甲", "unmet")], "slot_too_short"),
+        ([_slot("戊己", "unmet")], "slot_not_in_facet"),
+        ([_slot("甲乙", "unmet"), _slot("甲 乙", "unmet")], "duplicate_slot"),
+        ([_slot("甲乙丙", "met", "")], "met_quote_invalid"),
+        ([_slot("甲乙丙", "met", "报告外的原句")], "met_quote_invalid"),
+        ([_slot("甲乙丙", "unmet", "不应有原句")], "unmet_quote_not_empty"),
+        ([_slot("甲乙丙", "unknown", "报告外的原句")], "unknown_quote_invalid"),
+        ([_slot("甲乙丙", "met", "报告原句。", "bad")], "kind_invalid"),
+        ([_slot("甲乙丙", "bad", "")], "state_invalid"),
+        ([{"slot": "甲乙丙", "state": "unmet", "quote": ""}], "slot_field_invalid"),
+    ],
+)
+def test_illegal_slot_fields_make_whole_facet_unknown(
+    slots: list[dict], error: str
+) -> None:
+    statuses, meta = _coverage_run("甲乙丙", "报告原句。", slots)
+    assert statuses == ["unknown"]
+    assert meta["slot_errors"] == [error]
 
 
-# ---------------------------------------------------------------- 解析规则
+def test_more_than_eight_slots_unknown_without_truncation() -> None:
+    facet = "甲乙丙丁戊己庚辛壬癸"
+    slots = [_slot(char * 2, "unmet") for char in facet[:9]]
+    statuses, meta = _coverage_run(facet, "报告正文。", slots)
+    assert statuses == ["unknown"]
+    assert meta["slot_errors"] == ["slots_over_limit"]
+    assert len(meta["slots"][0]) == 9
 
 
-def test_parse_accepts_out_of_order_indexes_and_code_fence() -> None:
-    reply = "```json\n" + json.dumps(
-        {"answers": [{"facet_index": 2, "answered": False, "quote": ""},
-                     {"facet_index": 0, "answered": True, "quote": "原句"},
-                     {"facet_index": 1, "answered": True, "quote": "另一句"}]}, ensure_ascii=False
-    ) + "\n```"
+@pytest.mark.parametrize(
+    ("slots", "error"),
+    [
+        ([_slot("甲乙丙", "met", "报告原句。", "direct", True, "报告原句。")],
+         "confirmation_state_invalid"),
+        ([_slot("甲乙丙", "unmet", "", "direct", False, "报告原句。")],
+         "unexpected_confirmation_quote"),
+        ([_slot("甲乙丙", "met", "报告原句。", "existence", True, "另一句")],
+         "confirmation_quote_invalid"),
+        ([_slot("甲乙丙", "met", "报告原句。", "existence", "true", "报告原句。")],
+         "confirmation_required_invalid"),
+    ],
+)
+def test_illegal_confirmation_fields_make_whole_facet_unknown(
+    slots: list[dict], error: str
+) -> None:
+    statuses, meta = _coverage_run("甲乙丙", "报告原句。", slots)
+    assert statuses == ["unknown"]
+    assert meta["slot_errors"] == [error]
+
+
+def test_coverage_rejects_long_unexplained_residual() -> None:
+    statuses, meta = _coverage_run(
+        "原料来源以及质检流程是否完整",
+        "已披露原料来源。",
+        [_slot("原料来源", "met", "已披露原料来源。")],
+    )
+    assert statuses == ["unknown"]
+    assert meta["slot_errors"] == ["coverage_incomplete"]
+
+
+def test_coverage_uses_multiword_connectors_without_deleting_single_chars() -> None:
+    assert writer_mod._coverage_residual_segments(
+        "参与和共享以及技术方案",
+        [_slot("参与和共享", "unmet")],
+    ) == ["技术方案"]
+    assert writer_mod._coverage_residual_segments(
+        "参与和共享资料",
+        [],
+    ) == ["参与和共享资料"]
+
+
+# ---------------------------------------------------------------- 解析与异常
+
+
+def test_parse_accepts_out_of_order_slot_indexes_and_code_fence() -> None:
+    reply = "```json\n" + _reply([
+        _facet_slots(2, _slot("丙丁", "unmet")),
+        _facet_slots(0, _slot("甲乙", "met", "原句")),
+        _facet_slots(1, _slot("乙丙", "unknown")),
+    ]) + "\n```"
     rows, reason = writer_mod._parse_answer_coverage(reply, 3)
-    assert reason == "" and rows == [
-        (True, "原句", "direct"), (True, "另一句", "direct"), (False, "", "direct")]
+    assert reason == ""
+    assert [row["facet_index"] for row in rows] == [0, 1, 2]
+    assert rows[0]["slots"][0]["state"] == "met"
+    assert rows[2]["slots"][0]["state"] == "unmet"
 
 
-def test_parse_reads_basis_and_defaults_unknown_to_direct() -> None:
-    reply = json.dumps({"answers": [
-        {"facet_index": 0, "answered": True, "basis": "absence", "quote": "q0"},
-        {"facet_index": 1, "answered": True, "basis": "existence", "quote": "q1"},
-        {"facet_index": 2, "answered": True, "basis": "hedge", "quote": "q2"},
-        {"facet_index": 3, "answered": False, "basis": "不认识", "quote": ""},
-        {"facet_index": 4, "answered": True, "quote": "q4"},
-    ]}, ensure_ascii=False)
-    rows, reason = writer_mod._parse_answer_coverage(reply, 5)
-    assert reason == "" and rows == [
-        (True, "q0", "absence"), (True, "q1", "existence"), (True, "q2", "hedge"),
-        (False, "", "direct"), (True, "q4", "direct")]
-
-
-def test_parse_rejects_non_bool_answered_and_bad_shapes() -> None:
+def test_parse_rejects_bad_top_level_shapes_and_indexes() -> None:
     cases = [
-        (_reply([{"facet_index": 0, "answered": "false", "quote": ""}]), 1, "parse_failed"),
-        (_reply([{"facet_index": 0, "quote": ""}]), 1, "parse_failed"),
-        (_reply([{"facet_index": True, "answered": False, "quote": ""}]), 1, "index_mismatch"),
+        (_reply([{"facet_index": True, "slots": []}]), 1, "index_mismatch"),
         (_reply(["不是对象"]), 1, "parse_failed"),
         ("[1, 2, 3]", 3, "parse_failed"),
         ('{"answers": "x"}', 1, "parse_failed"),
@@ -652,6 +803,147 @@ def test_parse_rejects_non_bool_answered_and_bad_shapes() -> None:
     for reply, count, reason in cases:
         rows, got = writer_mod._parse_answer_coverage(reply, count)
         assert rows is None and got == reason, (reply, reason)
+
+
+def test_missing_slots_field_only_unknowns_that_facet() -> None:
+    async def llm_call(prompt: str) -> str:
+        return _reply([
+            {"facet_index": 0},
+            _facet_slots(1, _slot("乙丙", "unmet")),
+        ])
+
+    statuses, meta = asyncio.run(
+        writer_mod.check_answer_coverage_llm("问题", ["甲乙", "乙丙"], "正文", llm_call)
+    )
+    assert statuses == ["unknown", "missing"]
+    assert meta["slot_errors"] == ["slots_not_list", ""]
+
+
+# ---------------------------------------------------------------- 声明与确认合并
+
+
+def test_partial_answer_slots_merge_into_one_declaration_line() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets([
+        FacetStatus(
+            facet_id=1,
+            text="甲乙丙丁戊己",
+            covered_by=[1],
+            status="covered",
+        )
+    ])
+    ctx.record_facet_answers([{
+        "status": "answered",
+        "quote": "报告命中甲乙。",
+        "raw": "报告命中甲乙。",
+        "verified_by": "l1",
+        "slots": [
+            _slot("甲乙", "met", "报告命中甲乙。"),
+            _slot("丙丁", "unmet"),
+            _slot("戊己", "unknown"),
+        ],
+    }])
+    ctx.record_answer_coverage_meta(source="llm", measured=True, seconds=1.0, error="")
+    declaration = ctx.coverage_declaration()
+    assert declaration.count("甲乙丙丁戊己：部分回答") == 1
+    assert "缺 丙丁；未确认 戊己" in declaration
+    assert "报告未回答" not in declaration
+
+
+def test_confirmations_merge_by_facet_into_separate_section() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets([
+        FacetStatus(
+            facet_id=1,
+            text="甲是否披露乙是否披露",
+            covered_by=[1],
+            status="covered",
+        )
+    ])
+    ctx.record_facet_answers([{
+        "status": "answered",
+        "quote": "甲公开资料尚未确认。",
+        "raw": "甲公开资料尚未确认。",
+        "verified_by": "l1",
+        "slots": [
+            _slot(
+                "甲是否披露", "met", "甲公开资料尚未确认。", "existence",
+                True, "甲公开资料尚未确认。",
+            ),
+            _slot(
+                "乙是否披露", "met", "乙公开资料尚未确认。", "existence",
+                True, "乙公开资料尚未确认。",
+            ),
+        ],
+    }])
+    ctx.record_answer_coverage_meta(source="llm", measured=True, seconds=1.0, error="")
+    declaration = ctx.coverage_declaration()
+    assert declaration.count("甲是否披露乙是否披露：公开资料尚未确认") == 1
+    assert declaration.count("## 需要确认的信息") == 1
+    assert "甲公开资料尚未确认。；乙公开资料尚未确认。" in declaration
+    assert "## 未覆盖/未完成方面" not in declaration
+
+
+def test_no_confirmation_section_without_legal_confirmation() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets([
+        FacetStatus(facet_id=1, text="甲乙", covered_by=[1], status="covered")
+    ])
+    ctx.record_facet_answers([{
+        "status": "answered",
+        "quote": "报告原句。",
+        "raw": "报告原句。",
+        "verified_by": "l1",
+        "slots": [_slot("甲乙", "met", "报告原句。")],
+    }])
+    assert ctx.coverage_declaration() == ""
+
+
+def test_write_report_appends_partial_declaration_once(monkeypatch) -> None:
+    shape = {
+        "query": "甲乙丙丁戊己分别如何",
+        "facets": ["甲乙丙丁戊己"],
+        "body": "报告命中甲乙。",
+    }
+    researcher = _make_researcher(shape)
+    reply = _reply([
+        _facet_slots(
+            0,
+            _slot("甲乙", "met", "报告命中甲乙。"),
+            _slot("丙丁", "unmet"),
+            _slot("戊己", "unknown"),
+        )
+    ])
+    report, _ = _write(monkeypatch, researcher, shape["body"], reply)
+    assert _declaration_lines(report) == [
+        "- 甲乙丙丁戊己：部分回答，缺 丙丁；未确认 戊己"
+    ]
+
+
+def test_write_report_appends_confirmation_once(monkeypatch) -> None:
+    body = "公开资料尚未确认供应安排，仍需进一步核实。"
+    shape = {
+        "query": "是否披露供应安排",
+        "facets": ["是否披露供应安排"],
+        "body": body,
+    }
+    researcher = _make_researcher(shape)
+    reply = _reply([
+        _answered(
+            0,
+            "供应安排",
+            body,
+            "existence",
+            True,
+            body,
+        )
+    ])
+    report, _ = _write(monkeypatch, researcher, body, reply)
+    assert report == (
+        body.rstrip()
+        + "\n\n## 需要确认的信息\n\n"
+        + f"- 是否披露供应安排：公开资料尚未确认，需进一步核实。原文：{body}\n"
+    )
 
 
 # ---------------------------------------------------------------- plan/70 修法二：加严命令与摘句留存
@@ -677,20 +969,22 @@ def test_prompt_does_not_have_lax_multipart_rule() -> None:
 def test_check_answer_coverage_llm_keeps_raw_quotes_and_statuses() -> None:
     async def llm_call(prompt: str) -> str:
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
-        return json.dumps({"answers": [
-            {"facet_index": 0, "answered": True, "quote": "报告里的原句。"},
-            {"facet_index": 1, "answered": True, "quote": "改写过的句子。"},
-            {"facet_index": 2, "answered": False, "quote": ""},
-        ]}, ensure_ascii=False)
+        return _reply([
+            _facet_slots(0, _slot("甲乙", "met", "报告里的原句。")),
+            _facet_slots(1, _slot("乙丙", "met", "改写过的句子。")),
+            _facet_slots(2, _slot("丙丁", "unmet")),
+        ])
 
     body = "报告里的原句。别的内容。"
     statuses, meta = asyncio.run(
-        writer_mod.check_answer_coverage_llm("问题", ["甲", "乙", "丙"], body, llm_call)
+        writer_mod.check_answer_coverage_llm(
+            "问题", ["甲乙", "乙丙", "丙丁"], body, llm_call
+        )
     )
     assert statuses == ["answered", "unknown", "missing"]
     assert (meta["source"], meta["error"]) == ("llm", "")
-    # 判了已答、原句对不上的，原样摘句也留存（供事后复核）
     assert meta["quotes"] == ["报告里的原句。", "改写过的句子。", ""]
+    assert meta["slot_errors"] == ["", "met_quote_invalid", ""]
 
 
 def test_check_answer_coverage_llm_failure_paths() -> None:

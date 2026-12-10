@@ -148,6 +148,8 @@ class FacetStatus:
     # plan/70 修法一：声明门结果（True/False；未判定为 None）与实际印出的方面文字。
     declaration_in_query: bool | None = None
     declaration_text: str = ""
+    # plan/80：模型对方面原文拆出的信息位；空列表表示没有完成 slot 核对。
+    slots: list[dict] = field(default_factory=list)
 
 
 @dataclass

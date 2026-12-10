@@ -40,6 +40,7 @@ logger = logging.getLogger("research")
 
 # 报告末尾声明小节的标题（固定文案）。写报告与判分都按它定位这一小节。
 DECLARATION_HEADING = "未覆盖/未完成方面"
+CONFIRMATION_HEADING = "需要确认的信息"
 
 # plan/70 修法一：声明小节的两种形态。
 # False：只印数量，不逐条列方面文字，也不调模型；
@@ -54,7 +55,12 @@ _DECLARATION_COUNT_LINE = (
     "（为避免列出您没有问到的内容，此处不逐条列出）"
 )
 
-__all__ = ["DECLARATION_HEADING", "ContextDeps", "ResearchContext"]
+__all__ = [
+    "CONFIRMATION_HEADING",
+    "DECLARATION_HEADING",
+    "ContextDeps",
+    "ResearchContext",
+]
 
 
 @dataclass
@@ -325,8 +331,8 @@ class ResearchContext:
         """plan/69：按方面顺序写入答案层结论。
 
         answers 每项为 (状态, 摘句) 二元组，或带 status/quote/raw/verified_by 的字典
-        （plan/70 修法二：模型原样摘句留存，校验没过也存）。整次核对没完成的跑
-        不会调到这里，方面保持 unknown。返回写入的方面数。
+        （plan/70 修法二：模型原样摘句留存，校验没过也存）。plan/80 的字典还可带
+        slots；非法 slot 的方面由上游先聚合为 unknown。返回写入的方面数。
         """
         written = 0
         for facet, item in zip(self._state.facets, answers):
@@ -335,17 +341,25 @@ class ResearchContext:
                 quote = str(item.get("quote") or "")
                 raw = str(item.get("raw") or "")
                 verified = str(item.get("verified_by") or "")
+                raw_slots = item.get("slots")
+                slots = (
+                    [dict(slot) for slot in raw_slots if isinstance(slot, dict)]
+                    if isinstance(raw_slots, list)
+                    else []
+                )
             else:
                 status, quote = item
                 quote = str(quote or "")
                 raw = quote
                 verified = "l1" if status == "answered" else ""
+                slots = []
             facet.answer_status = status if status in ("answered", "missing", "unknown") else "unknown"
             facet.answer_quote = quote if facet.answer_status == "answered" else ""
             facet.answer_quote_raw = raw
             facet.answer_verified_by = (
                 verified if facet.answer_status == "answered" and verified else ""
             )
+            facet.slots = slots
             written += 1
         return written
 
@@ -403,7 +417,33 @@ class ResearchContext:
         "evidence": "已规划但未检索到证据",
         "missing": "报告未回答",
         "unknown": "未能确认报告是否回答",
+        "partial": "部分回答",
     }
+
+    @staticmethod
+    def _slot_labels(facet: FacetStatus, state: str) -> list[str]:
+        """按出现顺序返回某状态下的 slot 原文，稳定去重。"""
+        labels: list[str] = []
+        for slot in facet.slots:
+            if slot.get("state") != state:
+                continue
+            text = str(slot.get("slot") or "").strip()
+            if text and text not in labels:
+                labels.append(text)
+        return labels
+
+    def _partial_answer_marker(self, facet: FacetStatus) -> str:
+        """把同一方面的 unmet/unknown slot 合并成一条声明。"""
+        if facet.answer_status != "answered":
+            return ""
+        missing = self._slot_labels(facet, "unmet")
+        uncertain = self._slot_labels(facet, "unknown")
+        parts: list[str] = []
+        if missing:
+            parts.append("缺 " + "、".join(missing))
+        if uncertain:
+            parts.append("未确认 " + "、".join(uncertain))
+        return "部分回答，" + "；".join(parts) if parts else ""
 
     def declaration_entries(self) -> list[dict]:
         """plan/70：声明小节里按方面逐条列出的候选行（确定性，顺序＝现有声明的顺序）。
@@ -432,9 +472,42 @@ class ResearchContext:
                 continue
             if facet.answer_status == "missing":
                 entries.append({"index": index, "kind": "missing", "text": facet.text, "suffix": ""})
+            elif facet.answer_status == "answered":
+                marker = self._partial_answer_marker(facet)
+                if marker:
+                    entries.append({
+                        "index": index,
+                        "kind": "partial",
+                        "text": facet.text,
+                        "suffix": "",
+                        "marker": marker,
+                    })
             elif facet.answer_status == "unknown" and st.answer_coverage_measured:
                 entries.append({"index": index, "kind": "unknown", "text": facet.text, "suffix": ""})
         return entries
+
+    def _confirmation_lines(self) -> list[str]:
+        """按方面合并合法 confirmation slot，生成独立确认小节的行。"""
+        lines: list[str] = []
+        for facet in self._state.facets:
+            if facet.answer_status != "answered":
+                continue
+            quotes: list[str] = []
+            for slot in facet.slots:
+                if (
+                    slot.get("state") == "met"
+                    and slot.get("kind") == "existence"
+                    and slot.get("confirmation_required") is True
+                ):
+                    quote = str(slot.get("confirmation_quote") or "")
+                    if quote and quote not in quotes:
+                        quotes.append(quote)
+            if quotes:
+                lines.append(
+                    f"- {facet.text}：公开资料尚未确认，需进一步核实。"
+                    f"原文：{'；'.join(quotes)}"
+                )
+        return lines
 
     def coverage_declaration(
         self,
@@ -471,15 +544,21 @@ class ResearchContext:
                 text = chosen.get(entry["index"])
                 if not text:
                     continue
-                marker = self._DECLARATION_MARKERS[entry["kind"]]
+                marker = entry.get("marker") or self._DECLARATION_MARKERS[entry["kind"]]
                 lines.append(f"- {text}：{marker}{entry['suffix']}")
         if st.dropped_facets:
             lines.append(f"- 另有 {st.dropped_facets} 个方面未展开")
         if st.answer_coverage_source == "fallback":
             lines.append("- 答案覆盖检查未完成（超时或解析失败），报告是否回答了其余方面未经逐项核对")
-        if not lines:
-            return ""
-        return f"## {DECLARATION_HEADING}\n\n" + "\n".join(lines)
+        sections: list[str] = []
+        if lines:
+            sections.append(f"## {DECLARATION_HEADING}\n\n" + "\n".join(lines))
+        confirmations = self._confirmation_lines()
+        if confirmations:
+            sections.append(
+                f"## {CONFIRMATION_HEADING}\n\n" + "\n".join(confirmations)
+            )
+        return "\n\n".join(sections)
 
     # ------------------------------------------------------------ 工作记忆台账
 

@@ -36,11 +36,9 @@ def _no_source_refusal(query: str) -> str:
     )
 
 
-# plan/69 附录 A：答案覆盖检查提示词 v1；plan/70 修法二按 §3.1.1 规则 2 换成加严版 v2
-# （附录 A：规则 4 末尾追加一句"摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。"，
-# 其余不动、无示例；校准重放 v2 误降级 0、v1 误降级 11，规则 3/4 判定不加第 2、3 层）。
-# plan/71 第 4 步尝试过“多问句方面先看主问题”的通用修法，回归发现会把 2 个真没答的
-# 方面翻成已答（违反“翻案 0”），已撤回；误声明的通用修法改为源头方面原子化（第 3 步）。
+# plan/69 附录 A：答案覆盖检查提示词 v1；plan/70 修法二按 §3.1.1 规则 2 换成加严版 v2。
+# plan/80 保留已校准的判定底座，把每条方面的结论改为统一信息位 slots；无实体、年份、
+# 指标、行业或题型分支。
 _ANSWER_COVERAGE_PROMPT = """你是研究报告的答案覆盖检查器。给定原始任务、任务拆出的方面清单和报告正文，逐个判断：报告正文是否回答了该方面。
 
 判定规则：
@@ -57,8 +55,16 @@ _ANSWER_COVERAGE_PROMPT = """你是研究报告的答案覆盖检查器。给定
 - hedge：报告只给了可能性或推测；
 - existence：方面本身问的是“有没有 / 是否披露 / 是否存在”，报告回答“没有 / 未披露 / 不存在”。
 
+统一信息位规则：
+7. 每个方面必须输出非空的 slots 列表；不能只给方面一个总状态。每个 slot 必须是方面原文中的一个连续片段，去掉首尾空白后至少 2 个字；同一方面内不得重复。
+8. 一个方面最多 8 个 slot。需要更多 slot 时不要截断，把无法完整拆分的 slot 标为 unknown。
+9. state=met 表示该 slot 已被报告具体回答，此时 quote 必须是从报告正文逐字摘录的非空原句；state=unmet 表示报告没有回答该 slot，此时 quote 必须为空；无法判断时 state=unknown，quote 可以为空，非空时仍须逐字来自报告正文。
+10. 上面 basis 的四种依据类型由每条 slot 的 kind 字段承载，kind 只能是 direct、absence、hedge、existence；旧依据名 "basis": "direct" 与 kind=direct 同义，但输出只写 kind。kind 只记录依据类型，不得用来改变 met、unmet、unknown 的聚合结果。
+11. confirmation_required 缺省为 false，confirmation_quote 缺省为空字符串。只有 state=met 且 kind=existence 时才能设为 true；此时报告原句只表示公开资料尚未确认、需要进一步核实，confirmation_quote 必须与 quote 是同一逐字原句。confirmation_required=false 时 confirmation_quote 必须为空。
+12. 先按方面原文拆出所有需要回答的信息位，再逐项核对。只回答了一部分时，其余 slot 必须是 unmet 或 unknown；不要因为方面里出现一个相关陈述就把整条方面标成 met。
+
 只输出 JSON，不要解释：
-{"answers": [{"facet_index": 0, "answered": true, "basis": "direct", "quote": "报告原句"}, {"facet_index": 1, "answered": false, "basis": "absence", "quote": ""}]}
+{"answers": [{"facet_index": 0, "slots": [{"slot": "方面原文连续片段", "state": "met", "quote": "报告原句", "kind": "direct", "confirmation_required": false, "confirmation_quote": ""}]}]}
 facet_index 从 0 开始，与方面清单顺序一致；条数必须等于方面数。"""
 
 # plan/69：答案覆盖检查等待上限。校准重放对本次调用实测 21 次：2.2–118.1 秒，
@@ -139,15 +145,21 @@ def _build_answer_coverage_prompt(query: str, facets: list[str], report_body: st
     return _ANSWER_COVERAGE_PROMPT + "\n\n" + "\n".join(lines)
 
 
-_BASIS_KINDS = ("direct", "absence", "hedge", "existence")
+_SLOT_STATES = ("met", "unmet", "unknown")
+_SLOT_KINDS = ("direct", "absence", "hedge", "existence")
+
+# plan/80 §3.1：覆盖度校验只删除这些通用多字连接词，不删除单字连接词。
+_COVERAGE_CONNECTORS = (
+    "以及", "并且", "同时", "还有", "或者", "分别", "各自",
+    "请问", "请说明", "怎样", "如何", "是多少", "是什么", "有哪些",
+)
 
 
-def _parse_answer_coverage(raw: str, count: int) -> tuple[list[tuple[bool, str, str]] | None, str]:
-    """解析答案覆盖检查的 JSON，返回 (按方面顺序的 (答没答, 摘句, 依据类型) 列表, 失败原因)。
+def _parse_answer_coverage(raw: str, count: int) -> tuple[list[dict] | None, str]:
+    """解析答案覆盖检查的 JSON，返回 (按方面顺序的原始 slot 条目, 失败原因)。
 
-    列表为 None 表示整次核对作废：格式解析失败 / 条数对不上 / 编号对不上。
-    编号不要求按顺序输出，但必须与 0..count-1 一一对应。
-    basis 可省略或写法不认识：按 direct（直接回答）处理，不让旧输出或小毛病整次作废。
+    列表为 None 表示整次核对作废：格式解析失败 / 条数对不上 / 编号对不上 / 条目不是对象。
+    单个方面里的 slots 是否合法由 _validate_answer_slots 判断；某项非法只让该方面落 unknown。
     """
     try:
         parsed = json_repair.loads(raw or "")
@@ -160,35 +172,159 @@ def _parse_answer_coverage(raw: str, count: int) -> tuple[list[tuple[bool, str, 
         return None, "parse_failed"
     if len(answers) != count:
         return None, "count_mismatch"
-    by_index: dict[int, tuple[bool, str, str]] = {}
+    by_index: dict[int, dict] = {}
     for item in answers:
         if not isinstance(item, dict):
             return None, "parse_failed"
         index = item.get("facet_index")
-        answered = item.get("answered")
         if type(index) is not int or not 0 <= index < count or index in by_index:
             return None, "index_mismatch"
-        if not isinstance(answered, bool):
-            return None, "parse_failed"
-        basis = item.get("basis")
-        if not isinstance(basis, str) or basis not in _BASIS_KINDS:
-            basis = "direct"
-        by_index[index] = (answered, str(item.get("quote") or ""), basis)
+        by_index[index] = item
     return [by_index[i] for i in range(count)], ""
 
 
+def _stored_slots(raw_slots) -> list[dict]:
+    """保留可 JSON 落账的 slot 快照；不按 8 条上限截断。"""
+    if not isinstance(raw_slots, list):
+        return []
+    stored: list[dict] = []
+    for raw in raw_slots:
+        if not isinstance(raw, dict):
+            continue
+        item = {}
+        for key in (
+            "slot", "state", "quote", "kind",
+            "confirmation_required", "confirmation_quote",
+        ):
+            if key not in raw:
+                continue
+            value = raw[key]
+            if value is None or isinstance(value, (str, bool)):
+                item[key] = value
+            else:
+                item[key] = str(value)
+        stored.append(item)
+    return stored
+
+
+def _coverage_residual_segments(facet_text: str, slots: list[dict]) -> list[str]:
+    """移除已覆盖 slot 后，返回仍未被解释的连续片段。"""
+    residual = _normalize_quote_text(facet_text)
+    for slot in slots:
+        normalized_slot = _normalize_quote_text(str(slot.get("slot") or ""))
+        if normalized_slot:
+            residual = residual.replace(normalized_slot, "")
+    for connector in _COVERAGE_CONNECTORS:
+        residual = residual.replace(connector, "\n")
+    chars: list[str] = []
+    for char in residual:
+        if char.isspace() or unicodedata.category(char).startswith("P"):
+            chars.append("\n")
+        else:
+            chars.append(char)
+    return [segment for segment in "".join(chars).splitlines() if segment]
+
+
+def _validate_answer_slots(
+    facet_text: str, report_body: str, raw_slots
+) -> tuple[list[dict], str]:
+    """校验一个方面的 slot 契约；任一字段非法就把整个方面标为 unknown。"""
+    snapshot = _stored_slots(raw_slots)
+    if not isinstance(raw_slots, list):
+        return snapshot, "slots_not_list"
+    if not raw_slots:
+        return snapshot, "empty_slots"
+    if len(raw_slots) > 8:
+        return snapshot, "slots_over_limit"
+
+    normalized_facet = _normalize_quote_text(facet_text)
+    seen: set[str] = set()
+    valid: list[dict] = []
+    for raw in raw_slots:
+        if not isinstance(raw, dict):
+            return snapshot, "slot_not_object"
+        for required in ("slot", "state", "quote", "kind"):
+            if required not in raw or not isinstance(raw[required], str):
+                return snapshot, "slot_field_invalid"
+
+        slot_text = raw["slot"].strip()
+        normalized_slot = _normalize_quote_text(slot_text)
+        if len(slot_text) < 2 or len(normalized_slot) < 2:
+            return snapshot, "slot_too_short"
+        if normalized_slot not in normalized_facet:
+            return snapshot, "slot_not_in_facet"
+        if normalized_slot in seen:
+            return snapshot, "duplicate_slot"
+        seen.add(normalized_slot)
+
+        state = raw["state"]
+        kind = raw["kind"]
+        quote = raw["quote"]
+        if state not in _SLOT_STATES:
+            return snapshot, "state_invalid"
+        if kind not in _SLOT_KINDS:
+            return snapshot, "kind_invalid"
+        if state == "met" and not _quote_in_report(quote, report_body):
+            return snapshot, "met_quote_invalid"
+        if state == "unmet" and quote:
+            return snapshot, "unmet_quote_not_empty"
+        if state == "unknown" and quote and not _quote_in_report(quote, report_body):
+            return snapshot, "unknown_quote_invalid"
+
+        confirmation_required = raw.get("confirmation_required", False)
+        confirmation_quote = raw.get("confirmation_quote", "")
+        if type(confirmation_required) is not bool:
+            return snapshot, "confirmation_required_invalid"
+        if not isinstance(confirmation_quote, str):
+            return snapshot, "confirmation_quote_invalid"
+        if confirmation_required:
+            if state != "met" or kind != "existence":
+                return snapshot, "confirmation_state_invalid"
+            if (
+                not confirmation_quote
+                or not _quote_in_report(confirmation_quote, report_body)
+                or _normalize_quote_text(confirmation_quote)
+                != _normalize_quote_text(quote)
+            ):
+                return snapshot, "confirmation_quote_invalid"
+        elif confirmation_quote:
+            return snapshot, "unexpected_confirmation_quote"
+
+        valid.append(
+            {
+                "slot": slot_text,
+                "state": state,
+                "quote": quote,
+                "kind": kind,
+                "confirmation_required": confirmation_required,
+                "confirmation_quote": confirmation_quote,
+            }
+        )
+
+    if any(len(segment) > 4 for segment in _coverage_residual_segments(facet_text, valid)):
+        return snapshot, "coverage_incomplete"
+    return valid, ""
+
+
+def _aggregate_answer_slots(slots: list[dict]) -> str:
+    """把 slot 状态聚合成方面状态；kind 和 confirmation 不参与聚合。"""
+    states = [slot["state"] for slot in slots]
+    if "met" in states:
+        return "answered"
+    if states and all(state == "unmet" for state in states):
+        return "missing"
+    return "unknown"
+
+
 async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_body: str, llm_call) -> tuple[list[str] | None, dict]:
-    """plan/70 修法二第 2 步：调模型核对"报告答没答每个方面"，并逐方面校验原句。
+    """调模型核对每个方面的信息位，并把 slot 聚合为方面状态。
 
     模块级函数：产品写报告流程与重放脚本都调它，保证是同一份逻辑。
     llm_call 是 async (prompt: str) -> str。等待上限 _ANSWER_COVERAGE_TIMEOUT_S；
     超时、出错、空文本、解析失败、条数或编号对不上 → 返回 (None, meta) 整次作废。
-    返回 (按方面顺序的状态列表 answered/missing/unknown, meta{source, seconds, error, quotes, bases})；
-    quotes 是模型的原样摘句（与方面顺序对齐，供账本留存），校验没过也保留。
-
-    plan/73：报告自己说"没有该信息 / 资料未提供 / 无法确认"时，模型标 basis=absence，
-    核对函数判未答；只给推测标 basis=hedge，也判未答；方面本身问"有没有 / 是否披露"、
-    报告答"没有 / 未披露"时模型标 basis=existence，按已回答走原句校验。
+    单个方面的 slot 非空、连续片段、去重、上限、原句、确认字段或覆盖度校验失败时，
+    只把该方面落 unknown，并在 meta.slot_errors 留下原因。
+    返回 meta 里的 slots 与方面顺序对齐，保留非法输入的完整快照（超过 8 条也不截断）。
     """
     facets = [str(text or "") for text in (facet_texts or [])]
     prompt = _build_answer_coverage_prompt(query, facets, report_body)
@@ -214,19 +350,31 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
     statuses: list[str] = []
     quotes: list[str] = []
     bases: list[str] = []
-    for answered, quote, basis in rows:
-        quotes.append(str(quote or ""))
-        bases.append(basis)
-        if not answered:
-            statuses.append("missing")
-        elif basis in ("absence", "hedge"):
-            statuses.append("missing")
-        elif _quote_in_report(quote, report_body):
-            statuses.append("answered")
-        else:
+    all_slots: list[list[dict]] = []
+    slot_errors: list[str] = []
+    for facet, row in zip(facets, rows):
+        raw_slots = row.get("slots")
+        slots, error = _validate_answer_slots(facet, report_body, raw_slots)
+        all_slots.append(slots)
+        slot_errors.append(error)
+        if error:
             statuses.append("unknown")
+        else:
+            statuses.append(_aggregate_answer_slots(slots))
+
+        met_quote = next(
+            (str(slot.get("quote") or "") for slot in slots if slot.get("state") == "met"),
+            "",
+        )
+        any_quote = next(
+            (str(slot.get("quote") or "") for slot in slots if slot.get("quote")),
+            "",
+        )
+        quotes.append(met_quote or any_quote)
+        bases.append(str(slots[0].get("kind") or "") if slots else "")
     return statuses, {"source": "llm", "seconds": elapsed, "error": "",
-                      "quotes": quotes, "bases": bases}
+                      "quotes": quotes, "bases": bases, "slots": all_slots,
+                      "slot_errors": slot_errors}
 
 
 def _strip_declaration_brackets(text: str) -> str | None:
@@ -586,12 +734,14 @@ class ReportGenerator:
             return
 
         quotes = list(meta.get("quotes") or [""] * len(statuses))
+        slots = list(meta.get("slots") or [[] for _ in statuses])
         answers = [
             {
                 "status": status,
                 "quote": quotes[i] if status == "answered" else "",
                 "raw": quotes[i],
                 "verified_by": "l1" if status == "answered" else "",
+                "slots": slots[i],
             }
             for i, status in enumerate(statuses)
         ]
@@ -599,13 +749,15 @@ class ReportGenerator:
         ctx.record_answer_coverage_meta(
             source="llm", measured=True, seconds=meta["seconds"], error=""
         )
+        invalid_slots = sum(bool(error) for error in meta.get("slot_errors", []))
         logger.info(
-            "答案覆盖检查耗时 %.1fs：方面 %d，已答 %d，未答 %d，未能核对 %d",
+            "答案覆盖检查耗时 %.1fs：方面 %d，已答 %d，未答 %d，未能核对 %d，slot 非法 %d",
             meta["seconds"],
             len(statuses),
             sum(1 for s in statuses if s == "answered"),
             sum(1 for s in statuses if s == "missing"),
             sum(1 for s in statuses if s == "unknown"),
+            invalid_slots,
         )
 
     async def write_report_conclusion(self, report_content: str) -> str:
