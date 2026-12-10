@@ -774,7 +774,7 @@ def test_illegal_confirmation_fields_make_whole_facet_unknown(
     assert meta["slot_errors"] == [error]
 
 
-def test_coverage_rejects_long_unexplained_residual() -> None:
+def test_coverage_rejects_unexplained_information_segment() -> None:
     statuses, meta = _coverage_run(
         "原料来源以及质检流程是否完整",
         "已披露原料来源。",
@@ -784,16 +784,122 @@ def test_coverage_rejects_long_unexplained_residual() -> None:
     assert meta["slot_errors"] == ["coverage_incomplete"]
 
 
-def test_coverage_uses_multiword_connectors_without_deleting_single_chars() -> None:
+def test_coverage_splits_connectors_and_strips_question_tokens() -> None:
     assert writer_mod._coverage_residual_segments(
         "参与和共享以及技术方案",
-        [_slot("参与和共享", "unmet")],
+        [_slot("参与", "unmet"), _slot("共享", "unmet")],
     ) == ["技术方案"]
-    assert writer_mod._coverage_residual_segments("怎样的部署方式", []) == ["部署方式"]
+    assert writer_mod._coverage_residual_segments(
+        "怎样的部署方式",
+        [_slot("部署方式", "unmet")],
+    ) == []
     assert writer_mod._coverage_residual_segments(
         "参与和共享资料",
-        [],
-    ) == ["参与和共享资料"]
+        [_slot("参与", "unmet"), _slot("共享资料", "unmet")],
+    ) == []
+
+
+def test_coverage_accepts_sv301_time_and_source_segments() -> None:
+    facet = "蓝湾微芯旗舰芯片项目最近一次公开进展的发布时间和信息来源是什么？"
+    assert writer_mod._coverage_residual_segments(
+        facet,
+        [_slot("发布时间", "unmet"), _slot("信息来源", "unmet")],
+    ) == []
+
+
+def test_source_slot_with_unmet_time_is_not_coverage_incomplete() -> None:
+    facet = "蓝湾微芯旗舰芯片项目最近一次公开进展的发布时间和信息来源是什么？"
+    statuses, meta = _coverage_run(
+        facet,
+        "公司公告披露了该项目的进展。",
+        [
+            _slot("发布时间", "unmet"),
+            _slot("信息来源", "met", "公司公告披露了该项目的进展。"),
+        ],
+    )
+    assert statuses == ["answered"]
+    assert meta["slot_errors"] == [""]
+
+
+def test_time_slot_with_unmet_source_is_not_coverage_incomplete() -> None:
+    facet = "蓝湾微芯旗舰芯片项目最近一次公开进展的发布时间和信息来源是什么？"
+    statuses, meta = _coverage_run(
+        facet,
+        "该进展的发布时间为上个月。",
+        [
+            _slot("发布时间", "met", "该进展的发布时间为上个月。"),
+            _slot("信息来源", "unmet"),
+        ],
+    )
+    assert statuses == ["answered"]
+    assert meta["slot_errors"] == [""]
+
+
+def test_coverage_rejects_pf01_when_third_point_is_missing() -> None:
+    assert writer_mod._coverage_residual_segments(
+        "候选区域采用怎样的开放规则，临时访客如何登记，以及异常时由谁停用？",
+        [_slot("开放规则", "unmet"), _slot("临时访客", "unmet")],
+    ) == ["异常时停用"]
+
+
+def test_coverage_rejects_sv303_when_investment_is_missing() -> None:
+    assert writer_mod._coverage_residual_segments(
+        "澄江水务智慧水务项目当前处于哪个建设阶段，总体完成比例和投资完成情况如何？",
+        [_slot("建设阶段", "unmet"), _slot("总体完成比例", "unmet")],
+    ) == ["投资完成情况"]
+
+
+def test_coverage_rejects_sv311_when_screening_is_missing() -> None:
+    assert writer_mod._coverage_residual_segments(
+        "望舒影业出品的电影《潮汐来客》的累计票房及后续排片表现如何？",
+        [_slot("累计票房", "unmet")],
+    ) == ["后续排片表现"]
+
+
+def test_coverage_accepts_pd12_single_slot() -> None:
+    assert writer_mod._coverage_residual_segments(
+        "蒲湾绳索工坊是否提供断股检测服务？",
+        [_slot("断股检测服务", "unmet")],
+    ) == []
+
+
+@pytest.mark.parametrize(
+    ("shape", "facet", "slots"),
+    [
+        (
+            "无年份",
+            "核心原料来自哪些地区",
+            [_slot("核心原料", "unmet")],
+        ),
+        (
+            "无指标",
+            "创始人的专业背景是什么",
+            [_slot("创始人的专业背景", "unmet")],
+        ),
+        (
+            "开放式",
+            "项目的长期价值体现在哪些方面",
+            [_slot("长期价值", "unmet")],
+        ),
+        (
+            "多实体对比",
+            "两个方案各自适合什么团队",
+            [_slot("两个方案", "unmet"), _slot("团队", "unmet")],
+        ),
+    ],
+)
+def test_coverage_shape_independent_segments(
+    shape: str, facet: str, slots: list[dict]
+) -> None:
+    assert writer_mod._coverage_residual_segments(facet, slots) == [], shape
+
+
+def test_coverage_known_boundary_same_segment_multiple_bits_can_be_missed() -> None:
+    """已知边界：无分隔符的同一片段含多个信息位时，只触及一个也可能漏检。"""
+    assert writer_mod._coverage_residual_segments(
+        "发布时间来源",
+        [_slot("发布时间", "unmet")],
+    ) == []
 
 
 # ---------------------------------------------------------------- 解析与异常

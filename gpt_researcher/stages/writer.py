@@ -148,10 +148,14 @@ def _build_answer_coverage_prompt(query: str, facets: list[str], report_body: st
 _SLOT_STATES = ("met", "unmet", "unknown")
 _SLOT_KINDS = ("direct", "absence", "hedge", "existence")
 
-# plan/80 §3.1：覆盖度校验只删除这些通用多字连接词，不删除单字连接词。
+# plan/80 §3.1：覆盖度校验使用通用连接词和疑问词，不删除“的地得”。
 _COVERAGE_CONNECTORS = (
     "以及", "并且", "同时", "还有", "或者", "分别", "各自",
-    "请问", "请说明", "怎样的", "如何", "是多少", "是什么", "有哪些",
+    "和", "与", "及",
+)
+_COVERAGE_QUESTION_TOKENS = (
+    "是什么", "是多少", "如何", "怎样的", "有哪些", "是否", "有没有",
+    "多少", "哪", "什么", "谁", "何时", "由谁", "怎样", "怎么", "吗", "呢",
 )
 
 
@@ -208,21 +212,44 @@ def _stored_slots(raw_slots) -> list[dict]:
 
 
 def _coverage_residual_segments(facet_text: str, slots: list[dict]) -> list[str]:
-    """移除已覆盖 slot 后，返回仍未被解释的连续片段。"""
-    residual = _normalize_quote_text(facet_text)
-    for slot in slots:
-        normalized_slot = _normalize_quote_text(str(slot.get("slot") or ""))
-        if normalized_slot:
-            residual = residual.replace(normalized_slot, "")
-    for connector in _COVERAGE_CONNECTORS:
-        residual = residual.replace(connector, "\n")
+    """返回没有 slot 触及的信息片段；保留子串双向触及语义。"""
+    marked_chunks: list[str] = []
+    for chunk in re.split(r"\s+", facet_text or ""):
+        normalized = _normalize_quote_text(chunk)
+        for connector in sorted(_COVERAGE_CONNECTORS, key=len, reverse=True):
+            normalized = normalized.replace(connector, "\n")
+        marked_chunks.append(normalized)
+
     chars: list[str] = []
-    for char in residual:
+    for char in "\n".join(marked_chunks):
         if char.isspace() or unicodedata.category(char).startswith("P"):
             chars.append("\n")
         else:
             chars.append(char)
-    return [segment for segment in "".join(chars).splitlines() if segment]
+
+    segments: list[str] = []
+    for raw_segment in "".join(chars).splitlines():
+        segment = raw_segment
+        for token in sorted(_COVERAGE_QUESTION_TOKENS, key=len, reverse=True):
+            segment = segment.replace(token, "")
+        if len(segment) >= 2:
+            segments.append(segment)
+
+    normalized_slots: list[str] = []
+    for slot in slots:
+        normalized_slot = _normalize_quote_text(str(slot.get("slot") or ""))
+        for token in sorted(_COVERAGE_QUESTION_TOKENS, key=len, reverse=True):
+            normalized_slot = normalized_slot.replace(token, "")
+        if normalized_slot:
+            normalized_slots.append(normalized_slot)
+    return [
+        segment
+        for segment in segments
+        if not any(
+            normalized_slot in segment or segment in normalized_slot
+            for normalized_slot in normalized_slots
+        )
+    ]
 
 
 def _validate_answer_slots(
@@ -301,7 +328,7 @@ def _validate_answer_slots(
             }
         )
 
-    if any(len(segment) > 4 for segment in _coverage_residual_segments(facet_text, valid)):
+    if _coverage_residual_segments(facet_text, valid):
         return snapshot, "coverage_incomplete"
     return valid, ""
 
