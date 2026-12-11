@@ -35,7 +35,8 @@ def test_prompt_v2_is_frozen_v1_plus_suffix_once():
     assert product.startswith(base_rules)
     assert "示例" not in product
     # plan/80 起产品提示词在 v2 的规则部分之后补 slot 与确认字段
-    assert "报告正文明确说“没有该信息 / 资料未提供 / 无法确认”时，算未回答" in product
+    assert "报告正文明确说“没有该信息 / 资料未提供 / 无法确认 / 需要进一步核实”时，算未回答" in product
+    assert "这类不确定说明必须设置 confirmation_required=true" in product
     assert "这类推测时，不算已回答" in product
     assert '"slots": [{"slot":' in product
     assert '"state": "met"' in product

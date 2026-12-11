@@ -266,7 +266,8 @@ def test_product_prompt_is_the_calibrated_v1_plus_plan70_sentence() -> None:
     base_rules = expected.split("\n\n只输出 JSON", 1)[0]
     assert writer_mod._ANSWER_COVERAGE_PROMPT.startswith(base_rules)
     assert writer_mod._ANSWER_COVERAGE_PROMPT.count(suffix) == 1
-    assert "报告正文明确说“没有该信息 / 资料未提供 / 无法确认”时，算未回答" in writer_mod._ANSWER_COVERAGE_PROMPT
+    assert "报告正文明确说“没有该信息 / 资料未提供 / 无法确认 / 需要进一步核实”时，算未回答" in writer_mod._ANSWER_COVERAGE_PROMPT
+    assert "这类不确定说明必须设置 confirmation_required=true" in writer_mod._ANSWER_COVERAGE_PROMPT
     assert "这类推测时，不算已回答" in writer_mod._ANSWER_COVERAGE_PROMPT
     assert '"slots": [{"slot":' in writer_mod._ANSWER_COVERAGE_PROMPT
     assert '"state": "met"' in writer_mod._ANSWER_COVERAGE_PROMPT
