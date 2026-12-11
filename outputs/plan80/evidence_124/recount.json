@@ -1,0 +1,103 @@
+{
+  "generated_utc": "2026-12-11T11:50:45.778058+00:00",
+  "reads": "outputs/plan80/evidence_123 (read-only)",
+  "evidence_123_reports_unchanged": true,
+  "gap_unknown_lines": 0,
+  "gap_partial_lines": 0,
+  "gap_missing_lines": 12,
+  "confirmation_entries": 14,
+  "first_gate_number": 5,
+  "first_gate_error": "counted the confirmation section's '尚未确认' lines as unknown declarations because it scanned from the gap heading to the end of the report",
+  "corrected_reading": {
+    "unknown_gap_declarations": 0,
+    "confirmation_entries": 14,
+    "gate_limit": 5,
+    "pass": true
+  },
+  "units": [
+    {
+      "unit": "P80A_PE01_on",
+      "gap_unknown_lines": 0,
+      "gap_partial_lines": 0,
+      "gap_missing_lines": 1,
+      "confirmation_entries": 1
+    },
+    {
+      "unit": "P80A_PE02_on",
+      "gap_unknown_lines": 0,
+      "gap_partial_lines": 0,
+      "gap_missing_lines": 1,
+      "confirmation_entries": 1
+    },
+    {
+      "unit": "P80A_PE03_on",
+      "gap_unknown_lines": 0,
+      "gap_partial_lines": 0,
+      "gap_missing_lines": 0,
+      "confirmation_entries": 2
+    },
+    {
+      "unit": "P80A_PE04_on",
+      "gap_unknown_lines": 0,
+      "gap_partial_lines": 0,
+      "gap_missing_lines": 0,
+      "confirmation_entries": 2
+    },
+    {
+      "unit": "P80A_PE05_on",
+      "gap_unknown_lines": 0,
+      "gap_partial_lines": 0,
+      "gap_missing_lines": 0,
+      "confirmation_entries": 2
+    },
+    {
+      "unit": "P80A_PE06_on",
+      "gap_unknown_lines": 0,
+      "gap_partial_lines": 0,
+      "gap_missing_lines": 1,
+      "confirmation_entries": 1
+    },
+    {
+      "unit": "P80A_PE07_on",
+      "gap_unknown_lines": 0,
+      "gap_partial_lines": 0,
+      "gap_missing_lines": 0,
+      "confirmation_entries": 0
+    },
+    {
+      "unit": "P80A_PE08_on",
+      "gap_unknown_lines": 0,
+      "gap_partial_lines": 0,
+      "gap_missing_lines": 0,
+      "confirmation_entries": 1
+    },
+    {
+      "unit": "P80A_PE09_on",
+      "gap_unknown_lines": 0,
+      "gap_partial_lines": 0,
+      "gap_missing_lines": 0,
+      "confirmation_entries": 2
+    },
+    {
+      "unit": "P80A_PE10_on",
+      "gap_unknown_lines": 0,
+      "gap_partial_lines": 0,
+      "gap_missing_lines": 3,
+      "confirmation_entries": 0
+    },
+    {
+      "unit": "P80A_PE11_on",
+      "gap_unknown_lines": 0,
+      "gap_partial_lines": 0,
+      "gap_missing_lines": 0,
+      "confirmation_entries": 2
+    },
+    {
+      "unit": "P80A_PE12_on",
+      "gap_unknown_lines": 0,
+      "gap_partial_lines": 0,
+      "gap_missing_lines": 6,
+      "confirmation_entries": 0
+    }
+  ]
+}
