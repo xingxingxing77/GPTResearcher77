@@ -239,10 +239,12 @@ def _coverage_residual_segments(facet_text: str, slots: list[dict]) -> list[str]
         normalized_slot = _COVERAGE_DECORATIVE_PUNCT_RE.sub(
             "", _normalize_quote_text(str(slot.get("slot") or ""))
         )
-        for token in sorted(_COVERAGE_QUESTION_TOKENS, key=len, reverse=True):
-            normalized_slot = normalized_slot.replace(token, "")
-        if normalized_slot:
-            normalized_slots.append(normalized_slot)
+        for raw_slot_segment in _COVERAGE_SEGMENT_SPLIT_RE.split(normalized_slot):
+            slot_segment = raw_slot_segment
+            for token in sorted(_COVERAGE_QUESTION_TOKENS, key=len, reverse=True):
+                slot_segment = slot_segment.replace(token, "")
+            if slot_segment:
+                normalized_slots.append(slot_segment)
     return [
         segment
         for segment in segments
