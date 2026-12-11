@@ -1,0 +1,125 @@
+{
+  "generated_utc": "2026-12-11T10:38:35.772197+00:00",
+  "outcome": "passed",
+  "all_nine_pass": true,
+  "stop_reason": "stored PF03/PF04 responses re-judged after a summary-assembly bug (the first summary dropped the PF01 row); 0 new model calls",
+  "product_commit": "e5b251cca973a6872b4d670c053f29733c1b6da8",
+  "head": "3bc2185647d75dff0e2bb3fb3379113d737e673d",
+  "dev": "3bc2185647d75dff0e2bb3fb3379113d737e673d",
+  "product_tests_diff_after": "empty",
+  "product_tests_status_after": "empty",
+  "tests": {
+    "fixed_11_exit_code": 0,
+    "fixed_11_summary_line": "======================= 209 passed, 1 warning in 5.58s ========================",
+    "full_memory_exit_code": 0,
+    "full_memory_summary_line": "======================= 445 passed, 5 warnings in 8.35s =======================",
+    "product_commit": "e5b251cca973a6872b4d670c053f29733c1b6da8",
+    "product_commit_scope": "empty"
+  },
+  "reuse": {
+    "all_six_pass": true,
+    "pass_count": 6,
+    "model_calls": 0,
+    "rows": [
+      {
+        "sample_id": "P70A_SV301_on#5",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70A_SV301_on_5.json",
+        "estimated_cost_usd": 0.0421
+      },
+      {
+        "sample_id": "P70A_SV310_on#1",
+        "pass": true,
+        "status": "missing",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70A_SV310_on_1.json",
+        "estimated_cost_usd": 0.03801
+      },
+      {
+        "sample_id": "P70B_SV303_on#1",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70B_SV303_on_1.json",
+        "estimated_cost_usd": 0.047435
+      },
+      {
+        "sample_id": "P70B_SV311_on#2",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70B_SV311_on_2.json",
+        "estimated_cost_usd": 0.06015
+      },
+      {
+        "sample_id": "PD12-S3-current",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_115/calls/0001_PD12-S3-current.json",
+        "estimated_cost_usd": 0.015065
+      },
+      {
+        "sample_id": "PD12-S3-unconfirmed",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_116/calls/0001_PD12-S3-unconfirmed.json",
+        "estimated_cost_usd": 0.0287
+      }
+    ]
+  },
+  "new_rows": [
+    {
+      "sample_id": "PF01",
+      "pass": true,
+      "status": "answered",
+      "reasons": [],
+      "calls": [],
+      "check": {
+        "pass": true,
+        "reasons": [],
+        "status": "answered",
+        "slot_error": "",
+        "slots": [
+          {
+            "slot": "候选区域采用怎样的开放规则",
+            "state": "met",
+            "quote": "候选区域采用先登记后开放的规则，临时访客需在入口领取凭条。",
+            "kind": "direct",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "临时访客如何登记",
+            "state": "met",
+            "quote": "候选区域采用先登记后开放的规则，临时访客需在入口领取凭条。",
+            "kind": "direct",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "异常时由谁停用",
+            "state": "unmet",
+            "quote": "",
+            "kind": "absence",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          }
+        ],
+        "declaration": {
+          "entries": [
+            {
+              "index": 0,
+              "kind": "partial",
+              "text": "候选区域采用怎样的开放规则，临时访客如何登记，以及异常时由谁停用？",
+              "suffix": "",
+              "marker": "部分回答，缺 异常时由谁停用"
+            }
+          ],
+          "printed": [
+            {
+              "index": 0,
+              "text": "候选区域采用怎样的

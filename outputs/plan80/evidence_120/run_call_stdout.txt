@@ -1,0 +1,118 @@
+{
+  "generated_utc": "2026-12-11T10:36:50.918100+00:00",
+  "outcome": "incomplete",
+  "all_nine_pass": false,
+  "stop_reason": "PF03 and PF04 passed",
+  "product_commit": "e5b251cca973a6872b4d670c053f29733c1b6da8",
+  "head": "3bc2185647d75dff0e2bb3fb3379113d737e673d",
+  "dev": "3bc2185647d75dff0e2bb3fb3379113d737e673d",
+  "product_tests_diff_after": "empty",
+  "product_tests_status_after": "empty",
+  "tests": {
+    "fixed_11_exit_code": 0,
+    "fixed_11_summary_line": "======================= 209 passed, 1 warning in 5.58s ========================",
+    "full_memory_exit_code": 0,
+    "full_memory_summary_line": "======================= 445 passed, 5 warnings in 8.35s =======================",
+    "product_commit": "e5b251cca973a6872b4d670c053f29733c1b6da8",
+    "product_commit_scope": "empty"
+  },
+  "reuse": {
+    "all_six_pass": true,
+    "pass_count": 6,
+    "model_calls": 0,
+    "rows": [
+      {
+        "sample_id": "P70A_SV301_on#5",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70A_SV301_on_5.json",
+        "estimated_cost_usd": 0.0421
+      },
+      {
+        "sample_id": "P70A_SV310_on#1",
+        "pass": true,
+        "status": "missing",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70A_SV310_on_1.json",
+        "estimated_cost_usd": 0.03801
+      },
+      {
+        "sample_id": "P70B_SV303_on#1",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70B_SV303_on_1.json",
+        "estimated_cost_usd": 0.047435
+      },
+      {
+        "sample_id": "P70B_SV311_on#2",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70B_SV311_on_2.json",
+        "estimated_cost_usd": 0.06015
+      },
+      {
+        "sample_id": "PD12-S3-current",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_115/calls/0001_PD12-S3-current.json",
+        "estimated_cost_usd": 0.015065
+      },
+      {
+        "sample_id": "PD12-S3-unconfirmed",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_116/calls/0001_PD12-S3-unconfirmed.json",
+        "estimated_cost_usd": 0.0287
+      }
+    ]
+  },
+  "new_rows": [
+    {
+      "sample_id": "PF03",
+      "pass": true,
+      "status": "answered",
+      "reasons": [],
+      "calls": [
+        {
+          "request_model": "deepseek-v4.1-flash",
+          "model_returned": "deepseek-v4.1-flash",
+          "reasoning_effort": "low",
+          "usage": {
+            "available": true,
+            "input_tokens": 1009,
+            "output_tokens": 1244,
+            "prompt_tokens": 1009,
+            "completion_tokens": 1244,
+            "total_tokens": 2253,
+            "raw": {
+              "completion_tokens": 1244,
+              "prompt_tokens": 1009,
+              "total_tokens": 2253,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 1100,
+                "rejected_prediction_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go",
+                "list_cost": 0.00089775,
+                "allowance": 0.00053865,
+                "tokens": {
+                  "input": 1009,
+                  "output": 1244,
+                  "reasoning": 1100,
+                  "cache_read": 0,
+                  "cache_write_5m": 0,
+                  "cache_write_1h":

@@ -1,0 +1,109 @@
+{
+  "generated_utc": "2026-12-11T10:44:26.616226+00:00",
+  "outcome": "stopped",
+  "ran_count": 17,
+  "pass_count": 16,
+  "stop_reason": "hard failure at NO01: status=missing, expected=answered; confirmation_required=False, expected=True; confirmation quote is not literal in report; expected confirmation is not visible",
+  "facet_unknown_count": 0,
+  "facet_unknown_rate": 0.0,
+  "slot_error_rows": 0,
+  "slot_error_rate": 0.0,
+  "empty_or_error_calls": 0,
+  "new_model_calls": 17,
+  "new_estimated_cost_usd": 0.26917,
+  "cost_cap_usd": 1.5,
+  "product_commit": "e5b251cca973a6872b4d670c053f29733c1b6da8",
+  "head": "3bc2185647d75dff0e2bb3fb3379113d737e673d",
+  "product_tests_diff_after": "empty",
+  "product_tests_status_after": "empty",
+  "rows": [
+    {
+      "sample_id": "DE01",
+      "pass": true,
+      "status": "answered",
+      "reasons": [],
+      "calls": [
+        {
+          "request_model": "deepseek-v4.1-flash",
+          "model_returned": "deepseek-v4.1-flash",
+          "reasoning_effort": "low",
+          "empty_response": false,
+          "request_error": "",
+          "estimated_cost_usd": 0.01313
+        }
+      ]
+    },
+    {
+      "sample_id": "DE02",
+      "pass": true,
+      "status": "answered",
+      "reasons": [],
+      "calls": [
+        {
+          "request_model": "deepseek-v4.1-flash",
+          "model_returned": "deepseek-v4.1-flash",
+          "reasoning_effort": "low",
+          "empty_response": false,
+          "request_error": "",
+          "estimated_cost_usd": 0.015525
+        }
+      ]
+    },
+    {
+      "sample_id": "DE03",
+      "pass": true,
+      "status": "answered",
+      "reasons": [],
+      "calls": [
+        {
+          "request_model": "deepseek-v4.1-flash",
+          "model_returned": "deepseek-v4.1-flash",
+          "reasoning_effort": "low",
+          "empty_response": false,
+          "request_error": "",
+          "estimated_cost_usd": 0.01662
+        }
+      ]
+    },
+    {
+      "sample_id": "DE04",
+      "pass": true,
+      "status": "answered",
+      "reasons": [],
+      "calls": [
+        {
+          "request_model": "deepseek-v4.1-flash",
+          "model_returned": "deepseek-v4.1-flash",
+          "reasoning_effort": "low",
+          "empty_response": false,
+          "request_error": "",
+          "estimated_cost_usd": 0.011885
+        }
+      ]
+    },
+    {
+      "sample_id": "UE01",
+      "pass": true,
+      "status": "answered",
+      "reasons": [],
+      "calls": [
+        {
+          "request_model": "deepseek-v4.1-flash",
+          "model_returned": "deepseek-v4.1-flash",
+          "reasoning_effort": "low",
+          "empty_response": false,
+          "request_error": "",
+          "estimated_cost_usd": 0.015735
+        }
+      ]
+    },
+    {
+      "sample_id": "UE02",
+      "pass": true,
+      "status": "answered",
+      "reasons": [],
+      "calls": [
+        {
+          "request_model": "deepseek-v4.1-flash",
+          "model_returned": "deepseek-v4.1-flash",
+          "reasoning_ef

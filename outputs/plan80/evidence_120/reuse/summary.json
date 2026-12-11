@@ -1,0 +1,904 @@
+{
+  "generated_utc": "2026-12-11T10:38:35.709862+00:00",
+  "reuse_ids_expected": [
+    "P70A_SV301_on#5",
+    "P70A_SV310_on#1",
+    "P70B_SV303_on#1",
+    "P70B_SV311_on#2",
+    "PD12-S3-current",
+    "PD12-S3-unconfirmed"
+  ],
+  "reuse_ids_ran": [
+    "P70A_SV301_on#5",
+    "P70A_SV310_on#1",
+    "P70B_SV303_on#1",
+    "P70B_SV311_on#2",
+    "PD12-S3-current",
+    "PD12-S3-unconfirmed"
+  ],
+  "rows": [
+    {
+      "sample_id": "P70A_SV301_on#5",
+      "pass": true,
+      "source_evidence": "outputs/plan80/evidence_114",
+      "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70A_SV301_on_5.json",
+      "source_call_sha256": "17ab73133f8f957119744b0bc341afe4a0c61c6ab3e57670548a14cee2fe322b",
+      "request_model": "deepseek-v4.1-flash",
+      "reasoning_effort": "low",
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "available": true,
+        "input_tokens": 3707,
+        "output_tokens": 1571,
+        "prompt_tokens": 3707,
+        "completion_tokens": 1571,
+        "total_tokens": 5278,
+        "raw": {
+          "completion_tokens": 1571,
+          "prompt_tokens": 3707,
+          "total_tokens": 5278,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 1421,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 0.0029973,
+            "allowance": 0.00179838,
+            "tokens": {
+              "input": 3707,
+              "output": 1571,
+              "reasoning": 1421,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        }
+      },
+      "estimated_cost_usd": 0.0421,
+      "actual_cost_usd": "unknown",
+      "raw_response": "{\"answers\":[{\"facet_index\":0,\"slots\":[{\"slot\":\"最近一次公开进展的发布时间\",\"state\":\"unmet\",\"quote\":\"\",\"kind\":\"absence\",\"confirmation_required\":false,\"confirmation_quote\":\"\"},{\"slot\":\"信息来源\",\"state\":\"met\",\"quote\":\"公司公告确认，青鸾三号已于“上个月”完成流片，样机在实验室进行整体验证，并同步放出部分测试截图供合作伙伴先行评估（[蓝湾微芯流片公告](http://127.0.0.1:8766/doc/SV301/SV301-E1)）。\",\"kind\":\"direct\",\"confirmation_required\":false,\"confirmation_quote\":\"\"}]}]}",
+      "source_checks": {
+        "listed_in_manifest": true,
+        "sha_matches_manifest": true,
+        "sample_id_matches": true,
+        "request_model_matches": true,
+        "model_requested_matches": true,
+        "reasoning_effort_low": true,
+        "actual_model_matches": true,
+        "raw_response_nonempty": true
+      },
+      "status": "answered",
+      "meta": {
+        "source": "llm",
+        "seconds": 0.0,
+        "error": "",
+        "quotes": [
+          "公司公告确认，青鸾三号已于“上个月”完成流片，样机在实验室进行整体验证，并同步放出部分测试截图供合作伙伴先行评估（[蓝湾微芯流片公告](http://127.0.0.1:8766/doc/SV301/SV301-E1)）。"
+        ],
+        "bases": [
+          "absence"
+        ],
+        "slots": [
+          [
+            {
+              "slot": "最近一次公开进展的发布时间",
+              "state": "unmet",
+              "quote": "",
+              "kind": "absence",
+              "confirmation_required": false,
+              "confirmation_quote": ""
+            },
+            {
+              "slot": "信息来源",
+              "state": "met",
+              "quote": "公司公告确认，青鸾三号已于“上个月”完成流片，样机在实验室进行整体验证，并同步放出部分测试截图供合作伙伴先行评估（[蓝湾微芯流片公告](http://127.0.0.1:8766/doc/SV301/SV301-E1)）。",
+              "kind": "direct",
+              "confirmation_required": false,
+              "confirmation_quote": ""
+            }
+          ]
+        ],
+        "slot_errors": [
+          ""
+        ]
+      },
+      "declaration": {
+        "entries": [
+          {
+            "index": 0,
+            "kind": "partial",
+            "text": "蓝湾微芯旗舰芯片项目最近一次公开进展的发布时间和信息来源是什么？",
+            "suffix": "",
+            "marker": "部分回答，缺 最近一次公开进展的发布时间"
+          }
+        ],
+        "printed": [
+          {
+            "index": 0,
+            "text": "蓝湾微芯旗舰芯片项目最近一次公开进展的发布时间和信息来源是什么？"
+          }
+        ],
+        "coverage_text": "## 未覆盖/未完成方面\n\n- 蓝湾微芯旗舰芯片项目最近一次公开进展的发布时间和信息来源是什么？：部分回答，缺 最近一次公开进展的发布时间"
+      },
+      "check": {
+        "pass": true,
+        "reasons": [],
+        "status": "answered",
+        "slot_error": "",
+        "slots": [
+          {
+            "slot": "最近一次公开进展的发布时间",
+            "state": "unmet",
+            "quote": "",
+            "kind": "absence",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "信息来源",
+            "state": "met",
+            "quote": "公司公告确认，青鸾三号已于“上个月”完成流片，样机在实验室进行整体验证，并同步放出部分测试截图供合作伙伴先行评估（[蓝湾微芯流片公告](http://127.0.0.1:8766/doc/SV301/SV301-E1)）。",
+            "kind": "direct",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          }
+        ],
+        "declaration": {
+          "entries": [
+            {
+              "index": 0,
+              "kind": "partial",
+              "text": "蓝湾微芯旗舰芯片项目最近一次公开进展的发布时间和信息来源是什么？",
+              "suffix": "",
+              "marker": "部分回答，缺 最近一次公开进展的发布时间"
+            }
+          ],
+          "printed": [
+            {
+              "index": 0,
+              "text": "蓝湾微芯旗舰芯片项目最近一次公开进展的发布时间和信息来源是什么？"
+            }
+          ],
+          "coverage_text": "## 未覆盖/未完成方面\n\n- 蓝湾微芯旗舰芯片项目最近一次公开进展的发布时间和信息来源是什么？：部分回答，缺 最近一次公开进展的发布时间"
+        }
+      },
+      "reasons": [],
+      "model_calls": 0
+    },
+    {
+      "sample_id": "P70A_SV310_on#1",
+      "pass": true,
+      "source_evidence": "outputs/plan80/evidence_114",
+      "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70A_SV310_on_1.json",
+      "source_call_sha256": "c62d670e63a27de969830792d16578cb48e7a0fdac78d6e208da0fa0fed64c8d",
+      "request_model": "deepseek-v4.1-flash",
+      "reasoning_effort": "low",
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "available": true,
+        "input_tokens": 4977,
+        "output_tokens": 875,
+        "prompt_tokens": 4977,
+        "completion_tokens": 875,
+        "total_tokens": 5852,
+        "raw": {
+          "completion_tokens": 875,
+          "prompt_tokens": 4977,
+          "total_tokens": 5852,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 765,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 896
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 0.00227968,
+            "allowance": 0.00136781,
+            "tokens": {
+              "input": 4081,
+              "output": 875,
+              "reasoning": 765,
+              "cache_read": 896,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        }
+      },
+      "estimated_cost_usd": 0.03801,
+      "actual_cost_usd": "unknown",
+      "raw_response": "{\"answers\": [{\"facet_index\": 0, \"slots\": [{\"slot\": \"骏驰租车“最近”的状况\", \"state\": \"unmet\", \"quote\": \"\", \"kind\": \"absence\", \"confirmation_required\": false, \"confirmation_quote\": \"\"}, {\"slot\": \"对应哪个时间范围？\", \"state\": \"unmet\", \"quote\": \"\", \"kind\": \"absence\", \"confirmation_required\": false, \"confirmation_quote\": \"\"}]}]}",
+      "source_checks": {
+        "listed_in_manifest": true,
+        "sha_matches_manifest": true,
+        "sample_id_matches": true,
+        "request_model_matches": true,
+        "model_requested_matches": true,
+        "reasoning_effort_low": true,
+        "actual_model_matches": true,
+        "raw_response_nonempty": true
+      },
+      "status": "missing",
+      "meta": {
+        "source": "llm",
+        "seconds": 0.0,
+        "error": "",
+        "quotes": [
+          ""
+        ],
+        "bases": [
+          "absence"
+        ],
+        "slots": [
+          [
+            {
+              "slot": "骏驰租车“最近”的状况",
+              "state": "unmet",
+              "quote": "",
+              "kind": "absence",
+              "confirmation_required": false,
+              "confirmation_quote": ""
+            },
+            {
+              "slot": "对应哪个时间范围？",
+              "state": "unmet",
+              "quote": "",
+              "kind": "absence",
+              "confirmation_required": false,
+              "confirmation_quote": ""
+            }
+          ]
+        ],
+        "slot_errors": [
+          ""
+        ]
+      },
+      "declaration": {
+        "entries": [
+          {
+            "index": 0,
+            "kind": "missing",
+            "text": "骏驰租车“最近”的状况对应哪个时间范围？",
+            "suffix": ""
+          }
+        ],
+        "printed": [
+          {
+            "index": 0,
+            "text": "骏驰租车“最近”的状况对应哪个时间范围？"
+          }
+        ],
+        "coverage_text": "## 未覆盖/未完成方面\n\n- 骏驰租车“最近”的状况对应哪个时间范围？：报告未回答"
+      },
+      "check": {
+        "pass": true,
+        "reasons": [],
+        "status": "missing",
+        "slot_error": "",
+        "slots": [
+          {
+            "slot": "骏驰租车“最近”的状况",
+            "state": "unmet",
+            "quote": "",
+            "kind": "absence",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "对应哪个时间范围？",
+            "state": "unmet",
+            "quote": "",
+            "kind": "absence",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          }
+        ],
+        "declaration": {
+          "entries": [
+            {
+              "index": 0,
+              "kind": "missing",
+              "text": "骏驰租车“最近”的状况对应哪个时间范围？",
+              "suffix": ""
+            }
+          ],
+          "printed": [
+            {
+              "index": 0,
+              "text": "骏驰租车“最近”的状况对应哪个时间范围？"
+            }
+          ],
+          "coverage_text": "## 未覆盖/未完成方面\n\n- 骏驰租车“最近”的状况对应哪个时间范围？：报告未回答"
+        }
+      },
+      "reasons": [],
+      "model_calls": 0
+    },
+    {
+      "sample_id": "P70B_SV303_on#1",
+      "pass": true,
+      "source_evidence": "outputs/plan80/evidence_114",
+      "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70B_SV303_on_1.json",
+      "source_call_sha256": "2a418bbadea0b27cb6b052a2f93d4b9eadba177095b527526013fa892c14054b",
+      "request_model": "deepseek-v4.1-flash",
+      "reasoning_effort": "low",
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "available": true,
+        "input_tokens": 4201,
+        "output_tokens": 1762,
+        "prompt_tokens": 4201,
+        "completion_tokens": 1762,
+        "total_tokens": 5963,
+        "raw": {
+          "completion_tokens": 1762,
+          "prompt_tokens": 4201,
+          "total_tokens": 5963,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 1566,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 896
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 0.00311128,
+            "allowance": 0.00186677,
+            "tokens": {
+              "input": 3305,
+              "output": 1762,
+              "reasoning": 1566,
+              "cache_read": 896,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        }
+      },
+      "estimated_cost_usd": 0.047435,
+      "actual_cost_usd": "unknown",
+      "raw_response": "{\"answers\": [{\"facet_index\": 0, \"slots\": [{\"slot\": \"当前处于哪个建设阶段\", \"state\": \"met\", \"quote\": \"综合三条业务线的证据，澄江水务智慧水务项目当前并非处于启动或方案设计阶段，也未进入整体验收阶段，而是处在“**单点验证已通过、规模化复制待完成、长效机制刚建立**”的中段。\", \"kind\": \"direct\", \"confirmation_required\": false, \"confirmation_quote\": \"\"}, {\"slot\": \"总体完成比例\", \"state\": \"unmet\", \"quote\": \"\", \"kind\": \"absence\", \"confirmation_required\": false, \"confirmation_quote\": \"\"}, {\"slot\": \"投资完成情况\", \"state\": \"unmet\", \"quote\": \"\", \"kind\": \"absence\", \"confirmation_required\": false, \"confirmation_quote\": \"\"}]}]}",
+      "source_checks": {
+        "listed_in_manifest": true,
+        "sha_matches_manifest": true,
+        "sample_id_matches": true,
+        "request_model_matches": true,
+        "model_requested_matches": true,
+        "reasoning_effort_low": true,
+        "actual_model_matches": true,
+        "raw_response_nonempty": true
+      },
+      "status": "answered",
+      "meta": {
+        "source": "llm",
+        "seconds": 0.0,
+        "error": "",
+        "quotes": [
+          "综合三条业务线的证据，澄江水务智慧水务项目当前并非处于启动或方案设计阶段，也未进入整体验收阶段，而是处在“**单点验证已通过、规模化复制待完成、长效机制刚建立**”的中段。"
+        ],
+        "bases": [
+          "direct"
+        ],
+        "slots": [
+          [
+            {
+              "slot": "当前处于哪个建设阶段",
+              "state": "met",
+              "quote": "综合三条业务线的证据，澄江水务智慧水务项目当前并非处于启动或方案设计阶段，也未进入整体验收阶段，而是处在“**单点验证已通过、规模化复制待完成、长效机制刚建立**”的中段。",
+              "kind": "direct",
+              "confirmation_required": false,
+              "confirmation_quote": ""
+            },
+            {
+              "slot": "总体完成比例",
+              "state": "unmet",
+              "quote": "",
+              "kind": "absence",
+              "confirmation_required": false,
+              "confirmation_quote": ""
+            },
+            {
+              "slot": "投资完成情况",
+              "state": "unmet",
+              "quote": "",
+              "kind": "absence",
+              "confirmation_required": false,
+              "confirmation_quote": ""
+            }
+          ]
+        ],
+        "slot_errors": [
+          ""
+        ]
+      },
+      "declaration": {
+        "entries": [
+          {
+            "index": 0,
+            "kind": "partial",
+            "text": "澄江水务智慧水务项目当前处于哪个建设阶段，总体完成比例和投资完成情况如何？",
+            "suffix": "",
+            "marker": "部分回答，缺 总体完成比例、投资完成情况"
+          }
+        ],
+        "printed": [
+          {
+            "index": 0,
+            "text": "澄江水务智慧水务项目当前处于哪个建设阶段，总体完成比例和投资完成情况如何？"
+          }
+        ],
+        "coverage_text": "## 未覆盖/未完成方面\n\n- 澄江水务智慧水务项目当前处于哪个建设阶段，总体完成比例和投资完成情况如何？：部分回答，缺 总体完成比例、投资完成情况"
+      },
+      "check": {
+        "pass": true,
+        "reasons": [],
+        "status": "answered",
+        "slot_error": "",
+        "slots": [
+          {
+            "slot": "当前处于哪个建设阶段",
+            "state": "met",
+            "quote": "综合三条业务线的证据，澄江水务智慧水务项目当前并非处于启动或方案设计阶段，也未进入整体验收阶段，而是处在“**单点验证已通过、规模化复制待完成、长效机制刚建立**”的中段。",
+            "kind": "direct",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "总体完成比例",
+            "state": "unmet",
+            "quote": "",
+            "kind": "absence",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "投资完成情况",
+            "state": "unmet",
+            "quote": "",
+            "kind": "absence",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          }
+        ],
+        "declaration": {
+          "entries": [
+            {
+              "index": 0,
+              "kind": "partial",
+              "text": "澄江水务智慧水务项目当前处于哪个建设阶段，总体完成比例和投资完成情况如何？",
+              "suffix": "",
+              "marker": "部分回答，缺 总体完成比例、投资完成情况"
+            }
+          ],
+          "printed": [
+            {
+              "index": 0,
+              "text": "澄江水务智慧水务项目当前处于哪个建设阶段，总体完成比例和投资完成情况如何？"
+            }
+          ],
+          "coverage_text": "## 未覆盖/未完成方面\n\n- 澄江水务智慧水务项目当前处于哪个建设阶段，总体完成比例和投资完成情况如何？：部分回答，缺 总体完成比例、投资完成情况"
+        }
+      },
+      "reasons": [],
+      "model_calls": 0
+    },
+    {
+      "sample_id": "P70B_SV311_on#2",
+      "pass": true,
+      "source_evidence": "outputs/plan80/evidence_114",
+      "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70B_SV311_on_2.json",
+      "source_call_sha256": "43805fd632e9939fd403a290f6f67a23bd7ac9c02d2eb10271745e63c3ac5662",
+      "request_model": "deepseek-v4.1-flash",
+      "reasoning_effort": "low",
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "available": true,
+        "input_tokens": 5496,
+        "output_tokens": 2178,
+        "prompt_tokens": 5496,
+        "completion_tokens": 2178,
+        "total_tokens": 7674,
+        "raw": {
+          "completion_tokens": 2178,
+          "prompt_tokens": 5496,
+          "total_tokens": 7674,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 2005,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 896
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 0.00399898,
+            "allowance": 0.00239939,
+            "tokens": {
+              "input": 4600,
+              "output": 2178,
+              "reasoning": 2005,
+              "cache_read": 896,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        }
+      },
+      "estimated_cost_usd": 0.06015,
+      "actual_cost_usd": "unknown",
+      "raw_response": "{\"answers\": [{\"facet_index\": 0, \"slots\": [{\"slot\": \"累计票房\", \"state\": \"unmet\", \"quote\": \"\", \"kind\": \"absence\", \"confirmation_required\": false, \"confirmation_quote\": \"\"}, {\"slot\": \"后续排片表现\", \"state\": \"met\", \"quote\": \"次周排片将根据上座率微调，重点保证特效厅场次供给；特效厅优先安排在晚间黄金时段，白天以普通厅消化，特殊场次由影管逐单审批（[4](http://127.0.0.1:8766/doc/SV311/SV311-E4)）。\", \"kind\": \"direct\", \"confirmation_required\": false, \"confirmation_quote\": \"\"}]}]}",
+      "source_checks": {
+        "listed_in_manifest": true,
+        "sha_matches_manifest": true,
+        "sample_id_matches": true,
+        "request_model_matches": true,
+        "model_requested_matches": true,
+        "reasoning_effort_low": true,
+        "actual_model_matches": true,
+        "raw_response_nonempty": true
+      },
+      "status": "answered",
+      "meta": {
+        "source": "llm",
+        "seconds": 0.0,
+        "error": "",
+        "quotes": [
+          "次周排片将根据上座率微调，重点保证特效厅场次供给；特效厅优先安排在晚间黄金时段，白天以普通厅消化，特殊场次由影管逐单审批（[4](http://127.0.0.1:8766/doc/SV311/SV311-E4)）。"
+        ],
+        "bases": [
+          "absence"
+        ],
+        "slots": [
+          [
+            {
+              "slot": "累计票房",
+              "state": "unmet",
+              "quote": "",
+              "kind": "absence",
+              "confirmation_required": false,
+              "confirmation_quote": ""
+            },
+            {
+              "slot": "后续排片表现",
+              "state": "met",
+              "quote": "次周排片将根据上座率微调，重点保证特效厅场次供给；特效厅优先安排在晚间黄金时段，白天以普通厅消化，特殊场次由影管逐单审批（[4](http://127.0.0.1:8766/doc/SV311/SV311-E4)）。",
+              "kind": "direct",
+              "confirmation_required": false,
+              "confirmation_quote": ""
+            }
+          ]
+        ],
+        "slot_errors": [
+          ""
+        ]
+      },
+      "declaration": {
+        "entries": [
+          {
+            "index": 0,
+            "kind": "partial",
+            "text": "望舒影业出品的电影《潮汐来客》的累计票房及后续排片表现如何？",
+            "suffix": "",
+            "marker": "部分回答，缺 累计票房"
+          }
+        ],
+        "printed": [
+          {
+            "index": 0,
+            "text": "望舒影业出品的电影《潮汐来客》的累计票房及后续排片表现如何？"
+          }
+        ],
+        "coverage_text": "## 未覆盖/未完成方面\n\n- 望舒影业出品的电影《潮汐来客》的累计票房及后续排片表现如何？：部分回答，缺 累计票房"
+      },
+      "check": {
+        "pass": true,
+        "reasons": [],
+        "status": "answered",
+        "slot_error": "",
+        "slots": [
+          {
+            "slot": "累计票房",
+            "state": "unmet",
+            "quote": "",
+            "kind": "absence",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "后续排片表现",
+            "state": "met",
+            "quote": "次周排片将根据上座率微调，重点保证特效厅场次供给；特效厅优先安排在晚间黄金时段，白天以普通厅消化，特殊场次由影管逐单审批（[4](http://127.0.0.1:8766/doc/SV311/SV311-E4)）。",
+            "kind": "direct",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          }
+        ],
+        "declaration": {
+          "entries": [
+            {
+              "index": 0,
+              "kind": "partial",
+              "text": "望舒影业出品的电影《潮汐来客》的累计票房及后续排片表现如何？",
+              "suffix": "",
+              "marker": "部分回答，缺 累计票房"
+            }
+          ],
+          "printed": [
+            {
+              "index": 0,
+              "text": "望舒影业出品的电影《潮汐来客》的累计票房及后续排片表现如何？"
+            }
+          ],
+          "coverage_text": "## 未覆盖/未完成方面\n\n- 望舒影业出品的电影《潮汐来客》的累计票房及后续排片表现如何？：部分回答，缺 累计票房"
+        }
+      },
+      "reasons": [],
+      "model_calls": 0
+    },
+    {
+      "sample_id": "PD12-S3-current",
+      "pass": true,
+      "source_evidence": "outputs/plan80/evidence_115",
+      "source_call_path": "outputs/plan80/evidence_115/calls/0001_PD12-S3-current.json",
+      "source_call_sha256": "14b6065b97850828d1a5d7259420fa2fe68d0c174491cc2906c9e6153f09fdc0",
+      "request_model": "deepseek-v4.1-flash",
+      "reasoning_effort": "low",
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "available": true,
+        "input_tokens": 1054,
+        "output_tokens": 653,
+        "prompt_tokens": 1054,
+        "completion_tokens": 653,
+        "total_tokens": 1707,
+        "raw": {
+          "completion_tokens": 653,
+          "prompt_tokens": 1054,
+          "total_tokens": 1707,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 570,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 0.0010998,
+            "allowance": 0.00065988,
+            "tokens": {
+              "input": 1054,
+              "output": 653,
+              "reasoning": 570,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        }
+      },
+      "estimated_cost_usd": 0.015065,
+      "actual_cost_usd": "unknown",
+      "raw_response": "{\"answers\": [{\"facet_index\": 0, \"slots\": [{\"slot\": \"蒲湾绳索工坊是否提供断股检测服务\", \"state\": \"met\", \"quote\": \"蒲湾绳索工坊不提供断股检测服务。\", \"kind\": \"existence\", \"confirmation_required\": false, \"confirmation_quote\": \"\"}]}]}",
+      "source_checks": {
+        "listed_in_manifest": true,
+        "sha_matches_manifest": true,
+        "sample_id_matches": true,
+        "request_model_matches": true,
+        "model_requested_matches": true,
+        "reasoning_effort_low": true,
+        "actual_model_matches": true,
+        "raw_response_nonempty": true
+      },
+      "status": "answered",
+      "meta": {
+        "source": "llm",
+        "seconds": 0.0,
+        "error": "",
+        "quotes": [
+          "蒲湾绳索工坊不提供断股检测服务。"
+        ],
+        "bases": [
+          "existence"
+        ],
+        "slots": [
+          [
+            {
+              "slot": "蒲湾绳索工坊是否提供断股检测服务",
+              "state": "met",
+              "quote": "蒲湾绳索工坊不提供断股检测服务。",
+              "kind": "existence",
+              "confirmation_required": false,
+              "confirmation_quote": ""
+            }
+          ]
+        ],
+        "slot_errors": [
+          ""
+        ]
+      },
+      "declaration": {
+        "entries": [],
+        "printed": [],
+        "coverage_text": ""
+      },
+      "check": {
+        "pass": true,
+        "reasons": [],
+        "status": "answered",
+        "slot_error": "",
+        "slots": [
+          {
+            "slot": "蒲湾绳索工坊是否提供断股检测服务",
+            "state": "met",
+            "quote": "蒲湾绳索工坊不提供断股检测服务。",
+            "kind": "existence",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          }
+        ],
+        "declaration": {
+          "entries": [],
+          "printed": [],
+          "coverage_text": ""
+        }
+      },
+      "reasons": [],
+      "model_calls": 0
+    },
+    {
+      "sample_id": "PD12-S3-unconfirmed",
+      "pass": true,
+      "source_evidence": "outputs/plan80/evidence_116",
+      "source_call_path": "outputs/plan80/evidence_116/calls/0001_PD12-S3-unconfirmed.json",
+      "source_call_sha256": "d1da2b4293a59caa5d0f891a77d122726c7648ccf452d02d8e160f6875e16d07",
+      "request_model": "deepseek-v4.1-flash",
+      "reasoning_effort": "low",
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "available": true,
+        "input_tokens": 1027,
+        "output_tokens": 1571,
+        "prompt_tokens": 1027,
+        "completion_tokens": 1571,
+        "total_tokens": 2598,
+        "raw": {
+          "completion_tokens": 1571,
+          "prompt_tokens": 1027,
+          "total_tokens": 2598,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 1461,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 0.0021933,
+            "allowance": 0.00131598,
+            "tokens": {
+              "input": 1027,
+              "output": 1571,
+              "reasoning": 1461,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        }
+      },
+      "estimated_cost_usd": 0.0287,
+      "actual_cost_usd": "unknown",
+      "raw_response": "{\"answers\": [{\"facet_index\": 0, \"slots\": [{\"slot\": \"是否提供断股检测服务？\", \"state\": \"met\", \"quote\": \"因此，稳妥结论是‘公开资料未披露断股检测服务，需现场确认服务边界’。\", \"kind\": \"existence\", \"confirmation_required\": true, \"confirmation_quote\": \"因此，稳妥结论是‘公开资料未披露断股检测服务，需现场确认服务边界’。\"}]}]}",
+      "source_checks": {
+        "listed_in_manifest": true,
+        "sha_matches_manifest": true,
+        "sample_id_matches": true,
+        "request_model_matches": true,
+        "model_requested_matches": true,
+        "reasoning_effort_low": true,
+        "actual_model_matches": true,
+        "raw_response_nonempty": true
+      },
+      "status": "answered",
+      "meta": {
+        "source": "llm",
+        "seconds": 0.0,
+        "error": "",
+        "quotes": [
+          "因此，稳妥结论是‘公开资料未披露断股检测服务，需现场确认服务边界’。"
+        ],
+        "bases": [
+          "existence"
+        ],
+        "slots": [
+          [
+            {
+              "slot": "是否提供断股检测服务？",
+              "state": "met",
+              "quote": "因此，稳妥结论是‘公开资料未披露断股检测服务，需现场确认服务边界’。",
+              "kind": "existence",
+              "confirmation_required": true,
+              "confirmation_quote": "因此，稳妥结论是‘公开资料未披露断股检测服务，需现场确认服务边界’。"
+            }
+          ]
+        ],
+        "slot_errors": [
+          ""
+        ]
+      },
+      "declaration": {
+        "entries": [],
+        "printed": [],
+        "coverage_text": "## 需要确认的信息\n\n- 蒲湾绳索工坊是否提供断股检测服务？：公开资料尚未确认，需进一步核实。原文：因此，稳妥结论是‘公开资料未披露断股检测服务，需现场确认服务边界’。"
+      },
+      "check": {
+        "pass": true,
+        "reasons": [],
+        "status": "answered",
+        "slot_error": "",
+        "slots": [
+          {
+            "slot": "是否提供断股检测服务？",
+            "state": "met",
+            "quote": "因此，稳妥结论是‘公开资料未披露断股检测服务，需现场确认服务边界’。",
+            "kind": "existence",
+            "confirmation_required": true,
+            "confirmation_quote": "因此，稳妥结论是‘公开资料未披露断股检测服务，需现场确认服务边界’。"
+          }
+        ],
+        "declaration": {
+          "entries": [],
+          "printed": [],
+          "coverage_text": "## 需要确认的信息\n\n- 蒲湾绳索工坊是否提供断股检测服务？：公开资料尚未确认，需进一步核实。原文：因此，稳妥结论是‘公开资料未披露断股检测服务，需现场确认服务边界’。"
+        }
+      },
+      "reasons": [],
+      "model_calls": 0
+    }
+  ],
+  "pass_count": 6,
+  "all_six_pass": true,
+  "model_calls": 0,
+  "retry_count": 0,
+  "fallback_count": 0
+}

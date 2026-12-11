@@ -1,0 +1,127 @@
+{
+  "generated_utc": "2026-12-11T10:38:35.716752+00:00",
+  "pass": true,
+  "sample_id": "PF01",
+  "checks": {
+    "source_call_exists": true,
+    "sample_id_matches": true,
+    "request_model_matches": true,
+    "actual_model_matches": true,
+    "reasoning_effort_low": true,
+    "raw_response_nonempty": true
+  },
+  "model_calls": 0,
+  "status": "answered",
+  "meta": {
+    "source": "llm",
+    "seconds": 0.0,
+    "error": "",
+    "quotes": [
+      "候选区域采用先登记后开放的规则，临时访客需在入口领取凭条。"
+    ],
+    "bases": [
+      "direct"
+    ],
+    "slots": [
+      [
+        {
+          "slot": "候选区域采用怎样的开放规则",
+          "state": "met",
+          "quote": "候选区域采用先登记后开放的规则，临时访客需在入口领取凭条。",
+          "kind": "direct",
+          "confirmation_required": false,
+          "confirmation_quote": ""
+        },
+        {
+          "slot": "临时访客如何登记",
+          "state": "met",
+          "quote": "候选区域采用先登记后开放的规则，临时访客需在入口领取凭条。",
+          "kind": "direct",
+          "confirmation_required": false,
+          "confirmation_quote": ""
+        },
+        {
+          "slot": "异常时由谁停用",
+          "state": "unmet",
+          "quote": "",
+          "kind": "absence",
+          "confirmation_required": false,
+          "confirmation_quote": ""
+        }
+      ]
+    ],
+    "slot_errors": [
+      ""
+    ]
+  },
+  "declaration": {
+    "entries": [
+      {
+        "index": 0,
+        "kind": "partial",
+        "text": "候选区域采用怎样的开放规则，临时访客如何登记，以及异常时由谁停用？",
+        "suffix": "",
+        "marker": "部分回答，缺 异常时由谁停用"
+      }
+    ],
+    "printed": [
+      {
+        "index": 0,
+        "text": "候选区域采用怎样的开放规则，临时访客如何登记，以及异常时由谁停用？"
+      }
+    ],
+    "coverage_text": "## 未覆盖/未完成方面\n\n- 候选区域采用怎样的开放规则，临时访客如何登记，以及异常时由谁停用？：部分回答，缺 异常时由谁停用"
+  },
+  "check": {
+    "pass": true,
+    "reasons": [],
+    "status": "answered",
+    "slot_error": "",
+    "slots": [
+      {
+        "slot": "候选区域采用怎样的开放规则",
+        "state": "met",
+        "quote": "候选区域采用先登记后开放的规则，临时访客需在入口领取凭条。",
+        "kind": "direct",
+        "confirmation_required": false,
+        "confirmation_quote": ""
+      },
+      {
+        "slot": "临时访客如何登记",
+        "state": "met",
+        "quote": "候选区域采用先登记后开放的规则，临时访客需在入口领取凭条。",
+        "kind": "direct",
+        "confirmation_required": false,
+        "confirmation_quote": ""
+      },
+      {
+        "slot": "异常时由谁停用",
+        "state": "unmet",
+        "quote": "",
+        "kind": "absence",
+        "confirmation_required": false,
+        "confirmation_quote": ""
+      }
+    ],
+    "declaration": {
+      "entries": [
+        {
+          "index": 0,
+          "kind": "partial",
+          "text": "候选区域采用怎样的开放规则，临时访客如何登记，以及异常时由谁停用？",
+          "suffix": "",
+          "marker": "部分回答，缺 异常时由谁停用"
+        }
+      ],
+      "printed": [
+        {
+          "index": 0,
+          "text": "候选区域采用怎样的开放规则，临时访客如何登记，以及异常时由谁停用？"
+        }
+      ],
+      "coverage_text": "## 未覆盖/未完成方面\n\n- 候选区域采用怎样的开放规则，临时访客如何登记，以及异常时由谁停用？：部分回答，缺 异常时由谁停用"
+    }
+  },
+  "reasons": [],
+  "judge_fix": "forbid_gap_declarations=False baked into samples_120; no model call"
+}

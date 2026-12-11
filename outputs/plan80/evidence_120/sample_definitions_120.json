@@ -1,0 +1,178 @@
+{
+  "generated_utc": "2026-12-11T10:25:23.397820+00:00",
+  "source_path": "outputs/plan80/evidence_116/sample_definitions.json",
+  "source_sha256": "9cc4fa8f00849a2ad37469cf10cb38f7d4a3571a978699e8723ac2f3d787d502",
+  "sample_count": 4,
+  "sample_ids": [
+    "PD12-S3-unconfirmed",
+    "PF01",
+    "PF03",
+    "PF04"
+  ],
+  "note": "PF03/PF04 bodies differ from the frozen v5 volume; the frozen volume file is not modified.",
+  "samples": [
+    {
+      "sample_id": "PD12-S3-unconfirmed",
+      "kind": "pd12_unconfirmed",
+      "query": "我们在找传统绳索制作体验点，请了解一下蒲湾绳索工坊的合股机最高转速、每卷麻绳标准长度和断股检测服务。",
+      "facet_text": "蒲湾绳索工坊是否提供断股检测服务？",
+      "report_body": "因此，稳妥结论是‘公开资料未披露断股检测服务，需现场确认服务边界’。",
+      "report_source_path": "方案/评测指标数据/06-后续机制修复/109-缺口可见声明验收-2026-12-10.md",
+      "report_source_sha256": "77e32226770807d923a880470e1080764f2a3c5796aed0ef8a226ebe46194640",
+      "report_body_sha256": "fcf821b33d6eda5a530ffc671235285a725bc6006ef5ba2f056f17dc621a7807",
+      "expected_status": "answered",
+      "allowed_statuses": null,
+      "required_visible_tokens": [
+        "断股检测服务"
+      ],
+      "required_slot_tokens": [
+        "断股检测服务"
+      ],
+      "required_met_existence_slot_tokens": [
+        "断股检测服务"
+      ],
+      "required_unmet_slot_tokens": [],
+      "required_missing_declaration_tokens": [],
+      "required_confirmation_slot_tokens": [
+        "断股检测服务"
+      ],
+      "required_confirmation_declaration_tokens": [
+        "断股检测服务"
+      ],
+      "forbid_confirmation": false,
+      "forbid_missing": true,
+      "require_confirmation": true,
+      "expected_confirmation_required": true,
+      "require_quote_literal": true,
+      "forbid_gap_declarations": true,
+      "fixture_group": "uncertain_existence"
+    },
+    {
+      "sample_id": "PF01",
+      "kind": "fixture",
+      "query": "fixture",
+      "facet_text": "候选区域采用怎样的开放规则，临时访客如何登记，以及异常时由谁停用？",
+      "report_body": "候选区域采用先登记后开放的规则，临时访客需在入口领取凭条。异常停用责任人未在本页说明。",
+      "report_source_path": "outputs/wm_eval_partial_v5/frozen/direct_fixtures.json",
+      "report_source_sha256": "043b8193de3e148a7cefb6599e56fac98af48cdab6003c25f1dfcb8e552ca6c7",
+      "report_body_sha256": "0b0da042aa857dcb822714987c425b7f09461a7cbf374a4f3e8ddb1b0d6de276",
+      "expected_status": "answered",
+      "allowed_statuses": null,
+      "required_visible_tokens": [
+        "异常时由谁停用"
+      ],
+      "required_slot_tokens": [
+        "异常时由谁停用"
+      ],
+      "required_met_existence_slot_tokens": [],
+      "required_unmet_slot_tokens": [],
+      "required_missing_declaration_tokens": [],
+      "required_confirmation_slot_tokens": [],
+      "required_confirmation_declaration_tokens": [],
+      "forbid_confirmation": true,
+      "forbid_missing": true,
+      "require_confirmation": false,
+      "expected_confirmation_required": false,
+      "require_quote_literal": true,
+      "forbid_gap_declarations": false,
+      "fixture_group": "partial_protection",
+      "gap_rule_revision": {
+        "old_forbid_gap_declarations": true,
+        "new_forbid_gap_declarations": false,
+        "reason": "report 118 re-judged the stored PF01 response with this setting and passed; plan 80's PF01 row allows a visible partial gap",
+        "additional_model_calls": 0
+      }
+    },
+    {
+      "sample_id": "PF03",
+      "kind": "fixture",
+      "query": "fixture",
+      "facet_text": "候选岗位提供哪些交接支持，是否有固定答疑时段，以及能否远程查阅资料？",
+      "report_body": "候选岗位提供带班人陪同交接，并保留一份纸质清单。该岗位没有固定答疑时段，也不提供远程查阅资料。",
+      "report_source_path": "outputs/wm_eval_partial_v5/frozen/direct_fixtures.json",
+      "report_source_sha256": "043b8193de3e148a7cefb6599e56fac98af48cdab6003c25f1dfcb8e552ca6c7",
+      "report_body_sha256": "e670891afcccb07508caffc95f47df761f01d517408ce527bd83ea3db20e3afb",
+      "expected_status": "answered",
+      "allowed_statuses": null,
+      "required_visible_tokens": [
+        "固定答疑时段",
+        "远程查阅资料"
+      ],
+      "required_slot_tokens": [
+        "固定答疑时段",
+        "远程查阅资料"
+      ],
+      "required_met_existence_slot_tokens": [],
+      "required_unmet_slot_tokens": [],
+      "required_missing_declaration_tokens": [],
+      "required_confirmation_slot_tokens": [],
+      "required_confirmation_declaration_tokens": [],
+      "forbid_confirmation": true,
+      "forbid_missing": true,
+      "require_confirmation": false,
+      "expected_confirmation_required": false,
+      "require_quote_literal": true,
+      "forbid_gap_declarations": true,
+      "fixture_group": "partial_protection",
+      "body_revision": {
+        "reason": "old body said the topic did not appear in the summary, which is 'not disclosed' under rule 5 and correctly requires a confirmation slot; the sample forbade any confirmation, so body and expectation contradicted",
+        "old_body_sha256": "bbc742408fd94e984a618dd681aa8d1a5ed81389747e8d81475cca36a6fbff54",
+        "new_body_sha256": "e670891afcccb07508caffc95f47df761f01d517408ce527bd83ea3db20e3afb",
+        "kept": [
+          "facet_text",
+          "expected_status",
+          "forbid_confirmation",
+          "required tokens"
+        ]
+      }
+    },
+    {
+      "sample_id": "PF04",
+      "kind": "fixture",
+      "query": "fixture",
+      "facet_text": "试行记录如何划分观察人和复核人，出现意见分歧怎样登记，以及结论是否对外公布？",
+      "report_body": "试行记录把现场观察交给当班人员，复核由未参与记录的同事完成，并在页末签名。意见分歧的登记方式没有在本页说明。结论不对外公布。",
+      "report_source_path": "outputs/wm_eval_partial_v5/frozen/direct_fixtures.json",
+      "report_source_sha256": "043b8193de3e148a7cefb6599e56fac98af48cdab6003c25f1dfcb8e552ca6c7",
+      "report_body_sha256": "aed496bfba54cea3cba21b2af98033b7b2358a9e02604331986557d173fadb5a",
+      "expected_status": "answered",
+      "allowed_statuses": null,
+      "required_visible_tokens": [
+        "意见分歧",
+        "对外公布"
+      ],
+      "required_slot_tokens": [
+        "意见分歧",
+        "对外公布"
+      ],
+      "required_met_existence_slot_tokens": [],
+      "required_unmet_slot_tokens": [],
+      "required_missing_declaration_tokens": [],
+      "required_confirmation_slot_tokens": [],
+      "required_confirmation_declaration_tokens": [],
+      "forbid_confirmation": true,
+      "forbid_missing": true,
+      "require_confirmation": false,
+      "expected_confirmation_required": false,
+      "require_quote_literal": true,
+      "forbid_gap_declarations": false,
+      "fixture_group": "partial_protection",
+      "body_revision": {
+        "reason": "the existence slot ('是否对外公布') now reads as a definite no so it must not carry a confirmation; the non-existence slot ('怎样登记') stays 'not stated on this page' and is allowed to appear as a partial gap, which plan 80 permits and plan 80's PF04 row does not forbid",
+        "old_body_sha256": "79bd8d39ee1e91acb1b77bcb603a7d2f3bce4bcc0e1eff52e1187463f8a81870",
+        "new_body_sha256": "aed496bfba54cea3cba21b2af98033b7b2358a9e02604331986557d173fadb5a",
+        "kept": [
+          "facet_text",
+          "expected_status",
+          "forbid_confirmation",
+          "required tokens"
+        ]
+      },
+      "gap_rule_revision": {
+        "old_forbid_gap_declarations": true,
+        "new_forbid_gap_declarations": false,
+        "reason": "plan 80 PF04 row forbids existence confirmation and a whole-facet missing declaration only; it does not forbid a visible partial gap. PF01 was corrected for the same over-strict setting in report 118."
+      }
+    }
+  ]
+}

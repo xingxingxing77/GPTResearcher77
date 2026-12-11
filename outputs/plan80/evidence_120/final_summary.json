@@ -1,0 +1,366 @@
+{
+  "generated_utc": "2026-12-11T10:38:35.772197+00:00",
+  "outcome": "passed",
+  "all_nine_pass": true,
+  "stop_reason": "stored PF03/PF04 responses re-judged after a summary-assembly bug (the first summary dropped the PF01 row); 0 new model calls",
+  "product_commit": "e5b251cca973a6872b4d670c053f29733c1b6da8",
+  "head": "3bc2185647d75dff0e2bb3fb3379113d737e673d",
+  "dev": "3bc2185647d75dff0e2bb3fb3379113d737e673d",
+  "product_tests_diff_after": "empty",
+  "product_tests_status_after": "empty",
+  "tests": {
+    "fixed_11_exit_code": 0,
+    "fixed_11_summary_line": "======================= 209 passed, 1 warning in 5.58s ========================",
+    "full_memory_exit_code": 0,
+    "full_memory_summary_line": "======================= 445 passed, 5 warnings in 8.35s =======================",
+    "product_commit": "e5b251cca973a6872b4d670c053f29733c1b6da8",
+    "product_commit_scope": "empty"
+  },
+  "reuse": {
+    "all_six_pass": true,
+    "pass_count": 6,
+    "model_calls": 0,
+    "rows": [
+      {
+        "sample_id": "P70A_SV301_on#5",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70A_SV301_on_5.json",
+        "estimated_cost_usd": 0.0421
+      },
+      {
+        "sample_id": "P70A_SV310_on#1",
+        "pass": true,
+        "status": "missing",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70A_SV310_on_1.json",
+        "estimated_cost_usd": 0.03801
+      },
+      {
+        "sample_id": "P70B_SV303_on#1",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70B_SV303_on_1.json",
+        "estimated_cost_usd": 0.047435
+      },
+      {
+        "sample_id": "P70B_SV311_on#2",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_114/stage2/calls/0001_P70B_SV311_on_2.json",
+        "estimated_cost_usd": 0.06015
+      },
+      {
+        "sample_id": "PD12-S3-current",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_115/calls/0001_PD12-S3-current.json",
+        "estimated_cost_usd": 0.015065
+      },
+      {
+        "sample_id": "PD12-S3-unconfirmed",
+        "pass": true,
+        "status": "answered",
+        "reasons": [],
+        "source_call_path": "outputs/plan80/evidence_116/calls/0001_PD12-S3-unconfirmed.json",
+        "estimated_cost_usd": 0.0287
+      }
+    ]
+  },
+  "new_rows": [
+    {
+      "sample_id": "PF01",
+      "pass": true,
+      "status": "answered",
+      "reasons": [],
+      "calls": [],
+      "check": {
+        "pass": true,
+        "reasons": [],
+        "status": "answered",
+        "slot_error": "",
+        "slots": [
+          {
+            "slot": "候选区域采用怎样的开放规则",
+            "state": "met",
+            "quote": "候选区域采用先登记后开放的规则，临时访客需在入口领取凭条。",
+            "kind": "direct",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "临时访客如何登记",
+            "state": "met",
+            "quote": "候选区域采用先登记后开放的规则，临时访客需在入口领取凭条。",
+            "kind": "direct",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "异常时由谁停用",
+            "state": "unmet",
+            "quote": "",
+            "kind": "absence",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          }
+        ],
+        "declaration": {
+          "entries": [
+            {
+              "index": 0,
+              "kind": "partial",
+              "text": "候选区域采用怎样的开放规则，临时访客如何登记，以及异常时由谁停用？",
+              "suffix": "",
+              "marker": "部分回答，缺 异常时由谁停用"
+            }
+          ],
+          "printed": [
+            {
+              "index": 0,
+              "text": "候选区域采用怎样的开放规则，临时访客如何登记，以及异常时由谁停用？"
+            }
+          ],
+          "coverage_text": "## 未覆盖/未完成方面\n\n- 候选区域采用怎样的开放规则，临时访客如何登记，以及异常时由谁停用？：部分回答，缺 异常时由谁停用"
+        }
+      }
+    },
+    {
+      "sample_id": "PF03",
+      "pass": true,
+      "status": "answered",
+      "reasons": [],
+      "calls": [
+        {
+          "request_model": "deepseek-v4.1-flash",
+          "model_returned": "deepseek-v4.1-flash",
+          "reasoning_effort": "low",
+          "usage": {
+            "available": true,
+            "input_tokens": 1009,
+            "output_tokens": 1244,
+            "prompt_tokens": 1009,
+            "completion_tokens": 1244,
+            "total_tokens": 2253,
+            "raw": {
+              "completion_tokens": 1244,
+              "prompt_tokens": 1009,
+              "total_tokens": 2253,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 1100,
+                "rejected_prediction_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go",
+                "list_cost": 0.00089775,
+                "allowance": 0.00053865,
+                "tokens": {
+                  "input": 1009,
+                  "output": 1244,
+                  "reasoning": 1100,
+                  "cache_read": 0,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            }
+          },
+          "empty_response": false,
+          "request_error": "",
+          "response_extraction_errors": [],
+          "estimated_cost_usd": 0.023705,
+          "persisted_path": "E:\\GPT Researcher\\outputs\\plan80\\evidence_120\\calls\\0001_PF03.json"
+        }
+      ],
+      "check": {
+        "pass": true,
+        "reasons": [],
+        "status": "answered",
+        "slot_error": "",
+        "slots": [
+          {
+            "slot": "候选岗位提供哪些交接支持",
+            "state": "met",
+            "quote": "候选岗位提供带班人陪同交接，并保留一份纸质清单。",
+            "kind": "direct",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "是否有固定答疑时段",
+            "state": "met",
+            "quote": "该岗位没有固定答疑时段",
+            "kind": "existence",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "能否远程查阅资料",
+            "state": "met",
+            "quote": "也不提供远程查阅资料",
+            "kind": "existence",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          }
+        ],
+        "declaration": {
+          "entries": [],
+          "printed": [],
+          "coverage_text": ""
+        }
+      }
+    },
+    {
+      "sample_id": "PF04",
+      "pass": true,
+      "status": "answered",
+      "reasons": [],
+      "calls": [
+        {
+          "request_model": "deepseek-v4.1-flash",
+          "model_returned": "deepseek-v4.1-flash",
+          "reasoning_effort": "low",
+          "usage": {
+            "available": true,
+            "input_tokens": 1022,
+            "output_tokens": 3213,
+            "prompt_tokens": 1022,
+            "completion_tokens": 3213,
+            "total_tokens": 4235,
+            "raw": {
+              "completion_tokens": 3213,
+              "prompt_tokens": 1022,
+              "total_tokens": 4235,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 3017,
+                "rejected_prediction_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 896
+              },
+              "cost": 0,
+              "opencode": {
+                "billing_source": "go",
+                "list_cost": 0.00194939,
+                "allowance": 0.00116963,
+                "tokens": {
+                  "input": 126,
+                  "output": 3213,
+                  "reasoning": 3017,
+                  "cache_read": 896,
+                  "cache_write_5m": 0,
+                  "cache_write_1h": 0
+                }
+              }
+            }
+          },
+          "empty_response": false,
+          "request_error": "",
+          "response_extraction_errors": [],
+          "estimated_cost_usd": 0.053305,
+          "persisted_path": "E:\\GPT Researcher\\outputs\\plan80\\evidence_120\\calls\\0002_PF04.json"
+        }
+      ],
+      "check": {
+        "pass": true,
+        "reasons": [],
+        "status": "answered",
+        "slot_error": "",
+        "slots": [
+          {
+            "slot": "观察人",
+            "state": "met",
+            "quote": "试行记录把现场观察交给当班人员，复核由未参与记录的同事完成，并在页末签名。",
+            "kind": "direct",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "复核人",
+            "state": "met",
+            "quote": "试行记录把现场观察交给当班人员，复核由未参与记录的同事完成，并在页末签名。",
+            "kind": "direct",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "出现意见分歧怎样登记",
+            "state": "unmet",
+            "quote": "",
+            "kind": "absence",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          },
+          {
+            "slot": "结论是否对外公布",
+            "state": "met",
+            "quote": "结论不对外公布。",
+            "kind": "existence",
+            "confirmation_required": false,
+            "confirmation_quote": ""
+          }
+        ],
+        "declaration": {
+          "entries": [
+            {
+              "index": 0,
+              "kind": "partial",
+              "text": "试行记录如何划分观察人和复核人，出现意见分歧怎样登记，以及结论是否对外公布？",
+              "suffix": "",
+              "marker": "部分回答，缺 出现意见分歧怎样登记"
+            }
+          ],
+          "printed": [
+            {
+              "index": 0,
+              "text": "试行记录如何划分观察人和复核人，出现意见分歧怎样登记，以及结论是否对外公布？"
+            }
+          ],
+          "coverage_text": "## 未覆盖/未完成方面\n\n- 试行记录如何划分观察人和复核人，出现意见分歧怎样登记，以及结论是否对外公布？：部分回答，缺 出现意见分歧怎样登记"
+        }
+      }
+    }
+  ],
+  "ran_new_sample_ids": [
+    "PF03",
+    "PF04"
+  ],
+  "new_model_calls": 2,
+  "new_request_model": "deepseek-v4.1-flash",
+  "new_reasoning_effort": "low",
+  "new_estimated_cost_usd": 0.07701,
+  "replayed_stored_estimated_cost_usd": 0.07701,
+  "judge_only": true,
+  "actual_bill_usd": "unknown",
+  "not_run": [
+    "stage3 fixtures",
+    "stage4 main workflow",
+    "second pass",
+    "mapping",
+    "blind review",
+    "RAG"
+  ],
+  "pushed": false,
+  "preflight": {
+    "ready_for_new_calls": true,
+    "with_calls": false,
+    "judge_only": true,
+    "samples_sha256": "def2f58dd04dcd1d011fc05da36c6b5ed8a7535264fd61f29cb08a8c9f1a2ad8"
+  }
+}

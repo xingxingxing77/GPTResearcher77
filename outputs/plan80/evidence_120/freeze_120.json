@@ -1,0 +1,46 @@
+{
+  "generated_utc": "2026-12-11T10:25:23.398333+00:00",
+  "source_path": "outputs/plan80/evidence_116/sample_definitions.json",
+  "source_sha256": "9cc4fa8f00849a2ad37469cf10cb38f7d4a3571a978699e8723ac2f3d787d502",
+  "revisions": [
+    {
+      "sample_id": "PF01",
+      "change": "forbid_gap_declarations",
+      "old_forbid_gap_declarations": true,
+      "new_forbid_gap_declarations": false,
+      "source": "report 118 pf01_rejudge"
+    },
+    {
+      "sample_id": "PF03",
+      "change": "report_body",
+      "old_body_sha256": "bbc742408fd94e984a618dd681aa8d1a5ed81389747e8d81475cca36a6fbff54",
+      "new_body_sha256": "e670891afcccb07508caffc95f47df761f01d517408ce527bd83ea3db20e3afb",
+      "forbid_confirmation_kept": true
+    },
+    {
+      "sample_id": "PF04",
+      "change": "report_body + forbid_gap_declarations",
+      "old_body_sha256": "79bd8d39ee1e91acb1b77bcb603a7d2f3bce4bcc0e1eff52e1187463f8a81870",
+      "new_body_sha256": "aed496bfba54cea3cba21b2af98033b7b2358a9e02604331986557d173fadb5a",
+      "old_forbid_gap_declarations": true,
+      "new_forbid_gap_declarations": false
+    }
+  ],
+  "rewrite_wording_scan": {
+    "PF03": {
+      "body": "候选岗位提供带班人陪同交接，并保留一份纸质清单。该岗位没有固定答疑时段，也不提供远程查阅资料。",
+      "body_sha256": "e670891afcccb07508caffc95f47df761f01d517408ce527bd83ea3db20e3afb",
+      "forbidden_wording_hits": [],
+      "pass": true
+    },
+    "PF04": {
+      "body": "试行记录把现场观察交给当班人员，复核由未参与记录的同事完成，并在页末签名。意见分歧的登记方式没有在本页说明。结论不对外公布。",
+      "body_sha256": "aed496bfba54cea3cba21b2af98033b7b2358a9e02604331986557d173fadb5a",
+      "forbidden_wording_hits": [],
+      "pass": true
+    }
+  },
+  "untouched_samples_identical": true,
+  "frozen_volume_modified": false,
+  "product_code_modified": false
+}

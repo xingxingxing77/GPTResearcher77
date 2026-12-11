@@ -1,0 +1,22 @@
+{
+  "generated_utc": "2026-12-11T10:47:52.249766+00:00",
+  "replayed_from": "outputs/plan80/evidence_121",
+  "replayed_count": 17,
+  "evidence_readonly_match": true,
+  "revision_withdrawn": {
+    "sample_id": "NO01",
+    "expected_status": {
+      "restored": "missing",
+      "withdrawn": "answered"
+    },
+    "expected_confirmation_required": {
+      "restored": false,
+      "withdrawn": true
+    },
+    "reason": "the frozen plan applies the existence exception when the facet itself asks whether/how; NO01's facet also asks a non-existence question, so the product's whole-facet absence reading is compliant. The pre-run slot-level revision was withdrawn after one call.",
+    "model_call_evidence": "outputs/plan80/evidence_121/calls/0017_NO01.json",
+    "no_new_call": "the NO01 input (facet + body) is unchanged; its stored response is re-judged under the restored expectation"
+  },
+  "frozen_volume_modified": false,
+  "product_code_modified": false
+}
