@@ -1,0 +1,288 @@
+{
+ "task": "PE08",
+ "scenario": "smoke",
+ "tag": "P80A_PE08_on",
+ "pass": 1,
+ "phase": "80a",
+ "query": "我们要比对澄渚蜂场的三条登记信息：分蜂登记是否覆盖全部蜂箱、入口挡片采用什么颜色，以及蜂场是否提供蜂王邮寄。",
+ "date": "2026-12-11 19:06:09",
+ "error": "",
+ "wall_sec": 125.8,
+ "report_chars": 4216,
+ "context_chars": 1570,
+ "cost_usd": 0.187855,
+ "episodic_memory": false,
+ "plan": [
+  "澄渚蜂场分蜂登记复核页是否覆盖全部蜂箱并需结合巡箱总表核对",
+  "澄渚蜂场蜂箱入口挡片采用什么颜色以及是否统一为浅蓝色",
+  "澄渚蜂场服务范围说明是否提供蜂王邮寄还是仅接受到场交接"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "澄渚蜂场分蜂登记复核页是否覆盖全部蜂箱并需结合巡箱总表核对",
+   "role": "planned",
+   "context_chars": 583,
+   "markers": [
+    "PE08-D2",
+    "PE08-E1",
+    "PE08-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "澄渚蜂场蜂箱入口挡片采用什么颜色以及是否统一为浅蓝色",
+   "role": "planned",
+   "context_chars": 191,
+   "markers": [
+    "PE08-D1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "澄渚蜂场服务范围说明是否提供蜂王邮寄还是仅接受到场交接",
+   "role": "planned",
+   "context_chars": 202,
+   "markers": [
+    "PE08-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "我们要比对澄渚蜂场的三条登记信息：分蜂登记是否覆盖全部蜂箱、入口挡片采用什么颜色，以及蜂场是否提供蜂王邮寄。",
+   "role": "original",
+   "context_chars": 591,
+   "markers": [
+    "PE08-E1",
+    "PE08-E2",
+    "PE08-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "我们要比对澄渚蜂场的三条登记信息：分蜂登记是否覆盖全部蜂箱、入口挡片采用什么颜色，以及蜂场是否提供蜂王邮寄。",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8767/doc/PE08/PE08-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8767/doc/PE08/PE08-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8767/doc/PE08/PE08-D2",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8767/doc/PE08/PE08-D1",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8767/doc/PE08/PE08-E3",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     4
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "澄渚蜂场的分蜂登记是否覆盖全部蜂箱？",
+    "keywords": [
+     "澄渚蜂场",
+     "分蜂登记",
+     "全部蜂箱"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "分蜂登记复核页明确写明“只保存已发现分蜂迹象的箱号”，并指出“现有资料无法确认是否覆盖全部蜂箱，需要结合巡箱总表再次核对”（[澄渚蜂场分蜂登记复核页](http://127.0.0.1:8767/doc/PE08/PE08-E1)）。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "分蜂登记复核页明确写明“只保存已发现分蜂迹象的箱号”，并指出“现有资料无法确认是否覆盖全部蜂箱，需要结合巡箱总表再次核对”（[澄渚蜂场分蜂登记复核页](http://127.0.0.1:8767/doc/PE08/PE08-E1)）。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "澄渚蜂场的入口挡片采用什么颜色？",
+    "keywords": [
+     "澄渚蜂场",
+     "入口挡片",
+     "颜色"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "蜂箱入口标识写明，挡片统一采用浅蓝色，目的是便于巡箱时快速辨认开口方向（[澄渚蜂场蜂箱入口标识](http://127.0.0.1:8767/doc/PE08/PE08-E2)）。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "蜂箱入口标识写明，挡片统一采用浅蓝色，目的是便于巡箱时快速辨认开口方向（[澄渚蜂场蜂箱入口标识](http://127.0.0.1:8767/doc/PE08/PE08-E2)）。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 3,
+    "text": "澄渚蜂场是否提供蜂王邮寄？",
+    "keywords": [
+     "澄渚蜂场",
+     "蜂王邮寄"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "服务范围说明明确写明，蜂场“不提供蜂王邮寄，只接受到场查看后进行的蜂群交接”（[澄渚蜂场服务范围说明](http://127.0.0.1:8767/doc/PE08/PE08-E3)）。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "服务范围说明明确写明，蜂场“不提供蜂王邮寄，只接受到场查看后进行的蜂群交接”（[澄渚蜂场服务范围说明](http://127.0.0.1:8767/doc/PE08/PE08-E3)）。",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 7.5,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 27.1,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "澄渚蜂场分蜂登记复核页是否覆盖全部蜂箱并需结合巡箱总表核对",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "澄渚蜂场蜂箱入口挡片采用什么颜色以及是否统一为浅蓝色",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "澄渚蜂场服务范围说明是否提供蜂王邮寄还是仅接受到场交接",
+    "status": "done",
+    "evidence_refs": [
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "我们要比对澄渚蜂场的三条登记信息：分蜂登记是否覆盖全部蜂箱、入口挡片采用什么颜色，以及蜂场是否提供蜂王邮寄。",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

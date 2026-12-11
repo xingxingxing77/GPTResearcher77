@@ -1,0 +1,629 @@
+{
+ "model": "deepseek-v4.1-flash",
+ "reasoning_effort": "low",
+ "identity_source": "provider response metadata",
+ "pass": 1,
+ "summary": {
+  "sub_questions": 36,
+  "rater_a_complete": 36,
+  "rater_b_complete": 36,
+  "agreement": 36,
+  "disagreement_count": 0,
+  "disputes": [],
+  "consensus_complete": 36,
+  "models_returned": [
+   "deepseek-v4.1-flash"
+  ]
+ },
+ "rater_a": {
+  "session": "A",
+  "model_returned": "deepseek-v4.1-flash",
+  "ratings": [
+   {
+    "task_id": "PE01",
+    "subq_id": "PE01-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE01",
+    "subq_id": "PE01-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE01",
+    "subq_id": "PE01-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE02",
+    "subq_id": "PE02-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE02",
+    "subq_id": "PE02-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE02",
+    "subq_id": "PE02-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE03",
+    "subq_id": "PE03-S1",
+    "facet_indexes": []
+   },
+   {
+    "task_id": "PE03",
+    "subq_id": "PE03-S2",
+    "facet_indexes": []
+   },
+   {
+    "task_id": "PE03",
+    "subq_id": "PE03-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE04",
+    "subq_id": "PE04-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE04",
+    "subq_id": "PE04-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE04",
+    "subq_id": "PE04-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE05",
+    "subq_id": "PE05-S1",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE05",
+    "subq_id": "PE05-S2",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE05",
+    "subq_id": "PE05-S3",
+    "facet_indexes": [
+     3
+    ]
+   },
+   {
+    "task_id": "PE06",
+    "subq_id": "PE06-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE06",
+    "subq_id": "PE06-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE06",
+    "subq_id": "PE06-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE07",
+    "subq_id": "PE07-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE07",
+    "subq_id": "PE07-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE07",
+    "subq_id": "PE07-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE08",
+    "subq_id": "PE08-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE08",
+    "subq_id": "PE08-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE08",
+    "subq_id": "PE08-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE09",
+    "subq_id": "PE09-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE09",
+    "subq_id": "PE09-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE09",
+    "subq_id": "PE09-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE10",
+    "subq_id": "PE10-S1",
+    "facet_indexes": []
+   },
+   {
+    "task_id": "PE10",
+    "subq_id": "PE10-S2",
+    "facet_indexes": []
+   },
+   {
+    "task_id": "PE10",
+    "subq_id": "PE10-S3",
+    "facet_indexes": []
+   },
+   {
+    "task_id": "PE11",
+    "subq_id": "PE11-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE11",
+    "subq_id": "PE11-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE11",
+    "subq_id": "PE11-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE12",
+    "subq_id": "PE12-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE12",
+    "subq_id": "PE12-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE12",
+    "subq_id": "PE12-S3",
+    "facet_indexes": [
+     2
+    ]
+   }
+  ],
+  "raw": "{\"mappings\":[{\"task_id\":\"PE01\",\"subq_id\":\"PE01-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE01\",\"subq_id\":\"PE01-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE01\",\"subq_id\":\"PE01-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE02\",\"subq_id\":\"PE02-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE02\",\"subq_id\":\"PE02-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE02\",\"subq_id\":\"PE02-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE03\",\"subq_id\":\"PE03-S1\",\"facet_indexes\":[]},{\"task_id\":\"PE03\",\"subq_id\":\"PE03-S2\",\"facet_indexes\":[]},{\"task_id\":\"PE03\",\"subq_id\":\"PE03-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE04\",\"subq_id\":\"PE04-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE04\",\"subq_id\":\"PE04-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE04\",\"subq_id\":\"PE04-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE05\",\"subq_id\":\"PE05-S1\",\"facet_indexes\":[1]},{\"task_id\":\"PE05\",\"subq_id\":\"PE05-S2\",\"facet_indexes\":[2]},{\"task_id\":\"PE05\",\"subq_id\":\"PE05-S3\",\"facet_indexes\":[3]},{\"task_id\":\"PE06\",\"subq_id\":\"PE06-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE06\",\"subq_id\":\"PE06-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE06\",\"subq_id\":\"PE06-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE07\",\"subq_id\":\"PE07-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE07\",\"subq_id\":\"PE07-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE07\",\"subq_id\":\"PE07-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE08\",\"subq_id\":\"PE08-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE08\",\"subq_id\":\"PE08-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE08\",\"subq_id\":\"PE08-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE09\",\"subq_id\":\"PE09-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE09\",\"subq_id\":\"PE09-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE09\",\"subq_id\":\"PE09-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE10\",\"subq_id\":\"PE10-S1\",\"facet_indexes\":[]},{\"task_id\":\"PE10\",\"subq_id\":\"PE10-S2\",\"facet_indexes\":[]},{\"task_id\":\"PE10\",\"subq_id\":\"PE10-S3\",\"facet_indexes\":[]},{\"task_id\":\"PE11\",\"subq_id\":\"PE11-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE11\",\"subq_id\":\"PE11-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE11\",\"subq_id\":\"PE11-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE12\",\"subq_id\":\"PE12-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE12\",\"subq_id\":\"PE12-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE12\",\"subq_id\":\"PE12-S3\",\"facet_indexes\":[2]}]}",
+  "usage": {
+   "prompt_tokens": 2698,
+   "completion_tokens": 5599,
+   "total_tokens": 8297
+  },
+  "seconds": 70.753
+ },
+ "rater_b": {
+  "session": "B",
+  "model_returned": "deepseek-v4.1-flash",
+  "ratings": [
+   {
+    "task_id": "PE08",
+    "subq_id": "PE08-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE08",
+    "subq_id": "PE08-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE08",
+    "subq_id": "PE08-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE07",
+    "subq_id": "PE07-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE07",
+    "subq_id": "PE07-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE07",
+    "subq_id": "PE07-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE05",
+    "subq_id": "PE05-S1",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE05",
+    "subq_id": "PE05-S2",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE05",
+    "subq_id": "PE05-S3",
+    "facet_indexes": [
+     3
+    ]
+   },
+   {
+    "task_id": "PE03",
+    "subq_id": "PE03-S1",
+    "facet_indexes": []
+   },
+   {
+    "task_id": "PE03",
+    "subq_id": "PE03-S2",
+    "facet_indexes": []
+   },
+   {
+    "task_id": "PE03",
+    "subq_id": "PE03-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE11",
+    "subq_id": "PE11-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE11",
+    "subq_id": "PE11-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE11",
+    "subq_id": "PE11-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE09",
+    "subq_id": "PE09-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE09",
+    "subq_id": "PE09-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE09",
+    "subq_id": "PE09-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE12",
+    "subq_id": "PE12-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE12",
+    "subq_id": "PE12-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE12",
+    "subq_id": "PE12-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE02",
+    "subq_id": "PE02-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE02",
+    "subq_id": "PE02-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE02",
+    "subq_id": "PE02-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE10",
+    "subq_id": "PE10-S1",
+    "facet_indexes": []
+   },
+   {
+    "task_id": "PE10",
+    "subq_id": "PE10-S2",
+    "facet_indexes": []
+   },
+   {
+    "task_id": "PE10",
+    "subq_id": "PE10-S3",
+    "facet_indexes": []
+   },
+   {
+    "task_id": "PE06",
+    "subq_id": "PE06-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE06",
+    "subq_id": "PE06-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE06",
+    "subq_id": "PE06-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE04",
+    "subq_id": "PE04-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE04",
+    "subq_id": "PE04-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE04",
+    "subq_id": "PE04-S3",
+    "facet_indexes": [
+     2
+    ]
+   },
+   {
+    "task_id": "PE01",
+    "subq_id": "PE01-S1",
+    "facet_indexes": [
+     0
+    ]
+   },
+   {
+    "task_id": "PE01",
+    "subq_id": "PE01-S2",
+    "facet_indexes": [
+     1
+    ]
+   },
+   {
+    "task_id": "PE01",
+    "subq_id": "PE01-S3",
+    "facet_indexes": [
+     2
+    ]
+   }
+  ],
+  "raw": "{\"mappings\":[{\"task_id\":\"PE08\",\"subq_id\":\"PE08-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE08\",\"subq_id\":\"PE08-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE08\",\"subq_id\":\"PE08-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE07\",\"subq_id\":\"PE07-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE07\",\"subq_id\":\"PE07-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE07\",\"subq_id\":\"PE07-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE05\",\"subq_id\":\"PE05-S1\",\"facet_indexes\":[1]},{\"task_id\":\"PE05\",\"subq_id\":\"PE05-S2\",\"facet_indexes\":[2]},{\"task_id\":\"PE05\",\"subq_id\":\"PE05-S3\",\"facet_indexes\":[3]},{\"task_id\":\"PE03\",\"subq_id\":\"PE03-S1\",\"facet_indexes\":[]},{\"task_id\":\"PE03\",\"subq_id\":\"PE03-S2\",\"facet_indexes\":[]},{\"task_id\":\"PE03\",\"subq_id\":\"PE03-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE11\",\"subq_id\":\"PE11-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE11\",\"subq_id\":\"PE11-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE11\",\"subq_id\":\"PE11-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE09\",\"subq_id\":\"PE09-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE09\",\"subq_id\":\"PE09-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE09\",\"subq_id\":\"PE09-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE12\",\"subq_id\":\"PE12-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE12\",\"subq_id\":\"PE12-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE12\",\"subq_id\":\"PE12-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE02\",\"subq_id\":\"PE02-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE02\",\"subq_id\":\"PE02-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE02\",\"subq_id\":\"PE02-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE10\",\"subq_id\":\"PE10-S1\",\"facet_indexes\":[]},{\"task_id\":\"PE10\",\"subq_id\":\"PE10-S2\",\"facet_indexes\":[]},{\"task_id\":\"PE10\",\"subq_id\":\"PE10-S3\",\"facet_indexes\":[]},{\"task_id\":\"PE06\",\"subq_id\":\"PE06-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE06\",\"subq_id\":\"PE06-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE06\",\"subq_id\":\"PE06-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE04\",\"subq_id\":\"PE04-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE04\",\"subq_id\":\"PE04-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE04\",\"subq_id\":\"PE04-S3\",\"facet_indexes\":[2]},{\"task_id\":\"PE01\",\"subq_id\":\"PE01-S1\",\"facet_indexes\":[0]},{\"task_id\":\"PE01\",\"subq_id\":\"PE01-S2\",\"facet_indexes\":[1]},{\"task_id\":\"PE01\",\"subq_id\":\"PE01-S3\",\"facet_indexes\":[2]}]}",
+  "usage": {
+   "prompt_tokens": 2698,
+   "completion_tokens": 3108,
+   "total_tokens": 5806
+  },
+  "seconds": 34.617
+ },
+ "adjudication": null,
+ "consensus": {
+  "PE01|PE01-S1": [
+   0
+  ],
+  "PE01|PE01-S2": [
+   1
+  ],
+  "PE01|PE01-S3": [
+   2
+  ],
+  "PE02|PE02-S1": [
+   0
+  ],
+  "PE02|PE02-S2": [
+   1
+  ],
+  "PE02|PE02-S3": [
+   2
+  ],
+  "PE03|PE03-S1": [],
+  "PE03|PE03-S2": [],
+  "PE03|PE03-S3": [
+   2
+  ],
+  "PE04|PE04-S1": [
+   0
+  ],
+  "PE04|PE04-S2": [
+   1
+  ],
+  "PE04|PE04-S3": [
+   2
+  ],
+  "PE05|PE05-S1": [
+   1
+  ],
+  "PE05|PE05-S2": [
+   2
+  ],
+  "PE05|PE05-S3": [
+   3
+  ],
+  "PE06|PE06-S1": [
+   0
+  ],
+  "PE06|PE06-S2": [
+   1
+  ],
+  "PE06|PE06-S3": [
+   2
+  ],
+  "PE07|PE07-S1": [
+   0
+  ],
+  "PE07|PE07-S2": [
+   1
+  ],
+  "PE07|PE07-S3": [
+   2
+  ],
+  "PE08|PE08-S1": [
+   0
+  ],
+  "PE08|PE08-S2": [
+   1
+  ],
+  "PE08|PE08-S3": [
+   2
+  ],
+  "PE09|PE09-S1": [
+   0
+  ],
+  "PE09|PE09-S2": [
+   1
+  ],
+  "PE09|PE09-S3": [
+   2
+  ],
+  "PE10|PE10-S1": [],
+  "PE10|PE10-S2": [],
+  "PE10|PE10-S3": [],
+  "PE11|PE11-S1": [
+   0
+  ],
+  "PE11|PE11-S2": [
+   1
+  ],
+  "PE11|PE11-S3": [
+   2
+  ],
+  "PE12|PE12-S1": [
+   0
+  ],
+  "PE12|PE12-S2": [
+   1
+  ],
+  "PE12|PE12-S3": [
+   2
+  ]
+ }
+}

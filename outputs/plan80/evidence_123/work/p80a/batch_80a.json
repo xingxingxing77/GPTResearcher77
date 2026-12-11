@@ -1,0 +1,732 @@
+{
+ "pass": 1,
+ "model": "deepseek-v4.1-flash",
+ "reasoning_effort": "low",
+ "identity_source": "provider response metadata",
+ "prior_spend": 0.40792,
+ "global_cap": 10.0,
+ "cost_usd": 2.87738,
+ "cumulative_cost_usd": 3.2853,
+ "rows": [
+  {
+   "unit": "P80A_PE01_on",
+   "task": "PE01",
+   "exit": 0,
+   "wall_sec": 164.8,
+   "error": "",
+   "report_chars": 5344,
+   "cost_usd": 0.222155,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 12.2,
+   "answer_coverage_seconds": 22.0,
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true,
+   "guard_records": [
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    }
+   ],
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  },
+  {
+   "unit": "P80A_PE02_on",
+   "task": "PE02",
+   "exit": 0,
+   "wall_sec": 187.7,
+   "error": "",
+   "report_chars": 5560,
+   "cost_usd": 0.25607,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 8.5,
+   "answer_coverage_seconds": 55.8,
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true,
+   "guard_records": [
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    }
+   ],
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  },
+  {
+   "unit": "P80A_PE03_on",
+   "task": "PE03",
+   "exit": 0,
+   "wall_sec": 172.9,
+   "error": "",
+   "report_chars": 6524,
+   "cost_usd": 0.25378,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 7.4,
+   "answer_coverage_seconds": 23.0,
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true,
+   "guard_records": [
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    }
+   ],
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  },
+  {
+   "unit": "P80A_PE04_on",
+   "task": "PE04",
+   "exit": 0,
+   "wall_sec": 201.1,
+   "error": "",
+   "report_chars": 6940,
+   "cost_usd": 0.27476,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 8.7,
+   "answer_coverage_seconds": 29.7,
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true,
+   "guard_records": [
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    }
+   ],
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  },
+  {
+   "unit": "P80A_PE05_on",
+   "task": "PE05",
+   "exit": 0,
+   "wall_sec": 166.2,
+   "error": "",
+   "report_chars": 5129,
+   "cost_usd": 0.23191499999999998,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 7.2,
+   "answer_coverage_seconds": 43.3,
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true,
+   "guard_records": [
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    }
+   ],
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  },
+  {
+   "unit": "P80A_PE06_on",
+   "task": "PE06",
+   "exit": 0,
+   "wall_sec": 101.5,
+   "error": "",
+   "report_chars": 3598,
+   "cost_usd": 0.16119500000000003,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 7.0,
+   "answer_coverage_seconds": 43.7,
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true,
+   "guard_records": [
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    }
+   ],
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  },
+  {
+   "unit": "P80A_PE07_on",
+   "task": "PE07",
+   "exit": 0,
+   "wall_sec": 131.4,
+   "error": "",
+   "report_chars": 4821,
+   "cost_usd": 0.19417,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 8.0,
+   "answer_coverage_seconds": 18.8,
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true,
+   "guard_records": [
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    }
+   ],
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  },
+  {
+   "unit": "P80A_PE08_on",
+   "task": "PE08",
+   "exit": 0,
+   "wall_sec": 129.0,
+   "error": "",
+   "report_chars": 4216,
+   "cost_usd": 0.187855,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 7.5,
+   "answer_coverage_seconds": 27.1,
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true,
+   "guard_records": [
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    }
+   ],
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  },
+  {
+   "unit": "P80A_PE09_on",
+   "task": "PE09",
+   "exit": 0,
+   "wall_sec": 176.3,
+   "error": "",
+   "report_chars": 5965,
+   "cost_usd": 0.252655,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 8.1,
+   "answer_coverage_seconds": 38.5,
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true,
+   "guard_records": [
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    }
+   ],
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  },
+  {
+   "unit": "P80A_PE10_on",
+   "task": "PE10",
+   "exit": 0,
+   "wall_sec": 151.8,
+   "error": "",
+   "report_chars": 7650,
+   "cost_usd": 0.25429999999999997,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 27.6,
+   "answer_coverage_seconds": 21.6,
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true,
+   "guard_records": [
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    }
+   ],
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  },
+  {
+   "unit": "P80A_PE11_on",
+   "task": "PE11",
+   "exit": 0,
+   "wall_sec": 228.5,
+   "error": "",
+   "report_chars": 6631,
+   "cost_usd": 0.31443,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 14.4,
+   "answer_coverage_seconds": 83.0,
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true,
+   "guard_records": [
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    }
+   ],
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  },
+  {
+   "unit": "P80A_PE12_on",
+   "task": "PE12",
+   "exit": 0,
+   "wall_sec": 190.5,
+   "error": "",
+   "report_chars": 8046,
+   "cost_usd": 0.274095,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 22.6,
+   "answer_coverage_seconds": 29.2,
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true,
+   "guard_records": [
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    },
+    {
+     "model_requested": "deepseek-v4.1-flash",
+     "reasoning_effort_requested": "low",
+     "calls": 1,
+     "models_returned": [
+      "deepseek-v4.1-flash"
+     ]
+    }
+   ],
+   "answer_coverage_source": "llm",
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "declaration_gate_error": ""
+  }
+ ]
+}

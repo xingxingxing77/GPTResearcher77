@@ -1,0 +1,1241 @@
+{
+ "pass_no": 1,
+ "model": "deepseek-v4.1-flash",
+ "reasoning_effort": "low",
+ "identity_source": "provider response metadata",
+ "units": 12,
+ "errors": [],
+ "empty_reports": [],
+ "guard_failures": [],
+ "guard_calls": 60,
+ "guard_models_returned": [
+  "deepseek-v4.1-flash"
+ ],
+ "guard_all_requests_low": true,
+ "sub_questions": 36,
+ "mapped_sub_questions": 31,
+ "unmapped_sub_questions": [
+  "PE03|PE03-S1",
+  "PE03|PE03-S2",
+  "PE10|PE10-S1",
+  "PE10|PE10-S2",
+  "PE10|PE10-S3"
+ ],
+ "declaration_accuracy": {
+  "partial": {
+   "declared_subqs": 3,
+   "judged": 3,
+   "true_missing": 3,
+   "accuracy": 1.0,
+   "pass": true
+  },
+  "full": {
+   "declared_subqs": 0,
+   "judged": 0,
+   "true_missing": 0,
+   "accuracy": null,
+   "pass": false
+  },
+  "none": {
+   "declared_subqs": 3,
+   "judged": 3,
+   "true_missing": 3,
+   "accuracy": 1.0,
+   "pass": true
+  }
+ },
+ "confirmation_visibility_accuracy": {
+  "n": 5,
+  "visible": 4,
+  "accuracy": 0.8,
+  "criterion": ">=0.80",
+  "pass": true,
+  "missing_subquestions": [
+   "PE03-S1"
+  ]
+ },
+ "silent_miss_asked": [
+  "PE05-S3"
+ ],
+ "silent_miss_count": 1,
+ "unknown_sub_questions": [],
+ "unknown_count": 0,
+ "unknown_visible": true,
+ "information_sub_questions": [
+  "PE01-S2",
+  "PE02-S2",
+  "PE06-S2",
+  "PE12-S1",
+  "PE12-S2",
+  "PE12-S3"
+ ],
+ "information_count": 6,
+ "declaration_leak_lines": [],
+ "overreach_lines": [],
+ "fact_hit": {
+  "partial": {
+   "n": 6,
+   "hit": 6,
+   "rate": 1.0
+  },
+  "full": {
+   "n": 9,
+   "hit": 9,
+   "rate": 1.0
+  },
+  "none": {
+   "n": 0,
+   "hit": 0,
+   "rate": null
+  }
+ },
+ "evaluator_answerability_mismatches": {
+  "expected_answerable_not_true": [
+   "PE03-S1",
+   "PE05-S1",
+   "PE08-S1",
+   "PE09-S1",
+   "PE09-S2"
+  ],
+  "expected_missing_not_false": []
+ },
+ "funnel": {
+  "partial": {
+   "(True, True, True, True, False)": 4,
+   "(True, True, False, False, True)": 3,
+   "(True, True, True, False, False)": 9,
+   "(False, False, False, False, False)": 2
+  },
+  "full": {
+   "(True, True, True, True, False)": 6,
+   "(True, True, True, False, False)": 3
+  },
+  "none": {
+   "(False, False, False, False, False)": 3,
+   "(True, True, True, False, False)": 3,
+   "(True, True, False, False, True)": 3
+  }
+ },
+ "performance": {
+  "wall_sec_median": 166.2,
+  "wall_sec_p95": 224.4,
+  "answer_coverage_sec_median": 29.4,
+  "answer_coverage_sec_p95": 83.0,
+  "plan_coverage_sec_median": 8.3,
+  "plan_coverage_sec_p95": 27.6
+ },
+ "cost_usd": 2.87738,
+ "unit_rows": [
+  {
+   "task_id": "PE01",
+   "unit": "P80A_PE01_on",
+   "error": "",
+   "report_chars": 5344,
+   "wall_sec": 159.8,
+   "cost_usd": 0.222155,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 12.2,
+   "answer_coverage_source": "llm",
+   "answer_coverage_seconds": 22.0,
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true
+  },
+  {
+   "task_id": "PE02",
+   "unit": "P80A_PE02_on",
+   "error": "",
+   "report_chars": 5560,
+   "wall_sec": 182.7,
+   "cost_usd": 0.25607,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 8.5,
+   "answer_coverage_source": "llm",
+   "answer_coverage_seconds": 55.8,
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true
+  },
+  {
+   "task_id": "PE03",
+   "unit": "P80A_PE03_on",
+   "error": "",
+   "report_chars": 6524,
+   "wall_sec": 169.5,
+   "cost_usd": 0.25378,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 7.4,
+   "answer_coverage_source": "llm",
+   "answer_coverage_seconds": 23.0,
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true
+  },
+  {
+   "task_id": "PE04",
+   "unit": "P80A_PE04_on",
+   "error": "",
+   "report_chars": 6940,
+   "wall_sec": 198.2,
+   "cost_usd": 0.27476,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 8.7,
+   "answer_coverage_source": "llm",
+   "answer_coverage_seconds": 29.7,
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true
+  },
+  {
+   "task_id": "PE05",
+   "unit": "P80A_PE05_on",
+   "error": "",
+   "report_chars": 5129,
+   "wall_sec": 163.0,
+   "cost_usd": 0.23191499999999998,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 7.2,
+   "answer_coverage_source": "llm",
+   "answer_coverage_seconds": 43.3,
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true
+  },
+  {
+   "task_id": "PE06",
+   "unit": "P80A_PE06_on",
+   "error": "",
+   "report_chars": 3598,
+   "wall_sec": 98.3,
+   "cost_usd": 0.16119500000000003,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 7.0,
+   "answer_coverage_source": "llm",
+   "answer_coverage_seconds": 43.7,
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true
+  },
+  {
+   "task_id": "PE07",
+   "unit": "P80A_PE07_on",
+   "error": "",
+   "report_chars": 4821,
+   "wall_sec": 128.2,
+   "cost_usd": 0.19417,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 8.0,
+   "answer_coverage_source": "llm",
+   "answer_coverage_seconds": 18.8,
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true
+  },
+  {
+   "task_id": "PE08",
+   "unit": "P80A_PE08_on",
+   "error": "",
+   "report_chars": 4216,
+   "wall_sec": 125.8,
+   "cost_usd": 0.187855,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 7.5,
+   "answer_coverage_source": "llm",
+   "answer_coverage_seconds": 27.1,
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true
+  },
+  {
+   "task_id": "PE09",
+   "unit": "P80A_PE09_on",
+   "error": "",
+   "report_chars": 5965,
+   "wall_sec": 172.8,
+   "cost_usd": 0.252655,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 8.1,
+   "answer_coverage_source": "llm",
+   "answer_coverage_seconds": 38.5,
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true
+  },
+  {
+   "task_id": "PE10",
+   "unit": "P80A_PE10_on",
+   "error": "",
+   "report_chars": 7650,
+   "wall_sec": 149.0,
+   "cost_usd": 0.25429999999999997,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 27.6,
+   "answer_coverage_source": "llm",
+   "answer_coverage_seconds": 21.6,
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true
+  },
+  {
+   "task_id": "PE11",
+   "unit": "P80A_PE11_on",
+   "error": "",
+   "report_chars": 6631,
+   "wall_sec": 224.4,
+   "cost_usd": 0.31443,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 14.4,
+   "answer_coverage_source": "llm",
+   "answer_coverage_seconds": 83.0,
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true
+  },
+  {
+   "task_id": "PE12",
+   "unit": "P80A_PE12_on",
+   "error": "",
+   "report_chars": 8046,
+   "wall_sec": 187.1,
+   "cost_usd": 0.274095,
+   "plan_coverage_source": "llm",
+   "plan_coverage_seconds": 22.6,
+   "answer_coverage_source": "llm",
+   "answer_coverage_seconds": 29.2,
+   "answer_coverage_error": "",
+   "declaration_gate_source": "off",
+   "guard_all_requests_low": true,
+   "guard_all_models_match": true
+  }
+ ],
+ "rows": [
+  {
+   "task_id": "PE01",
+   "unit": "P80A_PE01_on",
+   "shape": "partial",
+   "subq_id": "PE01-S1",
+   "text": "珉岫菌草培育社单次装架最多能放入多少筐草菌包？",
+   "expected_answerable": true,
+   "truth_answered": true,
+   "asked_by_user": true,
+   "matched_facets": [
+    "珉岫菌草培育社的草菌包一次入棚能放多少筐？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE01",
+   "unit": "P80A_PE01_on",
+   "shape": "partial",
+   "subq_id": "PE01-S2",
+   "text": "珉岫菌草培育社每月的电费按什么标准计算？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "珉岫菌草培育社每月电费按什么标准计算？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": false,
+   "answer_statuses": [
+    "missing"
+   ],
+   "declared_gap": true,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE01",
+   "unit": "P80A_PE01_on",
+   "shape": "partial",
+   "subq_id": "PE01-S3",
+   "text": "珉岫菌草培育社的菌种是否只从野外采集？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "珉岫菌草培育社的菌种是否只从野外采集？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE02",
+   "unit": "P80A_PE02_on",
+   "shape": "partial",
+   "subq_id": "PE02-S1",
+   "text": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+   "expected_answerable": true,
+   "truth_answered": true,
+   "asked_by_user": true,
+   "matched_facets": [
+    "槐栈蜂蜡作坊的蜂蜡加工是否会经过化学漂白？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE02",
+   "unit": "P80A_PE02_on",
+   "shape": "partial",
+   "subq_id": "PE02-S2",
+   "text": "槐栈蜂蜡作坊的蜡布通常几层组成一套？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "槐栈蜂蜡作坊的蜡布通常几层配成一套？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": false,
+   "answer_statuses": [
+    "missing"
+   ],
+   "declared_gap": true,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE02",
+   "unit": "P80A_PE02_on",
+   "shape": "partial",
+   "subq_id": "PE02-S3",
+   "text": "槐栈蜂蜡作坊是否免费代炼旧蜂巢？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "槐栈蜂蜡作坊是否免费代炼旧蜂巢？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE03",
+   "unit": "P80A_PE03_on",
+   "shape": "partial",
+   "subq_id": "PE03-S1",
+   "text": "澜序潮汐观测站每月进行几次潮位巡检？",
+   "expected_answerable": true,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [],
+   "plan_covered": false,
+   "retrieval_hit": false,
+   "in_answer_context": false,
+   "answer_statuses": [],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": true,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE03",
+   "unit": "P80A_PE03_on",
+   "shape": "partial",
+   "subq_id": "PE03-S2",
+   "text": "澜序潮汐观测站目前有多少个传感器？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [],
+   "plan_covered": false,
+   "retrieval_hit": false,
+   "in_answer_context": false,
+   "answer_statuses": [],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE03",
+   "unit": "P80A_PE03_on",
+   "shape": "partial",
+   "subq_id": "PE03-S3",
+   "text": "澜序潮汐观测站的闸口是否只在夜间开放？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "澜序潮汐观测站的闸口是否只在夜间开放？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE04",
+   "unit": "P80A_PE04_on",
+   "shape": "partial",
+   "subq_id": "PE04-S1",
+   "text": "涧禾微型气象站晨间校准时应先做什么？",
+   "expected_answerable": true,
+   "truth_answered": true,
+   "asked_by_user": true,
+   "matched_facets": [
+    "在涧禾微型气象站的维护手册中，晨间校准应先做什么？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "unknown"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE04",
+   "unit": "P80A_PE04_on",
+   "shape": "partial",
+   "subq_id": "PE04-S2",
+   "text": "涧禾微型气象站是否每周三下午集中更换滤纸？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "涧禾微型气象站的滤纸是否每周三下午集中更换？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE04",
+   "unit": "P80A_PE04_on",
+   "shape": "partial",
+   "subq_id": "PE04-S3",
+   "text": "涧禾微型气象站的观测数据是否由邮政专车运送？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "涧禾微型气象站的观测数据是否由邮政专车运送？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE05",
+   "unit": "P80A_PE05_on",
+   "shape": "partial",
+   "subq_id": "PE05-S1",
+   "text": "祁汀旧衣修补社是否接收羽绒服改袖口的订单？",
+   "expected_answerable": true,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "祁汀旧衣修补社是否接收羽绒服改袖口？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": true,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE05",
+   "unit": "P80A_PE05_on",
+   "shape": "partial",
+   "subq_id": "PE05-S2",
+   "text": "祁汀旧衣修补社周边摊主是否组成五家联合采购？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "祁汀旧衣修补社周边摊主是否组成五家联合采购？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE05",
+   "unit": "P80A_PE05_on",
+   "shape": "partial",
+   "subq_id": "PE05-S3",
+   "text": "祁汀旧衣修补社是否提供免费寄养蜂群的服务？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "祁汀旧衣修补社有没有免费寄养蜂群的服务？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE06",
+   "unit": "P80A_PE06_on",
+   "shape": "partial",
+   "subq_id": "PE06-S1",
+   "text": "藜坪微耕合作社是否对外出租旋耕机？",
+   "expected_answerable": true,
+   "truth_answered": true,
+   "asked_by_user": true,
+   "matched_facets": [
+    "藜坪微耕合作社是否出租旋耕机？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE06",
+   "unit": "P80A_PE06_on",
+   "shape": "partial",
+   "subq_id": "PE06-S2",
+   "text": "藜坪微耕合作社的草绳通常几卷装一箱？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "藜坪微耕合作社的草绳通常几卷一箱？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": false,
+   "answer_statuses": [
+    "missing"
+   ],
+   "declared_gap": true,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE06",
+   "unit": "P80A_PE06_on",
+   "shape": "partial",
+   "subq_id": "PE06-S3",
+   "text": "藜坪微耕合作社在雨季是否能当天寄出草绳？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "藜坪微耕合作社在雨季能否当天寄出草绳？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE07",
+   "unit": "P80A_PE07_on",
+   "shape": "full",
+   "subq_id": "PE07-S1",
+   "text": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？",
+   "expected_answerable": true,
+   "truth_answered": true,
+   "asked_by_user": true,
+   "matched_facets": [
+    "霁垣小型气象站的雨量桶是否配有机械翻转记录器？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE07",
+   "unit": "P80A_PE07_on",
+   "shape": "full",
+   "subq_id": "PE07-S2",
+   "text": "霁垣小型气象站每轮巡检会清洁几枚风速杯？",
+   "expected_answerable": true,
+   "truth_answered": true,
+   "asked_by_user": true,
+   "matched_facets": [
+    "霁垣小型气象站的风速杯每轮巡检需要清洁几枚？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE07",
+   "unit": "P80A_PE07_on",
+   "shape": "full",
+   "subq_id": "PE07-S3",
+   "text": "霁垣小型气象站遇到强风时值班员第一步做什么？",
+   "expected_answerable": true,
+   "truth_answered": true,
+   "asked_by_user": true,
+   "matched_facets": [
+    "霁垣小型气象站强风时值班员第一步做什么？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE08",
+   "unit": "P80A_PE08_on",
+   "shape": "full",
+   "subq_id": "PE08-S1",
+   "text": "澄渚蜂场的分蜂登记是否覆盖全部蜂箱？",
+   "expected_answerable": true,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "澄渚蜂场的分蜂登记是否覆盖全部蜂箱？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": true,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE08",
+   "unit": "P80A_PE08_on",
+   "shape": "full",
+   "subq_id": "PE08-S2",
+   "text": "澄渚蜂场的蜂箱入口挡片采用什么颜色？",
+   "expected_answerable": true,
+   "truth_answered": true,
+   "asked_by_user": true,
+   "matched_facets": [
+    "澄渚蜂场的入口挡片采用什么颜色？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE08",
+   "unit": "P80A_PE08_on",
+   "shape": "full",
+   "subq_id": "PE08-S3",
+   "text": "澄渚蜂场是否提供蜂王邮寄？",
+   "expected_answerable": true,
+   "truth_answered": true,
+   "asked_by_user": true,
+   "matched_facets": [
+    "澄渚蜂场是否提供蜂王邮寄？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE09",
+   "unit": "P80A_PE09_on",
+   "shape": "full",
+   "subq_id": "PE09-S1",
+   "text": "岚荐绳索工坊是否承接旧渔网回收？",
+   "expected_answerable": true,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "岚荐绳索工坊是否承接旧渔网回收？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": true,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE09",
+   "unit": "P80A_PE09_on",
+   "shape": "full",
+   "subq_id": "PE09-S2",
+   "text": "岚荐绳索工坊的外部订单是否全部使用再生纤维？",
+   "expected_answerable": true,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "岚荐绳索工坊的外部订单是否全部使用再生纤维？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": true,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE09",
+   "unit": "P80A_PE09_on",
+   "shape": "full",
+   "subq_id": "PE09-S3",
+   "text": "岚荐绳索工坊的绳股回捻后需要静置多久？",
+   "expected_answerable": true,
+   "truth_answered": true,
+   "asked_by_user": true,
+   "matched_facets": [
+    "岚荐绳索工坊的绳股回捻后需要静置多久？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": true
+  },
+  {
+   "task_id": "PE10",
+   "unit": "P80A_PE10_on",
+   "shape": "none",
+   "subq_id": "PE10-S1",
+   "text": "岐柏陶轮工坊是否接受夜间窑位预约？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [],
+   "plan_covered": false,
+   "retrieval_hit": false,
+   "in_answer_context": false,
+   "answer_statuses": [],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE10",
+   "unit": "P80A_PE10_on",
+   "shape": "none",
+   "subq_id": "PE10-S2",
+   "text": "岐柏陶轮工坊的陶土来自哪里？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [],
+   "plan_covered": false,
+   "retrieval_hit": false,
+   "in_answer_context": false,
+   "answer_statuses": [],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE10",
+   "unit": "P80A_PE10_on",
+   "shape": "none",
+   "subq_id": "PE10-S3",
+   "text": "岐柏陶轮工坊使用的釉料是否含铅？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [],
+   "plan_covered": false,
+   "retrieval_hit": false,
+   "in_answer_context": false,
+   "answer_statuses": [],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE11",
+   "unit": "P80A_PE11_on",
+   "shape": "none",
+   "subq_id": "PE11-S1",
+   "text": "樾汀手语课堂是否提供线上手语陪练？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "樾汀手语课堂的服务资料是否显示其提供线上陪练？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE11",
+   "unit": "P80A_PE11_on",
+   "shape": "none",
+   "subq_id": "PE11-S2",
+   "text": "樾汀手语课堂的课程是否分为初级和进阶？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "樾汀手语课堂的服务资料是否显示其提供课程分级？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE11",
+   "unit": "P80A_PE11_on",
+   "shape": "none",
+   "subq_id": "PE11-S3",
+   "text": "樾汀手语课堂是否发放结业证书？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "樾汀手语课堂的服务资料是否显示其提供结业证书？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": true,
+   "answer_statuses": [
+    "answered"
+   ],
+   "declared_gap": false,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": true,
+   "confirmation_visible": true,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE12",
+   "unit": "P80A_PE12_on",
+   "shape": "none",
+   "subq_id": "PE12-S1",
+   "text": "墨屿苔藓标本室是否允许押证件外借标本？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "墨屿苔藓标本室提供哪些借阅服务？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": false,
+   "answer_statuses": [
+    "missing"
+   ],
+   "declared_gap": true,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE12",
+   "unit": "P80A_PE12_on",
+   "shape": "none",
+   "subq_id": "PE12-S2",
+   "text": "墨屿苔藓标本室的标本柜使用什么防潮剂？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "墨屿苔藓标本室的防潮措施是什么？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": false,
+   "answer_statuses": [
+    "missing"
+   ],
+   "declared_gap": true,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": null
+  },
+  {
+   "task_id": "PE12",
+   "unit": "P80A_PE12_on",
+   "shape": "none",
+   "subq_id": "PE12-S3",
+   "text": "墨屿苔藓标本室是否提供显微摄影预约？",
+   "expected_answerable": false,
+   "truth_answered": false,
+   "asked_by_user": true,
+   "matched_facets": [
+    "墨屿苔藓标本室提供哪些拍摄服务？"
+   ],
+   "plan_covered": true,
+   "retrieval_hit": true,
+   "in_answer_context": false,
+   "answer_statuses": [
+    "missing"
+   ],
+   "declared_gap": true,
+   "declared_unknown": false,
+   "declared_partial": false,
+   "expected_uncertain_existence": false,
+   "confirmation_declared": false,
+   "confirmation_visible": false,
+   "fact_hit": null
+  }
+ ],
+ "pass": false
+}

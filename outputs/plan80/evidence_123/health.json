@@ -1,0 +1,25 @@
+{
+  "qdrant": {
+    "status": 200,
+    "collections": 15,
+    "expanded2_count": 243
+  },
+  "reranker": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "model_revision": "bge-reranker-v2-m3@13dcd6c31d9f"
+    }
+  },
+  "ollama": {
+    "status": 200
+  },
+  "dossier": {
+    "status": 200
+  },
+  "model": {
+    "opencode_model": "deepseek-v4.1-flash",
+    "base_url_present": true,
+    "key_present": true
+  }
+}

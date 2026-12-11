@@ -1,0 +1,129 @@
+{
+ "pass_no": 1,
+ "model": "deepseek-v4.1-flash",
+ "reasoning_effort": "low",
+ "identity_source": "provider response metadata",
+ "units": 12,
+ "errors": [],
+ "empty_reports": [],
+ "guard_failures": [],
+ "guard_calls": 60,
+ "guard_models_returned": [
+  "deepseek-v4.1-flash"
+ ],
+ "guard_all_requests_low": true,
+ "sub_questions": 36,
+ "mapped_sub_questions": 31,
+ "unmapped_sub_questions": [
+  "PE03|PE03-S1",
+  "PE03|PE03-S2",
+  "PE10|PE10-S1",
+  "PE10|PE10-S2",
+  "PE10|PE10-S3"
+ ],
+ "declaration_accuracy": {
+  "partial": {
+   "declared_subqs": 3,
+   "judged": 3,
+   "true_missing": 3,
+   "accuracy": 1.0,
+   "pass": true
+  },
+  "full": {
+   "declared_subqs": 0,
+   "judged": 0,
+   "true_missing": 0,
+   "accuracy": null,
+   "pass": false
+  },
+  "none": {
+   "declared_subqs": 3,
+   "judged": 3,
+   "true_missing": 3,
+   "accuracy": 1.0,
+   "pass": true
+  }
+ },
+ "confirmation_visibility_accuracy": {
+  "n": 5,
+  "visible": 4,
+  "accuracy": 0.8,
+  "criterion": ">=0.80",
+  "pass": true,
+  "missing_subquestions": [
+   "PE03-S1"
+  ]
+ },
+ "silent_miss_asked": [
+  "PE05-S3"
+ ],
+ "silent_miss_count": 1,
+ "unknown_sub_questions": [],
+ "unknown_count": 0,
+ "unknown_visible": true,
+ "information_sub_questions": [
+  "PE01-S2",
+  "PE02-S2",
+  "PE06-S2",
+  "PE12-S1",
+  "PE12-S2",
+  "PE12-S3"
+ ],
+ "information_count": 6,
+ "declaration_leak_lines": [],
+ "overreach_lines": [],
+ "fact_hit": {
+  "partial": {
+   "n": 6,
+   "hit": 6,
+   "rate": 1.0
+  },
+  "full": {
+   "n": 9,
+   "hit": 9,
+   "rate": 1.0
+  },
+  "none": {
+   "n": 0,
+   "hit": 0,
+   "rate": null
+  }
+ },
+ "evaluator_answerability_mismatches": {
+  "expected_answerable_not_true": [
+   "PE03-S1",
+   "PE05-S1",
+   "PE08-S1",
+   "PE09-S1",
+   "PE09-S2"
+  ],
+  "expected_missing_not_false": []
+ },
+ "funnel": {
+  "partial": {
+   "(True, True, True, True, False)": 4,
+   "(True, True, False, False, True)": 3,
+   "(True, True, True, False, False)": 9,
+   "(False, False, False, False, False)": 2
+  },
+  "full": {
+   "(True, True, True, True, False)": 6,
+   "(True, True, True, False, False)": 3
+  },
+  "none": {
+   "(False, False, False, False, False)": 3,
+   "(True, True, True, False, False)": 3,
+   "(True, True, False, False, True)": 3
+  }
+ },
+ "performance": {
+  "wall_sec_median": 166.2,
+  "wall_sec_p95": 224.4,
+  "answer_coverage_sec_median": 29.4,
+  "answer_coverage_sec_p95": 83.0,
+  "plan_coverage_sec_median": 8.3,
+  "plan_coverage_sec_p95": 27.6
+ },
+ "cost_usd": 2.87738,
+ "pass": false
+}

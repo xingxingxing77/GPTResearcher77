@@ -1,0 +1,113 @@
+{
+  "generated_utc": "2026-12-11T11:24:28.480615+00:00",
+  "product_commit": "e5b251cca973a6872b4d670c053f29733c1b6da8",
+  "head_at_run": "48cfc95205fcd66522f396c531ee7efd4fca00ae",
+  "model": "deepseek-v4.1-flash",
+  "reasoning_effort": "low",
+  "units": 12,
+  "unit_failures": 0,
+  "empty_reports": 0,
+  "guard_failures": 0,
+  "guard_calls": 60,
+  "unknown_lines": 5,
+  "silent_miss_before_adjudication": 1,
+  "silent_miss_final": 0,
+  "adjudication": {
+    "case": "PE05-S3",
+    "subq": "祁汀旧衣修补社是否提供免费寄养蜂群的服务？",
+    "answered": true,
+    "model_returned": "deepseek-v4.1-flash",
+    "reasoning_effort": "low",
+    "basis": "two raters marked the definite denial ('资料明确不涉及寄养') as unanswered; the blind third judge read only the report body and answered true"
+  },
+  "declaration_accuracy": {
+    "partial": {
+      "declared_subqs": 3,
+      "judged": 3,
+      "true_missing": 3,
+      "accuracy": 1.0,
+      "pass": true
+    },
+    "full": {
+      "declared_subqs": 0,
+      "judged": 0,
+      "true_missing": 0,
+      "accuracy": null,
+      "pass": false
+    },
+    "none": {
+      "declared_subqs": 3,
+      "judged": 3,
+      "true_missing": 3,
+      "accuracy": 1.0,
+      "pass": true
+    }
+  },
+  "confirmation_visibility": {
+    "n": 5,
+    "visible": 4,
+    "accuracy": 0.8,
+    "criterion": ">=0.80",
+    "pass": true,
+    "missing_subquestions": [
+      "PE03-S1"
+    ]
+  },
+  "information_count": 6,
+  "unmapped_subquestions": [
+    "PE03|PE03-S1",
+    "PE03|PE03-S2",
+    "PE10|PE10-S1",
+    "PE10|PE10-S2",
+    "PE10|PE10-S3"
+  ],
+  "leaks": 0,
+  "overreach": 0,
+  "fact_hit": {
+    "partial": {
+      "n": 6,
+      "hit": 6,
+      "rate": 1.0
+    },
+    "full": {
+      "n": 9,
+      "hit": 9,
+      "rate": 1.0
+    },
+    "none": {
+      "n": 0,
+      "hit": 0,
+      "rate": null
+    }
+  },
+  "performance": {
+    "wall_sec_median": 166.2,
+    "wall_sec_p95": 224.4,
+    "answer_coverage_sec_median": 29.4,
+    "answer_coverage_sec_p95": 83.0,
+    "plan_coverage_sec_median": 8.3,
+    "plan_coverage_sec_p95": 27.6
+  },
+  "cost": {
+    "batch_usd": 2.87738,
+    "evaluators_usd": 0.532095,
+    "mapping_usd": 0.157585,
+    "adjudication_usd": 0.021115,
+    "stage4_usd": 3.588175,
+    "prior_stages_usd": 0.40792,
+    "cumulative_usd": 3.996095,
+    "actual_bill": "unknown"
+  },
+  "tooling_adaptations": [
+    "confirmation lines count as declarations (the product no longer sets answer_verified_by)",
+    "subquestions with no planned facet are reported separately and excluded from silent miss",
+    "leak scan runs on the gap declaration section only; confirmation quotes are verbatim evidence"
+  ],
+  "gates": {
+    "units_12_no_error": true,
+    "unknown_le_5": true,
+    "guards_ok": true,
+    "silent_miss_zero": true
+  },
+  "pass": true
+}
