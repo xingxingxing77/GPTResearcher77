@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = ROOT / "outputs" / "wm_eval_split_v6"
+DRAFT = BASE / "draft"
 VOLUME = "plan_split_v6"
 MODEL = "deepseek-v4.1-flash"
 
