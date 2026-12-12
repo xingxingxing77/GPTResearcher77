@@ -38,6 +38,8 @@ def main() -> None:
         )
     v5 = ROOT / "outputs" / "wm_eval_partial_v5" / "frozen"
     v6_draft = ROOT / "outputs" / "wm_eval_split_v6" / "draft"
+    v6_frozen = ROOT / "outputs" / "wm_eval_split_v6" / "frozen"
+    v6_manifest = json.loads((v6_frozen / "manifest.json").read_text(encoding="utf-8"))
     manifest = {
         "evidence": "outputs/plan81/evidence_125",
         "plan": "plan/81（第四修订稿）",
@@ -48,7 +50,9 @@ def main() -> None:
             "v5_frozen_tasks_sha256": sha256_file(v5 / "tasks.json"),
             "v6_draft_tasks_sha256": sha256_file(v6_draft / "tasks.json"),
             "v6_draft_manifest_sha256": sha256_file(v6_draft / "manifest.json"),
-            "v6_status": "草卷；造卷模型按用户 2026-12-12 的裁定破例；独立审卷还没做，没存档",
+            "v6_frozen_tasks_sha256": v6_manifest.get("tasks_sha256"),
+            "v6_frozen_volume_sha256": v6_manifest.get("volume_sha256"),
+            "v6_status": "已存档（2026-12-12，修补后重审 14/14；造卷和审卷模型按用户指示放行，清单里写“未核实”）；新卷验收跑到 PG02 后被接口周额度挡住，恢复后继续",
         },
         "file_count": len(files),
         "files": files,

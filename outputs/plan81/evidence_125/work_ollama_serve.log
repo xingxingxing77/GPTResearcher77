@@ -8,3 +8,6 @@ time=2026-12-12T17:11:28.661+08:00 level=INFO source=model_recommendations.go:17
 time=2026-12-12T17:11:32.267+08:00 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=CUDA compute=8.9 name=CUDA0 description="NVIDIA GeForce RTX 4060 Laptop GPU" libdirs=ollama,cuda_v13 driver=13.5 pci_id=0000:01:00.0 type=discrete total="8.0 GiB" available="6.9 GiB"
 time=2026-12-12T17:11:32.267+08:00 level=INFO source=routes.go:2586 msg="vram-based default context" total_vram="8.0 GiB" default_num_ctx=4096
 [GIN] 2026/12/12 - 17:11:35 | 200 |  10.53ms |       127.0.0.1 | GET      "/api/tags"
+time=2026-12-12T21:26:27.369+08:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h42m44.91308323s consecutive_failures=0
+[GIN] 2026/12/12 - 21:34:42 | 200 |  26.58ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/12/12 - 21:34:42 | 200 |  10.97ms |       127.0.0.1 | GET      "/api/tags"
