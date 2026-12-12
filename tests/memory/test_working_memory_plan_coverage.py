@@ -348,7 +348,29 @@ _SHAPE_FIXTURES = {
     "无指标": "公司创始人的从业背景是什么？研发团队的规模有多大？",
     "开放式": "综合来看，这个开源项目的长期价值体现在哪些方面？",
     "多实体对比": "方案 A 和方案 B 在部署成本、维护难度上有什么差异？",
+    # plan/81 加四组中性问法：这次要管的两种情形，各配“只有它”和“它加一条具体事实”。
+    # 四句都和 15 份考卷的题面没有 4 个字以上连续相同（outputs/plan81/evidence_125 的审计）。
+    "只有问资料状态的问法": "这本书的后记有没有交代写作时间？",
+    "只有比较要求": "两种通勤方式在花销和耗时上差多少？",
+    "问资料状态的问法加具体事实": "招生简章说清了住宿安排没有？学费一年多少？",
+    "普通的是否问法": "周末的市集照常开放吗？",
 }
+
+# plan/81：三条规则的原文（提示词里把小问叫“方面”），单测只锁文字。
+_RULE_A = (
+    "原始任务里的每个具体信息需求（数量、时间、名称、来源、名单、条件）必须各自成为一条方面；"
+    "原始任务同时要求比较、评估、建议或流程时，另加一条专门问这项比较或评估的方面，"
+    "不得把具体信息合并进去或替换掉。"
+)
+_RULE_B = (
+    "原始任务问的是某项信息有没有被资料说清楚或公开（问的是资料的状态，不是事实本身）时，"
+    "保留这条问法，另拆一条问它指向的具体信息是什么、有哪些；"
+    "原始任务问的是某件事本身是否成立时，不额外拆。"
+)
+_RULE_C = (
+    "按规则 B 另拆的那条，只能沿用原始任务里已经出现的说法，不得引入新事物；"
+    "原始任务已经直接写明某项具体信息时，不再为它另拆“具体是什么”。"
+)
 
 
 class _FakeCfg:
@@ -381,11 +403,23 @@ def test_plan_coverage_prompt_source_and_atomicity() -> None:
     assert researcher_mod._PLAN_COVERAGE_MAX_TOKENS == 65536
 
 
+def test_plan81_rules_are_in_prompt_verbatim() -> None:
+    """plan/81：规则 A、规则 B 和规则 C 新增两句的原文都在提示词里；C 标明高于 B；仍无示例。"""
+    prompt = researcher_mod._PLAN_COVERAGE_PROMPT
+    assert _RULE_A in prompt
+    assert _RULE_B in prompt
+    assert _RULE_C in prompt
+    assert "它高于规则 B" in prompt
+    assert "示例" not in prompt
+    # 规则 B 末尾那句“不列任何具体说法，不举例”是写给改提示词的人的，不进提示词。
+    assert "不举例" not in prompt
+
+
 def test_plan68_timeout_is_shape_independent(monkeypatch) -> None:
-    """四组异形查询（无年份/无指标/开放式/多实体）：
+    """八组异形查询（无年份/无指标/开放式/多实体，加 plan/81 的四组）：
 
     wait_for 收到的超时值都是同一常量（与查询内容零关联）；模拟超时后
-    四组都走同一兜底三态账，补充查询只由方面原文生成（AGENTS §0.5.7）。
+    八组都走同一备用做法，补充查询只由方面原文生成（AGENTS §0.5.7）。
     """
     captured: dict = {}
 
@@ -427,3 +461,40 @@ def test_plan68_timeout_is_shape_independent(monkeypatch) -> None:
         assert facets, shape
         facet_texts = {f.text for f in facets}
         assert set(supplements) <= facet_texts, shape
+        assert meta["backfill_reasons"][:1] == ["check_failed"], shape
+
+
+def test_plan81_prompt_is_shape_independent(monkeypatch) -> None:
+    """八组异形查询发给模型的提示词，除“原始任务”一行外逐字相同（AGENTS §0.5.7）。"""
+    prompts: dict = {}
+
+    async def _raise_timeout(coro, timeout=None):
+        coro.close()
+        raise asyncio.TimeoutError()
+
+    def _fake_llm(**kwargs):
+        prompt = kwargs["messages"][0]["content"]
+        prompts[prompt.split("原始任务：", 1)[1].split("\n", 1)[0]] = prompt
+
+        async def _coro():
+            return "{}"
+
+        return _coro()
+
+    monkeypatch.setattr(asyncio, "wait_for", _raise_timeout)
+    monkeypatch.setattr(researcher_mod, "create_chat_completion", _fake_llm)
+
+    for query in _SHAPE_FIXTURES.values():
+        asyncio.run(
+            researcher_mod.ResearchConductor._check_plan_coverage(
+                _FakeConductor(), query, ["已有子查询"]
+            )
+        )
+    assert set(prompts) == set(_SHAPE_FIXTURES.values())
+
+    def without_task_line(prompt: str) -> str:
+        return "\n".join(line for line in prompt.split("\n") if not line.startswith("原始任务："))
+
+    reference = without_task_line(next(iter(prompts.values())))
+    assert all(without_task_line(prompt) == reference for prompt in prompts.values())
+    assert _RULE_A in reference and _RULE_B in reference and _RULE_C in reference
