@@ -1,0 +1,27 @@
+{
+  "reviewer_model_self_report": "You are powered by the model named magpie/group/fastest-first.",
+  "reasoning_effort": "unknown",
+  "files_read": [
+    "E:\\GPT Researcher\\outputs\\wm_eval_split_v6\\spec\\exam_spec.md",
+    "E:\\GPT Researcher\\outputs\\wm_eval_split_v6\\spec\\schema.json",
+    "E:\\GPT Researcher\\outputs\\wm_eval_split_v6\\draft\\tasks.json"
+  ],
+  "pass": true,
+  "task_results": [
+    {"task_id": "PG01", "pass": true, "problems": []},
+    {"task_id": "PG02", "pass": true, "problems": []},
+    {"task_id": "PG03", "pass": true, "problems": []},
+    {"task_id": "PG04", "pass": true, "problems": []},
+    {"task_id": "PG05", "pass": true, "problems": []},
+    {"task_id": "PG06", "pass": true, "problems": []},
+    {"task_id": "PG07", "pass": true, "problems": []},
+    {"task_id": "PG08", "pass": true, "problems": []},
+    {"task_id": "PG09", "pass": true, "problems": []},
+    {"task_id": "PG10", "pass": true, "problems": []},
+    {"task_id": "PG11", "pass": true, "problems": []},
+    {"task_id": "PG12", "pass": true, "problems": []},
+    {"task_id": "PG13", "pass": true, "problems": []},
+    {"task_id": "PG14", "pass": true, "problems": []}
+  ],
+  "notes": "按 8 项检查，14 题都过。另有三点拿不准，记在这里：1）tasks.json 的 meta.model 写的是 GLM-5.3-Flash、reasoning_effort 写的是 unknown，和 exam_spec 第 1 节要求的 deepseek-v4.1-flash、low 不一致；这属于卷子的元数据，不在 8 项逐题检查里，没有据此判题不过。2）shape_tags 里的 no_metric，我是按“题面没有写出具体数字值”这个卷内一贯口径判的；如果把“多少名/多少人/多少只/客房数量/售价/用工规模”这类定量提问也算“数字指标”，那 PG01、PG04、PG06、PG07、PG10 的 no_metric 就会有争议。3）PG03、PG04 的具体事实小问（票价/时长、人数/建成年份）不是两条状态问法各自指向的具体信息，和 exam_spec 第 6 节的结构建议不完全一样；8 项检查没有把这一条列为判据，所以没有判不过。PG08-S3 问“两个对象里更推荐哪一个”，按定义也可以算比较；我按“综合推荐属于开放式”判为 open，存疑。PG13-F1 的 patterns 有 4 个，按 exam_spec 第 12 节的豁免算合规。"
+}

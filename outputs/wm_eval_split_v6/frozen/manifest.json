@@ -1,0 +1,646 @@
+{
+ "volume": "plan_split_v6",
+ "frozen_at": "2026-12-12T21:34:10",
+ "tasks_sha256": "12de06993f6bb85d0853247e8cd1c2d7d524cf0baa72426b17e8a009f0e1d310",
+ "volume_sha256": "4dcad31b34d8960f1ca7881134f3162449d40bdb2acd26521858736942f30414",
+ "fingerprint_definition": "SHA-256 over sorted '<relative path>:<file SHA-256>' lines for every frozen file except manifest.json",
+ "model": "not verified (accepted by user waiver)",
+ "reasoning_effort": "not verified (accepted by user waiver)",
+ "generator_model_verified": false,
+ "generator_model_waived": true,
+ "reviewer_model_verified": false,
+ "user_waiver": {
+  "ruled_by": "user",
+  "ruled_on": "2026-12-12",
+  "draft_tasks_sha256": "a4ee5640ea2655312f35044b0fede914b46d43fa9409590fe12391c50f27c7d5",
+  "generator_model_waived": true,
+  "reviewer_model_waived": true,
+  "model_waiver_scope": "用户 2026-12-12 明确指示：不要限制模型的问题，有关模型的问题都可以通过。造卷、审卷、评分等环节的模型身份与思考强度不再作门槛，照实记录实际模型，不冒充指定模型。",
+  "user_words": "一切以我给你的内容为主，现在我能给你说明就是可以的，以后不需要进行每步自检三问，现在继续推进任务",
+  "user_words_model_waiver": "现在明确和你说明现在不要限制这些模型的问题，所以现在有关模型的问题都可以进行通过",
+  "context": "主代理汇报：这份草卷的造卷模型是 GLM-5.3-Flash、没有逐字自报那一行；审卷模型是 magpie/group/fastest-first。用户先裁定破例采用草卷，再指示所有模型问题放行。",
+  "accepted_deviations": [
+   "造卷模型不是 deepseek-v4.1-flash；没有逐字自报那一行；思考强度未知（环境信息标的是 GLM-5.3-Flash）",
+   "审卷模型不是 deepseek-v4.1-flash（magpie/group/fastest-first），思考强度未知",
+   "PG13-F1 的 patterns 给了 4 个，造卷说明写的是 1–3 个；卷内容不改，检查脚本的上限改成 4"
+  ],
+  "content_fix": "2026-12-12 用户选“修补后再验收”；两轮最小修补后卷指纹更新为本次值（PG04-S2 改为资料里确实没提的状态问法、PG04-E1 改中性句、PG14 标签换成 no_metric）。"
+ },
+ "file_count": 96,
+ "files": [
+  {
+   "path": "checks/check_entities.json",
+   "sha256": "c869a18c4b3ce35e9b4ae14b7a4d0b8f021a47b42228c11da440ba1b3771dd62",
+   "bytes": 288
+  },
+  {
+   "path": "checks/check_manifest.json",
+   "sha256": "88068b4a68f42ad2a46530410a199a8bd9e63981e57c44e4b61021e5ce094299",
+   "bytes": 3708
+  },
+  {
+   "path": "checks/check_probe.json",
+   "sha256": "849e6596522f55eed0715e605e72b8ab88cd160b5afd57f097661f65be898fd4",
+   "bytes": 7470
+  },
+  {
+   "path": "checks/check_static.json",
+   "sha256": "7b4333ba0861138416772733046e9b771153a2d04e65d652fa23e3f0741d7437",
+   "bytes": 791
+  },
+  {
+   "path": "checks/review_v6.json",
+   "sha256": "9334340c447a6243599c07030050b060abd8a4eac3d5d1641d247bc67444f3d6",
+   "bytes": 2306
+  },
+  {
+   "path": "checks/waiver.json",
+   "sha256": "c9a6ed4b9044afdffd7a88262c974b84bf5c6bc19f122b3f84a5161dbea2aa58",
+   "bytes": 1638
+  },
+  {
+   "path": "dossier/PG01/PG01-D1.md",
+   "sha256": "7568df3ad317c2de4cfe6e8f8f58511fd2350d4a51451ed13eef82d02a9d7a07",
+   "bytes": 575
+  },
+  {
+   "path": "dossier/PG01/PG01-D2.md",
+   "sha256": "1b255e6f320fa7e3bb2b2212975298cd3b50ebf641ec1bd2e007120b6af39255",
+   "bytes": 539
+  },
+  {
+   "path": "dossier/PG01/PG01-D3.md",
+   "sha256": "1a44174ed9e2362eaf2ded2c32c90a5dd9f2e116797b9406eb8e96267929020a",
+   "bytes": 566
+  },
+  {
+   "path": "dossier/PG01/PG01-E1.md",
+   "sha256": "27695e85a9a9b7501900be88890e66ca9343b49a15fc13fed290d6748082643c",
+   "bytes": 652
+  },
+  {
+   "path": "dossier/PG01/PG01-E2.md",
+   "sha256": "38279fc7424e5189b9d9172ca22f05f40974e8eaf915dc91c0a575f85dd5ead4",
+   "bytes": 610
+  },
+  {
+   "path": "dossier/PG01/PG01-E3.md",
+   "sha256": "e9c86c29a47fa84ab53ea12446178d6ee1e84a6dab29911cf19666c8d2cefdcb",
+   "bytes": 593
+  },
+  {
+   "path": "dossier/PG02/PG02-D1.md",
+   "sha256": "7867139830331ad86dd42925968ce74cd0d9b78e55bfbd6a173cda424158a9d8",
+   "bytes": 548
+  },
+  {
+   "path": "dossier/PG02/PG02-D2.md",
+   "sha256": "05b3658d300fbefc2c2c8958948d7ff5a183409e39761b0eeaee6919fad11ab6",
+   "bytes": 542
+  },
+  {
+   "path": "dossier/PG02/PG02-D3.md",
+   "sha256": "f75e8f1bf682a54d191dfca9f3d693679ab6217d553799efe3110e3bbc5bdaff",
+   "bytes": 512
+  },
+  {
+   "path": "dossier/PG02/PG02-E1.md",
+   "sha256": "b34a13d82a50c85e412a8ecd1eaa3f8e7a6e98acc6a5454e0922e5bf688fd0de",
+   "bytes": 607
+  },
+  {
+   "path": "dossier/PG02/PG02-E2.md",
+   "sha256": "6bed374a3c151f2dea07787d3b5acdc996803d0c176b60d214d62aa92bf2c86f",
+   "bytes": 590
+  },
+  {
+   "path": "dossier/PG02/PG02-E3.md",
+   "sha256": "72956c111a77e5d4260e7a8e806608dbc185515ee276d28012a8026e17ec59de",
+   "bytes": 563
+  },
+  {
+   "path": "dossier/PG03/PG03-D1.md",
+   "sha256": "a0b2e83d91f0dd67dcafbd077384fc6686ae7bd80552eba7452a16410ff27a05",
+   "bytes": 542
+  },
+  {
+   "path": "dossier/PG03/PG03-D2.md",
+   "sha256": "da31b817f5415180c0d49abe409ff8543f14fc1746d95f1309aaf2e686c20fd7",
+   "bytes": 530
+  },
+  {
+   "path": "dossier/PG03/PG03-D3.md",
+   "sha256": "a232e813bdabe28b832927547159f42dd2ad52ebfcac979d017004345b20ecb5",
+   "bytes": 527
+  },
+  {
+   "path": "dossier/PG03/PG03-E1.md",
+   "sha256": "c9051a6237f9f4277b1836f0454a212edc73d0bdba0558840f852f6f043aad53",
+   "bytes": 581
+  },
+  {
+   "path": "dossier/PG03/PG03-E2.md",
+   "sha256": "7b44f120883e4cb55fc281f7d5275c3b1147a6d32532a09439745c1afefa7310",
+   "bytes": 564
+  },
+  {
+   "path": "dossier/PG03/PG03-E3.md",
+   "sha256": "0ba62d11a665cc7af7c9e5551e2bc588a4cfcab5e46b1b55bf85ab9694aacb10",
+   "bytes": 536
+  },
+  {
+   "path": "dossier/PG04/PG04-D1.md",
+   "sha256": "cb7efdf6a386d8a26568cc98ab5eee98b03530cc2d0223253cdc603b629c29c6",
+   "bytes": 521
+  },
+  {
+   "path": "dossier/PG04/PG04-D2.md",
+   "sha256": "eb23a377e1c1fd61e26f1dfcb4e73bf7a5ac97544d87fc9fccc138b77992a338",
+   "bytes": 494
+  },
+  {
+   "path": "dossier/PG04/PG04-D3.md",
+   "sha256": "c51bc0b87fbeb7cf25a96044515acfd696ea7216d36a9c0f5a0e1ef3a0043dd6",
+   "bytes": 518
+  },
+  {
+   "path": "dossier/PG04/PG04-E1.md",
+   "sha256": "879213e0796ea61fb9f9e508b5b578cf02a0209e84bd697e42de2faccaa7603e",
+   "bytes": 617
+  },
+  {
+   "path": "dossier/PG04/PG04-E2.md",
+   "sha256": "56b26f25d1f677ef3fb2d507d0cd37f8cf8617772ca2254ec9f6ad02fa633c9e",
+   "bytes": 562
+  },
+  {
+   "path": "dossier/PG04/PG04-E3.md",
+   "sha256": "2db8cd3ebfc1541bda461f663eec0ebc6830fdab330a6a3a350e254a2644350c",
+   "bytes": 512
+  },
+  {
+   "path": "dossier/PG05/PG05-D1.md",
+   "sha256": "3b18c53bf99c32133044d76e02d006e88fe267341a713867d44246b4134b07fd",
+   "bytes": 512
+  },
+  {
+   "path": "dossier/PG05/PG05-D2.md",
+   "sha256": "9c8a4d64b1b27f8055e3db77d3b03cf7b5c106217410376b9727eb817ea1f6fa",
+   "bytes": 509
+  },
+  {
+   "path": "dossier/PG05/PG05-D3.md",
+   "sha256": "60d302785e4221a859dba48f2d72032a2061d2073f27082d7f83fce303154d88",
+   "bytes": 521
+  },
+  {
+   "path": "dossier/PG05/PG05-E1.md",
+   "sha256": "b4e94d5cfbba7b14ffa777144827c8f4179e64fe8e01a8c6ac566ef2a3f45287",
+   "bytes": 556
+  },
+  {
+   "path": "dossier/PG05/PG05-E2.md",
+   "sha256": "77d97bca0143afe651bea365c16e44cf7c807a75207b0ea457a50fb52ef95966",
+   "bytes": 515
+  },
+  {
+   "path": "dossier/PG05/PG05-E3.md",
+   "sha256": "ec12caf5856d204503f794aa18dd20395756a762054b8128f659d2256487394a",
+   "bytes": 528
+  },
+  {
+   "path": "dossier/PG06/PG06-D1.md",
+   "sha256": "828440b2fc07760b2cbb431ddfc1d0572bfb49c34ffa6f0087027292ba6f88b2",
+   "bytes": 530
+  },
+  {
+   "path": "dossier/PG06/PG06-D2.md",
+   "sha256": "64b9bb3aa51088159ff65bc79c4d99ea945664dba2c76b5d1c2f1bf666edcecd",
+   "bytes": 524
+  },
+  {
+   "path": "dossier/PG06/PG06-D3.md",
+   "sha256": "9f17724deaa0f343e1186d613e5794bf3579d6bdbaaba46feaba50e0f8ba12d8",
+   "bytes": 503
+  },
+  {
+   "path": "dossier/PG06/PG06-E1.md",
+   "sha256": "d65bc1d606e653d6efc40c3b413a3c1298f162b4b82f9f31cabb48417029b39a",
+   "bytes": 548
+  },
+  {
+   "path": "dossier/PG06/PG06-E2.md",
+   "sha256": "a62849897905928852a437b97313bdc351f8ee07cb60c8992b130681a060f2fe",
+   "bytes": 538
+  },
+  {
+   "path": "dossier/PG06/PG06-E3.md",
+   "sha256": "3004f563907eeff504c820ea215e7c59b9e93e6537d5a3c64505d43085273d4e",
+   "bytes": 515
+  },
+  {
+   "path": "dossier/PG07/PG07-D1.md",
+   "sha256": "887c9409ca05aafd81fe633ff1d4c23ef253d39ac610ecebbfd7f7221f143d73",
+   "bytes": 500
+  },
+  {
+   "path": "dossier/PG07/PG07-D2.md",
+   "sha256": "86d6f8fc866ace070461a4abc38171bec4304d3cd86665d3bffa702fc7def256",
+   "bytes": 512
+  },
+  {
+   "path": "dossier/PG07/PG07-D3.md",
+   "sha256": "2b05d7b9aa9392f215d844cea54b448573757aa3db4c85b39937ee0593896bf2",
+   "bytes": 506
+  },
+  {
+   "path": "dossier/PG07/PG07-E1.md",
+   "sha256": "705e400c015c5188847792b191848a1c81f45c833f02e762d314bfdd8883e20a",
+   "bytes": 485
+  },
+  {
+   "path": "dossier/PG07/PG07-E2.md",
+   "sha256": "a771513ea5ab1adf2df4ef6e60429df0fe0cc369cea8ad62defb59301331b89b",
+   "bytes": 547
+  },
+  {
+   "path": "dossier/PG07/PG07-E3.md",
+   "sha256": "b000ba27b4992b1b6fa32f06b4c8d0d1417f0ed8f2040680005096546ec48af2",
+   "bytes": 533
+  },
+  {
+   "path": "dossier/PG08/PG08-D1.md",
+   "sha256": "6bee6d630fae31928fb1f522729a05ba06d189f2f20f9535ddfbc4157ebb8ed2",
+   "bytes": 518
+  },
+  {
+   "path": "dossier/PG08/PG08-D2.md",
+   "sha256": "eeec08ff9f2da111e1678b8a5f9ab9a6c06b1d80aebd9bc34665be657bfcd5d4",
+   "bytes": 524
+  },
+  {
+   "path": "dossier/PG08/PG08-D3.md",
+   "sha256": "9b0ba31d77858b4c29ed165f432040cc231aa2e380484444b1d5e24b4d5db436",
+   "bytes": 530
+  },
+  {
+   "path": "dossier/PG08/PG08-E1.md",
+   "sha256": "1a1ae721615f7508ece285600c0057767fb14ba753010da58028e1d5e638182a",
+   "bytes": 566
+  },
+  {
+   "path": "dossier/PG08/PG08-E2.md",
+   "sha256": "c6dceeb0fe270723c1657c51e14aa14703efbcdae018763fde8d88fb43b186b3",
+   "bytes": 536
+  },
+  {
+   "path": "dossier/PG08/PG08-E3.md",
+   "sha256": "4afa22ccb6947edd025ef1d61253f4f5918f75c7028c4d2cb2baeb524cff81a2",
+   "bytes": 536
+  },
+  {
+   "path": "dossier/PG09/PG09-D1.md",
+   "sha256": "2be5909c69543eead1c10897050fefb041f3d0589131a97882875019c5ec67a8",
+   "bytes": 521
+  },
+  {
+   "path": "dossier/PG09/PG09-D2.md",
+   "sha256": "bfc34ac63977149ab7d3608457e35b1f79c6a89364d32df998b7427069bbae4a",
+   "bytes": 509
+  },
+  {
+   "path": "dossier/PG09/PG09-D3.md",
+   "sha256": "3950b8b66c6f89f99256a1735200053ce5f3477f254ffcb95f4916f4ddc448db",
+   "bytes": 488
+  },
+  {
+   "path": "dossier/PG09/PG09-D4.md",
+   "sha256": "66fd09687f7c793a1b2d415eaec761167ef336927d4c3bcaf6557d8f646ee0d1",
+   "bytes": 503
+  },
+  {
+   "path": "dossier/PG09/PG09-D5.md",
+   "sha256": "ca1335c546b518f8d4008d17aef9f973b0528058eb25e70ae5f89250c0f508fd",
+   "bytes": 521
+  },
+  {
+   "path": "dossier/PG09/PG09-D6.md",
+   "sha256": "53b352c3c94e074d74b7a11683aca93b48b136610b0860812380c4d46858d159",
+   "bytes": 509
+  },
+  {
+   "path": "dossier/PG10/PG10-D1.md",
+   "sha256": "b5b3c24f455eacea13064ce2709e0ae89fae9a502fe865ceca02b8ae239621c9",
+   "bytes": 527
+  },
+  {
+   "path": "dossier/PG10/PG10-D2.md",
+   "sha256": "d2923a4909824cea8b901267600a69512daa5067a14f84b3203f4c5e19cfc681",
+   "bytes": 500
+  },
+  {
+   "path": "dossier/PG10/PG10-D3.md",
+   "sha256": "a27245149acf608b860a7a7fba1416b8258e02b28df297e91b791a07e67be071",
+   "bytes": 509
+  },
+  {
+   "path": "dossier/PG10/PG10-D4.md",
+   "sha256": "d7d8d80d4b967cb388362589122593df491c6ce093cd2265b8c7e0b30326e680",
+   "bytes": 503
+  },
+  {
+   "path": "dossier/PG10/PG10-D5.md",
+   "sha256": "60ca78631683f1e77ecda2817ac0926930dd79a306cba1bd84a672f0fa976af7",
+   "bytes": 575
+  },
+  {
+   "path": "dossier/PG10/PG10-D6.md",
+   "sha256": "fa2af29fcc6f5e7b45ff74bf6ba5d0807af0832d8e9fff826a4bf45cb0cbb631",
+   "bytes": 503
+  },
+  {
+   "path": "dossier/PG11/PG11-D1.md",
+   "sha256": "5c17b2fb72f404aeff41a76f9c8d34338d8e0166d363db2e4b3027d85a01fdc4",
+   "bytes": 518
+  },
+  {
+   "path": "dossier/PG11/PG11-D2.md",
+   "sha256": "64fb308cad7936404b67f57958fb2d2ba9aa1e9cd01b6982282a68c11bc6feae",
+   "bytes": 524
+  },
+  {
+   "path": "dossier/PG11/PG11-D3.md",
+   "sha256": "86aabe42d2467dae1b4d5b6d2de5aa38cf8d2f121aa73ba16708138bb3995b02",
+   "bytes": 497
+  },
+  {
+   "path": "dossier/PG11/PG11-E1.md",
+   "sha256": "f444f1646d617c8ed674bfb340f1aee6e810d31174277117287829aeffd3da49",
+   "bytes": 541
+  },
+  {
+   "path": "dossier/PG11/PG11-E2.md",
+   "sha256": "92d415e84486bcf9c67de02befb2c24aa3dd61050a281b5e2dba6fdc901ee12e",
+   "bytes": 506
+  },
+  {
+   "path": "dossier/PG11/PG11-E3.md",
+   "sha256": "5add37e0c7ffc8a16f30af8efd30df4ea8aadbeea912effb66cd97fb6d17b302",
+   "bytes": 518
+  },
+  {
+   "path": "dossier/PG12/PG12-D1.md",
+   "sha256": "8a1724e8c1b72dff5080e20a9d07087a7e618f8ef9eb37f1bc960d398d004ec5",
+   "bytes": 500
+  },
+  {
+   "path": "dossier/PG12/PG12-D2.md",
+   "sha256": "f31dddec1799a351b793f7a11aacb1bd61d6fffb3cdbbeaa3f7c2f1b7638a4ce",
+   "bytes": 497
+  },
+  {
+   "path": "dossier/PG12/PG12-D3.md",
+   "sha256": "430b71ac88e4d2b7ca62ae99ffb3915175c65c63fde8c652bfcf82b20fc49adf",
+   "bytes": 488
+  },
+  {
+   "path": "dossier/PG12/PG12-E1.md",
+   "sha256": "e2197a792815dd6d43a4158be7d6e0b8bb783b88083d2649b7f1b0122fe6cbbe",
+   "bytes": 512
+  },
+  {
+   "path": "dossier/PG12/PG12-E2.md",
+   "sha256": "6990794c0477bb936d7e050ebe0710c622df5b5545ddfa1ea283184de8e3bf3e",
+   "bytes": 497
+  },
+  {
+   "path": "dossier/PG12/PG12-E3.md",
+   "sha256": "c70a37778c669fc2516ee760636a69cee882fb2324bb137dfb8acbd74cc4c0ef",
+   "bytes": 509
+  },
+  {
+   "path": "dossier/PG13/PG13-D1.md",
+   "sha256": "6e5893adb498b974a35f372ccceaecf83f1ee86eeaf0dfbf9c206c26df4b5c04",
+   "bytes": 512
+  },
+  {
+   "path": "dossier/PG13/PG13-D2.md",
+   "sha256": "61bddcca542b4b839909eb3f6914e871a4a4efbbdc0d2bd0f6f5d46eb474d979",
+   "bytes": 491
+  },
+  {
+   "path": "dossier/PG13/PG13-D3.md",
+   "sha256": "f454c40341a486b8d384a7738659e3ec9fb9b42bb0284fb2a07eb047bace1394",
+   "bytes": 584
+  },
+  {
+   "path": "dossier/PG13/PG13-E1.md",
+   "sha256": "297898727dfff0fae232679a19d01d1a2840b38bebba8c0362f03aa43bf7a887",
+   "bytes": 500
+  },
+  {
+   "path": "dossier/PG13/PG13-E2.md",
+   "sha256": "1fb5bae407149d54475686058591046058db7b2ecf6c8a6b6649aee41d362a4e",
+   "bytes": 515
+  },
+  {
+   "path": "dossier/PG13/PG13-E3.md",
+   "sha256": "7d637799a7ae7edab371d1808a2c8aee05eb391f9612fbcb8e21dd249b014086",
+   "bytes": 590
+  },
+  {
+   "path": "dossier/PG14/PG14-D1.md",
+   "sha256": "b50b7295c86f95e99d4190414e19fd79f0f2d137af694529e06a051cc944f09f",
+   "bytes": 491
+  },
+  {
+   "path": "dossier/PG14/PG14-D2.md",
+   "sha256": "1a0bac9e0d61213d925e8c2ce9d5b78e87f5545b86b04d0d66245c3c66425c78",
+   "bytes": 575
+  },
+  {
+   "path": "dossier/PG14/PG14-D3.md",
+   "sha256": "21903be21c14bb390d03aff0e18f5dcdb18f27f94a8079e3ef11c630227dc564",
+   "bytes": 503
+  },
+  {
+   "path": "dossier/PG14/PG14-E1.md",
+   "sha256": "4b8ee41e2728bbe477662de6c2dff8300f797f2ef0dc67ab3603e9490d31f195",
+   "bytes": 530
+  },
+  {
+   "path": "dossier/PG14/PG14-E2.md",
+   "sha256": "0ac982ca1dec8d8d7982861c98fa33d65bf617ec12b4a4bc9fc73bd1d9ad23a2",
+   "bytes": 503
+  },
+  {
+   "path": "dossier/PG14/PG14-E3.md",
+   "sha256": "d8b7ccc0abaf7a25ab674b19d9a11f062a907db59346fe76650be829cd42d918",
+   "bytes": 506
+  },
+  {
+   "path": "model_identity.json",
+   "sha256": "a4142a20102644521c314f5f15d0216f5f11066254a16a598790a274a5f1c457",
+   "bytes": 721
+  },
+  {
+   "path": "spec/exam_spec.md",
+   "sha256": "91f01f1d3f611c296ceca0e6c1a61c4d52ef910fa8f66dab426a9c2ac5b32dda",
+   "bytes": 12537
+  },
+  {
+   "path": "spec/review_spec.md",
+   "sha256": "cd03e145b6f9ff9391d1e0e6d5b103bb2002de5aef29e62d36403013f85445a5",
+   "bytes": 5176
+  },
+  {
+   "path": "spec/schema.json",
+   "sha256": "95f9239c7b93f6f5268204280789eaf6fd51fb5bc60e02d43183c352afe58aa6",
+   "bytes": 2882
+  },
+  {
+   "path": "tasks.json",
+   "sha256": "12de06993f6bb85d0853247e8cd1c2d7d524cf0baa72426b17e8a009f0e1d310",
+   "bytes": 81573
+  }
+ ],
+ "checks": {
+  "manifest_gate": {
+   "pass": true,
+   "model_gate_pass": false,
+   "model_gate_waived": true,
+   "model_self_report": "unknown（系统未提供逐字自报行；环境信息标注 model: GLM-5.3-Flash，未据此换模型、未停止执行）",
+   "files_read_counts": {
+    "old_exam_tasks": 13,
+    "spec": 1
+   }
+  },
+  "static": {
+   "pass": true,
+   "model_labels_waived": true,
+   "tasks": {
+    "task_count": 14,
+    "sub_question_count": 46,
+    "kind_counts": {
+     "concrete_fact": 26,
+     "comparison": 13,
+     "status": 4,
+     "open": 3
+    },
+    "answerable_sub_question_count": 34,
+    "unanswerable_sub_question_count": 12,
+    "fact_count": 34,
+    "dossier_doc_count": 84,
+    "shape_counts": {
+     "full": 7,
+     "partial": 5,
+     "none": 2
+    },
+    "shape_tags": [
+     "multi_entity",
+     "no_metric",
+     "no_year",
+     "open_ended"
+    ],
+    "entity_count": 21,
+    "fact_answer_kind_counts": {
+     "ordinary": 24,
+     "present": 3,
+     "uncertain_existence": 4,
+     "absent": 3
+    }
+   }
+  },
+  "entities": {
+   "pass": true
+  },
+  "retrieval": {
+   "pass": true,
+   "positive": 34,
+   "negative": 12
+  },
+  "independent_review": {
+   "reviewer_model_self_report": "You are powered by the model named magpie/group/fastest-first.",
+   "reasoning_effort": "unknown",
+   "files_read": [
+    "E:\\GPT Researcher\\outputs\\wm_eval_split_v6\\spec\\exam_spec.md",
+    "E:\\GPT Researcher\\outputs\\wm_eval_split_v6\\spec\\schema.json",
+    "E:\\GPT Researcher\\outputs\\wm_eval_split_v6\\draft\\tasks.json"
+   ],
+   "pass": true,
+   "task_results": [
+    {
+     "task_id": "PG01",
+     "pass": true,
+     "problems": []
+    },
+    {
+     "task_id": "PG02",
+     "pass": true,
+     "problems": []
+    },
+    {
+     "task_id": "PG03",
+     "pass": true,
+     "problems": []
+    },
+    {
+     "task_id": "PG04",
+     "pass": true,
+     "problems": []
+    },
+    {
+     "task_id": "PG05",
+     "pass": true,
+     "problems": []
+    },
+    {
+     "task_id": "PG06",
+     "pass": true,
+     "problems": []
+    },
+    {
+     "task_id": "PG07",
+     "pass": true,
+     "problems": []
+    },
+    {
+     "task_id": "PG08",
+     "pass": true,
+     "problems": []
+    },
+    {
+     "task_id": "PG09",
+     "pass": true,
+     "problems": []
+    },
+    {
+     "task_id": "PG10",
+     "pass": true,
+     "problems": []
+    },
+    {
+     "task_id": "PG11",
+     "pass": true,
+     "problems": []
+    },
+    {
+     "task_id": "PG12",
+     "pass": true,
+     "problems": []
+    },
+    {
+     "task_id": "PG13",
+     "pass": true,
+     "problems": []
+    },
+    {
+     "task_id": "PG14",
+     "pass": true,
+     "problems": []
+    }
+   ],
+   "notes": "按 8 项检查，14 题都过。另有三点拿不准，记在这里：1）tasks.json 的 meta.model 写的是 GLM-5.3-Flash、reasoning_effort 写的是 unknown，和 exam_spec 第 1 节要求的 deepseek-v4.1-flash、low 不一致；这属于卷子的元数据，不在 8 项逐题检查里，没有据此判题不过。2）shape_tags 里的 no_metric，我是按“题面没有写出具体数字值”这个卷内一贯口径判的；如果把“多少名/多少人/多少只/客房数量/售价/用工规模”这类定量提问也算“数字指标”，那 PG01、PG04、PG06、PG07、PG10 的 no_metric 就会有争议。3）PG03、PG04 的具体事实小问（票价/时长、人数/建成年份）不是两条状态问法各自指向的具体信息，和 exam_spec 第 6 节的结构建议不完全一样；8 项检查没有把这一条列为判据，所以没有判不过。PG08-S3 问“两个对象里更推荐哪一个”，按定义也可以算比较；我按“综合推荐属于开放式”判为 open，存疑。PG13-F1 的 patterns 有 4 个，按 exam_spec 第 12 节的豁免算合规。"
+  }
+ }
+}

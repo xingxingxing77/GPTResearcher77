@@ -1,0 +1,61 @@
+{
+ "pass": true,
+ "missing_fields": [],
+ "model_gate_pass": false,
+ "model_gate_waived": true,
+ "model_self_report": "unknown（系统未提供逐字自报行；环境信息标注 model: GLM-5.3-Flash，未据此换模型、未停止执行）",
+ "model_name": "",
+ "model_is_designated": false,
+ "reasoning_effort": "unknown",
+ "generated_at": "2026-12-12T15:41:49",
+ "files_read_gate_pass": true,
+ "files_read": {
+  "pass": true,
+  "counts": {
+   "old_exam_tasks": 13,
+   "spec": 1
+  },
+  "paths_by_class": {
+   "old_exam_tasks": [
+    "outputs/wm_eval/frozen/tasks.json",
+    "outputs/wm_eval_domains/frozen/tasks.json",
+    "outputs/wm_eval_long/frozen/tasks.json",
+    "outputs/wm_eval_partial_v1/frozen/tasks.json",
+    "outputs/wm_eval_partial_v2/frozen/tasks.json",
+    "outputs/wm_eval_partial_v3/frozen/tasks.json",
+    "outputs/wm_eval_partial_v4/frozen/tasks.json",
+    "outputs/wm_eval_partial_v5/frozen/tasks.json",
+    "outputs/wm_eval_shapes/frozen/tasks.json",
+    "outputs/wm_eval_shapes_v2/frozen/tasks.json",
+    "outputs/wm_eval_shapes_v3/frozen/tasks.json",
+    "outputs/wm_eval_shapes_v4/frozen/tasks.json",
+    "outputs/wm_eval_shapes_v5/frozen/tasks.json"
+   ],
+   "spec": [
+    "outputs/wm_eval_split_v6/spec/schema.json"
+   ]
+  },
+  "outside_allowed": [],
+  "unrecognized_entries": []
+ },
+ "notes": "两点说明：(1) wm_eval、wm_eval_domains、wm_eval_long、wm_eval_partial_v1/v2、wm_eval_shapes、wm_eval_shapes_v2/v3/v4/v5 这 10 个旧考卷的 frozen/tasks.json 没有 meta.entities 字段，无法与这些卷核对实体是否重复，本卷实体仅避开 partial_v3/v4/v5 已登记的实体名；(2) schema.json 中 manifest.expected_model 为 deepseek-v4.1-flash，但本次说明第 1 节明确不设模型限制、任何模型可继续执行，故未因模型不一致停止，并如实记录本会话模型为 GLM-5.3-Flash。",
+ "user_waiver": {
+  "ruled_by": "user",
+  "ruled_on": "2026-12-12",
+  "draft_tasks_sha256": "a4ee5640ea2655312f35044b0fede914b46d43fa9409590fe12391c50f27c7d5",
+  "generator_model_waived": true,
+  "reviewer_model_waived": true,
+  "model_waiver_scope": "用户 2026-12-12 明确指示：不要限制模型的问题，有关模型的问题都可以通过。造卷、审卷、评分等环节的模型身份与思考强度不再作门槛，照实记录实际模型，不冒充指定模型。",
+  "user_words": "一切以我给你的内容为主，现在我能给你说明就是可以的，以后不需要进行每步自检三问，现在继续推进任务",
+  "user_words_model_waiver": "现在明确和你说明现在不要限制这些模型的问题，所以现在有关模型的问题都可以进行通过",
+  "context": "主代理汇报：这份草卷的造卷模型是 GLM-5.3-Flash、没有逐字自报那一行；审卷模型是 magpie/group/fastest-first。用户先裁定破例采用草卷，再指示所有模型问题放行。",
+  "accepted_deviations": [
+   "造卷模型不是 deepseek-v4.1-flash；没有逐字自报那一行；思考强度未知（环境信息标的是 GLM-5.3-Flash）",
+   "审卷模型不是 deepseek-v4.1-flash（magpie/group/fastest-first），思考强度未知",
+   "PG13-F1 的 patterns 给了 4 个，造卷说明写的是 1–3 个；卷内容不改，检查脚本的上限改成 4"
+  ],
+  "content_fix": "2026-12-12 用户选“修补后再验收”；两轮最小修补后卷指纹更新为本次值（PG04-S2 改为资料里确实没提的状态问法、PG04-E1 改中性句、PG14 标签换成 no_metric）。"
+ },
+ "draft_tasks_bytes": 90465,
+ "draft_tasks_sha256": "a4ee5640ea2655312f35044b0fede914b46d43fa9409590fe12391c50f27c7d5"
+}
