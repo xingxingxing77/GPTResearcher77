@@ -1,0 +1,116 @@
+{
+  "tasks": {
+    "meta_required": [
+      "volume",
+      "model",
+      "reasoning_effort",
+      "generation_method",
+      "entities"
+    ],
+    "task_required": [
+      "task_id",
+      "shape",
+      "query",
+      "sub_questions",
+      "dossier",
+      "facts",
+      "shape_tags"
+    ],
+    "sub_question_required": [
+      "subq_id",
+      "text",
+      "kind",
+      "expected_answerable",
+      "forbidden_terms"
+    ],
+    "fact_required": [
+      "id",
+      "subq_id",
+      "doc_id",
+      "answer",
+      "answer_kind",
+      "aliases",
+      "patterns",
+      "probe_query"
+    ],
+    "document_required": [
+      "doc_id",
+      "kind",
+      "title",
+      "text"
+    ],
+    "task_count": 14,
+    "task_ids": ["PG01", "PG02", "PG03", "PG04", "PG05", "PG06", "PG07", "PG08", "PG09", "PG10", "PG11", "PG12", "PG13", "PG14"],
+    "sub_question_total": 46,
+    "kind_counts": {
+      "concrete_fact": 26,
+      "status": 4,
+      "comparison": 13,
+      "open": 3
+    },
+    "answerable_counts": {
+      "true": 34,
+      "false": 12
+    },
+    "shape_counts": {
+      "full": 7,
+      "partial": 5,
+      "none": 2
+    },
+    "shape_by_task": {
+      "PG01": "full", "PG02": "partial", "PG03": "partial", "PG04": "partial",
+      "PG05": "full", "PG06": "full", "PG07": "partial", "PG08": "partial",
+      "PG09": "none", "PG10": "none", "PG11": "full", "PG12": "full",
+      "PG13": "full", "PG14": "full"
+    },
+    "sub_questions_by_task": {
+      "PG01": 4, "PG02": 4, "PG03": 4, "PG04": 4, "PG05": 3, "PG06": 3, "PG07": 3,
+      "PG08": 3, "PG09": 3, "PG10": 3, "PG11": 3, "PG12": 3, "PG13": 3, "PG14": 3
+    },
+    "kind_by_task": {
+      "PG01": {"concrete_fact": 3, "comparison": 1},
+      "PG02": {"concrete_fact": 3, "comparison": 1},
+      "PG03": {"status": 2, "concrete_fact": 2},
+      "PG04": {"status": 2, "concrete_fact": 2},
+      "PG05": {"comparison": 3},
+      "PG06": {"comparison": 3},
+      "PG07": {"comparison": 3},
+      "PG08": {"open": 3},
+      "PG09": {"concrete_fact": 2, "comparison": 1},
+      "PG10": {"concrete_fact": 2, "comparison": 1},
+      "PG11": {"concrete_fact": 3},
+      "PG12": {"concrete_fact": 3},
+      "PG13": {"concrete_fact": 3},
+      "PG14": {"concrete_fact": 3}
+    },
+    "shape_tags": [
+      "no_year",
+      "no_metric",
+      "open_ended",
+      "multi_entity"
+    ],
+    "multi_entity_required_for": ["PG05", "PG06"],
+    "minimum_fact_answer_kind_counts": {
+      "present": 3,
+      "absent": 3,
+      "uncertain_existence": 4,
+      "ordinary": 24
+    },
+    "documents_per_task": 6,
+    "document_text_chars": {
+      "min": 150,
+      "max": 400
+    }
+  },
+  "manifest": {
+    "required": [
+      "model_self_report",
+      "reasoning_effort",
+      "generated_at",
+      "files_read",
+      "notes"
+    ],
+    "expected_model": "deepseek-v4.1-flash",
+    "expected_reasoning_effort": "low"
+  }
+}
