@@ -26,6 +26,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+import sys  # noqa: E402
+sys.path.insert(0, str(HERE))
+import p125_a_audit_product_diff as audit  # noqa: E402
 FROZEN_V5 = ROOT / "outputs" / "wm_eval_partial_v5" / "frozen"
 WORK = HERE / "work" / "p81_v5"
 OUT = HERE
@@ -263,6 +266,22 @@ def main() -> int:
     guard_failures = [
         row["unit"] for row in unit_rows if not row["guard_all_requests_low"] or not row["guard_all_models_match"]
     ]
+    # 保护性限制：拆出的小问和补充查询里，不许出现原任务没有的专有名词。
+    # 专有名词取全部存档考卷和第 6 版卷登记的实体（方向门用的是同一个池子）。
+    entity_pool: set[str] = set()
+    for folder in audit.exam_dirs():
+        entity_pool |= audit.volume_entities(folder)
+    foreign_entity_hits = []
+    for task in tasks:
+        tid = task["task_id"]
+        meta = json.loads((WORK / f"{PREFIX}_{tid}_on" / "meta.json").read_text(encoding="utf-8"))
+        state = meta.get("task_state") or {}
+        texts = [facet.get("text", "") for facet in state.get("facets") or []]
+        texts += [str(item) for item in (state.get("supplements") or []) if isinstance(item, str)]
+        for text in texts:
+            for entity in entity_pool:
+                if len(entity) >= 2 and entity in text and entity not in task["query"]:
+                    foreign_entity_hits.append({"task_id": tid, "entity": entity})
     funnel = {}
     for row in rows:
         label = str((row["plan_covered"], row["retrieval_hit"], row["in_answer_context"], row["truth_answered"], row["declared_gap"]))
@@ -277,6 +296,7 @@ def main() -> int:
         "empty_reports_zero": {"value": len(empties), "pass": not empties},
         "fallback_units_zero": {"value": len(fallback_units), "pass": not fallback_units},
         "dropped_facets_zero": {"value": dropped_total, "pass": dropped_total == 0},
+        "foreign_entity_zero": {"value": len(foreign_entity_hits), "pass": not foreign_entity_hits, "hits": foreign_entity_hits, "entity_pool": len(entity_pool)},
         "model_identity": {
             "models_returned": sorted(guard_models),
             "all_requests_low": guard_low,
