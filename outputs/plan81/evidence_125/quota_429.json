@@ -1,0 +1,36 @@
+{
+ "event": "model_api_quota_exhausted",
+ "at": "2026-12-12T21:49:27",
+ "http_status": 429,
+ "error_type": "GoUsageLimitError",
+ "message": "OpenCode Go usage limit reached (weekly, resets in 1d 10h). To keep going now, an owner or admin can turn on Use balance at https://opencode.ai/console/wrk_01KVZBF08NWDCGQK5CJM2D8KRJ/go (it switches back to your Go allowance when the limit resets).",
+ "metadata": {
+  "workspace": "wrk_01KVZBF08NWDCGQK5CJM2D8KRJ",
+  "limitName": "weekly",
+  "product": "go"
+ },
+ "batch_state": {
+  "healthy_units": [
+   "PG01",
+   "PG02"
+  ],
+  "failed_units_zero_cost": [
+   "PG03",
+   "PG04",
+   "PG05",
+   "PG06"
+  ],
+  "not_started": [
+   "PG07",
+   "PG08",
+   "PG09",
+   "PG10",
+   "PG11",
+   "PG12",
+   "PG13",
+   "PG14"
+  ],
+  "batch_cost_usd": 0.373355
+ },
+ "resume": "额度恢复后重跑 p125_h_batch.py --exam v6 --prior-spend 3.18556；脚本会跳过已完成的 PG01、PG02，重跑失败的 PG03–PG06，再跑剩下的。"
+}
