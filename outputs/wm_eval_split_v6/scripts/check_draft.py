@@ -16,8 +16,12 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_manifest import load_waiver  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = ROOT / "outputs" / "wm_eval_split_v6"
@@ -75,6 +79,9 @@ KINDS = set(KIND_TOTAL)
 SHAPE_TAGS = {"no_year", "no_metric", "open_ended", "multi_entity"}
 MULTI_ENTITY_REQUIRED = {"PG05", "PG06"}
 DOC_TEXT_MIN, DOC_TEXT_MAX = 150, 400
+# 每条事实“认答案用的写法”的条数上限。造卷说明写的是 1–3；2026-12-12 用户裁定已交付的卷
+# 内容不改，上限按 4 验收（原因记在 draft/waiver.json 和计划 81 第 9 节）。
+PATTERNS_MAX = 4
 # 整题无答案的题里不许出现的“替用户作答”说法（造卷说明第 7 节列了这三个）。
 NONE_TASK_DISCLOSURE_PHRASES = ("未披露", "不适用", "无法确认")
 
@@ -121,7 +128,8 @@ def expected_answerable_by_kind(tid: str) -> dict:
     return ANSWERABLE_BY_TASK_KIND.get(tid, KIND_BY_TASK[tid])
 
 
-def check_tasks(payload: dict) -> tuple[list[str], list[str], dict]:
+def check_tasks(payload: dict, model_waived: bool = False) -> tuple[list[str], list[str], dict]:
+    """model_waived 为真时，卷头写的模型和思考强度不当作问题项（用户已破例），其余照查。"""
     issues: list[str] = []
     warnings: list[str] = []
     if not isinstance(payload, dict):
@@ -135,10 +143,11 @@ def check_tasks(payload: dict) -> tuple[list[str], list[str], dict]:
     check_fields(meta, META_FIELDS, "meta", issues, warnings)
     if meta.get("volume") != VOLUME:
         issues.append(f"meta.volume must be {VOLUME}")
-    if meta.get("model") != MODEL:
-        issues.append(f"meta.model must be {MODEL}")
-    if meta.get("reasoning_effort") != "low":
-        issues.append("meta.reasoning_effort must be low")
+    if not model_waived:
+        if meta.get("model") != MODEL:
+            issues.append(f"meta.model must be {MODEL}")
+        if meta.get("reasoning_effort") != "low":
+            issues.append("meta.reasoning_effort must be low")
 
     entities = meta.get("entities") or []
     if not isinstance(entities, list) or not entities:
@@ -336,10 +345,12 @@ def check_tasks(payload: dict) -> tuple[list[str], list[str], dict]:
                 issues.append(f"{tid}/{fid} invalid answer_kind")
             else:
                 answer_kinds[answer_kind] += 1
-            if not isinstance(patterns, list) or not 1 <= len(patterns) <= 3 or any(
-                not str(pattern).strip() for pattern in patterns
+            if (
+                not isinstance(patterns, list)
+                or not 1 <= len(patterns) <= PATTERNS_MAX
+                or any(not str(pattern).strip() for pattern in patterns)
             ):
-                issues.append(f"{tid}/{fid} patterns must be 1..3 non-empty strings")
+                issues.append(f"{tid}/{fid} patterns must be 1..{PATTERNS_MAX} non-empty strings")
             probe = str(fact.get("probe_query") or "").strip()
             if not probe:
                 issues.append(f"{tid}/{fid} has empty probe_query")
@@ -548,9 +559,15 @@ def read_draft(draft_dir: Path) -> dict:
         raise SystemExit(2)
 
 
-def run_checks(payload: dict) -> dict:
-    task_issues, warnings, task_summary = check_tasks(payload)
-    static = {"pass": not task_issues, "tasks": task_summary, "issues": task_issues, "warnings": warnings}
+def run_checks(payload: dict, model_waived: bool = False) -> dict:
+    task_issues, warnings, task_summary = check_tasks(payload, model_waived)
+    static = {
+        "pass": not task_issues,
+        "model_labels_waived": model_waived,
+        "tasks": task_summary,
+        "issues": task_issues,
+        "warnings": warnings,
+    }
     entities = check_entities(payload)
     probe = check_probe(payload)
     return {"static": static, "entities": entities, "probe": probe}
@@ -562,8 +579,9 @@ def main() -> None:
     args = parser.parse_args()
     draft_dir = Path(args.draft_dir)
     payload = read_draft(draft_dir)
-    result = run_checks(payload)
     digest = hashlib.sha256((draft_dir / "tasks.json").read_bytes()).hexdigest()
+    waiver = load_waiver(draft_dir, digest)
+    result = run_checks(payload, waiver.get("generator_model_waived") is True)
 
     for name, key in (("check_static.json", "static"), ("check_entities.json", "entities"), ("check_probe.json", "probe")):
         (draft_dir / name).write_text(
@@ -577,6 +595,7 @@ def main() -> None:
             {
                 "draft_tasks_sha256": digest,
                 "static_pass": static["pass"],
+                "model_labels_waived": static["model_labels_waived"],
                 "static_issue_count": len(static["issues"]),
                 "static_issues": static["issues"][:60],
                 "warning_count": len(static["warnings"]),

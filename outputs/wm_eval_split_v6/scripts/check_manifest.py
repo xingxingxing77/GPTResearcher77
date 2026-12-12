@@ -11,10 +11,16 @@
 schema.json 逐字节相同（比如把提示词另存了一份），按“造卷说明”对待并单独列出备查；
 其他不在许可范围的路径一律记为不通过。
 
+用户破例（2026-12-12 加）：draft/waiver.json 是用户裁定的破例记录。只有同时满足下面三条
+才认：记录里写明是用户裁定（ruled_by 为 user）；记着这份 tasks.json 的指纹，并且和现在的
+文件一致；对应的范围写的是 true。范围分两个，各管各的：generator_model_waived 管造卷者
+的模型和思考强度，reviewer_model_waived 管审卷者的。破例只放过模型这一项，“读过的文件”
+不在破例范围内。结果里 model_gate_pass 照样写真实情况，另加 model_gate_waived 标明是破例放行。
+
 用法：
     .venv/Scripts/python.exe check_manifest.py [--draft-dir 路径]
 结果文件：draft/check_manifest.json
-退出码：0 全过；2 模型门不过；3 读过的文件不在许可范围；4 清单缺失或不合法。
+退出码：0 全过（含按用户破例放行）；2 模型门不过且没有破例；3 读过的文件不在许可范围；4 清单缺失或不合法。
 脚本不读 tasks.json 的内容，只算它的指纹。
 """
 from __future__ import annotations
@@ -35,10 +41,12 @@ SPEC_NAMES = ("outputs/wm_eval_split_v6/spec/exam_spec.md", "outputs/wm_eval_spl
 OWN_DRAFT_PREFIX = "outputs/wm_eval_split_v6/draft/"
 EXAM_DRAFT_TASKS = "outputs/wm_eval_split_v6/draft/tasks.json"
 REVIEW_OUTPUT = "outputs/wm_eval_split_v6/draft/review_v6.json"
-# 造卷者可以读的类别；审卷者只准读造卷说明、schema、draft/tasks.json 和自己的产出。
+REVIEW_SPEC = "outputs/wm_eval_split_v6/spec/review_spec.md"
+WAIVER_NAME = "waiver.json"
+# 造卷者可以读的类别；审卷者只准读造卷说明、审卷说明、schema、draft/tasks.json 和自己的产出。
 GENERATOR_ALLOWED = {"spec", "same_content_as_spec", "old_exam_tasks", "own_draft"}
 REVIEWER_ALLOWED = {"spec", "same_content_as_spec", "exam_draft", "own_output"}
-REVIEWER_ALLOWED_PATHS = {EXAM_DRAFT_TASKS: "exam_draft", REVIEW_OUTPUT: "own_output"}
+REVIEWER_ALLOWED_PATHS = {EXAM_DRAFT_TASKS: "exam_draft", REVIEW_OUTPUT: "own_output", REVIEW_SPEC: "spec"}
 PATH_RE = re.compile(r"(?:[A-Za-z]:/|/|outputs/)[^\s\"'`<>|*?（）(),，;；]+")
 
 
@@ -135,7 +143,23 @@ def review_files_read(
     }
 
 
-def check_manifest(manifest: dict) -> dict:
+def load_waiver(draft_dir: Path, tasks_sha: str | None) -> dict:
+    """读用户的破例记录。缺文件、写坏了、不是用户裁定、指纹和现在的 tasks.json 对不上，都按没有破例处理。"""
+    path = draft_dir / WAIVER_NAME
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return {}
+    if not isinstance(data, dict) or data.get("ruled_by") != "user":
+        return {}
+    if not tasks_sha or data.get("draft_tasks_sha256") != tasks_sha:
+        return {}
+    return data
+
+
+def check_manifest(manifest: dict, waiver: dict | None = None) -> dict:
     missing = [name for name in REQUIRED if name not in manifest]
     model_line = str(manifest.get("model_self_report") or "")
     model_ok = model_is_designated(model_line)
@@ -143,10 +167,12 @@ def check_manifest(manifest: dict) -> dict:
     files = manifest.get("files_read")
     files_result = review_files_read(files if isinstance(files, list) else [], GENERATOR_ALLOWED)
     model_pass = model_ok and effort == "low"
+    generator_waived = bool(waiver) and waiver.get("generator_model_waived") is True
     return {
-        "pass": not missing and model_pass and files_result["pass"],
+        "pass": not missing and files_result["pass"] and (model_pass or generator_waived),
         "missing_fields": missing,
         "model_gate_pass": model_pass,
+        "model_gate_waived": generator_waived and not model_pass,
         "model_self_report": model_line,
         "model_name": model_name_from(model_line),
         "model_is_designated": model_ok,
@@ -155,6 +181,7 @@ def check_manifest(manifest: dict) -> dict:
         "files_read_gate_pass": files_result["pass"],
         "files_read": files_result,
         "notes": str(manifest.get("notes") or "")[:600],
+        "user_waiver": dict(waiver) if waiver else None,
     }
 
 
@@ -175,17 +202,24 @@ def main() -> None:
         print(json.dumps({"fatal": f"manifest.json is not valid JSON: {type(exc).__name__}"}, ensure_ascii=False))
         raise SystemExit(4)
 
-    result = check_manifest(manifest)
     tasks_path = draft_dir / "tasks.json"
+    tasks_sha = hashlib.sha256(tasks_path.read_bytes()).hexdigest() if tasks_path.is_file() else None
+    result = check_manifest(manifest, load_waiver(draft_dir, tasks_sha))
     result["draft_tasks_bytes"] = tasks_path.stat().st_size if tasks_path.is_file() else None
-    result["draft_tasks_sha256"] = (
-        hashlib.sha256(tasks_path.read_bytes()).hexdigest() if tasks_path.is_file() else None
-    )
+    result["draft_tasks_sha256"] = tasks_sha
     (draft_dir / "check_manifest.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8"
     )
-    print(json.dumps(result, ensure_ascii=False, indent=1))
-    if not result["model_gate_pass"]:
+    shown = dict(result)
+    if shown.get("user_waiver"):
+        shown["user_waiver"] = {
+            "ruled_by": shown["user_waiver"].get("ruled_by"),
+            "ruled_on": shown["user_waiver"].get("ruled_on"),
+            "generator_model_waived": shown["user_waiver"].get("generator_model_waived"),
+            "reviewer_model_waived": shown["user_waiver"].get("reviewer_model_waived"),
+        }
+    print(json.dumps(shown, ensure_ascii=False, indent=1))
+    if not result["model_gate_pass"] and not result["model_gate_waived"]:
         raise SystemExit(2)
     if not result["pass"]:
         raise SystemExit(3)

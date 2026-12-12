@@ -6,8 +6,12 @@
 - check_static.json / check_entities.json / check_probe.json：格式、实体反查、检索预检
   （check_draft.py 产出，里面记着当时 tasks.json 的指纹）
 - review_v6.json：独立审卷结果。审卷者要自报模型那一行（deepseek-v4.1-flash）、
-  思考强度 low，只读过造卷说明、schema.json、draft/tasks.json 和自己的产出文件；
+  思考强度 low，只读过造卷说明、审卷说明、schema.json、draft/tasks.json 和自己的产出文件；
   14 题逐题 pass=true。
+
+用户破例（2026-12-12）：draft/waiver.json 是用户裁定的破例记录（规则见 check_manifest.py）。
+generator_model_waived 为真时，造卷者模型没过也放行；reviewer_model_waived 为真时，审卷者
+模型没过也放行。放行不等于核实：存档清单的 model 一栏照实写“未核实”，破例记录原样存进 checks/。
 
 存档内容沿用第五版卷的做法：tasks.json（统一缩进）、dossier/<题号>/<资料编号>.md、
 checks/、spec/、model_identity.json、manifest.json（每个文件的字节数和指纹、全卷指纹）。
@@ -37,11 +41,13 @@ VOLUME = "plan_split_v6"
 TASK_IDS = [f"PG{i:02d}" for i in range(1, 15)]
 CHECK_NAMES = ("check_static.json", "check_entities.json", "check_probe.json")
 ALL_RESULT_NAMES = ("check_manifest.json", *CHECK_NAMES, "review_v6.json")
+WAIVER_NAME = "waiver.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_manifest import (  # noqa: E402
     REVIEWER_ALLOWED,
     REVIEWER_ALLOWED_PATHS,
+    load_waiver,
     model_is_designated,
     model_name_from,
     review_files_read,
@@ -65,14 +71,14 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 
-def validate_review(review: dict, task_ids: list[str]) -> dict:
+def validate_review(review: dict, task_ids: list[str], model_waived: bool = False) -> dict:
     if review.get("pass") is not True:
         fail("independent review did not pass")
     model_line = str(review.get("reviewer_model_self_report") or "")
-    if not model_is_designated(model_line):
-        fail("reviewer model is not the designated model")
-    if review.get("reasoning_effort") != "low":
-        fail("reviewer reasoning effort is not low")
+    model_ok = model_is_designated(model_line)
+    effort_ok = review.get("reasoning_effort") == "low"
+    if not (model_ok and effort_ok) and not model_waived:
+        fail("reviewer model or reasoning effort is not the designated one and there is no user waiver")
     files = review.get("files_read")
     files_result = review_files_read(
         files if isinstance(files, list) else [], REVIEWER_ALLOWED, REVIEWER_ALLOWED_PATHS
@@ -84,10 +90,14 @@ def validate_review(review: dict, task_ids: list[str]) -> dict:
     if ids != task_ids:
         fail("review task ids do not match the draft order")
     if not all(item.get("pass") is True for item in results):
+        failed = [str(item.get("task_id") or "?") for item in results if item.get("pass") is not True]
+        print(json.dumps({"review_failed_task_ids": failed}, ensure_ascii=False))
         fail("at least one task review failed")
     return {
         "model_self_report": model_line,
         "model_name": model_name_from(model_line),
+        "model_verified": model_ok and effort_ok,
+        "model_waived": not (model_ok and effort_ok),
         "files_read_counts": files_result["counts"],
     }
 
@@ -128,7 +138,14 @@ def main() -> None:
     if manifest_check.get("draft_tasks_sha256") != current_sha:
         fail("check_manifest.json was produced for a different tasks.json; rerun check_manifest.py")
 
-    reviewer = validate_review(review, task_ids)
+    # 破例记录只认和现在这份卷指纹一致的那份；而且必须和 check_manifest.json 当时用到的是同一份。
+    waiver = load_waiver(DRAFT, current_sha)
+    reviewer = validate_review(review, task_ids, waiver.get("reviewer_model_waived") is True)
+    generator_waived = manifest_check.get("model_gate_waived") is True
+    if generator_waived and not waiver:
+        fail("check_manifest.json recorded a waiver, but no valid waiver.json matches this tasks.json")
+    if generator_waived and waiver.get("generator_model_waived") is not True:
+        fail("check_manifest.json recorded a generator waiver, but waiver.json no longer grants it")
 
     if FROZEN.exists():
         fail(f"frozen directory already exists: {FROZEN}")
@@ -152,19 +169,24 @@ def main() -> None:
     checks_dir.mkdir()
     for name in ALL_RESULT_NAMES:
         shutil.copyfile(DRAFT / name, checks_dir / name)
+    if waiver:
+        shutil.copyfile(DRAFT / WAIVER_NAME, checks_dir / WAIVER_NAME)
 
     spec_dir = STAGING / "spec"
     spec_dir.mkdir()
-    for name in ("exam_spec.md", "schema.json"):
+    for name in ("exam_spec.md", "review_spec.md", "schema.json"):
         shutil.copyfile(SPEC / name, spec_dir / name)
 
     generator_manifest = load_json(DRAFT / "manifest.json")
     generator_line = str(generator_manifest.get("model_self_report") or "") if isinstance(generator_manifest, dict) else ""
+    generator_verified = manifest_check.get("model_gate_pass") is True
     model_identity = {
         "identity_source": "each session wrote its own system line into its own result file",
         "generator": {
             "model_self_report": generator_line,
             "model_name": model_name_from(generator_line),
+            "model_verified": generator_verified,
+            "model_waived": generator_waived,
             "reasoning_effort": generator_manifest.get("reasoning_effort") if isinstance(generator_manifest, dict) else None,
             "files_read_counts": (manifest_check.get("files_read") or {}).get("counts"),
         },
@@ -210,17 +232,28 @@ def main() -> None:
         "fingerprint_definition": (
             "SHA-256 over sorted '<relative path>:<file SHA-256>' lines for every frozen file except manifest.json"
         ),
-        "model": "deepseek-v4.1-flash",
-        "reasoning_effort": "low",
+        # 模型一栏照实写：核实过才写模型名；用户破例放行的写“未核实”，不冒充指定模型。
+        "model": "deepseek-v4.1-flash" if generator_verified else "not verified (accepted by user waiver)",
+        "reasoning_effort": "low" if generator_verified else "not verified (accepted by user waiver)",
+        "generator_model_verified": generator_verified,
+        "generator_model_waived": generator_waived,
+        "reviewer_model_verified": reviewer["model_verified"],
+        "user_waiver": waiver or None,
         "file_count": len(files) + 1,
         "files": files,
         "checks": {
             "manifest_gate": {
                 "pass": manifest_check.get("pass"),
+                "model_gate_pass": manifest_check.get("model_gate_pass"),
+                "model_gate_waived": manifest_check.get("model_gate_waived"),
                 "model_self_report": manifest_check.get("model_self_report"),
                 "files_read_counts": (manifest_check.get("files_read") or {}).get("counts"),
             },
-            "static": {"pass": checks["check_static.json"].get("pass"), "tasks": checks["check_static.json"].get("tasks")},
+            "static": {
+                "pass": checks["check_static.json"].get("pass"),
+                "model_labels_waived": checks["check_static.json"].get("model_labels_waived"),
+                "tasks": checks["check_static.json"].get("tasks"),
+            },
             "entities": {"pass": checks["check_entities.json"].get("pass")},
             "retrieval": {
                 "pass": checks["check_probe.json"].get("pass"),
@@ -241,6 +274,8 @@ def main() -> None:
                 "file_count": manifest["file_count"],
                 "model": manifest["model"],
                 "reasoning_effort": manifest["reasoning_effort"],
+                "generator_model_waived": generator_waived,
+                "reviewer_model_verified": reviewer["model_verified"],
             },
             ensure_ascii=False,
             indent=1,
