@@ -1,0 +1,34 @@
+导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+{"task": "PE01", "attempt": 1, "source": "llm", "seconds": 9.5, "facets": 3, "supplements": 0, "dropped": 0, "error": "", "cost_usd": 0.012945, "spend": 0.012945}
+{"task": "PE02", "attempt": 1, "source": "llm", "seconds": 8.3, "facets": 3, "supplements": 0, "dropped": 0, "error": "", "cost_usd": 0.013265, "spend": 0.02621}
+{"task": "PE03", "attempt": 1, "source": "llm", "seconds": 17.8, "facets": 5, "supplements": 2, "dropped": 0, "error": "", "cost_usd": 0.023075, "spend": 0.049285}
+{"task": "PE04", "attempt": 1, "source": "llm", "seconds": 11.7, "facets": 3, "supplements": 0, "dropped": 0, "error": "", "cost_usd": 0.017235, "spend": 0.06652}
+{"task": "PE05", "attempt": 1, "source": "llm", "seconds": 7.5, "facets": 4, "supplements": 0, "dropped": 0, "error": "", "cost_usd": 0.01467, "spend": 0.08119}
+{"task": "PE06", "attempt": 1, "source": "llm", "seconds": 11.4, "facets": 3, "supplements": 0, "dropped": 0, "error": "", "cost_usd": 0.0163, "spend": 0.09749}
+{"task": "PE07", "attempt": 1, "source": "llm", "seconds": 7.2, "facets": 3, "supplements": 0, "dropped": 0, "error": "", "cost_usd": 0.014365, "spend": 0.111855}
+{"task": "PE08", "attempt": 1, "source": "llm", "seconds": 15.4, "facets": 4, "supplements": 1, "dropped": 0, "error": "", "cost_usd": 0.02855, "spend": 0.140405}
+{"task": "PE09", "attempt": 1, "source": "llm", "seconds": 14.2, "facets": 3, "supplements": 0, "dropped": 0, "error": "", "cost_usd": 0.02025, "spend": 0.160655}
+{"task": "PE10", "attempt": 1, "source": "llm", "seconds": 27.3, "facets": 6, "supplements": 2, "dropped": 0, "error": "", "cost_usd": 0.04737, "spend": 0.208025}
+{"task": "PE11", "attempt": 1, "source": "llm", "seconds": 45.8, "facets": 7, "supplements": 1, "dropped": 0, "error": "", "cost_usd": 0.062345, "spend": 0.27037}
+{"task": "PE12", "attempt": 1, "source": "llm", "seconds": 23.5, "facets": 9, "supplements": 0, "dropped": 0, "error": "", "cost_usd": 0.03969, "spend": 0.31006}
+Traceback (most recent call last):
+  File "E:\GPT Researcher\outputs\plan81\evidence_125\p125_b_plan_only.py", line 237, in <module>
+    raise SystemExit(asyncio.run(main()))
+                     ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\outputs\plan81\evidence_125\p125_b_plan_only.py", line 200, in main
+    "units": {
+             ^
+  File "E:\GPT Researcher\outputs\plan81\evidence_125\p125_b_plan_only.py", line 202, in <dictcomp>
+    "attempts": 1 + len(results[task]["history"]) if task in results else 0,
+                        ~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'history'
+退出码=1

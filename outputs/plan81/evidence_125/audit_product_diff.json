@@ -1,0 +1,282 @@
+{
+ "range": "HEAD~1..HEAD",
+ "min_overlap": 4,
+ "volumes": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_partial_v1/frozen": 36,
+  "outputs/wm_eval_partial_v2/frozen": 0,
+  "outputs/wm_eval_partial_v3/frozen": 12,
+  "outputs/wm_eval_partial_v4/frozen": 12,
+  "outputs/wm_eval_partial_v5/frozen": 12,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_shapes_v3/frozen": 52,
+  "outputs/wm_eval_shapes_v4/frozen": 62,
+  "outputs/wm_eval_shapes_v5/frozen": 38,
+  "outputs/wm_eval_split_v6/draft": 21
+ },
+ "question_strings_compared": {
+  "outputs/wm_eval/frozen": 17,
+  "outputs/wm_eval_domains/frozen": 8,
+  "outputs/wm_eval_long/frozen": 2,
+  "outputs/wm_eval_long/frozen_holdout": 2,
+  "outputs/wm_eval_partial_v1/frozen": 48,
+  "outputs/wm_eval_partial_v2/frozen": 48,
+  "outputs/wm_eval_partial_v3/frozen": 48,
+  "outputs/wm_eval_partial_v4/frozen": 48,
+  "outputs/wm_eval_partial_v5/frozen": 48,
+  "outputs/wm_eval_shapes/frozen": 5,
+  "outputs/wm_eval_shapes_v2/frozen": 12,
+  "outputs/wm_eval_shapes_v3/frozen": 12,
+  "outputs/wm_eval_shapes_v4/frozen": 12,
+  "outputs/wm_eval_shapes_v5/frozen": 12,
+  "outputs/wm_eval_split_v6/draft": 60
+ },
+ "product": {
+  "added_lines": 5,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 120,
+    "literal": "1. 只把原始任务拆成最小必需方面，每个方面写成一句可回答的问题。方面只能来自原始任务的文字和它的直接展开；子查询只用于第 2 步的覆盖判断，不得作为方面内容的来源。方面里不得出现原始任务没有提到的具体事物（具体的项目、产品、业务、事件、地点、机构、数字或专有名称）。每个方面只问一件事；原始任务里有并列的多件事，就拆成多条方面。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 121,
+    "literal": "【规则 A，具体信息各自成条】原始任务里的每个具体信息需求（数量、时间、名称、来源、名单、条件）必须各自成为一条方面；原始任务同时要求比较、评估、建议或流程时，另加一条专门问这项比较或评估的方面，不得把具体信息合并进去或替换掉。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 122,
+    "literal": "【规则 B，问资料状态的问法要展开】原始任务问的是某项信息有没有被资料说清楚或公开（问的是资料的状态，不是事实本身）时，保留这条问法，另拆一条问它指向的具体信息是什么、有哪些；原始任务问的是某件事本身是否成立时，不额外拆。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 123,
+    "literal": "【规则 C，不新增具体事物；它高于规则 B】按规则 B 另拆的那条，只能沿用原始任务里已经出现的说法，不得引入新事物；原始任务已经直接写明某项具体信息时，不再为它另拆“具体是什么”。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 124,
+    "literal": "每个方面必须自包含：读者不看原任务也能知道在问谁/什么；不要强行套某类模板；",
+    "kind": "字符串正文"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "tests": {
+  "added_lines": 73,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 353,
+    "literal": "只有问资料状态的问法",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 353,
+    "literal": "这本书的后记有没有交代写作时间？",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 354,
+    "literal": "只有比较要求",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 354,
+    "literal": "两种通勤方式在花销和耗时上差多少？",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 355,
+    "literal": "问资料状态的问法加具体事实",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 355,
+    "literal": "招生简章说清了住宿安排没有？学费一年多少？",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 356,
+    "literal": "普通的是否问法",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 356,
+    "literal": "周末的市集照常开放吗？",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 361,
+    "literal": "\"原始任务里的每个具体信息需求（数量、时间、名称、来源、名单、条件）必须各自成为一条方面；\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 362,
+    "literal": "\"原始任务同时要求比较、评估、建议或流程时，另加一条专门问这项比较或评估的方面，\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 363,
+    "literal": "\"不得把具体信息合并进去或替换掉。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 366,
+    "literal": "\"原始任务问的是某项信息有没有被资料说清楚或公开（问的是资料的状态，不是事实本身）时，\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 367,
+    "literal": "\"保留这条问法，另拆一条问它指向的具体信息是什么、有哪些；\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 368,
+    "literal": "\"原始任务问的是某件事本身是否成立时，不额外拆。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 371,
+    "literal": "\"按规则 B 另拆的那条，只能沿用原始任务里已经出现的说法，不得引入新事物；\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 372,
+    "literal": "\"原始任务已经直接写明某项具体信息时，不再为它另拆“具体是什么”。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 412,
+    "literal": "它高于规则 B",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 413,
+    "literal": "示例",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 415,
+    "literal": "不举例",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 464,
+    "literal": "backfill_reasons",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 464,
+    "literal": "check_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 476,
+    "literal": "messages",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 476,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 477,
+    "literal": "原始任务：",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 480,
+    "literal": "{}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 484,
+    "literal": "wait_for",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 485,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 490,
+    "literal": "已有子查询",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 496,
+    "literal": ".join(line for line in prompt.split(",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_plan_coverage.py",
+    "line": 496,
+    "literal": ") if not line.startswith(",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "overlap_segments": {},
+ "unexplained_segments": []
+}

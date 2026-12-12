@@ -1,0 +1,29 @@
+{
+ "checked_at": "2026-12-12T17:00:32",
+ "product_commit": "f2b678110bad403991b0233f7a06f695633acd76",
+ "step_needs": "方向门只调用模型拆小问，不检索、不写报告；本地三个服务这一步用不到，整条流程开跑前要重新检查。",
+ "models": {
+  "fast": "openai:deepseek-v4.1-flash",
+  "smart": "openai:deepseek-v4.1-flash",
+  "strategic": "openai:deepseek-v4.1-flash",
+  "reasoning_effort": "low",
+  "llm_kwargs_keys": [
+   "default_headers",
+   "reasoning_effort",
+   "verbose"
+  ],
+  "token_limits": [
+   65536,
+   65536,
+   65536
+  ],
+  "openai_base_url": "https://opencode.ai/zen/go/v1"
+ },
+ "proxy_vars_left": [],
+ "no_proxy": "localhost,127.0.0.1,::1",
+ "services": {
+  "ollama_11434": "down (ConnectError)",
+  "dossier_server_8767": "down (ConnectError)",
+  "reranker_8081": "down (ConnectError)"
+ }
+}

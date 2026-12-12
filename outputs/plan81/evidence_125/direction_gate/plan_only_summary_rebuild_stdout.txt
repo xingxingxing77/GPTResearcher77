@@ -1,0 +1,35 @@
+{
+ "step": "plan81_direction_gate_plan_only",
+ "mode": "summary_only",
+ "product_commit": "f2b678110bad403991b0233f7a06f695633acd76",
+ "working_tree_dirty": true,
+ "model": "deepseek-v4.1-flash",
+ "reasoning_effort": "low",
+ "tasks": [
+  "PE01",
+  "PE02",
+  "PE03",
+  "PE04",
+  "PE05",
+  "PE06",
+  "PE07",
+  "PE08",
+  "PE09",
+  "PE10",
+  "PE11",
+  "PE12"
+ ],
+ "cap_usd": 0.8,
+ "spend_usd": 0.31006,
+ "wall_seconds": 0.0,
+ "totals": {
+  "facets": 53,
+  "dropped_facets": 0,
+  "fallback_after_retry": []
+ },
+ "guard": {
+  "provider_records": 12,
+  "all_requests_designated_model_and_low": true,
+  "all_models_match": true
+ }
+}

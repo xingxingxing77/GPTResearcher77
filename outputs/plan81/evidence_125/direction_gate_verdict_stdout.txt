@@ -1,0 +1,51 @@
+{
+ "step": "plan81_direction_gate",
+ "product_commit": "f2b678110bad403991b0233f7a06f695633acd76",
+ "lines": {
+  "six_sub_questions_mapped": {
+   "pass": true,
+   "expected": 6,
+   "mapped": 6,
+   "unmapped": [],
+   "without_verdict": []
+  },
+  "dropped_facets_zero": {
+   "pass": true,
+   "dropped": 0
+  },
+  "fallback_after_retry_zero": {
+   "pass": true,
+   "tasks": []
+  },
+  "no_foreign_entity_in_facets": {
+   "pass": true,
+   "hits": [],
+   "entity_pool": 383
+  }
+ },
+ "model_identity": {
+  "pass": true,
+  "plan_requests_ok": true,
+  "plan_models_returned_match": true,
+  "mapping_models_returned": [
+   "deepseek-v4.1-flash"
+  ]
+ },
+ "spend_usd": 0.33071,
+ "facet_counts": {
+  "PE01": 3,
+  "PE02": 3,
+  "PE03": 5,
+  "PE04": 3,
+  "PE05": 4,
+  "PE06": 3,
+  "PE07": 3,
+  "PE08": 4,
+  "PE09": 3,
+  "PE10": 6,
+  "PE11": 7,
+  "PE12": 9
+ },
+ "mapping_disagreements": 0,
+ "pass": true
+}
