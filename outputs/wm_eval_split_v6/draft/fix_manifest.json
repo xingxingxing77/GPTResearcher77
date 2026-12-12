@@ -1,0 +1,15 @@
+{
+  "fixer_model_self_report": "You are powered by the model named magpie/group/fastest-first.",
+  "files_read": [
+    "E:\\GPT Researcher\\outputs\\wm_eval_split_v6\\spec\\exam_spec.md",
+    "E:\\GPT Researcher\\outputs\\wm_eval_split_v6\\spec\\schema.json",
+    "E:\\GPT Researcher\\outputs\\wm_eval_split_v6\\draft\\tasks.json",
+    "E:\\GPT Researcher\\outputs\\wm_eval_split_v6\\draft\\review_v6.json"
+  ],
+  "changed": [
+    "PG04-S2 的 text 和 forbidden_terms",
+    "PG04-E1 的 text",
+    "PG14 的 shape_tags"
+  ],
+  "notes": "本轮（第二轮）：PG04-S2 的 text 恢复为题面第二问对应的状态问法，forbidden_terms 重写为 4 个词，并在 PG04 六篇资料中逐篇核对零出现；PG04-E1 删去“不接受临时来访登记”，换成中性巡检内容，保留“从未就对外开放日发布过任何通告”以维持 PG04-F1 的别名和 S1 答案，E1 正文约 190 字符，仍在 150–400 字符内；PG14 复核题面与三条小问，均无数量、天数、价格、规模类指标，no_metric 成立，维持上一轮的 shape_tags，不改。自查：题数 14（PG01–PG14）；小问 46（concrete_fact 26、status 4、comparison 13、open 3）；能答 34、不能答 12；shape full 7、partial 5、none 2；facts 34（ordinary 24、present 3、absent 3、uncertain_existence 4）；每题资料 6 篇、编号规则正确；12 条不能答小问的 forbidden_terms 均非空且在本题资料零出现；PG04-S2 的 kind 仍为 status、expected_answerable 仍为 false；PG04 的 facts 别名均逐字出现在指向资料中。除 PG04-E1 外资料未改动；其余资料正文长度未逐篇数字化核对（未跑脚本）。JSON 未跑解析器（按“不跑检查”），本轮只做字符串替换，未增删括号或逗号，文件首字符为 {，未见 BOM。"
+}

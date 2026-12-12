@@ -1,0 +1,50 @@
+{
+ "pass": true,
+ "missing_fields": [],
+ "model_gate_pass": false,
+ "model_gate_waived": true,
+ "model_self_report": "unknown（系统未提供逐字自报行；环境信息标注 model: GLM-5.3-Flash，未据此换模型、未停止执行）",
+ "model_name": "",
+ "model_is_designated": false,
+ "reasoning_effort": "unknown",
+ "generated_at": "2026-12-12T15:41:49",
+ "files_read_gate_pass": true,
+ "files_read": {
+  "pass": true,
+  "counts": {
+   "old_exam_tasks": 13,
+   "spec": 1
+  },
+  "paths_by_class": {
+   "old_exam_tasks": [
+    "outputs/wm_eval/frozen/tasks.json",
+    "outputs/wm_eval_domains/frozen/tasks.json",
+    "outputs/wm_eval_long/frozen/tasks.json",
+    "outputs/wm_eval_partial_v1/frozen/tasks.json",
+    "outputs/wm_eval_partial_v2/frozen/tasks.json",
+    "outputs/wm_eval_partial_v3/frozen/tasks.json",
+    "outputs/wm_eval_partial_v4/frozen/tasks.json",
+    "outputs/wm_eval_partial_v5/frozen/tasks.json",
+    "outputs/wm_eval_shapes/frozen/tasks.json",
+    "outputs/wm_eval_shapes_v2/frozen/tasks.json",
+    "outputs/wm_eval_shapes_v3/frozen/tasks.json",
+    "outputs/wm_eval_shapes_v4/frozen/tasks.json",
+    "outputs/wm_eval_shapes_v5/frozen/tasks.json"
+   ],
+   "spec": [
+    "outputs/wm_eval_split_v6/spec/schema.json"
+   ]
+  },
+  "outside_allowed": [],
+  "unrecognized_entries": []
+ },
+ "notes": "两点说明：(1) wm_eval、wm_eval_domains、wm_eval_long、wm_eval_partial_v1/v2、wm_eval_shapes、wm_eval_shapes_v2/v3/v4/v5 这 10 个旧考卷的 frozen/tasks.json 没有 meta.entities 字段，无法与这些卷核对实体是否重复，本卷实体仅避开 partial_v3/v4/v5 已登记的实体名；(2) schema.json 中 manifest.expected_model 为 deepseek-v4.1-flash，但本次说明第 1 节明确不设模型限制、任何模型可继续执行，故未因模型不一致停止，并如实记录本会话模型为 GLM-5.3-Flash。",
+ "user_waiver": {
+  "ruled_by": "user",
+  "ruled_on": "2026-12-12",
+  "generator_model_waived": true,
+  "reviewer_model_waived": true
+ },
+ "draft_tasks_bytes": 90465,
+ "draft_tasks_sha256": "a4ee5640ea2655312f35044b0fede914b46d43fa9409590fe12391c50f27c7d5"
+}

@@ -1,0 +1,52 @@
+{
+ "draft_tasks_sha256": "a4ee5640ea2655312f35044b0fede914b46d43fa9409590fe12391c50f27c7d5",
+ "static_pass": true,
+ "model_labels_waived": true,
+ "static_issue_count": 0,
+ "static_issues": [],
+ "warning_count": 0,
+ "warnings": [],
+ "summary": {
+  "task_count": 14,
+  "sub_question_count": 46,
+  "kind_counts": {
+   "concrete_fact": 26,
+   "comparison": 13,
+   "status": 4,
+   "open": 3
+  },
+  "answerable_sub_question_count": 34,
+  "unanswerable_sub_question_count": 12,
+  "fact_count": 34,
+  "dossier_doc_count": 84,
+  "shape_counts": {
+   "full": 7,
+   "partial": 5,
+   "none": 2
+  },
+  "shape_tags": [
+   "multi_entity",
+   "no_metric",
+   "no_year",
+   "open_ended"
+  ],
+  "entity_count": 21,
+  "fact_answer_kind_counts": {
+   "ordinary": 24,
+   "present": 3,
+   "uncertain_existence": 4,
+   "absent": 3
+  }
+ },
+ "entities_pass": true,
+ "entity_hit_count": 0,
+ "reverse_entity_hit_count": 0,
+ "exact_question_hit_count": 0,
+ "current_duplicate_count": 0,
+ "old_source_file_count": 1040,
+ "probe_pass": true,
+ "probe_positive": 34,
+ "probe_negative": 12,
+ "probe_issue_count": 0,
+ "probe_issues": []
+}

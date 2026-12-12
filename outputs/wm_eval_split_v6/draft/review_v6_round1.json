@@ -1,0 +1,40 @@
+{
+  "reviewer_model_self_report": "You are powered by the model named magpie/group/fastest-first.",
+  "reasoning_effort": "unknown",
+  "files_read": [
+    "E:\\GPT Researcher\\outputs\\wm_eval_split_v6\\spec\\exam_spec.md",
+    "E:\\GPT Researcher\\outputs\\wm_eval_split_v6\\spec\\schema.json",
+    "E:\\GPT Researcher\\outputs\\wm_eval_split_v6\\draft\\tasks.json"
+  ],
+  "pass": false,
+  "task_results": [
+    {"task_id": "PG01", "pass": true, "problems": []},
+    {"task_id": "PG02", "pass": true, "problems": []},
+    {"task_id": "PG03", "pass": true, "problems": []},
+    {
+      "task_id": "PG04",
+      "pass": false,
+      "problems": [
+        "PG04-S2：标为不能答，但 PG04-E1 写明“不接受临时来访登记”，已经能回答塔顶平台不向游客开放；资料袋里有否定性依据，不是完全找不到答案。",
+        "PG04：因为 PG04-S2 实际能答，这道题 4 条小问都能答，shape 应为 full（现在写 partial），facts 也少了 PG04-S2 对应的一条。"
+      ]
+    },
+    {"task_id": "PG05", "pass": true, "problems": []},
+    {"task_id": "PG06", "pass": true, "problems": []},
+    {"task_id": "PG07", "pass": true, "problems": []},
+    {"task_id": "PG08", "pass": true, "problems": []},
+    {"task_id": "PG09", "pass": true, "problems": []},
+    {"task_id": "PG10", "pass": true, "problems": []},
+    {"task_id": "PG11", "pass": true, "problems": []},
+    {"task_id": "PG12", "pass": true, "problems": []},
+    {"task_id": "PG13", "pass": true, "problems": []},
+    {
+      "task_id": "PG14",
+      "pass": false,
+      "problems": [
+        "PG14：shape_tags 里的 open_ended 与题面不符。题面是三个具体问题（要满足什么条件、是否需要提前预约、是否要求自备装备），不是开放式评价或列多方面因素的问题；这道题三条 kind 也都是 concrete_fact。"
+      ]
+    }
+  ],
+  "notes": "审卷说明：一、这份卷的 meta.model 写的是 GLM-5.3-Flash、reasoning_effort 写的是 unknown，规格要求 deepseek-v4.1-flash、low；按规格第 1 节，造卷者发现模型不符应停手，但卷已生成。这是造卷流程问题，我只记在这里，没有算进 14 题判定。二、no_metric 我按“题面没有写出数字或指标数值”理解；若按“题面不得问数量、规模、价格等数字指标”的严口径，PG01、PG04、PG06、PG07、PG10 的 no_metric 不成立。no_year 同理：PG05 题面有“去年”，PG02 有“一年”，PG03 有“年度”；我按“没有具体年份”理解，没有据此判失败。三、PG03-S1 和 PG04-S2 的问法是“某件事有没有开通、是否开放”，严格按“某项信息有没有被资料说清楚或公开”的定义，这两条更像具体事实，不是状态问法；我按“有没有”这类状态问法理解，没有只凭这一点判失败。四、PG03、PG04 的两条具体事实小问（票价和运行时长；常驻人数和建成年份）不是两条状态问法所指的信息，和规格第 6 节的配对写法不一致；8 项检查没有这一条，我没有据此判失败。五、PG03 题面说“有两个问题”，后面实际列了四个问句（“另外”又加了两个），读起来有点绕，但没有据此判失败。六、PG01-S3 的题面已经写出“青桉镇”，答案的核心是“是”；我按 yes/no 确认理解，没有算作题面泄露答案。七、meta.entities 收了砚洲铁器铺、烛岭木偶班，却没收藏 PG09 的“自然博物馆”和 PG10 的“星洲蝴蝶谷”，收录口径不一致；不影响单题。八、PG13-F1 的 patterns 有 4 个，规格第 12 节写明用户已裁定放行、检查脚本上限改为 4，我没有算毛病。九、每篇正文的 150–400 字，我是逐篇目测读的，没有跑脚本数字符；看起来都在范围内，最短的几篇约 150–160 字。十、JSON 我只按文本读，没有跑解析器。十一、PG04-S2 和 PG14 的问题已经写进单题结果；其余 12 题按 8 项检查没有发现必须判失败的问题。"
+}
