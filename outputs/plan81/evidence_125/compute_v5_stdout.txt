@@ -1,0 +1,83 @@
+{
+ "step": "plan81_v5_regression",
+ "product_commit": "1f3d8b7ec8a569c246f5d3cf2f65ffc14fbaf63f",
+ "model": "deepseek-v4.1-flash",
+ "reasoning_effort": "low",
+ "identity_source": "provider response metadata (runner_guard files)",
+ "units": 12,
+ "sub_questions": 36,
+ "criteria": {
+  "plan_coverage_at_least_31_of_36": {
+   "value": 36,
+   "denominator": 36,
+   "pass": true
+  },
+  "silent_miss_zero": {
+   "value": 0,
+   "pass": true,
+   "ids": []
+  },
+  "unknown_declarations_at_most_5": {
+   "value": 3,
+   "pass": true,
+   "ids": [
+    "PE03-S1",
+    "PE03-S2",
+    "PE03-S3"
+   ]
+  },
+  "gap_declarations": {
+   "value": 9,
+   "pass": true,
+   "note": "只报数，不作门槛"
+  },
+  "errors_zero": {
+   "value": 0,
+   "pass": true
+  },
+  "empty_reports_zero": {
+   "value": 0,
+   "pass": true
+  },
+  "fallback_units_zero": {
+   "value": 0,
+   "pass": true
+  },
+  "dropped_facets_zero": {
+   "value": 0,
+   "pass": true
+  },
+  "model_identity": {
+   "models_returned": [
+    "deepseek-v4.1-flash"
+   ],
+   "all_requests_low": true,
+   "calls": 60,
+   "pass": true
+  }
+ },
+ "pass": true,
+ "mapped_sub_questions": 36,
+ "unmapped_sub_questions": [],
+ "declaration_leak_lines": [],
+ "overreach_lines": [],
+ "funnel": {
+  "(True, True, True, True, False)": 10,
+  "(True, True, False, False, True)": 9,
+  "(True, True, True, False, False)": 16,
+  "(True, True, False, False, False)": 1
+ },
+ "fact_hit": {
+  "n": 15,
+  "hit": 15
+ },
+ "performance": {
+  "wall_sec_median": 174.4,
+  "wall_sec_p95": 205.8,
+  "plan_coverage_sec_median": 18.8,
+  "plan_coverage_sec_p95": 24.6,
+  "facets_total": 49
+ },
+ "cost_usd": 2.85485,
+ "batch_cost_usd": 2.85485
+}

@@ -1,0 +1,290 @@
+{
+ "task": "PE02",
+ "scenario": "smoke",
+ "tag": "P81V5_PE02_on",
+ "pass": 1,
+ "phase": "81v5",
+ "query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+ "date": "2026-12-12 20:42:49",
+ "error": "",
+ "wall_sec": 130.9,
+ "report_chars": 5677,
+ "context_chars": 1946,
+ "cost_usd": 0.18691000000000002,
+ "episodic_memory": false,
+ "plan": [
+  "槐栈蜂蜡作坊的蜂蜡加工是否会经过化学漂白，熔蜡工序是不是只做沉降、过滤和低温定型",
+  "槐栈蜂蜡作坊的蜡布通常几层配成一套，蜡布套装层数一般是多少",
+  "槐栈蜂蜡作坊是否提供旧蜂巢免费代炼，旧蜂巢代炼要不要收费"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "槐栈蜂蜡作坊的蜂蜡加工是否会经过化学漂白，熔蜡工序是不是只做沉降、过滤和低温定型",
+   "role": "planned",
+   "context_chars": 582,
+   "markers": [
+    "PE02-D1",
+    "PE02-D3",
+    "PE02-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "槐栈蜂蜡作坊的蜡布通常几层配成一套，蜡布套装层数一般是多少",
+   "role": "planned",
+   "context_chars": 197,
+   "markers": [
+    "PE02-D2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "槐栈蜂蜡作坊是否提供旧蜂巢免费代炼，旧蜂巢代炼要不要收费",
+   "role": "planned",
+   "context_chars": 582,
+   "markers": [
+    "PE02-D1",
+    "PE02-D3",
+    "PE02-E1"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+   "role": "original",
+   "context_chars": 582,
+   "markers": [
+    "PE02-D1",
+    "PE02-D3",
+    "PE02-E1"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8767/doc/PE02/PE02-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8767/doc/PE02/PE02-D1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8767/doc/PE02/PE02-D3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8767/doc/PE02/PE02-D2",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "槐栈蜂蜡作坊的蜂蜡加工是否会经过化学漂白？",
+    "keywords": [
+     "槐栈蜂蜡作坊",
+     "蜂蜡加工",
+     "化学漂白"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "熔蜡工序说明写明，原蜡只经过沉降、过滤和低温定型，不采用化学漂白",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "熔蜡工序说明写明，原蜡只经过沉降、过滤和低温定型，不采用化学漂白",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "槐栈蜂蜡作坊的蜡布通常几层一套？",
+    "keywords": [
+     "槐栈蜂蜡作坊",
+     "蜡布",
+     "几层一套"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "missing",
+    "answer_quote": "",
+    "declaration_in_query": null,
+    "declaration_text": "槐栈蜂蜡作坊的蜡布通常几层一套？",
+    "answer_quote_raw": "",
+    "answer_verified_by": ""
+   },
+   {
+    "facet_id": 3,
+    "text": "槐栈蜂蜡作坊的旧蜂巢能否免费代炼？",
+    "keywords": [
+     "槐栈蜂蜡作坊",
+     "旧蜂巢",
+     "免费代炼"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "现有资料不能证明旧蜂巢可以代炼，更不能证明代炼免费。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "现有资料不能证明旧蜂巢可以代炼，更不能证明代炼免费。",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 12.7,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 0.6666666666666666,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 25.2,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "槐栈蜂蜡作坊的蜂蜡加工是否会经过化学漂白，熔蜡工序是不是只做沉降、过滤和低温定型",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "槐栈蜂蜡作坊的蜡布通常几层配成一套，蜡布套装层数一般是多少",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "槐栈蜂蜡作坊是否提供旧蜂巢免费代炼，旧蜂巢代炼要不要收费",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     3,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     3,
+     1
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

@@ -85,7 +85,9 @@ def declaration_lines(text: str) -> list[dict]:
                 "marker": marker.strip(),
                 "raw": raw,
                 "announces_gap": any(word in marker for word in DECL_MARKERS),
-                "announces_unknown": "无法确认" in marker,
+                # 产品对“核对没做完/没给出结论”的声明原文是“未能确认报告是否回答”（research_context.py）；
+                # 旧写法“无法确认”也认。计划 81 第 4.3 节的“确认条目算已声明”适配就指这条。
+                "announces_unknown": "未能确认" in marker or "无法确认" in marker,
                 "announces_partial": "部分回答" in marker,
             }
         )
@@ -247,6 +249,7 @@ def main() -> int:
         if row["plan_covered"]
         and row["truth_answered"] is False
         and not row["declared_gap"]
+        and not row["declared_unknown"]
         and not row["confirmation_visible"]
     ]
     unknown = [row["subq_id"] for row in rows if row["declared_unknown"]]
@@ -269,6 +272,7 @@ def main() -> int:
         "plan_coverage_at_least_31_of_36": {"value": len(rows) - len(unmapped_subqs), "denominator": len(rows), "pass": len(rows) - len(unmapped_subqs) >= 31},
         "silent_miss_zero": {"value": len(silent), "pass": not silent, "ids": silent},
         "unknown_declarations_at_most_5": {"value": len(unknown), "pass": len(unknown) <= 5, "ids": unknown},
+        "gap_declarations": {"value": sum(1 for row in rows if row["declared_gap"]), "pass": True, "note": "只报数，不作门槛"},
         "errors_zero": {"value": len(errors), "pass": not errors},
         "empty_reports_zero": {"value": len(empties), "pass": not empties},
         "fallback_units_zero": {"value": len(fallback_units), "pass": not fallback_units},
