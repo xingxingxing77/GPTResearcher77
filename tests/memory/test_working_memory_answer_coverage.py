@@ -656,23 +656,6 @@ def _coverage_run(facet: str, body: str, slots: list[dict]):
     )
 
 
-def _coverage_run_sequence(facet: str, body: str, first: list[dict], retry_reply: str):
-    """第一次核对给 first，补齐请求给 retry_reply；返回 (statuses, meta, prompts)。"""
-    prompts: list[str] = []
-
-    async def llm_call(prompt: str) -> str:
-        prompts.append(prompt)
-        if prompt.startswith(writer_mod._ANSWER_SLOT_RETRY_PROMPT):
-            return retry_reply
-        assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
-        return _reply([_facet_slots(0, *first)])
-
-    statuses, meta = asyncio.run(
-        writer_mod.check_answer_coverage_llm("问题", [facet], body, llm_call)
-    )
-    return statuses, meta, prompts
-
-
 @pytest.mark.parametrize(
     ("states", "expected"),
     [
@@ -791,131 +774,14 @@ def test_illegal_confirmation_fields_make_whole_facet_unknown(
     assert meta["slot_errors"] == [error]
 
 
-def test_coverage_partial_with_met_slot_is_answered_with_uncovered_segments() -> None:
-    """plan/82：有 met 信息位、只是覆盖不全时，不再整条作废，记部分回答。"""
+def test_coverage_rejects_unexplained_information_segment() -> None:
     statuses, meta = _coverage_run(
         "原料来源以及质检流程是否完整",
         "已披露原料来源。",
         [_slot("原料来源", "met", "已披露原料来源。")],
-    )
-    assert statuses == ["answered"]
-    assert meta["slot_errors"] == [""]
-    assert meta["uncovered_segments"] == [["质检流程完整"]]
-    assert meta["retry"]["attempted"] is True
-
-
-def test_coverage_without_met_slot_stays_unknown_and_no_retry() -> None:
-    statuses, meta = _coverage_run(
-        "原料来源以及质检流程是否完整",
-        "报告正文没有相关内容。",
-        [_slot("原料来源", "unmet")],
     )
     assert statuses == ["unknown"]
     assert meta["slot_errors"] == ["coverage_incomplete"]
-    assert meta["retry"]["attempted"] is False
-
-
-def test_retry_fills_missing_segment_and_reaches_full_coverage() -> None:
-    statuses, meta, prompts = _coverage_run_sequence(
-        "原料来源以及质检流程是否完整",
-        "已披露原料来源。质检流程已经公开。",
-        [_slot("原料来源", "met", "已披露原料来源。")],
-        _reply([_facet_slots(0, _slot("质检流程", "met", "质检流程已经公开。"))]),
-    )
-    assert statuses == ["answered"]
-    assert meta["slot_errors"] == [""]
-    assert meta["uncovered_segments"] == [[]]
-    assert meta["retry"] == {
-        "attempted": True,
-        "facets": 1,
-        "seconds": meta["retry"]["seconds"],
-        "error": "",
-        "accepted": 1,
-    }
-    assert len(prompts) == 2
-    assert prompts[1].startswith(writer_mod._ANSWER_SLOT_RETRY_PROMPT)
-
-
-def test_retry_still_incomplete_keeps_partial_with_named_segment() -> None:
-    statuses, meta, _ = _coverage_run_sequence(
-        "原料来源以及质检流程是否完整",
-        "已披露原料来源。",
-        [_slot("原料来源", "met", "已披露原料来源。")],
-        _reply([_facet_slots(0)]),
-    )
-    assert statuses == ["answered"]
-    assert meta["uncovered_segments"] == [["质检流程完整"]]
-    assert meta["retry"]["attempted"] is True
-
-
-def test_retry_bad_item_is_dropped_without_discarding_the_facet() -> None:
-    statuses, meta, _ = _coverage_run_sequence(
-        "原料来源以及质检流程是否完整",
-        "已披露原料来源。",
-        [_slot("原料来源", "met", "已披露原料来源。")],
-        _reply([_facet_slots(0, _slot("不在方面原文里的片段", "met", "已披露原料来源。"))]),
-    )
-    assert statuses == ["answered"]
-    assert meta["uncovered_segments"] == [["质检流程完整"]]
-    assert meta["retry"]["accepted"] == 0
-
-
-def test_retry_timeout_keeps_partial_and_does_not_raise() -> None:
-    async def llm_call(prompt: str) -> str:
-        if prompt.startswith(writer_mod._ANSWER_SLOT_RETRY_PROMPT):
-            raise asyncio.TimeoutError()
-        return _reply([_facet_slots(0, _slot("原料来源", "met", "已披露原料来源。"))])
-
-    statuses, meta = asyncio.run(
-        writer_mod.check_answer_coverage_llm(
-            "问题", ["原料来源以及质检流程是否完整"], "已披露原料来源。", llm_call
-        )
-    )
-    assert statuses == ["answered"]
-    assert meta["uncovered_segments"] == [["质检流程完整"]]
-    assert meta["retry"]["attempted"] is True
-    assert meta["retry"]["error"] == "TimeoutError"
-
-
-def test_retry_merge_over_eight_slots_keeps_by_coverage_without_discarding_facet() -> None:
-    facet = "甲乙、丙丁、戊己、庚辛、壬癸、子丑、寅卯、辰巳、午未、申酉"
-    segments = [part for part in facet.split("、")]
-    first = [_slot(segments[i], "met", "报告原句。") if i == 0 else _slot(segments[i], "unmet") for i in range(8)]
-    retry = [_slot("午未", "unmet"), _slot("申酉", "unmet")]
-    statuses, meta, _ = _coverage_run_sequence(
-        facet,
-        "报告原句。",
-        first,
-        _reply([_facet_slots(0, *retry)]),
-    )
-    assert statuses == ["answered"]
-    assert len(meta["slots"][0]) == 8
-    assert meta["slot_errors"] == [""]
-    assert meta["uncovered_segments"] and meta["uncovered_segments"][0]
-
-
-def test_no_retry_when_coverage_is_complete() -> None:
-    statuses, meta = _coverage_run(
-        "原料来源",
-        "已披露原料来源。",
-        [_slot("原料来源", "met", "已披露原料来源。")],
-    )
-    assert statuses == ["answered"]
-    assert meta["retry"]["attempted"] is False
-
-
-def test_partial_marker_names_restored_uncovered_segment() -> None:
-    facet = FacetStatus(
-        facet_id=1,
-        text="原料来源以及质检流程是否完整",
-        answer_status="answered",
-        slots=[_slot("原料来源", "met", "已披露原料来源。")],
-        uncovered_segments=["质检流程"],
-    )
-    ctx = ResearchContext.__new__(ResearchContext)
-    marker = ctx._partial_answer_marker(facet)
-    assert marker.startswith("部分回答")
-    assert "质检流程" in marker
 
 
 def test_coverage_splits_connectors_and_strips_question_tokens() -> None:

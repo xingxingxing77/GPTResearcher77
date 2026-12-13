@@ -150,8 +150,6 @@ class FacetStatus:
     declaration_text: str = ""
     # plan/80：模型对方面原文拆出的信息位；空列表表示没有完成 slot 核对。
     slots: list[dict] = field(default_factory=list)
-    # plan/82：覆盖不全时记下的未覆盖片段（方面原文里的片段）；只有部分回答的方面才有。
-    uncovered_segments: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -188,12 +186,6 @@ class TaskState:
     answer_coverage_measured: bool = False
     answer_coverage_seconds: float = 0.0
     answer_coverage_error: str = ""
-    # plan/82：覆盖不全时的有界补齐记账（是否发起、耗时、错误名、方面数、并入条数）。
-    answer_coverage_retry_attempted: bool = False
-    answer_coverage_retry_seconds: float = 0.0
-    answer_coverage_retry_error: str = ""
-    answer_coverage_retry_facets: int = 0
-    answer_coverage_retry_accepted: int = 0
     # plan/70：声明门账本（四态：llm / fallback / skipped / off）
     declaration_gate_source: str = "off"
     declaration_gate_seconds: float = 0.0
