@@ -1,0 +1,33 @@
+{"task": "PE01", "stage": "first", "exit": 0, "error": "", "report_chars": 5622, "plan_source": "llm", "facets": 3, "dropped": 0, "cost_usd": 0.391515, "spend": 0.391515}
+{"task": "PE02", "stage": "first", "exit": 0, "error": "", "report_chars": 6723, "plan_source": "llm", "facets": 4, "dropped": 0, "cost_usd": 0.540315, "spend": 0.93183}
+{"task": "PE03", "stage": "first", "exit": 0, "error": "", "report_chars": 4987, "plan_source": "llm", "facets": 5, "dropped": 0, "cost_usd": 0.44425000000000003, "spend": 1.37608}
+{"task": "PE04", "stage": "first", "exit": 0, "error": "", "report_chars": 6239, "plan_source": "llm", "facets": 3, "dropped": 0, "cost_usd": 0.48031999999999997, "spend": 1.8564}
+{"task": "PE05", "stage": "first", "exit": 0, "error": "", "report_chars": 3383, "plan_source": "llm", "facets": 4, "dropped": 0, "cost_usd": 0.340455, "spend": 2.196855}
+{"task": "PE07", "stage": "first", "exit": 0, "error": "", "report_chars": 5221, "plan_source": "llm", "facets": 3, "dropped": 0, "cost_usd": 0.321255, "spend": 2.51811}
+{"task": "PE06", "stage": "first", "exit": 0, "error": "", "report_chars": 4916, "plan_source": "llm", "facets": 3, "dropped": 0, "cost_usd": 0.16276000000000002, "spend": 2.68087}
+{"task": "PE08", "stage": "first", "exit": 0, "error": "", "report_chars": 3666, "plan_source": "llm", "facets": 4, "dropped": 0, "cost_usd": 0.3986, "spend": 3.07947}
+{"task": "PE09", "stage": "first", "exit": 0, "error": "", "report_chars": 4237, "plan_source": "llm", "facets": 3, "dropped": 0, "cost_usd": 0.38920000000000005, "spend": 3.46867}
+{"task": "PE10", "stage": "first", "exit": 0, "error": "", "report_chars": 5590, "plan_source": "llm", "facets": 5, "dropped": 0, "cost_usd": 0.37953499999999996, "spend": 3.848205}
+{"task": "PE11", "stage": "first", "exit": 0, "error": "", "report_chars": 4291, "plan_source": "llm", "facets": 7, "dropped": 0, "cost_usd": 0.4977, "spend": 4.345905}
+{"task": "PE12", "stage": "first", "exit": 0, "error": "", "report_chars": 5490, "plan_source": "llm", "facets": 5, "dropped": 0, "cost_usd": 0.36091000000000006, "spend": 4.706815}
+{
+ "units": 12,
+ "rerun_tasks": [],
+ "faulty_after_rerun": [],
+ "guard_failures": [
+  "PE06",
+  "PE12"
+ ],
+ "cost_usd": 4.706815,
+ "cumulative_cost_usd": 4.706815
+}
+{"task": "PE12", "stage": "first", "exit": 0, "error": "", "report_chars": 4233, "plan_source": "llm", "facets": 4, "dropped": 0, "cost_usd": 0.29861000000000004, "spend": 0.29861}
+{"task": "PE06", "stage": "first", "exit": 0, "error": "", "report_chars": 5166, "plan_source": "llm", "facets": 3, "dropped": 0, "cost_usd": 0.35967499999999997, "spend": 0.658285}
+{
+ "units": 2,
+ "rerun_tasks": [],
+ "faulty_after_rerun": [],
+ "guard_failures": [],
+ "cost_usd": 0.658285,
+ "cumulative_cost_usd": 5.3651
+}

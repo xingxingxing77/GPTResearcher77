@@ -1,0 +1,24 @@
+{
+  "step": "plan83_mapping_calibration",
+  "date": "2026-12-13",
+  "prompt": "mapping/mapping_prompt.txt（含宽严标准）",
+  "criteria_written_before": "结论级一致（都判对上或都判没对上）逐条相同；分歧>2条停下改提示词",
+  "deepseek_materials": {
+    "source": "outputs/plan81/evidence_125/work/p81_v5/（12题49条产品小问题）",
+    "rater_a": {"result": "mapping/calib_a_deepseek.json", "model_self_report": "magpie/autoclaw-cn/zai_glm-5.3-flash", "mapped": 36},
+    "rater_b": {"result": "mapping/calib_b_deepseek.json", "model_self_report": "zai_glm-5.3-flash（AutoClaw/magpie，会话配置模型）", "mapped": 36},
+    "exact_agreement": "26/36",
+    "conclusion_agreement": "36/36",
+    "disputes": "10条全是乙多选比较类产品小问题（如PE10多选[3]比较条、PE12多选[6]对照条），对上/没对上的结论两人完全一致"
+  },
+  "glm_materials": {
+    "source": "outputs/plan82/evidence_126/work/p81_v5_plan82/（12题46条产品小问题）",
+    "rater_c": {"result": "mapping/calib_c_glm.json", "model_self_report": "glm-5.3-flash", "mapped": 36},
+    "rater_d": {"result": "mapping/calib_d_glm.json", "model_self_report": "zai_glm-5.3-flash", "mapped": 36},
+    "exact_agreement": "34/36",
+    "conclusion_agreement": "36/36",
+    "disputes": "2条（PE03-S1、PE03-S2）是丙多选了状态问法那条，结论一致"
+  },
+  "pass": true,
+  "note": "四位的结论级读数都是36/36。按结论级判据（草案期修订，见计划83第3.3节修订说明）校准通过，进入跑批。逐条选号差异不影响计划覆盖数字。"
+}

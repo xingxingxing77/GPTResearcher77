@@ -1,0 +1,299 @@
+{
+ "task": "PE01",
+ "scenario": "smoke",
+ "tag": "P81V5PLAN83GLM_PE01_on",
+ "pass": 1,
+ "phase": "81v5",
+ "query": "我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。",
+ "date": "2026-12-13 20:32:45",
+ "error": "",
+ "wall_sec": 201.3,
+ "report_chars": 5622,
+ "context_chars": 1818,
+ "cost_usd": 0.391515,
+ "episodic_memory": false,
+ "plan": [
+  "珉岫菌草培育社草菌包单次入棚最多可放多少筐",
+  "珉岫菌草培育社每月电费按什么标准计算",
+  "珉岫菌草培育社菌种是否只从野外采集"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "珉岫菌草培育社草菌包单次入棚最多可放多少筐",
+   "role": "planned",
+   "context_chars": 601,
+   "markers": [
+    "PE01-D1",
+    "PE01-E1",
+    "PE01-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "珉岫菌草培育社每月电费按什么标准计算",
+   "role": "planned",
+   "context_chars": 195,
+   "markers": [
+    "PE01-D3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "珉岫菌草培育社菌种是否只从野外采集",
+   "role": "planned",
+   "context_chars": 403,
+   "markers": [
+    "PE01-D2",
+    "PE01-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。",
+   "role": "original",
+   "context_chars": 616,
+   "markers": [
+    "PE01-D3",
+    "PE01-E1",
+    "PE01-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 0,
+ "server_status_counts": {},
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8767/doc/PE01/PE01-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8767/doc/PE01/PE01-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8767/doc/PE01/PE01-D1",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8767/doc/PE01/PE01-D3",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     4
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8767/doc/PE01/PE01-E3",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 6,
+    "url": "http://127.0.0.1:8767/doc/PE01/PE01-D2",
+    "first_query_id": 3,
+    "query_ids": [
+     3
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "珉岫菌草培育社的草菌包一次能入棚多少筐？",
+    "keywords": [
+     "珉岫菌草培育社",
+     "草菌包",
+     "入棚",
+     "多少筐"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "珉岫菌草培育社的草菌包入棚装架登记写明，单次装架作业最多可放入128筐，超过这一数量要拆成两批 ([1](http://127.0.0.1:8767/doc/PE01/PE01-E1))。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "珉岫菌草培育社的草菌包入棚装架登记写明，单次装架作业最多可放入128筐，超过这一数量要拆成两批 ([1](http://127.0.0.1:8767/doc/PE01/PE01-E1))。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "珉岫菌草培育社每月电费按什么标准计算？",
+    "keywords": [
+     "珉岫菌草培育社",
+     "每月电费",
+     "标准",
+     "计算"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "missing",
+    "answer_quote": "",
+    "declaration_in_query": null,
+    "declaration_text": "珉岫菌草培育社每月电费按什么标准计算？",
+    "answer_quote_raw": "",
+    "answer_verified_by": ""
+   },
+   {
+    "facet_id": 3,
+    "text": "珉岫菌草培育社的菌种是否只从野外采集？",
+    "keywords": [
+     "珉岫菌草培育社",
+     "菌种",
+     "野外采集"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     5,
+     6
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "菌种批次标签是唯一与菌种身份直接相关的台账，其保留字段为编号、接种日期、培养室位置和出库签名，且资料明确“只服务于批次追踪，没有写明采集方式，也没有说明菌种是否来自野外” ([5](http://127.0.0.1:8767/doc/PE01/PE01-E3))。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "菌种批次标签是唯一与菌种身份直接相关的台账，其保留字段为编号、接种日期、培养室位置和出库签名，且资料明确“只服务于批次追踪，没有写明采集方式，也没有说明菌种是否来自野外” ([5](http://127.0.0.1:8767/doc/PE01/PE01-E3))。",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 6.2,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 0.6666666666666666,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 63.2,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "珉岫菌草培育社草菌包单次入棚最多可放多少筐",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "珉岫菌草培育社每月电费按什么标准计算",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "珉岫菌草培育社菌种是否只从野外采集",
+    "status": "done",
+    "evidence_refs": [
+     5,
+     6
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     5,
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

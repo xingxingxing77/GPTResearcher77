@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "E:\GPT Researcher\outputs\plan83\evidence_127\p125_g_runner.py", line 142, in <module>
+    main()
+  File "E:\GPT Researcher\outputs\plan83\evidence_127\p125_g_runner.py", line 122, in main
+    module.main()
+  File "E:\GPT Researcher\outputs\memory_eval_v4\scripts\p130_c_wm_runner.py", line 535, in main
+    load_env(
+  File "E:\GPT Researcher\outputs\memory_eval_v4\scripts\p130_c_wm_runner.py", line 87, in load_env
+    os.environ.update(_llm_env_overrides(task_id))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\outputs\plan83\evidence_127\p125_g_runner.py", line 91, in backend_overrides
+    raise RuntimeError("PLAN81_MODEL is set but PLAN81_LLM_BASE_URL/PLAN81_LLM_API_KEY are missing")
+RuntimeError: PLAN81_MODEL is set but PLAN81_LLM_BASE_URL/PLAN81_LLM_API_KEY are missing
