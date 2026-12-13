@@ -444,6 +444,7 @@ def _task_state_dict(researcher) -> dict | None:
             "declaration_text": getattr(facet, "declaration_text", None),
             "answer_quote_raw": getattr(facet, "answer_quote_raw", ""),
             "answer_verified_by": getattr(facet, "answer_verified_by", ""),
+            "uncovered_segments": list(getattr(facet, "uncovered_segments", []) or []),
         }
         for facet in getattr(state, "facets", [])
     ]
@@ -480,6 +481,11 @@ def _task_state_dict(researcher) -> dict | None:
         "answer_coverage_measured": getattr(state, "answer_coverage_measured", False),
         "answer_coverage_seconds": getattr(state, "answer_coverage_seconds", 0.0),
         "answer_coverage_error": getattr(state, "answer_coverage_error", ""),
+        "answer_coverage_retry_attempted": getattr(state, "answer_coverage_retry_attempted", False),
+        "answer_coverage_retry_seconds": getattr(state, "answer_coverage_retry_seconds", 0.0),
+        "answer_coverage_retry_error": getattr(state, "answer_coverage_retry_error", ""),
+        "answer_coverage_retry_facets": getattr(state, "answer_coverage_retry_facets", 0),
+        "answer_coverage_retry_accepted": getattr(state, "answer_coverage_retry_accepted", 0),
         # plan/70：声明门与二次核对账（旧产品没有这些字段时记 None/空表）
         "declaration_gate_source": getattr(state, "declaration_gate_source", None),
         "declaration_gate_seconds": getattr(state, "declaration_gate_seconds", None),
