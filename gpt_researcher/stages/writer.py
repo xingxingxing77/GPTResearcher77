@@ -72,6 +72,20 @@ facet_index 从 0 开始，与方面清单顺序一致；条数必须等于方�
 # 超时只让这次核对记 fallback，不拒绝交付报告。回滚：调小本常量。
 _ANSWER_COVERAGE_TIMEOUT_S = 180
 
+# plan/82：覆盖不全时的有界补齐提示词。输入只有方面原文、未覆盖片段和报告正文；
+# 不写示例、不出现任何考卷题面词。
+_ANSWER_SLOT_RETRY_PROMPT = """你是研究报告的信息位补齐员。下面每条方面列出了原文里还没被覆盖的片段，报告正文和方面原文也给你。
+请只给这些未覆盖片段各补一个信息位：
+1. 信息位（slot）必须是方面原文里的连续片段，去首尾空白后至少 2 个字；
+2. 报告正文具体回答了该片段时，state=met，并从报告正文逐字摘录一句能回答它的话，不得改写、删减、合并或调整语序；
+3. 报告明确说没有该信息时，state=unmet，quote 为空；
+4. 判断不了时 state=unknown，quote 可以为空；
+5. 每个未覆盖片段至少给一个信息位，不要漏；不要输出补充清单以外的方面。
+只输出 JSON，不要解释：
+{"answers":[{"facet_index":0,"slots":[{"slot":"方面原文连续片段","state":"met","quote":"报告原句","kind":"direct","confirmation_required":false,"confirmation_quote":""}]}]}
+facet_index 是补充清单里的编号，从 0 开始；条数必须等于补充清单的方面数。"""
+
+
 # plan/70 v6/v7：答案核对与声明门两处调用的输出上限。思考型模型把"思考＋正文"
 # 算在同一份额度里；8192 会被思考吃满、正文为空（A1 实测 24 次里 2 次）。
 # 65536 是"思考＋JSON 正文"够用的天花板（端点实测接受 16384/32768/65536），
@@ -255,85 +269,144 @@ def _coverage_residual_segments(facet_text: str, slots: list[dict]) -> list[str]
     ]
 
 
+def _validate_single_slot(
+    facet_text: str, report_body: str, raw
+) -> tuple[dict | None, str]:
+    """校验单个信息位（不含重复和覆盖检查）；返回 (规范化的 slot, 错误名)。"""
+    if not isinstance(raw, dict):
+        return None, "slot_not_object"
+    for required in ("slot", "state", "quote", "kind"):
+        if required not in raw or not isinstance(raw[required], str):
+            return None, "slot_field_invalid"
+
+    slot_text = raw["slot"].strip()
+    normalized_slot = _normalize_quote_text(slot_text)
+    if len(slot_text) < 2 or len(normalized_slot) < 2:
+        return None, "slot_too_short"
+    if normalized_slot not in _normalize_quote_text(facet_text):
+        return None, "slot_not_in_facet"
+
+    state = raw["state"]
+    kind = raw["kind"]
+    quote = raw["quote"]
+    if state not in _SLOT_STATES:
+        return None, "state_invalid"
+    if kind not in _SLOT_KINDS:
+        return None, "kind_invalid"
+    if state == "met" and not _quote_in_report(quote, report_body):
+        return None, "met_quote_invalid"
+    if state == "unmet" and quote:
+        return None, "unmet_quote_not_empty"
+    if state == "unknown" and quote and not _quote_in_report(quote, report_body):
+        return None, "unknown_quote_invalid"
+
+    confirmation_required = raw.get("confirmation_required", False)
+    confirmation_quote = raw.get("confirmation_quote", "")
+    if type(confirmation_required) is not bool:
+        return None, "confirmation_required_invalid"
+    if not isinstance(confirmation_quote, str):
+        return None, "confirmation_quote_invalid"
+    if confirmation_required:
+        if state != "met" or kind != "existence":
+            return None, "confirmation_state_invalid"
+        if (
+            not confirmation_quote
+            or not _quote_in_report(confirmation_quote, report_body)
+            or _normalize_quote_text(confirmation_quote)
+            != _normalize_quote_text(quote)
+        ):
+            return None, "confirmation_quote_invalid"
+    elif confirmation_quote:
+        return None, "unexpected_confirmation_quote"
+
+    return {
+        "slot": slot_text,
+        "state": state,
+        "quote": quote,
+        "kind": kind,
+        "confirmation_required": confirmation_required,
+        "confirmation_quote": confirmation_quote,
+    }, ""
+
+
 def _validate_answer_slots(
     facet_text: str, report_body: str, raw_slots
-) -> tuple[list[dict], str]:
-    """校验一个方面的 slot 契约；任一字段非法就把整个方面标为 unknown。"""
+) -> tuple[list[dict], str, list[str]]:
+    """校验一个方面的 slot 契约。
+
+    返回 (slot 列表, 错误名, 未覆盖片段)。
+    - 其他字段/摘句/上限错误：返回未校验快照和错误名，方面落 unknown（与现状一致）。
+    - 只有覆盖不全（coverage_incomplete）分两种情况：
+      * 至少一个合法信息位是 met：返回已校验的 slot 和未覆盖片段，交给上层记“部分回答”；
+      * 一个 met 都没有：返回未校验快照、错误名和未覆盖片段，方面维持 unknown。
+    """
     snapshot = _stored_slots(raw_slots)
     if not isinstance(raw_slots, list):
-        return snapshot, "slots_not_list"
+        return snapshot, "slots_not_list", []
     if not raw_slots:
-        return snapshot, "empty_slots"
+        return snapshot, "empty_slots", []
     if len(raw_slots) > 8:
-        return snapshot, "slots_over_limit"
+        return snapshot, "slots_over_limit", []
 
-    normalized_facet = _normalize_quote_text(facet_text)
     seen: set[str] = set()
     valid: list[dict] = []
     for raw in raw_slots:
-        if not isinstance(raw, dict):
-            return snapshot, "slot_not_object"
-        for required in ("slot", "state", "quote", "kind"):
-            if required not in raw or not isinstance(raw[required], str):
-                return snapshot, "slot_field_invalid"
-
-        slot_text = raw["slot"].strip()
-        normalized_slot = _normalize_quote_text(slot_text)
-        if len(slot_text) < 2 or len(normalized_slot) < 2:
-            return snapshot, "slot_too_short"
-        if normalized_slot not in normalized_facet:
-            return snapshot, "slot_not_in_facet"
+        slot, error = _validate_single_slot(facet_text, report_body, raw)
+        if error:
+            return snapshot, error, []
+        normalized_slot = _normalize_quote_text(str(slot.get("slot") or ""))
         if normalized_slot in seen:
-            return snapshot, "duplicate_slot"
+            return snapshot, "duplicate_slot", []
         seen.add(normalized_slot)
+        valid.append(slot)
 
-        state = raw["state"]
-        kind = raw["kind"]
-        quote = raw["quote"]
-        if state not in _SLOT_STATES:
-            return snapshot, "state_invalid"
-        if kind not in _SLOT_KINDS:
-            return snapshot, "kind_invalid"
-        if state == "met" and not _quote_in_report(quote, report_body):
-            return snapshot, "met_quote_invalid"
-        if state == "unmet" and quote:
-            return snapshot, "unmet_quote_not_empty"
-        if state == "unknown" and quote and not _quote_in_report(quote, report_body):
-            return snapshot, "unknown_quote_invalid"
+    residual = _coverage_residual_segments(facet_text, valid)
+    if residual:
+        if any(slot.get("state") == "met" for slot in valid):
+            return valid, "", residual
+        return snapshot, "coverage_incomplete", residual
+    return valid, "", []
 
-        confirmation_required = raw.get("confirmation_required", False)
-        confirmation_quote = raw.get("confirmation_quote", "")
-        if type(confirmation_required) is not bool:
-            return snapshot, "confirmation_required_invalid"
-        if not isinstance(confirmation_quote, str):
-            return snapshot, "confirmation_quote_invalid"
-        if confirmation_required:
-            if state != "met" or kind != "existence":
-                return snapshot, "confirmation_state_invalid"
-            if (
-                not confirmation_quote
-                or not _quote_in_report(confirmation_quote, report_body)
-                or _normalize_quote_text(confirmation_quote)
-                != _normalize_quote_text(quote)
-            ):
-                return snapshot, "confirmation_quote_invalid"
-        elif confirmation_quote:
-            return snapshot, "unexpected_confirmation_quote"
 
-        valid.append(
-            {
-                "slot": slot_text,
-                "state": state,
-                "quote": quote,
-                "kind": kind,
-                "confirmation_required": confirmation_required,
-                "confirmation_quote": confirmation_quote,
-            }
-        )
+def _slot_touches_segment(slot_text: str, segment: str) -> bool:
+    """补齐项是否触及某个未覆盖片段（沿用双向包含语义）。"""
+    slot = _COVERAGE_DECORATIVE_PUNCT_RE.sub("", _normalize_quote_text(slot_text))
+    part = _COVERAGE_DECORATIVE_PUNCT_RE.sub("", _normalize_quote_text(segment))
+    return bool(slot and part and (slot in part or part in slot))
 
-    if _coverage_residual_segments(facet_text, valid):
-        return snapshot, "coverage_incomplete"
-    return valid, ""
+
+def _merge_retry_slots(
+    existing: list[dict], accepted: list[dict], residual: list[str]
+) -> list[dict]:
+    """把补齐项并入原有信息位：去重、按触及未覆盖片段数从多到少、合并后不超过 8 条。"""
+    merged = list(existing)
+    seen = {_normalize_quote_text(str(slot.get("slot") or "")) for slot in merged}
+    ranked = sorted(
+        accepted,
+        key=lambda slot: sum(
+            1 for segment in residual if _slot_touches_segment(str(slot.get("slot") or ""), segment)
+        ),
+        reverse=True,
+    )
+    for slot in ranked:
+        normalized = _normalize_quote_text(str(slot.get("slot") or ""))
+        if normalized in seen:
+            continue
+        if len(merged) >= 8:
+            break
+        merged.append(slot)
+        seen.add(normalized)
+    return merged
+
+
+def _build_answer_slot_retry_prompt(items: list[tuple[str, list[str]]], report_body: str) -> str:
+    lines = ["补充清单（编号从 0 开始）："]
+    for index, (facet_text, residual) in enumerate(items):
+        lines.append(f"{index}. 方面原文：{facet_text}")
+        lines.append("   未覆盖片段：" + "、".join(residual))
+    lines.append("报告正文：")
+    lines.append(report_body)
+    return _ANSWER_SLOT_RETRY_PROMPT + "\n\n" + "\n".join(lines)
 
 
 def _aggregate_answer_slots(slots: list[dict]) -> str:
@@ -349,12 +422,10 @@ def _aggregate_answer_slots(slots: list[dict]) -> str:
 async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_body: str, llm_call) -> tuple[list[str] | None, dict]:
     """调模型核对每个方面的信息位，并把 slot 聚合为方面状态。
 
-    模块级函数：产品写报告流程与重放脚本都调它，保证是同一份逻辑。
-    llm_call 是 async (prompt: str) -> str。等待上限 _ANSWER_COVERAGE_TIMEOUT_S；
-    超时、出错、空文本、解析失败、条数或编号对不上 → 返回 (None, meta) 整次作废。
-    单个方面的 slot 非空、连续片段、去重、上限、原句、确认字段或覆盖度校验失败时，
-    只把该方面落 unknown，并在 meta.slot_errors 留下原因。
-    返回 meta 里的 slots 与方面顺序对齐，保留非法输入的完整快照（超过 8 条也不截断）。
+    plan/82：覆盖不全且有 met 信息位时，先做一次有界补齐（只补未覆盖片段）；
+    补不齐不再整条作废，返回未覆盖片段供上层记“部分回答”。其他校验失败仍整条 unknown。
+
+    返回 statuses、meta。超时、出错、空文本、解析失败、条数或编号对不上仍整次作废。
     """
     facets = [str(text or "") for text in (facet_texts or [])]
     prompt = _build_answer_coverage_prompt(query, facets, report_body)
@@ -377,34 +448,96 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
     if rows is None:
         return None, {"source": "fallback", "seconds": elapsed, "error": reason,
                       "quotes": [], "bases": []}
+
+    all_slots: list[list[dict]] = []
+    slot_errors: list[str] = []
+    residuals: list[list[str]] = []
+    for facet, row in zip(facets, rows):
+        slots, error, residual = _validate_answer_slots(facet, report_body, row.get("slots"))
+        all_slots.append(slots)
+        slot_errors.append(error)
+        residuals.append(residual)
+
+    retry_info = {"attempted": False, "facets": 0, "seconds": 0.0, "error": "", "accepted": 0}
+    retry_indexes = [
+        index for index, error in enumerate(slot_errors)
+        if not error and residuals[index] and any(slot.get("state") == "met" for slot in all_slots[index])
+    ]
+    if retry_indexes:
+        retry_info["attempted"] = True
+        retry_info["facets"] = len(retry_indexes)
+        retry_started = time.monotonic()
+        retry_prompt = _build_answer_slot_retry_prompt(
+            [(facets[index], residuals[index]) for index in retry_indexes], report_body
+        )
+        try:
+            retry_raw = await asyncio.wait_for(llm_call(retry_prompt), timeout=_ANSWER_COVERAGE_TIMEOUT_S)
+            retry_rows, retry_reason = _parse_answer_coverage(retry_raw, len(retry_indexes))
+            if retry_rows is None:
+                retry_info["error"] = retry_reason
+            else:
+                for index, row in zip(retry_indexes, retry_rows):
+                    facet = facets[index]
+                    existing = all_slots[index]
+                    existing_seen = {_normalize_quote_text(str(slot.get("slot") or "")) for slot in existing}
+                    accepted: list[dict] = []
+                    for raw_slot in row.get("slots") or []:
+                        slot, error = _validate_single_slot(facet, report_body, raw_slot)
+                        if error:
+                            continue
+                        normalized = _normalize_quote_text(str(slot.get("slot") or ""))
+                        if normalized in existing_seen:
+                            continue
+                        if not any(_slot_touches_segment(str(slot.get("slot") or ""), segment) for segment in residuals[index]):
+                            continue
+                        accepted.append(slot)
+                    merged = _merge_retry_slots(existing, accepted, residuals[index])
+                    retry_info["accepted"] += len(merged) - len(existing)
+                    all_slots[index] = merged
+                    residuals[index] = _coverage_residual_segments(facet, merged)
+        except Exception as exc:  # noqa: BLE001 —— 补齐失败只记账，不改本来的校验结论
+            retry_info["error"] = type(exc).__name__
+        retry_info["seconds"] = round(time.monotonic() - retry_started, 1)
+
     statuses: list[str] = []
     quotes: list[str] = []
     bases: list[str] = []
-    all_slots: list[list[dict]] = []
-    slot_errors: list[str] = []
-    for facet, row in zip(facets, rows):
-        raw_slots = row.get("slots")
-        slots, error = _validate_answer_slots(facet, report_body, raw_slots)
-        all_slots.append(slots)
-        slot_errors.append(error)
+    uncovered_segments: list[list[str]] = []
+    final_slots: list[list[dict]] = []
+    for index, facet in enumerate(facets):
+        error = slot_errors[index]
+        slots = all_slots[index]
+        residual = residuals[index]
         if error:
-            statuses.append("unknown")
+            status = "unknown"
+            uncovered_segments.append([])
         else:
-            statuses.append(_aggregate_answer_slots(slots))
-
+            status = _aggregate_answer_slots(slots)
+            if status == "answered" and residual:
+                uncovered_segments.append(residual)
+            else:
+                uncovered_segments.append([])
+        final_slots.append(slots)
         met_quote = next(
             (str(slot.get("quote") or "") for slot in slots if slot.get("state") == "met"),
             "",
         )
-        any_quote = next(
-            (str(slot.get("quote") or "") for slot in slots if slot.get("quote")),
-            "",
-        )
+        any_quote = next((str(slot.get("quote") or "") for slot in slots if slot.get("quote")), "")
         quotes.append(met_quote or any_quote)
         bases.append(str(slots[0].get("kind") or "") if slots else "")
-    return statuses, {"source": "llm", "seconds": elapsed, "error": "",
-                      "quotes": quotes, "bases": bases, "slots": all_slots,
-                      "slot_errors": slot_errors}
+        statuses.append(status)
+
+    return statuses, {
+        "source": "llm",
+        "seconds": elapsed,
+        "error": "",
+        "quotes": quotes,
+        "bases": bases,
+        "slots": final_slots,
+        "slot_errors": slot_errors,
+        "uncovered_segments": uncovered_segments,
+        "retry": retry_info,
+    }
 
 
 def _strip_declaration_brackets(text: str) -> str | None:
@@ -765,6 +898,7 @@ class ReportGenerator:
 
         quotes = list(meta.get("quotes") or [""] * len(statuses))
         slots = list(meta.get("slots") or [[] for _ in statuses])
+        uncovered = list(meta.get("uncovered_segments") or [[] for _ in statuses])
         answers = [
             {
                 "status": status,
@@ -772,12 +906,14 @@ class ReportGenerator:
                 "raw": quotes[i],
                 "verified_by": "l1" if status == "answered" else "",
                 "slots": slots[i],
+                "uncovered_segments": uncovered[i] if i < len(uncovered) else [],
             }
             for i, status in enumerate(statuses)
         ]
         ctx.record_facet_answers(answers)
         ctx.record_answer_coverage_meta(
-            source="llm", measured=True, seconds=meta["seconds"], error=""
+            source="llm", measured=True, seconds=meta["seconds"], error="",
+            retry=meta.get("retry"),
         )
         invalid_slots = sum(bool(error) for error in meta.get("slot_errors", []))
         logger.info(

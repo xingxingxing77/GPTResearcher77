@@ -318,14 +318,24 @@ class ResearchContext:
     # ------------------------------------------------------------ 答案覆盖（plan/69）
 
     def record_answer_coverage_meta(
-        self, *, source: str, measured: bool, seconds: float, error: str
+        self, *, source: str, measured: bool, seconds: float, error: str,
+        retry: dict | None = None,
     ) -> None:
-        """plan/69：记录答案覆盖检查的来源、耗时与错误（四态：llm / fallback / skipped / off）。"""
+        """plan/69：记录答案覆盖检查的来源、耗时与错误（四态：llm / fallback / skipped / off）。
+
+        plan/82：retry 记录有界补齐是否发起、耗时、错误名、方面数和并入条数。
+        """
         st = self._state
         st.answer_coverage_source = source
         st.answer_coverage_measured = measured
         st.answer_coverage_seconds = seconds
         st.answer_coverage_error = error
+        retry = retry if isinstance(retry, dict) else {}
+        st.answer_coverage_retry_attempted = bool(retry.get("attempted", False))
+        st.answer_coverage_retry_seconds = float(retry.get("seconds", 0.0) or 0.0)
+        st.answer_coverage_retry_error = str(retry.get("error", "") or "")
+        st.answer_coverage_retry_facets = int(retry.get("facets", 0) or 0)
+        st.answer_coverage_retry_accepted = int(retry.get("accepted", 0) or 0)
 
     def record_facet_answers(self, answers: Iterable[Any]) -> int:
         """plan/69：按方面顺序写入答案层结论。
@@ -336,6 +346,7 @@ class ResearchContext:
         """
         written = 0
         for facet, item in zip(self._state.facets, answers):
+            uncovered: list[str] = []
             if isinstance(item, dict):
                 status = item.get("status")
                 quote = str(item.get("quote") or "")
@@ -345,6 +356,12 @@ class ResearchContext:
                 slots = (
                     [dict(slot) for slot in raw_slots if isinstance(slot, dict)]
                     if isinstance(raw_slots, list)
+                    else []
+                )
+                raw_uncovered = item.get("uncovered_segments")
+                uncovered = (
+                    [str(segment) for segment in raw_uncovered if str(segment).strip()]
+                    if isinstance(raw_uncovered, list)
                     else []
                 )
             else:
@@ -360,6 +377,7 @@ class ResearchContext:
                 verified if facet.answer_status == "answered" and verified else ""
             )
             facet.slots = slots
+            facet.uncovered_segments = uncovered
             written += 1
         return written
 
@@ -432,12 +450,38 @@ class ResearchContext:
                 labels.append(text)
         return labels
 
+    @staticmethod
+    def _restore_facet_fragment(facet_text: str, fragment: str) -> str:
+        """把切过的片段对回方面原文里的连续片段；对不上就原样返回。"""
+        text = facet_text or ""
+        piece = (fragment or "").strip()
+        if not piece:
+            return ""
+        if piece in text:
+            return piece
+        try:
+            from ..stages.writer import _normalize_quote_text as normalize
+        except Exception:
+            return piece
+        target = normalize(piece)
+        if not target:
+            return piece
+        for start in range(len(text)):
+            for end in range(start + 1, len(text) + 1):
+                if normalize(text[start:end]) == target:
+                    return text[start:end]
+        return piece
+
     def _partial_answer_marker(self, facet: FacetStatus) -> str:
-        """把同一方面的 unmet/unknown slot 合并成一条声明。"""
+        """把同一方面的 unmet/unknown slot 和未覆盖片段合并成一条声明。"""
         if facet.answer_status != "answered":
             return ""
         missing = self._slot_labels(facet, "unmet")
         uncertain = self._slot_labels(facet, "unknown")
+        for segment in getattr(facet, "uncovered_segments", []) or []:
+            restored = self._restore_facet_fragment(facet.text, str(segment))
+            if restored and restored not in uncertain:
+                uncertain.append(restored)
         parts: list[str] = []
         if missing:
             parts.append("缺 " + "、".join(missing))
