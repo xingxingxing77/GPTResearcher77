@@ -1,8 +1,8 @@
 {
  "evidence": "outputs/plan81/evidence_125",
  "plan": "plan/81（第四修订稿）",
- "written_at": "2026-12-13T17:06:44",
- "head_at_write": "877c25eb77aa7b45f47256973ae3639e2835b15d",
+ "written_at": "2026-12-13T17:23:19",
+ "head_at_write": "288c412e2c01b19e7a6237a81570d018267bedef",
  "sample_definition": {
   "direction_gate_input": "旧第五版卷 12 个任务的查询原文和当时生成的子查询，取自报告 120 的存档 outputs/plan80/evidence_123/work/p80a/P80A_<题号>_on/meta.json",
   "v5_frozen_tasks_sha256": "67f330526fa2cfef68fed591d6c9c56f043db06d14769abc38cdf7ee13795e07",
@@ -12,7 +12,7 @@
   "v6_frozen_volume_sha256": "4dcad31b34d8960f1ca7881134f3162449d40bdb2acd26521858736942f30414",
   "v6_status": "已存档（2026-12-12，修补后重审 14/14；造卷和审卷模型按用户指示放行，清单里写“未核实”）；新卷验收跑到 PG02 后被接口周额度挡住，恢复后继续"
  },
- "file_count": 239,
+ "file_count": 241,
  "files": [
   {
    "path": "__pycache__/p125_a_audit_product_diff.cpython-311.pyc",
@@ -78,6 +78,11 @@
    "path": "check_manifest_v6_after_fix.txt",
    "bytes": 2181,
    "sha256": "a795b4412b1728c7ae78eeb691263f33cda975580bce2d8ddb29c5d48b429743"
+  },
+  {
+   "path": "compare_unknown_diagnosis.json",
+   "bytes": 3219,
+   "sha256": "2ab136bbab00db0c2b1dac18652d11b8506b76ee6cc897427cf42236ad6d4ed0"
   },
   {
    "path": "compute_v5_stdout.txt",
@@ -333,6 +338,11 @@
    "path": "p125_o_assemble_v6.py",
    "bytes": 7939,
    "sha256": "c465d6bfbc46a7891b7c5be308bed6f0b0ad360d3cb0c5ecfbace92b55378956"
+  },
+  {
+   "path": "p125_p_diagnose_compare.py",
+   "bytes": 4080,
+   "sha256": "7c757c7f8155bf4971d75388ee98af863affcfd4f289cffb9213f6fc1ba3536a"
   },
   {
    "path": "pipeline_eval/p81_v5/evaluator_results.json",

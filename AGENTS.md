@@ -121,7 +121,7 @@
 
 ## 4. 跑批配置（真实跑批强制执行）
 
-- 三个 LLM 全覆盖为云端：`FAST_LLM=SMART_LLM=STRATEGIC_LLM=openai:deepseek-v4.1-flash`、`OPENAI_BASE_URL=https://opencode.ai/zen/go/v1`、`OPENAI_API_KEY=$OPENCODE_API_KEY`、`LLM_KWARGS={"default_headers":{"x-opencode-session":"..."}}`、三档输出额度 `65536`、`EMBEDDING=ollama:bge-m3`（2026-12-06 用户裁定切到 opencodego；ARK glm-5.3-flash 只作历史校准后端与回滚）。不覆盖会拉本地 7B（16k 窗口，三份并发 OOM）。
+- 模型后端不固定：2026-12-13 用户裁定，不再规定必须用 `deepseek-v4.1-flash`，也不再要求用 deepseek 重跑；每次跑批在结果里记录实际模型、接口地址和日期，同一批验收必须同一个模型。历史后端：opencodego 的 `deepseek-v4.1-flash`（2026-12-06 起）与 ARK 的 `glm-5.3-flash`（校准/回滚）；2026-12-13 起临时使用 bigmodel 的 `glm-5.3-flash` 并作为正式验收口径。三档输出额度 `65536`、`EMBEDDING=ollama:bge-m3` 不变；不覆盖会拉本地 7B（16k 窗口，三份并发 OOM）。
 - 思考模型（deepseek-v4.1-flash）判定/选择器需 `max_tokens=65536`（产品常量 `_ANSWER_COVERAGE_MAX_TOKENS`）；8192 会被思考链吃满、正文为空（plan/70 A1 实测 2/24 次）。
 - 花钱跑批前先提交代码（报告戳 HEAD）；冻结样本 SHA、确认题号零重叠后再开跑。
 - 跑批读数受当天重排器/判定层健康度影响，出数前必须执行 §3 第 2 条补跑。

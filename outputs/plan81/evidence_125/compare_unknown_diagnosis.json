@@ -1,0 +1,155 @@
+{
+ "note": "只记录状态和校验原因，不含题面或报告原文",
+ "records": [
+  {
+   "task_id": "PG01",
+   "seconds": 44.2,
+   "model": "glm-5.3-flash",
+   "aborted": false,
+   "facets": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "slot_error": "",
+     "slot_count": 3,
+     "met_quote_chars": 48
+    },
+    {
+     "facet_index": 1,
+     "status": "answered",
+     "slot_error": "",
+     "slot_count": 2,
+     "met_quote_chars": 68
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "slot_error": "",
+     "slot_count": 2,
+     "met_quote_chars": 22
+    },
+    {
+     "facet_index": 3,
+     "status": "answered",
+     "slot_error": "",
+     "slot_count": 2,
+     "met_quote_chars": 42
+    },
+    {
+     "facet_index": 4,
+     "status": "answered",
+     "slot_error": "",
+     "slot_count": 2,
+     "met_quote_chars": 36
+    },
+    {
+     "facet_index": 5,
+     "status": "answered",
+     "slot_error": "",
+     "slot_count": 3,
+     "met_quote_chars": 63
+    }
+   ]
+  },
+  {
+   "task_id": "PG05",
+   "seconds": 74.1,
+   "model": "glm-5.3-flash",
+   "aborted": false,
+   "facets": [
+    {
+     "facet_index": 0,
+     "status": "answered",
+     "slot_error": "",
+     "slot_count": 3,
+     "met_quote_chars": 438
+    },
+    {
+     "facet_index": 1,
+     "status": "unknown",
+     "slot_error": "coverage_incomplete",
+     "slot_count": 3,
+     "met_quote_chars": 303
+    },
+    {
+     "facet_index": 2,
+     "status": "answered",
+     "slot_error": "",
+     "slot_count": 3,
+     "met_quote_chars": 360
+    },
+    {
+     "facet_index": 3,
+     "status": "unknown",
+     "slot_error": "coverage_incomplete",
+     "slot_count": 1,
+     "met_quote_chars": 28
+    },
+    {
+     "facet_index": 4,
+     "status": "unknown",
+     "slot_error": "coverage_incomplete",
+     "slot_count": 1,
+     "met_quote_chars": 26
+    },
+    {
+     "facet_index": 5,
+     "status": "unknown",
+     "slot_error": "coverage_incomplete",
+     "slot_count": 1,
+     "met_quote_chars": 26
+    }
+   ]
+  },
+  {
+   "task_id": "PG06",
+   "seconds": 26.1,
+   "model": "glm-5.3-flash",
+   "aborted": false,
+   "facets": [
+    {
+     "facet_index": 0,
+     "status": "unknown",
+     "slot_error": "coverage_incomplete",
+     "slot_count": 3,
+     "met_quote_chars": 43
+    },
+    {
+     "facet_index": 1,
+     "status": "unknown",
+     "slot_error": "coverage_incomplete",
+     "slot_count": 3,
+     "met_quote_chars": 39
+    },
+    {
+     "facet_index": 2,
+     "status": "unknown",
+     "slot_error": "coverage_incomplete",
+     "slot_count": 3,
+     "met_quote_chars": 44
+    },
+    {
+     "facet_index": 3,
+     "status": "unknown",
+     "slot_error": "coverage_incomplete",
+     "slot_count": 1,
+     "met_quote_chars": 18
+    },
+    {
+     "facet_index": 4,
+     "status": "unknown",
+     "slot_error": "coverage_incomplete",
+     "slot_count": 1,
+     "met_quote_chars": 18
+    },
+    {
+     "facet_index": 5,
+     "status": "unknown",
+     "slot_error": "coverage_incomplete",
+     "slot_count": 1,
+     "met_quote_chars": 15
+    }
+   ]
+  }
+ ]
+}
