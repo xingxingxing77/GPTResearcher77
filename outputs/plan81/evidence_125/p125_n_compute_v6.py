@@ -34,10 +34,11 @@ import p125_a_audit_product_diff as audit  # noqa: E402
 import p125_k_compute_v5 as base  # noqa: E402
 
 FROZEN = ROOT / "outputs" / "wm_eval_split_v6" / "frozen"
-WORK = HERE / "work" / "p81_v6"
+RUN_TAG = (__import__("os").environ.get("PLAN81_V6_RUN_TAG") or "").strip()
+WORK = HERE / "work" / ("p81_v6" + (f"_{RUN_TAG}" if RUN_TAG else ""))
 OUT = HERE
 MODEL = "deepseek-v4.1-flash"
-PREFIX = "P81V6"
+PREFIX = "P81V6" + (RUN_TAG.upper() if RUN_TAG else "")
 TASKS = [f"PG{i:02d}" for i in range(1, 15)]
 
 
@@ -237,8 +238,9 @@ def main() -> int:
         "step": "plan81_v6_acceptance",
         "product_commit": batch.get("product_commit"),
         "exam_sha256": json.loads((FROZEN / "manifest.json").read_text(encoding="utf-8")).get("tasks_sha256"),
-        "model": MODEL,
-        "reasoning_effort": "low",
+        "model": batch.get("model", MODEL),
+        "reasoning_effort": batch.get("reasoning_effort", "low"),
+        "run_tag": RUN_TAG,
         "identity_source": "provider response metadata (runner_guard files)",
         "model_identity_observed": {
             "models_returned": guard_models_sorted,
@@ -269,7 +271,7 @@ def main() -> int:
         "unit_rows": unit_rows,
         "rows": rows,
     }
-    (OUT / "acceptance_v6_plan81.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    (OUT / ("acceptance_v6_plan81" + (f"_{RUN_TAG}" if RUN_TAG else "") + ".json")).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     shown = {key: value for key, value in result.items() if key not in {"rows", "unit_rows"}}
     print(json.dumps(shown, ensure_ascii=False, indent=1))
     return 0 if result["pass"] else 1

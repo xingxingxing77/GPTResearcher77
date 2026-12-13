@@ -1,0 +1,11 @@
+{
+ "checked_at": "2026-12-13T16:41:50",
+ "exam": "outputs/wm_eval_split_v6/frozen",
+ "model_backend": "temporary GLM endpoint (user-provided 2026-12-13)",
+ "model": "glm-5.3-flash",
+ "base_url": "https://open.bigmodel.cn/api/coding/paas/v4",
+ "dossier_8767": 200,
+ "ollama_11434": 200,
+ "reranker_8081": "down (ConnectError)",
+ "reranker_note": "这一轮检索走本地资料袋服务、记忆库关闭，重排器不在链路上"
+}

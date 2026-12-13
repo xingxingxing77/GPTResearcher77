@@ -73,7 +73,9 @@ def read_unit(work_root: Path, out_root: str, tag: str) -> dict | None:
         "answer_coverage_error": state.get("answer_coverage_error"),
         "answer_coverage_seconds": state.get("answer_coverage_seconds"),
         "declaration_gate_source": state.get("declaration_gate_source"),
+        "guard_all_requests_model": guard.get("all_requests_model"),
         "guard_all_requests_low": guard.get("all_requests_low"),
+        "guard_effort_enforced": guard.get("effort_enforced"),
         "guard_all_models_match": guard.get("all_models_match"),
         "guard_provider_records": len(guard.get("provider_records") or []),
         "date": meta.get("date"),
@@ -97,19 +99,27 @@ def main() -> None:
     parser.add_argument("--global-cap", type=float, default=10.0, help="这一轮的总花费上限（美元）")
     parser.add_argument("--only", default="", help="只跑这些题号，逗号分隔；默认这份考卷全部任务")
     parser.add_argument("--no-rerun", action="store_true", help="只跑第一遍，不自动补跑")
+    parser.add_argument("--run-tag", default="", help="这一批的标签（如 glm），会加进输出目录和单元前缀，避免和别的模型混在一起")
+    parser.add_argument("--model", default=os.environ.get("PLAN81_MODEL", MODEL), help="这一批用的模型")
+    parser.add_argument("--reasoning-effort", default=os.environ.get("PLAN81_REASONING_EFFORT", ""), help="思考强度；为空就不向接口发送")
     args = parser.parse_args()
 
     exam = EXAMS[args.exam]
-    out_root = f"p81_{args.exam}"
-    prefix = f"P81{args.exam.upper()}"
+    run_tag = args.run_tag.strip()
+    model = args.model.strip()
+    effort = args.reasoning_effort.strip()
+    out_root = f"p81_{args.exam}" + (f"_{run_tag}" if run_tag else "")
+    prefix = f"P81{args.exam.upper()}" + (run_tag.upper() if run_tag else "")
     phase = f"81{args.exam}"
     tasks = [task.strip() for task in args.only.split(",") if task.strip()] or list(exam["tasks"])
     for task in tasks:
         if task not in exam["tasks"]:
             raise SystemExit(f"{task} 不在 {args.exam} 考卷里")
 
-    if (os.environ.get("OPENCODE_MODEL") or MODEL).strip() != MODEL:
-        raise SystemExit("OPENCODE_MODEL 和指定模型不一致")
+    if not model:
+        raise SystemExit("模型名为空")
+    if not (os.environ.get("PLAN81_LLM_BASE_URL") or os.environ.get("OPENCODE_BASE_URL")):
+        raise SystemExit("没有可用的模型接口地址")
     health = httpx.get(SERVER + "/healthz", timeout=10, trust_env=False)
     health.raise_for_status()
 
@@ -126,13 +136,18 @@ def main() -> None:
             "WORKING_MEMORY_PLAN_COVERAGE": "true",
             "WORKING_MEMORY_ANSWER_COVERAGE": "true",
             "WORKING_MEMORY_DECLARATION_GATE": "false",
-            "OPENCODE_MODEL": MODEL,
-            "REASONING_EFFORT": "low",
+            "OPENCODE_MODEL": model,
+            "REASONING_EFFORT": effort,
+            "PLAN81_MODEL": model,
+            "PLAN81_REASONING_EFFORT": effort,
             "PLAN81_WORK": str(work_root),
             "PLAN81_SERVER": SERVER,
             "PYTHONIOENCODING": "utf-8",
         }
     )
+    if not effort:
+        # 空字符串会让配置解析报错；不设这个变量就是不向接口发送思考强度。
+        env.pop("REASONING_EFFORT", None)
 
     spent = [0.0]
     lock = threading.Lock()
@@ -276,13 +291,14 @@ def main() -> None:
     guard_failures = [
         record["task"]
         for record in records
-        if not record["final"].get("guard_all_requests_low") or not record["final"].get("guard_all_models_match")
+        if not record["final"].get("guard_all_requests_model") or not record["final"].get("guard_all_models_match")
     ]
     payload = {
         "exam": args.exam,
         "out_root": out_root,
-        "model": MODEL,
-        "reasoning_effort": "low",
+        "model": model,
+        "reasoning_effort": effort or "not sent",
+        "run_tag": run_tag,
         "identity_source": "provider response metadata (runner_guard_<标记>.json)",
         "product_commit": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip(),
         "prior_spend": args.prior_spend,
