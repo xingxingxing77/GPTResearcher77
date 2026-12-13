@@ -111,7 +111,7 @@ def main() -> int:
         item: rate_a.get(item) if rate_a.get(item) == rate_b.get(item) else rate_c.get(item)
         for item in ratings_expected
     }
-    write_json(MAPPING / "p81_v5_plan82.json", {
+    write_json(MAPPING / "p81_v5_plan84.json", {
         "method": "两位互不通气的子代理各看一遍，结论不同交第三位子代理裁定",
         "summary": {
             "sub_questions": len(mapping_expected),
