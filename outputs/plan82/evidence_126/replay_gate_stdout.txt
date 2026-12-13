@@ -1,0 +1,21 @@
+{"pass": "old_1", "totals": {"unknown": 14, "partial": 1, "partial_named": 1, "answered": 39, "missing": 10, "aborted": 0, "overclaim": 0, "retry_attempted": 0}, "seconds": 865.6}
+{"pass": "old_2", "totals": {"unknown": 9, "partial": 0, "partial_named": 0, "answered": 44, "missing": 10, "aborted": 0, "overclaim": 0, "retry_attempted": 0}, "seconds": 730.7}
+{"pass": "new_1", "totals": {"unknown": 2, "partial": 3, "partial_named": 3, "answered": 51, "missing": 10, "aborted": 0, "overclaim": 0, "retry_attempted": 2}, "seconds": 938.1}
+{"pass": "new_2", "totals": {"unknown": 1, "partial": 0, "partial_named": 0, "answered": 51, "missing": 11, "aborted": 0, "overclaim": 0, "retry_attempted": 3}, "seconds": 964.8}
+{
+ "model": "glm-5.3-flash",
+ "tasks": 14,
+ "facets": 63,
+ "old_baseline_unknown": [
+  14,
+  9
+ ],
+ "checks": {
+  "new_unknown_at_most_2_both": true,
+  "new_partial_all_named_both": true,
+  "new_overclaim_zero_both": true,
+  "new_no_aborted_both": true
+ },
+ "pass": true
+}
+退出码=0

@@ -1,0 +1,475 @@
+{
+ "task": "PE11",
+ "scenario": "smoke",
+ "tag": "P81V5PLAN82_PE11_on",
+ "pass": 1,
+ "phase": "81v5",
+ "query": "我们想对照樾汀手语课堂和附近同类课堂的服务资料，确认是否有线上陪练、课程分级和结业证书。",
+ "date": "2026-12-13 19:38:44",
+ "error": "",
+ "wall_sec": 340.8,
+ "report_chars": 5779,
+ "context_chars": 2721,
+ "cost_usd": 0.6517999999999999,
+ "episodic_memory": false,
+ "plan": [
+  "樾汀手语课堂是否提供线上陪练、课程分级和结业证书",
+  "樾汀手语课堂附近同类手语培训班课程服务对比资料",
+  "樾汀手语课堂招生简章中的课程级别设置与结业证书说明"
+ ],
+ "supplements": [
+  "樾汀附近同类手语课堂是否提供线上陪练服务",
+  "樾汀附近同类手语课堂是否设置课程分级并颁发结业证书"
+ ],
+ "records": [
+  {
+   "sub_query": "樾汀手语课堂是否提供线上陪练、课程分级和结业证书",
+   "role": "planned",
+   "context_chars": 582,
+   "markers": [
+    "PE11-D1",
+    "PE11-D2",
+    "PE11-D4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "樾汀手语课堂招生简章中的课程级别设置与结业证书说明",
+   "role": "planned",
+   "context_chars": 193,
+   "markers": [
+    "PE11-D3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "樾汀手语课堂附近同类手语培训班课程服务对比资料",
+   "role": "planned",
+   "context_chars": 194,
+   "markers": [
+    "PE11-D6"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "樾汀附近同类手语课堂是否提供线上陪练服务",
+   "role": "unknown",
+   "context_chars": 584,
+   "markers": [
+    "PE11-D1",
+    "PE11-D2",
+    "PE11-D6"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "樾汀附近同类手语课堂是否设置课程分级并颁发结业证书",
+   "role": "unknown",
+   "context_chars": 581,
+   "markers": [
+    "PE11-D1",
+    "PE11-D3",
+    "PE11-D4"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "我们想对照樾汀手语课堂和附近同类课堂的服务资料，确认是否有线上陪练、课程分级和结业证书。",
+   "role": "original",
+   "context_chars": 582,
+   "markers": [
+    "PE11-D1",
+    "PE11-D4",
+    "PE11-D6"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 7,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 6
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "我们想对照樾汀手语课堂和附近同类课堂的服务资料，确认是否有线上陪练、课程分级和结业证书。",
+  "role": null,
+  "sub_queries": 6,
+  "status_counts": {
+   "done": 6
+  },
+  "evidence_refs_filled": 6,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8767/doc/PE11/PE11-D1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8767/doc/PE11/PE11-D2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     4
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8767/doc/PE11/PE11-D4",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     5,
+     6
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8767/doc/PE11/PE11-D3",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     5
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8767/doc/PE11/PE11-D6",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     4,
+     6
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "樾汀手语课堂是否提供线上陪练服务",
+    "keywords": [
+     "樾汀手语课堂",
+     "线上陪练"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "据此，现有资料既无法证实樾汀手语课堂提供线上陪练，也无法证实其不提供。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "据此，现有资料既无法证实樾汀手语课堂提供线上陪练，也无法证实其不提供。",
+    "answer_verified_by": "l1",
+    "uncovered_segments": []
+   },
+   {
+    "facet_id": 2,
+    "text": "樾汀手语课堂是否设置课程分级",
+    "keywords": [
+     "樾汀手语课堂",
+     "课程分级"
+    ],
+    "covered_by": [
+     1,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "三份分属不同管理场景的文档一致声明自身不承载分级信息，说明本轮检索范围内不存在任何描述课程体系的文件；但这同样不能反推机构“无分级”。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "三份分属不同管理场景的文档一致声明自身不承载分级信息，说明本轮检索范围内不存在任何描述课程体系的文件；但这同样不能反推机构“无分级”。",
+    "answer_verified_by": "l1",
+    "uncovered_segments": []
+   },
+   {
+    "facet_id": 3,
+    "text": "樾汀手语课堂是否颁发结业证书",
+    "keywords": [
+     "樾汀手语课堂",
+     "结业证书"
+    ],
+    "covered_by": [
+     1,
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "与上两项同理，这些属于否定性的“范围声明”，而非对证书服务的核查结果。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "与上两项同理，这些属于否定性的“范围声明”，而非对证书服务的核查结果。",
+    "answer_verified_by": "l1",
+    "uncovered_segments": []
+   },
+   {
+    "facet_id": 4,
+    "text": "樾汀附近的同类手语课堂是否提供线上陪练服务",
+    "keywords": [
+     "附近同类手语课堂",
+     "线上陪练"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "樾汀附近同类手语课堂是否提供线上陪练服务"
+    ],
+    "evidence_refs": [
+     1,
+     2,
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "9 条证据记录中没有任何一份以其他机构为主体，也未出现任何可供对照的机构名称、地址、课程设置或服务条款。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "9 条证据记录中没有任何一份以其他机构为主体，也未出现任何可供对照的机构名称、地址、课程设置或服务条款。",
+    "answer_verified_by": "l1",
+    "uncovered_segments": []
+   },
+   {
+    "facet_id": 5,
+    "text": "樾汀附近的同类手语课堂是否设置课程分级",
+    "keywords": [
+     "附近同类手语课堂",
+     "课程分级"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "樾汀附近同类手语课堂是否设置课程分级并颁发结业证书"
+    ],
+    "evidence_refs": [
+     1,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "9 条证据记录中没有任何一份以其他机构为主体，也未出现任何可供对照的机构名称、地址、课程设置或服务条款。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "9 条证据记录中没有任何一份以其他机构为主体，也未出现任何可供对照的机构名称、地址、课程设置或服务条款。",
+    "answer_verified_by": "l1",
+    "uncovered_segments": []
+   },
+   {
+    "facet_id": 6,
+    "text": "樾汀附近的同类手语课堂是否颁发结业证书",
+    "keywords": [
+     "附近同类手语课堂",
+     "结业证书"
+    ],
+    "covered_by": [],
+    "status": "supplemented",
+    "supplement_queries": [
+     "樾汀附近同类手语课堂是否设置课程分级并颁发结业证书"
+    ],
+    "evidence_refs": [
+     1,
+     3,
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "9 条证据记录中没有任何一份以其他机构为主体，也未出现任何可供对照的机构名称、地址、课程设置或服务条款。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "9 条证据记录中没有任何一份以其他机构为主体，也未出现任何可供对照的机构名称、地址、课程设置或服务条款。",
+    "answer_verified_by": "l1",
+    "uncovered_segments": []
+   },
+   {
+    "facet_id": 7,
+    "text": "樾汀手语课堂与附近同类课堂的服务情况对照结果如何",
+    "keywords": [
+     "樾汀手语课堂",
+     "附近同类课堂",
+     "对照",
+     "服务"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "这意味着樾汀手语课堂在当前可检索范围内，尚未暴露出任何服务说明类公开资料，三项服务指标在证据链上处于整体空白状态。",
+    "declaration_in_query": null,
+    "declaration_text": "樾汀手语课堂与附近同类课堂的服务情况对照结果如何",
+    "answer_quote_raw": "这意味着樾汀手语课堂在当前可检索范围内，尚未暴露出任何服务说明类公开资料，三项服务指标在证据链上处于整体空白状态。",
+    "answer_verified_by": "l1",
+    "uncovered_segments": []
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 51.6,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 2,
+  "supplemented_facets": 3,
+  "supplement_recovered_facets": 3,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 167.8,
+  "answer_coverage_error": "",
+  "answer_coverage_retry_attempted": false,
+  "answer_coverage_retry_seconds": 0.0,
+  "answer_coverage_retry_error": "",
+  "answer_coverage_retry_facets": 0,
+  "answer_coverage_retry_accepted": 0,
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": 1.0,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "樾汀手语课堂是否提供线上陪练、课程分级和结业证书",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "樾汀手语课堂附近同类手语培训班课程服务对比资料",
+    "status": "done",
+    "evidence_refs": [
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "樾汀手语课堂招生简章中的课程级别设置与结业证书说明",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "樾汀附近同类手语课堂是否提供线上陪练服务",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 5,
+    "text": "樾汀附近同类手语课堂是否设置课程分级并颁发结业证书",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     4,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 6,
+    "text": "我们想对照樾汀手语课堂和附近同类课堂的服务资料，确认是否有线上陪练、课程分级和结业证书。",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     3,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

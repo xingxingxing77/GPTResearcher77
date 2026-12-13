@@ -1,0 +1,89 @@
+{
+ "step": "plan82_v5_acceptance",
+ "product_commit": "4a031e8b659d1c9743901c4ebe2a5fc1b59cf2d2",
+ "model": "glm-5.3-flash",
+ "reasoning_effort": "not sent",
+ "units": 12,
+ "healthy_units": 12,
+ "criteria": {
+  "blind_answered_but_fully_unknown_zero": {
+   "value": 0,
+   "pass": true,
+   "ids": []
+  },
+  "unknown_declarations_at_most_5": {
+   "value": 1,
+   "pass": true,
+   "subq_ids": []
+  },
+  "partial_declarations_all_named": {
+   "value": 3,
+   "unnamed": 0,
+   "pass": true
+  },
+  "silent_miss_zero": {
+   "value": 0,
+   "pass": true,
+   "ids": []
+  },
+  "plan_coverage_at_least_31_of_36": {
+   "value": 30,
+   "denominator": 36,
+   "pass": false
+  },
+  "errors_zero": {
+   "value": 0,
+   "pass": true
+  },
+  "empty_reports_zero": {
+   "value": 0,
+   "pass": true
+  },
+  "fallback_units_zero": {
+   "value": 0,
+   "pass": true
+  },
+  "dropped_facets_zero": {
+   "value": 0,
+   "pass": true
+  },
+  "overreach_zero": {
+   "value": 0,
+   "pass": true
+  },
+  "overclaim_zero_observed": {
+   "value": 0,
+   "pass": true,
+   "ids": []
+  }
+ },
+ "pass": false,
+ "sub_questions": 36,
+ "mapped_sub_questions": 30,
+ "unmapped": [
+  "PE03|PE03-S1",
+  "PE10|PE10-S1",
+  "PE10|PE10-S3",
+  "PE12|PE12-S1",
+  "PE12|PE12-S2",
+  "PE12|PE12-S3"
+ ],
+ "declaration_leak_lines": [],
+ "overreach_lines": [],
+ "fact_hit": {
+  "n": 15,
+  "hit": 14
+ },
+ "performance": {
+  "wall_sec_median": 160.3,
+  "retry_units": 0,
+  "retry_seconds_total": 0
+ },
+ "cost_usd": 4.45282,
+ "guard": {
+  "calls": 60,
+  "models_returned": [
+   "glm-5.3-flash"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{"task": "PE01", "stage": "first", "status": "already_done", "cost_usd": 0.314565}
+{"task": "PE02", "stage": "first", "status": "already_done", "cost_usd": 0.30788000000000004}
+{"task": "PE03", "stage": "first", "status": "already_done", "cost_usd": 0.322905}
+{"task": "PE04", "stage": "first", "status": "already_done", "cost_usd": 0.29842}
+{"task": "PE05", "stage": "first", "status": "already_done", "cost_usd": 0.40253500000000003}
+{"task": "PE06", "stage": "first", "status": "already_done", "cost_usd": 0.318085}
+{"task": "PE07", "stage": "first", "status": "already_done", "cost_usd": 0.259795}
+{"task": "PE08", "stage": "first", "status": "already_done", "cost_usd": 0.26044500000000004}
+{"task": "PE09", "stage": "first", "status": "already_done", "cost_usd": 0.30807}
+{"task": "PE10", "stage": "first", "status": "already_done", "cost_usd": 0.35818}
+{"task": "PE12", "stage": "first", "exit": 0, "error": "", "report_chars": 5385, "plan_source": "llm", "facets": 6, "dropped": 0, "cost_usd": 0.65014, "spend": 3.80102}
+{"task": "PE11", "stage": "first", "exit": 0, "error": "", "report_chars": 4605, "plan_source": "llm", "facets": 7, "dropped": 0, "cost_usd": 0.298085, "spend": 4.099105}
+{
+ "units": 12,
+ "rerun_tasks": [],
+ "faulty_after_rerun": [],
+ "guard_failures": [
+  "PE11"
+ ],
+ "cost_usd": 4.099105,
+ "cumulative_cost_usd": 4.099105
+}
+退出码=1

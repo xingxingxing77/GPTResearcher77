@@ -1,0 +1,757 @@
+{
+ "step": "plan82_direction_gate_replay",
+ "model": "glm-5.3-flash",
+ "base_url": "https://open.bigmodel.cn/api/coding/paas/v4",
+ "exam": "第六版卷存档报告（不重跑）",
+ "tasks": 14,
+ "facets": 63,
+ "old_baseline_unknown": [
+  14,
+  9
+ ],
+ "checks": {
+  "new_unknown_at_most_2_both": true,
+  "new_partial_all_named_both": true,
+  "new_overclaim_zero_both": true,
+  "new_no_aborted_both": true
+ },
+ "pass": true,
+ "passes": [
+  {
+   "label": "old_1",
+   "seconds": 865.6,
+   "totals": {
+    "unknown": 14,
+    "partial": 1,
+    "partial_named": 1,
+    "answered": 39,
+    "missing": 10,
+    "aborted": 0,
+    "overclaim": 0,
+    "retry_attempted": 0
+   },
+   "per_task": [
+    {
+     "task_id": "PG01",
+     "unknown": 1,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 5,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG02",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 2,
+     "missing": 2,
+     "retry": {}
+    },
+    {
+     "task_id": "PG03",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 4,
+     "missing": 1,
+     "retry": {}
+    },
+    {
+     "task_id": "PG04",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 5,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG05",
+     "unknown": 4,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 2,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG06",
+     "unknown": 6,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 0,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG07",
+     "unknown": 3,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 4,
+     "missing": 2,
+     "retry": {}
+    },
+    {
+     "task_id": "PG08",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 4,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG09",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 0,
+     "missing": 3,
+     "retry": {}
+    },
+    {
+     "task_id": "PG10",
+     "unknown": 0,
+     "partial": 1,
+     "partial_named": 1,
+     "answered": 1,
+     "missing": 2,
+     "retry": {}
+    },
+    {
+     "task_id": "PG11",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG12",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG13",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG14",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {}
+    }
+   ]
+  },
+  {
+   "label": "old_2",
+   "seconds": 730.7,
+   "totals": {
+    "unknown": 9,
+    "partial": 0,
+    "partial_named": 0,
+    "answered": 44,
+    "missing": 10,
+    "aborted": 0,
+    "overclaim": 0,
+    "retry_attempted": 0
+   },
+   "per_task": [
+    {
+     "task_id": "PG01",
+     "unknown": 1,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 5,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG02",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 2,
+     "missing": 2,
+     "retry": {}
+    },
+    {
+     "task_id": "PG03",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 4,
+     "missing": 1,
+     "retry": {}
+    },
+    {
+     "task_id": "PG04",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 5,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG05",
+     "unknown": 4,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 2,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG06",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 6,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG07",
+     "unknown": 3,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 4,
+     "missing": 2,
+     "retry": {}
+    },
+    {
+     "task_id": "PG08",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 4,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG09",
+     "unknown": 1,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 0,
+     "missing": 2,
+     "retry": {}
+    },
+    {
+     "task_id": "PG10",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 0,
+     "missing": 3,
+     "retry": {}
+    },
+    {
+     "task_id": "PG11",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG12",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG13",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {}
+    },
+    {
+     "task_id": "PG14",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {}
+    }
+   ]
+  },
+  {
+   "label": "new_1",
+   "seconds": 938.1,
+   "totals": {
+    "unknown": 2,
+    "partial": 3,
+    "partial_named": 3,
+    "answered": 51,
+    "missing": 10,
+    "aborted": 0,
+    "overclaim": 0,
+    "retry_attempted": 2
+   },
+   "per_task": [
+    {
+     "task_id": "PG01",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 6,
+     "missing": 0,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG02",
+     "unknown": 1,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 2,
+     "missing": 1,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG03",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 4,
+     "missing": 1,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG04",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 5,
+     "missing": 0,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG05",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 6,
+     "missing": 0,
+     "retry": {
+      "attempted": true,
+      "facets": 4,
+      "seconds": 42.3,
+      "error": "",
+      "accepted": 4
+     }
+    },
+    {
+     "task_id": "PG06",
+     "unknown": 0,
+     "partial": 3,
+     "partial_named": 3,
+     "answered": 6,
+     "missing": 0,
+     "retry": {
+      "attempted": true,
+      "facets": 3,
+      "seconds": 9.2,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG07",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 6,
+     "missing": 3,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG08",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 4,
+     "missing": 0,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG09",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 0,
+     "missing": 3,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG10",
+     "unknown": 1,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 0,
+     "missing": 2,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG11",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG12",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG13",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG14",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    }
+   ]
+  },
+  {
+   "label": "new_2",
+   "seconds": 964.8,
+   "totals": {
+    "unknown": 1,
+    "partial": 0,
+    "partial_named": 0,
+    "answered": 51,
+    "missing": 11,
+    "aborted": 0,
+    "overclaim": 0,
+    "retry_attempted": 3
+   },
+   "per_task": [
+    {
+     "task_id": "PG01",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 6,
+     "missing": 0,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG02",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 2,
+     "missing": 2,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG03",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 4,
+     "missing": 1,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG04",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 5,
+     "missing": 0,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG05",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 6,
+     "missing": 0,
+     "retry": {
+      "attempted": true,
+      "facets": 1,
+      "seconds": 5.9,
+      "error": "",
+      "accepted": 1
+     }
+    },
+    {
+     "task_id": "PG06",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 6,
+     "missing": 0,
+     "retry": {
+      "attempted": true,
+      "facets": 3,
+      "seconds": 13.8,
+      "error": "",
+      "accepted": 3
+     }
+    },
+    {
+     "task_id": "PG07",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 6,
+     "missing": 3,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG08",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 4,
+     "missing": 0,
+     "retry": {
+      "attempted": true,
+      "facets": 1,
+      "seconds": 4.5,
+      "error": "",
+      "accepted": 1
+     }
+    },
+    {
+     "task_id": "PG09",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 0,
+     "missing": 3,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG10",
+     "unknown": 1,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 0,
+     "missing": 2,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG11",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG12",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG13",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    },
+    {
+     "task_id": "PG14",
+     "unknown": 0,
+     "partial": 0,
+     "partial_named": 0,
+     "answered": 3,
+     "missing": 0,
+     "retry": {
+      "attempted": false,
+      "facets": 0,
+      "seconds": 0.0,
+      "error": "",
+      "accepted": 0
+     }
+    }
+   ]
+  }
+ ]
+}
