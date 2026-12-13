@@ -1,10 +1,10 @@
 {
  "evidence": "outputs/plan84/evidence_128",
  "plan": "plan/82（第二版，执行后未采纳）",
- "written_at": "2026-12-13T23:03:54",
- "head_at_write": "8349e6ec7fa18163a7280f3fa829b20a81c7eace",
+ "written_at": "2026-12-13T23:04:21",
+ "head_at_write": "dd891a86c54c13ce18a6d3a2070d37024bbbccb7",
  "result": "主判据不过（旧卷计划覆盖 30/36 < 31），计划 82 产品改动已回滚（dd5fcd2）；计划 81 保留。",
- "file_count": 103,
+ "file_count": 104,
  "files": [
   {
    "path": "__pycache__/old_writer_f2b6781.cpython-311.pyc",
@@ -65,6 +65,11 @@
    "path": "health_plan84.json",
    "bytes": 413,
    "sha256": "5d5ed8dbe3028740b084e2a8beb9ebd8e176e73f772923fac27fe1c3850ee583"
+  },
+  {
+   "path": "manifest_stdout.txt",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
    "path": "mapping/mapping_a.json",
