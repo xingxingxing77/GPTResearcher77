@@ -1,0 +1,12 @@
+{
+  "issue": "共享的资料袋服务是计划 82 启动的，日志文件指向 outputs/plan82/evidence_126/work/server.jsonl；本轮 12 个单元的检索请求被追加到该文件（77 行，每题 5-12 行）。",
+  "action": "已把本轮追加的 77 行抽到本轮证据 server_requests_delta.jsonl；把计划 82 的 server.jsonl 恢复到本轮提交 a224181 里的内容。",
+  "verification": {
+    "lines_after_restore": 75,
+    "content_sha256_without_cr": "3b9cbb613d86b90b",
+    "committed_blob_sha256": "3b9cbb613d86b90b",
+    "byte_difference": "仅 CRLF 与 LF 的换行差异（工作区为 CRLF），内容逐字节一致",
+    "planned_82_evidence_other_files": "未改动"
+  },
+  "lesson": "下一轮应为本轮单独启动资料袋服务，--work 指向本轮证据目录，避免写入旧证据目录。"
+}

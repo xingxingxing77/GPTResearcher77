@@ -1,10 +1,10 @@
 {
  "evidence": "outputs/plan83/evidence_127",
  "plan": "plan/83（对号固定与 GLM 旧卷基线重采，进行中）",
- "written_at": "2026-12-13T21:05:40",
- "head_at_write": "0370baf699180ec8c5f3eaf0a7cd30e85938161d",
+ "written_at": "2026-12-13T21:07:39",
+ "head_at_write": "8905dd5a2f5f11e8c54075d5125486415324c59a",
  "result": "对号固定完成；GLM 旧卷基线：计划覆盖 36/36，零报错/空报告/备用做法/丢弃，60 次调用全 glm-5.3-flash；花费 5.3651 美元（含两题超时补跑）。",
- "file_count": 113,
+ "file_count": 115,
  "files": [
   {
    "path": "acceptance_v5_baseline.json",
@@ -15,6 +15,11 @@
    "path": "batch_v5_plan83glm_stdout.txt",
    "bytes": 2808,
    "sha256": "806c205c83912ea9d05b1b5dfe161afa0168d4eb6e6afe7c8fdc4b16efb98756"
+  },
+  {
+   "path": "evidence_126_server_log_repair.json",
+   "bytes": 835,
+   "sha256": "0b997147a4b4d6e3aaf9d7823616a28e6bc121ae77fee7c6e53c66cb2abe4979"
   },
   {
    "path": "mapping/baseline_materials.json",
@@ -115,6 +120,11 @@
    "path": "p127_c_compute.py",
    "bytes": 7844,
    "sha256": "f0f3f089ac416330b3e10c646efc60b18bbbed71f1e6cc5c9dd58dc75a9685e7"
+  },
+  {
+   "path": "server_requests_delta.jsonl",
+   "bytes": 33255,
+   "sha256": "15072ae59c6a54475cea32a18884cd399b541b069a0c53c893561a470a2efcb7"
   },
   {
    "path": "work/log_P81V5PLAN83GLM_PE01_on.log",
