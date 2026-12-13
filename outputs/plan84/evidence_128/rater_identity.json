@@ -1,0 +1,31 @@
+{
+ "对号员甲": {
+  "model_self_report": "magpie/group/fastest-first",
+  "rows": 36,
+  "file": "mapping/mapping_a.json"
+ },
+ "对号员乙": {
+  "model_self_report": "magpie/group/fastest-first",
+  "rows": 36,
+  "file": "mapping/mapping_b.json"
+ },
+ "盲评员甲": {
+  "model_self_report": "magpie/group/fastest-first",
+  "rows": 36,
+  "answered_true": 10,
+  "file": "pipeline_eval/p81_v5_plan84/ratings_a.json"
+ },
+ "盲评员乙": {
+  "model_self_report": "unknown（会话显示 magpie/group/fastest-first）",
+  "rows": 36,
+  "answered_true": 11,
+  "file": "pipeline_eval/p81_v5_plan84/ratings_b.json"
+ },
+ "第三位裁定者": {
+  "model_self_report": "magpie/group/fastest-first",
+  "disputes": 1,
+  "verdict": "PE05-S3 answered=true",
+  "file": "pipeline_eval/p81_v5_plan84/ratings_c.json"
+ },
+ "note": "会话内子代理模型只能自报，做不到强固定；本轮五个子代理都自报同一模型。"
+}

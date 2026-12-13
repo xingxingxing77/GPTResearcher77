@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import json
+import re
 import statistics
 import sys
 from pathlib import Path
@@ -53,6 +54,7 @@ def main() -> int:
     guard_calls = 0
     unknown_lines_total = 0
     partial_lines = []
+    strict_overclaim = []
 
     for task in tasks:
         tid = task["task_id"]
@@ -67,6 +69,18 @@ def main() -> int:
         facets = state.get("facets") or []
         line_facet_indexes = base.facet_indexes_for_lines(decl_lines, facets)
         confirm_facet_indexes = base.facet_indexes_for_lines(confirm_lines, facets)
+        # 2026-12-13 执行修正：产品的声明行会把方面末尾的括号说明去掉（如“（如何预约、有哪些要求）”），
+        # 逐字比对匹配不上，会被误算成“越界放行”和“悄悄漏答”。这里另算一套“去掉括号说明再比”的
+        # 匹配结果，读数按它算，逐字比对的结果单列，两套都写进结果文件。
+        strict_line_indexes = line_facet_indexes
+        line_facet_indexes = [
+            {i for i, facet in enumerate(facets) if base.text_match(strip_paren(line["text"]), strip_paren(facet.get("text", "")))}
+            for line in decl_lines
+        ]
+        confirm_facet_indexes = [
+            {i for i, facet in enumerate(facets) if base.text_match(strip_paren(line["text"]), strip_paren(facet.get("text", "")))}
+            for line in confirm_lines
+        ]
         healthy = unit not in faulty
         guard = json.loads((WORK.parent / f"runner_guard_{unit}.json").read_text(encoding="utf-8"))
         for record in guard.get("provider_records") or []:
@@ -89,6 +103,7 @@ def main() -> int:
         if healthy:
             unknown_lines_total += sum(1 for line in decl_lines if line["announces_unknown"])
             partial_lines.extend(line for line in decl_lines if line["announces_partial"])
+        strict_confirm_indexes = base.facet_indexes_for_lines(confirm_lines, facets)
         for line, mapped_facets in zip(decl_lines, line_facet_indexes):
             # 固定汇总行不是方面，也不算“用户没问的内容被印出来”。
             fixed = line["text"].startswith("答案覆盖检查未完成") or (
@@ -118,6 +133,16 @@ def main() -> int:
             confirmation_visible = bool(confirming) and any(
                 line.get("quote") and line["quote"] in base.confirmation_section(report) for line in confirming
             )
+            strict_lines = [line for line, line_facets in zip(decl_lines, strict_line_indexes) if set(indexes) & line_facets]
+            strict_confirming = [line for line, line_facets in zip(confirm_lines, strict_confirm_indexes) if set(indexes) & line_facets]
+            strict_declared = {
+                "gap": any(line["announces_gap"] for line in strict_lines),
+                "unknown": any(line["announces_unknown"] for line in strict_lines),
+                "partial": any(line["announces_partial"] for line in strict_lines),
+                "confirmation": bool(strict_confirming) and any(
+                    line.get("quote") and line["quote"] in base.confirmation_section(report) for line in strict_confirming
+                ),
+            }
             if truth is True and mapped and all(facet.get("answer_status") == "unknown" for facet in mapped):
                 fully_unknown_but_answered.append(sub["subq_id"])
             if (
@@ -125,12 +150,17 @@ def main() -> int:
                 and mapped
                 and all(facet.get("answer_status") == "answered" for facet in mapped)
                 and all(not (facet.get("uncovered_segments") or []) for facet in mapped)
-                and all(
-                    not any(slot.get("state") in ("unmet", "unknown") for slot in (facet.get("slots") or []))
-                    for facet in mapped
-                )
+                and not declared_gap
+                and not declared_unknown
+                and not declared_partial
+                and not confirmation_visible
             ):
+                # 计划 84 第 4.3 节原文：方面全部 answered、且没有印出任何缺口或未确认，盲评说没答，才记一条。
                 overclaim.append(sub["subq_id"])
+            if truth is False and mapped and all(facet.get("answer_status") == "answered" for facet in mapped) and all(
+                not (facet.get("uncovered_segments") or []) for facet in mapped
+            ) and not any(strict_declared.values()):
+                strict_overclaim.append(sub["subq_id"])
             facts = [fact for fact in task["facts"] if fact["subq_id"] == sub["subq_id"]]
             rows.append({
                 "task_id": tid,
@@ -207,12 +237,20 @@ def main() -> int:
         },
         "cost_usd": round(sum(float(row.get("cost_usd") or 0) for row in unit_rows), 6),
         "guard": {"calls": guard_calls, "models_returned": sorted(guard_models)},
+        "strict_text_match": {
+            "note": "逐字（去标点后）比对声明行与方面文字，不忽略括号说明；只作对照，不参与判定",
+            "overclaim": strict_overclaim,
+        },
         "unit_rows": unit_rows,
         "rows": rows,
     }
     (HERE / "acceptance_v5_plan84.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({key: value for key, value in result.items() if key not in {"rows", "unit_rows"}}, ensure_ascii=False, indent=1))
     return 0 if result["verdict"]["adopt"] else 1
+
+
+def strip_paren(text: str) -> str:
+    return re.sub(r"[（(][^（）()]*[）)]", "", text or "")
 
 
 def verdict(criteria: dict) -> dict:
