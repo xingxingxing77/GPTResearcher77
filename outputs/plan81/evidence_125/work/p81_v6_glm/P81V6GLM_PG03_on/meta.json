@@ -1,0 +1,348 @@
+{
+ "task": "PG03",
+ "scenario": "smoke",
+ "tag": "P81V6GLM_PG03_on",
+ "pass": 1,
+ "phase": "81v6",
+ "query": "云磴缆车站这边有两个问题：缆车票的网上预订通道有没有正式开通？站里有没有公布过缆车的年度检修安排？另外，上行票价一张是多少钱？缆车单程全程要运行多少分钟？",
+ "date": "2026-12-13 16:47:49",
+ "error": "",
+ "wall_sec": 165.5,
+ "report_chars": 4524,
+ "context_chars": 2883,
+ "cost_usd": 0.32428,
+ "episodic_memory": false,
+ "plan": [
+  "云磴缆车站网上购票通道正式开通了吗",
+  "云磴缆车站年度检修安排公告",
+  "云磴缆车站上行票价多少钱 单程运行多少分钟"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "云磴缆车站网上购票通道正式开通了吗",
+   "role": "planned",
+   "context_chars": 720,
+   "markers": [
+    "PG03-E1",
+    "PG03-E2",
+    "PG03-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "云磴缆车站年度检修安排公告",
+   "role": "planned",
+   "context_chars": 720,
+   "markers": [
+    "PG03-E1",
+    "PG03-E2",
+    "PG03-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "云磴缆车站上行票价多少钱 单程运行多少分钟",
+   "role": "planned",
+   "context_chars": 720,
+   "markers": [
+    "PG03-E1",
+    "PG03-E2",
+    "PG03-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "云磴缆车站这边有两个问题：缆车票的网上预订通道有没有正式开通？站里有没有公布过缆车的年度检修安排？另外，上行票价一张是多少钱？缆车单程全程要运行多少分钟？",
+   "role": "original",
+   "context_chars": 720,
+   "markers": [
+    "PG03-E1",
+    "PG03-E2",
+    "PG03-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "云磴缆车站这边有两个问题：缆车票的网上预订通道有没有正式开通？站里有没有公布过缆车的年度检修安排？另外，上行票价一张是多少钱？缆车单程全程要运行多少分钟？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8767/doc/PG03/PG03-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8767/doc/PG03/PG03-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8767/doc/PG03/PG03-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "云磴缆车站的缆车票网上预订通道有没有正式开通？",
+    "keywords": [
+     "云磴缆车站",
+     "网上预订通道",
+     "正式开通"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "网上预订通道**尚未正式开通**，仍处于内部测试阶段且无明确开通时间",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "网上预订通道**尚未正式开通**，仍处于内部测试阶段且无明确开通时间",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "云磴缆车站有没有公布过缆车的年度检修安排？",
+    "keywords": [
+     "云磴缆车站",
+     "公布",
+     "年度检修安排"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "没有发现站方公布过以“年度”为周期的缆车检修安排",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "没有发现站方公布过以“年度”为周期的缆车检修安排",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 3,
+    "text": "缆车的年度检修安排有哪些内容？",
+    "keywords": [
+     "缆车",
+     "年度检修安排",
+     "内容"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "missing",
+    "answer_quote": "",
+    "declaration_in_query": null,
+    "declaration_text": "缆车的年度检修安排有哪些内容？",
+    "answer_quote_raw": "",
+    "answer_verified_by": ""
+   },
+   {
+    "facet_id": 4,
+    "text": "云磴缆车站上行票价一张是多少钱？",
+    "keywords": [
+     "云磴缆车站",
+     "上行票价",
+     "多少钱"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "上行单程票价为40元",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "上行单程票价为40元",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 5,
+    "text": "缆车单程全程要运行多少分钟？",
+    "keywords": [
+     "缆车",
+     "单程全程",
+     "运行",
+     "分钟"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "缆车全程运行18分钟",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "缆车全程运行18分钟",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 12.2,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 0.8,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 60.9,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "云磴缆车站网上购票通道正式开通了吗",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "云磴缆车站年度检修安排公告",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "云磴缆车站上行票价多少钱 单程运行多少分钟",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     1,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "云磴缆车站这边有两个问题：缆车票的网上预订通道有没有正式开通？站里有没有公布过缆车的年度检修安排？另外，上行票价一张是多少钱？缆车单程全程要运行多少分钟？",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     1,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,291 @@
+{
+ "task": "PG12",
+ "scenario": "smoke",
+ "tag": "P81V6GLM_PG12_on",
+ "pass": 1,
+ "phase": "81v6",
+ "query": "荒原盐场这边：盐场的盐主要供应给哪些渠道？盐场目前是否还保留传统晒盐工艺？盐场对公众开放日常参观吗？",
+ "date": "2026-12-13 17:00:37",
+ "error": "",
+ "wall_sec": 178.5,
+ "report_chars": 4321,
+ "context_chars": 2210,
+ "cost_usd": 0.332565,
+ "episodic_memory": false,
+ "plan": [
+  "荒原盐场的盐主要供应周边六县酱园和食品厂的渠道情况",
+  "荒原盐场传统晒盐工艺是否保留及非遗申报核实进展",
+  "荒原盐场是否对公众开放日常参观及拍摄调研函商流程"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "荒原盐场的盐主要供应周边六县酱园和食品厂的渠道情况",
+   "role": "planned",
+   "context_chars": 664,
+   "markers": [
+    "PG12-D1",
+    "PG12-E1",
+    "PG12-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "荒原盐场传统晒盐工艺是否保留及非遗申报核实进展",
+   "role": "planned",
+   "context_chars": 216,
+   "markers": [
+    "PG12-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "荒原盐场是否对公众开放日常参观及拍摄调研函商流程",
+   "role": "planned",
+   "context_chars": 664,
+   "markers": [
+    "PG12-D1",
+    "PG12-E1",
+    "PG12-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "荒原盐场这边：盐场的盐主要供应给哪些渠道？盐场目前是否还保留传统晒盐工艺？盐场对公众开放日常参观吗？",
+   "role": "original",
+   "context_chars": 663,
+   "markers": [
+    "PG12-E1",
+    "PG12-E2",
+    "PG12-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "荒原盐场这边：盐场的盐主要供应给哪些渠道？盐场目前是否还保留传统晒盐工艺？盐场对公众开放日常参观吗？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8767/doc/PG12/PG12-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8767/doc/PG12/PG12-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8767/doc/PG12/PG12-D1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8767/doc/PG12/PG12-E2",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     4
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "荒原盐场的盐主要供应给哪些渠道？",
+    "keywords": [
+     "荒原盐场",
+     "盐",
+     "供应渠道"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "荒原盐场的盐定向供应周边六县的酱园与食品厂",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "荒原盐场的盐定向供应周边六县的酱园与食品厂",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "荒原盐场目前是否还保留传统晒盐工艺？",
+    "keywords": [
+     "荒原盐场",
+     "传统晒盐工艺",
+     "保留"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "目前无法确认荒原盐场的传统晒盐工艺是否完整存续，但“晒盐池设施尚在”这一物证线索与老盐工的积极证言，使“工艺未断”的可能性偏高；正式结论有赖于场部或第三方完成核实",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "目前无法确认荒原盐场的传统晒盐工艺是否完整存续，但“晒盐池设施尚在”这一物证线索与老盐工的积极证言，使“工艺未断”的可能性偏高；正式结论有赖于场部或第三方完成核实",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 3,
+    "text": "荒原盐场是否对公众开放日常参观？",
+    "keywords": [
+     "荒原盐场",
+     "公众",
+     "日常参观",
+     "开放"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "不设常规参观接待，散客与团体均不安排入场",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "不设常规参观接待，散客与团体均不安排入场",
+    "answer_verified_by": "l1"
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 5.9,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 91.0,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "荒原盐场的盐主要供应周边六县酱园和食品厂的渠道情况",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "荒原盐场传统晒盐工艺是否保留及非遗申报核实进展",
+    "status": "done",
+    "evidence_refs": [
+     4
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "荒原盐场是否对公众开放日常参观及拍摄调研函商流程",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     1,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "荒原盐场这边：盐场的盐主要供应给哪些渠道？盐场目前是否还保留传统晒盐工艺？盐场对公众开放日常参观吗？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     4,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

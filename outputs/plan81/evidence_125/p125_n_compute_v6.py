@@ -43,12 +43,15 @@ TASKS = [f"PG{i:02d}" for i in range(1, 15)]
 
 
 def main() -> int:
-    eval_path = HERE / "pipeline_eval" / "p81_v6" / "evaluator_results.json"
-    mapping_path = HERE / "mapping" / "p81_v6.json"
+    suffix = f"_{RUN_TAG}" if RUN_TAG else ""
+    eval_path = HERE / "pipeline_eval" / f"p81_v6{suffix}" / "evaluator_results.json"
+    mapping_path = HERE / "mapping" / f"p81_v6{suffix}.json"
     batch_path = WORK / "batch.json"
     tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
-    ratings = json.loads(eval_path.read_text(encoding="utf-8"))["consensus"]
-    mappings = json.loads(mapping_path.read_text(encoding="utf-8"))["consensus"]
+    ratings_data = json.loads(eval_path.read_text(encoding="utf-8"))
+    mapping_data = json.loads(mapping_path.read_text(encoding="utf-8"))
+    ratings = ratings_data.get("consensus") or (ratings_data.get("summary") or {})["consensus"]
+    mappings = mapping_data.get("consensus") or (mapping_data.get("summary") or {})["consensus"]
     batch = json.loads(batch_path.read_text(encoding="utf-8"))
     faulty_units = set(batch.get("summary", {}).get("faulty_after_rerun") or [])
     error_units = {

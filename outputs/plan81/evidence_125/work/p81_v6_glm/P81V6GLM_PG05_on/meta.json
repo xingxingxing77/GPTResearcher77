@@ -1,0 +1,380 @@
+{
+ "task": "PG05",
+ "scenario": "smoke",
+ "tag": "P81V6GLM_PG05_on",
+ "pass": 1,
+ "phase": "81v6",
+ "query": "请把瓯岭茶苗圃、藏珑盆景园和朴圳花木场放在一起对比：三家谁的育苗大棚面积最大？三家谁的建园时间最早？三家哪家去年接待参观的次数最多？",
+ "date": "2026-12-13 16:51:10",
+ "error": "",
+ "wall_sec": 198.5,
+ "report_chars": 4181,
+ "context_chars": 2835,
+ "cost_usd": 0.422565,
+ "episodic_memory": false,
+ "plan": [
+  "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家育苗大棚面积分别是多少，谁的最大",
+  "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家园圃的建园年份，哪家成立最早",
+  "去年瓯岭茶苗圃、藏珑盆景园和朴圳花木场接待参观次数统计对比，哪家最多"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家育苗大棚面积分别是多少，谁的最大",
+   "role": "planned",
+   "context_chars": 708,
+   "markers": [
+    "PG05-E1",
+    "PG05-E2",
+    "PG05-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "去年瓯岭茶苗圃、藏珑盆景园和朴圳花木场接待参观次数统计对比，哪家最多",
+   "role": "planned",
+   "context_chars": 708,
+   "markers": [
+    "PG05-E1",
+    "PG05-E2",
+    "PG05-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "请把瓯岭茶苗圃、藏珑盆景园和朴圳花木场放在一起对比：三家谁的育苗大棚面积最大？三家谁的建园时间最早？三家哪家去年接待参观的次数最多？",
+   "role": "original",
+   "context_chars": 708,
+   "markers": [
+    "PG05-E1",
+    "PG05-E2",
+    "PG05-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家园圃的建园年份，哪家成立最早",
+   "role": "planned",
+   "context_chars": 708,
+   "markers": [
+    "PG05-E1",
+    "PG05-E2",
+    "PG05-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "请把瓯岭茶苗圃、藏珑盆景园和朴圳花木场放在一起对比：三家谁的育苗大棚面积最大？三家谁的建园时间最早？三家哪家去年接待参观的次数最多？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8767/doc/PG05/PG05-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4,
+     2
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8767/doc/PG05/PG05-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4,
+     2
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8767/doc/PG05/PG05-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     3,
+     4,
+     2
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家的育苗大棚面积分别是多少？",
+    "keywords": [
+     "育苗大棚面积",
+     "瓯岭茶苗圃",
+     "藏珑盆景园",
+     "朴圳花木场"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "**育苗大棚面积最大：瓯岭茶苗圃**，面积达 2600 平方米（[1](http://127.0.0.1:8767/doc/PG05/PG05-E1)）；",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "**育苗大棚面积最大：瓯岭茶苗圃**，面积达 2600 平方米（[1](http://127.0.0.1:8767/doc/PG05/PG05-E1)）；",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家的建园时间分别是什么时候？",
+    "keywords": [
+     "建园时间",
+     "瓯岭茶苗圃",
+     "藏珑盆景园",
+     "朴圳花木场"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": "",
+    "declaration_in_query": null,
+    "declaration_text": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家的建园时间分别是什么时候？",
+    "answer_quote_raw": "朴圳花木场 1979 年建园，比藏珑盆景园（1988 年）早 9 年，比瓯岭茶苗圃（2003 年）早 24 年（[2](http://127.0.0.1:8767/doc/PG05/PG05-E2)）。",
+    "answer_verified_by": ""
+   },
+   {
+    "facet_id": 3,
+    "text": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家去年接待参观的次数分别是多少？",
+    "keywords": [
+     "去年",
+     "接待参观次数",
+     "瓯岭茶苗圃",
+     "藏珑盆景园",
+     "朴圳花木场"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "瓯岭虽建圃最晚（2003 年），却拥有三家中最大的育苗设施（2600 ㎡），而参观批次垫底（仅 4 次）（[1](http://127.0.0.1:8767/doc/PG05/PG05-E1)；[3](http://127.0.0.1:8767/doc/PG05/PG05-E3)）。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "瓯岭虽建圃最晚（2003 年），却拥有三家中最大的育苗设施（2600 ㎡），而参观批次垫底（仅 4 次）（[1](http://127.0.0.1:8767/doc/PG05/PG05-E1)；[3](http://127.0.0.1:8767/doc/PG05/PG05-E3)）。",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 4,
+    "text": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家谁的育苗大棚面积最大？",
+    "keywords": [
+     "对比",
+     "育苗大棚面积",
+     "最大"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": "",
+    "declaration_in_query": null,
+    "declaration_text": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家谁的育苗大棚面积最大？",
+    "answer_quote_raw": "**育苗大棚面积最大：瓯岭茶苗圃**，面积达 2600 平方米（[1](http://127.0.0.1:8767/doc/PG05/PG05-E1)）；",
+    "answer_verified_by": ""
+   },
+   {
+    "facet_id": 5,
+    "text": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家谁的建园时间最早？",
+    "keywords": [
+     "对比",
+     "建园时间",
+     "最早"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": "",
+    "declaration_in_query": null,
+    "declaration_text": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家谁的建园时间最早？",
+    "answer_quote_raw": "**建园时间最早：朴圳花木场**，1979 年即已成立（[2](http://127.0.0.1:8767/doc/PG05/PG05-E2)）；",
+    "answer_verified_by": ""
+   },
+   {
+    "facet_id": 6,
+    "text": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家哪家去年接待参观的次数最多？",
+    "keywords": [
+     "对比",
+     "去年",
+     "接待参观次数",
+     "最多"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "unknown",
+    "answer_quote": "",
+    "declaration_in_query": null,
+    "declaration_text": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家哪家去年接待参观的次数最多？",
+    "answer_quote_raw": "**去年接待参观次数最多：藏珑盆景园**，全年达 21 次（[3](http://127.0.0.1:8767/doc/PG05/PG05-E3)）。",
+    "answer_verified_by": ""
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 14.9,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 0.3333333333333333,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 90.2,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家育苗大棚面积分别是多少，谁的最大",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家园圃的建园年份，哪家成立最早",
+    "status": "done",
+    "evidence_refs": [
+     2,
+     1,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "去年瓯岭茶苗圃、藏珑盆景园和朴圳花木场接待参观次数统计对比，哪家最多",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     1,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "请把瓯岭茶苗圃、藏珑盆景园和朴圳花木场放在一起对比：三家谁的育苗大棚面积最大？三家谁的建园时间最早？三家哪家去年接待参观的次数最多？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     3,
+     2
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

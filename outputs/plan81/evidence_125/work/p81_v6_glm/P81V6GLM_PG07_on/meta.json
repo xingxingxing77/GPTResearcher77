@@ -1,0 +1,461 @@
+{
+ "task": "PG07",
+ "scenario": "smoke",
+ "tag": "P81V6GLM_PG07_on",
+ "pass": 1,
+ "phase": "81v6",
+ "query": "我想把竹隐竹器厂和沄溪竹纤维公司放在一起比一比：两家哪一家成立得更早？哪一家用工规模更大？两家产品谁的售价更高？",
+ "date": "2026-12-13 16:54:42",
+ "error": "",
+ "wall_sec": 227.0,
+ "report_chars": 5199,
+ "context_chars": 2755,
+ "cost_usd": 0.46723000000000003,
+ "episodic_memory": false,
+ "plan": [
+  "竹隐竹器厂和沄溪竹纤维公司分别成立于哪一年 哪家成立更早",
+  "竹隐竹器厂和沄溪竹纤维公司用工人数对比 哪家规模更大",
+  "竹隐竹器厂和沄溪竹纤维公司产品售价对比 哪家定价更高"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "竹隐竹器厂和沄溪竹纤维公司分别成立于哪一年 哪家成立更早",
+   "role": "planned",
+   "context_chars": 688,
+   "markers": [
+    "PG07-E1",
+    "PG07-E2",
+    "PG07-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "竹隐竹器厂和沄溪竹纤维公司用工人数对比 哪家规模更大",
+   "role": "planned",
+   "context_chars": 688,
+   "markers": [
+    "PG07-E1",
+    "PG07-E2",
+    "PG07-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "竹隐竹器厂和沄溪竹纤维公司产品售价对比 哪家定价更高",
+   "role": "planned",
+   "context_chars": 688,
+   "markers": [
+    "PG07-E1",
+    "PG07-E2",
+    "PG07-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "我想把竹隐竹器厂和沄溪竹纤维公司放在一起比一比：两家哪一家成立得更早？哪一家用工规模更大？两家产品谁的售价更高？",
+   "role": "original",
+   "context_chars": 688,
+   "markers": [
+    "PG07-E1",
+    "PG07-E2",
+    "PG07-E3"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "我想把竹隐竹器厂和沄溪竹纤维公司放在一起比一比：两家哪一家成立得更早？哪一家用工规模更大？两家产品谁的售价更高？",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8767/doc/PG07/PG07-E3",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8767/doc/PG07/PG07-E2",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8767/doc/PG07/PG07-E1",
+    "first_query_id": 1,
+    "query_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "竹隐竹器厂成立于什么时候？",
+    "keywords": [
+     "竹隐竹器厂",
+     "成立时间"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "竹隐竹器厂1983年就在老街上开工",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "竹隐竹器厂1983年就在老街上开工",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 2,
+    "text": "沄溪竹纤维公司成立于什么时候？",
+    "keywords": [
+     "沄溪竹纤维公司",
+     "成立时间"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "沄溪竹纤维公司迟至2016年才在工业园注册成立",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "沄溪竹纤维公司迟至2016年才在工业园注册成立",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 3,
+    "text": "竹隐竹器厂和沄溪竹纤维公司哪一家成立得更早？",
+    "keywords": [
+     "竹隐竹器厂",
+     "沄溪竹纤维公司",
+     "成立时间",
+     "比较"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "其于1983年即在老街开工，而沄溪竹纤维公司迟至2016年才在工业园注册成立，两者相差33年（由1983年与2016年相减得出）",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "其于1983年即在老街开工，而沄溪竹纤维公司迟至2016年才在工业园注册成立，两者相差33年（由1983年与2016年相减得出）",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 4,
+    "text": "竹隐竹器厂的用工规模有多大？",
+    "keywords": [
+     "竹隐竹器厂",
+     "用工规模",
+     "人数"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "竹隐竹器厂常年用工三十余人",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "竹隐竹器厂常年用工三十余人",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 5,
+    "text": "沄溪竹纤维公司的用工规模有多大？",
+    "keywords": [
+     "沄溪竹纤维公司",
+     "用工规模",
+     "人数"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "沄溪竹纤维公司两条自动线开足也只需二十人上下",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "沄溪竹纤维公司两条自动线开足也只需二十人上下",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 6,
+    "text": "竹隐竹器厂和沄溪竹纤维公司哪一家用工规模更大？",
+    "keywords": [
+     "竹隐竹器厂",
+     "沄溪竹纤维公司",
+     "用工规模",
+     "比较"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "竹隐竹器厂常年用工三十余人，手艺活离不开人；沄溪竹纤维公司两条自动线开足也只需二十人上下",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "竹隐竹器厂常年用工三十余人，手艺活离不开人；沄溪竹纤维公司两条自动线开足也只需二十人上下",
+    "answer_verified_by": "l1"
+   },
+   {
+    "facet_id": 7,
+    "text": "竹隐竹器厂的产品售价是多少？",
+    "keywords": [
+     "竹隐竹器厂",
+     "产品",
+     "售价"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "missing",
+    "answer_quote": "",
+    "declaration_in_query": null,
+    "declaration_text": "竹隐竹器厂的产品售价是多少？",
+    "answer_quote_raw": "",
+    "answer_verified_by": ""
+   },
+   {
+    "facet_id": 8,
+    "text": "沄溪竹纤维公司的产品售价是多少？",
+    "keywords": [
+     "沄溪竹纤维公司",
+     "产品",
+     "售价"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "missing",
+    "answer_quote": "",
+    "declaration_in_query": null,
+    "declaration_text": "沄溪竹纤维公司的产品售价是多少？",
+    "answer_quote_raw": "",
+    "answer_verified_by": ""
+   },
+   {
+    "facet_id": 9,
+    "text": "竹隐竹器厂和沄溪竹纤维公司的产品谁的售价更高？",
+    "keywords": [
+     "竹隐竹器厂",
+     "沄溪竹纤维公司",
+     "产品",
+     "售价",
+     "比较"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "missing",
+    "answer_quote": "",
+    "declaration_in_query": null,
+    "declaration_text": "竹隐竹器厂和沄溪竹纤维公司的产品谁的售价更高？",
+    "answer_quote_raw": "",
+    "answer_verified_by": ""
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 25.7,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 0.6666666666666666,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 90.5,
+  "answer_coverage_error": "",
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "竹隐竹器厂和沄溪竹纤维公司分别成立于哪一年 哪家成立更早",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "竹隐竹器厂和沄溪竹纤维公司用工人数对比 哪家规模更大",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "竹隐竹器厂和沄溪竹纤维公司产品售价对比 哪家定价更高",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "我想把竹隐竹器厂和沄溪竹纤维公司放在一起比一比：两家哪一家成立得更早？哪一家用工规模更大？两家产品谁的售价更高？",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}
