@@ -29,15 +29,15 @@ sys.path.insert(0, str(ROOT / "outputs" / "plan81" / "evidence_125"))
 import p125_k_compute_v5 as base  # noqa: E402
 
 FROZEN = ROOT / "outputs" / "wm_eval_partial_v5" / "frozen"
-WORK = HERE / "work" / "p84_v5"
-PREFIX = "P84V5"
+WORK = HERE / "work" / "p81_v5_plan84"
+PREFIX = "P81V5PLAN84"
 
 
 def main() -> int:
     tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
     batch = json.loads((WORK / "batch.json").read_text(encoding="utf-8"))
-    mapping_data = json.loads((HERE / "mapping" / "p84_v5.json").read_text(encoding="utf-8"))
-    ratings_data = json.loads((HERE / "pipeline_eval" / "p84_v5" / "evaluator_results.json").read_text(encoding="utf-8"))
+    mapping_data = json.loads((HERE / "mapping" / "p81_v5_plan84.json").read_text(encoding="utf-8"))
+    ratings_data = json.loads((HERE / "pipeline_eval" / "p81_v5_plan84" / "evaluator_results.json").read_text(encoding="utf-8"))
     mappings = mapping_data.get("consensus") or mapping_data["summary"]["consensus"]
     ratings = ratings_data.get("consensus") or ratings_data["summary"]["consensus"]
     faulty = set((batch.get("summary") or {}).get("faulty_after_rerun") or [])

@@ -14,7 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MAPPING = HERE / "mapping"
-EVAL = HERE / "pipeline_eval" / "p84_v5"
+EVAL = HERE / "pipeline_eval" / "p81_v5_plan84"
 
 
 def load(path: Path):

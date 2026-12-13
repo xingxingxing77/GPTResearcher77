@@ -13,8 +13,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 FROZEN = ROOT / "outputs" / "wm_eval_partial_v5" / "frozen"
-WORK = HERE / "work" / "p84_v5"
-PREFIX = "P84V5"
+WORK = HERE / "work" / "p81_v5_plan84"
+PREFIX = "P81V5PLAN84"
 DECL_RE = re.compile(r"\n##\s*(?:未覆盖/未完成方面|需要确认的信息)", re.S)
 
 
@@ -39,9 +39,9 @@ def main() -> None:
         report = (WORK / f"{PREFIX}_{tid}_on" / "report.md").read_text(encoding="utf-8")
         ratings.append({"task_id": tid, "sub_questions": subs, "report_body": report_body(report)})
     (HERE / "mapping").mkdir(exist_ok=True)
-    (HERE / "pipeline_eval" / "p84_v5").mkdir(parents=True, exist_ok=True)
+    (HERE / "pipeline_eval" / "p81_v5_plan84").mkdir(parents=True, exist_ok=True)
     (HERE / "mapping" / "mapping_input.json").write_text(json.dumps(mapping, ensure_ascii=False, indent=1), encoding="utf-8")
-    (HERE / "pipeline_eval" / "p84_v5" / "ratings_input.json").write_text(json.dumps(ratings, ensure_ascii=False, indent=1), encoding="utf-8")
+    (HERE / "pipeline_eval" / "p81_v5_plan84" / "ratings_input.json").write_text(json.dumps(ratings, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({
         "tasks": len(mapping),
         "sub_questions": sum(len(x["sub_questions"]) for x in mapping),
