@@ -1,0 +1,20 @@
+{
+ "evidence": "outputs/plan89/evidence_133",
+ "plan": "plan/89",
+ "written_at": "2026-12-14T22:07:28",
+ "head_at_write": "31fe22f302e979fc361799e0b411b5ab2eed9b8e",
+ "result": "括号标签去重：存档重放 12 单元，抑制 11 个与方面原文重复的标签，保留 26 个有信息标签，行数/引句/正文不变，0 失败；门 1 489/489；审计 0 命中；花费 0。",
+ "file_count": 2,
+ "files": [
+  {
+   "path": "p133_a_rerender.py",
+   "bytes": 6840,
+   "sha256": "5962e04b2dcb9864db1533f75e3f799617c30d98dd6914b36e7489c18fc44aa0"
+  },
+  {
+   "path": "rerender_check.json",
+   "bytes": 2084,
+   "sha256": "731620d54c5b23dd5db90f1a421a99f40d1b3d03ee99883fae74ee364824f238"
+  }
+ ]
+}
