@@ -1,0 +1,345 @@
+{
+ "exam": "existence_confirmation_v5r2",
+ "model": "deepseek-v4.1-flash",
+ "before": {
+  "pass": true,
+  "batch": {
+   "model": "deepseek-v4.1-flash",
+   "run_tag": "after",
+   "cost_usd": 4.54209,
+   "product_commit": "74974e02950b8a2d551360c81b1d1a906decd881"
+  },
+  "criteria": {
+   "absence_section_complete": {
+    "kind": "修法目标",
+    "step": "印声明",
+    "missing": 0,
+    "quote_failures": 0,
+    "pass": true,
+    "ids": [],
+    "quote_failure_rows": []
+   },
+   "absence_not_in_gap_section": {
+    "kind": "修法目标",
+    "step": "核对答案 + 印声明",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "unknown_declarations_at_most_2": {
+    "kind": "修法目标",
+    "step": "核对答案",
+    "value": 0,
+    "subq_ids": [],
+    "pass": true
+   },
+   "partial_declarations_all_named": {
+    "kind": "修法目标",
+    "step": "印声明",
+    "value": 1,
+    "unnamed": 0,
+    "pass": true,
+    "rows": []
+   },
+   "blind_answered_but_fully_unknown_zero": {
+    "kind": "修法目标",
+    "step": "核对答案和印声明",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "overclaim_zero": {
+    "kind": "冒充已答",
+    "step": "核对答案 + 印声明",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "silent_miss_zero": {
+    "kind": "防改坏",
+    "step": "检索到写报告整条链",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "plan_coverage_at_least_35_of_36": {
+    "kind": "防改坏",
+    "step": "拆小问题（本轮未改）",
+    "value": 36,
+    "denominator": 36,
+    "pass": true,
+    "unmapped": []
+   },
+   "fact_alias_hit_at_least_13_of_15": {
+    "kind": "防改坏",
+    "step": "写报告（本轮未改）",
+    "value": 15,
+    "denominator": 15,
+    "pass": true
+   },
+   "overreach_zero": {
+    "kind": "防改坏",
+    "step": "印声明",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "errors_zero": {
+    "kind": "防改坏",
+    "step": "整条流程稳定性",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "empty_reports_zero": {
+    "kind": "防改坏",
+    "step": "整条流程稳定性",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "fallback_units_zero": {
+    "kind": "防改坏",
+    "step": "拆小问题（本轮未改）",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "dropped_facets_zero": {
+    "kind": "防改坏",
+    "step": "拆小问题（本轮未改）",
+    "value": 0,
+    "pass": true
+   },
+   "model_identity_recorded": {
+    "kind": "记录项",
+    "step": "跑批配置",
+    "models": [
+     "deepseek-v4.1-flash"
+    ],
+    "calls": 62,
+    "pass": true
+   }
+  },
+  "observation": {
+   "answer_coverage": 1.0,
+   "absence_lines": 14,
+   "pattern_alias_hit": {
+    "value": 15,
+    "denominator": 15
+   },
+   "performance": {
+    "wall_sec_median": 286.5,
+    "wall_sec_p95": 446.0,
+    "cost_usd": 4.54209
+   }
+  }
+ },
+ "after": {
+  "pass": true,
+  "batch": {
+   "model": "deepseek-v4.1-flash",
+   "run_tag": "after88",
+   "cost_usd": 3.96086,
+   "product_commit": "7174a126547904e2c36187246b9958f58583fca7"
+  },
+  "criteria": {
+   "absence_section_complete": {
+    "kind": "修法目标",
+    "step": "印声明",
+    "missing": 0,
+    "quote_failures": 0,
+    "pass": true,
+    "ids": [],
+    "quote_failure_rows": []
+   },
+   "absence_not_in_gap_section": {
+    "kind": "修法目标",
+    "step": "核对答案 + 印声明",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "unknown_declarations_at_most_2": {
+    "kind": "修法目标",
+    "step": "核对答案",
+    "value": 1,
+    "subq_ids": [
+     "PE07-S2"
+    ],
+    "pass": true
+   },
+   "partial_declarations_all_named": {
+    "kind": "修法目标",
+    "step": "印声明",
+    "value": 0,
+    "unnamed": 0,
+    "pass": true,
+    "rows": []
+   },
+   "fact_gap_labels_complete": {
+    "kind": "修法目标",
+    "step": "核对答案 + 印声明",
+    "checked": 0,
+    "missing": 0,
+    "pass": true,
+    "ids": []
+   },
+   "fact_absence_labels_complete": {
+    "kind": "修法目标",
+    "step": "印声明",
+    "checked": 19,
+    "missing": 0,
+    "pass": true,
+    "ids": []
+   },
+   "fact_confirm_labels_complete": {
+    "kind": "修法目标",
+    "step": "印声明",
+    "checked": 13,
+    "missing": 0,
+    "pass": true,
+    "ids": []
+   },
+   "fact_labels_in_facet": {
+    "kind": "修法目标",
+    "step": "印声明",
+    "value": 0,
+    "pass": true,
+    "rows": []
+   },
+   "no_facts_declared_honest": {
+    "kind": "修法目标",
+    "step": "印声明",
+    "checked": 1,
+    "missing": 0,
+    "pass": true,
+    "ids": []
+   },
+   "overclaim_zero": {
+    "kind": "冒充已答",
+    "step": "核对答案 + 印声明",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "silent_miss_zero": {
+    "kind": "防改坏",
+    "step": "检索到写报告整条链",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "plan_coverage_at_least_35_of_36": {
+    "kind": "防改坏",
+    "step": "拆小问题（本轮未改）",
+    "value": 36,
+    "denominator": 36,
+    "pass": true,
+    "unmapped": []
+   },
+   "fact_alias_hit_at_least_13_of_15": {
+    "kind": "防改坏",
+    "step": "写报告（本轮未改）",
+    "value": 13,
+    "denominator": 74,
+    "pass": true
+   },
+   "overreach_zero": {
+    "kind": "防改坏",
+    "step": "印声明",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "errors_zero": {
+    "kind": "防改坏",
+    "step": "整条流程稳定性",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "empty_reports_zero": {
+    "kind": "防改坏",
+    "step": "整条流程稳定性",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "fallback_units_zero": {
+    "kind": "防改坏",
+    "step": "拆小问题（本轮未改）",
+    "value": 0,
+    "pass": true,
+    "ids": []
+   },
+   "dropped_facets_zero": {
+    "kind": "防改坏",
+    "step": "拆小问题（本轮未改）",
+    "value": 0,
+    "pass": true
+   },
+   "model_identity_recorded": {
+    "kind": "记录项",
+    "step": "跑批配置",
+    "models": [
+     "deepseek-v4.1-flash"
+    ],
+    "calls": 62,
+    "pass": true
+   }
+  },
+  "observation": {
+   "answer_coverage": 1.0,
+   "absence_lines": 19,
+   "blind_answered_but_fully_unknown": {
+    "value": 1,
+    "ids": [
+     "PE07-S2"
+    ],
+    "note": "诊断项，不是计划 88 的及格线；反映引句校验对同义改写的严格度"
+   },
+   "absence_display_mismatches": 0,
+   "fact_coverage": 0.7972972972972973,
+   "facts_total": 74,
+   "facts_met": 59,
+   "pattern_alias_hit": {
+    "value": 15,
+    "denominator": 74
+   },
+   "performance": {
+    "wall_sec_median": 170.8,
+    "wall_sec_p95": 290.8,
+    "cost_usd": 3.96086
+   }
+  }
+ },
+ "comparisons": {
+  "unknown_not_higher_than_before": {
+   "kind": "防改坏",
+   "step": "核对答案",
+   "before": 0,
+   "after": 1,
+   "pass": false
+  },
+  "plan_coverage_not_below_before_minus_1": {
+   "kind": "防改坏",
+   "step": "拆小问题（本轮未改）",
+   "before": 36,
+   "after": 36,
+   "pass": true
+  },
+  "fact_alias_not_below_before_minus_1": {
+   "kind": "防改坏",
+   "step": "写报告（本轮未改）",
+   "before": 15,
+   "after": 13,
+   "pass": false
+  }
+ },
+ "actions": {
+  "unknown_not_higher_than_before": "撤销本轮产品改动",
+  "fact_alias_not_below_before_minus_1": "撤销本轮产品改动"
+ },
+ "verdict": "不过"
+}

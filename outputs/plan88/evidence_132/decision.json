@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-14",
+ "user_ruling": "采纳计划 88，两条相对线记为测量问题",
+ "absolute_criteria": "全过",
+ "relative_lines": {
+  "unknown_not_higher_than_before": {
+   "first_pass": 1,
+   "recheck": 0,
+   "first_pass_ids": [
+    "PE07-S2"
+   ],
+   "diagnosis": "模型摘句改写原句，逐字校验判未确认；报告正文实际答了；复验 0，单遍波动"
+  },
+  "fact_alias_not_below_before_minus_1": {
+   "first_pass": 13,
+   "baseline": 15,
+   "missed_fact_ids": [
+    "PE09-F1",
+    "PE09-F2"
+   ],
+   "diagnosis": "两条都是 uncertain_existence 事实，报告用同义说法答了；字面别名是下限；预注册依据写“留 2 条余量”，相对句只许掉 1，属预注册自相矛盾"
+  }
+ },
+ "display_debt": "15/59 条事实标签与方面原文相同，声明重复；下一轮纯展示修复，可从存档 slots 重放"
+}
