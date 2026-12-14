@@ -1,0 +1,20 @@
+{
+ "evidence": "outputs/plan87/evidence_131",
+ "plan": "plan/87",
+ "written_at": "2026-12-14T20:28:21",
+ "head_at_write": "4d443f31fed89dbb9deb94f197b30ac34b3b0b42",
+ "result": "展示清洗已实现并检查：34 句真实引句清洗后 0 残留标记、0 空引句、0 新增字符；两个小节行数 14+20 不变；门 1 474/474；审计 0 命中；花费 0。",
+ "file_count": 2,
+ "files": [
+  {
+   "path": "p131_a_rerender.py",
+   "bytes": 4041,
+   "sha256": "c984ab485dd00dfa84116d16debfca90a083afe516750b24dc799ded9d12e384"
+  },
+  {
+   "path": "rerender_check.json",
+   "bytes": 1300,
+   "sha256": "ecb0df67775c9755967eea332b627de2c8314464a6ede144e726e22ec929c6d1"
+  }
+ ]
+}

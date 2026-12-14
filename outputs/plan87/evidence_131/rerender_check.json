@@ -1,0 +1,75 @@
+{
+ "note": "存档 meta 不含 slot 明细，本检查对报告已印出的真实引句做清洗；集成行为由单测覆盖",
+ "units": [
+  {
+   "task": "PE01",
+   "absence_lines": 1,
+   "confirm_lines": 1
+  },
+  {
+   "task": "PE02",
+   "absence_lines": 2,
+   "confirm_lines": 0
+  },
+  {
+   "task": "PE03",
+   "absence_lines": 2,
+   "confirm_lines": 1
+  },
+  {
+   "task": "PE04",
+   "absence_lines": 0,
+   "confirm_lines": 2
+  },
+  {
+   "task": "PE05",
+   "absence_lines": 0,
+   "confirm_lines": 3
+  },
+  {
+   "task": "PE06",
+   "absence_lines": 2,
+   "confirm_lines": 0
+  },
+  {
+   "task": "PE07",
+   "absence_lines": 0,
+   "confirm_lines": 0
+  },
+  {
+   "task": "PE08",
+   "absence_lines": 0,
+   "confirm_lines": 1
+  },
+  {
+   "task": "PE09",
+   "absence_lines": 0,
+   "confirm_lines": 2
+  },
+  {
+   "task": "PE10",
+   "absence_lines": 4,
+   "confirm_lines": 0
+  },
+  {
+   "task": "PE11",
+   "absence_lines": 0,
+   "confirm_lines": 6
+  },
+  {
+   "task": "PE12",
+   "absence_lines": 3,
+   "confirm_lines": 4
+  }
+ ],
+ "checks": {
+  "absence_lines": 14,
+  "confirmation_lines": 20,
+  "quotes_checked": 34,
+  "cleaned_length_max": 83,
+  "cleaned_length_median": 35.0,
+  "failures": 0,
+  "pass": true
+ },
+ "failure_rows": []
+}
