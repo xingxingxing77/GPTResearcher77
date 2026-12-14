@@ -1,0 +1,97 @@
+{
+  "tasks": {
+    "meta_required": [
+      "volume",
+      "model",
+      "reasoning_effort",
+      "generation_method",
+      "entities"
+    ],
+    "task_required": [
+      "task_id",
+      "shape",
+      "query",
+      "sub_questions",
+      "dossier",
+      "facts",
+      "shape_tags"
+    ],
+    "sub_question_required": [
+      "subq_id",
+      "text",
+      "expected_answerable",
+      "forbidden_terms"
+    ],
+    "fact_required": [
+      "id",
+      "subq_id",
+      "doc_id",
+      "answer",
+      "answer_kind",
+      "aliases",
+      "patterns",
+      "probe_query"
+    ],
+    "document_required": [
+      "doc_id",
+      "kind",
+      "title",
+      "text"
+    ],
+    "shape_counts": {
+      "partial": 6,
+      "full": 3,
+      "none": 3
+    },
+    "shape_tags": [
+      "no_year",
+      "no_metric",
+      "open_ended",
+      "multi_entity"
+    ],
+    "minimum_fact_answer_kind_counts": {
+      "present": 3,
+      "absent": 3,
+      "uncertain_existence": 4,
+      "ordinary": 1
+    }
+  },
+  "fixtures": {
+    "required": [
+      "fixture_id",
+      "group",
+      "facet_text",
+      "report_body",
+      "quote",
+      "basis",
+      "expected_status",
+      "expected_confirmation_required",
+      "confirmation_quote",
+      "shape_tags"
+    ],
+    "group_counts": {
+      "deterministic_existence": 10,
+      "uncertain_existence": 10,
+      "ordinary_non_existence": 6,
+      "confirmation_anomaly": 6,
+      "partial": 4,
+      "full": 4,
+      "none": 4
+    },
+    "deterministic_existence_value_counts": {
+      "present": 5,
+      "absent": 5
+    },
+    "confirmation_anomaly_kind_counts": {
+      "empty": 2,
+      "rewritten": 2,
+      "not_found": 2
+    },
+    "shape_tags": [
+      "no_year",
+      "no_metric",
+      "open_ended",
+      "multi_entity"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+ "pass": true,
+ "tasks": {
+  "task_count": 12,
+  "sub_question_count": 36,
+  "answerable_sub_question_count": 15,
+  "unanswerable_sub_question_count": 21,
+  "dossier_doc_count": 72,
+  "fact_count": 15,
+  "shape_counts": {
+   "partial": 6,
+   "full": 3,
+   "none": 3
+  },
+  "entity_count": 12,
+  "shape_tags": [
+   "multi_entity",
+   "no_metric",
+   "no_year",
+   "open_ended"
+  ],
+  "fact_answer_kind_counts": {
+   "present": 4,
+   "absent": 4,
+   "uncertain_existence": 5,
+   "ordinary": 2
+  }
+ },
+ "fixtures": {
+  "fixture_count": 44,
+  "group_counts": {
+   "deterministic_existence": 10,
+   "uncertain_existence": 10,
+   "ordinary_non_existence": 6,
+   "confirmation_anomaly": 6,
+   "partial": 4,
+   "full": 4,
+   "none": 4
+  },
+  "existence_value_counts": {
+   "present": 5,
+   "absent": 5
+  },
+  "confirmation_anomaly_kind_counts": {
+   "empty": 2,
+   "rewritten": 2,
+   "not_found": 2
+  },
+  "shape_tags": [
+   "multi_entity",
+   "no_metric",
+   "no_year",
+   "open_ended"
+  ]
+ },
+ "issues": []
+}

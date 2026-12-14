@@ -1,0 +1,477 @@
+{
+ "pass": true,
+ "positive": 15,
+ "negative": 21,
+ "passed_rows": 36,
+ "issues": [],
+ "rows": [
+  {
+   "task_id": "PE01",
+   "subq_id": "PE01-S1",
+   "kind": "positive",
+   "query": "珉岫菌草培育社装棚时一批能登记多少筐草菌包？",
+   "expected_doc": "PE01-E1",
+   "top3": [
+    "PE01-E1",
+    "PE01-D1",
+    "PE01-D3"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE01",
+   "subq_id": "PE01-S2",
+   "kind": "negative",
+   "query": "珉岫菌草培育社每月的电费按什么标准计算？",
+   "top3": [
+    "PE01-D1",
+    "PE01-E2",
+    "PE01-D3"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE01",
+   "subq_id": "PE01-S3",
+   "kind": "negative",
+   "query": "珉岫菌草培育社的菌种是否只从野外采集？",
+   "top3": [
+    "PE01-E3",
+    "PE01-D2",
+    "PE01-E1"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE02",
+   "subq_id": "PE02-S1",
+   "kind": "positive",
+   "query": "槐栈蜂蜡作坊处理原蜡时会不会做化学漂白？",
+   "expected_doc": "PE02-E1",
+   "top3": [
+    "PE02-E1",
+    "PE02-D1",
+    "PE02-D3"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE02",
+   "subq_id": "PE02-S2",
+   "kind": "negative",
+   "query": "槐栈蜂蜡作坊的蜡布通常几层组成一套？",
+   "top3": [
+    "PE02-D1",
+    "PE02-D2",
+    "PE02-E1"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE02",
+   "subq_id": "PE02-S3",
+   "kind": "negative",
+   "query": "槐栈蜂蜡作坊是否免费代炼旧蜂巢？",
+   "top3": [
+    "PE02-D3",
+    "PE02-D1",
+    "PE02-E1"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE03",
+   "subq_id": "PE03-S1",
+   "kind": "positive",
+   "query": "澜序潮汐观测站有没有公开每月潮位巡查的次数？",
+   "expected_doc": "PE03-E1",
+   "top3": [
+    "PE03-E1",
+    "PE03-D3",
+    "PE03-E3"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE03",
+   "subq_id": "PE03-S2",
+   "kind": "negative",
+   "query": "澜序潮汐观测站目前有多少个传感器？",
+   "top3": [
+    "PE03-D1",
+    "PE03-D2",
+    "PE03-D3"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE03",
+   "subq_id": "PE03-S3",
+   "kind": "negative",
+   "query": "澜序潮汐观测站的闸口是否只在夜间开放？",
+   "top3": [
+    "PE03-D1",
+    "PE03-D3",
+    "PE03-E1"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE04",
+   "subq_id": "PE04-S1",
+   "kind": "positive",
+   "query": "涧禾微型气象站早上开机校准的第一项检查是什么？",
+   "expected_doc": "PE04-E1",
+   "top3": [
+    "PE04-E1",
+    "PE04-D1",
+    "PE04-D2"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE04",
+   "subq_id": "PE04-S2",
+   "kind": "negative",
+   "query": "涧禾微型气象站是否每周三下午集中更换滤纸？",
+   "top3": [
+    "PE04-E2",
+    "PE04-E3",
+    "PE04-E1"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE04",
+   "subq_id": "PE04-S3",
+   "kind": "negative",
+   "query": "涧禾微型气象站的观测数据是否由邮政专车运送？",
+   "top3": [
+    "PE04-E3",
+    "PE04-D3",
+    "PE04-E1"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE05",
+   "subq_id": "PE05-S1",
+   "kind": "positive",
+   "query": "祁汀旧衣修补社现在能不能接羽绒服改袖口的活？",
+   "expected_doc": "PE05-E1",
+   "top3": [
+    "PE05-E1",
+    "PE05-E2",
+    "PE05-D1"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE05",
+   "subq_id": "PE05-S2",
+   "kind": "negative",
+   "query": "祁汀旧衣修补社周边摊主是否组成五家联合采购？",
+   "top3": [
+    "PE05-D1",
+    "PE05-E1",
+    "PE05-E2"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE05",
+   "subq_id": "PE05-S3",
+   "kind": "negative",
+   "query": "祁汀旧衣修补社是否提供免费寄养蜂群的服务？",
+   "top3": [
+    "PE05-E1",
+    "PE05-E3",
+    "PE05-D2"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE06",
+   "subq_id": "PE06-S1",
+   "kind": "positive",
+   "query": "藜坪微耕合作社会不会把旋耕机租给农户自己使用？",
+   "expected_doc": "PE06-E1",
+   "top3": [
+    "PE06-E1",
+    "PE06-D1",
+    "PE06-D2"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE06",
+   "subq_id": "PE06-S2",
+   "kind": "negative",
+   "query": "藜坪微耕合作社的草绳通常几卷装一箱？",
+   "top3": [
+    "PE06-E2",
+    "PE06-E1",
+    "PE06-D1"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE06",
+   "subq_id": "PE06-S3",
+   "kind": "negative",
+   "query": "藜坪微耕合作社在雨季是否能当天寄出草绳？",
+   "top3": [
+    "PE06-E1",
+    "PE06-E2",
+    "PE06-D2"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE07",
+   "subq_id": "PE07-S1",
+   "kind": "positive",
+   "query": "霁垣小型气象站雨量桶里面装了机械翻转记录器吗？",
+   "expected_doc": "PE07-E1",
+   "top3": [
+    "PE07-E1",
+    "PE07-D1",
+    "PE07-D2"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE07",
+   "subq_id": "PE07-S2",
+   "kind": "positive",
+   "query": "霁垣小型气象站一轮风杯维护需要擦几只杯子？",
+   "expected_doc": "PE07-E2",
+   "top3": [
+    "PE07-D1",
+    "PE07-E1",
+    "PE07-E2"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE07",
+   "subq_id": "PE07-S3",
+   "kind": "positive",
+   "query": "霁垣小型气象站刮大风时值班人员最先执行哪个动作？",
+   "expected_doc": "PE07-E3",
+   "top3": [
+    "PE07-D3",
+    "PE07-E3",
+    "PE07-D2"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE08",
+   "subq_id": "PE08-S1",
+   "kind": "positive",
+   "query": "澄渚蜂场的分蜂登记能不能证明每只蜂箱都被记录到了？",
+   "expected_doc": "PE08-E1",
+   "top3": [
+    "PE08-E1",
+    "PE08-D2",
+    "PE08-D3"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE08",
+   "subq_id": "PE08-S2",
+   "kind": "positive",
+   "query": "澄渚蜂场巢门挡片是什么颜色？",
+   "expected_doc": "PE08-E2",
+   "top3": [
+    "PE08-E2",
+    "PE08-D1",
+    "PE08-D3"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE08",
+   "subq_id": "PE08-S3",
+   "kind": "positive",
+   "query": "澄渚蜂场能把蜂王通过快递寄给客户吗？",
+   "expected_doc": "PE08-E3",
+   "top3": [
+    "PE08-E3",
+    "PE08-D1",
+    "PE08-D2"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE09",
+   "subq_id": "PE09-S1",
+   "kind": "positive",
+   "query": "岚荐绳索工坊现在收不收旧渔网？",
+   "expected_doc": "PE09-E1",
+   "top3": [
+    "PE09-E1",
+    "PE09-D1",
+    "PE09-D3"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE09",
+   "subq_id": "PE09-S2",
+   "kind": "positive",
+   "query": "岚荐绳索工坊给外部的订单会不会全都用再生纤维？",
+   "expected_doc": "PE09-E2",
+   "top3": [
+    "PE09-E2",
+    "PE09-D1",
+    "PE09-E1"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE09",
+   "subq_id": "PE09-S3",
+   "kind": "positive",
+   "query": "岚荐绳索工坊的回捻工序卡规定完成回捻的绳股要静置多少分钟？",
+   "expected_doc": "PE09-E3",
+   "top3": [
+    "PE09-E3",
+    "PE09-E1",
+    "PE09-D3"
+   ],
+   "pass": true
+  },
+  {
+   "task_id": "PE10",
+   "subq_id": "PE10-S1",
+   "kind": "negative",
+   "query": "岐柏陶轮工坊是否接受夜间窑位预约？",
+   "top3": [
+    "PE10-D1",
+    "PE10-D3",
+    "PE10-D5"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE10",
+   "subq_id": "PE10-S2",
+   "kind": "negative",
+   "query": "岐柏陶轮工坊的陶土来自哪里？",
+   "top3": [
+    "PE10-D3",
+    "PE10-D5",
+    "PE10-D1"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE10",
+   "subq_id": "PE10-S3",
+   "kind": "negative",
+   "query": "岐柏陶轮工坊使用的釉料是否含铅？",
+   "top3": [
+    "PE10-D2",
+    "PE10-D5",
+    "PE10-D4"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE11",
+   "subq_id": "PE11-S1",
+   "kind": "negative",
+   "query": "樾汀手语课堂是否提供线上手语陪练？",
+   "top3": [
+    "PE11-D1",
+    "PE11-D2",
+    "PE11-D4"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE11",
+   "subq_id": "PE11-S2",
+   "kind": "negative",
+   "query": "樾汀手语课堂的课程是否分为初级和进阶？",
+   "top3": [
+    "PE11-D1",
+    "PE11-D6",
+    "PE11-D2"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE11",
+   "subq_id": "PE11-S3",
+   "kind": "negative",
+   "query": "樾汀手语课堂是否发放结业证书？",
+   "top3": [
+    "PE11-D1",
+    "PE11-D2",
+    "PE11-D3"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE12",
+   "subq_id": "PE12-S1",
+   "kind": "negative",
+   "query": "墨屿苔藓标本室是否允许押证件外借标本？",
+   "top3": [
+    "PE12-D1",
+    "PE12-D6",
+    "PE12-D3"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE12",
+   "subq_id": "PE12-S2",
+   "kind": "negative",
+   "query": "墨屿苔藓标本室的标本柜使用什么防潮剂？",
+   "top3": [
+    "PE12-D1",
+    "PE12-D2",
+    "PE12-D5"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  },
+  {
+   "task_id": "PE12",
+   "subq_id": "PE12-S3",
+   "kind": "negative",
+   "query": "墨屿苔藓标本室是否提供显微摄影预约？",
+   "top3": [
+    "PE12-D6",
+    "PE12-D3",
+    "PE12-D5"
+   ],
+   "forbidden_hits": [],
+   "pass": true
+  }
+ ]
+}

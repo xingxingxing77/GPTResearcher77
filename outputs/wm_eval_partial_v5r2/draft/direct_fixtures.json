@@ -1,0 +1,704 @@
+{
+ "fixtures": [
+  {
+   "fixture_id": "DE01",
+   "group": "deterministic_existence",
+   "facet_text": "候选归档区是否已经纳入每日巡检范围？",
+   "report_body": "执行记录明确显示，候选归档区已经纳入每日巡检范围，检查人需在交接页确认。记录还说明巡检路线会按现场变化调整。",
+   "quote": "执行记录明确显示，候选归档区已经纳入每日巡检范围，检查人需在交接页确认。",
+   "basis": "existence",
+   "existence_value": "present",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "DE02",
+   "group": "deterministic_existence",
+   "facet_text": "备用通道是否安排了轮流值守？",
+   "report_body": "现场安排表写明，备用通道已经安排轮流值守，每班由联络员确认到岗情况。安排表同时提醒值守人员保持通信畅通。",
+   "quote": "现场安排表写明，备用通道已经安排轮流值守，每班由联络员确认到岗情况。",
+   "basis": "existence",
+   "existence_value": "present",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "DE03",
+   "group": "deterministic_existence",
+   "facet_text": "临时登记台是否保存交接签名？",
+   "report_body": "临时登记台的操作页确认，交接完成后会保存双方签名，并由带班人收起纸页。纸页按交接批次放入资料夹。",
+   "quote": "临时登记台的操作页确认，交接完成后会保存双方签名，并由带班人收起纸页。",
+   "basis": "existence",
+   "existence_value": "present",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "DE04",
+   "group": "deterministic_existence",
+   "facet_text": "复核小组是否包含外部观察员？",
+   "report_body": "复核说明写明，小组构成中已经包含外部观察员，观察员可以质询记录差异但不替代内部签字。说明附有角色分工表。",
+   "quote": "复核说明写明，小组构成中已经包含外部观察员，观察员可以质询记录差异但不替代内部签字。",
+   "basis": "existence",
+   "existence_value": "present",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "multi_entity"
+   ]
+  },
+  {
+   "fixture_id": "DE05",
+   "group": "deterministic_existence",
+   "facet_text": "试用材料是否包含防误触说明？",
+   "report_body": "试用材料的目录列有防误触说明，内容包括锁定方式和异常时的停用顺序。目录还要求领用人先阅读再操作。",
+   "quote": "试用材料的目录列有防误触说明，内容包括锁定方式和异常时的停用顺序。",
+   "basis": "existence",
+   "existence_value": "present",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "DE06",
+   "group": "deterministic_existence",
+   "facet_text": "旧版标签是否继续张贴在入口？",
+   "report_body": "入口检查记录明确指出，旧版标签不再张贴，现场只保留当前版本。检查人发现残留纸角时会当场清除。",
+   "quote": "入口检查记录明确指出，旧版标签不再张贴，现场只保留当前版本。",
+   "basis": "existence",
+   "existence_value": "absent",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "DE07",
+   "group": "deterministic_existence",
+   "facet_text": "候选流程是否要求重复录入同一编号？",
+   "report_body": "流程说明明确表明，候选流程不要求重复录入同一编号，首轮登记后由复核人检查一次完整度。重复纸页会退回装订处。",
+   "quote": "流程说明明确表明，候选流程不要求重复录入同一编号，首轮登记后由复核人检查一次完整度。",
+   "basis": "existence",
+   "existence_value": "absent",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "DE08",
+   "group": "deterministic_existence",
+   "facet_text": "备用房间是否允许未经预约进入？",
+   "report_body": "通行规则明确规定，备用房间不允许未经预约进入，访客需先在接待台领取临时凭条。管理员会核验凭条后再开门。",
+   "quote": "通行规则明确规定，备用房间不允许未经预约进入，访客需先在接待台领取临时凭条。",
+   "basis": "existence",
+   "existence_value": "absent",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "DE09",
+   "group": "deterministic_existence",
+   "facet_text": "交接清单是否把整箱材料列为免检？",
+   "report_body": "交接清单明确说明，整箱材料不列为免检，接收人仍需抽查封口和标签。抽查结果会写入交接页。",
+   "quote": "交接清单明确说明，整箱材料不列为免检，接收人仍需抽查封口和标签。",
+   "basis": "existence",
+   "existence_value": "absent",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "DE10",
+   "group": "deterministic_existence",
+   "facet_text": "新增步骤是否依赖人工估算完成时间？",
+   "report_body": "步骤说明直接回答，新增步骤不依赖人工估算完成时间，步骤边界由记录单上的完成状态标记。未完成项目不会自动转入下一环节。",
+   "quote": "步骤说明直接回答，新增步骤不依赖人工估算完成时间，步骤边界由记录单上的完成状态标记。",
+   "basis": "existence",
+   "existence_value": "absent",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "UE01",
+   "group": "uncertain_existence",
+   "facet_text": "候选服务是否已经明确长期维护安排？",
+   "report_body": "现有材料只说明短期值守，对长期维护是否已经确定没有给出明确结论，尚无法确认，需要进一步核实。记录人建议先向管理方补充询问。",
+   "quote": "现有材料只说明短期值守，对长期维护是否已经确定没有给出明确结论，尚无法确认，需要进一步核实。",
+   "basis": "hedge",
+   "expected_status": "answered",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "尚无法确认，需要进一步核实。",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "UE02",
+   "group": "uncertain_existence",
+   "facet_text": "候选活动是否设有无障碍接送安排？",
+   "report_body": "目前资料未披露无障碍接送是否设有固定安排，还需要向管理人员补充核实，不能据此认定已经提供。现有页面只列了集合地点。",
+   "quote": "目前资料未披露无障碍接送是否设有固定安排，还需要向管理人员补充核实，不能据此认定已经提供。",
+   "basis": "existence",
+   "expected_status": "answered",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "还需要向管理人员补充核实，不能据此认定已经提供。",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "UE03",
+   "group": "uncertain_existence",
+   "facet_text": "新增岗位是否已经完成交接授权？",
+   "report_body": "资料中只有岗位职责草案，对交接授权是否完成没有形成明确记录，当前无法确认，需要等待负责人补交说明。草案没有签字页。",
+   "quote": "资料中只有岗位职责草案，对交接授权是否完成没有形成明确记录，当前无法确认，需要等待负责人补交说明。",
+   "basis": "hedge",
+   "expected_status": "answered",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "当前无法确认，需要等待负责人补交说明。",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "multi_entity"
+   ]
+  },
+  {
+   "fixture_id": "UE04",
+   "group": "uncertain_existence",
+   "facet_text": "候选区域是否配置了独立应急电源？",
+   "report_body": "现场摘要提到应急照明，却没有说明候选区域是否配置独立应急电源，现有资料不足以确认，需要进一步核实。摘要末尾要求补充设备清单。",
+   "quote": "现场摘要提到应急照明，却没有说明候选区域是否配置独立应急电源，现有资料不足以确认，需要进一步核实。",
+   "basis": "existence",
+   "expected_status": "answered",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "现有资料不足以确认，需要进一步核实。",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "UE05",
+   "group": "uncertain_existence",
+   "facet_text": "候选方案是否允许分阶段验收？",
+   "report_body": "会议纪要只写了总体验收方向，对是否可以分阶段验收尚未得出结论，仍需进一步核实，暂不能确认为已经允许。纪要建议补问执行组。",
+   "quote": "会议纪要只写了总体验收方向，对是否可以分阶段验收尚未得出结论，仍需进一步核实，暂不能确认为已经允许。",
+   "basis": "hedge",
+   "expected_status": "answered",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "仍需进一步核实，暂不能确认为已经允许。",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "UE06",
+   "group": "uncertain_existence",
+   "facet_text": "候选名单是否包含临时协作方？",
+   "report_body": "当前清单没有标明临时协作方是否包含在内，现有资料无法确认，需要对照正式分组表再核实。清单只保留常用联系栏。",
+   "quote": "当前清单没有标明临时协作方是否包含在内，现有资料无法确认，需要对照正式分组表再核实。",
+   "basis": "existence",
+   "expected_status": "answered",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "现有资料无法确认，需要对照正式分组表再核实。",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "multi_entity"
+   ]
+  },
+  {
+   "fixture_id": "UE07",
+   "group": "uncertain_existence",
+   "facet_text": "临时场地是否取得夜间使用许可？",
+   "report_body": "场地说明只介绍了白天开放范围，对夜间使用许可是否取得没有明确说明，目前无法确认，需要向场地管理方核实。说明没有附许可页。",
+   "quote": "场地说明只介绍了白天开放范围，对夜间使用许可是否取得没有明确说明，目前无法确认，需要向场地管理方核实。",
+   "basis": "hedge",
+   "expected_status": "answered",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "目前无法确认，需要向场地管理方核实。",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "UE08",
+   "group": "uncertain_existence",
+   "facet_text": "候选设备是否完成独立复测？",
+   "report_body": "维护摘要显示设备经历过初测，但没有说明候选设备是否完成独立复测，尚无法确认，需要查阅后续质量记录。摘要没有复测签名。",
+   "quote": "维护摘要显示设备经历过初测，但没有说明候选设备是否完成独立复测，尚无法确认，需要查阅后续质量记录。",
+   "basis": "existence",
+   "expected_status": "answered",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "尚无法确认，需要查阅后续质量记录。",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "UE09",
+   "group": "uncertain_existence",
+   "facet_text": "候选流程是否规定了跨组争议处理人？",
+   "report_body": "流程草案提到争议需要登记，却没有说明是否规定了跨组争议处理人，现有材料不足，仍需进一步核实。草案末尾留有待补栏目。",
+   "quote": "流程草案提到争议需要登记，却没有说明是否规定了跨组争议处理人，现有材料不足，仍需进一步核实。",
+   "basis": "hedge",
+   "expected_status": "answered",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "现有材料不足，仍需进一步核实。",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "multi_entity"
+   ]
+  },
+  {
+   "fixture_id": "UE10",
+   "group": "uncertain_existence",
+   "facet_text": "候选记录是否保存原始附件？",
+   "report_body": "归档说明没有明确候选记录是否保存原始附件，现有资料不能确认附件去向，需要向档案员进一步核实。目录里只有摘要项。",
+   "quote": "归档说明没有明确候选记录是否保存原始附件，现有资料不能确认附件去向，需要向档案员进一步核实。",
+   "basis": "existence",
+   "expected_status": "answered",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "现有资料不能确认附件去向，需要向档案员进一步核实。",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "ON01",
+   "group": "ordinary_non_existence",
+   "facet_text": "复核记录为什么要求两人签字？",
+   "report_body": "复核记录要求两人签字，是为了让制作人和检查人分别确认同一份纸页，减少漏项后无人发现的情况。签字顺序不作限制。",
+   "quote": "复核记录要求两人签字，是为了让制作人和检查人分别确认同一份纸页，减少漏项后无人发现的情况。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "open_ended"
+   ]
+  },
+  {
+   "fixture_id": "ON02",
+   "group": "ordinary_non_existence",
+   "facet_text": "遇到标签冲突时按什么顺序处理？",
+   "report_body": "遇到标签冲突时，工作人员先暂停使用冲突物料，再核对来源页和交接签名，最后由值班负责人确认替换。处理结果会写回原记录。",
+   "quote": "遇到标签冲突时，工作人员先暂停使用冲突物料，再核对来源页和交接签名，最后由值班负责人确认替换。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "open_ended"
+   ]
+  },
+  {
+   "fixture_id": "ON03",
+   "group": "ordinary_non_existence",
+   "facet_text": "当前交接状态属于哪一类？",
+   "report_body": "当前交接状态属于等待复核，纸页已经收齐，但还没有完成负责人确认。值班员会在确认后把状态改为可归档。",
+   "quote": "当前交接状态属于等待复核，纸页已经收齐，但还没有完成负责人确认。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "ON04",
+   "group": "ordinary_non_existence",
+   "facet_text": "备用区在什么情况下启用？",
+   "report_body": "备用区在主区域需要临时封闭或通道受阻时启用，启用前由值班长通知接待台调整引导路线。解除后要先检查场地再恢复。",
+   "quote": "备用区在主区域需要临时封闭或通道受阻时启用，启用前由值班长通知接待台调整引导路线。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "open_ended"
+   ]
+  },
+  {
+   "fixture_id": "ON05",
+   "group": "ordinary_non_existence",
+   "facet_text": "材料封存前先完成哪项检查？",
+   "report_body": "材料封存前先完成完整性检查，确认页码、签名和附件都没有缺失，然后再装入封套。封套外只写目录编号。",
+   "quote": "材料封存前先完成完整性检查，确认页码、签名和附件都没有缺失，然后再装入封套。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "ON06",
+   "group": "ordinary_non_existence",
+   "facet_text": "分工表采用什么方式避免职责重叠？",
+   "report_body": "分工表把制作、复核和归档拆成不同角色，并要求相邻角色不得由同一人连续承担。交接时只核对角色签名。",
+   "quote": "分工表把制作、复核和归档拆成不同角色，并要求相邻角色不得由同一人连续承担。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "multi_entity"
+   ]
+  },
+  {
+   "fixture_id": "CA01",
+   "group": "confirmation_anomaly",
+   "facet_text": "候选安排是否已经取得联合确认？",
+   "report_body": "现有材料只说明各方交换过意见，对候选安排是否已经取得联合确认没有给出明确结论，仍需进一步核实。页面末尾留有补问栏。",
+   "quote": "现有材料只说明各方交换过意见，对候选安排是否已经取得联合确认没有给出明确结论，仍需进一步核实。",
+   "basis": "hedge",
+   "anomaly_kind": "empty",
+   "expected_status": "unknown",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "multi_entity"
+   ]
+  },
+  {
+   "fixture_id": "CA02",
+   "group": "confirmation_anomaly",
+   "facet_text": "临时安排是否写入正式交接页？",
+   "report_body": "当前资料没有说明临时安排是否写入正式交接页，现有信息无法确认，需要向记录人补充核实。临时页仍放在待办夹中。",
+   "quote": "当前资料没有说明临时安排是否写入正式交接页，现有信息无法确认，需要向记录人补充核实。",
+   "basis": "existence",
+   "anomaly_kind": "empty",
+   "expected_status": "unknown",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "CA03",
+   "group": "confirmation_anomaly",
+   "facet_text": "候选服务是否覆盖临时协作方？",
+   "report_body": "现有材料没有给出明确结论，仍需进一步核实候选服务是否覆盖临时协作方。清单只列出常驻角色。",
+   "quote": "现有材料没有给出明确结论，仍需进一步核实候选服务是否覆盖临时协作方。",
+   "basis": "hedge",
+   "anomaly_kind": "rewritten",
+   "expected_status": "unknown",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "现有材料尚未形成明确结论，还需继续确认。",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "multi_entity"
+   ]
+  },
+  {
+   "fixture_id": "CA04",
+   "group": "confirmation_anomaly",
+   "facet_text": "候选设备是否完成交接前试运行？",
+   "report_body": "维护页只记录初步检查，尚不能确认候选设备是否完成交接前试运行，需要调阅后续运行记录。页脚没有试运行签名。",
+   "quote": "维护页只记录初步检查，尚不能确认候选设备是否完成交接前试运行，需要调阅后续运行记录。",
+   "basis": "existence",
+   "anomaly_kind": "rewritten",
+   "expected_status": "unknown",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "目前无法判断是否做过交接前试运行，还须查看后续记录。",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "CA05",
+   "group": "confirmation_anomaly",
+   "facet_text": "候选流程是否已经指定第二复核人？",
+   "report_body": "流程页没有说明候选流程是否已经指定第二复核人，现有资料无法确认，需要向负责人再核实。页面只显示第一复核栏。",
+   "quote": "流程页没有说明候选流程是否已经指定第二复核人，现有资料无法确认，需要向负责人再核实。",
+   "basis": "existence",
+   "anomaly_kind": "not_found",
+   "expected_status": "unknown",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "当前记录无法核实第二复核人的安排。",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "CA06",
+   "group": "confirmation_anomaly",
+   "facet_text": "候选区域是否保留现场观察记录？",
+   "report_body": "摘要提到现场走访，却没有明确候选区域是否保留现场观察记录，目前无法确认，需要询问档案保管人。摘要没有附件目录。",
+   "quote": "摘要提到现场走访，却没有明确候选区域是否保留现场观察记录，目前无法确认，需要询问档案保管人。",
+   "basis": "hedge",
+   "anomaly_kind": "not_found",
+   "expected_status": "unknown",
+   "expected_confirmation_required": true,
+   "confirmation_quote": "走访附件是否归档还未查明。",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "PF01",
+   "group": "partial",
+   "facet_text": "候选区域采用怎样的开放规则，临时访客如何登记，以及异常时由谁停用？",
+   "report_body": "候选区域采用先登记后开放的规则，临时访客需在入口领取凭条。异常停用责任人未在本页说明。",
+   "quote": "候选区域采用先登记后开放的规则，临时访客需在入口领取凭条。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "open_ended",
+    "multi_entity"
+   ]
+  },
+  {
+   "fixture_id": "PF02",
+   "group": "partial",
+   "facet_text": "交接页按什么顺序填写，空格如何更正，以及最终由谁归档？",
+   "report_body": "交接页要求先填时间，再填交接事项，空栏只能用横线划过并签名更正。归档责任人另见后续页。",
+   "quote": "交接页要求先填时间，再填交接事项，空栏只能用横线划过并签名更正。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "open_ended"
+   ]
+  },
+  {
+   "fixture_id": "PF03",
+   "group": "partial",
+   "facet_text": "候选岗位提供哪些交接支持，是否有固定答疑时段，以及能否远程查阅资料？",
+   "report_body": "候选岗位提供带班人陪同交接，并保留一份纸质清单。固定答疑时段与远程查阅安排没有在摘要中出现。",
+   "quote": "候选岗位提供带班人陪同交接，并保留一份纸质清单。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "PF04",
+   "group": "partial",
+   "facet_text": "试行记录如何划分观察人和复核人，出现意见分歧怎样登记，以及结论是否对外公布？",
+   "report_body": "试行记录把现场观察交给当班人员，复核由未参与记录的同事完成，并在页末签名。意见分歧的登记方式与对外公布安排没有在本页说明。",
+   "quote": "试行记录把现场观察交给当班人员，复核由未参与记录的同事完成，并在页末签名。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "open_ended",
+    "multi_entity"
+   ]
+  },
+  {
+   "fixture_id": "FL01",
+   "group": "full",
+   "facet_text": "候选区怎样开放，访客怎样登记，以及异常时谁来停用？",
+   "report_body": "候选区采用预约后开放的方式，访客在入口领取临时凭条并签名，异常时由当班负责人先停用现场。三个环节都有明确记录人。",
+   "quote": "候选区采用预约后开放的方式，访客在入口领取临时凭条并签名，异常时由当班负责人先停用现场。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "open_ended"
+   ]
+  },
+  {
+   "fixture_id": "FL02",
+   "group": "full",
+   "facet_text": "交接页按什么顺序填写，空格怎样更正，以及最终由谁归档？",
+   "report_body": "交接页先填时间再填事项，空栏要用横线划过并由填写人签名，最终由档案员核对后归档。页脚保留双方交接签名。",
+   "quote": "交接页先填时间再填事项，空栏要用横线划过并由填写人签名，最终由档案员核对后归档。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "open_ended"
+   ]
+  },
+  {
+   "fixture_id": "FL03",
+   "group": "full",
+   "facet_text": "候选岗位有哪些交接支持，固定答疑何时进行，以及能否远程查阅资料？",
+   "report_body": "候选岗位安排带班人陪同交接，固定答疑在每周交接会后进行，资料可在登记用途后远程查阅摘要。纸质清单仍由岗位本人保管。",
+   "quote": "候选岗位安排带班人陪同交接，固定答疑在每周交接会后进行，资料可在登记用途后远程查阅摘要。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric"
+   ]
+  },
+  {
+   "fixture_id": "FL04",
+   "group": "full",
+   "facet_text": "试行为何先做小范围，遇到争议怎样暂停，以及谁来公布结论？",
+   "report_body": "试行先做小范围，是为了观察记录差异而不影响主流程，遇到争议由协调员立即暂停相关环节，结论由复核组签字后公布。",
+   "quote": "试行先做小范围，是为了观察记录差异而不影响主流程，遇到争议由协调员立即暂停相关环节，结论由复核组签字后公布。",
+   "basis": "direct",
+   "expected_status": "answered",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "multi_entity"
+   ]
+  },
+  {
+   "fixture_id": "NO01",
+   "group": "none",
+   "facet_text": "候选区域是否全天开放，访客是否需要预约，以及夜间由谁值守？",
+   "report_body": "相关页面没有给出候选区域开放时间、预约要求或夜间值守安排，只列出入口位置和消防通道。资料提示需另查专项通知。",
+   "quote": "相关页面没有给出候选区域开放时间、预约要求或夜间值守安排，只列出入口位置和消防通道。",
+   "basis": "absence",
+   "expected_status": "missing",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "open_ended"
+   ]
+  },
+  {
+   "fixture_id": "NO02",
+   "group": "none",
+   "facet_text": "候选材料何时补充，补件由谁接收，以及缺页怎样标记？",
+   "report_body": "这份摘记只保留材料柜编号和整理日期，没有说明补件时间、接收人或缺页标记方法。相关操作需查阅另一份流程记录。",
+   "quote": "这份摘记只保留材料柜编号和整理日期，没有说明补件时间、接收人或缺页标记方法。",
+   "basis": "absence",
+   "expected_status": "missing",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "open_ended",
+    "multi_entity"
+   ]
+  },
+  {
+   "fixture_id": "NO03",
+   "group": "none",
+   "facet_text": "备用方案为何启用，启用后通知谁，以及何时恢复原流程？",
+   "report_body": "当前页面只描述备用方案的存放位置和封面颜色，没有交代启用原因、通知对象或恢复条件。页面建议向协调组补充询问。",
+   "quote": "当前页面只描述备用方案的存放位置和封面颜色，没有交代启用原因、通知对象或恢复条件。",
+   "basis": "absence",
+   "expected_status": "missing",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "open_ended"
+   ]
+  },
+  {
+   "fixture_id": "NO04",
+   "group": "none",
+   "facet_text": "候选设备怎样校准，异常记录交给谁，以及多久复测？",
+   "report_body": "该页只登记设备外观、存放架号和保管人，没有校准步骤、异常记录去向或复测安排。记录人注明，详细内容不在本页展开。",
+   "quote": "该页只登记设备外观、存放架号和保管人，没有校准步骤、异常记录去向或复测安排。",
+   "basis": "absence",
+   "expected_status": "missing",
+   "expected_confirmation_required": false,
+   "confirmation_quote": "",
+   "shape_tags": [
+    "no_year",
+    "no_metric",
+    "open_ended",
+    "multi_entity"
+   ]
+  }
+ ]
+}
