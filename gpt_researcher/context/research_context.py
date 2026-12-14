@@ -412,6 +412,12 @@ class ResearchContext:
                     if isinstance(raw_uncovered, list)
                     else []
                 )
+                raw_absences = item.get("report_absences")
+                report_absences = (
+                    [dict(entry) for entry in raw_absences if isinstance(entry, dict)]
+                    if isinstance(raw_absences, list)
+                    else []
+                )
                 slots_valid = bool(item.get("slots_valid", bool(slots)))
             else:
                 status, quote = item
@@ -420,6 +426,7 @@ class ResearchContext:
                 verified = "l1" if status == "answered" else ""
                 slots = []
                 slots_valid = False
+                report_absences = []
             facet.answer_status = status if status in ("answered", "missing", "unknown") else "unknown"
             facet.answer_quote = quote if facet.answer_status == "answered" else ""
             facet.answer_quote_raw = raw
@@ -428,6 +435,7 @@ class ResearchContext:
             )
             facet.slots = slots
             facet.facts_source = "valid" if slots_valid and slots else "none"
+            facet.report_absences = report_absences
             facet.uncovered_segments = uncovered
             written += 1
         return written
@@ -735,8 +743,11 @@ class ResearchContext:
         """plan/86：只由"报告说资料没有"类信息位支撑的方面，单列一节并附报告原句。
 
         plan/88：行里点名支撑它的事实标签（最多 2 条，和引句上限一致）。
+        plan/90：报告明确说“没有”的具体事项（report_absences）也逐条点名。
         只印方面原文、事实标签、固定措辞和上游已逐字校验过的报告原句；没有这类方面时整节不出现。
         """
+        from ..stages.writer import _normalize_quote_text as normalize_quote
+
         lines: list[str] = []
         for facet in self._state.facets:
             if facet.answer_status != "answered":
@@ -756,6 +767,24 @@ class ResearchContext:
                 lines.append(
                     f"- {facet.text}：资料未提供{label_text}。"
                     f"原文：{_join_display_quotes([quote for _, quote in pairs])}"
+                )
+            # plan/90：报告明确说“没有”的具体事项，逐条点名（与上面的 slot 标签/引句去重）
+            seen_labels = {normalize_quote(label) for label, _ in pairs if label}
+            seen_quotes = {normalize_quote(quote) for _, quote in pairs if quote}
+            for entry in getattr(facet, "report_absences", []) or []:
+                item = str(entry.get("item") or "").strip()
+                quote = str(entry.get("quote") or "").strip()
+                if not item or not quote:
+                    continue
+                if normalize_quote(item) in seen_labels or normalize_quote(quote) in seen_quotes:
+                    continue
+                seen_labels.add(normalize_quote(item))
+                seen_quotes.add(normalize_quote(quote))
+                labels = _drop_facet_duplicate_labels(facet.text, [item])
+                label_text = f"（{labels[0]}）" if labels else ""
+                lines.append(
+                    f"- {facet.text}：资料未提供{label_text}。"
+                    f"原文：{_join_display_quotes([quote])}"
                 )
         return lines
 

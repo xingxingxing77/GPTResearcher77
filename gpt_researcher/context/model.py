@@ -152,6 +152,8 @@ class FacetStatus:
     slots: list[dict] = field(default_factory=list)
     # plan/88：信息位是否通过校验（valid / none）；none 表示没有可用事实，声明只能诚实说“未能确认”。
     facts_source: str = ""
+    # plan/90：报告明确说“没有”的具体事项（item/quote），不进事实覆盖率分母。
+    report_absences: list[dict] = field(default_factory=list)
     # plan/82：覆盖不全时记下的未覆盖片段（方面原文里的片段）；只有部分回答的方面才有。
     uncovered_segments: list[str] = field(default_factory=list)
 

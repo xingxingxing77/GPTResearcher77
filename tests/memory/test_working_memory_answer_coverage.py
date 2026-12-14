@@ -1752,3 +1752,119 @@ def test_partial_marker_keeps_gap_labels_unchanged(monkeypatch, list_facets) -> 
     _, report, _ = _run_shape(monkeypatch, shape, reply)
     line = [ln for ln in _declaration_lines(report) if ln.strip()][0]
     assert "部分回答，缺 质检流程" in line
+
+
+# ---------------------------------------------------------------- plan/90：报告明说事项浮出
+
+def _facet_with_absences(index: int, slots: list[dict], absences: list[dict]) -> dict:
+    row = _facet_slots(index, *slots)
+    row["report_absences"] = absences
+    return row
+
+
+def _run_coverage_with_absences(facet: str, body: str, row: dict):
+    async def llm_call(prompt: str) -> str:
+        assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
+        return _reply([row])
+    return asyncio.run(writer_mod.check_answer_coverage_llm("问题", [facet], body, llm_call))
+
+
+def test_valid_report_absence_is_declared(monkeypatch, list_facets) -> None:
+    facet = "防潮服务有哪些内容和流程"
+    q1, q2 = "防潮服务包括干燥柜管理。", "资料没有说明防潮剂种类。"
+    shape = {"query": "防潮服务有哪些内容和流程？", "facets": [facet], "body": q1 + "\n\n" + q2, "quotes": [q1, q2]}
+    reply = _reply([_facet_with_absences(0, [_slot("防潮服务", "met", q1)], [{"item": "防潮剂种类", "quote": q2}])])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")][0]
+    assert line == f"- {facet}：资料未提供（防潮剂种类）。原文：{q2}"
+
+
+def test_quote_not_in_report_drops_item() -> None:
+    facet = "防潮服务有哪些内容和流程"
+    body = "资料没有说明防潮剂种类。"
+    row = _facet_with_absences(
+        0, [_slot("防潮服务", "met", body)], [{"item": "防潮剂种类", "quote": "这句话不在报告里。"}]
+    )
+    statuses, meta = _run_coverage_with_absences(facet, body, row)
+    assert statuses == ["answered"]
+    assert meta["report_absences"] == [[]]
+    assert "quote_not_in_report" in meta["report_absence_errors"][0]
+
+
+def test_item_not_in_quote_drops_item() -> None:
+    facet = "防潮服务有哪些内容和流程"
+    body = "资料没有说明防潮剂种类。"
+    row = _facet_with_absences(
+        0, [_slot("防潮服务", "met", body)], [{"item": "湿度阈值", "quote": body}]
+    )
+    _, meta = _run_coverage_with_absences(facet, body, row)
+    assert meta["report_absences"] == [[]]
+    assert "item_not_in_quote" in meta["report_absence_errors"][0]
+
+
+def test_quote_without_negative_marker_drops_item() -> None:
+    facet = "防潮服务有哪些内容和流程"
+    body = "防潮服务包括干燥柜管理。\n\n防潮剂种类包括在干燥柜管理中。"
+    quote = "防潮剂种类包括在干燥柜管理中。"
+    row = _facet_with_absences(
+        0, [_slot("防潮服务", "met", body)], [{"item": "防潮剂种类", "quote": quote}]
+    )
+    _, meta = _run_coverage_with_absences(facet, body, row)
+    assert meta["report_absences"] == [[]]
+    assert "no_negative_marker" in meta["report_absence_errors"][0]
+
+
+def test_report_absence_duplicate_of_slot_quote_not_printed_twice(monkeypatch, list_facets) -> None:
+    facet = "防潮服务有哪些内容和流程"
+    q1 = "资料没有说明防潮剂种类。"
+    shape = {"query": "防潮服务有哪些内容和流程？", "facets": [facet], "body": q1, "quotes": [q1]}
+    reply = _reply([_facet_with_absences(
+        0, [_slot("防潮服务", "met", q1, kind="absence")], [{"item": "防潮剂种类", "quote": q1}]
+    )])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    lines = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")]
+    assert len(lines) == 1
+    assert "（防潮剂种类）" not in lines[0]
+
+
+def test_missing_facet_does_not_print_report_absences(monkeypatch, list_facets) -> None:
+    facet = "防潮服务有哪些内容和流程"
+    q = "资料没有说明防潮剂种类。"
+    shape = {"query": "防潮服务有哪些内容和流程？", "facets": [facet], "body": q, "quotes": [q]}
+    reply = _reply([_facet_with_absences(0, [_slot(facet, "unmet")], [{"item": "防潮剂种类", "quote": q}])])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    declaration = report.split("## 未覆盖/未完成方面", 1)[1]
+    line = [ln for ln in declaration.splitlines() if ln.strip().startswith("- ")][0]
+    assert line == f"- {facet}：报告未回答"
+    assert "防潮剂种类" not in declaration
+
+
+def test_report_absence_equal_to_facet_is_suppressed(monkeypatch, list_facets) -> None:
+    facet = "防潮剂种类"
+    q1, q2 = "防潮剂种类没有说明。", "资料没有说明防潮剂种类。"
+    shape = {"query": "防潮剂种类是什么？", "facets": [facet], "body": q1 + "\n\n" + q2, "quotes": [q1, q2]}
+    reply = _reply([_facet_with_absences(0, [_slot(facet, "met", q1)], [{"item": facet, "quote": q2}])])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")][0]
+    assert line == f"- {facet}：资料未提供。原文：{q2}"
+
+
+@pytest.mark.parametrize("name", list(SHAPES))
+def test_report_absence_rule_is_shape_agnostic(monkeypatch, list_facets, name) -> None:
+    shape = SHAPES[name]
+    extra = "资料没有说明这一事项。"
+    body = shape["body"] + "\n\n" + extra
+    reply = _reply([
+        _facet_with_absences(
+            0,
+            [_slot(shape["facets"][0], "met", shape["quotes"][0])],
+            [{"item": "这一事项", "quote": extra}],
+        ),
+        _answered(1, shape["facets"][1], shape["quotes"][1]),
+        _missing(2, shape["facets"][2]),
+    ])
+    researcher, report, _ = _run_shape(monkeypatch, shape, reply, body=body)
+    line = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")][0]
+    assert f"- {shape['facets'][0]}：资料未提供（这一事项）。原文：{extra}" in line
+    assert report.startswith(body.rstrip() + "\n\n")
+    assert researcher.research_context.fact_coverage == pytest.approx(2 / 3)
