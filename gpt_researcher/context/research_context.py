@@ -40,6 +40,7 @@ logger = logging.getLogger("research")
 
 # 报告末尾声明小节的标题（固定文案）。写报告与判分都按它定位这一小节。
 DECLARATION_HEADING = "未覆盖/未完成方面"
+ABSENCE_HEADING = "资料未提供"
 CONFIRMATION_HEADING = "需要确认的信息"
 
 # plan/70 修法一：声明小节的两种形态。
@@ -56,6 +57,7 @@ _DECLARATION_COUNT_LINE = (
 )
 
 __all__ = [
+    "ABSENCE_HEADING",
     "CONFIRMATION_HEADING",
     "DECLARATION_HEADING",
     "ContextDeps",
@@ -597,12 +599,35 @@ class ResearchContext:
         sections: list[str] = []
         if lines:
             sections.append(f"## {DECLARATION_HEADING}\n\n" + "\n".join(lines))
+        absences = self._absence_lines()
+        if absences:
+            sections.append(f"## {ABSENCE_HEADING}\n\n" + "\n".join(absences))
         confirmations = self._confirmation_lines()
         if confirmations:
             sections.append(
                 f"## {CONFIRMATION_HEADING}\n\n" + "\n".join(confirmations)
             )
         return "\n\n".join(sections)
+
+    def _absence_lines(self) -> list[str]:
+        """plan/86：只由"报告说资料没有"类信息位支撑的方面，单列一节并附报告原句。
+
+        只印方面原文、固定措辞和上游已逐字校验过的报告原句；没有这类方面时整节不出现。
+        """
+        lines: list[str] = []
+        for facet in self._state.facets:
+            if facet.answer_status != "answered":
+                continue
+            quotes: list[str] = []
+            for slot in facet.slots:
+                if slot.get("state") == "met" and slot.get("kind") == "absence":
+                    quote = str(slot.get("quote") or "").strip()
+                    if quote and quote not in quotes:
+                        quotes.append(quote)
+            if quotes:
+                shown = "；".join(quotes[:2])
+                lines.append(f"- {facet.text}：资料未提供。原文：{shown}")
+        return lines
 
     # ------------------------------------------------------------ 工作记忆台账
 

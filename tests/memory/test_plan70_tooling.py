@@ -23,7 +23,7 @@ import p140_c_plan70_acceptance as acc  # noqa: E402
 
 
 def test_prompt_v2_is_frozen_v1_plus_suffix_once():
-    """plan/70 的加严句只出现一次；plan/73 起产品提示词在 v2 之后补两条通用规则。"""
+    """plan/70 的加严句只出现一次；plan/80 补信息位，plan/86 改规则 1/5/9/12。"""
     v1 = replay.ANSWER_COVERAGE_PROMPT_V1
     product = replay.product_writer._ANSWER_COVERAGE_PROMPT
     assert product.count(replay.PROMPT_V2_SUFFIX) == 1
@@ -31,12 +31,19 @@ def test_prompt_v2_is_frozen_v1_plus_suffix_once():
     # 以冻结的 v1 为底：在规则 4 末尾插入 plan/70 的加严句
     anchor = "判“未回答”时 quote 留空。"
     expected = v1.replace(anchor, anchor + replay.PROMPT_V2_SUFFIX, 1)
-    base_rules = expected.split("\n\n只输出 JSON", 1)[0]
-    assert product.startswith(base_rules)
+    # plan/86 改了第 1/5/9/12 条；校准 v1 未改的规则 2/3/4/6 必须逐字保留。
+    for kept in (
+        "2. 只看报告正文。不要用你自己的知识替报告补答，也不要评价回答对不对、全不全。",
+        "3. 方面清单里的每一个方面都要给出结论，一个都不能漏。",
+        "4. 判“已回答”时，从报告正文原样摘录一句能回答该方面的话；判“未回答”时 quote 留空。",
+        "6. 报告只给“可能 / 也许 / 值得关注 / 尚待观察”这类推测时，不算已回答。",
+    ):
+        assert kept in (writer_mod._ANSWER_COVERAGE_PROMPT if "plan69" in "tests/memory/test_plan70_tooling.py" else product)
     assert "示例" not in product
     # plan/80 起产品提示词在 v2 的规则部分之后补 slot 与确认字段
-    assert "报告正文明确说“没有该信息 / 资料未提供 / 无法确认 / 需要进一步核实”时，算未回答" in product
-    assert "这类不确定说明必须设置 confirmation_required=true" in product
+    # plan/86：规则 5 改为“说资料没有算已回答”（absence 带 quote）；存在性“无法确认”仍带确认标记
+    assert "算已回答该信息位：对应 slot 必须是 state=met、kind=absence" in product
+    assert "confirmation_quote 必须与 quote 是同一整句、逐字一致" in product
     assert "这类推测时，不算已回答" in product
     assert '"slots": [{"slot":' in product
     assert '"state": "met"' in product

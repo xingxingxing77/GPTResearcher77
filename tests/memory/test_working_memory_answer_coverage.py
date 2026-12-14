@@ -215,9 +215,9 @@ def _declaration_lines(report: str) -> list[str]:
     return [ln for ln in report.split(HEADING, 1)[1].splitlines() if ln.strip()]
 
 
-def _assert_body_untouched(report: str, body: str) -> None:
+def _assert_body_untouched(report: str, body: str, heading: str = HEADING) -> None:
     """声明小节之前的内容必须逐字节等于报告正文（只允许去掉正文末尾空白、补两个换行）。"""
-    head = report.split(HEADING, 1)[0]
+    head = report.split(heading, 1)[0]
     assert head == body.rstrip() + "\n\n"
 
 
@@ -237,9 +237,9 @@ def _assert_no_missing_left_undeclared(researcher) -> None:
                 assert line in (expected, f"- {facet.text}：未能确认报告是否回答"), line
 
 
-def _run_shape(monkeypatch, shape: dict, llm_reply, timeout: bool = False, **flags):
+def _run_shape(monkeypatch, shape: dict, llm_reply, timeout: bool = False, body: str | None = None, **flags):
     researcher = _make_researcher(shape, **flags)
-    report, captured = _write(monkeypatch, researcher, shape["body"], llm_reply, timeout=timeout)
+    report, captured = _write(monkeypatch, researcher, body or shape["body"], llm_reply, timeout=timeout)
     researcher._last_report = report
     return researcher, report, captured
 
@@ -1317,3 +1317,124 @@ def test_check_answer_coverage_llm_failure_paths() -> None:
         )
         assert statuses is None and meta["error"] == error
         assert meta["source"] == "fallback"
+
+
+# ---------------------------------------------------------------- plan/86：报告说资料没有算交代
+
+ABSENCE_HEADING = "## 资料未提供"
+
+
+def test_absence_slot_counts_as_answered() -> None:
+    statuses, meta = _coverage_run(
+        "原料来源",
+        "资料没有说明原料来源。",
+        [_slot("原料来源", "met", "资料没有说明原料来源。", kind="absence")],
+    )
+    assert statuses == ["answered"]
+    assert meta["slot_errors"] == [""]
+
+
+def test_absence_quote_must_be_in_report() -> None:
+    statuses, meta = _coverage_run(
+        "原料来源",
+        "报告没有这句话。",
+        [_slot("原料来源", "met", "资料没有说明原料来源。", kind="absence")],
+    )
+    assert statuses == ["unknown"]
+    assert meta["slot_errors"] == ["met_quote_invalid"]
+
+
+def test_absence_facet_listed_in_absence_section_with_quote(monkeypatch, list_facets) -> None:
+    shape = {
+        "query": "原料来源和供应商数量分别是什么？",
+        "facets": ["原料来源", "供应商数量"],
+        "body": "资料没有说明原料来源。\n\n目前共有 3 家供应商。",
+        "quotes": ["目前共有 3 家供应商。"],
+    }
+    reply = _reply([
+        _facet_slots(0, _slot("原料来源", "met", "资料没有说明原料来源。", kind="absence")),
+        _answered(1, "供应商数量", "目前共有 3 家供应商。"),
+    ])
+    researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+    assert [f.answer_status for f in researcher.research_context.state.facets] == ["answered", "answered"]
+    assert ABSENCE_HEADING in report
+    block = report.split(ABSENCE_HEADING, 1)[1]
+    assert "- 原料来源：资料未提供。原文：资料没有说明原料来源。" in block
+    assert "供应商数量" not in block.split("## ", 1)[0]
+    _assert_body_untouched(report, shape["body"], heading=ABSENCE_HEADING)
+
+
+def test_no_absence_section_when_no_absence_slots(monkeypatch, list_facets) -> None:
+    shape = SHAPES["无指标"]
+    reply = _reply([_answered(i, shape["facets"][i], quote) for i, quote in enumerate(shape["quotes"])])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    assert ABSENCE_HEADING not in report
+
+
+def test_mixed_direct_and_absence_slots_keep_absence_line(monkeypatch, list_facets) -> None:
+    shape = {
+        "query": "原料来源和质检流程分别是什么？",
+        "facets": ["原料来源以及质检流程"],
+        "body": "原料来自东北。资料没有说明质检流程。",
+        "quotes": ["原料来自东北。"],
+    }
+    reply = _reply([
+        _facet_slots(
+            0,
+            _slot("原料来源", "met", "原料来自东北。"),
+            _slot("质检流程", "met", "资料没有说明质检流程。", kind="absence"),
+        )
+    ])
+    researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+    assert researcher.research_context.state.facets[0].answer_status == "answered"
+    assert ABSENCE_HEADING in report and "资料没有说明质检流程。" in report
+    # 这份正文里没有“未覆盖/未完成方面”小节（没有 unmet/unknown），第一小节就是“资料未提供”
+    head = report.split(ABSENCE_HEADING, 1)[0]
+    assert head == shape["body"].rstrip() + "\n\n"
+
+
+def test_existence_confirmation_stays_in_confirmation_section(monkeypatch, list_facets) -> None:
+    quote = "资料尚未确认防潮剂种类，需要进一步核实。"
+    shape = {
+        "query": "是否披露了防潮剂种类？",
+        "facets": ["是否披露防潮剂种类"],
+        "body": quote,
+        "quotes": [quote],
+    }
+    reply = _reply([
+        _answered(0, "是否披露防潮剂种类", quote, kind="existence",
+                  confirmation_required=True, confirmation_quote=quote)
+    ])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    assert "## 需要确认的信息" in report
+    assert ABSENCE_HEADING not in report
+
+
+def test_retry_absence_slot_fills_residual() -> None:
+    statuses, meta, _ = _coverage_run_sequence(
+        "原料来源以及质检流程是否完整",
+        "已披露原料来源。资料没有说明质检流程。",
+        [_slot("原料来源", "met", "已披露原料来源。")],
+        _reply([_facet_slots(0, _slot("质检流程", "met", "资料没有说明质检流程。", kind="absence"))]),
+    )
+    assert statuses == ["answered"]
+    assert meta["uncovered_segments"] == [[]]
+    assert meta["retry"]["accepted"] == 1
+
+
+@pytest.mark.parametrize("name", list(SHAPES))
+def test_absence_rule_is_shape_agnostic(monkeypatch, list_facets, name) -> None:
+    shape = SHAPES[name]
+    absence_quote = "资料没有说明这一项。"
+    body = shape["body"] + "\n\n" + absence_quote
+
+    reply = _reply([
+        _facet_slots(0, _slot(shape["facets"][0], "met", absence_quote, kind="absence")),
+        _answered(1, shape["facets"][1], shape["quotes"][1]),
+        _missing(2, shape["facets"][2]),
+    ])
+    researcher, report, _ = _run_shape(monkeypatch, shape, reply, body=body)
+    assert ABSENCE_HEADING in report, name
+    assert f"- {shape['facets'][0]}：资料未提供。原文：{absence_quote}" in report, name
+    assert researcher.research_context.answer_coverage == pytest.approx(2 / 3), name
+    _assert_body_untouched(report, body)

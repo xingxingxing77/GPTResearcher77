@@ -251,7 +251,7 @@ def _appendix_a_prompt() -> str:
 
 
 def test_product_prompt_is_the_calibrated_v1_plus_plan70_sentence() -> None:
-    """产品提示词以校准过的 v1＋plan/70 加严一句为底，plan/73 再补两条通用规则（无示例）。"""
+    """产品提示词以校准过的 v1＋plan/70 加严一句为底；plan/80 补信息位、plan/86 改规则 1/5/9/12。"""
     import p136_a_plan69_replay as replay
     from gpt_researcher.stages import writer as writer_mod
 
@@ -263,11 +263,19 @@ def test_product_prompt_is_the_calibrated_v1_plus_plan70_sentence() -> None:
     expected = expected_from(replay.PROMPT_V1)
     assert expected.count(suffix) == 1
     # 判定规则部分以校准 v1＋plan/70 加严句为底；plan/80 在其后补 slot 与确认字段。
-    base_rules = expected.split("\n\n只输出 JSON", 1)[0]
-    assert writer_mod._ANSWER_COVERAGE_PROMPT.startswith(base_rules)
+    # plan/86 改了第 1/5/9/12 条；校准 v1 未改的规则 2/3/4/6 必须逐字保留。
+    for kept in (
+        "2. 只看报告正文。不要用你自己的知识替报告补答，也不要评价回答对不对、全不全。",
+        "3. 方面清单里的每一个方面都要给出结论，一个都不能漏。",
+        "4. 判“已回答”时，从报告正文原样摘录一句能回答该方面的话；判“未回答”时 quote 留空。",
+        "6. 报告只给“可能 / 也许 / 值得关注 / 尚待观察”这类推测时，不算已回答。",
+    ):
+        assert kept in writer_mod._ANSWER_COVERAGE_PROMPT
     assert writer_mod._ANSWER_COVERAGE_PROMPT.count(suffix) == 1
-    assert "报告正文明确说“没有该信息 / 资料未提供 / 无法确认 / 需要进一步核实”时，算未回答" in writer_mod._ANSWER_COVERAGE_PROMPT
-    assert "这类不确定说明必须设置 confirmation_required=true" in writer_mod._ANSWER_COVERAGE_PROMPT
+    # plan/86：报告明确说“资料没有/无法核实”对所有问句都算已回答（kind=absence，带原句）；
+    # 存在性问句的“无法确认”仍走确认标记。
+    assert "算已回答该信息位：对应 slot 必须是 state=met、kind=absence" in writer_mod._ANSWER_COVERAGE_PROMPT
+    assert "confirmation_quote 必须与 quote 是同一整句、逐字一致" in writer_mod._ANSWER_COVERAGE_PROMPT
     assert "这类推测时，不算已回答" in writer_mod._ANSWER_COVERAGE_PROMPT
     assert '"slots": [{"slot":' in writer_mod._ANSWER_COVERAGE_PROMPT
     assert '"state": "met"' in writer_mod._ANSWER_COVERAGE_PROMPT

@@ -39,29 +39,29 @@ def _no_source_refusal(query: str) -> str:
 # plan/69 附录 A：答案覆盖检查提示词 v1；plan/70 修法二按 §3.1.1 规则 2 换成加严版 v2。
 # plan/80 保留已校准的判定底座，把每条方面的结论改为统一信息位 slots；无实体、年份、
 # 指标、行业或题型分支。
-_ANSWER_COVERAGE_PROMPT = """你是研究报告的答案覆盖检查器。给定原始任务、任务拆出的方面清单和报告正文，逐个判断：报告正文是否回答了该方面。
+_ANSWER_COVERAGE_PROMPT = """你是研究报告的答案覆盖检查器。给定原始任务、任务拆出的方面清单和报告正文，逐个判断：报告正文是否交代了该方面。
 
 判定规则：
-1. 报告正文里有针对该方面的具体陈述，才算已回答。只是出现相关的话题、名词或小标题，而没有给出该方面所要的具体信息，算未回答。
+1. 报告正文里有针对该方面的具体陈述，才算已回答（第 5 条规定的“明确说没有资料”按已回答处理）。只是出现相关的话题、名词或小标题，而没有给出该方面所要的具体信息，算未回答。
 2. 只看报告正文。不要用你自己的知识替报告补答，也不要评价回答对不对、全不全。
 3. 方面清单里的每一个方面都要给出结论，一个都不能漏。
 4. 判“已回答”时，从报告正文原样摘录一句能回答该方面的话；判“未回答”时 quote 留空。摘录必须与正文逐字一致，不得改写、删减、合并或调整语序。
-5. 报告正文明确说“没有该信息 / 资料未提供 / 无法确认 / 需要进一步核实”时，算未回答；但如果方面本身问的就是“有没有 / 是否披露 / 是否存在”，报告回答“没有 / 未披露 / 不存在 / 无法确认 / 需要进一步核实”或等价的不确定说明，就是回答了该方面，算已回答。对应 slot 必须是 state=met、kind=existence；这类不确定说明必须设置 confirmation_required=true。
+5. 报告正文明确说“没有该信息 / 资料未提供 / 无法核实”时，算已回答该信息位：对应 slot 必须是 state=met、kind=absence，quote 必须是从报告正文逐字摘录的那句说明，不得为空。如果方面本身问的就是“有没有 / 是否披露 / 是否存在”，报告回答“没有 / 未披露 / 不存在”时，对应 slot 用 state=met、kind=existence，confirmation_required=false；只说明“无法确认 / 需要进一步核实”时，state=met、kind=existence、confirmation_required=true，confirmation_quote 必须与 quote 是同一整句、逐字一致。
 6. 报告只给“可能 / 也许 / 值得关注 / 尚待观察”这类推测时，不算已回答。
 
 每条结论还要给一个 basis（依据类型）：
 - direct：报告给了具体陈述，直接回答了该方面；
-- absence：报告明确说没有该信息、资料未提供或无法确认（方面本身不是问“有没有 / 是否披露”时用这个）；
-- hedge：报告只给了可能性或推测；
-- existence：方面本身问的是“有没有 / 是否披露 / 是否存在”，报告回答“没有 / 未披露 / 不存在”，或只说明“无法确认 / 需要进一步核实”或等价的不确定情况；后一种情况 state=met、kind=existence、confirmation_required=true，confirmation_quote 必须与 quote 是同一整句、逐字一致。
+- absence：报告明确说没有该信息、资料未提供或无法核实，对应 slot 记 state=met，quote 必须是那句说明；
+- hedge：报告只给了可能性或推测（state=unmet）；
+- existence：方面本身问的是“有没有 / 是否披露 / 是否存在”，报告回答“没有 / 未披露 / 不存在”记 state=met、confirmation_required=false，只说明“无法确认 / 需要进一步核实”记 state=met、confirmation_required=true。
 
 统一信息位规则：
 7. 每个方面必须输出非空的 slots 列表；不能只给方面一个总状态。每个 slot 必须是方面原文中的一个连续片段，去掉首尾空白后至少 2 个字；同一方面内不得重复。
 8. 一个方面最多 8 个 slot。需要更多 slot 时不要截断，把无法完整拆分的 slot 标为 unknown。
-9. state=met 表示该 slot 已被报告具体回答，此时 quote 必须是从报告正文逐字摘录的非空原句；state=unmet 表示报告没有回答该 slot，此时 quote 必须为空；无法判断时 state=unknown，quote 可以为空，非空时仍须逐字来自报告正文。
+9. state=met 表示该 slot 已被报告交代（给出具体回答，或明确说没有该资料），此时 quote 必须是从报告正文逐字摘录的非空原句；state=unmet 表示报告没有回答该 slot（含只给推测），此时 quote 必须为空；无法判断时 state=unknown，quote 可以为空，非空时仍须逐字来自报告正文。
 10. 上面 basis 的四种依据类型由每条 slot 的 kind 字段承载，kind 只能是 direct、absence、hedge、existence；旧依据名 "basis": "direct" 与 kind=direct 同义，但输出只写 kind。kind 只记录依据类型，不得用来改变 met、unmet、unknown 的聚合结果。
 11. confirmation_required 缺省为 false，confirmation_quote 缺省为空字符串。只有 state=met 且 kind=existence 时才能设为 true；此时报告原句只表示公开资料尚未确认、需要进一步核实，confirmation_quote 必须与 quote 是同一逐字原句。confirmation_required=false 时 confirmation_quote 必须为空。
-12. 先按方面原文拆出所有需要回答的信息位，再逐项核对。只回答了一部分时，其余 slot 必须是 unmet 或 unknown；不要因为方面里出现一个相关陈述就把整条方面标成 met。
+12. 先按方面原文拆出所有需要回答的信息位，再逐项核对。只回答了一部分时，其余 slot 必须是 unmet 或 unknown；不要因为方面里出现一个相关陈述就把整条方面标成 met。明确说没有资料的 slot 按第 5 条记 met，不算其余里的 unmet 或 unknown。
 
 只输出 JSON，不要解释：
 {"answers": [{"facet_index": 0, "slots": [{"slot": "方面原文连续片段", "state": "met", "quote": "报告原句", "kind": "direct", "confirmation_required": false, "confirmation_quote": ""}]}]}
