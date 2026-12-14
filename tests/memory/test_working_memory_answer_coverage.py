@@ -1194,7 +1194,7 @@ def test_confirmations_merge_by_facet_into_separate_section() -> None:
     declaration = ctx.coverage_declaration()
     assert declaration.count("甲是否披露乙是否披露：公开资料尚未确认") == 1
     assert declaration.count("## 需要确认的信息") == 1
-    assert "甲公开资料尚未确认。；乙公开资料尚未确认。" in declaration
+    assert "原文：甲公开资料尚未确认；乙公开资料尚未确认。" in declaration
     assert "## 未覆盖/未完成方面" not in declaration
 
 
@@ -1438,3 +1438,98 @@ def test_absence_rule_is_shape_agnostic(monkeypatch, list_facets, name) -> None:
     assert f"- {shape['facets'][0]}：资料未提供。原文：{absence_quote}" in report, name
     assert researcher.research_context.answer_coverage == pytest.approx(2 / 3), name
     _assert_body_untouched(report, body)
+
+
+# ---------------------------------------------------------------- plan/87：引句展示清洗
+
+CLEAN_QUOTE = research_context_mod._clean_quote_for_display
+CONFIRM_HEADING = "## 需要确认的信息"
+
+
+def test_clean_quote_strips_markdown_and_keeps_words() -> None:
+    raw = "因此，**“草绳通常几卷一箱”在现有资料中没有答案**。"
+    assert CLEAN_QUOTE(raw) == "因此，“草绳通常几卷一箱”在现有资料中没有答案。"
+
+
+def test_clean_quote_keeps_numeric_citation_and_drops_url() -> None:
+    raw = "现有材料没有提供开放时段（[2](http://x/doc)；[3](http://y)）。"
+    assert CLEAN_QUOTE(raw) == "现有材料没有提供开放时段（[2]；[3]）。"
+
+
+def test_clean_quote_drops_doc_links_and_empty_parens() -> None:
+    raw = "答复摘记写道（n.d.-a，[E1](http://z)）。"
+    assert CLEAN_QUOTE(raw) == "答复摘记写道（n.d.-a）。"
+
+
+def test_clean_quote_converts_table_row_and_collapses_newlines() -> None:
+    assert CLEAN_QUOTE("| 课程分级 | 资料没有说明 |") == "课程分级 资料没有说明"
+    assert CLEAN_QUOTE("第一句。\n\n第二句。") == "第一句。 第二句。"
+
+
+def test_clean_quote_is_idempotent_and_adds_no_characters() -> None:
+    raw = "**结论**：[1](http://x) 无法确认。\n"
+    once = CLEAN_QUOTE(raw)
+    assert CLEAN_QUOTE(once) == once
+    iterator = iter(raw)
+    assert all(char in iterator for char in once if not char.isspace())
+
+
+def test_absence_section_prints_clean_quote_and_keeps_raw_in_ledger(monkeypatch, list_facets) -> None:
+    raw = "所以，**标本柜使用什么防潮剂无法从现有材料确认**。"
+    shape = {
+        "query": "标本柜使用什么防潮剂？",
+        "facets": ["标本柜使用什么防潮剂"],
+        "body": raw,
+        "quotes": [raw],
+    }
+    reply = _reply([
+        _facet_slots(0, _slot("标本柜使用什么防潮剂", "met", raw, kind="absence")),
+    ])
+    researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+    section = report.split(ABSENCE_HEADING, 1)[1]
+    assert "**" not in section
+    assert "所以，标本柜使用什么防潮剂无法从现有材料确认。" in section
+    assert researcher.research_context.state.facets[0].slots[0]["quote"] == raw
+
+
+def test_confirmation_section_prints_clean_quote(monkeypatch, list_facets) -> None:
+    raw = "**证据不足，无法判定** [1](http://x)。"
+    shape = {
+        "query": "是否允许押证件外借标本？",
+        "facets": ["是否允许押证件外借标本"],
+        "body": raw,
+        "quotes": [raw],
+    }
+    reply = _reply([
+        _answered(0, "是否允许押证件外借标本", raw, kind="existence",
+                  confirmation_required=True, confirmation_quote=raw),
+    ])
+    researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+    section = report.split(CONFIRM_HEADING, 1)[1]
+    assert "**" not in section and "](http" not in section
+    assert "证据不足，无法判定 [1]。" in section
+    assert researcher.research_context.state.facets[0].slots[0]["quote"] == raw
+
+
+def test_multiple_display_quotes_join_with_one_final_period(monkeypatch, list_facets) -> None:
+    q1 = "资料没有说明原料来源。"
+    q2 = "资料没有说明质检流程。"
+    shape = {
+        "query": "原料来源和质检流程分别是什么？",
+        "facets": ["原料来源以及质检流程"],
+        "body": q1 + "\n\n" + q2,
+        "quotes": [q1, q2],
+    }
+    reply = _reply([
+        _facet_slots(
+            0,
+            _slot("原料来源", "met", q1, kind="absence"),
+            _slot("质检流程", "met", q2, kind="absence"),
+        )
+    ])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [text for text in report.split(ABSENCE_HEADING, 1)[1].splitlines() if text.strip().startswith("- ")][0]
+    quotes_part = line.split("原文：", 1)[1]
+    assert "；" in quotes_part and "。；" not in quotes_part
+    assert quotes_part.rstrip().endswith("。")
+    assert quotes_part.count("。") == 1

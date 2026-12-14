@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable
 
@@ -42,6 +43,41 @@ logger = logging.getLogger("research")
 DECLARATION_HEADING = "未覆盖/未完成方面"
 ABSENCE_HEADING = "资料未提供"
 CONFIRMATION_HEADING = "需要确认的信息"
+
+# plan/87：报告引句进声明小节前的展示清洗。只去格式噪声，不改写文字。
+_QUOTE_LINK_RE = re.compile(r"\[(\d+)\]\([^)]*\)")
+_QUOTE_OTHER_LINK_RE = re.compile(r"\[[^\]]*\]\([^)]*\)")
+_QUOTE_MARKUP_RE = re.compile(r"[*_`>#]+")
+_QUOTE_EMPTY_PAREN_RE = re.compile(r"\(\s*[,;，；、]?\s*\)")
+_QUOTE_DANGLING_RE = re.compile(r"([,;，；、])\s*([)）])")
+
+
+def _clean_quote_for_display(text: str) -> str:
+    """plan/87：把报告原句里的 markdown 记号、引用网址、表格竖线和多余空白清掉。
+
+    只做排版层面的通用处理，不改写、不概括、不删内容词；清洗结果为空时由调用方退回原句。
+    """
+    cleaned = _QUOTE_LINK_RE.sub(r"[\1]", text or "")
+    cleaned = _QUOTE_OTHER_LINK_RE.sub("", cleaned)
+    cleaned = _QUOTE_MARKUP_RE.sub("", cleaned)
+    cleaned = cleaned.replace("|", " ")
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    cleaned = _QUOTE_EMPTY_PAREN_RE.sub("", cleaned)
+    cleaned = _QUOTE_DANGLING_RE.sub(r"\2", cleaned)
+    return cleaned.strip(" ,;，；、|")
+
+
+def _join_display_quotes(quotes: list[str]) -> str:
+    """plan/87：清洗后按“；”连接，整行只保留末尾一个句号。"""
+    parts: list[str] = []
+    for quote in quotes:
+        text = _clean_quote_for_display(quote)
+        if not text:
+            text = str(quote or "").strip()
+        text = text.rstrip("。.!！?？")
+        if text:
+            parts.append(text)
+    return "；".join(parts) + "。" if parts else ""
 
 # plan/70 修法一：声明小节的两种形态。
 # False：只印数量，不逐条列方面文字，也不调模型；
@@ -551,7 +587,7 @@ class ResearchContext:
             if quotes:
                 lines.append(
                     f"- {facet.text}：公开资料尚未确认，需进一步核实。"
-                    f"原文：{'；'.join(quotes)}"
+                    f"原文：{_join_display_quotes(quotes)}"
                 )
         return lines
 
@@ -625,8 +661,7 @@ class ResearchContext:
                     if quote and quote not in quotes:
                         quotes.append(quote)
             if quotes:
-                shown = "；".join(quotes[:2])
-                lines.append(f"- {facet.text}：资料未提供。原文：{shown}")
+                lines.append(f"- {facet.text}：资料未提供。原文：{_join_display_quotes(quotes[:2])}")
         return lines
 
     # ------------------------------------------------------------ 工作记忆台账
