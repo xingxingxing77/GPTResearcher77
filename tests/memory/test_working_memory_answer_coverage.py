@@ -276,7 +276,7 @@ def test_partial_missing_lists_only_missing_in_order(monkeypatch, list_facets) -
         researcher, report, _ = _run_shape(monkeypatch, shape, reply)
         _assert_body_untouched(report, shape["body"])
         lines = _declaration_lines(report)
-        assert lines == [f"- {shape['facets'][2]}：报告未回答（缺 {shape['facets'][2]}）"], name
+        assert lines == [f"- {shape['facets'][2]}：报告未回答"], name
         _assert_no_missing_left_undeclared(researcher)
         assert abs(researcher.research_context.answer_coverage - 2 / 3) < 1e-9, name
 
@@ -290,8 +290,8 @@ def test_missing_reported_in_facet_order(monkeypatch, list_facets) -> None:
     ])
     researcher, report, _ = _run_shape(monkeypatch, shape, reply)
     assert _declaration_lines(report) == [
-        f"- {shape['facets'][0]}：报告未回答（缺 {shape['facets'][0]}）",
-        f"- {shape['facets'][2]}：报告未回答（缺 {shape['facets'][2]}）",
+        f"- {shape['facets'][0]}：报告未回答",
+        f"- {shape['facets'][2]}：报告未回答",
     ]
     _assert_body_untouched(report, shape["body"])
     _assert_no_missing_left_undeclared(researcher)
@@ -368,7 +368,7 @@ def test_quote_mismatch_only_that_facet_unknown(monkeypatch, list_facets) -> Non
         # 两类行都按方面清单的顺序排列（"未能确认"的在前，因为它排在清单靠前）
         assert _declaration_lines(report) == [
             f"- {shape['facets'][1]}：未能确认报告是否回答",
-            f"- {shape['facets'][2]}：报告未回答（缺 {shape['facets'][2]}）",
+            f"- {shape['facets'][2]}：报告未回答",
         ], name
         state = researcher.research_context.state
         assert state.answer_coverage_source == "llm" and state.answer_coverage_measured is True, name
@@ -521,7 +521,7 @@ def test_plan_level_line_comes_before_answer_lines(monkeypatch, list_facets) -> 
     report, _ = _write(monkeypatch, researcher, shape["body"], reply)
     assert _declaration_lines(report) == [
         f"- {shape['facets'][2]}：计划未覆盖",
-        f"- {shape['facets'][0]}：报告未回答（缺 {shape['facets'][0]}）",
+        f"- {shape['facets'][0]}：报告未回答",
     ]
 
 
@@ -556,8 +556,8 @@ def test_existing_lines_keep_their_place(monkeypatch, list_facets) -> None:
     assert _declaration_lines(report) == [
         "- 覆盖检查未完成（超时或解析失败），以下方面未经逐项核对",
         f"- {shape['facets'][0]}：计划未覆盖",
-        f"- {shape['facets'][1]}：报告未回答（缺 {shape['facets'][1]}）",
-        f"- {shape['facets'][2]}：报告未回答（缺 {shape['facets'][2]}）",
+        f"- {shape['facets'][1]}：报告未回答",
+        f"- {shape['facets'][2]}：报告未回答",
         "- 另有 2 个方面未展开",
     ]
 
@@ -1361,7 +1361,7 @@ def test_absence_facet_listed_in_absence_section_with_quote(monkeypatch, list_fa
     assert [f.answer_status for f in researcher.research_context.state.facets] == ["answered", "answered"]
     assert ABSENCE_HEADING in report
     block = report.split(ABSENCE_HEADING, 1)[1]
-    assert "- 原料来源：资料未提供（原料来源）。原文：资料没有说明原料来源。" in block
+    assert "- 原料来源：资料未提供。原文：资料没有说明原料来源。" in block
     assert "供应商数量" not in block.split("## ", 1)[0]
     _assert_body_untouched(report, shape["body"], heading=ABSENCE_HEADING)
 
@@ -1437,7 +1437,7 @@ def test_absence_rule_is_shape_agnostic(monkeypatch, list_facets, name) -> None:
     ])
     researcher, report, _ = _run_shape(monkeypatch, shape, reply, body=body)
     assert ABSENCE_HEADING in report, name
-    assert f"- {shape['facets'][0]}：资料未提供（{shape['facets'][0]}）。原文：{absence_quote}" in report, name
+    assert f"- {shape['facets'][0]}：资料未提供。原文：{absence_quote}" in report, name
     assert researcher.research_context.answer_coverage == pytest.approx(2 / 3), name
     _assert_body_untouched(report, body)
 
@@ -1677,3 +1677,78 @@ def test_fact_counts_without_valid_slots() -> None:
     ctx.record_answer_coverage_meta(source="llm", measured=True, seconds=1.0, error="")
     assert ctx.fact_counts == {"total": 0, "met": 0, "unmet": 0, "unknown": 0, "facets_without_facts": 1}
     assert ctx.fact_coverage is None
+
+
+# ---------------------------------------------------------------- plan/89：标签重复展示修复
+
+DROP_LABELS = research_context_mod._drop_facet_duplicate_labels
+
+
+def test_drop_facet_duplicate_labels_uses_normalized_text() -> None:
+    assert DROP_LABELS("原料来源以及质检流程", ["原料来源以及质检流程", "质检流程", "原料 来源"]) == [
+        "质检流程",
+        "原料 来源",
+    ]
+    assert DROP_LABELS("原料来源", ["原料来源"]) == []
+
+
+def test_absence_line_suppresses_duplicate_label(monkeypatch, list_facets) -> None:
+    facet = "标本柜使用什么防潮剂"
+    quote = "资料没有说明防潮剂。"
+    shape = {"query": "标本柜使用什么防潮剂？", "facets": [facet], "body": quote, "quotes": [quote]}
+    reply = _reply([_facet_slots(0, _slot(facet, "met", quote, kind="absence"))])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")][0]
+    assert line == f"- {facet}：资料未提供。原文：{quote}"
+    assert f"（{facet}）" not in line
+
+
+def test_absence_line_keeps_only_nonduplicate_labels(monkeypatch, list_facets) -> None:
+    facet = "原料来源以及质检流程"
+    q1, q2 = "资料没有说明原料来源和质检流程。", "资料没有说明质检流程。"
+    shape = {"query": "原料和质检分别是什么？", "facets": [facet], "body": q1 + "\n\n" + q2, "quotes": [q1, q2]}
+    reply = _reply([
+        _facet_slots(
+            0,
+            _slot(facet, "met", q1, kind="absence"),
+            _slot("质检流程", "met", q2, kind="absence"),
+        )
+    ])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")][0]
+    assert "（质检流程）" in line
+    assert f"（{facet}）" not in line
+
+
+def test_confirmation_line_suppresses_duplicate_label(monkeypatch, list_facets) -> None:
+    facet = "是否披露防潮剂种类"
+    quote = "资料尚未确认防潮剂种类，需要进一步核实。"
+    shape = {"query": "是否披露防潮剂种类？", "facets": [facet], "body": quote, "quotes": [quote]}
+    reply = _reply([
+        _answered(0, facet, quote, kind="existence", confirmation_required=True, confirmation_quote=quote)
+    ])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in report.split(CONFIRM_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")][0]
+    assert "公开资料尚未确认，需进一步核实" in line
+    assert f"（{facet}）" not in line
+
+
+def test_missing_marker_suppresses_duplicate_gap_label(monkeypatch, list_facets) -> None:
+    facet = "原料来源"
+    shape = {"query": "原料来源是什么？", "facets": [facet], "body": "报告没有相关内容。", "quotes": []}
+    reply = _reply([_facet_slots(0, _slot(facet, "unmet"))])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in _declaration_lines(report) if ln.strip()][0]
+    assert line == f"- {facet}：报告未回答"
+
+
+def test_partial_marker_keeps_gap_labels_unchanged(monkeypatch, list_facets) -> None:
+    facet = "原料来源以及质检流程"
+    quote = "原料来自东北。"
+    shape = {"query": "原料和质检分别是什么？", "facets": [facet], "body": quote, "quotes": [quote]}
+    reply = _reply([
+        _facet_slots(0, _slot("原料来源", "met", quote), _slot("质检流程", "unmet"))
+    ])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in _declaration_lines(report) if ln.strip()][0]
+    assert "部分回答，缺 质检流程" in line

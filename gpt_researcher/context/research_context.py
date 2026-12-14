@@ -79,6 +79,16 @@ def _join_display_quotes(quotes: list[str]) -> str:
             parts.append(text)
     return "；".join(parts) + "。" if parts else ""
 
+
+def _drop_facet_duplicate_labels(facet_text: str, labels: list[str]) -> list[str]:
+    """plan/89：括号列表里去掉与方面原文完全相同的标签（写法统一后比对）。"""
+    try:
+        from ..stages.writer import _normalize_quote_text as normalize
+    except Exception:  # pragma: no cover —— 理论兜底，正常路径都从 writer 导入
+        normalize = lambda value: re.sub(r"\s+", "", value or "")  # noqa: E731
+    target = normalize(facet_text or "")
+    return [label for label in labels if label and normalize(label) != target]
+
 # plan/70 修法一：声明小节的两种形态。
 # False：只印数量，不逐条列方面文字，也不调模型；
 # True：逐条列出（声明门关＝剪过括号的方面文字直列；门开＝剪括号＋逐条确认）。
@@ -619,7 +629,7 @@ class ResearchContext:
             if index in listed:
                 continue
             if facet.answer_status == "missing":
-                gaps = self._fact_labels(facet, ("unmet",))
+                gaps = _drop_facet_duplicate_labels(facet.text, self._fact_labels(facet, ("unmet",)))
                 marker = "报告未回答"
                 if gaps:
                     marker = f"报告未回答（缺 {'、'.join(gaps)}）"
@@ -657,7 +667,9 @@ class ResearchContext:
                     if quote and all(quote != existing for _, existing in pairs):
                         pairs.append((self._fact_label(facet, slot), quote))
             if pairs:
-                labels = [label for label, _ in pairs if label]
+                labels = _drop_facet_duplicate_labels(
+                    facet.text, [label for label, _ in pairs if label]
+                )
                 label_text = f"（{'、'.join(labels)}）" if labels else ""
                 lines.append(
                     f"- {facet.text}：公开资料尚未确认{label_text}，需进一步核实。"
@@ -737,7 +749,9 @@ class ResearchContext:
                         pairs.append((self._fact_label(facet, slot), quote))
             pairs = pairs[:2]
             if pairs:
-                labels = [label for label, _ in pairs if label]
+                labels = _drop_facet_duplicate_labels(
+                    facet.text, [label for label, _ in pairs if label]
+                )
                 label_text = f"（{'、'.join(labels)}）" if labels else ""
                 lines.append(
                     f"- {facet.text}：资料未提供{label_text}。"
