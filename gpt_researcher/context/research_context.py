@@ -742,8 +742,8 @@ class ResearchContext:
     def _absence_lines(self) -> list[str]:
         """plan/86：只由"报告说资料没有"类信息位支撑的方面，单列一节并附报告原句。
 
-        plan/88：行里点名支撑它的事实标签（最多 2 条，和引句上限一致）。
-        plan/90：报告明确说“没有”的具体事项（report_absences）也逐条点名。
+        plan/88：行里点名支撑它的事实标签（最多 2 条引句，和引句上限一致）。
+        plan/90：报告明确说“没有”的具体事项（report_absences）按原句分组，同一句里的多个事项一起点名。
         只印方面原文、事实标签、固定措辞和上游已逐字校验过的报告原句；没有这类方面时整节不出现。
         """
         from ..stages.writer import _normalize_quote_text as normalize_quote
@@ -752,39 +752,66 @@ class ResearchContext:
         for facet in self._state.facets:
             if facet.answer_status != "answered":
                 continue
-            pairs: list[tuple[str, str]] = []
+            groups: list[dict] = []
             for slot in facet.slots:
                 if slot.get("state") == "met" and slot.get("kind") == "absence":
                     quote = str(slot.get("quote") or "").strip()
-                    if quote and all(quote != existing for _, existing in pairs):
-                        pairs.append((self._fact_label(facet, slot), quote))
-            pairs = pairs[:2]
-            if pairs:
-                labels = _drop_facet_duplicate_labels(
-                    facet.text, [label for label, _ in pairs if label]
-                )
-                label_text = f"（{'、'.join(labels)}）" if labels else ""
-                lines.append(
-                    f"- {facet.text}：资料未提供{label_text}。"
-                    f"原文：{_join_display_quotes([quote for _, quote in pairs])}"
-                )
-            # plan/90：报告明确说“没有”的具体事项，逐条点名（与上面的 slot 标签/引句去重）
-            seen_labels = {normalize_quote(label) for label, _ in pairs if label}
-            seen_quotes = {normalize_quote(quote) for _, quote in pairs if quote}
+                    if not quote:
+                        continue
+                    label = self._fact_label(facet, slot)
+                    group = next((item for item in groups if item["quote"] == quote), None)
+                    if group is None:
+                        group = {"labels": [], "quote": quote}
+                        groups.append(group)
+                    if label:
+                        group["labels"].append(label)
+            groups = groups[:2]
+            extra_groups: list[dict] = []
             for entry in getattr(facet, "report_absences", []) or []:
                 item = str(entry.get("item") or "").strip()
                 quote = str(entry.get("quote") or "").strip()
                 if not item or not quote:
                     continue
-                if normalize_quote(item) in seen_labels or normalize_quote(quote) in seen_quotes:
-                    continue
-                seen_labels.add(normalize_quote(item))
-                seen_quotes.add(normalize_quote(quote))
-                labels = _drop_facet_duplicate_labels(facet.text, [item])
-                label_text = f"（{labels[0]}）" if labels else ""
+                key = normalize_quote(quote)
+                group = next(
+                    (candidate for candidate in groups
+                     if normalize_quote(candidate["quote"]) == key),
+                    None,
+                )
+                if group is None:
+                    group = next(
+                        (candidate for candidate in extra_groups
+                         if normalize_quote(candidate["quote"]) == key),
+                        None,
+                    )
+                if group is None:
+                    group = {"labels": [], "quote": quote}
+                    extra_groups.append(group)
+                group["labels"].append(item)
+
+            def render(labels: list[str]) -> str:
+                deduped: list[str] = []
+                seen: set[str] = set()
+                for label in labels:
+                    normalized = normalize_quote(label)
+                    if not normalized or normalized in seen:
+                        continue
+                    seen.add(normalized)
+                    deduped.append(label)
+                deduped = _drop_facet_duplicate_labels(facet.text, deduped)
+                return f"（{'、'.join(deduped)}）" if deduped else ""
+
+            if groups:
+                labels = [label for group in groups for label in group["labels"]]
+                quotes = [group["quote"] for group in groups]
                 lines.append(
-                    f"- {facet.text}：资料未提供{label_text}。"
-                    f"原文：{_join_display_quotes([quote])}"
+                    f"- {facet.text}：资料未提供{render(labels)}。"
+                    f"原文：{_join_display_quotes(quotes)}"
+                )
+            for group in extra_groups:
+                lines.append(
+                    f"- {facet.text}：资料未提供{render(group['labels'])}。"
+                    f"原文：{_join_display_quotes([group['quote']])}"
                 )
         return lines
 

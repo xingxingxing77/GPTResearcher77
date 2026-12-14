@@ -1814,7 +1814,7 @@ def test_quote_without_negative_marker_drops_item() -> None:
     assert "no_negative_marker" in meta["report_absence_errors"][0]
 
 
-def test_report_absence_duplicate_of_slot_quote_not_printed_twice(monkeypatch, list_facets) -> None:
+def test_report_absence_same_quote_merges_into_one_line(monkeypatch, list_facets) -> None:
     facet = "防潮服务有哪些内容和流程"
     q1 = "资料没有说明防潮剂种类。"
     shape = {"query": "防潮服务有哪些内容和流程？", "facets": [facet], "body": q1, "quotes": [q1]}
@@ -1824,7 +1824,27 @@ def test_report_absence_duplicate_of_slot_quote_not_printed_twice(monkeypatch, l
     _, report, _ = _run_shape(monkeypatch, shape, reply)
     lines = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")]
     assert len(lines) == 1
-    assert "（防潮剂种类）" not in lines[0]
+    assert "（防潮服务、防潮剂种类）" in lines[0]
+
+
+def test_report_absences_same_quote_grouped(monkeypatch, list_facets) -> None:
+    facet = "防潮服务有哪些内容和流程"
+    q = "现有资料没有提供防潮剂种类、湿度阈值和更换周期。"
+    body = "防潮服务包括干燥柜管理。\n\n" + q
+    shape = {"query": "防潮服务有哪些内容和流程？", "facets": [facet], "body": body, "quotes": [body]}
+    reply = _reply([_facet_with_absences(
+        0,
+        [_slot("防潮服务", "met", "防潮服务包括干燥柜管理。")],
+        [
+            {"item": "防潮剂种类", "quote": q},
+            {"item": "湿度阈值", "quote": q},
+            {"item": "更换周期", "quote": q},
+        ],
+    )])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    lines = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")]
+    assert len(lines) == 1
+    assert "（防潮剂种类、湿度阈值、更换周期）" in lines[0]
 
 
 def test_missing_facet_does_not_print_report_absences(monkeypatch, list_facets) -> None:
