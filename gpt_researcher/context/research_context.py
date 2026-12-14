@@ -402,12 +402,14 @@ class ResearchContext:
                     if isinstance(raw_uncovered, list)
                     else []
                 )
+                slots_valid = bool(item.get("slots_valid", bool(slots)))
             else:
                 status, quote = item
                 quote = str(quote or "")
                 raw = quote
                 verified = "l1" if status == "answered" else ""
                 slots = []
+                slots_valid = False
             facet.answer_status = status if status in ("answered", "missing", "unknown") else "unknown"
             facet.answer_quote = quote if facet.answer_status == "answered" else ""
             facet.answer_quote_raw = raw
@@ -415,6 +417,7 @@ class ResearchContext:
                 verified if facet.answer_status == "answered" and verified else ""
             )
             facet.slots = slots
+            facet.facts_source = "valid" if slots_valid and slots else "none"
             facet.uncovered_segments = uncovered
             written += 1
         return written
@@ -432,6 +435,44 @@ class ResearchContext:
         return sum(1 for f in self._state.facets if f.answer_status == "answered") / len(
             self._state.facets
         )
+
+    @property
+    def fact_counts(self) -> dict | None:
+        """plan/88：事实账本计数；核对未完成时返回 None（不把"未核对"报成 0）。
+
+        只统计通过校验的信息位（facts_source=valid）；没有合法信息位的方面单列
+        facets_without_facts，供声明的诚实兜底对账。
+        """
+        if not self._state.facets or not self._state.answer_coverage_measured:
+            return None
+        total = met = unmet = unknown = without = 0
+        for facet in self._state.facets:
+            if getattr(facet, "facts_source", "") != "valid":
+                without += 1
+                continue
+            for slot in facet.slots:
+                state = slot.get("state")
+                if state not in ("met", "unmet", "unknown"):
+                    continue
+                total += 1
+                met += int(state == "met")
+                unmet += int(state == "unmet")
+                unknown += int(state == "unknown")
+        return {
+            "total": total,
+            "met": met,
+            "unmet": unmet,
+            "unknown": unknown,
+            "facets_without_facts": without,
+        }
+
+    @property
+    def fact_coverage(self) -> float | None:
+        """plan/88：已答事实 / 全部事实；没有事实或核对未完成时返回 None。"""
+        counts = self.fact_counts
+        if not counts or not counts["total"]:
+            return None
+        return counts["met"] / counts["total"]
 
     def record_declaration_gate(self, *, source: str, seconds: float, error: str) -> None:
         """plan/70：记录声明门的来源、耗时与错误（四态：llm / fallback / skipped / off）。"""
@@ -510,12 +551,37 @@ class ResearchContext:
                     return text[start:end]
         return piece
 
+    def _fact_label(self, facet: FacetStatus, slot: dict) -> str:
+        """plan/88：一条事实的展示标签（方面原文里的连续片段，稳定去重前的原始文字）。"""
+        text = str(slot.get("slot") or "").strip()
+        if not text:
+            return ""
+        return self._restore_facet_fragment(facet.text, text) or text
+
+    def _fact_labels(
+        self,
+        facet: FacetStatus,
+        states: tuple[str, ...],
+        kinds: tuple[str, ...] | None = None,
+    ) -> list[str]:
+        """plan/88：按出现顺序返回某组状态/依据类型的事实标签，稳定去重。"""
+        labels: list[str] = []
+        for slot in facet.slots:
+            if slot.get("state") not in states:
+                continue
+            if kinds is not None and slot.get("kind") not in kinds:
+                continue
+            label = self._fact_label(facet, slot)
+            if label and label not in labels:
+                labels.append(label)
+        return labels
+
     def _partial_answer_marker(self, facet: FacetStatus) -> str:
         """把同一方面的 unmet/unknown slot 和未覆盖片段合并成一条声明。"""
         if facet.answer_status != "answered":
             return ""
-        missing = self._slot_labels(facet, "unmet")
-        uncertain = self._slot_labels(facet, "unknown")
+        missing = self._fact_labels(facet, ("unmet",))
+        uncertain = self._fact_labels(facet, ("unknown",))
         for segment in getattr(facet, "uncovered_segments", []) or []:
             restored = self._restore_facet_fragment(facet.text, str(segment))
             if restored and restored not in uncertain:
@@ -553,7 +619,13 @@ class ResearchContext:
             if index in listed:
                 continue
             if facet.answer_status == "missing":
-                entries.append({"index": index, "kind": "missing", "text": facet.text, "suffix": ""})
+                gaps = self._fact_labels(facet, ("unmet",))
+                marker = "报告未回答"
+                if gaps:
+                    marker = f"报告未回答（缺 {'、'.join(gaps)}）"
+                entries.append(
+                    {"index": index, "kind": "missing", "text": facet.text, "suffix": "", "marker": marker}
+                )
             elif facet.answer_status == "answered":
                 marker = self._partial_answer_marker(facet)
                 if marker:
@@ -574,7 +646,7 @@ class ResearchContext:
         for facet in self._state.facets:
             if facet.answer_status != "answered":
                 continue
-            quotes: list[str] = []
+            pairs: list[tuple[str, str]] = []
             for slot in facet.slots:
                 if (
                     slot.get("state") == "met"
@@ -582,12 +654,14 @@ class ResearchContext:
                     and slot.get("confirmation_required") is True
                 ):
                     quote = str(slot.get("confirmation_quote") or "")
-                    if quote and quote not in quotes:
-                        quotes.append(quote)
-            if quotes:
+                    if quote and all(quote != existing for _, existing in pairs):
+                        pairs.append((self._fact_label(facet, slot), quote))
+            if pairs:
+                labels = [label for label, _ in pairs if label]
+                label_text = f"（{'、'.join(labels)}）" if labels else ""
                 lines.append(
-                    f"- {facet.text}：公开资料尚未确认，需进一步核实。"
-                    f"原文：{_join_display_quotes(quotes)}"
+                    f"- {facet.text}：公开资料尚未确认{label_text}，需进一步核实。"
+                    f"原文：{_join_display_quotes([quote for _, quote in pairs])}"
                 )
         return lines
 
@@ -648,20 +722,27 @@ class ResearchContext:
     def _absence_lines(self) -> list[str]:
         """plan/86：只由"报告说资料没有"类信息位支撑的方面，单列一节并附报告原句。
 
-        只印方面原文、固定措辞和上游已逐字校验过的报告原句；没有这类方面时整节不出现。
+        plan/88：行里点名支撑它的事实标签（最多 2 条，和引句上限一致）。
+        只印方面原文、事实标签、固定措辞和上游已逐字校验过的报告原句；没有这类方面时整节不出现。
         """
         lines: list[str] = []
         for facet in self._state.facets:
             if facet.answer_status != "answered":
                 continue
-            quotes: list[str] = []
+            pairs: list[tuple[str, str]] = []
             for slot in facet.slots:
                 if slot.get("state") == "met" and slot.get("kind") == "absence":
                     quote = str(slot.get("quote") or "").strip()
-                    if quote and quote not in quotes:
-                        quotes.append(quote)
-            if quotes:
-                lines.append(f"- {facet.text}：资料未提供。原文：{_join_display_quotes(quotes[:2])}")
+                    if quote and all(quote != existing for _, existing in pairs):
+                        pairs.append((self._fact_label(facet, slot), quote))
+            pairs = pairs[:2]
+            if pairs:
+                labels = [label for label, _ in pairs if label]
+                label_text = f"（{'、'.join(labels)}）" if labels else ""
+                lines.append(
+                    f"- {facet.text}：资料未提供{label_text}。"
+                    f"原文：{_join_display_quotes([quote for _, quote in pairs])}"
+                )
         return lines
 
     # ------------------------------------------------------------ 工作记忆台账

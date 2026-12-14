@@ -226,15 +226,17 @@ def _assert_no_missing_left_undeclared(researcher) -> None:
     report = researcher._last_report
     lines = _declaration_lines(report)
     for facet in researcher.research_context.state.facets:
-        expected = f"- {facet.text}：报告未回答"
+        expected_prefix = f"- {facet.text}：报告未回答"
         if facet.answer_status == "missing":
-            assert expected in lines, facet.text
+            assert any(line.startswith(expected_prefix) for line in lines), facet.text
         else:
-            assert expected not in lines, facet.text
-        # 声明行只可能是两种固定措辞套方面原文
+            assert not any(line.startswith(expected_prefix) for line in lines), facet.text
+        # 声明行只可能是“报告未回答（缺 …）”“未能确认报告是否回答”或已答的部分回答/资料未提供/确认行
         for line in lines:
             if facet.text in line:
-                assert line in (expected, f"- {facet.text}：未能确认报告是否回答"), line
+                assert line.startswith(expected_prefix) or line.startswith(
+                    f"- {facet.text}："
+                ), line
 
 
 def _run_shape(monkeypatch, shape: dict, llm_reply, timeout: bool = False, body: str | None = None, **flags):
@@ -274,7 +276,7 @@ def test_partial_missing_lists_only_missing_in_order(monkeypatch, list_facets) -
         researcher, report, _ = _run_shape(monkeypatch, shape, reply)
         _assert_body_untouched(report, shape["body"])
         lines = _declaration_lines(report)
-        assert lines == [f"- {shape['facets'][2]}：报告未回答"], name
+        assert lines == [f"- {shape['facets'][2]}：报告未回答（缺 {shape['facets'][2]}）"], name
         _assert_no_missing_left_undeclared(researcher)
         assert abs(researcher.research_context.answer_coverage - 2 / 3) < 1e-9, name
 
@@ -288,8 +290,8 @@ def test_missing_reported_in_facet_order(monkeypatch, list_facets) -> None:
     ])
     researcher, report, _ = _run_shape(monkeypatch, shape, reply)
     assert _declaration_lines(report) == [
-        f"- {shape['facets'][0]}：报告未回答",
-        f"- {shape['facets'][2]}：报告未回答",
+        f"- {shape['facets'][0]}：报告未回答（缺 {shape['facets'][0]}）",
+        f"- {shape['facets'][2]}：报告未回答（缺 {shape['facets'][2]}）",
     ]
     _assert_body_untouched(report, shape["body"])
     _assert_no_missing_left_undeclared(researcher)
@@ -366,7 +368,7 @@ def test_quote_mismatch_only_that_facet_unknown(monkeypatch, list_facets) -> Non
         # 两类行都按方面清单的顺序排列（"未能确认"的在前，因为它排在清单靠前）
         assert _declaration_lines(report) == [
             f"- {shape['facets'][1]}：未能确认报告是否回答",
-            f"- {shape['facets'][2]}：报告未回答",
+            f"- {shape['facets'][2]}：报告未回答（缺 {shape['facets'][2]}）",
         ], name
         state = researcher.research_context.state
         assert state.answer_coverage_source == "llm" and state.answer_coverage_measured is True, name
@@ -519,7 +521,7 @@ def test_plan_level_line_comes_before_answer_lines(monkeypatch, list_facets) -> 
     report, _ = _write(monkeypatch, researcher, shape["body"], reply)
     assert _declaration_lines(report) == [
         f"- {shape['facets'][2]}：计划未覆盖",
-        f"- {shape['facets'][0]}：报告未回答",
+        f"- {shape['facets'][0]}：报告未回答（缺 {shape['facets'][0]}）",
     ]
 
 
@@ -554,8 +556,8 @@ def test_existing_lines_keep_their_place(monkeypatch, list_facets) -> None:
     assert _declaration_lines(report) == [
         "- 覆盖检查未完成（超时或解析失败），以下方面未经逐项核对",
         f"- {shape['facets'][0]}：计划未覆盖",
-        f"- {shape['facets'][1]}：报告未回答",
-        f"- {shape['facets'][2]}：报告未回答",
+        f"- {shape['facets'][1]}：报告未回答（缺 {shape['facets'][1]}）",
+        f"- {shape['facets'][2]}：报告未回答（缺 {shape['facets'][2]}）",
         "- 另有 2 个方面未展开",
     ]
 
@@ -1256,7 +1258,7 @@ def test_write_report_appends_confirmation_once(monkeypatch) -> None:
     assert report == (
         body.rstrip()
         + "\n\n## 需要确认的信息\n\n"
-        + f"- 是否披露供应安排：公开资料尚未确认，需进一步核实。原文：{body}\n"
+        + f"- 是否披露供应安排：公开资料尚未确认（供应安排），需进一步核实。原文：{body}\n"
     )
 
 
@@ -1359,7 +1361,7 @@ def test_absence_facet_listed_in_absence_section_with_quote(monkeypatch, list_fa
     assert [f.answer_status for f in researcher.research_context.state.facets] == ["answered", "answered"]
     assert ABSENCE_HEADING in report
     block = report.split(ABSENCE_HEADING, 1)[1]
-    assert "- 原料来源：资料未提供。原文：资料没有说明原料来源。" in block
+    assert "- 原料来源：资料未提供（原料来源）。原文：资料没有说明原料来源。" in block
     assert "供应商数量" not in block.split("## ", 1)[0]
     _assert_body_untouched(report, shape["body"], heading=ABSENCE_HEADING)
 
@@ -1435,7 +1437,7 @@ def test_absence_rule_is_shape_agnostic(monkeypatch, list_facets, name) -> None:
     ])
     researcher, report, _ = _run_shape(monkeypatch, shape, reply, body=body)
     assert ABSENCE_HEADING in report, name
-    assert f"- {shape['facets'][0]}：资料未提供。原文：{absence_quote}" in report, name
+    assert f"- {shape['facets'][0]}：资料未提供（{shape['facets'][0]}）。原文：{absence_quote}" in report, name
     assert researcher.research_context.answer_coverage == pytest.approx(2 / 3), name
     _assert_body_untouched(report, body)
 
@@ -1533,3 +1535,145 @@ def test_multiple_display_quotes_join_with_one_final_period(monkeypatch, list_fa
     assert "；" in quotes_part and "。；" not in quotes_part
     assert quotes_part.rstrip().endswith("。")
     assert quotes_part.count("。") == 1
+
+
+# ---------------------------------------------------------------- plan/88：方面内事实清单
+
+def test_missing_facet_names_all_facts(monkeypatch, list_facets) -> None:
+    facet = "原料来源以及质检流程"
+    shape = {"query": "原料来源和质检流程分别是什么？", "facets": [facet], "body": "报告没有相关内容。", "quotes": []}
+    reply = _reply([
+        _facet_slots(0, _slot("原料来源", "unmet"), _slot("质检流程", "unmet"))
+    ])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in _declaration_lines(report) if ln.strip()][0]
+    assert line == f"- {facet}：报告未回答（缺 原料来源、质检流程）"
+    assert line.startswith(f"- {facet}：")
+
+
+def test_partial_facet_names_missing_facts_in_order(monkeypatch, list_facets) -> None:
+    facet = "原料来源、质检流程以及供应商数量"
+    body = "原料来自东北。"
+    shape = {"query": "原料、质检和供应商分别是什么？", "facets": [facet], "body": body, "quotes": [body]}
+    reply = _reply([
+        _facet_slots(
+            0,
+            _slot("原料来源", "met", body),
+            _slot("质检流程", "unmet"),
+            _slot("供应商数量", "unmet"),
+        )
+    ])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in _declaration_lines(report) if ln.strip()][0]
+    assert "部分回答，缺 质检流程、供应商数量" in line
+
+
+def test_absence_line_names_absence_facts(monkeypatch, list_facets) -> None:
+    facet = "原料来源以及质检流程"
+    q1, q2 = "资料没有说明原料来源。", "资料没有说明质检流程。"
+    shape = {"query": "原料和质检分别是什么？", "facets": [facet], "body": q1 + "\n\n" + q2, "quotes": [q1, q2]}
+    reply = _reply([
+        _facet_slots(
+            0,
+            _slot("原料来源", "met", q1, kind="absence"),
+            _slot("质检流程", "met", q2, kind="absence"),
+        )
+    ])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")][0]
+    assert line.startswith(f"- {facet}：资料未提供（原料来源、质检流程）。")
+
+
+def test_absence_line_caps_labels_at_two(monkeypatch, list_facets) -> None:
+    facet = "原料来源、质检流程以及供应商数量"
+    q1, q2, q3 = "资料没有说明原料来源。", "资料没有说明质检流程。", "资料没有说明供应商数量。"
+    body = "\n\n".join([q1, q2, q3])
+    shape = {"query": "三项分别是什么？", "facets": [facet], "body": body, "quotes": [q1, q2, q3]}
+    reply = _reply([
+        _facet_slots(
+            0,
+            _slot("原料来源", "met", q1, kind="absence"),
+            _slot("质检流程", "met", q2, kind="absence"),
+            _slot("供应商数量", "met", q3, kind="absence"),
+        )
+    ])
+    researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")][0]
+    labels_part = line.split("：资料未提供", 1)[1].split("。原文：")[0]
+    assert "（原料来源、质检流程）" in labels_part and "供应商数量" not in labels_part
+    assert researcher.research_context.fact_counts["total"] == 3
+    assert researcher.research_context.fact_counts["met"] == 3
+
+
+def test_confirmation_line_names_confirmation_facts(monkeypatch, list_facets) -> None:
+    facet = "是否允许押证件外借标本以及是否提供显微摄影预约"
+    q1, q2 = "证据不足，无法判定押证件外借。", "显微摄影预约无法判定。"
+    body = q1 + "\n\n" + q2
+    shape = {"query": "押证件外借和显微摄影预约有没有？", "facets": [facet], "body": body, "quotes": [q1, q2]}
+    reply = _reply([
+        _facet_slots(
+            0,
+            _slot("押证件外借", "met", q1, kind="existence", confirmation_required=True, confirmation_quote=q1),
+            _slot("显微摄影预约", "met", q2, kind="existence", confirmation_required=True, confirmation_quote=q2),
+        )
+    ])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in report.split(CONFIRM_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")][0]
+    assert "（押证件外借、显微摄影预约）" in line
+
+
+def test_no_valid_facts_stays_honest(monkeypatch, list_facets) -> None:
+    shape = {"query": "原料来源是什么？", "facets": ["原料来源"], "body": "报告没有这句话。", "quotes": []}
+    reply = _reply([_facet_slots(0, _slot("原料来源", "met", "资料没有说明原料来源。"))])
+    researcher, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in _declaration_lines(report) if ln.strip()][0]
+    assert line == "- 原料来源：未能确认报告是否回答"
+    assert "（缺" not in line
+    assert researcher.research_context.fact_counts["total"] == 0
+    assert researcher.research_context.fact_counts["facets_without_facts"] == 1
+    assert researcher.research_context.fact_coverage is None
+
+
+def test_fact_labels_restore_facet_text(monkeypatch, list_facets) -> None:
+    facet = "原料来源以及质检流程"
+    body = "报告没有相关内容。"
+    shape = {"query": "原料和质检分别是什么？", "facets": [facet], "body": body, "quotes": []}
+    reply = _reply([
+        _facet_slots(0, _slot("原料 来源", "unmet"), _slot("质检流程", "unmet"))
+    ])
+    _, report, _ = _run_shape(monkeypatch, shape, reply)
+    line = [ln for ln in _declaration_lines(report) if ln.strip()][0]
+    assert "（缺 原料来源、质检流程）" in line
+
+
+def test_fact_counts_and_coverage() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets([FacetStatus(facet_id=1, text="甲乙丙丁戊己")])
+    ctx.record_facet_answers([{
+        "status": "answered",
+        "quote": "甲。",
+        "raw": "甲。",
+        "verified_by": "l1",
+        "slots": [_slot("甲乙", "met", "甲。"), _slot("丙丁", "unmet"), _slot("戊己", "unknown")],
+        "slots_valid": True,
+    }])
+    assert ctx.fact_counts is None            # 还没记“核对完成”
+    ctx.record_answer_coverage_meta(source="llm", measured=True, seconds=1.0, error="")
+    assert ctx.fact_counts == {"total": 3, "met": 1, "unmet": 1, "unknown": 1, "facets_without_facts": 0}
+    assert abs(ctx.fact_coverage - 1 / 3) < 1e-9
+
+
+def test_fact_counts_without_valid_slots() -> None:
+    ctx = ResearchContext(core_query="q")
+    ctx.set_facets([FacetStatus(facet_id=1, text="甲乙")])
+    ctx.record_facet_answers([{
+        "status": "unknown",
+        "quote": "",
+        "raw": "",
+        "verified_by": "",
+        "slots": [_slot("甲乙", "met", "不在报告里。")],
+        "slots_valid": False,
+    }])
+    ctx.record_answer_coverage_meta(source="llm", measured=True, seconds=1.0, error="")
+    assert ctx.fact_counts == {"total": 0, "met": 0, "unmet": 0, "unknown": 0, "facets_without_facts": 1}
+    assert ctx.fact_coverage is None

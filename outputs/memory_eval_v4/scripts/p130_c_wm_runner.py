@@ -445,6 +445,9 @@ def _task_state_dict(researcher) -> dict | None:
             "answer_quote_raw": getattr(facet, "answer_quote_raw", ""),
             "answer_verified_by": getattr(facet, "answer_verified_by", ""),
             "uncovered_segments": list(getattr(facet, "uncovered_segments", []) or []),
+            # plan/88：事实级账本（信息位明细与是否通过校验），供事实级声明与重放
+            "slots": [dict(slot) for slot in (getattr(facet, "slots", []) or []) if isinstance(slot, dict)],
+            "facts_source": getattr(facet, "facts_source", ""),
         }
         for facet in getattr(state, "facets", [])
     ]
@@ -481,6 +484,9 @@ def _task_state_dict(researcher) -> dict | None:
         "answer_coverage_measured": getattr(state, "answer_coverage_measured", False),
         "answer_coverage_seconds": getattr(state, "answer_coverage_seconds", 0.0),
         "answer_coverage_error": getattr(state, "answer_coverage_error", ""),
+        # plan/88：事实覆盖率与计数（未核对为 None）
+        "fact_coverage": getattr(researcher.research_context, "fact_coverage", None),
+        "fact_counts": getattr(researcher.research_context, "fact_counts", None),
         "answer_coverage_retry_attempted": getattr(state, "answer_coverage_retry_attempted", False),
         "answer_coverage_retry_seconds": getattr(state, "answer_coverage_retry_seconds", 0.0),
         "answer_coverage_retry_error": getattr(state, "answer_coverage_retry_error", ""),

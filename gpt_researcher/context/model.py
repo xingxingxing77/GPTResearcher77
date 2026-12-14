@@ -150,6 +150,8 @@ class FacetStatus:
     declaration_text: str = ""
     # plan/80：模型对方面原文拆出的信息位；空列表表示没有完成 slot 核对。
     slots: list[dict] = field(default_factory=list)
+    # plan/88：信息位是否通过校验（valid / none）；none 表示没有可用事实，声明只能诚实说“未能确认”。
+    facts_source: str = ""
     # plan/82：覆盖不全时记下的未覆盖片段（方面原文里的片段）；只有部分回答的方面才有。
     uncovered_segments: list[str] = field(default_factory=list)
 

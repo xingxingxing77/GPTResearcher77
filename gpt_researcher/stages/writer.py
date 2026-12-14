@@ -899,6 +899,7 @@ class ReportGenerator:
         quotes = list(meta.get("quotes") or [""] * len(statuses))
         slots = list(meta.get("slots") or [[] for _ in statuses])
         uncovered = list(meta.get("uncovered_segments") or [[] for _ in statuses])
+        slot_errors = list(meta.get("slot_errors") or [""] * len(statuses))
         answers = [
             {
                 "status": status,
@@ -906,6 +907,7 @@ class ReportGenerator:
                 "raw": quotes[i],
                 "verified_by": "l1" if status == "answered" else "",
                 "slots": slots[i],
+                "slots_valid": not slot_errors[i],
                 "uncovered_segments": uncovered[i] if i < len(uncovered) else [],
             }
             for i, status in enumerate(statuses)
@@ -916,14 +918,21 @@ class ReportGenerator:
             retry=meta.get("retry"),
         )
         invalid_slots = sum(bool(error) for error in meta.get("slot_errors", []))
+        facts = ctx.fact_counts or {}
         logger.info(
-            "答案覆盖检查耗时 %.1fs：方面 %d，已答 %d，未答 %d，未能核对 %d，slot 非法 %d",
+            "答案覆盖检查耗时 %.1fs：方面 %d，已答 %d，未答 %d，未能核对 %d，slot 非法 %d；"
+            "事实 %s，已答 %s，未答 %s，未确认 %s，无事实方面 %s",
             meta["seconds"],
             len(statuses),
             sum(1 for s in statuses if s == "answered"),
             sum(1 for s in statuses if s == "missing"),
             sum(1 for s in statuses if s == "unknown"),
             invalid_slots,
+            facts.get("total", "-"),
+            facts.get("met", "-"),
+            facts.get("unmet", "-"),
+            facts.get("unknown", "-"),
+            facts.get("facets_without_facts", "-"),
         )
 
     async def write_report_conclusion(self, report_content: str) -> str:
