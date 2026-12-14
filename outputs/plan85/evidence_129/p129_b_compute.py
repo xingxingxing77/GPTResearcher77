@@ -283,6 +283,7 @@ def main() -> int:
                 if entry.get("subq_id") == subq_id:
                     missed5.append({"task_id": task_id, "subq_id": subq_id, **entry})
 
+    total_facts = fact_stats["v5"][1] + fact_stats["v6"][1]
     summary = {
         "model": run["model"],
         "calls_used": run["calls_used"],
@@ -293,6 +294,10 @@ def main() -> int:
         "q1_residual_coverage": {"covered": residual_stats[0], "total": residual_stats[1]},
         "q2_quote_verbatim": {"stated": stated["n"], "hit": stated["quote_hit"]},
         "q2_fact_status": dict(fact_status),
+        "q2_fact_status_over_all_facts": {
+            "stated_with_answer": fact_status["stated_with_answer"],
+            "total_facts": total_facts,
+        },
         "missed5": missed5,
         "pe12_s2": pe12,
     }
@@ -312,7 +317,7 @@ def main() -> int:
         "",
         "问题二：状态标得靠不靠得住",
         f"- 有陈述条目的引句逐字命中报告：{pct(stated['quote_hit'], stated['n'])}",
-        f"- 可答事实：匹配上条目 {fact_status['matched']} 条；状态=有陈述且引句含答案 {pct(fact_status['stated_with_answer'], fact_status['n'])}（分母=匹配上的条目）",
+        f"- 可答事实：匹配上条目 {fact_status['matched']} 条；状态=有陈述且引句含答案 {pct(fact_status['stated_with_answer'], fact_status['n'])}（分母=匹配上的条目）；按全部可答事实算 {pct(fact_status['stated_with_answer'], total_facts)}",
         f"- PE12-S2：{json.dumps(pe12, ensure_ascii=False)}",
     ]
     (HERE / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")

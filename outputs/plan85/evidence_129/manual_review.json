@@ -1,0 +1,44 @@
+{
+ "note": "主代理人工复核记录（非独立评估员）。逐条依据见 details.json、facts.json、statuses.json 与 addendum_residual/。",
+ "fact_coverage": {
+  "literal": {"v5": [10, 15], "v6": [30, 34]},
+  "reviewed_corresponding_item": 49,
+  "total": 49,
+  "misses_with_corresponding_item": [
+   {"fact": "PE04-F1", "item": "晨间校准 首先执行的操作/步骤"},
+   {"fact": "PE07-F2", "item": "风速杯 每轮巡检清洁几枚"},
+   {"fact": "PE07-F3", "item": "值班员 强风时第一步做什么"},
+   {"fact": "PE08-F2", "item": "入口挡片 采用的颜色"},
+   {"fact": "PE08-F3", "item": "是否提供蜂王邮寄"},
+   {"fact": "PG01-F3", "item": "工作室是否设在青桉镇"},
+   {"fact": "PG01-F4", "item": "创立时间（用于比较哪家更早）"},
+   {"fact": "PG02-F1", "item": "班主是谁"},
+   {"fact": "PG07-F1", "item": "成立时间"}
+  ],
+  "note": "字面漏项全部因为措辞不同（三分片段不重合）；逐条人工确认有对应条目。未抽审字面命中的条目，存在高估覆盖的风险。"
+ },
+ "subq_coverage": {
+  "literal": {"v5": [17, 21], "v6": [12, 12]},
+  "reviewed_true_misses": ["PE12-S1", "PE12-S2", "PE12-S3"],
+  "false_negative_literal": ["PE01-S2"],
+  "passed": [30, 33],
+  "note": "PE12 是宽泛服务问题（借阅、防潮、拍摄），模型只拆成三条服务级条目，没有展开成可核对属性（押证件外借、防潮剂、显微摄影预约）。这 3 条真漏全部落在同一类问题上。"
+ },
+ "residual": {
+  "literal": [13, 20],
+  "reviewed": [20, 20],
+  "noise_segments": ["时候"],
+  "note": "字面差异全是残留片段带“的/中”前缀（如“的客房数量”“松岭露营地中”）；事实清单按 3 个对象 × 3 个属性全部列出。PG05/PG06 的作废片段在清单里都有对应。"
+ },
+ "status": {
+  "matched_facts": 40,
+  "stated_matched": 35,
+  "denied_matched": 5,
+  "unmatched_but_reviewed_stated": 9,
+  "quote_verbatim": [70, 70],
+  "stated_quote_answers": [44, 44],
+  "stated_quote_wrong": 0,
+  "absent_used": 0,
+  "note": "有陈述的引句全部逐字来自报告且回答了对口条目（含 16 条同义改写，代理指标按字面算不到）。5 条 denied 是“报告说无法确认/没有”的那类，按产品现行规定应算已回答（口径冲突），不是标错。模型从不使用 absent：所有“报告没提”都被标成 denied，而 denied 不需要引句，代码无法核验。"
+ }
+}

@@ -27,6 +27,7 @@ ENV_PATH = ROOT / ".env"
 BASE_URL = ""
 API_KEY = ""
 MODEL = ""
+SESSION_ID = ""
 MAX_CALLS = 60
 TIMEOUT_S = 240
 MAX_FACTS = 30
@@ -62,16 +63,17 @@ STATUS_PROMPT = """你是研究报告的核对器。给你原始问题、一份�
 
 
 def load_env() -> None:
-    global BASE_URL, API_KEY, MODEL
+    global BASE_URL, API_KEY, MODEL, SESSION_ID
     for line in ENV_PATH.read_text(encoding="utf-8", errors="ignore").splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
         key, _, value = line.partition("=")
         os.environ.setdefault(key.strip(), value.strip())
-    BASE_URL = os.environ["ARK_BASE_URL"].rstrip("/")
-    API_KEY = os.environ["ARK_API_KEY"]
-    MODEL = os.environ.get("ARK_GATE_MODEL") or "glm-5.3-flash"
+    BASE_URL = os.environ.get("PROBE_BASE_URL") or os.environ["OPENCODE_BASE_URL"].rstrip("/")
+    API_KEY = os.environ.get("PROBE_API_KEY") or os.environ["OPENCODE_API_KEY"]
+    MODEL = os.environ.get("PROBE_MODEL") or os.environ.get("OPENCODE_MODEL") or "deepseek-v4.1-flash"
+    SESSION_ID = os.environ.get("PROBE_SESSION_ID") or "p129-probe"
 
 
 def report_body(text: str) -> str:
@@ -86,7 +88,8 @@ def collect_units() -> list[dict]:
         ("v6", ROOT / "outputs/plan81/evidence_125/work/p81_v6_glm", "PG"),
     ]
     for volume, base, prefix in patterns:
-        for meta_path in sorted(base.glob("*/*/meta.json")):
+        meta_paths = sorted(set(base.glob("*/meta.json")) | set(base.glob("*/*/meta.json")))
+        for meta_path in meta_paths:
             unit_dir = meta_path.parent
             m = re.search(rf"({prefix}\d+)", unit_dir.name)
             if not m:
@@ -113,7 +116,7 @@ async def call_llm(client: httpx.AsyncClient, prompt: str) -> tuple[str, dict]:
     started = time.monotonic()
     response = await client.post(
         BASE_URL + "/chat/completions",
-        headers={"Authorization": "Bearer " + API_KEY, "Content-Type": "application/json"},
+        headers={"Authorization": "Bearer " + API_KEY, "Content-Type": "application/json", "x-opencode-session": SESSION_ID},
         json={
             "model": MODEL,
             "messages": [{"role": "user", "content": prompt}],

@@ -1,0 +1,1932 @@
+{
+ "model": "deepseek-v4.1-flash",
+ "base_url": "https://opencode.ai/zen/go/v1",
+ "max_calls": 60,
+ "calls_used": 52,
+ "units": [
+  {
+   "volume": "v5",
+   "unit_id": "P81V5PLAN84_PE01_on",
+   "task_id": "PE01",
+   "meta_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE01_on\\meta.json",
+   "report_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE01_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 9.6,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 275,
+      "completion_tokens": 605,
+      "total_tokens": 880,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 479
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.00073324,
+       "allowance": 0.00043994,
+       "tokens": {
+        "input": 19,
+        "output": 605,
+        "reasoning": 479,
+        "cache_read": 256,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 10.3,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2135,
+      "completion_tokens": 741,
+      "total_tokens": 2876,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 648
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0015297,
+       "allowance": 0.00091782,
+       "tokens": {
+        "input": 2135,
+        "output": 741,
+        "reasoning": 648,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v5",
+   "unit_id": "P81V5PLAN84_PE02_on",
+   "task_id": "PE02",
+   "meta_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE02_on\\meta.json",
+   "report_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE02_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 11.0,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 270,
+      "completion_tokens": 705,
+      "total_tokens": 975,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 574
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.00085174,
+       "allowance": 0.00051104,
+       "tokens": {
+        "input": 14,
+        "output": 705,
+        "reasoning": 574,
+        "cache_read": 256,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 12.4,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2884,
+      "completion_tokens": 788,
+      "total_tokens": 3672,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 712
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0018108,
+       "allowance": 0.00108648,
+       "tokens": {
+        "input": 2884,
+        "output": 788,
+        "reasoning": 712,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v5",
+   "unit_id": "P81V5PLAN84_PE03_on",
+   "task_id": "PE03",
+   "meta_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE03_on\\meta.json",
+   "report_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE03_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 12.2,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 268,
+      "completion_tokens": 758,
+      "total_tokens": 1026,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 592
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.00091474,
+       "allowance": 0.00054884,
+       "tokens": {
+        "input": 12,
+        "output": 758,
+        "reasoning": 592,
+        "cache_read": 256,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 10.2,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 3120,
+      "completion_tokens": 677,
+      "total_tokens": 3797,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 616
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0017484,
+       "allowance": 0.00104904,
+       "tokens": {
+        "input": 3120,
+        "output": 677,
+        "reasoning": 616,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v5",
+   "unit_id": "P81V5PLAN84_PE04_on",
+   "task_id": "PE04",
+   "meta_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE04_on\\meta.json",
+   "report_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE04_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 12.3,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 268,
+      "completion_tokens": 894,
+      "total_tokens": 1162,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 781
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.00107794,
+       "allowance": 0.00064676,
+       "tokens": {
+        "input": 12,
+        "output": 894,
+        "reasoning": 781,
+        "cache_read": 256,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 14.5,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 3465,
+      "completion_tokens": 973,
+      "total_tokens": 4438,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 892
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0022071,
+       "allowance": 0.00132426,
+       "tokens": {
+        "input": 3465,
+        "output": 973,
+        "reasoning": 892,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v5",
+   "unit_id": "P81V5PLAN84_PE05_on",
+   "task_id": "PE05",
+   "meta_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE05_on\\meta.json",
+   "report_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE05_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 12.0,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 273,
+      "completion_tokens": 791,
+      "total_tokens": 1064,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 625
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.00095584,
+       "allowance": 0.0005735,
+       "tokens": {
+        "input": 17,
+        "output": 791,
+        "reasoning": 625,
+        "cache_read": 256,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 40.7,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 3001,
+      "completion_tokens": 2972,
+      "total_tokens": 5973,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 2833
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0044667,
+       "allowance": 0.00268002,
+       "tokens": {
+        "input": 3001,
+        "output": 2972,
+        "reasoning": 2833,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v5",
+   "unit_id": "P81V5PLAN84_PE06_on",
+   "task_id": "PE06",
+   "meta_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE06_on\\meta.json",
+   "report_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE06_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 15.6,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 266,
+      "completion_tokens": 993,
+      "total_tokens": 1259,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 820
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.00119614,
+       "allowance": 0.00071768,
+       "tokens": {
+        "input": 10,
+        "output": 993,
+        "reasoning": 820,
+        "cache_read": 256,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 18.8,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2509,
+      "completion_tokens": 1304,
+      "total_tokens": 3813,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1178
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0023175,
+       "allowance": 0.0013905,
+       "tokens": {
+        "input": 2509,
+        "output": 1304,
+        "reasoning": 1178,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v5",
+   "unit_id": "P81V5PLAN84_PE07_on",
+   "task_id": "PE07",
+   "meta_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE07_on\\meta.json",
+   "report_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE07_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 10.6,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 272,
+      "completion_tokens": 634,
+      "total_tokens": 906,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 515
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.00076714,
+       "allowance": 0.00046028,
+       "tokens": {
+        "input": 16,
+        "output": 634,
+        "reasoning": 515,
+        "cache_read": 256,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 18.8,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2892,
+      "completion_tokens": 1446,
+      "total_tokens": 4338,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1168
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0026028,
+       "allowance": 0.00156168,
+       "tokens": {
+        "input": 2892,
+        "output": 1446,
+        "reasoning": 1168,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v5",
+   "unit_id": "P81V5PLAN84_PE08_on",
+   "task_id": "PE08",
+   "meta_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE08_on\\meta.json",
+   "report_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE08_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 13.0,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 267,
+      "completion_tokens": 831,
+      "total_tokens": 1098,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 722
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.00100204,
+       "allowance": 0.00060122,
+       "tokens": {
+        "input": 11,
+        "output": 831,
+        "reasoning": 722,
+        "cache_read": 256,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 18.1,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2215,
+      "completion_tokens": 1137,
+      "total_tokens": 3352,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 971
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.00195364,
+       "allowance": 0.00117218,
+       "tokens": {
+        "input": 1959,
+        "output": 1137,
+        "reasoning": 971,
+        "cache_read": 256,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v5",
+   "unit_id": "P81V5PLAN84_PE09_on",
+   "task_id": "PE09",
+   "meta_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE09_on\\meta.json",
+   "report_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE09_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 10.1,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 269,
+      "completion_tokens": 659,
+      "total_tokens": 928,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 521
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.00079624,
+       "allowance": 0.00047774,
+       "tokens": {
+        "input": 13,
+        "output": 659,
+        "reasoning": 521,
+        "cache_read": 256,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 29.8,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2687,
+      "completion_tokens": 2012,
+      "total_tokens": 4699,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1954
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0032205,
+       "allowance": 0.0019323,
+       "tokens": {
+        "input": 2687,
+        "output": 2012,
+        "reasoning": 1954,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v5",
+   "unit_id": "P81V5PLAN84_PE10_on",
+   "task_id": "PE10",
+   "meta_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE10_on\\meta.json",
+   "report_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE10_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 46.4,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 269,
+      "completion_tokens": 3613,
+      "total_tokens": 3882,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 3270
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.00434104,
+       "allowance": 0.00260462,
+       "tokens": {
+        "input": 13,
+        "output": 3613,
+        "reasoning": 3270,
+        "cache_read": 256,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 12.2,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 3428,
+      "completion_tokens": 608,
+      "total_tokens": 4036,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 475
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.001758,
+       "allowance": 0.0010548,
+       "tokens": {
+        "input": 3428,
+        "output": 608,
+        "reasoning": 475,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v5",
+   "unit_id": "P81V5PLAN84_PE11_on",
+   "task_id": "PE11",
+   "meta_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE11_on\\meta.json",
+   "report_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE11_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 20.6,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 261,
+      "completion_tokens": 1431,
+      "total_tokens": 1692,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1224
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.00172024,
+       "allowance": 0.00103214,
+       "tokens": {
+        "input": 5,
+        "output": 1431,
+        "reasoning": 1224,
+        "cache_read": 256,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 20.9,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 3145,
+      "completion_tokens": 1316,
+      "total_tokens": 4461,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1231
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0025227,
+       "allowance": 0.00151362,
+       "tokens": {
+        "input": 3145,
+        "output": 1316,
+        "reasoning": 1231,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v5",
+   "unit_id": "P81V5PLAN84_PE12_on",
+   "task_id": "PE12",
+   "meta_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE12_on\\meta.json",
+   "report_path": "outputs\\plan84\\evidence_128\\work\\p81_v5_plan84\\P81V5PLAN84_PE12_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 28.5,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 261,
+      "completion_tokens": 2012,
+      "total_tokens": 2273,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1787
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.00241744,
+       "allowance": 0.00145046,
+       "tokens": {
+        "input": 5,
+        "output": 2012,
+        "reasoning": 1787,
+        "cache_read": 256,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 34.4,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 3566,
+      "completion_tokens": 2287,
+      "total_tokens": 5853,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 2161
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0038142,
+       "allowance": 0.00228852,
+       "tokens": {
+        "input": 3566,
+        "output": 2287,
+        "reasoning": 2161,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG01_on",
+   "task_id": "PG01",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG01_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG01_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 37.1,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 287,
+      "completion_tokens": 2861,
+      "total_tokens": 3148,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 2681
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0035193,
+       "allowance": 0.00211158,
+       "tokens": {
+        "input": 287,
+        "output": 2861,
+        "reasoning": 2681,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 35.2,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 3032,
+      "completion_tokens": 2818,
+      "total_tokens": 5850,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 2396
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0042912,
+       "allowance": 0.00257472,
+       "tokens": {
+        "input": 3032,
+        "output": 2818,
+        "reasoning": 2396,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG02_on",
+   "task_id": "PG02",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG02_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG02_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 27.7,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 282,
+      "completion_tokens": 1971,
+      "total_tokens": 2253,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1765
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0024498,
+       "allowance": 0.00146988,
+       "tokens": {
+        "input": 282,
+        "output": 1971,
+        "reasoning": 1765,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 29.0,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 3495,
+      "completion_tokens": 2005,
+      "total_tokens": 5500,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1873
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0034545,
+       "allowance": 0.0020727,
+       "tokens": {
+        "input": 3495,
+        "output": 2005,
+        "reasoning": 1873,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG03_on",
+   "task_id": "PG03",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG03_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG03_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 16.0,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 281,
+      "completion_tokens": 1114,
+      "total_tokens": 1395,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 944
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0014211,
+       "allowance": 0.00085266,
+       "tokens": {
+        "input": 281,
+        "output": 1114,
+        "reasoning": 944,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 28.7,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 3132,
+      "completion_tokens": 2118,
+      "total_tokens": 5250,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 2015
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0034812,
+       "allowance": 0.00208872,
+       "tokens": {
+        "input": 3132,
+        "output": 2118,
+        "reasoning": 2015,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG04_on",
+   "task_id": "PG04",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG04_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG04_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 7.4,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 271,
+      "completion_tokens": 457,
+      "total_tokens": 728,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 299
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0006297,
+       "allowance": 0.00037782,
+       "tokens": {
+        "input": 271,
+        "output": 457,
+        "reasoning": 299,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 20.7,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2121,
+      "completion_tokens": 1377,
+      "total_tokens": 3498,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1173
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0022887,
+       "allowance": 0.00137322,
+       "tokens": {
+        "input": 2121,
+        "output": 1377,
+        "reasoning": 1173,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG05_on",
+   "task_id": "PG05",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG05_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG05_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 29.3,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 278,
+      "completion_tokens": 1887,
+      "total_tokens": 2165,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1489
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0023478,
+       "allowance": 0.00140868,
+       "tokens": {
+        "input": 278,
+        "output": 1887,
+        "reasoning": 1489,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 60.3,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 3130,
+      "completion_tokens": 5612,
+      "total_tokens": 8742,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 4737
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0076734,
+       "allowance": 0.00460404,
+       "tokens": {
+        "input": 3130,
+        "output": 5612,
+        "reasoning": 4737,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG06_on",
+   "task_id": "PG06",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG06_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG06_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 48.1,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 279,
+      "completion_tokens": 2953,
+      "total_tokens": 3232,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 2691
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0036273,
+       "allowance": 0.00217638,
+       "tokens": {
+        "input": 279,
+        "output": 2953,
+        "reasoning": 2691,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 32.9,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2680,
+      "completion_tokens": 2696,
+      "total_tokens": 5376,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 2116
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0040392,
+       "allowance": 0.00242352,
+       "tokens": {
+        "input": 2680,
+        "output": 2696,
+        "reasoning": 2116,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG07_on",
+   "task_id": "PG07",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG07_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG07_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 13.7,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 270,
+      "completion_tokens": 827,
+      "total_tokens": 1097,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 653
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0010734,
+       "allowance": 0.00064404,
+       "tokens": {
+        "input": 270,
+        "output": 827,
+        "reasoning": 653,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 29.1,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 3510,
+      "completion_tokens": 2041,
+      "total_tokens": 5551,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1834
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0035022,
+       "allowance": 0.00210132,
+       "tokens": {
+        "input": 3510,
+        "output": 2041,
+        "reasoning": 1834,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG08_on",
+   "task_id": "PG08",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG08_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG08_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 36.0,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 278,
+      "completion_tokens": 2960,
+      "total_tokens": 3238,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 2638
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0036354,
+       "allowance": 0.00218124,
+       "tokens": {
+        "input": 278,
+        "output": 2960,
+        "reasoning": 2638,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 57.8,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 3168,
+      "completion_tokens": 4520,
+      "total_tokens": 7688,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 4208
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0063744,
+       "allowance": 0.00382464,
+       "tokens": {
+        "input": 3168,
+        "output": 4520,
+        "reasoning": 4208,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG09_on",
+   "task_id": "PG09",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG09_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG09_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 37.4,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 264,
+      "completion_tokens": 2560,
+      "total_tokens": 2824,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 2444
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0031512,
+       "allowance": 0.00189072,
+       "tokens": {
+        "input": 264,
+        "output": 2560,
+        "reasoning": 2444,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 8.2,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2685,
+      "completion_tokens": 503,
+      "total_tokens": 3188,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 444
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0014091,
+       "allowance": 0.00084546,
+       "tokens": {
+        "input": 2685,
+        "output": 503,
+        "reasoning": 444,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG10_on",
+   "task_id": "PG10",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG10_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG10_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 50.9,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 275,
+      "completion_tokens": 3546,
+      "total_tokens": 3821,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 3359
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0043377,
+       "allowance": 0.00260262,
+       "tokens": {
+        "input": 275,
+        "output": 3546,
+        "reasoning": 3359,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 8.8,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2995,
+      "completion_tokens": 479,
+      "total_tokens": 3474,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 420
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0014733,
+       "allowance": 0.00088398,
+       "tokens": {
+        "input": 2995,
+        "output": 479,
+        "reasoning": 420,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG11_on",
+   "task_id": "PG11",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG11_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG11_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 8.6,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 269,
+      "completion_tokens": 537,
+      "total_tokens": 806,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 394
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0007251,
+       "allowance": 0.00043506,
+       "tokens": {
+        "input": 269,
+        "output": 537,
+        "reasoning": 394,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 17.9,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2927,
+      "completion_tokens": 1328,
+      "total_tokens": 4255,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1193
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0024717,
+       "allowance": 0.00148302,
+       "tokens": {
+        "input": 2927,
+        "output": 1328,
+        "reasoning": 1193,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG12_on",
+   "task_id": "PG12",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG12_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG12_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 11.1,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 267,
+      "completion_tokens": 769,
+      "total_tokens": 1036,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 628
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0010029,
+       "allowance": 0.00060174,
+       "tokens": {
+        "input": 267,
+        "output": 769,
+        "reasoning": 628,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 33.7,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2901,
+      "completion_tokens": 2605,
+      "total_tokens": 5506,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 2440
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0039963,
+       "allowance": 0.00239778,
+       "tokens": {
+        "input": 2901,
+        "output": 2605,
+        "reasoning": 2440,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG13_on",
+   "task_id": "PG13",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG13_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG13_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 7.4,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 263,
+      "completion_tokens": 482,
+      "total_tokens": 745,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 384
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0006573,
+       "allowance": 0.00039438,
+       "tokens": {
+        "input": 263,
+        "output": 482,
+        "reasoning": 384,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 46.6,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2100,
+      "completion_tokens": 3442,
+      "total_tokens": 5542,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 3268
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0047604,
+       "allowance": 0.00285624,
+       "tokens": {
+        "input": 2100,
+        "output": 3442,
+        "reasoning": 3268,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  },
+  {
+   "volume": "v6",
+   "unit_id": "P81V6GLM_PG14_on",
+   "task_id": "PG14",
+   "meta_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG14_on\\meta.json",
+   "report_path": "outputs\\plan81\\evidence_125\\work\\p81_v6_glm\\P81V6GLM_PG14_on\\report.md",
+   "calls": [
+    {
+     "step": "facts",
+     "attempt": 1,
+     "seconds": 8.9,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 260,
+      "completion_tokens": 588,
+      "total_tokens": 848,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 473
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0007836,
+       "allowance": 0.00047016,
+       "tokens": {
+        "input": 260,
+        "output": 588,
+        "reasoning": 473,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    },
+    {
+     "step": "status",
+     "attempt": 1,
+     "seconds": 29.5,
+     "model_returned": "deepseek-v4.1-flash",
+     "usage": {
+      "prompt_tokens": 2890,
+      "completion_tokens": 2349,
+      "total_tokens": 5239,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 2105
+      },
+      "cost": 0,
+      "opencode": {
+       "billing_source": "go",
+       "list_cost": 0.0036858,
+       "allowance": 0.00221148,
+       "tokens": {
+        "input": 2890,
+        "output": 2349,
+        "reasoning": 2105,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+       }
+      }
+     },
+     "http_status": 200
+    }
+   ],
+   "ok": true
+  }
+ ]
+}

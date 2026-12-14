@@ -1,0 +1,350 @@
+[
+ {
+  "task_id": "PG01",
+  "seconds": 84.7,
+  "parse_error": "",
+  "usage": {
+   "prompt_tokens": 3699,
+   "completion_tokens": 6722,
+   "total_tokens": 10421,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6120
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0091761,
+    "allowance": 0.00550566,
+    "tokens": {
+     "input": 3699,
+     "output": 6722,
+     "reasoning": 6120,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  "model_returned": "deepseek-v4.1-flash",
+  "facets": [
+   {
+    "facet": "絮白纸品工坊现在有多少名造纸师傅？",
+    "slot_count": 2,
+    "slot_states": [
+     "met",
+     "met"
+    ],
+    "residual_segments": []
+   },
+   {
+    "facet": "絮白纸品工坊每月大概能产出多少张手工纸？",
+    "slot_count": 2,
+    "slot_states": [
+     "met",
+     "met"
+    ],
+    "residual_segments": []
+   },
+   {
+    "facet": "絮白纸品工坊的工作室是否设在青桉镇？",
+    "slot_count": 1,
+    "slot_states": [
+     "met"
+    ],
+    "residual_segments": []
+   },
+   {
+    "facet": "絮白纸品工坊是哪一年创立的？",
+    "slot_count": 2,
+    "slot_states": [
+     "met",
+     "met"
+    ],
+    "residual_segments": []
+   },
+   {
+    "facet": "砚洲铁器铺是哪一年创立的？",
+    "slot_count": 2,
+    "slot_states": [
+     "met",
+     "met"
+    ],
+    "residual_segments": []
+   },
+   {
+    "facet": "絮白纸品工坊和砚洲铁器铺哪一家创立得更早？",
+    "slot_count": 2,
+    "slot_states": [
+     "met",
+     "met"
+    ],
+    "residual_segments": []
+   }
+  ]
+ },
+ {
+  "task_id": "PG05",
+  "seconds": 91.8,
+  "parse_error": "",
+  "usage": {
+   "prompt_tokens": 3738,
+   "completion_tokens": 8504,
+   "total_tokens": 12242,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7110
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0113262,
+    "allowance": 0.00679572,
+    "tokens": {
+     "input": 3738,
+     "output": 8504,
+     "reasoning": 7110,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  "model_returned": "deepseek-v4.1-flash",
+  "facets": [
+   {
+    "facet": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家的育苗大棚面积分别是多少？",
+    "slot_count": 3,
+    "slot_states": [
+     "met",
+     "met",
+     "met"
+    ],
+    "residual_segments": []
+   },
+   {
+    "facet": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家的建园时间分别是什么时候？",
+    "slot_count": 3,
+    "slot_states": [
+     "met",
+     "met",
+     "met"
+    ],
+    "residual_segments": [
+     "时候"
+    ]
+   },
+   {
+    "facet": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家去年接待参观的次数分别是多少？",
+    "slot_count": 3,
+    "slot_states": [
+     "met",
+     "met",
+     "met"
+    ],
+    "residual_segments": []
+   },
+   {
+    "facet": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家谁的育苗大棚面积最大？",
+    "slot_count": 1,
+    "slot_states": [
+     "met"
+    ],
+    "residual_segments": [
+     "瓯岭茶苗圃",
+     "藏珑盆景园"
+    ]
+   },
+   {
+    "facet": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家谁的建园时间最早？",
+    "slot_count": 1,
+    "slot_states": [
+     "met"
+    ],
+    "residual_segments": [
+     "瓯岭茶苗圃",
+     "藏珑盆景园"
+    ]
+   },
+   {
+    "facet": "瓯岭茶苗圃、藏珑盆景园和朴圳花木场三家哪家去年接待参观的次数最多？",
+    "slot_count": 1,
+    "slot_states": [
+     "met"
+    ],
+    "residual_segments": [
+     "瓯岭茶苗圃",
+     "藏珑盆景园"
+    ]
+   }
+  ]
+ },
+ {
+  "task_id": "PG06",
+  "seconds": 64.0,
+  "parse_error": "",
+  "usage": {
+   "prompt_tokens": 3326,
+   "completion_tokens": 5508,
+   "total_tokens": 8834,
+   "prompt_tokens_details": {
+    "cached_tokens": 896
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4355
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00734398,
+    "allowance": 0.00440639,
+    "tokens": {
+     "input": 2430,
+     "output": 5508,
+     "reasoning": 4355,
+     "cache_read": 896,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  "model_returned": "deepseek-v4.1-flash",
+  "facets": [
+   {
+    "facet": "鹤眠温泉驿站、石鼓山民宿和松岭露营地各自的客房数量是多少？",
+    "slot_count": 3,
+    "slot_states": [
+     "met",
+     "met",
+     "met"
+    ],
+    "residual_segments": [
+     "的客房数量"
+    ]
+   },
+   {
+    "facet": "鹤眠温泉驿站、石鼓山民宿和松岭露营地各自离最近的镇中心有多远？",
+    "slot_count": 3,
+    "slot_states": [
+     "met",
+     "met",
+     "met"
+    ],
+    "residual_segments": [
+     "离最近的镇中心有多远"
+    ]
+   },
+   {
+    "facet": "鹤眠温泉驿站、石鼓山民宿和松岭露营地各自的餐食种类有哪些？",
+    "slot_count": 3,
+    "slot_states": [
+     "met",
+     "met",
+     "met"
+    ],
+    "residual_segments": [
+     "的餐食种类"
+    ]
+   },
+   {
+    "facet": "鹤眠温泉驿站、石鼓山民宿和松岭露营地中，哪一家的客房数量最多？",
+    "slot_count": 1,
+    "slot_states": [
+     "met"
+    ],
+    "residual_segments": [
+     "鹤眠温泉驿站",
+     "石鼓山民宿",
+     "松岭露营地中"
+    ]
+   },
+   {
+    "facet": "鹤眠温泉驿站、石鼓山民宿和松岭露营地中，哪一家离最近的镇中心最远？",
+    "slot_count": 1,
+    "slot_states": [
+     "met"
+    ],
+    "residual_segments": [
+     "鹤眠温泉驿站",
+     "石鼓山民宿",
+     "松岭露营地中"
+    ]
+   },
+   {
+    "facet": "鹤眠温泉驿站、石鼓山民宿和松岭露营地中，哪一家的餐食种类最全？",
+    "slot_count": 1,
+    "slot_states": [
+     "met"
+    ],
+    "residual_segments": [
+     "鹤眠温泉驿站",
+     "石鼓山民宿",
+     "松岭露营地中"
+    ]
+   }
+  ]
+ },
+ {
+  "task_id": "PG10",
+  "seconds": 27.2,
+  "parse_error": "",
+  "usage": {
+   "prompt_tokens": 3651,
+   "completion_tokens": 1795,
+   "total_tokens": 5446,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1602
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0032493,
+    "allowance": 0.00194958,
+    "tokens": {
+     "input": 3651,
+     "output": 1795,
+     "reasoning": 1602,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  "model_returned": "deepseek-v4.1-flash",
+  "facets": [
+   {
+    "facet": "暮野萤火虫保育站的观赏季从几月开始？",
+    "slot_count": 1,
+    "slot_states": [
+     "unmet"
+    ],
+    "residual_segments": []
+   },
+   {
+    "facet": "暮野萤火虫保育站站里饲养的萤火虫有多少只？",
+    "slot_count": 1,
+    "slot_states": [
+     "unmet"
+    ],
+    "residual_segments": []
+   },
+   {
+    "facet": "暮野萤火虫保育站和邻县的星洲蝴蝶谷相比，哪边的夜间观赏场次更多？",
+    "slot_count": 1,
+    "slot_states": [
+     "unmet"
+    ],
+    "residual_segments": [
+     "暮野萤火虫保育站"
+    ]
+   }
+  ]
+ }
+]

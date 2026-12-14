@@ -1,0 +1,26 @@
+[
+ {
+  "subject": "缆车票的网上预订通道",
+  "attribute": "是否正式开通",
+  "expected": "开通状态（是/否）",
+  "anchor": "缆车票的网上预订通道有没有正式开通"
+ },
+ {
+  "subject": "云磴缆车站",
+  "attribute": "是否公布过缆车的年度检修安排",
+  "expected": "是否有",
+  "anchor": "站里有没有公布过缆车的年度检修安排"
+ },
+ {
+  "subject": "缆车上行票价",
+  "attribute": "一张的价格",
+  "expected": "金额数值",
+  "anchor": "上行票价一张是多少钱"
+ },
+ {
+  "subject": "缆车单程全程",
+  "attribute": "运行时长",
+  "expected": "分钟数",
+  "anchor": "缆车单程全程要运行多少分钟"
+ }
+]

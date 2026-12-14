@@ -1,0 +1,135 @@
+{
+ "model": "deepseek-v4.1-flash",
+ "calls_used": 52,
+ "units_total": 26,
+ "units_ok": 26,
+ "q1_fact_coverage": {
+  "v5": {
+   "covered": 10,
+   "total": 15
+  },
+  "v6": {
+   "covered": 30,
+   "total": 34
+  }
+ },
+ "q1_subq_coverage": {
+  "v5": {
+   "covered": 17,
+   "total": 21
+  },
+  "v6": {
+   "covered": 12,
+   "total": 12
+  }
+ },
+ "q1_residual_coverage": {
+  "covered": 0,
+  "total": 0
+ },
+ "q2_quote_verbatim": {
+  "stated": 70,
+  "hit": 70
+ },
+ "q2_fact_status": {
+  "n": 40,
+  "stated_with_answer": 19,
+  "matched": 40
+ },
+ "q2_fact_status_over_all_facts": {
+  "stated_with_answer": 19,
+  "total_facts": 49
+ },
+ "missed5": [
+  {
+   "task_id": "PE03",
+   "subq_id": "PE03-S1",
+   "fact_id": "PE03-F1",
+   "covered": true,
+   "matched_index": 0,
+   "grams": [
+    "位巡查",
+    "公开每",
+    "巡查的",
+    "开每月",
+    "月潮位",
+    "查的次"
+   ],
+   "status": "denied",
+   "quote_has_answer": false
+  },
+  {
+   "task_id": "PE05",
+   "subq_id": "PE05-S1",
+   "fact_id": "PE05-F1",
+   "covered": true,
+   "matched_index": 1,
+   "grams": [
+    "不能接",
+    "口的活",
+    "在能不",
+    "接羽绒",
+    "改袖口",
+    "服改袖"
+   ],
+   "status": "denied",
+   "quote_has_answer": false
+  },
+  {
+   "task_id": "PE08",
+   "subq_id": "PE08-S1",
+   "fact_id": "PE08-F1",
+   "covered": true,
+   "matched_index": 0,
+   "grams": [
+    "不能证",
+    "分蜂登",
+    "只蜂箱",
+    "录到了",
+    "明每只",
+    "每只蜂"
+   ],
+   "status": "denied",
+   "quote_has_answer": false
+  },
+  {
+   "task_id": "PE09",
+   "subq_id": "PE09-S1",
+   "fact_id": "PE09-F1",
+   "covered": true,
+   "matched_index": 0,
+   "grams": [
+    "不收旧",
+    "在收不",
+    "收不收",
+    "收旧渔",
+    "旧渔网",
+    "现在收"
+   ],
+   "status": "denied",
+   "quote_has_answer": false
+  },
+  {
+   "task_id": "PE09",
+   "subq_id": "PE09-S2",
+   "fact_id": "PE09-F2",
+   "covered": true,
+   "matched_index": 1,
+   "grams": [
+    "不会全",
+    "会不会",
+    "会全都",
+    "全都用",
+    "再生纤",
+    "单会不"
+   ],
+   "status": "denied",
+   "quote_has_answer": false
+  }
+ ],
+ "pe12_s2": {
+  "subq_id": "PE12-S2",
+  "covered": false,
+  "matched_index": null
+ }
+}
