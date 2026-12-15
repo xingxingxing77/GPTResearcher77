@@ -60,8 +60,8 @@ TASK_MEMORY_RULES = """
 【追问规则（本次研究任务记忆和证据摘句）】
 - 回答优先依据上面的报告正文、任务记忆和证据摘句。引用证据摘句时，在相应句子末尾标注 [c引用编号](链接)。
 - 任务记忆或证据摘句里已经有的事实，直接回答并引用，不要调用 quick_search 重新搜索。
-- 任务记忆标明某个方面未答、资料未提供，或证据摘句里没有相关内容时，要明确说明“本次研究的资料中没有找到……”，不要猜测或编造。
-- 只有用户问的是本次研究之外的新信息，且报告、任务记忆、证据摘句都不包含时，才可以使用 quick_search；如果用了搜索，要在回答里说明。
+- 任务记忆标明某个方面未答、资料未提供，或证据摘句里没有相关内容时，要明确说明“本次研究的资料中没有找到……”，不要猜测或编造，也不要用 quick_search 代替本次研究缺失的资料。
+- 只有当用户明确询问本次研究之外的最新外部信息（例如近期新闻、最新动态）时，才可以使用 quick_search；如果用了搜索，要在回答里说明搜索到的内容不属于本次研究资料。
 - 只回答用户当前问到的内容，不要主动罗列用户没问到的方面。
 - 任务记忆来自本次研究任务，不是长期记忆库，不要把里面没有的东西说成有。
 """
@@ -387,7 +387,22 @@ class ChatAgentWithMemory:
                     "query": query,
                     "search_metadata": self.search_metadata
                 })
-        
+
+        if not (response or "").strip():
+            # 思考模型在工具轮之后可能只返回工具调用或空正文；有界重试一次普通补全。
+            logger.warning("工具调用聊天返回空响应，改用不带工具的普通补全重试一次")
+            try:
+                response = await create_chat_completion(
+                    model=self.config.smart_llm_model,
+                    messages=messages,
+                    temperature=0.4,
+                    max_tokens=getattr(self.config, "smart_token_limit", 65536),
+                    llm_provider=self.config.smart_llm_provider,
+                    llm_kwargs=self.config.llm_kwargs,
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("空响应重试失败：%s", exc)
+
         return response, processed_metadata
 
 

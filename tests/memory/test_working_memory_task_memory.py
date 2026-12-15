@@ -398,6 +398,41 @@ def test_prompt_with_task_memory_injects_block_and_rules() -> None:
     assert "[c引用编号](链接)" in prompt
     assert "本次研究的资料中没有找到" in prompt
     assert "不要调用 quick_search 重新搜索" in prompt
+    assert "不要用 quick_search 代替本次研究缺失的资料" in prompt
+    assert "最新外部信息" in prompt
+
+
+def test_process_chat_completion_retries_empty_response_without_tools(monkeypatch) -> None:
+    chat = _chat_mod()
+
+    class _Config:
+        smart_llm_model = "fake-model"
+        smart_llm_provider = "openai"
+        llm_kwargs = {}
+        smart_token_limit = 4096
+
+    agent = chat.ChatAgentWithMemory.__new__(chat.ChatAgentWithMemory)
+    agent.config = _Config()
+    agent.search_metadata = None
+
+    async def _empty_with_tools(**kwargs):
+        return "", []
+
+    async def _plain_completion(**kwargs):
+        assert kwargs["max_tokens"] == 4096
+        return "fallback answer"
+
+    monkeypatch.setattr(chat, "create_chat_completion_with_tools", _empty_with_tools)
+    monkeypatch.setattr(chat, "create_chat_completion", _plain_completion)
+
+    async def run() -> None:
+        response, metadata = await agent.process_chat_completion(
+            [{"role": "user", "content": "question"}]
+        )
+        assert response == "fallback answer"
+        assert metadata == []
+
+    asyncio.run(run())
 
 
 def test_select_relevant_evidence_prefers_overlap_and_caps() -> None:
