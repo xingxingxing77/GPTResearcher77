@@ -1,0 +1,145 @@
+{
+ "written_before_run": "2026-12-15",
+ "dataset": "outputs/wm_eval_long/multiturn.json",
+ "units": {
+  "MT001": {
+   "base_task": "WM001",
+   "base_frozen": "outputs/wm_eval/frozen",
+   "turns": {
+    "2": {
+     "query": "海晏一期海上风电项目的全容量并网日期是哪一天？",
+     "exclude_docs": [
+      "WM001-E1"
+     ],
+     "target_facts": [
+      "F2"
+     ],
+     "target_docs": [
+      "WM001-E1"
+     ],
+     "expected_aliases": [
+      "2025 年 6 月",
+      "2025 年 6 月 30 日",
+      "2025-06",
+      "2025年6月",
+      "2025年6月30日"
+     ],
+     "expected_from_previous_evidence": true,
+     "derivable": false
+    },
+    "3": {
+     "query": "澜川二期海上风电项目的开发配额是多少兆瓦？",
+     "exclude_docs": [
+      "WM001-E1",
+      "WM001-E2"
+     ],
+     "target_facts": [
+      "F3"
+     ],
+     "target_docs": [
+      "WM001-E2"
+     ],
+     "expected_aliases": [
+      "0.8 GW",
+      "0.8 吉瓦",
+      "800 MW",
+      "800 兆瓦",
+      "800兆瓦"
+     ],
+     "expected_from_previous_evidence": true,
+     "derivable": false
+    }
+   }
+  },
+  "MT002": {
+   "base_task": "WM003",
+   "base_frozen": "outputs/wm_eval/frozen",
+   "turns": {
+    "2": {
+     "query": "恒远资本 2024 年第一期绿色债券的票面利率是多少？",
+     "exclude_docs": [
+      "WM003-E1"
+     ],
+     "target_facts": [
+      "F2"
+     ],
+     "target_docs": [
+      "WM003-E1"
+     ],
+     "expected_aliases": [
+      "3.2 %",
+      "3.2%",
+      "3.20%"
+     ],
+     "expected_from_previous_evidence": true,
+     "derivable": true
+    },
+    "3": {
+     "query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+     "exclude_docs": [
+      "WM003-E1",
+      "WM003-E2"
+     ],
+     "target_facts": [
+      "F3"
+     ],
+     "target_docs": [
+      "WM003-E2"
+     ],
+     "expected_aliases": [
+      "20 亿",
+      "20 亿元",
+      "20亿元"
+     ],
+     "expected_from_previous_evidence": true,
+     "derivable": false
+    }
+   }
+  },
+  "MT003": {
+   "base_task": "WM010",
+   "base_frozen": "outputs/wm_eval/frozen",
+   "turns": {
+    "2": {
+     "query": "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？",
+     "exclude_docs": [
+      "WM010-E1"
+     ],
+     "target_facts": [
+      "F2"
+     ],
+     "target_docs": [
+      "WM010-E1"
+     ],
+     "expected_aliases": [
+      "2022 年 7 月",
+      "2022-07",
+      "2022年7月"
+     ],
+     "expected_from_previous_evidence": true,
+     "derivable": false
+    },
+    "3": {
+     "query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？",
+     "exclude_docs": [
+      "WM010-E1",
+      "WM010-E2"
+     ],
+     "target_facts": [
+      "F3"
+     ],
+     "target_docs": [
+      "WM010-E2"
+     ],
+     "expected_aliases": [
+      "0.15 元/千瓦时",
+      "0.15 元/度",
+      "0.15元/千瓦时"
+     ],
+     "expected_from_previous_evidence": true,
+     "derivable": false
+    }
+   }
+  }
+ }
+}

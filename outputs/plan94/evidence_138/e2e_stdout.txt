@@ -1,0 +1,902 @@
+{
+ "finished_at": "2026-12-15T22:32:56",
+ "wall_sec": 624.5,
+ "model": "deepseek-v4.1-flash",
+ "base_url": "https://opencode.ai/zen/go/v1",
+ "units": [
+  {
+   "unit": "MT001",
+   "base_task": "WM001",
+   "turns": [
+    {
+     "unit": "MT001",
+     "turn": 1,
+     "research_id": "plan94-MT001-t1",
+     "session_id": "MT001",
+     "parent_research_id": null,
+     "query": "星澜能源 2023 年和 2025 年两次海上风电项目的配额分别是多少？两个项目的并网时间分别是什么？公司总部位于哪个城市？",
+     "exclude_docs": [],
+     "wall_sec": 212.9,
+     "event_counts": {
+      "no_type": 1,
+      "logs": 36,
+      "report": 47,
+      "path": 1
+     },
+     "errors": 0,
+     "report_chars": 6036,
+     "costs_usd": 0.0378,
+     "retrieval_requests": 5,
+     "dossier_log_slice": "outputs\\plan94\\evidence_138\\work\\MT001\\turn1_server.jsonl",
+     "snapshot_saved": true,
+     "snapshot_reuse": null,
+     "snapshot_session_id": "MT001",
+     "snapshot_parent_research_id": ""
+    },
+    {
+     "unit": "MT001",
+     "turn": 2,
+     "research_id": "plan94-MT001-t2",
+     "session_id": "MT001",
+     "parent_research_id": "plan94-MT001-t1",
+     "query": "海晏一期海上风电项目的全容量并网日期是哪一天？",
+     "exclude_docs": [
+      "WM001-E1"
+     ],
+     "wall_sec": 213.5,
+     "event_counts": {
+      "no_type": 1,
+      "logs": 8,
+      "report": 57,
+      "path": 1
+     },
+     "errors": 0,
+     "report_chars": 5936,
+     "costs_usd": 0.020430000000000004,
+     "retrieval_requests": 1,
+     "dossier_log_slice": "outputs\\plan94\\evidence_138\\work\\MT001\\turn2_server.jsonl",
+     "snapshot_saved": true,
+     "snapshot_reuse": {
+      "enabled": true,
+      "source_research_id": "plan94-MT001-t1",
+      "source_saved_at": "2026-12-15T22:26:08",
+      "skipped_reason": "",
+      "reused": [
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "海晏一期海上风电项目全容量并网日期是哪一天"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "海晏一期海上风电项目全容量并网日期是哪一天"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "海晏一期海上风电项目全容量并网日期是哪一天"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "海晏一期海上风电项目什么时候实现全容量并网"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "海晏一期海上风电项目什么时候实现全容量并网"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "海晏一期海上风电项目什么时候实现全容量并网"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "海晏一期海上风电项目全容量并网时间官方公告"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "海晏一期海上风电项目全容量并网时间官方公告"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "海晏一期海上风电项目全容量并网时间官方公告"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "海晏一期海上风电项目的全容量并网日期是哪一天？"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "海晏一期海上风电项目的全容量并网日期是哪一天？"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "海晏一期海上风电项目的全容量并网日期是哪一天？"
+       }
+      ],
+      "skipped_retrieval_count": 4,
+      "unmatched_subqueries": 0,
+      "conflicts": []
+     },
+     "snapshot_session_id": "MT001",
+     "snapshot_parent_research_id": "plan94-MT001-t1"
+    },
+    {
+     "unit": "MT001",
+     "turn": 3,
+     "research_id": "plan94-MT001-t3",
+     "session_id": "MT001",
+     "parent_research_id": "plan94-MT001-t2",
+     "query": "澜川二期海上风电项目的开发配额是多少兆瓦？",
+     "exclude_docs": [
+      "WM001-E1",
+      "WM001-E2"
+     ],
+     "wall_sec": 193.9,
+     "event_counts": {
+      "no_type": 1,
+      "logs": 8,
+      "report": 56,
+      "path": 1
+     },
+     "errors": 0,
+     "report_chars": 6494,
+     "costs_usd": 0.021565,
+     "retrieval_requests": 1,
+     "dossier_log_slice": "outputs\\plan94\\evidence_138\\work\\MT001\\turn3_server.jsonl",
+     "snapshot_saved": true,
+     "snapshot_reuse": {
+      "enabled": true,
+      "source_research_id": "plan94-MT001-t2",
+      "source_saved_at": "2026-12-15T22:29:42",
+      "skipped_reason": "",
+      "reused": [
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "澜川二期海上风电项目的开发配额是多少兆瓦"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "澜川二期海上风电项目的开发配额是多少兆瓦"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "澜川二期海上风电项目的开发配额是多少兆瓦"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "华澜能源 澜川二期 海上风电 2025年开发配额 兆瓦"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "华澜能源 澜川二期 海上风电 2025年开发配额 兆瓦"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "华澜能源 澜川二期 海上风电 2025年开发配额 兆瓦"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "澜川二期海上风电项目 核准装机容量 并网时间 华澜能源"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "澜川二期海上风电项目 核准装机容量 并网时间 华澜能源"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "澜川二期海上风电项目 核准装机容量 并网时间 华澜能源"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "澜川二期海上风电项目的开发配额是多少兆瓦？"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "澜川二期海上风电项目的开发配额是多少兆瓦？"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:15.337037",
+        "query": "澜川二期海上风电项目的开发配额是多少兆瓦？"
+       }
+      ],
+      "skipped_retrieval_count": 4,
+      "unmatched_subqueries": 0,
+      "conflicts": []
+     },
+     "snapshot_session_id": "MT001",
+     "snapshot_parent_research_id": "plan94-MT001-t2"
+    }
+   ]
+  },
+  {
+   "unit": "MT002",
+   "base_task": "WM003",
+   "turns": [
+    {
+     "unit": "MT002",
+     "turn": 1,
+     "research_id": "plan94-MT002-t1",
+     "session_id": "MT002",
+     "parent_research_id": null,
+     "query": "恒远资本 2024 年和 2025 年发行的两期绿色债券规模分别是多少？两期债券的票面利率分别是多少？公司注册地在哪？",
+     "exclude_docs": [],
+     "wall_sec": 178.9,
+     "event_counts": {
+      "no_type": 1,
+      "logs": 36,
+      "report": 45,
+      "path": 1
+     },
+     "errors": 0,
+     "report_chars": 5803,
+     "costs_usd": 0.075145,
+     "retrieval_requests": 5,
+     "dossier_log_slice": "outputs\\plan94\\evidence_138\\work\\MT002\\turn1_server.jsonl",
+     "snapshot_saved": true,
+     "snapshot_reuse": null,
+     "snapshot_session_id": "MT002",
+     "snapshot_parent_research_id": ""
+    },
+    {
+     "unit": "MT002",
+     "turn": 2,
+     "research_id": "plan94-MT002-t2",
+     "session_id": "MT002",
+     "parent_research_id": "plan94-MT002-t1",
+     "query": "恒远资本 2024 年第一期绿色债券的票面利率是多少？",
+     "exclude_docs": [
+      "WM003-E1"
+     ],
+     "wall_sec": 169.1,
+     "event_counts": {
+      "no_type": 1,
+      "logs": 8,
+      "report": 58,
+      "path": 1
+     },
+     "errors": 0,
+     "report_chars": 5201,
+     "costs_usd": 0.044955,
+     "retrieval_requests": 1,
+     "dossier_log_slice": "outputs\\plan94\\evidence_138\\work\\MT002\\turn2_server.jsonl",
+     "snapshot_saved": true,
+     "snapshot_reuse": {
+      "enabled": true,
+      "source_research_id": "plan94-MT002-t1",
+      "source_saved_at": "2026-12-15T22:25:34",
+      "skipped_reason": "",
+      "reused": [
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2024 年第一期绿色债券 票面利率"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2024 年第一期绿色债券 票面利率"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2024 年第一期绿色债券 票面利率"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2024 年第一期绿色债券发行公告 利率"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2024 年第一期绿色债券发行公告 利率"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2024 年第一期绿色债券发行公告 利率"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2024 年第一期绿色债券募集说明书 票面利率"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2024 年第一期绿色债券募集说明书 票面利率"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2024 年第一期绿色债券募集说明书 票面利率"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2024 年第一期绿色债券的票面利率是多少？"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2024 年第一期绿色债券的票面利率是多少？"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2024 年第一期绿色债券的票面利率是多少？"
+       }
+      ],
+      "skipped_retrieval_count": 4,
+      "unmatched_subqueries": 0,
+      "conflicts": []
+     },
+     "snapshot_session_id": "MT002",
+     "snapshot_parent_research_id": "plan94-MT002-t1"
+    },
+    {
+     "unit": "MT002",
+     "turn": 3,
+     "research_id": "plan94-MT002-t3",
+     "session_id": "MT002",
+     "parent_research_id": "plan94-MT002-t2",
+     "query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+     "exclude_docs": [
+      "WM003-E1",
+      "WM003-E2"
+     ],
+     "wall_sec": 87.3,
+     "event_counts": {
+      "no_type": 1,
+      "logs": 8,
+      "report": 51,
+      "path": 1
+     },
+     "errors": 0,
+     "report_chars": 5609,
+     "costs_usd": 0.035875,
+     "retrieval_requests": 1,
+     "dossier_log_slice": "outputs\\plan94\\evidence_138\\work\\MT002\\turn3_server.jsonl",
+     "snapshot_saved": true,
+     "snapshot_reuse": {
+      "enabled": true,
+      "source_research_id": "plan94-MT002-t2",
+      "source_saved_at": "2026-12-15T22:28:23",
+      "skipped_reason": "",
+      "reused": [
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2025年第二期绿色债券 发行规模 多少亿元"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2025年第二期绿色债券 发行规模 多少亿元"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2025年第二期绿色债券 发行规模 多少亿元"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本第二期绿色债券2025年发行规模及票面利率"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本第二期绿色债券2025年发行规模及票面利率"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本第二期绿色债券2025年发行规模及票面利率"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2025 绿色债券 第二期 募集资金 发行金额"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2025 绿色债券 第二期 募集资金 发行金额"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2025 绿色债券 第二期 募集资金 发行金额"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:48.793087",
+        "query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？"
+       }
+      ],
+      "skipped_retrieval_count": 4,
+      "unmatched_subqueries": 0,
+      "conflicts": []
+     },
+     "snapshot_session_id": "MT002",
+     "snapshot_parent_research_id": "plan94-MT002-t2"
+    }
+   ]
+  },
+  {
+   "unit": "MT003",
+   "base_task": "WM010",
+   "turns": [
+    {
+     "unit": "MT003",
+     "turn": 1,
+     "research_id": "plan94-MT003-t1",
+     "session_id": "MT003",
+     "parent_research_id": null,
+     "query": "东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？",
+     "exclude_docs": [],
+     "wall_sec": 272.8,
+     "event_counts": {
+      "no_type": 1,
+      "logs": 43,
+      "report": 42,
+      "path": 1
+     },
+     "errors": 0,
+     "report_chars": 8081,
+     "costs_usd": 0.06584999999999999,
+     "retrieval_requests": 6,
+     "dossier_log_slice": "outputs\\plan94\\evidence_138\\work\\MT003\\turn1_server.jsonl",
+     "snapshot_saved": true,
+     "snapshot_reuse": null,
+     "snapshot_session_id": "MT003",
+     "snapshot_parent_research_id": ""
+    },
+    {
+     "unit": "MT003",
+     "turn": 2,
+     "research_id": "plan94-MT003-t2",
+     "session_id": "MT003",
+     "parent_research_id": "plan94-MT003-t1",
+     "query": "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？",
+     "exclude_docs": [
+      "WM010-E1"
+     ],
+     "wall_sec": 122.5,
+     "event_counts": {
+      "no_type": 1,
+      "logs": 8,
+      "report": 59,
+      "path": 1
+     },
+     "errors": 0,
+     "report_chars": 5856,
+     "costs_usd": 0.023455,
+     "retrieval_requests": 1,
+     "dossier_log_slice": "outputs\\plan94\\evidence_138\\work\\MT003\\turn2_server.jsonl",
+     "snapshot_saved": true,
+     "snapshot_reuse": {
+      "enabled": true,
+      "source_research_id": "plan94-MT003-t1",
+      "source_saved_at": "2026-12-15T22:27:07",
+      "skipped_reason": "",
+      "reused": [
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2022年版分布式光伏补贴政策从哪一天开始实施"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2022年版分布式光伏补贴政策从哪一天开始实施"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2022年版分布式光伏补贴政策从哪一天开始实施"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2022年分布式光伏补贴政策实施日期"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2022年分布式光伏补贴政策实施日期"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2022年分布式光伏补贴政策实施日期"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2022年版光伏补贴政策什么时候开始执行"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2022年版光伏补贴政策什么时候开始执行"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2022年版光伏补贴政策什么时候开始执行"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+        "title": "",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？"
+       }
+      ],
+      "skipped_retrieval_count": 4,
+      "unmatched_subqueries": 0,
+      "conflicts": []
+     },
+     "snapshot_session_id": "MT003",
+     "snapshot_parent_research_id": "plan94-MT003-t1"
+    },
+    {
+     "unit": "MT003",
+     "turn": 3,
+     "research_id": "plan94-MT003-t3",
+     "session_id": "MT003",
+     "parent_research_id": "plan94-MT003-t2",
+     "query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？",
+     "exclude_docs": [
+      "WM010-E1",
+      "WM010-E2"
+     ],
+     "wall_sec": 129.7,
+     "event_counts": {
+      "no_type": 1,
+      "logs": 8,
+      "report": 38,
+      "path": 1
+     },
+     "errors": 0,
+     "report_chars": 4440,
+     "costs_usd": 0.027145000000000002,
+     "retrieval_requests": 1,
+     "dossier_log_slice": "outputs\\plan94\\evidence_138\\work\\MT003\\turn3_server.jsonl",
+     "snapshot_saved": true,
+     "snapshot_reuse": {
+      "enabled": true,
+      "source_research_id": "plan94-MT003-t2",
+      "source_saved_at": "2026-12-15T22:29:10",
+      "skipped_reason": "",
+      "reused": [
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2024年分布式光伏补贴政策规定的补贴标准是多少"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2024年分布式光伏补贴政策规定的补贴标准是多少"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2024年分布式光伏补贴政策规定的补贴标准是多少"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2024年工商业屋顶分布式光伏度电补贴每千瓦时多少钱"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2024年工商业屋顶分布式光伏度电补贴每千瓦时多少钱"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2024年工商业屋顶分布式光伏度电补贴每千瓦时多少钱"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2024年版分布式光伏补贴政策全文及申报条件"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2024年版分布式光伏补贴政策全文及申报条件"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市2024年版分布式光伏补贴政策全文及申报条件"
+       },
+       {
+        "old_citation_id": 2,
+        "new_citation_id": 1,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？"
+       },
+       {
+        "old_citation_id": 1,
+        "new_citation_id": 2,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？"
+       },
+       {
+        "old_citation_id": 3,
+        "new_citation_id": 3,
+        "url": "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+        "title": "[复用 · 上一轮 2026-12-15]",
+        "fetched_at": "2026-12-15T22:23:36.243092",
+        "query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？"
+       }
+      ],
+      "skipped_retrieval_count": 4,
+      "unmatched_subqueries": 0,
+      "conflicts": []
+     },
+     "snapshot_session_id": "MT003",
+     "snapshot_parent_research_id": "plan94-MT003-t2"
+    }
+   ]
+  }
+ ]
+}

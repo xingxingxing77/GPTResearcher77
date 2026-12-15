@@ -1,0 +1,134 @@
+{
+ "unit": "MT001",
+ "turn": 3,
+ "research_id": "plan94-MT001-t3",
+ "session_id": "MT001",
+ "parent_research_id": "plan94-MT001-t2",
+ "query": "澜川二期海上风电项目的开发配额是多少兆瓦？",
+ "exclude_docs": [
+  "WM001-E1",
+  "WM001-E2"
+ ],
+ "wall_sec": 193.9,
+ "event_counts": {
+  "no_type": 1,
+  "logs": 8,
+  "report": 56,
+  "path": 1
+ },
+ "errors": 0,
+ "report_chars": 6494,
+ "costs_usd": 0.021565,
+ "retrieval_requests": 1,
+ "dossier_log_slice": "outputs\\plan94\\evidence_138\\work\\MT001\\turn3_server.jsonl",
+ "snapshot_saved": true,
+ "snapshot_reuse": {
+  "enabled": true,
+  "source_research_id": "plan94-MT001-t2",
+  "source_saved_at": "2026-12-15T22:29:42",
+  "skipped_reason": "",
+  "reused": [
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+    "title": "[复用 · 上一轮 2026-12-15]",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "澜川二期海上风电项目的开发配额是多少兆瓦"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+    "title": "[复用 · 上一轮 2026-12-15]",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "澜川二期海上风电项目的开发配额是多少兆瓦"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+    "title": "[复用 · 上一轮 2026-12-15]",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "澜川二期海上风电项目的开发配额是多少兆瓦"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+    "title": "[复用 · 上一轮 2026-12-15]",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "华澜能源 澜川二期 海上风电 2025年开发配额 兆瓦"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+    "title": "[复用 · 上一轮 2026-12-15]",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "华澜能源 澜川二期 海上风电 2025年开发配额 兆瓦"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+    "title": "[复用 · 上一轮 2026-12-15]",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "华澜能源 澜川二期 海上风电 2025年开发配额 兆瓦"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+    "title": "[复用 · 上一轮 2026-12-15]",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "澜川二期海上风电项目 核准装机容量 并网时间 华澜能源"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+    "title": "[复用 · 上一轮 2026-12-15]",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "澜川二期海上风电项目 核准装机容量 并网时间 华澜能源"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+    "title": "[复用 · 上一轮 2026-12-15]",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "澜川二期海上风电项目 核准装机容量 并网时间 华澜能源"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+    "title": "[复用 · 上一轮 2026-12-15]",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "澜川二期海上风电项目的开发配额是多少兆瓦？"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+    "title": "[复用 · 上一轮 2026-12-15]",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "澜川二期海上风电项目的开发配额是多少兆瓦？"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+    "title": "[复用 · 上一轮 2026-12-15]",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "澜川二期海上风电项目的开发配额是多少兆瓦？"
+   }
+  ],
+  "skipped_retrieval_count": 4,
+  "unmatched_subqueries": 0,
+  "conflicts": []
+ },
+ "snapshot_session_id": "MT001",
+ "snapshot_parent_research_id": "plan94-MT001-t2"
+}

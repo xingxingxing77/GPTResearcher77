@@ -1,0 +1,3610 @@
+{
+ "range": "工作区相对 HEAD",
+ "volumes": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_domains/holdout": 8,
+  "outputs/wm_eval_shapes_v3/frozen": 52
+ },
+ "product": {
+  "added_lines": 797,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "backend/report_type/basic_report/basic_report.py",
+    "line": 61,
+    "literal": "session_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/report_type/detailed_report/detailed_report.py",
+    "line": 71,
+    "literal": "session_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 322,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 323,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 339,
+    "literal": "reuse_payload",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 350,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 351,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 443,
+    "literal": "聊天请求 research_id=%s session_id=%s，任务记忆%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 198,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 199,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 219,
+    "literal": "reuse_payload",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 230,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 231,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 259,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 37,
+    "literal": "WORKING_MEMORY_SESSION_REUSE",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 142,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 146,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 149,
+    "literal": "按会话查找任务记忆失败：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 202,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 203,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 204,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 205,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 235,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 237,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 238,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 239,
+    "literal": "source_saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 239,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 240,
+    "literal": "previous_session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 240,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 241,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 242,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 243,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 243,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 246,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 246,
+    "literal": "disabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 249,
+    "literal": "WORKING_MEMORY_REUSE_MAX_AGE_DAYS",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 254,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 255,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 255,
+    "literal": "expired",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 257,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 261,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 266,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 266,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 267,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 267,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 268,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 268,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 269,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 269,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 270,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 270,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 271,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 273,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 274,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 277,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 277,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 279,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 280,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 298,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 312,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 316,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 317,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 318,
+    "literal": "parent_snapshot",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 319,
+    "literal": "missing_parent",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 334,
+    "literal": "parent_snapshot",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 337,
+    "literal": "missing_parent",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 339,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 340,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 340,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 341,
+    "literal": "source_saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 342,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 342,
+    "literal": "parent_not_found",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 343,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 344,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 348,
+    "literal": "reuse_payload",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/websocket_manager.py",
+    "line": 107,
+    "literal": "fast",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/websocket_manager.py",
+    "line": 141,
+    "literal": "fast",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/websocket_manager.py",
+    "line": 171,
+    "literal": "fast",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 562,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 563,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 564,
+    "literal": "original_text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 707,
+    "literal": "original_text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 711,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 712,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 716,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 717,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 718,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 719,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 720,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 722,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 723,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 723,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 729,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 730,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 736,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 737,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 755,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 756,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 998,
+    "literal": "session_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1011,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1013,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1014,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1014,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1015,
+    "literal": "source_saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1015,
+    "literal": "source_saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1016,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1016,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1017,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1018,
+    "literal": "skipped_retrieval_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1019,
+    "literal": "unmatched_subqueries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1020,
+    "literal": "conflicts",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1022,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1025,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1025,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1025,
+    "literal": "ledger_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1026,
+    "literal": "unmatched_subqueries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1039,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1040,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1042,
+    "literal": "query_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1064,
+    "literal": "candidates",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1074,
+    "literal": "origin",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1078,
+    "literal": "candidates",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1087,
+    "literal": "conflicts",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1089,
+    "literal": "old_citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1089,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1090,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1090,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1091,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1091,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1092,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1092,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1093,
+    "literal": "new_url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1093,
+    "literal": "new_url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1094,
+    "literal": "new_title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1094,
+    "literal": "new_title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1095,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1095,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1096,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1100,
+    "literal": "candidates",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1108,
+    "literal": "candidates",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1111,
+    "literal": "candidates",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1114,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1115,
+    "literal": "skipped_retrieval_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1116,
+    "literal": "unmatched_subqueries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1119,
+    "literal": "candidates",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1125,
+    "literal": "会话证据复用失败，回退普通检索：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1130,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1131,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1132,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1134,
+    "literal": "source_saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1135,
+    "literal": "source_saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1137,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1137,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1138,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1139,
+    "literal": "skipped_retrieval_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1140,
+    "literal": "unmatched_subqueries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1141,
+    "literal": "conflicts",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1164,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1165,
+    "literal": "source_saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1170,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1170,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1184,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1187,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1195,
+    "literal": "old_citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1195,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1196,
+    "literal": "new_citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1197,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1198,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1198,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1199,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1200,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1202,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1211,
+    "literal": "done",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1213,
+    "literal": "done",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 30,
+    "literal": "\"部分来源复用自上一轮研究（来源标题和内容开头已标注“复用自上一轮研究”及抓取日期）。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 31,
+    "literal": "\"引用这些来源时，请说明其来自上一轮研究及抓取日期，不要把它们说成本轮新抓取的资料。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 862,
+    "literal": "reuse_meta",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 863,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/writer.py",
+    "line": 864,
+    "literal": "extra_system_instruction",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 28,
+    "literal": "[a-z0-9]+",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 47,
+    "literal": ", str(text or ",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 48,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 62,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 63,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 69,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 71,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 72,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 72,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 89,
+    "literal": "query_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 89,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 89,
+    "literal": "candidates",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 94,
+    "literal": "query_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 94,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 94,
+    "literal": "candidates",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 101,
+    "literal": "overlap",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 102,
+    "literal": "query_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 102,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 102,
+    "literal": "candidates",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 108,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 109,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 110,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 110,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 112,
+    "literal": "origin",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 114,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 115,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 116,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 119,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 119,
+    "literal": "same_url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 120,
+    "literal": "new_url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 120,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 121,
+    "literal": "new_title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 121,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 122,
+    "literal": "new_content_hash",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 128,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 128,
+    "literal": "same_title_content_changed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 129,
+    "literal": "new_url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 129,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 130,
+    "literal": "new_title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 130,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 131,
+    "literal": "new_content_hash",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 141,
+    "literal": "+00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 174,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 175,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 176,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 176,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 179,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 181,
+    "literal": "[复用 · 上一轮 {date_part}]",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 181,
+    "literal": "[复用 · 上一轮]",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 182,
+    "literal": "{marker} {title}",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/session_reuse.py",
+    "line": 184,
+    "literal": "（复用自上一轮研究 {source_research_id or '未知'}，抓取日期 {date_part or '未知'}；来源：{url}）",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "tests": {
+  "added_lines": 541,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 42,
+    "literal": "https://a.example/1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 42,
+    "literal": "第一份来源的正文 ",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 42,
+    "literal": "TAILMARKER",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 42,
+    "literal": "来源一",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 566,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 567,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 30,
+    "literal": "backend",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 38,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 39,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 39,
+    "literal": "https://example.test/{citation_id}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 40,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 41,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 42,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 42,
+    "literal": "1800-12-15T10:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 43,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 43,
+    "literal": "prev",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 52,
+    "literal": "Alpha project",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 52,
+    "literal": "alpha beta details about capacity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 53,
+    "literal": "Unrelated doc",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 53,
+    "literal": "nothing common here",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 54,
+    "literal": "Gamma note",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 54,
+    "literal": "gamma delta value",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 56,
+    "literal": "alpha beta capacity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 58,
+    "literal": "candidates",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 60,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 65,
+    "literal": "Alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 65,
+    "literal": "alpha beta",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 66,
+    "literal": "zzzz yyyy",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 67,
+    "literal": "candidates",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 72,
+    "literal": "Doc one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 72,
+    "literal": "unique content one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 73,
+    "literal": "Doc two",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 73,
+    "literal": "unique content two",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 76,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 76,
+    "literal": "special linked phrase",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 76,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 79,
+    "literal": "special linked phrase",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 81,
+    "literal": "candidates",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 82,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 86,
+    "literal": "Old title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 86,
+    "literal": "old body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 86,
+    "literal": "https://example.test/a/",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 88,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 88,
+    "literal": "Other",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 88,
+    "literal": "new body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 91,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 91,
+    "literal": "same_url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 93,
+    "literal": "Shared title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 93,
+    "literal": "old body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 93,
+    "literal": "https://old.example/1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 95,
+    "literal": "https://new.example/1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 95,
+    "literal": "Shared   Title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 95,
+    "literal": "different",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 98,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 98,
+    "literal": "same_title_content_changed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 101,
+    "literal": "https://new.example/2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 101,
+    "literal": "Shared Title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 101,
+    "literal": "old body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 106,
+    "literal": "https://old.example/1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 106,
+    "literal": "Old title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 106,
+    "literal": "old body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 112,
+    "literal": "Alpha title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 112,
+    "literal": "alpha body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 113,
+    "literal": "prev-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 113,
+    "literal": "1800-12-15T10:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 116,
+    "literal": "复用 · 上一轮 1800-12-15",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 117,
+    "literal": "Alpha title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 118,
+    "literal": "复用自上一轮研究 prev-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 119,
+    "literal": "抓取日期 1800-12-15",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 120,
+    "literal": "alpha body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 121,
+    "literal": "1800-12-15",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 139,
+    "literal": "内容",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 143,
+    "literal": "https://example.test/long",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 144,
+    "literal": "Long doc",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 152,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 152,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 152,
+    "literal": "old_citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 152,
+    "literal": "conflicts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 154,
+    "literal": "r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 154,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 154,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 156,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 156,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 157,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 157,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 158,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 158,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 159,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 159,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 159,
+    "literal": "old_citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 160,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 162,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 163,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 166,
+    "literal": "r-default",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 167,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 167,
+    "literal": "r-default",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 168,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 169,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 177,
+    "literal": "https://example.test/reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 178,
+    "literal": "[复用 · 上一轮 1800-12-15] Title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 189,
+    "literal": "prev",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 190,
+    "literal": "1800-12-15T09:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 191,
+    "literal": "original text only",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 194,
+    "literal": "r3",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 194,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 195,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 195,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 195,
+    "literal": "original text only",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 196,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 196,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 196,
+    "literal": "prev",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 204,
+    "literal": "https://example.test/{i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 205,
+    "literal": "Doc {i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 206,
+    "literal": "body {i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 214,
+    "literal": "r4",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 215,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 216,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 223,
+    "literal": "server.task_memory_store",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 224,
+    "literal": "TASK_MEMORY_STORE_PATH",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 224,
+    "literal": "task_memory.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 231,
+    "literal": "server.task_memory_store",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 232,
+    "literal": "task_memory.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 235,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 235,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 235,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 235,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 235,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 235,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 235,
+    "literal": "1800-12-15T10:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 236,
+    "literal": "r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 236,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 236,
+    "literal": "r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 236,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 236,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 236,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 236,
+    "literal": "1800-12-15T11:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 237,
+    "literal": "r3",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 237,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 237,
+    "literal": "r3",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 237,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 237,
+    "literal": "s2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 237,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 237,
+    "literal": "1800-12-15T12:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 238,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 239,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 239,
+    "literal": "r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 240,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 240,
+    "literal": "r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 241,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 241,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 242,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 242,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 243,
+    "literal": "s2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 243,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 243,
+    "literal": "r3",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 244,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 251,
+    "literal": "server.task_memory_store",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 254,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 254,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 255,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 255,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 256,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 257,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 258,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 258,
+    "literal": "Title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 258,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 259,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 259,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 262,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 263,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 263,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 264,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 264,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 264,
+    "literal": "body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 265,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 265,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 269,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 270,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 270,
+    "literal": "expired",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 272,
+    "literal": "WORKING_MEMORY_SESSION_REUSE",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 272,
+    "literal": "false",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 274,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 275,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 275,
+    "literal": "disabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 276,
+    "literal": "WORKING_MEMORY_SESSION_REUSE",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 276,
+    "literal": "true",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 278,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 278,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 278,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 278,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 278,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 278,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 280,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 281,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 281,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 281,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 285,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 286,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 286,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 291,
+    "literal": "server.task_memory_store",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 292,
+    "literal": "task_memory.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 296,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 298,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 298,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 299,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 299,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 300,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 300,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 301,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 301,
+    "literal": "Alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 301,
+    "literal": "alpha body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 302,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 305,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 305,
+    "literal": "r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 306,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 306,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 307,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 307,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 308,
+    "literal": "reuse_payload",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 308,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 311,
+    "literal": "other",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 311,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 311,
+    "literal": "r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 313,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 313,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 314,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 314,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 317,
+    "literal": "r-missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 317,
+    "literal": "r3",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 319,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 319,
+    "literal": "r-missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 320,
+    "literal": "reuse_payload",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 320,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 321,
+    "literal": "reuse_payload",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 321,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 321,
+    "literal": "parent_not_found",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 323,
+    "literal": "r4",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 324,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 324,
+    "literal": "r4",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 325,
+    "literal": "reuse_payload",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 331,
+    "literal": "server.app",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 335,
+    "literal": "default",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 336,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 339,
+    "literal": "ok",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 345,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 345,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 345,
+    "literal": "latest",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 345,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 347,
+    "literal": "ChatAgentWithMemory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 348,
+    "literal": "load_task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 349,
+    "literal": "load_task_memory_for_session",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 354,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 354,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 354,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 355,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 358,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 358,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 358,
+    "literal": "latest",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 359,
+    "literal": "response",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 359,
+    "literal": "metadata",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 359,
+    "literal": "task_memory_used",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 362,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 362,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 362,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 362,
+    "literal": "s-miss",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 365,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 366,
+    "literal": "response",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 366,
+    "literal": "metadata",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 366,
+    "literal": "task_memory_used",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 373,
+    "literal": "server.task_memory_store",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 378,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 379,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 380,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 381,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 382,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 382,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 387,
+    "literal": "r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 387,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 387,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 389,
+    "literal": "r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 390,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 390,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 391,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 391,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 401,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 403,
+    "literal": "research_report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 404,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 415,
+    "literal": "https://new.example/1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 416,
+    "literal": "New source title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 417,
+    "literal": "new retrieved content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 423,
+    "literal": "done",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 426,
+    "literal": "_process_sub_query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 432,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 433,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 433,
+    "literal": "prev-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 434,
+    "literal": "source_saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 434,
+    "literal": "1800-12-15T10:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 435,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 436,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 437,
+    "literal": "Alpha project",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 437,
+    "literal": "alpha beta capacity details",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 438,
+    "literal": "Gamma note",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 438,
+    "literal": "gamma delta value",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 440,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 449,
+    "literal": "alpha beta capacity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 455,
+    "literal": "复用自上一轮研究 prev-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 456,
+    "literal": "复用 · 上一轮 1800-12-15",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 458,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 459,
+    "literal": "skipped_retrieval_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 460,
+    "literal": "unmatched_subqueries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 461,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 462,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 462,
+    "literal": "old_citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 465,
+    "literal": "r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 465,
+    "literal": "s1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 465,
+    "literal": "prev-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 467,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 467,
+    "literal": "skipped_retrieval_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 468,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 468,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 468,
+    "literal": "alpha beta capacity details",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 469,
+    "literal": "复用自上一轮研究 prev-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 469,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 469,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 477,
+    "literal": "zzzz unrelated topic",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 481,
+    "literal": "zzzz unrelated topic",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 482,
+    "literal": "new retrieved content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 484,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 485,
+    "literal": "unmatched_subqueries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 486,
+    "literal": "skipped_retrieval_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 491,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 493,
+    "literal": "Alpha project",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 493,
+    "literal": "alpha beta old capacity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 493,
+    "literal": "https://new.example/1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 501,
+    "literal": "alpha beta capacity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 501,
+    "literal": "zzzz unrelated topic",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 506,
+    "literal": "new retrieved content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 507,
+    "literal": "alpha beta old capacity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 509,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 510,
+    "literal": "conflicts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 511,
+    "literal": "conflicts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 511,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 511,
+    "literal": "same_url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 512,
+    "literal": "skipped_retrieval_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 517,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 518,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 518,
+    "literal": "prev-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 519,
+    "literal": "source_saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 519,
+    "literal": "1800-11-01T10:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 520,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 520,
+    "literal": "expired",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 521,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 521,
+    "literal": "Alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 521,
+    "literal": "alpha beta capacity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 522,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 528,
+    "literal": "alpha beta capacity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 532,
+    "literal": "alpha beta capacity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 533,
+    "literal": "new retrieved content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 535,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 536,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 536,
+    "literal": "expired",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_session_reuse.py",
+    "line": 537,
+    "literal": "reused",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "frontend": {
+  "added_lines": 1,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "hit_counts": {
+   "实体": 0,
+   "年份": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ }
+}

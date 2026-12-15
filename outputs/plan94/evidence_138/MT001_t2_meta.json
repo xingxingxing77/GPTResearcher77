@@ -1,0 +1,133 @@
+{
+ "unit": "MT001",
+ "turn": 2,
+ "research_id": "plan94-MT001-t2",
+ "session_id": "MT001",
+ "parent_research_id": "plan94-MT001-t1",
+ "query": "海晏一期海上风电项目的全容量并网日期是哪一天？",
+ "exclude_docs": [
+  "WM001-E1"
+ ],
+ "wall_sec": 213.5,
+ "event_counts": {
+  "no_type": 1,
+  "logs": 8,
+  "report": 57,
+  "path": 1
+ },
+ "errors": 0,
+ "report_chars": 5936,
+ "costs_usd": 0.020430000000000004,
+ "retrieval_requests": 1,
+ "dossier_log_slice": "outputs\\plan94\\evidence_138\\work\\MT001\\turn2_server.jsonl",
+ "snapshot_saved": true,
+ "snapshot_reuse": {
+  "enabled": true,
+  "source_research_id": "plan94-MT001-t1",
+  "source_saved_at": "2026-12-15T22:26:08",
+  "skipped_reason": "",
+  "reused": [
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "海晏一期海上风电项目全容量并网日期是哪一天"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "海晏一期海上风电项目全容量并网日期是哪一天"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "海晏一期海上风电项目全容量并网日期是哪一天"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "海晏一期海上风电项目什么时候实现全容量并网"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "海晏一期海上风电项目什么时候实现全容量并网"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "海晏一期海上风电项目什么时候实现全容量并网"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "海晏一期海上风电项目全容量并网时间官方公告"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "海晏一期海上风电项目全容量并网时间官方公告"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "海晏一期海上风电项目全容量并网时间官方公告"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "海晏一期海上风电项目的全容量并网日期是哪一天？"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "海晏一期海上风电项目的全容量并网日期是哪一天？"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:15.337037",
+    "query": "海晏一期海上风电项目的全容量并网日期是哪一天？"
+   }
+  ],
+  "skipped_retrieval_count": 4,
+  "unmatched_subqueries": 0,
+  "conflicts": []
+ },
+ "snapshot_session_id": "MT001",
+ "snapshot_parent_research_id": "plan94-MT001-t1"
+}

@@ -1,0 +1,57 @@
+{
+ "total": 5,
+ "passed": 5,
+ "all_pass": true,
+ "checks": [
+  {
+   "check": "session_scope_isolated",
+   "pass": true,
+   "details": {
+    "parent": "r-A1",
+    "evidence_urls": [
+     "https://x/A1"
+    ]
+   }
+  },
+  {
+   "check": "explicit_parent_priority",
+   "pass": true,
+   "details": {
+    "parent": "r-B1",
+    "session": "session-B"
+   }
+  },
+  {
+   "check": "expired_not_reused",
+   "pass": true,
+   "details": "expired"
+  },
+  {
+   "check": "switch_disabled",
+   "pass": true,
+   "details": "disabled"
+  },
+  {
+   "check": "conflict_new_retrieval_wins",
+   "pass": true,
+   "details": {
+    "calls": [
+     "zzzz unrelated topic",
+     "alpha beta capacity"
+    ],
+    "conflicts": [
+     {
+      "old_citation_id": 1,
+      "url": "https://conflict.example/1",
+      "title": "Alpha doc",
+      "fetched_at": "2026-12-15T22:22:06",
+      "new_url": "https://conflict.example/1",
+      "new_title": "Alpha doc",
+      "reason": "same_url",
+      "query": "alpha beta capacity"
+     }
+    ]
+   }
+  }
+ ]
+}

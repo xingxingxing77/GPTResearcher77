@@ -1,0 +1,255 @@
+{
+ "version": 1,
+ "research_id": "plan94-MT003-t1",
+ "session_id": "MT003",
+ "parent_research_id": "",
+ "saved_at": "2026-12-15T22:27:07",
+ "query": "东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？",
+ "role": null,
+ "facets": [
+  {
+   "facet_id": 1,
+   "text": "东岭市2022年版分布式光伏补贴政策的补贴标准是什么？",
+   "plan_status": "supplemented",
+   "evidence_status": "covered",
+   "answer_status": "answered",
+   "answer_quote": "2022 年 6 月，东岭市发布分布式光伏补贴政策（2022 年版），对工商业屋顶分布式光伏项目给予 0.3 元/千瓦时的度电补贴，补贴期限为 5 年[1](http://127.0.0.1:8773/doc/WM010/WM010-E1)。",
+   "slots": [
+    {
+     "label": "补贴标准是什么",
+     "state": "met",
+     "kind": "direct",
+     "quote": "2022 年 6 月，东岭市发布分布式光伏补贴政策（2022 年版），对工商业屋顶分布式光伏项目给予 0.3 元/千瓦时的度电补贴，补贴期限为 5 年[1](http://127.0.0.1:8773/doc/WM010/WM010-E1)。"
+    }
+   ],
+   "report_absences": [],
+   "uncovered_segments": []
+  },
+  {
+   "facet_id": 2,
+   "text": "东岭市2024年版分布式光伏补贴政策的补贴标准是什么？",
+   "plan_status": "covered",
+   "evidence_status": "covered",
+   "answer_status": "answered",
+   "answer_quote": "2024 年 1 月 1 日，东岭市 2024 年版分布式光伏补贴政策开始实施，工商业屋顶项目度电补贴调整为 0.15 元/千瓦时，补贴期限仍为 5 年[2](http://127.0.0.1:8773/doc/WM010/WM010-E2)。",
+   "slots": [
+    {
+     "label": "补贴标准是什么",
+     "state": "met",
+     "kind": "direct",
+     "quote": "2024 年 1 月 1 日，东岭市 2024 年版分布式光伏补贴政策开始实施，工商业屋顶项目度电补贴调整为 0.15 元/千瓦时，补贴期限仍为 5 年[2](http://127.0.0.1:8773/doc/WM010/WM010-E2)。"
+    }
+   ],
+   "report_absences": [
+    {
+     "item": "公共机构屋顶项目的具体补贴标准",
+     "quote": "但材料并未明确公共机构屋顶项目的具体补贴标准，也未说明“不低于 10% 的储能容量”是以装机容量、发电量还是其他口径计算，且未说明储能时长要求[2](http://127.0.0.1:8773/doc/WM010/WM010-E2)。"
+    }
+   ],
+   "uncovered_segments": []
+  },
+  {
+   "facet_id": 3,
+   "text": "东岭市2022年版分布式光伏补贴政策的实施时间是什么？",
+   "plan_status": "covered",
+   "evidence_status": "covered",
+   "answer_status": "answered",
+   "answer_quote": "该版政策自 2022 年 7 月 1 日起实施[1](http://127.0.0.1:8773/doc/WM010/WM010-E1)。",
+   "slots": [
+    {
+     "label": "实施时间是什么",
+     "state": "met",
+     "kind": "direct",
+     "quote": "该版政策自 2022 年 7 月 1 日起实施[1](http://127.0.0.1:8773/doc/WM010/WM010-E1)。"
+    }
+   ],
+   "report_absences": [],
+   "uncovered_segments": []
+  },
+  {
+   "facet_id": 4,
+   "text": "东岭市2024年版分布式光伏补贴政策的实施时间是什么？",
+   "plan_status": "covered",
+   "evidence_status": "covered",
+   "answer_status": "answered",
+   "answer_quote": "2024 年版政策明确自 2024 年 1 月 1 日开始实施[2](http://127.0.0.1:8773/doc/WM010/WM010-E2)。",
+   "slots": [
+    {
+     "label": "实施时间是什么",
+     "state": "met",
+     "kind": "direct",
+     "quote": "2024 年版政策明确自 2024 年 1 月 1 日开始实施[2](http://127.0.0.1:8773/doc/WM010/WM010-E2)。"
+    }
+   ],
+   "report_absences": [],
+   "uncovered_segments": []
+  },
+  {
+   "facet_id": 5,
+   "text": "东岭市2022年版分布式光伏补贴政策由哪个部门发布？",
+   "plan_status": "covered",
+   "evidence_status": "covered",
+   "answer_status": "answered",
+   "answer_quote": "现有材料没有载明该政策是以东岭市发展改革委单独名义发布，还是由东岭市人民政府或多部门联合发布[1](http://127.0.0.1:8773/doc/WM010/WM010-E1)。",
+   "slots": [
+    {
+     "label": "由哪个部门发布",
+     "state": "met",
+     "kind": "absence",
+     "quote": "现有材料没有载明该政策是以东岭市发展改革委单独名义发布，还是由东岭市人民政府或多部门联合发布[1](http://127.0.0.1:8773/doc/WM010/WM010-E1)。"
+    }
+   ],
+   "report_absences": [],
+   "uncovered_segments": []
+  },
+  {
+   "facet_id": 6,
+   "text": "东岭市2024年版分布式光伏补贴政策由哪个部门发布？",
+   "plan_status": "covered",
+   "evidence_status": "covered",
+   "answer_status": "answered",
+   "answer_quote": "更关键的是，2024 年版材料未载明政策发布部门或牵头起草部门[2](http://127.0.0.1:8773/doc/WM010/WM010-E2)。",
+   "slots": [
+    {
+     "label": "由哪个部门发布",
+     "state": "met",
+     "kind": "absence",
+     "quote": "更关键的是，2024 年版材料未载明政策发布部门或牵头起草部门[2](http://127.0.0.1:8773/doc/WM010/WM010-E2)。"
+    }
+   ],
+   "report_absences": [],
+   "uncovered_segments": []
+  }
+ ],
+ "evidence": [
+  {
+   "citation_id": 1,
+   "title": "",
+   "url": "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+   "excerpt": "[WM010-E1] 东岭市 2022 年版分布式光伏补贴政策 2022 年 6 月，东岭市发布分布式光伏补贴政策（2022 年版），对工商业屋顶分布式光伏项目给予 0.3 元/千瓦时的度电补贴，补贴期限为 5 年。 该版政策自 2022 年 7 月 1 日起实施。政策文件由东岭市发展改革委牵头起草，明确了项目备案、并网与补贴结算流程。公司内部将政策编号记为 N8FL。",
+   "fetched_at": "2026-12-15T22:23:36.243092",
+   "first_query_id": 1,
+   "query_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "citation_id": 2,
+   "title": "",
+   "url": "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+   "excerpt": "[WM010-E2] 东岭市 2024 年版分布式光伏补贴政策 2024 年 1 月 1 日，东岭市 2024 年版分布式光伏补贴政策开始实施，工商业屋顶项目度电补贴调整为 0.15 元/千瓦时，补贴期限仍为 5 年。 新版政策将补贴范围扩大到公共机构屋顶项目，并要求项目配置不低于 10% 的储能容量。政策同时简化了补贴申报材料，改为线上申报。",
+   "fetched_at": "2026-12-15T22:23:36.243092",
+   "first_query_id": 1,
+   "query_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "citation_id": 3,
+   "title": "",
+   "url": "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+   "excerpt": "[WM010-D1] 西岭市分布式光伏补贴政策 西岭市 2023 年发布分布式光伏补贴政策，工商业屋顶项目度电补贴为 0.25 元/千瓦时，补贴期限 3 年。 西岭市要求项目装机规模不低于 1 兆瓦方可申请补贴，并在并网后 6 个月内完成申报。该政策由西岭市经济和信息化局发布。",
+   "fetched_at": "2026-12-15T22:23:36.243092",
+   "first_query_id": 1,
+   "query_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "reuse_evidence": [
+  {
+   "citation_id": 1,
+   "title": "",
+   "url": "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+   "text": "[WM010-E1] 东岭市 2022 年版分布式光伏补贴政策 2022 年 6 月，东岭市发布分布式光伏补贴政策（2022 年版），对工商业屋顶分布式光伏项目给予 0.3 元/千瓦时的度电补贴，补贴期限为 5 年。 该版政策自 2022 年 7 月 1 日起实施。政策文件由东岭市发展改革委牵头起草，明确了项目备案、并网与补贴结算流程。公司内部将政策编号记为 N8FL。",
+   "fetched_at": "2026-12-15T22:23:36.243092"
+  },
+  {
+   "citation_id": 2,
+   "title": "",
+   "url": "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+   "text": "[WM010-E2] 东岭市 2024 年版分布式光伏补贴政策 2024 年 1 月 1 日，东岭市 2024 年版分布式光伏补贴政策开始实施，工商业屋顶项目度电补贴调整为 0.15 元/千瓦时，补贴期限仍为 5 年。 新版政策将补贴范围扩大到公共机构屋顶项目，并要求项目配置不低于 10% 的储能容量。政策同时简化了补贴申报材料，改为线上申报。",
+   "fetched_at": "2026-12-15T22:23:36.243092"
+  },
+  {
+   "citation_id": 3,
+   "title": "",
+   "url": "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+   "text": "[WM010-D1] 西岭市分布式光伏补贴政策 西岭市 2023 年发布分布式光伏补贴政策，工商业屋顶项目度电补贴为 0.25 元/千瓦时，补贴期限 3 年。 西岭市要求项目装机规模不低于 1 兆瓦方可申请补贴，并在并网后 6 个月内完成申报。该政策由西岭市经济和信息化局发布。",
+   "fetched_at": "2026-12-15T22:23:36.243092"
+  }
+ ],
+ "reuse": null,
+ "sub_queries": [
+  {
+   "query_id": 1,
+   "text": "东岭市2022年版分布式光伏补贴政策对工商业屋顶项目的度电补贴标准和实施时间是什么，由哪个部门发布？",
+   "status": "done",
+   "zero_reason": "",
+   "evidence_refs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "query_id": 2,
+   "text": "东岭市2024年版分布式光伏补贴政策的补贴标准、开始实施时间和发布部门分别是什么？",
+   "status": "done",
+   "zero_reason": "",
+   "evidence_refs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "query_id": 3,
+   "text": "东岭市2022年和2024年两版分布式光伏补贴政策在补贴标准、实施时间和发布部门上有哪些区别？",
+   "status": "done",
+   "zero_reason": "",
+   "evidence_refs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "query_id": 4,
+   "text": "东岭市2022年版分布式光伏补贴政策的补贴标准是什么？",
+   "status": "done",
+   "zero_reason": "",
+   "evidence_refs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "query_id": 5,
+   "text": "东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？",
+   "status": "done",
+   "zero_reason": "",
+   "evidence_refs": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "open_questions": [],
+ "learnings": [],
+ "truncated": false
+}

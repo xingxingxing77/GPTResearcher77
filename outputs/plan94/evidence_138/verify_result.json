@@ -1,0 +1,733 @@
+{
+ "total": 47,
+ "passed": 47,
+ "failed": [],
+ "all_pass": true,
+ "target_instances": [
+  {
+   "unit": "MT001",
+   "turn": 2,
+   "target_facts": [
+    "F2"
+   ],
+   "target_docs": [
+    "WM001-E1"
+   ],
+   "derivable": false,
+   "alias_hit": "2025 年 6 月",
+   "present": true
+  },
+  {
+   "unit": "MT001",
+   "turn": 3,
+   "target_facts": [
+    "F3"
+   ],
+   "target_docs": [
+    "WM001-E2"
+   ],
+   "derivable": false,
+   "alias_hit": "800 兆瓦",
+   "present": true
+  },
+  {
+   "unit": "MT002",
+   "turn": 2,
+   "target_facts": [
+    "F2"
+   ],
+   "target_docs": [
+    "WM003-E1"
+   ],
+   "derivable": true,
+   "alias_hit": "3.2 %",
+   "present": true
+  },
+  {
+   "unit": "MT002",
+   "turn": 3,
+   "target_facts": [
+    "F3"
+   ],
+   "target_docs": [
+    "WM003-E2"
+   ],
+   "derivable": false,
+   "alias_hit": "20 亿",
+   "present": true
+  },
+  {
+   "unit": "MT003",
+   "turn": 2,
+   "target_facts": [
+    "F2"
+   ],
+   "target_docs": [
+    "WM010-E1"
+   ],
+   "derivable": false,
+   "alias_hit": "2022 年 7 月",
+   "present": true
+  },
+  {
+   "unit": "MT003",
+   "turn": 3,
+   "target_facts": [
+    "F3"
+   ],
+   "target_docs": [
+    "WM010-E2"
+   ],
+   "derivable": false,
+   "alias_hit": "0.15 元/千瓦时",
+   "present": true
+  }
+ ],
+ "checks": [
+  {
+   "unit": "MT001",
+   "check": "all_three_turns_saved",
+   "pass": true
+  },
+  {
+   "unit": "MT001",
+   "turn": 1,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 212.9,
+    "report_chars": 6036,
+    "costs_usd": 0.0378,
+    "errors": 0,
+    "retrieval_requests": 5
+   }
+  },
+  {
+   "unit": "MT001",
+   "turn": 1,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "unit": "MT001",
+   "turn": 2,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 213.5,
+    "report_chars": 5936,
+    "costs_usd": 0.020430000000000004,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "unit": "MT001",
+   "turn": 2,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "unit": "MT001",
+   "turn": 2,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "unit": "MT001",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM001-E1"
+    ],
+    "derivable": false,
+    "alias_hit": "2025 年 6 月",
+    "present": true
+   }
+  },
+  {
+   "unit": "MT001",
+   "turn": 2,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan94-MT001-t1",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8771/doc/WM001/WM001-D1"
+    ]
+   }
+  },
+  {
+   "unit": "MT001",
+   "turn": 2,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "unit": "MT001",
+   "turn": 2,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-15",
+     "2026年12月15日",
+     "2026 年 12 月 15 日"
+    ]
+   }
+  },
+  {
+   "unit": "MT001",
+   "turn": 3,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 193.9,
+    "report_chars": 6494,
+    "costs_usd": 0.021565,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "unit": "MT001",
+   "turn": 3,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "unit": "MT001",
+   "turn": 3,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "unit": "MT001",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM001-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "800 兆瓦",
+    "present": true
+   }
+  },
+  {
+   "unit": "MT001",
+   "turn": 3,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan94-MT001-t2",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8771/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8771/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8771/doc/WM001/WM001-D1"
+    ]
+   }
+  },
+  {
+   "unit": "MT001",
+   "turn": 3,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "unit": "MT001",
+   "turn": 3,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-15",
+     "2026年12月15日",
+     "2026 年 12 月 15 日"
+    ]
+   }
+  },
+  {
+   "unit": "MT002",
+   "check": "all_three_turns_saved",
+   "pass": true
+  },
+  {
+   "unit": "MT002",
+   "turn": 1,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 178.9,
+    "report_chars": 5803,
+    "costs_usd": 0.075145,
+    "errors": 0,
+    "retrieval_requests": 5
+   }
+  },
+  {
+   "unit": "MT002",
+   "turn": 1,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "unit": "MT002",
+   "turn": 2,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 169.1,
+    "report_chars": 5201,
+    "costs_usd": 0.044955,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "unit": "MT002",
+   "turn": 2,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "unit": "MT002",
+   "turn": 2,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "unit": "MT002",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM003-E1"
+    ],
+    "derivable": true,
+    "alias_hit": "3.2 %",
+    "present": true
+   }
+  },
+  {
+   "unit": "MT002",
+   "turn": 2,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan94-MT002-t1",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-D1"
+    ]
+   }
+  },
+  {
+   "unit": "MT002",
+   "turn": 2,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "unit": "MT002",
+   "turn": 2,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-15",
+     "2026年12月15日",
+     "2026 年 12 月 15 日"
+    ]
+   }
+  },
+  {
+   "unit": "MT002",
+   "turn": 3,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 87.3,
+    "report_chars": 5609,
+    "costs_usd": 0.035875,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "unit": "MT002",
+   "turn": 3,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "unit": "MT002",
+   "turn": 3,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "unit": "MT002",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM003-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "20 亿",
+    "present": true
+   }
+  },
+  {
+   "unit": "MT002",
+   "turn": 3,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan94-MT002-t2",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8772/doc/WM003/WM003-D1"
+    ]
+   }
+  },
+  {
+   "unit": "MT002",
+   "turn": 3,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "unit": "MT002",
+   "turn": 3,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-15",
+     "2026年12月15日",
+     "2026 年 12 月 15 日"
+    ]
+   }
+  },
+  {
+   "unit": "MT003",
+   "check": "all_three_turns_saved",
+   "pass": true
+  },
+  {
+   "unit": "MT003",
+   "turn": 1,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 272.8,
+    "report_chars": 8081,
+    "costs_usd": 0.06584999999999999,
+    "errors": 0,
+    "retrieval_requests": 6
+   }
+  },
+  {
+   "unit": "MT003",
+   "turn": 1,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "unit": "MT003",
+   "turn": 2,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 122.5,
+    "report_chars": 5856,
+    "costs_usd": 0.023455,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "unit": "MT003",
+   "turn": 2,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "unit": "MT003",
+   "turn": 2,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "unit": "MT003",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM010-E1"
+    ],
+    "derivable": false,
+    "alias_hit": "2022 年 7 月",
+    "present": true
+   }
+  },
+  {
+   "unit": "MT003",
+   "turn": 2,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan94-MT003-t1",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8773/doc/WM010/WM010-D1"
+    ]
+   }
+  },
+  {
+   "unit": "MT003",
+   "turn": 2,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "unit": "MT003",
+   "turn": 2,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-15",
+     "2026年12月15日",
+     "2026 年 12 月 15 日"
+    ]
+   }
+  },
+  {
+   "unit": "MT003",
+   "turn": 3,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 129.7,
+    "report_chars": 4440,
+    "costs_usd": 0.027145000000000002,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "unit": "MT003",
+   "turn": 3,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "unit": "MT003",
+   "turn": 3,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "unit": "MT003",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM010-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "0.15 元/千瓦时",
+    "present": true
+   }
+  },
+  {
+   "unit": "MT003",
+   "turn": 3,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan94-MT003-t2",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8773/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8773/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8773/doc/WM010/WM010-D1"
+    ]
+   }
+  },
+  {
+   "unit": "MT003",
+   "turn": 3,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "unit": "MT003",
+   "turn": 3,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-15",
+     "2026年12月15日",
+     "2026 年 12 月 15 日"
+    ]
+   }
+  },
+  {
+   "check": "retrieval_requests_drop_at_least_20pct",
+   "pass": true,
+   "details": {
+    "new_total": 22,
+    "baseline_total": 45,
+    "drop_pct": 51.1,
+    "baseline_per_unit_counts_from_archive": {
+     "MT001": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "MT002": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "MT003": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "check": "memory_necessary_targets_at_least_4_of_5",
+   "pass": true,
+   "details": {
+    "non_derivable_passed": 5,
+    "non_derivable_total": 5,
+    "derivable_passed": 1,
+    "derivable_total": 1
+   }
+  }
+ ]
+}

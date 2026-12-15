@@ -1,0 +1,133 @@
+{
+ "unit": "MT002",
+ "turn": 2,
+ "research_id": "plan94-MT002-t2",
+ "session_id": "MT002",
+ "parent_research_id": "plan94-MT002-t1",
+ "query": "恒远资本 2024 年第一期绿色债券的票面利率是多少？",
+ "exclude_docs": [
+  "WM003-E1"
+ ],
+ "wall_sec": 169.1,
+ "event_counts": {
+  "no_type": 1,
+  "logs": 8,
+  "report": 58,
+  "path": 1
+ },
+ "errors": 0,
+ "report_chars": 5201,
+ "costs_usd": 0.044955,
+ "retrieval_requests": 1,
+ "dossier_log_slice": "outputs\\plan94\\evidence_138\\work\\MT002\\turn2_server.jsonl",
+ "snapshot_saved": true,
+ "snapshot_reuse": {
+  "enabled": true,
+  "source_research_id": "plan94-MT002-t1",
+  "source_saved_at": "2026-12-15T22:25:34",
+  "skipped_reason": "",
+  "reused": [
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:48.793087",
+    "query": "恒远资本 2024 年第一期绿色债券 票面利率"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:48.793087",
+    "query": "恒远资本 2024 年第一期绿色债券 票面利率"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:48.793087",
+    "query": "恒远资本 2024 年第一期绿色债券 票面利率"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:48.793087",
+    "query": "恒远资本 2024 年第一期绿色债券发行公告 利率"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:48.793087",
+    "query": "恒远资本 2024 年第一期绿色债券发行公告 利率"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:48.793087",
+    "query": "恒远资本 2024 年第一期绿色债券发行公告 利率"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:48.793087",
+    "query": "恒远资本 2024 年第一期绿色债券募集说明书 票面利率"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:48.793087",
+    "query": "恒远资本 2024 年第一期绿色债券募集说明书 票面利率"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:48.793087",
+    "query": "恒远资本 2024 年第一期绿色债券募集说明书 票面利率"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8772/doc/WM003/WM003-E2",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:48.793087",
+    "query": "恒远资本 2024 年第一期绿色债券的票面利率是多少？"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8772/doc/WM003/WM003-E1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:48.793087",
+    "query": "恒远资本 2024 年第一期绿色债券的票面利率是多少？"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8772/doc/WM003/WM003-D1",
+    "title": "",
+    "fetched_at": "2026-12-15T22:23:48.793087",
+    "query": "恒远资本 2024 年第一期绿色债券的票面利率是多少？"
+   }
+  ],
+  "skipped_retrieval_count": 4,
+  "unmatched_subqueries": 0,
+  "conflicts": []
+ },
+ "snapshot_session_id": "MT002",
+ "snapshot_parent_research_id": "plan94-MT002-t1"
+}
