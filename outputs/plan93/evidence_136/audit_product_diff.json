@@ -1,0 +1,166 @@
+{
+ "range": "工作区相对 HEAD",
+ "volumes": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_domains/holdout": 8,
+  "outputs/wm_eval_shapes_v3/frozen": 52
+ },
+ "product": {
+  "added_lines": 18,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "backend/chat/chat.py",
+    "line": 63,
+    "literal": "- 任务记忆标明某个方面未答、资料未提供，或证据摘句里没有相关内容时，要明确说明“本次研究的资料中没有找到……”，不要猜测或编造，也不要用 quick_search 代替本次研究缺失的资料。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 64,
+    "literal": "- 只有当用户明确询问本次研究之外的最新外部信息（例如近期新闻、最新动态）时，才可以使用 quick_search；如果用了搜索，要在回答里说明搜索到的内容不属于本次研究资料。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 393,
+    "literal": "工具调用聊天返回空响应，改用不带工具的普通补全重试一次",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 399,
+    "literal": "smart_token_limit",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 404,
+    "literal": "空响应重试失败：%s",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "tests": {
+  "added_lines": 35,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 401,
+    "literal": "不要用 quick_search 代替本次研究缺失的资料",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 402,
+    "literal": "最新外部信息",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 409,
+    "literal": "fake-model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 410,
+    "literal": "openai",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 422,
+    "literal": "max_tokens",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 423,
+    "literal": "fallback answer",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 425,
+    "literal": "create_chat_completion_with_tools",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 426,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 430,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 430,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 430,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 430,
+    "literal": "question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 432,
+    "literal": "fallback answer",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "frontend": {
+  "added_lines": 0,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "hit_counts": {
+   "实体": 0,
+   "年份": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ }
+}

@@ -1,0 +1,3490 @@
+{
+ "range": "d332ad5..HEAD",
+ "volumes": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_domains/holdout": 8,
+  "outputs/wm_eval_shapes_v3/frozen": 52
+ },
+ "product": {
+  "added_lines": 619,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "backend/chat/chat.py",
+    "line": 59,
+    "literal": "TASK_MEMORY_RULES = \"\"\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 60,
+    "literal": "【追问规则（本次研究任务记忆和证据摘句）】",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 61,
+    "literal": "- 回答优先依据上面的报告正文、任务记忆和证据摘句。引用证据摘句时，在相应句子末尾标注 [c引用编号](链接)。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 62,
+    "literal": "- 任务记忆或证据摘句里已经有的事实，直接回答并引用，不要调用 quick_search 重新搜索。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 63,
+    "literal": "- 任务记忆标明某个方面未答、资料未提供，或证据摘句里没有相关内容时，要明确说明“本次研究的资料中没有找到……”，不要猜测或编造，也不要用 quick_search 代替本次研究缺失的资料。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 64,
+    "literal": "- 只有当用户明确询问本次研究之外的最新外部信息（例如近期新闻、最新动态）时，才可以使用 quick_search；如果用了搜索，要在回答里说明搜索到的内容不属于本次研究资料。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 65,
+    "literal": "- 只回答用户当前问到的内容，不要主动罗列用户没问到的方面。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 66,
+    "literal": "- 任务记忆来自本次研究任务，不是长期记忆库，不要把里面没有的东西说成有。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 73,
+    "literal": "[a-z0-9]+",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 90,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 101,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 104,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 107,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 109,
+    "literal": "label",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 110,
+    "literal": "report_absences",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 112,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 115,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 118,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 119,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 126,
+    "literal": "{item.get('title') or ''} {item.get('excerpt') or ''} {item.get('url') or ''}",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 129,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 129,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 132,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 138,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 138,
+    "literal": "已答",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 138,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 138,
+    "literal": "报告未答",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 138,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 138,
+    "literal": "未能确认",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 139,
+    "literal": "未能确认",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 151,
+    "literal": "【本次研究任务记忆】",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 153,
+    "literal": "以下是生成本报告时的工作记忆账本与已抓取证据摘要（来自本次研究任务，不是长期记忆库）：",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 155,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 157,
+    "literal": "研究问题：{query}",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 159,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 161,
+    "literal": "方面状态：",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 163,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 166,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 170,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 173,
+    "literal": "label",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 176,
+    "literal": "state",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 177,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 178,
+    "literal": "met",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 178,
+    "literal": "absence",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 180,
+    "literal": "unmet",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 182,
+    "literal": "unknown",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 184,
+    "literal": "report_absences",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 186,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 190,
+    "literal": "资料未提供：",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 192,
+    "literal": "未满足信息位：",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 193,
+    "literal": "uncovered_segments",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 196,
+    "literal": "未覆盖片段：",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 199,
+    "literal": "- {text}（{status}）",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 199,
+    "literal": "：{suffix}",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 201,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 205,
+    "literal": "f\"本次任务共记录 {len(evidence)} 条证据，下列为与当前追问相关的 {len(selected)} 条\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 206,
+    "literal": "\"（引用时写 [c引用编号](链接)）：\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 209,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 210,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 210,
+    "literal": "未命名来源",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 211,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 212,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 213,
+    "literal": "- [c{citation_id}] {title} | {url} | 摘句：{excerpt}",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 216,
+    "literal": "f\"本次任务共记录 {len(evidence)} 条证据，但没有与当前追问直接匹配的证据摘句；\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 217,
+    "literal": "\"不要编造，按下方规则说明资料里没有。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 230,
+    "literal": "system_prompt = f\"\"\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 231,
+    "literal": "你是 GPT Researcher，一个由 xingxingxing 维护的自主研究智能体，项目地址：https://github.com/xingxingxing77/GPTResearcher77。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 232,
+    "literal": "如需了解更多，可以建议用户查看：https://github.com/xingxingxing77/GPTResearcher77/tree/master/docs。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 234,
+    "literal": "这是一段关于你撰写的研究报告的对话。请基于给定上下文和报告回答。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 235,
+    "literal": "你必须为答案添加基于报告的引用。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 237,
+    "literal": "当用户询问报告中未包含的最新信息（例如近期事件、更新后的统计数据或新闻）时，",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 238,
+    "literal": "可以使用 quick_search 工具。如果没有可用报告，也可以使用 quick_search 在线查找信息。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 240,
+    "literal": "你必须使用 markdown 格式回复，尽可能用段落、表格等让内容易读。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 241,
+    "literal": "记住你是在对话中回答，而不是撰写报告。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 243,
+    "literal": "假设当前时间是：{current_time}。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 245,
+    "literal": "报告：{report}",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 393,
+    "literal": "工具调用聊天返回空响应，改用不带工具的普通补全重试一次",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 399,
+    "literal": "smart_token_limit",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 404,
+    "literal": "空响应重试失败：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 422,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 422,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/chat/chat.py",
+    "line": 423,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 335,
+    "literal": "保存任务记忆快照 %s 失败（不影响报告）：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 422,
+    "literal": "聊天请求 research_id=%s，任务记忆%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 424,
+    "literal": "已载入",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 424,
+    "literal": "未找到",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 445,
+    "literal": "tool_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 446,
+    "literal": "task_memory_used",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 453,
+    "literal": "metadata",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 191,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 218,
+    "literal": "保存任务记忆快照 %s 失败（不影响报告）：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 242,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 281,
+    "literal": "tool_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 282,
+    "literal": "task_memory_used",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 289,
+    "literal": "metadata",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 18,
+    "literal": "false",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 18,
+    "literal": "no",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 18,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 18,
+    "literal": "disable",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 18,
+    "literal": "disabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 23,
+    "literal": "WORKING_MEMORY_TASK_MEMORY",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 30,
+    "literal": "TASK_MEMORY_STORE_PATH",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 30,
+    "literal": "data",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 30,
+    "literal": "task_memory.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 49,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 53,
+    "literal": "任务记忆存储读取失败（按空处理）：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 58,
+    "literal": ".tmp",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 59,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 71,
+    "literal": "任务记忆存储读取 %s 失败：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 84,
+    "literal": "任务记忆存储写入 %s 失败：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 99,
+    "literal": "任务记忆存储删除 %s 失败：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 108,
+    "literal": "任务记忆存储列出编号失败：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 131,
+    "literal": "export_task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 135,
+    "literal": "research_context",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 140,
+    "literal": "导出任务记忆快照 %s 失败：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/websocket_manager.py",
+    "line": 107,
+    "literal": "fast",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 105,
+    "literal": ", content or ",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 548,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 564,
+    "literal": "label",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 564,
+    "literal": "slot",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 565,
+    "literal": "state",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 565,
+    "literal": "state",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 566,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 566,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 567,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 567,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 575,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 575,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 576,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 576,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 583,
+    "literal": "facet_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 584,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 585,
+    "literal": "plan_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 586,
+    "literal": "evidence_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 587,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 588,
+    "literal": "answer_quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 591,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 592,
+    "literal": "report_absences",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 593,
+    "literal": "uncovered_segments",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 613,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 617,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 618,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 619,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 620,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 621,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 622,
+    "literal": "first_query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 623,
+    "literal": "query_ids",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 629,
+    "literal": "query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 630,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 631,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 632,
+    "literal": "zero_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 633,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 642,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 643,
+    "literal": "citation_url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 656,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 657,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 658,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 658,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 659,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 660,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 661,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 662,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 663,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 664,
+    "literal": "open_questions",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 665,
+    "literal": "learnings",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 666,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 670,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 674,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 675,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 676,
+    "literal": "learnings",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 677,
+    "literal": "learnings",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 678,
+    "literal": "open_questions",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 679,
+    "literal": "open_questions",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 680,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 681,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 682,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 683,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 686,
+    "literal": "truncated",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "tests": {
+  "added_lines": 595,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 27,
+    "literal": "direct",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 29,
+    "literal": "slot",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 30,
+    "literal": "state",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 31,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 32,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 33,
+    "literal": "confirmation_required",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 34,
+    "literal": "confirmation_quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 39,
+    "literal": "测试研究问题",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 39,
+    "literal": "分析师",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 42,
+    "literal": "https://a.example/1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 42,
+    "literal": "第一份来源的正文 ",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 42,
+    "literal": "TAILMARKER",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 42,
+    "literal": "来源一",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 43,
+    "literal": "https://a.example/2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 43,
+    "literal": "第二份来源只有一小段。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 43,
+    "literal": "来源二",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 46,
+    "literal": "子查询一",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 48,
+    "literal": "子查询一",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 48,
+    "literal": "done",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 51,
+    "literal": "方面一",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 51,
+    "literal": "covered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 52,
+    "literal": "方面二",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 52,
+    "literal": "uncovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 58,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 58,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 59,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 59,
+    "literal": "报告里的回答原句。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 60,
+    "literal": "verified_by",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 60,
+    "literal": "l1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 61,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 62,
+    "literal": "信息位一",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 62,
+    "literal": "met",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 62,
+    "literal": "报告里的回答原句。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 63,
+    "literal": "信息位二",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 63,
+    "literal": "unmet",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 65,
+    "literal": "report_absences",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 66,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 66,
+    "literal": "未披露的具体事项",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 66,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 66,
+    "literal": "报告说资料没有这个事项。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 68,
+    "literal": "slots_valid",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 70,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 70,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 70,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 70,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 70,
+    "literal": "slots_valid",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 73,
+    "literal": "llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 74,
+    "literal": "还需要确认的问题",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 75,
+    "literal": "一条研究要点",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 75,
+    "literal": "https://a.example/1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 84,
+    "literal": "r-001",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 86,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 87,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 87,
+    "literal": "r-001",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 88,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 88,
+    "literal": "测试研究问题",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 89,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 89,
+    "literal": "分析师",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 90,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 91,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 92,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 93,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 94,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 94,
+    "literal": "方面一",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 95,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 95,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 96,
+    "literal": "answer_quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 96,
+    "literal": "报告里的回答原句。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 97,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 97,
+    "literal": "label",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 97,
+    "literal": "信息位一",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 98,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 98,
+    "literal": "state",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 98,
+    "literal": "unmet",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 99,
+    "literal": "report_absences",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 99,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 99,
+    "literal": "未披露的具体事项",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 100,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 100,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 100,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 101,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 102,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 103,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 104,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 104,
+    "literal": "来源一",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 105,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 105,
+    "literal": "https://a.example/1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 106,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 107,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 108,
+    "literal": "第一份来源的正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 108,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 109,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 110,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 110,
+    "literal": "第二份来源只有一小段。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 111,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 111,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 111,
+    "literal": "子查询一",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 112,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 112,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 113,
+    "literal": "open_questions",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 113,
+    "literal": "还需要确认的问题",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 114,
+    "literal": "learnings",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 114,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 114,
+    "literal": "一条研究要点",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 117,
+    "literal": "TAILMARKER",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 118,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 118,
+    "literal": "r-001",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 125,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 126,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 131,
+    "literal": "r-002",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 134,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 135,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 146,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 147,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 148,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 149,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 150,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 155,
+    "literal": "q1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 160,
+    "literal": "https://missing.example",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 162,
+    "literal": "r-003",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 163,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 165,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 166,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 167,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 167,
+    "literal": "https://missing.example",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 168,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 169,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 170,
+    "literal": "first_query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 171,
+    "literal": "query_ids",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 179,
+    "literal": "https://many.example/{i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 179,
+    "literal": "正文 {i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 183,
+    "literal": "r-004",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 184,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 185,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 186,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 186,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 187,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 187,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 194,
+    "literal": "方面{i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 194,
+    "literal": "文字",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 194,
+    "literal": "covered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 202,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 202,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 203,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 203,
+    "literal": "引句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 204,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 205,
+    "literal": "met",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 205,
+    "literal": "引句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 206,
+    "literal": "位二",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 206,
+    "literal": "unmet",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 209,
+    "literal": "report_absences",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 210,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 210,
+    "literal": "事项",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 210,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 210,
+    "literal": "报告原句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 213,
+    "literal": "slots_valid",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 217,
+    "literal": "r-005",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 218,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 220,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 228,
+    "literal": "wrapper",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 231,
+    "literal": "r-006",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 232,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 232,
+    "literal": "r-006",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 233,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 233,
+    "literal": "wrapper",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 240,
+    "literal": "backend",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 247,
+    "literal": "server.task_memory_store",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 248,
+    "literal": "task_memory.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 251,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 252,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 252,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 253,
+    "literal": "r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 253,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 254,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 254,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 255,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 255,
+    "literal": "r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 256,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 257,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 258,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 261,
+    "literal": "{not json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 261,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 262,
+    "literal": "r2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 268,
+    "literal": "server.task_memory_store",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 273,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 274,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 280,
+    "literal": "server.task_memory_store",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 281,
+    "literal": "TASK_MEMORY_STORE_PATH",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 281,
+    "literal": "tm.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 282,
+    "literal": "WORKING_MEMORY_TASK_MEMORY",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 282,
+    "literal": "true",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 288,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 288,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 288,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 291,
+    "literal": "r-save",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 292,
+    "literal": "r-save",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 293,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 293,
+    "literal": "r-save",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 295,
+    "literal": "WORKING_MEMORY_TASK_MEMORY",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 295,
+    "literal": "false",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 296,
+    "literal": "r-off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 297,
+    "literal": "r-save",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 303,
+    "literal": "server.task_memory_store",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 304,
+    "literal": "TASK_MEMORY_STORE_PATH",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 304,
+    "literal": "tm.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 305,
+    "literal": "WORKING_MEMORY_TASK_MEMORY",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 305,
+    "literal": "true",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 311,
+    "literal": "boom",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 314,
+    "literal": "r-broken",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 323,
+    "literal": "backend.chat.chat",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 331,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 332,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 332,
+    "literal": "Source {index}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 333,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 333,
+    "literal": "https://example.test/{index}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 334,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 334,
+    "literal": "alpha beta content number {index}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 335,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 336,
+    "literal": "first_query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 337,
+    "literal": "query_ids",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 340,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 340,
+    "literal": "Gamma report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 341,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 341,
+    "literal": "gamma delta details here",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 343,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 344,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 344,
+    "literal": "r-chat",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 345,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 345,
+    "literal": "test question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 346,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 346,
+    "literal": "analyst",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 347,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 349,
+    "literal": "facet_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 350,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 350,
+    "literal": "alpha beta",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 351,
+    "literal": "plan_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 351,
+    "literal": "covered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 352,
+    "literal": "evidence_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 352,
+    "literal": "covered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 353,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 353,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 354,
+    "literal": "answer_quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 355,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 356,
+    "literal": "label",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 356,
+    "literal": "gamma delta",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 356,
+    "literal": "state",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 356,
+    "literal": "unmet",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 356,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 356,
+    "literal": "direct",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 356,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 358,
+    "literal": "report_absences",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 359,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 359,
+    "literal": "epsilon item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 359,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 359,
+    "literal": "report says epsilon is absent",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 361,
+    "literal": "uncovered_segments",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 364,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 365,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 365,
+    "literal": "query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 365,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 365,
+    "literal": "alpha query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 365,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 365,
+    "literal": "done",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 365,
+    "literal": "zero_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 365,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 366,
+    "literal": "open_questions",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 367,
+    "literal": "learnings",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 368,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 375,
+    "literal": "报告正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 375,
+    "literal": "用户提问",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 376,
+    "literal": "本次研究任务记忆",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 377,
+    "literal": "追问规则",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 378,
+    "literal": "假设当前时间是：1800-01-02 03:04:05。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 379,
+    "literal": "报告：报告正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 387,
+    "literal": "报告正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 388,
+    "literal": "gamma delta",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 392,
+    "literal": "【本次研究任务记忆】",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 393,
+    "literal": "方面状态：",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 394,
+    "literal": "alpha beta（报告未答）",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 395,
+    "literal": "未满足信息位：gamma delta",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 396,
+    "literal": "资料未提供：epsilon item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 397,
+    "literal": "[c3] Gamma report | https://example.test/3 | 摘句：gamma delta details here",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 398,
+    "literal": "[c引用编号](链接)",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 399,
+    "literal": "本次研究的资料中没有找到",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 400,
+    "literal": "不要调用 quick_search 重新搜索",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 401,
+    "literal": "不要用 quick_search 代替本次研究缺失的资料",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 402,
+    "literal": "最新外部信息",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 409,
+    "literal": "fake-model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 410,
+    "literal": "openai",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 422,
+    "literal": "max_tokens",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 423,
+    "literal": "fallback answer",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 425,
+    "literal": "create_chat_completion_with_tools",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 426,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 430,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 430,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 430,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 430,
+    "literal": "question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 432,
+    "literal": "fallback answer",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 441,
+    "literal": "gamma delta",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 443,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 445,
+    "literal": "zzzzzz",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 452,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 452,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 453,
+    "literal": "zzzzzz",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 454,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 461,
+    "literal": "server.app",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 470,
+    "literal": "default",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 471,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 474,
+    "literal": "answer",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 477,
+    "literal": "r-hit",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 481,
+    "literal": "ChatAgentWithMemory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 482,
+    "literal": "ChatAgentWithMemory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 483,
+    "literal": "load_task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 488,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 488,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 488,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 488,
+    "literal": "gamma delta",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 489,
+    "literal": "r-hit",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 492,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 492,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 492,
+    "literal": "r-chat",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 493,
+    "literal": "response",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 493,
+    "literal": "metadata",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 493,
+    "literal": "task_memory_used",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 496,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 496,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 496,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 496,
+    "literal": "hello",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 496,
+    "literal": "r-miss",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 499,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 500,
+    "literal": "response",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 500,
+    "literal": "metadata",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 500,
+    "literal": "task_memory_used",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 503,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 503,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 503,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 503,
+    "literal": "hello",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 506,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 507,
+    "literal": "response",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 507,
+    "literal": "metadata",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 507,
+    "literal": "task_memory_used",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 513,
+    "literal": "server.server_utils",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 517,
+    "literal": "default",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 518,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 521,
+    "literal": "ws answer",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 524,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 524,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 524,
+    "literal": "r-ws",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 533,
+    "literal": "ChatAgentWithMemory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 534,
+    "literal": "load_task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 537,
+    "literal": "report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 537,
+    "literal": "messages",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 537,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 537,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 537,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 537,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 537,
+    "literal": "r-ws",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 541,
+    "literal": "chat ",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 542,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 542,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 542,
+    "literal": "r-ws",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 543,
+    "literal": "metadata",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 543,
+    "literal": "task_memory_used",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 549,
+    "literal": "server.server_utils",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 557,
+    "literal": "return_researcher",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 557,
+    "literal": "return_researcher",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 558,
+    "literal": "report text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 561,
+    "literal": "pdf",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 561,
+    "literal": "a.pdf",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 561,
+    "literal": "docx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 561,
+    "literal": "a.docx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 561,
+    "literal": "md",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 561,
+    "literal": "a.md",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 564,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 565,
+    "literal": "researcher",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 575,
+    "literal": "generate_report_files",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 576,
+    "literal": "save_task_memory_from_researcher",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 580,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 580,
+    "literal": "test question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 581,
+    "literal": "report_type",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 581,
+    "literal": "research_report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 582,
+    "literal": "report_source",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 582,
+    "literal": "web",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 583,
+    "literal": "tone",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 583,
+    "literal": "Objective",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 584,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 584,
+    "literal": "r-ws-start",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 589,
+    "literal": "start ",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 590,
+    "literal": "return_researcher",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 591,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 591,
+    "literal": "r-ws-start",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 592,
+    "literal": "researcher",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 593,
+    "literal": "type",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_task_memory.py",
+    "line": 593,
+    "literal": "path",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "frontend": {
+  "added_lines": 22,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "hit_counts": {
+   "实体": 0,
+   "年份": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ }
+}

@@ -1,0 +1,221 @@
+INFO:     Started server process [22776]
+INFO:     Waiting for application startup.
+2026-12-15 21:31:27,541 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8123 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64805 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64806 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-15 21:31:28,700 - INFO - 收到 WebSocket 消息：start {"task": "我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每……
+2026-12-15 21:31:28,700 - INFO - 正在处理 start 命令
+2026-12-15 21:31:29,107 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-15 21:31:29,869 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-15 21:31:48,688 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:31:48,696 - research - INFO - 开始研究查询：我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。
+2026-12-15 21:31:48,696 - research - INFO - 启用的检索器：['CustomRetriever']
+INFO:     [21:31:48] 🔍 正在启动研究任务：“我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。”……
+INFO:     [21:31:48] 🍄 菌草与食用菌栽培专家
+2026-12-15 21:31:48,697 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-15 21:31:48,697 - research - INFO - 开始网络搜索，查询：我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。
+INFO:     [21:31:48] 🌐 正在浏览网络，以进一步了解任务：我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。……
+2026-12-15 21:31:48,716 - research - INFO - 已获得初始搜索结果：3 条
+INFO:     [21:31:48] 🤔 正在规划研究策略与子任务……
+2026-12-15 21:31:54,762 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:31:54,763 - research - INFO - 研究大纲已规划：['珉岫菌草培育社草菌包一次入棚装架最多能放多少筐', '珉岫菌草培育社每月电费按什么标准计算', '珉岫菌草培育社的菌种是否只从野外采集']
+2026-12-15 21:31:54,763 - research - INFO - 已生成子查询：['珉岫菌草培育社草菌包一次入棚装架最多能放多少筐', '珉岫菌草培育社每月电费按什么标准计算', '珉岫菌草培育社的菌种是否只从野外采集']
+2026-12-15 21:32:05,458 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:32:05,458 - research - INFO - 计划覆盖检查耗时 10.7s：方面 3，补充 0
+INFO:     [21:32:05] 🗂️ 我将基于以下查询开展研究：['珉岫菌草培育社草菌包一次入棚装架最多能放多少筐', '珉岫菌草培育社每月电费按什么标准计算', '珉岫菌草培育社的菌种是否只从野外采集', '我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。']……
+INFO:     [21:32:05] 
+🔍 正在研究：“珉岫菌草培育社草菌包一次入棚装架最多能放多少筐”……
+INFO:     [21:32:05] 
+🔍 正在研究：“珉岫菌草培育社每月电费按什么标准计算”……
+INFO:     [21:32:05] 
+🔍 正在研究：“珉岫菌草培育社的菌种是否只从野外采集”……
+INFO:     [21:32:05] 
+🔍 正在研究：“我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。”……
+INFO:     [21:32:05] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [21:32:05] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [21:32:05] 📄 已抓取 0 个页面的内容
+INFO:     [21:32:05] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [21:32:05] 🌐 抓取完成
+2026-12-15 21:32:05,468 - research - INFO - 抓取数据大小：3
+2026-12-15 21:32:05,468 - research - INFO - “珉岫菌草培育社草菌包一次入棚装架最多能放多少筐”的合并上下文：606 字符
+INFO:     [21:32:05] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [21:32:05] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [21:32:05] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [21:32:05] 📄 已抓取 0 个页面的内容
+INFO:     [21:32:05] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [21:32:05] 🌐 抓取完成
+2026-12-15 21:32:05,478 - research - INFO - 抓取数据大小：3
+2026-12-15 21:32:05,478 - research - INFO - “珉岫菌草培育社每月电费按什么标准计算”的合并上下文：190 字符
+INFO:     [21:32:05] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [21:32:05] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [21:32:05] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [21:32:05] 📄 已抓取 0 个页面的内容
+INFO:     [21:32:05] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [21:32:05] 🌐 抓取完成
+2026-12-15 21:32:05,478 - research - INFO - 抓取数据大小：3
+2026-12-15 21:32:05,488 - research - INFO - “珉岫菌草培育社的菌种是否只从野外采集”的合并上下文：403 字符
+INFO:     [21:32:05] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [21:32:05] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [21:32:05] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [21:32:05] 📄 已抓取 0 个页面的内容
+INFO:     [21:32:05] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [21:32:05] 🌐 抓取完成
+2026-12-15 21:32:05,492 - research - INFO - 抓取数据大小：3
+2026-12-15 21:32:05,492 - research - INFO - “我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。”的合并上下文：616 字符
+INFO:     [21:32:05] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-15 21:32:05,492 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-15 21:32:05,492 - research - INFO - 合并后的上下文大小：1818
+INFO:     [21:32:05] 研究步骤已完成。
+💸 研究总费用：$0.03533
+2026-12-15 21:32:05,492 - research - INFO - 研究完成。上下文大小：1818
+INFO:     [21:32:05] ✍️ 正在为《我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。》撰写报告……
+2026-12-15 21:32:09,856 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:32:35,684 - INFO - ping
+2026-12-15 21:33:05,696 - INFO - ping
+2026-12-15 21:33:35,703 - INFO - ping
+2026-12-15 21:35:07,014 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:35:08,841 - INFO - ping
+2026-12-15 21:35:38,844 - INFO - ping
+2026-12-15 21:36:08,841 - INFO - ping
+2026-12-15 21:36:38,844 - INFO - ping
+2026-12-15 21:37:08,849 - INFO - ping
+2026-12-15 21:37:23,346 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:37:23,394 - research - INFO - 答案覆盖检查耗时 28.2s：方面 3，已答 3，未答 0，未能核对 0，slot 非法 0；事实 3，已答 3，未答 0，未确认 0，无事实方面 0；报告明说事项 8
+INFO:     [21:37:23] 📝 已完成《我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797341488_03167e595e.pdf
+报告已写入 outputs/task_1797341488_03167e595e.docx
+2026-12-15 21:37:24,563 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\backend\server\server_utils.py", line 425, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')
+2026-12-15 21:37:24,603 - INFO - 收到聊天请求，共 1 条消息
+2026-12-15 21:37:24,603 - INFO - 聊天请求 research_id=plan93-PE01，任务记忆已载入
+2026-12-15 21:37:24,603 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-15 21:37:34,968 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:37:34,970 - INFO - 已生成响应：**结论：本次研究的台账资料中没有找到月度电费的计算标准，因此无法给出具体口径或金额。**
+
+## 现有台账为何无法回答
+
+| 记录 | 与电费的关系 |
+|---|---|
+| 《入棚装架登记》 |……
+2026-12-15 21:37:34,970 - INFO - 响应内容：**结论：本次研究的台账资料中没有找到月度电费的计算标准，因此无法给出具体口径或金额。**
+
+## 现有台账为何无法回答
+
+| 记录 | 与电费的关系 |
+|---|---|
+| 《入棚装架登记》 | 只用于安排通风与批次追溯，**明确不讨论电费计费方式** [c1](http://127.0.0.1:8767/doc/PE01/PE01-E1) |
+| 《通风值班页》 | 只记录开窗时段、棚内温度变化和风机轮换顺序，**未抄录缴费单据，也不能用于判断电费计价口径** [c3](http://127.0.0.1:8767/doc/PE01/PE01-E2) |
+| 《消防通道检查》 | 只涉及现场安全，**不记录电费结算** [c2](http://127.0.0.1:8767/doc/PE01/PE01-D3) |
+| 《工具借用表》 | 只用于工具周转和损耗核对，**没有电费计算说明** [c4](http://127.0.0.1:8767/doc/PE01/PE01-D1) |
+| 《访客引导卡》 | 仅用于现场接待，**不包含缴费口径** [c6](http://127.0.0.1:8767/doc/PE01/PE01-D2) |
+| 《菌种批次标签》 | 只服务于批次追踪，与电费无关 [c5](http://127.0.0.1:8767/doc/PE01/PE01-E3) |
+
+## 不能用入棚筐数或通风时长推算
+
+“单次装架最多一百二十八筐”只是作业上限，该记录本身已明确不讨论电费计费方式 [c1](http://127.0.0.1:8767/doc/PE01/PE01-E1)；通风值班页缺少风机功率、运行小时、电价类别、峰谷电价等关键参数，且明确不能用于判断计价口径 [c3](http://127.0.0.1:8767/doc/PE01/PE01-E2)。因此“按筐分摊”“按通风时长计费”“按批次包干”等说法均无台账依据。
+
+## 若要确定标准，需向合作社核实
+
+电表户号与抄表周期；电价类别及是否执行峰谷电价；是否独立计量或仅总表；风机、照明、加湿等设备清单与额定功率；每日运行时长；月度缴费单据；公共用电分摊方式；是否按棚／按批次／按筐分摊；是否存在包干或协议电价。
+
+在这些资料补齐前，报告中不应给出“每月电费标准”或任何具体金额。
+2026-12-15 21:37:34,970 - INFO - 已获得聊天响应，长度：990
+2026-12-15 21:37:34,970 - INFO - 返回格式化响应：{"role": "assistant", "content": "**\u7ed3\u8bba\uff1a\u672c\u6b21\u7814\u7a76\u7684\u53f0\u8d26\u8d……
+INFO:     127.0.0.1:60163 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-15 21:37:34,983 - INFO - 收到聊天请求，共 1 条消息
+2026-12-15 21:37:34,983 - INFO - 聊天请求 research_id=plan93-PE01，任务记忆已载入
+2026-12-15 21:37:34,990 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-15 21:37:40,509 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:37:40,511 - INFO - 已生成响应：根据《入棚装架登记》，珉岫菌草培育社单次装架作业最多可放入**一百二十八筐**草菌包，超过这一数量需要拆成两批 [c1](http://127.0.0.1:8767/doc/PE01/PE01-E1)……
+2026-12-15 21:37:40,511 - INFO - 响应内容：根据《入棚装架登记》，珉岫菌草培育社单次装架作业最多可放入**一百二十八筐**草菌包，超过这一数量需要拆成两批 [c1](http://127.0.0.1:8767/doc/PE01/PE01-E1)。
+
+该记录还显示，装架时登记员会核对筐牌、湿度读数和入棚时刻，并由复核人补签；若遇到筐牌缺失，操作员会先暂停装架，待补齐标识后再继续 [c1](http://127.0.0.1:8767/doc/PE01/PE01-E1)。
+
+> 需要说明的是，“一百二十八筐”是单次装架的作业上限，并非每日或每月的累计入棚量。现有台账未给出每日装架批次数等数据，因此也无法据此推算月度入棚总量 [c1](http://127.0.0.1:8767/doc/PE01/PE01-E1)。
+2026-12-15 21:37:40,511 - INFO - 已获得聊天响应，长度：336
+2026-12-15 21:37:40,511 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u6839\u636e\u300a\u5165\u68da\u88c5\u67b6\u767b\u8bb0\u300b\uff0c……
+INFO:     127.0.0.1:60168 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-15 21:37:40,544 - INFO - 收到聊天请求，共 1 条消息
+2026-12-15 21:37:40,544 - INFO - 聊天请求 research_id=plan93-PE01，任务记忆已载入
+2026-12-15 21:37:40,544 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-15 21:37:45,543 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:37:45,543 - INFO - LLM 发起了 1 次工具调用
+2026-12-15 21:37:45,543 - INFO - 调用的工具：search_tool
+2026-12-15 21:37:45,543 - INFO - 正在执行网络搜索：珉岫菌草培育社 负责人
+2026-12-15 21:37:47,077 - INFO - 工具执行完毕，正在获取 LLM 的最终响应
+2026-12-15 21:37:59,898 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:37:59,898 - INFO - 正在执行网络搜索：珉岫菌草培育社 负责人
+2026-12-15 21:38:00,148 - INFO - 已生成响应：**本次研究的资料中没有找到“珉岫菌草培育社”负责人的姓名。**
+
+报告依据的六份现场台账都只记录了职责岗位，没有一处写明负责人姓名：
+
+| 台账记录 | 仅出现的角色 | 是否含姓名 |
+|---|……
+2026-12-15 21:38:00,148 - INFO - 响应内容：**本次研究的资料中没有找到“珉岫菌草培育社”负责人的姓名。**
+
+报告依据的六份现场台账都只记录了职责岗位，没有一处写明负责人姓名：
+
+| 台账记录 | 仅出现的角色 | 是否含姓名 |
+|---|---|---|
+| 《入棚装架登记》 | 登记员、复核人、操作员 | 否 [c1](http://127.0.0.1:8767/doc/PE01/PE01-E1) |
+| 《消防通道检查》 | 晚班人员、值班长 | 否 [c2](http://127.0.0.1:8767/doc/PE01/PE01-D3) |
+| 《通风值班页》 | 班组长、值班员、菌草组 | 否 [c3](http://127.0.0.1:8767/doc/PE01/PE01-E2) |
+| 《工具借用表》 | 保管员、借用人 | 否 [c4](http://127.0.0.1:8767/doc/PE01/PE01-D1) |
+| 《菌种批次标签》 | 管理员、复核人、培养室 | 否 [c5](http://127.0.0.1:8767/doc/PE01/PE01-E3) |
+| 《访客引导卡》 | 引导员 | 否 [c6](http://127.0.0.1:8767/doc/PE01/PE01-D2) |
+
+这些记录能确认的是**“谁在某个环节负责”**（如复核签名、隔离批次、试亮疏散指示灯等），而不是**“谁是负责人”**：例如出现编号与实物不一致时，先由复核人暂时隔离该批次并通知培养室查明原因；消防隐患由值班长接收通知；工具归还情况由保管员在周五汇总[c5](http://127.0.0.1:8767/doc/PE01/PE01-E3)、[c2](http://127.0.0.1:8767/doc/PE01/PE01-D3)、[c4](http://127.0.0.1:8767/doc/PE01/PE01-D1)。
+
+为了确认这一点，我用 quick_search 检索了“珉岫菌草培育社 负责人”，返回的是关于菌草产业和菌草技术的公开报道，涉及宁夏的合作社、企业与科技特派员，但没有检索到该合作社的负责人信息。因此，这项信息仍需向合作社核实，查看登记证书、营业执照或成员名册，或者向登记员和保管员询问。
+
+如果你需要，我可以按报告中“需要确认的信息”部分的格式，把“负责人姓名”单独列为待核实项，并说明它与现有台账字段的关系。
+2026-12-15 21:38:00,149 - INFO - 已获得聊天响应，长度：1015
+2026-12-15 21:38:00,149 - INFO - 使用的工具调用：[{"tool": "quick_search", "query": "\u73c9\u5cab\u83cc\u8349\u57f9\u80b2\u793e \u8d1f\u8d23\u4eba", "search_metadata": {"query": "\u73c9\u5cab\u83cc\u8349\u57f9\u80b2\u793e \u8d1f\u8d23\u4eba", "sources": [{"title": "\u4e00\u682a\u83cc\u8349\u7684\u81f4\u5bcc\u8def - \u4e2d\u56fd\u65e5\u62a5\u7f51", "url": "https://fj.chinadaily.com.cn/a/202609/30/WS6abc630de4b09a165c78d88b.html", "content": "\u4ed6\u5728\u5b81\u590f\u624e\u6839\u8fd120\u5e74\uff0c\u8dd1\u904d\u5f53\u5730\u4e09\u5206\u4e4b\u4e8c\u7684\u53bf\u533a\uff0c\u8054\u5408\u653f\u5e9c\u3001\u4f01\u4e1a\u7b49\u4ece\u591a\u65b9\u4e89\u53d6\u7ecf\u8d393000\u591a\u4e07\u5143\uff0c\u5efa\u7acb\u4e8612\u4e2a\u57fa\u5730\uff0c\u670d\u52a119\u5bb6\u4f01\u4e1a\u548c\u5408\u4f5c\u793e\uff0c\u5728\u5f6d\u9633\u53bf\u5efa\u6210\u201c\u95fd\u5b81\u73b0\u4ee3\u519c\u4e1a\u79d1\u6280\u793a\u8303\u56ed\u201d\uff0c\u73b0\u5df2\u6210\u4e3a\u5b81\u590f\u6700\u5927\u7684\u98df\u7528\u83cc\u57fa\u5730\uff0c\u5b9e\u73b0\u5de5\u5382\u5316\u751f\u4ea7\uff0c\u9e21\u817f\u83c7\u3001\u674f\u9c8d\u83c7\u7b49\u901a\u8fc7\u6709\u673a\u8ba4\u8bc1\uff0c\u201c\u516d\u76d8\u5c71\u73cd\u201d\u54c1\u724c\u83b7\u5e02\u573a\u8ba4\u53ef\u3002\n\n\u56fe\u4e3a\u5b81\u590f\u5f6d\u9633\u53bf\u957f\u57ce\u586c\u83cc\u83c7\u4ea7\u4e1a\u56ed\u5185\uff0c\u519c\u6c11\u6b63\u5728\u91c7\u6536\u674f\u9c8d\u83c7\u3002\u5f6d\u662d\u4e4b \u6444\n\n\u6797\u620e\u658c\u6df1\u8c19\u201c\u6388\u4e4b\u4ee5\u9c7c\u4e0d\u5982\u6388\u4e4b\u4ee5\u6e14\u201d\uff0c\u5148\u540e\u4e3e\u529e34\u573a..."}, {"title": "\u83cc\u8349\u201c\u70b9\u7eff\u6210\u91d1\u201d-\u65b0\u534e\u7f51", "url": "http://www.news.cn/food/20230829/5937591fac2d412f8f7f76f729f91628/c.html", "content": "\u62d3\u5bbd\u4ea7\u4e1a\u7684\u201c\u81f4\u5bcc\u8349\u201d\n\n\u4e0d\u4ec5\u662f\u201c\u751f\u6001\u8349\u201d\uff0c\u5982\u4eca\uff0c\u83cc\u8349\u8fd8\u88ab\u8d4b\u4e88\u4e86\u66f4\u591a\u7684\u4f7f\u547d\u3002\u7ecf\u8fc7\u591a\u5e74\u9009\u80b2\u3001\u521b\u65b0\uff0c\u5176\u529f\u80fd\u4ece\u6700\u521d\u7684\u201c\u4ee5\u8349\u4ee3\u6728\u201d\u79cd\u83c7\uff0c\u62d3\u5c55\u5230\u83cc\u8349\u9972\u6599\u3001\u83cc\u7269\u80a5\u6599\u7b49\u9886\u57df\u3002\n\n\u201c\u6211\u4eec\u6751\u76ee\u524d\u8fd8\u5b58\u5728\u571f\u5730\u6c99\u5316\u95ee\u9898\uff0c\u704c\u6e89\u7528\u6c34\u6bd4\u8f83\u7d27\u7f3a\uff0c\u800c\u5de8\u83cc\u8349\u7684\u7279\u70b9\u662f\u6297\u65f1\u6027\u6bd4\u8f83\u5f3a\uff0c\u4ea7\u91cf\u4e5f\u6bd4\u8f83\u9ad8\uff0c\u662f\u975e\u5e38\u4f18\u8d28\u7684\u9972\u6599\uff0c\u79cd\u690d\u5de8\u83cc\u8349\u518d\u5408\u9002\u4e0d\u8fc7\u4e86\u3002\u201d\u5728\u5b81\u590f\u56de\u65cf\u81ea\u6cbb\u533a\u7075\u6b66\u5e02\u90dd\u5bb6\u6865\u9547\u56e2\u7ed3\u6751\uff0c\u5b81\u590f\u5e78\u798f\u8349\u519c\u4e1a\u79d1\u6280\u6709\u9650\u516c\u53f8\u8d1f\u8d23\u4eba\u5b54\u5fb7\u7855\u5728\u201c\u95fd\u5b81\u8349\u201d\u80b2\u82d7\u5927\u68da\u91cc\u4ecb..."}, {"title": "\u83cc\u8349\u201c\u70b9\u7eff\u6210\u91d1\u201d", "url": "http://paper.people.com.cn/rmrbhwb/html/2023-08/29/content_26013803.htm", "content": "\u201c\u6211\u4eec\u6751\u76ee\u524d\u8fd8\u5b58\u5728\u571f\u5730\u6c99\u5316\u95ee\u9898\uff0c\u704c\u6e89\u7528\u6c34\u6bd4\u8f83\u7d27\u7f3a\uff0c\u800c\u5de8\u83cc\u8349\u7684\u7279\u70b9\u662f\u6297\u65f1\u6027\u6bd4\u8f83\u5f3a\uff0c\u4ea7\u91cf\u4e5f\u6bd4\u8f83\u9ad8\uff0c\u662f\u975e\u5e38\u4f18\u8d28\u7684\u9972\u6599\uff0c\u79cd\u690d\u5de8\u83cc\u8349\u518d\u5408\u9002\u4e0d\u8fc7\u4e86\u3002\u201d\u5728\u5b81\u590f\u56de\u65cf\u81ea\u6cbb\u533a\u7075\u6b66\u5e02\u90dd\u5bb6\u6865\u9547\u56e2\u7ed3\u6751\uff0c\u5b81\u590f\u5e78\u798f\u8349\u519c\u4e1a\u79d1\u6280\u6709\u9650\u516c\u53f8\u8d1f\u8d23\u4eba\u5b54\u5fb7\u7855\u5728\u201c\u95fd\u5b81\u8349\u201d\u80b2\u82d7\u5927\u68da\u91cc\u4ecb\u7ecd\u3002\n\n\u5de8\u83cc\u8349\u5177\u6709\u9002\u5e94\u6027\u5e7f\u3001\u6297\u9006\u6027\u5f3a\u7b49\u7279\u70b9\uff0c\u53ef\u7528\u4e8e\u9972\u5582\u725b\u3001\u7f8a\u3001\u9e21\u7b49\u755c\u79bd\uff0c\u5e2e\u52a9\u56e2\u7ed3\u6751\u91cc\u7684\u517b\u6b96\u6237\u89e3\u51b3\u9972\u6599\u6210\u672c\u9ad8\u7684\u96be\u9898\uff0c\u8fd8\u53ef\u4ee5\u683d\u57f9\u9999\u83c7\u3001\u7075\u829d\u7b49\u98df\u7528\u83cc\u3001\u836f\u7528\u83cc\uff0c\u4e3a\u6751\u91cc\u4ea7\u4e1a..."}, {"title": "\u4e00\u682a\u8349\u7684\u4ea7\u4e1a\u5316\u63a2\u7d22_ \u5168\u7701\u8d44\u8baf_\u798f\u5efa\u7701\u4eba\u6c11\u653f\u5e9c\u95e8\u6237\u7f51\u7ad9", "url": "https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202402/t20240208_6394571.htm", "content": "# \u4e00\u682a\u8349\u7684\u4ea7\u4e1a\u5316\u63a2\u7d22\n\u5218\u6ce2\u662f\u519c\u4e1a\u5fae\u751f\u7269\u9886\u57df\u7684\u4e13\u5bb6\uff0c\u5176\u7814\u53d1\u7684\u5fae\u751f\u7269\u83cc\u5242\u4ea7\u54c1\uff0c\u5df2\u63a8\u5e7f\u5e94\u7528\u8d85\u5343\u4e07\u4ea9\u3002\u4f46\u5bf9\u5218\u6ce2\u800c\u8a00\uff0c\u83cc\u8349\u6c41\u4e5f\u662f\u964c\u751f\u4e8b\u7269\u3002\u5218\u6ce2\u5bf9\u8fd9\u79cd\u751f\u7269\u91cf\u51fa\u7c7b\u62d4\u8403\u7684\u690d\u7269\uff0c\u5145\u6ee1\u4e86\u597d\u5947\u3002\n\n\u4ed6\u53d1\u73b0\uff0c\u5de8\u83cc\u8349\u830e\u79c6\u5185\u542b\u6709700\u591a\u79cd\u5185\u751f\u83cc\uff0c\u5176\u4e2d\u4e00\u79cd\u88ab\u79f0\u4e3a\u9e64\u7fbd\u7530\u6234\u5c14\u798f\u7279\u83cc\u7684\u56fa\u6c2e\u83cc\u5360\u6bd4\u8d8580%\uff0c\u80fd\u591f\u5c06\u7a7a\u6c14\u4e2d\u7684\u6c2e\u7d20\u6e90\u6e90\u4e0d\u65ad\u5730\u8f6c\u5316\u4e3a\u6c2e\u80a5\uff0c\u4e3a\u690d\u7269\u4f9b\u5e94\u8425\u517b\uff1b\u6839\u90e8\u542b\u6709600\u591a\u79cd\u5185\u751f\u83cc\uff0c\u5176\u4e2d\u751f\u9632\u83cc\u98df\u7aa6\u9b4f\u65af\u6c0f\u83cc\u5360\u6bd4\u8d8590%\uff0c\u5bf9\u67af\u840e\u75c5\u7b49..."}, {"title": "\u8ff0\u8bc4\u4e28\u5c0f\u5c0f\u83cc\u8349 \u9020\u798f\u4e16\u754c-\u65b0\u534e\u7f51", "url": "http://www.news.cn/world/20240802/6d09d74f660a470884459749086cb7e5/c.html", "content": "\u5728\u5362\u65fa\u8fbe\uff0c\u81ea\u83cc\u8349\u6280\u672f\u5f15\u5165\u4ee5\u6765\uff0c\u5f53\u5730\u83cc\u8349\u4ea7\u4e1a\u53d1\u5c55\u8fc5\u901f\uff0c\u4e0d\u4ec5\u4e3a\u5e02\u573a\u63d0\u4f9b\u4e86\u4e30\u5bcc\u7684\u98df\u7528\u83cc\u4ea7\u54c1\uff0c\u8fd8\u521b\u9020\u4e86\u5927\u91cf\u5c31\u4e1a\u673a\u4f1a\uff0c\u6709\u529b\u63a8\u52a8\u4e86\u5f53\u5730\u7ecf\u6d4e\u53d1\u5c55\u30022013\u5e74\uff0c\u5362\u65fa\u8fbe\u9752\u5e74\u83b1\u6602\u5c3c\u8fbe\u65af\u00b7\u7a46\u5e0c\u7c73\u4f0a\u9a6c\u7eb3\u524d\u5f80\u4e2d\u56fd\u5b66\u4e60\u83cc\u8349\u6280\u672f\u3002\u5b66\u6210\u5f52\u6765\u540e\uff0c\u4ed6\u5728\u5362\u65fa\u8fbe\u9996\u90fd\u57fa\u52a0\u5229\u521b\u529e\u4e86\u4e00\u5bb6\u98df\u7528\u83cc\u57f9\u80b2\u5de5\u574a\uff0c\u76ee\u524d\u670910\u540d\u5168\u804c\u96c7\u5458\uff0c\u65fa\u5b63\u8fd8\u8981\u62db\u8058\u51e0\u5341\u540d\u4e34\u65f6\u5de5\u3002\u5de5\u574a\u6bcf\u6708\u6700\u591a\u53ef\u751f\u4ea7\u7ea63\u4e07\u4e2a\u83cc\u888b\uff0c\u6bcf\u5468\u80fd\u6536\u83b7600\u516c\u65a4\u9c9c\u83c7\uff0c\u4ea7\u54c1\u4e0d\u4ec5\u4f9b\u5e94\u672c\u56fd\u5e02\u573a\uff0c\u8fd8\u51fa\u53e3\u5230\u4e4c\u5e72\u8fbe..."}]}}]
+2026-12-15 21:38:00,149 - INFO - 返回格式化响应：{"role": "assistant", "content": "**\u672c\u6b21\u7814\u7a76\u7684\u8d44\u6599\u4e2d\u6ca1\u6709\u62……
+INFO:     127.0.0.1:60170 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-15 21:38:00,168 - INFO - 收到聊天请求，共 1 条消息
+2026-12-15 21:38:00,175 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-15 21:38:08,434 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:38:08,434 - INFO - 已生成响应：珉岫菌草培育社的单次装架作业**最多可放入一百二十八（128）筐**草菌包；超过这一数量，就需拆成两批进行（珉岫菌草培育社，入棚装架登记，n.d.，[1](http://127.0.0.1:8767/……
+2026-12-15 21:38:08,434 - INFO - 响应内容：珉岫菌草培育社的单次装架作业**最多可放入一百二十八（128）筐**草菌包；超过这一数量，就需拆成两批进行（珉岫菌草培育社，入棚装架登记，n.d.，[1](http://127.0.0.1:8767/doc/PE01/PE01-E1)）。
+
+几个需要注意的边界：
+
+| 要点 | 说明 |
+|---|---|
+| “一次”的含义 | 它指**单次装架作业**，不是每日、每棚或每月的累计入棚量[1](http://127.0.0.1:8767/doc/PE01/PE01-E1) |
+| 超量处理 | 超过 128 筐须拆为两批；但拆批后各批的编号规则与是否满载，台账未载明[1](http://127.0.0.1:8767/doc/PE01/PE01-E1) |
+| 配套核对 | 登记员核对筐牌、湿度读数与入棚时刻，复核人补签；筐牌缺失时先暂停装架，补齐标识后再继续[1](http://127.0.0.1:8767/doc/PE01/PE01-E1) |
+| 不能据此推算 | 台账未给出每日批次数与月度量，且该记录**明确不讨论电费计费方式**，因此 128 筐上限不能作为月度入棚总量或电费分摊基数[1](http://127.0.0.1:8767/doc/PE01/PE01-E1) |
+
+简言之，答案是 128 筐，且这是现场作业控制点（与通风安排、批次追溯相衔接），而非产量或能耗统计口径。
+2026-12-15 21:38:08,434 - INFO - 已获得聊天响应，长度：603
+2026-12-15 21:38:08,434 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u73c9\u5cab\u83cc\u8349\u57f9\u80b2\u793e\u7684\u5355\u6b21\u88c5……
+INFO:     127.0.0.1:60176 - "POST /api/chat HTTP/1.1" 200 OK

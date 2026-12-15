@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-15",
+ "ollama_11434": {
+  "status": 200,
+  "has_bge_m3": true,
+  "models": [
+   "bge-m3-cpu:latest",
+   "bge-m3:latest"
+  ]
+ },
+ "dossier_8767": {
+  "status": 200
+ },
+ "model_probe": {
+  "model": "deepseek-v4.1-flash",
+  "base_url_set": true,
+  "api_key_set": true,
+  "status": 200,
+  "returned_model": "deepseek-v4.1-flash",
+  "content": "OK",
+  "seconds": 3.6
+ },
+ "head": "2d862bd487593b3b95904137a73cd92d1c766a95"
+}

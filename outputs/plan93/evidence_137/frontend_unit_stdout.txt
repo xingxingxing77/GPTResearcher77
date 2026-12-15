@@ -1,0 +1,98 @@
+
+> gpt-researcher-ui@0.1.74 test:unit
+> tsc -p tests/tsconfig.test.json && node --test .test-build/tests/backendUrl.test.js .test-build/tests/researchState.test.js
+
+TAP version 13
+# Subtest: normalizes backend URLs and strips trailing slashes
+ok 1 - normalizes backend URLs and strips trailing slashes
+  ---
+  duration_ms: 1.1144
+  type: 'test'
+  ...
+# Subtest: rejects unsupported or malformed backend URLs
+ok 2 - rejects unsupported or malformed backend URLs
+  ---
+  duration_ms: 0.1698
+  type: 'test'
+  ...
+# Subtest: builds ws and wss endpoints from the resolved backend
+ok 3 - builds ws and wss endpoints from the resolved backend
+  ---
+  duration_ms: 0.2629
+  type: 'test'
+  ...
+# Subtest: builds API URLs without dropping the backend path prefix
+ok 4 - builds API URLs without dropping the backend path prefix
+  ---
+  duration_ms: 0.1278
+  type: 'test'
+  ...
+# Subtest: rewrites only local outputs assets
+ok 5 - rewrites only local outputs assets
+  ---
+  duration_ms: 0.2232
+  type: 'test'
+  ...
+# Subtest: leaves HTML untouched when no backend host is available
+ok 6 - leaves HTML untouched when no backend host is available
+  ---
+  duration_ms: 0.0788
+  type: 'test'
+  ...
+# Subtest: report fragments append in order and report_complete replaces the answer
+ok 7 - report fragments append in order and report_complete replaces the answer
+  ---
+  duration_ms: 1.1811
+  type: 'test'
+  ...
+# Subtest: path completes the run, exposes only string paths, and fires once
+ok 8 - path completes the run, exposes only string paths, and fires once
+  ---
+  duration_ms: 0.5996
+  type: 'test'
+  ...
+# Subtest: both error shapes fail the run and keep partial content
+ok 9 - both error shapes fail the run and keep partial content
+  ---
+  duration_ms: 0.2805
+  type: 'test'
+  ...
+# Subtest: warnings do not finish a running task
+ok 10 - warnings do not finish a running task
+  ---
+  duration_ms: 0.0934
+  type: 'test'
+  ...
+# Subtest: pong, unknown events, and invalid JSON keep the run alive
+ok 11 - pong, unknown events, and invalid JSON keep the run alive
+  ---
+  duration_ms: 0.1338
+  type: 'test'
+  ...
+# Subtest: closing before completion disconnects, after completion is ignored
+ok 12 - closing before completion disconnects, after completion is ignored
+  ---
+  duration_ms: 0.6512
+  type: 'test'
+  ...
+# Subtest: transport errors and user stops are terminal
+ok 13 - transport errors and user stops are terminal
+  ---
+  duration_ms: 0.1292
+  type: 'test'
+  ...
+# Subtest: normalizePaths ignores non-string values and non-object payloads
+ok 14 - normalizePaths ignores non-string values and non-object payloads
+  ---
+  duration_ms: 0.0836
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 83.4274

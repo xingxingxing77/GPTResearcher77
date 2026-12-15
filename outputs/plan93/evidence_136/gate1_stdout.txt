@@ -1,0 +1,61 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\GPT Researcher
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 526 items
+
+tests\memory\test_coverage_guard.py ......                               [  1%]
+tests\memory\test_deep_research_memory.py .....                          [  2%]
+tests\memory\test_episodic_manager.py .............................      [  7%]
+tests\memory\test_episodic_store.py ...........                          [  9%]
+tests\memory\test_gate_llm_quota.py ......                               [ 10%]
+tests\memory\test_gate_single_mode.py ....                               [ 11%]
+tests\memory\test_memory_gates.py ...............                        [ 14%]
+tests\memory\test_memory_hybrid.py .............                         [ 16%]
+tests\memory\test_memory_integration.py ................                 [ 19%]
+tests\memory\test_memory_judge_passes.py ...                             [ 20%]
+tests\memory\test_memory_selector.py ...........                         [ 22%]
+tests\memory\test_memory_timeouts.py ...                                 [ 23%]
+tests\memory\test_pair_judge.py ..                                       [ 23%]
+tests\memory\test_partial_fallback_single.py ....                        [ 24%]
+tests\memory\test_plan67_scorer.py .....................                 [ 28%]
+tests\memory\test_plan69_acceptance.py ....................              [ 32%]
+tests\memory\test_plan69_scorer.py ................................      [ 38%]
+tests\memory\test_plan69_tooling.py ......................               [ 42%]
+tests\memory\test_plan70_scorer.py ....................                  [ 46%]
+tests\memory\test_plan70_tooling.py ......................               [ 50%]
+tests\memory\test_qdrant_store.py ....................                   [ 54%]
+tests\memory\test_retrieval_error_signal.py .....                        [ 55%]
+tests\memory\test_score_notation.py ......                               [ 56%]
+tests\memory\test_subq_gaps.py .....                                     [ 57%]
+tests\memory\test_working_memory_answer_coverage.py .................... [ 61%]
+........................................................................ [ 74%]
+..........................................................               [ 85%]
+tests\memory\test_working_memory_declaration_gate.py ..............      [ 88%]
+tests\memory\test_working_memory_plan_coverage.py ...................... [ 92%]
+.                                                                        [ 92%]
+tests\memory\test_working_memory_query_variants.py ......                [ 93%]
+tests\memory\test_working_memory_retry.py ....                           [ 94%]
+tests\memory\test_working_memory_state.py .....                          [ 95%]
+tests\memory\test_working_memory_task_memory.py ..................       [ 99%]
+tests\memory\test_year_gate_multi_fact.py .....                          [100%]
+
+============================== warnings summary ===============================
+gpt_researcher\scraper\pymupdf\pymupdf.py:5
+  E:\GPT Researcher\gpt_researcher\scraper\pymupdf\pymupdf.py:5: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.document_loaders import PyMuPDFLoader
+
+tests/memory/test_episodic_manager.py::test_recall_rerank_scores_decide_order
+  E:\GPT Researcher\gpt_researcher\memory\qdrant_store.py:125: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.
+    self._client.create_payload_index(
+
+tests/memory/test_working_memory_declaration_gate.py::test_gate_switch_off_keeps_listing_with_pruned_text
+tests/memory/test_working_memory_retry.py::test_attempt_limit_and_task_cap
+tests/memory/test_working_memory_task_memory.py::test_prompt_without_task_memory_matches_original_behavior
+  E:\GPT Researcher\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:295: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
+    show_warning(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 526 passed, 5 warnings in 7.64s =======================

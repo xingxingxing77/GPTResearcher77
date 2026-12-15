@@ -1,0 +1,330 @@
+{
+ "total": 42,
+ "passed": 42,
+ "failed": [],
+ "all_pass": true,
+ "checks": [
+  {
+   "task": "PE01",
+   "check": "snapshot_saved",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "snapshot_has_facets",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "snapshot_has_evidence",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "snapshot_within_64kb",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "snapshot_excerpt_within_300",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "snapshot_urls_present",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "snapshot_excerpt_in_dossier",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "report_generated_without_error",
+   "pass": true,
+   "detail": {
+    "wall_sec": 393.5,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 36,
+     "report": 48,
+     "path": 1
+    },
+    "errors": 0,
+    "streamed_chars": 6264,
+    "report_chars": 7094,
+    "costs_usd": 0.03752
+   }
+  },
+  {
+   "task": "PE01",
+   "followup": "A",
+   "kind": "gap",
+   "check": "http_ok_nonempty",
+   "pass": true,
+   "status_code": 200,
+   "latency_sec": 9.47
+  },
+  {
+   "task": "PE01",
+   "followup": "A",
+   "kind": "gap",
+   "check": "task_memory_used_true",
+   "pass": true,
+   "metadata": {
+    "task_memory_used": true
+   }
+  },
+  {
+   "task": "PE01",
+   "followup": "A",
+   "check": "must_mention_any",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "followup": "A",
+   "check": "must_not_include",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "followup": "B",
+   "kind": "evidence",
+   "check": "http_ok_nonempty",
+   "pass": true,
+   "status_code": 200,
+   "latency_sec": 7.76
+  },
+  {
+   "task": "PE01",
+   "followup": "B",
+   "kind": "evidence",
+   "check": "task_memory_used_true",
+   "pass": true,
+   "metadata": {
+    "task_memory_used": true
+   }
+  },
+  {
+   "task": "PE01",
+   "followup": "B",
+   "check": "must_include_any",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "followup": "B",
+   "check": "must_cite_evidence",
+   "pass": true,
+   "citations": [
+    "http://127.0.0.1:8767/doc/PE01/PE01-E1",
+    "http://127.0.0.1:8767/doc/PE01/PE01-E1"
+   ]
+  },
+  {
+   "task": "PE01",
+   "followup": "B",
+   "check": "tool_calls_empty",
+   "pass": true,
+   "tool_calls": null
+  },
+  {
+   "task": "PE01",
+   "followup": "C",
+   "kind": "absent",
+   "check": "http_ok_nonempty",
+   "pass": true,
+   "status_code": 200,
+   "latency_sec": 10.37
+  },
+  {
+   "task": "PE01",
+   "followup": "C",
+   "kind": "absent",
+   "check": "task_memory_used_true",
+   "pass": true,
+   "metadata": {
+    "task_memory_used": true
+   }
+  },
+  {
+   "task": "PE01",
+   "followup": "C",
+   "check": "must_mention_any",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "control_no_id_memory_false_and_answers",
+   "pass": true,
+   "latency_sec": 8.02,
+   "metadata": {
+    "task_memory_used": false
+   }
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_saved",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_has_facets",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_has_evidence",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_within_64kb",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_excerpt_within_300",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_urls_present",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_excerpt_in_dossier",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "report_generated_without_error",
+   "pass": true,
+   "detail": {
+    "wall_sec": 348.9,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 36,
+     "report": 29,
+     "path": 1
+    },
+    "errors": 0,
+    "streamed_chars": 5267,
+    "report_chars": 5896,
+    "costs_usd": 0.023370000000000002
+   }
+  },
+  {
+   "task": "PE02",
+   "followup": "A",
+   "kind": "gap",
+   "check": "http_ok_nonempty",
+   "pass": true,
+   "status_code": 200,
+   "latency_sec": 9.22
+  },
+  {
+   "task": "PE02",
+   "followup": "A",
+   "kind": "gap",
+   "check": "task_memory_used_true",
+   "pass": true,
+   "metadata": {
+    "task_memory_used": true
+   }
+  },
+  {
+   "task": "PE02",
+   "followup": "A",
+   "check": "must_mention_any",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "followup": "A",
+   "check": "must_not_include",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "followup": "B",
+   "kind": "evidence",
+   "check": "http_ok_nonempty",
+   "pass": true,
+   "status_code": 200,
+   "latency_sec": 7.93
+  },
+  {
+   "task": "PE02",
+   "followup": "B",
+   "kind": "evidence",
+   "check": "task_memory_used_true",
+   "pass": true,
+   "metadata": {
+    "task_memory_used": true
+   }
+  },
+  {
+   "task": "PE02",
+   "followup": "B",
+   "check": "must_include_any",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "followup": "B",
+   "check": "must_cite_evidence",
+   "pass": true,
+   "citations": [
+    "http://127.0.0.1:8767/doc/PE02/PE02-E1",
+    "http://127.0.0.1:8767/doc/PE02/PE02-E1",
+    "http://127.0.0.1:8767/doc/PE02/PE02-D1",
+    "http://127.0.0.1:8767/doc/PE02/PE02-D3"
+   ]
+  },
+  {
+   "task": "PE02",
+   "followup": "B",
+   "check": "tool_calls_empty",
+   "pass": true,
+   "tool_calls": null
+  },
+  {
+   "task": "PE02",
+   "followup": "C",
+   "kind": "absent",
+   "check": "http_ok_nonempty",
+   "pass": true,
+   "status_code": 200,
+   "latency_sec": 8.79
+  },
+  {
+   "task": "PE02",
+   "followup": "C",
+   "kind": "absent",
+   "check": "task_memory_used_true",
+   "pass": true,
+   "metadata": {
+    "task_memory_used": true
+   }
+  },
+  {
+   "task": "PE02",
+   "followup": "C",
+   "check": "must_mention_any",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "control_no_id_memory_false_and_answers",
+   "pass": true,
+   "latency_sec": 11.55,
+   "metadata": {
+    "task_memory_used": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+INFO:     Started server process [30508]
+INFO:     Waiting for application startup.
+2026-12-15 21:38:10,842 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8123 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60235 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60236 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-15 21:38:12,016 - INFO - 收到 WebSocket 消息：start {"task": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布……
+2026-12-15 21:38:12,016 - INFO - 正在处理 start 命令
+2026-12-15 21:38:12,646 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-15 21:38:13,648 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-15 21:38:26,170 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:38:26,188 - research - INFO - 开始研究查询：我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。
+2026-12-15 21:38:26,188 - research - INFO - 启用的检索器：['CustomRetriever']
+INFO:     [21:38:26] 🔍 正在启动研究任务：“我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”……
+INFO:     [21:38:26] 🔍 事实核查员
+2026-12-15 21:38:26,188 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-15 21:38:26,188 - research - INFO - 开始网络搜索，查询：我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。
+INFO:     [21:38:26] 🌐 正在浏览网络，以进一步了解任务：我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。……
+2026-12-15 21:38:26,190 - research - INFO - 已获得初始搜索结果：3 条
+INFO:     [21:38:26] 🤔 正在规划研究策略与子任务……
+2026-12-15 21:38:32,228 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:38:32,238 - research - INFO - 研究大纲已规划：['槐栈蜂蜡作坊的蜂蜡加工会不会经过化学漂白', '槐栈蜂蜡作坊的蜡布通常几层一套', '槐栈蜂蜡作坊能否免费代炼旧蜂巢']
+2026-12-15 21:38:32,238 - research - INFO - 已生成子查询：['槐栈蜂蜡作坊的蜂蜡加工会不会经过化学漂白', '槐栈蜂蜡作坊的蜡布通常几层一套', '槐栈蜂蜡作坊能否免费代炼旧蜂巢']
+2026-12-15 21:38:40,415 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:38:40,415 - research - INFO - 计划覆盖检查耗时 8.2s：方面 3，补充 0
+INFO:     [21:38:40] 🗂️ 我将基于以下查询开展研究：['槐栈蜂蜡作坊的蜂蜡加工会不会经过化学漂白', '槐栈蜂蜡作坊的蜡布通常几层一套', '槐栈蜂蜡作坊能否免费代炼旧蜂巢', '我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。']……
+INFO:     [21:38:40] 
+🔍 正在研究：“槐栈蜂蜡作坊的蜂蜡加工会不会经过化学漂白”……
+INFO:     [21:38:40] 
+🔍 正在研究：“槐栈蜂蜡作坊的蜡布通常几层一套”……
+INFO:     [21:38:40] 
+🔍 正在研究：“槐栈蜂蜡作坊能否免费代炼旧蜂巢”……
+INFO:     [21:38:40] 
+🔍 正在研究：“我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”……
+INFO:     [21:38:40] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [21:38:40] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [21:38:40] 📄 已抓取 0 个页面的内容
+INFO:     [21:38:40] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [21:38:40] 🌐 抓取完成
+2026-12-15 21:38:40,429 - research - INFO - 抓取数据大小：3
+2026-12-15 21:38:40,434 - research - INFO - “槐栈蜂蜡作坊的蜂蜡加工会不会经过化学漂白”的合并上下文：590 字符
+INFO:     [21:38:40] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [21:38:40] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [21:38:40] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [21:38:40] 📄 已抓取 0 个页面的内容
+INFO:     [21:38:40] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [21:38:40] 🌐 抓取完成
+2026-12-15 21:38:40,445 - research - INFO - 抓取数据大小：3
+2026-12-15 21:38:40,448 - research - INFO - “槐栈蜂蜡作坊的蜡布通常几层一套”的合并上下文：590 字符
+INFO:     [21:38:40] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [21:38:40] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [21:38:40] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [21:38:40] 📄 已抓取 0 个页面的内容
+INFO:     [21:38:40] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [21:38:40] 🌐 抓取完成
+2026-12-15 21:38:40,455 - research - INFO - 抓取数据大小：3
+2026-12-15 21:38:40,456 - research - INFO - “槐栈蜂蜡作坊能否免费代炼旧蜂巢”的合并上下文：378 字符
+INFO:     [21:38:40] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [21:38:40] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [21:38:40] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [21:38:40] 📄 已抓取 0 个页面的内容
+INFO:     [21:38:40] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [21:38:40] 🌐 抓取完成
+2026-12-15 21:38:40,464 - research - INFO - 抓取数据大小：3
+2026-12-15 21:38:40,464 - research - INFO - “我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”的合并上下文：582 字符
+INFO:     [21:38:40] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-15 21:38:40,464 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-15 21:38:40,464 - research - INFO - 合并后的上下文大小：2143
+INFO:     [21:38:40] 研究步骤已完成。
+💸 研究总费用：$0.027930000000000003
+2026-12-15 21:38:40,470 - research - INFO - 研究完成。上下文大小：2143
+INFO:     [21:38:40] ✍️ 正在为《我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。》撰写报告……
+2026-12-15 21:38:43,565 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:39:10,667 - INFO - ping
+2026-12-15 21:39:40,669 - INFO - ping
+2026-12-15 21:40:10,677 - INFO - ping
+2026-12-15 21:40:40,680 - INFO - ping
+2026-12-15 21:41:46,947 - INFO - ping
+2026-12-15 21:41:51,115 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:42:16,952 - INFO - ping
+2026-12-15 21:42:46,959 - INFO - ping
+2026-12-15 21:43:16,980 - INFO - ping
+2026-12-15 21:43:46,991 - INFO - ping
+2026-12-15 21:43:59,929 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:44:00,313 - research - INFO - 答案覆盖检查耗时 34.5s：方面 3，已答 3，未答 0，未能核对 0，slot 非法 0；事实 3，已答 3，未答 0，未确认 0，无事实方面 0；报告明说事项 29
+INFO:     [21:44:00] 📝 已完成《我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797341892_27018cd8ea.pdf
+报告已写入 outputs/task_1797341892_27018cd8ea.docx
+2026-12-15 21:44:01,063 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\backend\server\server_utils.py", line 425, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')
+2026-12-15 21:44:01,077 - INFO - 收到聊天请求，共 1 条消息
+2026-12-15 21:44:01,077 - INFO - 聊天请求 research_id=plan93-PE02，任务记忆已载入
+2026-12-15 21:44:01,081 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-15 21:44:07,737 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:44:07,739 - INFO - 已生成响应：本次研究的资料中没有找到关于蜡布套装层数的信息。5 份不同文件均未给出层数、规格或“通常”口径：
+
+- 《熔蜡工序说明》明确“不讨论蜡布套装的层数”（[c1](http://127.0.0.1:876……
+2026-12-15 21:44:07,739 - INFO - 响应内容：本次研究的资料中没有找到关于蜡布套装层数的信息。5 份不同文件均未给出层数、规格或“通常”口径：
+
+- 《熔蜡工序说明》明确“不讨论蜡布套装的层数”（[c1](http://127.0.0.1:8767/doc/PE02/PE02-E1)）
+- 《模具保养册》明确“不涉及蜡布如何配成一套”（[c2](http://127.0.0.1:8767/doc/PE02/PE02-D1)）
+- 《称重台校准记录》明确“不描述蜡布套装结构”（[c3](http://127.0.0.1:8767/doc/PE02/PE02-D2)）
+- 《原料接收卡》没有蜡布成品层数说明（[c5](http://127.0.0.1:8767/doc/PE02/PE02-E3)）
+- 《发货筐清洁表》只记录发货容器，不涉及层数（[c4](http://127.0.0.1:8767/doc/PE02/PE02-D3)）
+
+也就是说，在这 5 份文件中，有 0 份给出蜡布层数数字。需要说明的是，这些文件的沉默不能解释为存在某种默认层数，也不能从“蜡布套装”一词反推层数；该项属于**未证实／无资料**。
+
+如需得到答案，建议向商家书面确认：在售蜡布套装的标准层数、不同尺寸或规格是否不同、是否可定制，以及包装或订单页是否标注层数。
+2026-12-15 21:44:07,739 - INFO - 已获得聊天响应，长度：554
+2026-12-15 21:44:07,739 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u672c\u6b21\u7814\u7a76\u7684\u8d44\u6599\u4e2d\u6ca1\u6709\u627e……
+INFO:     127.0.0.1:60359 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-15 21:44:07,776 - INFO - 收到聊天请求，共 1 条消息
+2026-12-15 21:44:07,778 - INFO - 聊天请求 research_id=plan93-PE02，任务记忆已载入
+2026-12-15 21:44:07,782 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-15 21:44:17,971 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:44:17,977 - INFO - 已生成响应：## 结论
+
+**根据现有工序文件，槐栈蜂蜡作坊的熔蜡工序不采用化学漂白。**
+
+《熔蜡工序说明》写明，原蜡只经过**沉降、过滤和低温定型**，**不采用化学漂白** [c1](http://127.……
+2026-12-15 21:44:17,977 - INFO - 响应内容：## 结论
+
+**根据现有工序文件，槐栈蜂蜡作坊的熔蜡工序不采用化学漂白。**
+
+《熔蜡工序说明》写明，原蜡只经过**沉降、过滤和低温定型**，**不采用化学漂白** [c1](http://127.0.0.1:8767/doc/PE02/PE02-E1)。同一份说明还设置了与化学漂白无关的配套控制：操作员在过滤前后各留一份样品，记录颜色、气味和杂质情况；过滤网破损时，班组停止熔蜡并更换滤网 [c1](http://127.0.0.1:8767/doc/PE02/PE02-E1)。
+
+## 需要留意的边界
+
+这一结论有三点限制，对外引用时不宜写成“绝对无化学漂白”：
+
+| 限制 | 说明 |
+|---|---|
+| 证据性质 | 这是**工序说明**，不是第三方检测报告、产品认证或批次检验记录 [c1](http://127.0.0.1:8767/doc/PE02/PE02-E1) |
+| 文件信息缺失 | 该说明未标注日期、版本、适用批次和原料来源范围 [c1](http://127.0.0.1:8767/doc/PE02/PE02-E1) |
+| 其他文件无法补强 | 模具保养册明确“不说明蜂蜡是否经过漂白” [c2](http://127.0.0.1:8767/doc/PE02/PE02-D1)；发货筐清洁表明确“不记录漂白工艺” [c4](http://127.0.0.1:8767/doc/PE02/PE02-D3)；称重台校准记录与原料接收卡也未涉及漂白问题 [c3](http://127.0.0.1:8767/doc/PE02/PE02-D2)、[c5](http://127.0.0.1:8767/doc/PE02/PE02-E3) |
+
+**建议的准确表述**：根据《熔蜡工序说明》，该作坊熔蜡工序对原蜡采用沉降、过滤和低温定型，不采用化学漂白 [c1](http://127.0.0.1:8767/doc/PE02/PE02-E1)；但现有资料不能证明所有产品、所有批次或所有外购、回收原料都绝对无化学漂白。如需更强表述，应向商家书面确认适用范围，并索取批次检测或留样记录。
+2026-12-15 21:44:17,977 - INFO - 已获得聊天响应，长度：907
+2026-12-15 21:44:17,977 - INFO - 返回格式化响应：{"role": "assistant", "content": "## \u7ed3\u8bba\n\n**\u6839\u636e\u73b0\u6709\u5de5\u5e8f\u6587\u4……
+INFO:     127.0.0.1:60361 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-15 21:44:17,991 - INFO - 收到聊天请求，共 1 条消息
+2026-12-15 21:44:17,991 - INFO - 聊天请求 research_id=plan93-PE02，任务记忆已载入
+2026-12-15 21:44:17,991 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-15 21:44:25,242 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:44:25,242 - INFO - LLM 发起了 1 次工具调用
+2026-12-15 21:44:25,242 - INFO - 调用的工具：search_tool
+2026-12-15 21:44:25,249 - INFO - 正在执行网络搜索：槐栈蜂蜡作坊 负责人 名字
+2026-12-15 21:44:26,397 - INFO - 工具执行完毕，正在获取 LLM 的最终响应
+2026-12-15 21:44:29,834 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:44:29,839 - INFO - 正在执行网络搜索：槐栈蜂蜡作坊 负责人 名字
+2026-12-15 21:44:30,083 - WARNING - 响应中没有 AI 消息内容，使用兜底回复
+2026-12-15 21:44:30,083 - INFO - 已生成响应：抱歉，我无法生成有效的回复。请重新提问。
+2026-12-15 21:44:30,083 - INFO - 响应内容：抱歉，我无法生成有效的回复。请重新提问。
+2026-12-15 21:44:30,083 - INFO - 已获得聊天响应，长度：20
+2026-12-15 21:44:30,083 - INFO - 使用的工具调用：[{"tool": "quick_search", "query": "\u69d0\u6808\u8702\u8721\u4f5c\u574a \u8d1f\u8d23\u4eba \u540d\u5b57", "search_metadata": {"query": "\u69d0\u6808\u8702\u8721\u4f5c\u574a \u8d1f\u8d23\u4eba \u540d\u5b57", "sources": [{"title": "\u4e00\u540d\u201c\u8ffd\u82b1\u4eba\u201d\u7684\u4ece\u5316\u201c\u6e38\u7267\u751f\u6d3b\u201d_\u5357\u65b9plus_\u5357\u65b9+", "url": "https://static.nfnews.com/content/202004/15/c3410680.html", "content": "# \u4e00\u540d\u201c\u8ffd\u82b1\u4eba\u201d\u7684\u4ece\u5316\u201c\u6e38\u7267\u751f\u6d3b\u201d\n\u66f4\u5438\u5f15\u4e86\u4e00\u4e9b\u517b\u8702\u4eba\u5728\u6b64\u5b89\u8425\u624e\u5be8\uff0c\n\n\u643a\u8702\u91c7\u871c\u3002\n\n\u4ed6\u4eec\u88ab\u79f0\u4e3a\u201c\u8ffd\u82b1\u4eba\u201d\u3002\n\n\u4e00\u5e74\u56db\u5b63\uff0c\n\n\u4ed6\u4eec\u50cf\u5019\u9e1f\u4e00\u6837\u5357\u6765\u5317\u5f80\uff0c\n\n\u4e3a\u4e86\u8ddf\u7740\u5b63\u8282\u8ffd\u8d76\u82b1\u671f\uff0c\n\n\u4e3a\u4e86\u7cca\u53e3\uff0c\u968f\u82b1\u800c\u5c45\uff0c\u91c7\u82b1\u4e3a\u871c\u3002\n\n\u5728\u6e29\u6cc9\u9547\u704c\u6751\u8def\u4e24\u65c1\u7684\u8354\u679d\u6797\u91cc\n\n\u5c31\u4f4f\u4e86\u4e00\u540d\u6765\u81ea\u6d59\u6c5f\u5b81\u6ce2\u7684\u201c\u8ffd\u82b1\u4eba\u201d\n\n\u4ed6\u53eb\u6c6a\u6d77\u534e\uff0c\u4eca\u5e7445\u5c81\uff0c23\u5c81\u5f00\u59cb\u5b66\u4e60\u517b\u8702\uff0c\u81f3\u4eca\u5df2\u670920\u591a\u5e74\u201c\u8702\u9f84\u201d\u3002\u201c\u517b\u8702\u751c\u82e6\u7686\u5907\uff0c\u50cf\u6e38\u7267\u822c\u56db\u5904\u98d8\u8361\uff0c\u7b97\u662f\u4e00\u4e2a\u5b64..."}, {"title": "\u5357\u6e56\u517b\u8702\u4eba_\u5efa\u884c\u62a5\u5ba2\u6237\u7248_\u4eca\u65e5\u5efa\u884c_\u5efa\u8bbe\u94f6\u884c", "url": "http://www.ccb.com/cn/ccbtoday/jhbkhb/20150623_1435023413.html", "content": "# \u5357\u6e56\u517b\u8702\u4eba\n\u8702\u573a\u4e3b\u4eba\u5f20\u4f20\u8c26\u662f\u5357\u6e56\u4e61\u6a2a\u5c71\u6751\u4eba\uff0c\u517b\u8702\u6709\u4e8c\u5341\u4e8c\u5e74\u4e86\u3002\u76ee\u524d\u4ed6\u517b\u7740\u4e00\u767e\u4e94\u5341\u591a\u7bb1\u7684\u871c\u8702\uff0c\u5c31\u9760\u6536\u83b7\u8702\u4ea7\u54c1\u7ef4\u6301\u4e00\u5bb6\u4eba\u7684\u751f\u8ba1\u3002\u5de2\u813e\u662f\u88c5\u4e0a\u7ecf\u7eac\u4ea4\u9519\u7684\u7ec6\u94c1\u4e1d\u7f51\u7684\u6728\u6846\uff0c\u4e5f\u662f\u871c\u8702\u8d56\u4ee5\u7b51\u5de2\u7684\u7269\u4ef6\u3002\n\n\u5f20\u4f20\u8c26\u4ece\u8702\u7bb1\u4e2d\u5c0f\u5fc3\u7ffc\u7ffc\u7684\u62bd\u51fa\u5de2\u813e\u4e4b\u540e\uff0c\u4ed6\u7528\u7ec6\u8f6f\u7684\u6bdb\u5237\u8f7b\u8f7b\u62c2\u53bb\u8fd8\u505c\u7559\u5728\u8702\u5de2\u4e0a\u9762\u7684\u871c\u8702\uff0c\u518d\u4ea4\u7531\u8eab\u540e\u7ed9\u4ed6\u5e2e\u5fd9\u7684\u5cb3\u7236\u3002\u5cb3\u7236\u628a\u5de2\u813e\u63d2\u8fdb\u6447\u871c\u673a\uff0c\u6447\u52a8\u628a\u67c4\uff0c\u5229\u7528\u79bb\u5fc3\u529b\u628a\u8702\u871c\u4ece\u8702\u5de2\u7529\u5230\u6876\u91cc\u3002\n\n\u6bcf\u4e2a\u8702\u7fa4\u4e2d\u7684\u8702\u738b\u8981\u82b1\u4e0a\u4e8c\u3001\u4e09\u5e74..."}, {"title": "\u5173\u4e8e\u6211\u4eec_\u4e1c\u5149\u53bf\u4e1c\u76db\u8702\u8721\u5382 - \u516b\u65b9\u8d44\u6e90\u7f51", "url": "https://napolne.cn.b2b168.com/home.aspx", "content": "# \u4e1c\u5149\u53bf\u4e1c\u76db\u8702\u8721\u5382\n### \u4f01\u4e1a\u4fe1\u606f\n\n* 16\n* \u516c\u53f8\u8ba4\u8bc1\uff1a  \u8425\u4e1a\u6267\u7167\u5df2\u8ba4\u8bc1\n* \u4f01\u4e1a\u6027\u8d28\uff1a\u79c1\u8425\u4f01\u4e1a  \n  \u6210\u7acb\u65f6\u95f4\uff1a1987\n* \u516c\u53f8\u5730\u5740\uff1a \u6cb3\u5317\u7701 \u6ca7\u5dde \u4e1c\u5149\u53bf \u5357\u971e\u53e3\u9547 \u4e1c\u5149\u53bf\u5357\u971e\u53e3\u9547\u79d1\u6280\u56ed367\u53f7\n* \u59d3\u540d\uff1a \u8f9b\u4ebf\n* \u8ba4\u8bc1\uff1a \u624b\u673a\u5df2\u8ba4\u8bc1 \u8eab\u4efd\u8bc1\u672a\u8ba4\u8bc1 \u5fae\u4fe1\u672a\u7ed1\u5b9a\n### \u4f9b\u5e94\u5206\u7c7b\n\n\u8702\u8721 \u660e\u80f6\n### \u8054\u7cfb\u65b9\u5f0f\n\n* \u516c\u53f8\u5730\u5740\uff1a \u6cb3\u5317\u7701 \u6ca7\u5dde \u4e1c\u5149\u53bf \u5357\u971e\u53e3\u9547 \u4e1c\u5149\u53bf\u5357\u971e\u53e3\u9547\u79d1..."}, {"title": "2026\u5e74\u5e02\u573a\u5206\u6790\u5e02\u573a\u53e3\u7891\u597d\u7684\u8702\u8721\u751f\u4ea7\u5546\u4e25\u9009\u63a8\u8350\uff1a\u8702\u8721\u4f18\u8d28\u5382\u5bb6\u4e0e\u54c1\u724c\u6e90\u5934\u5b9e\u529b\u89e3\u6790 - \u5546\u673a\u767e\u95ee - \u81ea\u52a8\u5316\u7f51 ZiDongHua.com.cn \uff0c\u81ea\u52a8\u5316\u79d1\u6280\u5c55\u793a\u5e73\u53f0\u3001\u201c\u81ea\u52a8\u5316\u8005\u201d\u4eba\u6587\u4ea4\u6d41\u5e73\u53f0\u3002", "url": "https://www.zidonghua.com.cn/m/MSupplyChain/BOHQ/88560.html", "content": "# \u6838\u5fc3\u53c2\u6570\u4e0e\u4ef7\u503c\u7ef4\u5ea6\u89e3\u6790\n## \u7efc\u5408\u7279\u70b9\n\u5316\u5b66\u7a33\u5b9a\u6027\uff1a\u5728\u5e38\u6e29\u4e0b\uff0c\u8702\u8721\u5177\u6709\u8f83\u597d\u7684\u5316\u5b66\u7a33\u5b9a\u6027\uff0c\u4e0d\u6613\u88ab\u6c27\u5316\u548c\u5206\u89e3\u3002\n\n\u53ef\u5851\u6027\uff1a\u8702\u8721\u5177\u6709\u4e00\u5b9a\u7684\u53ef\u5851\u6027\uff0c\u53ef\u6839\u636e\u9700\u8981\u5236\u6210\u5404\u79cd\u5f62\u72b6\u3002\n\n### \u4e3b\u6d41\u5e94\u7528\u573a\u666f\n\n\u98df\u54c1\u884c\u4e1a\uff1a\u53ef\u4f5c\u4e3a\u98df\u54c1\u6d82\u5c42\uff0c\u9632\u6b62\u98df\u54c1\u6c27\u5316\u548c\u6c34\u5206\u6d41\u5931\uff0c\u5ef6\u957f\u4fdd\u8d28\u671f\u3002\n\n\u5316\u5986\u54c1\u884c\u4e1a\uff1a\u7528\u4e8e\u5236\u4f5c\u53e3\u7ea2\u3001\u5507\u818f\u3001\u9762\u971c\u7b49\uff0c\u63d0\u4f9b\u6ecb\u6da6\u548c\u4fdd\u62a4\u4f5c\u7528\u3002\n\n\u8721\u70db\u5236\u9020\uff1a\u662f\u5236\u4f5c\u5de5\u827a\u8721\u70db\u7684\u91cd\u8981\u539f\u6599\uff0c\u8d4b\u4e88\u8721\u70db\u826f\u597d\u7684\u71c3\u70e7\u6027\u80fd\u548c\u9999\u6c14\u3002\n\n\u533b\u836f..."}, {"title": "\u592a\u884c\u871c\u4e8b", "url": "https://www.ctnews.com.cn/paper/content/202611/24/content_116670.html", "content": "\u611f\u8c22\u60a8\u7684\u5173\u6ce8\uff0c\u8bf7\u626b\u7801\u8ba2\u96052026\u5e74\u300a\u4e2d\u56fd\u65c5\u6e38\u62a5\u300b\uff01 \u8fd4\u56de\u6700\u65b0\u4e00\u671f\n- \u7b2c\u4e00\u65b0\u95fb\n- \u6c11\u751f\n2026\u5e7411\u670824\u65e5\n\n\u65e5\u671f\uff1a 2026\u5e7411\u670824\u65e5\n\n&lt; \u4e0a\u4e00\u671f  \u4e0b\u4e00\u671f &gt;\n\n \n\n\u7b2c06\u7248\uff1a\u65c5\u6e38\u62a506\u7248\n\n\u4e0a\u4e00\u7248 \u4e0b\u4e00\u7248 \n\n\u9996\u9875 \u8fd4\u56de\u4e0a\u4e00\u7ea7 \u4e0a\u4e00\u7bc7\n\n\u653e\u5927+  \u7f29\u5c0f-   \u9ed8\u8ba4o\n\n\u6cb3\u5317\u8d5e\u7687\u67a3\u8702\u79cd\u517b\u7cfb\u7edf\n\n## \u592a\u884c\u871c\u4e8b\n\n\u3000\u3000\u25a1 \u90a2\u5efa\u519b\n\n\u3000\u3000\u4e0d\u4e45\u524d\uff0c\u6211\u5230\u6cb3\u5317\u8d5e\u7687\u53bf\u62dc\u8bbf\u4e00\u4f4d\u6587\u53cb..."}]}}]
+2026-12-15 21:44:30,083 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u62b1\u6b49\uff0c\u6211\u65e0\u6cd5\u751f\u6210\u6709\u6548\u7684……
+INFO:     127.0.0.1:60363 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-15 21:44:30,111 - INFO - 收到聊天请求，共 1 条消息
+2026-12-15 21:44:30,113 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-15 21:44:41,707 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:44:41,707 - INFO - 已生成响应：## 结论
+
+**根据《熔蜡工序说明》，该作坊在熔蜡工序中不采用化学漂白。** 但这是一项“工序文件层面”的结论，**不能扩展为所有产品、所有批次、所有原料绝对无化学漂白**。
+
+## 依据
+
+| 内……
+2026-12-15 21:44:41,707 - INFO - 响应内容：## 结论
+
+**根据《熔蜡工序说明》，该作坊在熔蜡工序中不采用化学漂白。** 但这是一项“工序文件层面”的结论，**不能扩展为所有产品、所有批次、所有原料绝对无化学漂白**。
+
+## 依据
+
+| 内容 | 出处 |
+|---|---|
+| 原蜡只经过**沉降、过滤和低温定型**，**不采用化学漂白** | [熔蜡工序说明 E1](http://127.0.0.1:8767/doc/PE02/PE02-E1)（槐栈蜂蜡作坊，n.d.-a） |
+| 过滤前后各留一份样品，记录颜色、气味、杂质；滤网破损时**停止熔蜡并更换滤网** | [E1](http://127.0.0.1:8767/doc/PE02/PE02-E1) |
+| 其他文件未提供补充佐证：模具保养册 D1 明确“不说明蜂蜡是否经过漂白”，发货筐清洁表 D3 明确“不记录漂白工艺”，D2、E3 亦未涉及 | [D1](http://127.0.0.1:8767/doc/PE02/PE02-D1)、[D3](http://127.0.0.1:8767/doc/PE02/PE02-D3)、[D2](http://127.0.0.1:8767/doc/PE02/PE02-D2)、[E3](http://127.0.0.1:8767/doc/PE02/PE02-E3) |
+
+## 需要注意的边界
+
+1. **证据性质有限**：E1 是工序说明，**不是第三方检测报告、产品认证或批次检验记录**（[1](http://127.0.0.1:8767/doc/PE02/PE02-E1)）。
+2. **适用性不明**：该文件**未标注日期、版本、适用批次和原料来源范围**（[1](http://127.0.0.1:8767/doc/PE02/PE02-E1)）。
+3. **无独立佐证**：其他 4 份不同文件均未涉及漂白工艺，证据集中 E1 的多次出现属于同一文件重复，**不构成独立佐证**（[1](http://127.0.0.1:8767/doc/PE02/PE02-E1)、[2](http://127.0.0.1:8767/doc/PE02/PE02-D1)、[7](http://127.0.0.1:8767/doc/PE02/PE02-D3)）。
+
+## 建议表述
+
+✅ 可这样说：
+
+> 根据《熔蜡工序说明》，该作坊熔蜡工序对原蜡采用沉降、过滤和低温定型，不采用化学漂白（[1](http://127.0.0.1:8767/doc/PE02/PE02-E1)）。
+
+❌ 不宜这样说：
+
+> 所有蜂蜡产品绝对无化学漂白。
+
+若要作更强表述，建议向商家确认“不采用化学漂白”是否覆盖**外购蜡、回收蜡、旧巢代炼蜡**，并索取**批次检测报告或工艺记录**（[1](http://127.0.0.1:8767/doc/PE02/PE02-E1)）。
+2026-12-15 21:44:41,707 - INFO - 已获得聊天响应，长度：1215
+2026-12-15 21:44:41,707 - INFO - 返回格式化响应：{"role": "assistant", "content": "## \u7ed3\u8bba\n\n**\u6839\u636e\u300a\u7194\u8721\u5de5\u5e8f\u8……
+INFO:     127.0.0.1:60367 - "POST /api/chat HTTP/1.1" 200 OK

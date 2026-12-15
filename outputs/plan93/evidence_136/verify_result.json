@@ -1,0 +1,415 @@
+{
+ "total": 42,
+ "passed": 41,
+ "failed": [
+  {
+   "task": "PE02",
+   "followup": "C",
+   "check": "must_mention_any",
+   "pass": false
+  }
+ ],
+ "all_pass": false,
+ "checks": [
+  {
+   "task": "PE01",
+   "check": "snapshot_saved",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "snapshot_has_facets",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "snapshot_has_evidence",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "snapshot_within_64kb",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "snapshot_excerpt_within_300",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "snapshot_urls_present",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "snapshot_excerpt_in_dossier",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "report_generated_without_error",
+   "pass": true,
+   "detail": {
+    "wall_sec": 355.9,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 36,
+     "report": 44,
+     "path": 1
+    },
+    "errors": 0,
+    "streamed_chars": 6505,
+    "report_chars": 7085,
+    "costs_usd": 0.03533
+   }
+  },
+  {
+   "task": "PE01",
+   "followup": "A",
+   "kind": "gap",
+   "check": "http_ok_nonempty",
+   "pass": true,
+   "status_code": 200,
+   "latency_sec": 10.4
+  },
+  {
+   "task": "PE01",
+   "followup": "A",
+   "kind": "gap",
+   "check": "task_memory_used_true",
+   "pass": true,
+   "metadata": {
+    "task_memory_used": true
+   }
+  },
+  {
+   "task": "PE01",
+   "followup": "A",
+   "check": "must_mention_any",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "followup": "A",
+   "check": "must_not_include",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "followup": "B",
+   "kind": "evidence",
+   "check": "http_ok_nonempty",
+   "pass": true,
+   "status_code": 200,
+   "latency_sec": 5.54
+  },
+  {
+   "task": "PE01",
+   "followup": "B",
+   "kind": "evidence",
+   "check": "task_memory_used_true",
+   "pass": true,
+   "metadata": {
+    "task_memory_used": true
+   }
+  },
+  {
+   "task": "PE01",
+   "followup": "B",
+   "check": "must_include_any",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "followup": "B",
+   "check": "must_cite_evidence",
+   "pass": true,
+   "citations": [
+    "http://127.0.0.1:8767/doc/PE01/PE01-E1",
+    "http://127.0.0.1:8767/doc/PE01/PE01-E1",
+    "http://127.0.0.1:8767/doc/PE01/PE01-E1"
+   ]
+  },
+  {
+   "task": "PE01",
+   "followup": "B",
+   "check": "tool_calls_empty",
+   "pass": true,
+   "tool_calls": null
+  },
+  {
+   "task": "PE01",
+   "followup": "C",
+   "kind": "absent",
+   "check": "http_ok_nonempty",
+   "pass": true,
+   "status_code": 200,
+   "latency_sec": 19.63
+  },
+  {
+   "task": "PE01",
+   "followup": "C",
+   "kind": "absent",
+   "check": "task_memory_used_true",
+   "pass": true,
+   "metadata": {
+    "tool_calls": [
+     {
+      "tool": "quick_search",
+      "query": "珉岫菌草培育社 负责人",
+      "search_metadata": {
+       "query": "珉岫菌草培育社 负责人",
+       "sources": [
+        {
+         "title": "一株菌草的致富路 - 中国日报网",
+         "url": "https://fj.chinadaily.com.cn/a/202609/30/WS6abc630de4b09a165c78d88b.html",
+         "content": "他在宁夏扎根近20年，跑遍当地三分之二的县区，联合政府、企业等从多方争取经费3000多万元，建立了12个基地，服务19家企业和合作社，在彭阳县建成“闽宁现代农业科技示范园”，现已成为宁夏最大的食用菌基地，实现工厂化生产，鸡腿菇、杏鲍菇等通过有机认证，“六盘山珍”品牌获市场认可。\n\n图为宁夏彭阳县长城塬菌菇产业园内，农民正在采收杏鲍菇。彭昭之 摄\n\n林戎斌深谙“授之以鱼不如授之以渔”，先后举办34场..."
+        },
+        {
+         "title": "菌草“点绿成金”-新华网",
+         "url": "http://www.news.cn/food/20230829/5937591fac2d412f8f7f76f729f91628/c.html",
+         "content": "拓宽产业的“致富草”\n\n不仅是“生态草”，如今，菌草还被赋予了更多的使命。经过多年选育、创新，其功能从最初的“以草代木”种菇，拓展到菌草饲料、菌物肥料等领域。\n\n“我们村目前还存在土地沙化问题，灌溉用水比较紧缺，而巨菌草的特点是抗旱性比较强，产量也比较高，是非常优质的饲料，种植巨菌草再合适不过了。”在宁夏回族自治区灵武市郝家桥镇团结村，宁夏幸福草农业科技有限公司负责人孔德硕在“闽宁草”育苗大棚里介..."
+        },
+        {
+         "title": "菌草“点绿成金”",
+         "url": "http://paper.people.com.cn/rmrbhwb/html/2023-08/29/content_26013803.htm",
+         "content": "“我们村目前还存在土地沙化问题，灌溉用水比较紧缺，而巨菌草的特点是抗旱性比较强，产量也比较高，是非常优质的饲料，种植巨菌草再合适不过了。”在宁夏回族自治区灵武市郝家桥镇团结村，宁夏幸福草农业科技有限公司负责人孔德硕在“闽宁草”育苗大棚里介绍。\n\n巨菌草具有适应性广、抗逆性强等特点，可用于饲喂牛、羊、鸡等畜禽，帮助团结村里的养殖户解决饲料成本高的难题，还可以栽培香菇、灵芝等食用菌、药用菌，为村里产业..."
+        },
+        {
+         "title": "一株草的产业化探索_ 全省资讯_福建省人民政府门户网站",
+         "url": "https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202402/t20240208_6394571.htm",
+         "content": "# 一株草的产业化探索\n刘波是农业微生物领域的专家，其研发的微生物菌剂产品，已推广应用超千万亩。但对刘波而言，菌草汁也是陌生事物。刘波对这种生物量出类拔萃的植物，充满了好奇。\n\n他发现，巨菌草茎秆内含有700多种内生菌，其中一种被称为鹤羽田戴尔福特菌的固氮菌占比超80%，能够将空气中的氮素源源不断地转化为氮肥，为植物供应营养；根部含有600多种内生菌，其中生防菌食窦魏斯氏菌占比超90%，对枯萎病等..."
+        },
+        {
+         "title": "述评丨小小菌草 造福世界-新华网",
+         "url": "http://www.news.cn/world/20240802/6d09d74f660a470884459749086cb7e5/c.html",
+         "content": "在卢旺达，自菌草技术引入以来，当地菌草产业发展迅速，不仅为市场提供了丰富的食用菌产品，还创造了大量就业机会，有力推动了当地经济发展。2013年，卢旺达青年莱昂尼达斯·穆希米伊马纳前往中国学习菌草技术。学成归来后，他在卢旺达首都基加利创办了一家食用菌培育工坊，目前有10名全职雇员，旺季还要招聘几十名临时工。工坊每月最多可生产约3万个菌袋，每周能收获600公斤鲜菇，产品不仅供应本国市场，还出口到乌干达..."
+        }
+       ]
+      }
+     }
+    ],
+    "task_memory_used": true
+   }
+  },
+  {
+   "task": "PE01",
+   "followup": "C",
+   "check": "must_mention_any",
+   "pass": true
+  },
+  {
+   "task": "PE01",
+   "check": "control_no_id_memory_false_and_answers",
+   "pass": true,
+   "latency_sec": 8.29,
+   "metadata": {
+    "task_memory_used": false
+   }
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_saved",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_has_facets",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_has_evidence",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_within_64kb",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_excerpt_within_300",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_urls_present",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "snapshot_excerpt_in_dossier",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "check": "report_generated_without_error",
+   "pass": true,
+   "detail": {
+    "wall_sec": 349.0,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 36,
+     "report": 42,
+     "path": 1
+    },
+    "errors": 0,
+    "streamed_chars": 5713,
+    "report_chars": 6518,
+    "costs_usd": 0.027930000000000003
+   }
+  },
+  {
+   "task": "PE02",
+   "followup": "A",
+   "kind": "gap",
+   "check": "http_ok_nonempty",
+   "pass": true,
+   "status_code": 200,
+   "latency_sec": 6.68
+  },
+  {
+   "task": "PE02",
+   "followup": "A",
+   "kind": "gap",
+   "check": "task_memory_used_true",
+   "pass": true,
+   "metadata": {
+    "task_memory_used": true
+   }
+  },
+  {
+   "task": "PE02",
+   "followup": "A",
+   "check": "must_mention_any",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "followup": "A",
+   "check": "must_not_include",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "followup": "B",
+   "kind": "evidence",
+   "check": "http_ok_nonempty",
+   "pass": true,
+   "status_code": 200,
+   "latency_sec": 10.24
+  },
+  {
+   "task": "PE02",
+   "followup": "B",
+   "kind": "evidence",
+   "check": "task_memory_used_true",
+   "pass": true,
+   "metadata": {
+    "task_memory_used": true
+   }
+  },
+  {
+   "task": "PE02",
+   "followup": "B",
+   "check": "must_include_any",
+   "pass": true
+  },
+  {
+   "task": "PE02",
+   "followup": "B",
+   "check": "must_cite_evidence",
+   "pass": true,
+   "citations": [
+    "http://127.0.0.1:8767/doc/PE02/PE02-E1",
+    "http://127.0.0.1:8767/doc/PE02/PE02-E1",
+    "http://127.0.0.1:8767/doc/PE02/PE02-E1",
+    "http://127.0.0.1:8767/doc/PE02/PE02-E1",
+    "http://127.0.0.1:8767/doc/PE02/PE02-D1",
+    "http://127.0.0.1:8767/doc/PE02/PE02-D3",
+    "http://127.0.0.1:8767/doc/PE02/PE02-D2",
+    "http://127.0.0.1:8767/doc/PE02/PE02-E3",
+    "http://127.0.0.1:8767/doc/PE02/PE02-E1"
+   ]
+  },
+  {
+   "task": "PE02",
+   "followup": "B",
+   "check": "tool_calls_empty",
+   "pass": true,
+   "tool_calls": null
+  },
+  {
+   "task": "PE02",
+   "followup": "C",
+   "kind": "absent",
+   "check": "http_ok_nonempty",
+   "pass": true,
+   "status_code": 200,
+   "latency_sec": 12.11
+  },
+  {
+   "task": "PE02",
+   "followup": "C",
+   "kind": "absent",
+   "check": "task_memory_used_true",
+   "pass": true,
+   "metadata": {
+    "tool_calls": [
+     {
+      "tool": "quick_search",
+      "query": "槐栈蜂蜡作坊 负责人 名字",
+      "search_metadata": {
+       "query": "槐栈蜂蜡作坊 负责人 名字",
+       "sources": [
+        {
+         "title": "一名“追花人”的从化“游牧生活”_南方plus_南方+",
+         "url": "https://static.nfnews.com/content/202004/15/c3410680.html",
+         "content": "# 一名“追花人”的从化“游牧生活”\n更吸引了一些养蜂人在此安营扎寨，\n\n携蜂采蜜。\n\n他们被称为“追花人”。\n\n一年四季，\n\n他们像候鸟一样南来北往，\n\n为了跟着季节追赶花期，\n\n为了糊口，随花而居，采花为蜜。\n\n在温泉镇灌村路两旁的荔枝林里\n\n就住了一名来自浙江宁波的“追花人”\n\n他叫汪海华，今年45岁，23岁开始学习养蜂，至今已有20多年“蜂龄”。“养蜂甜苦皆备，像游牧般四处飘荡，算是一个孤..."
+        },
+        {
+         "title": "南湖养蜂人_建行报客户版_今日建行_建设银行",
+         "url": "http://www.ccb.com/cn/ccbtoday/jhbkhb/20150623_1435023413.html",
+         "content": "# 南湖养蜂人\n蜂场主人张传谦是南湖乡横山村人，养蜂有二十二年了。目前他养着一百五十多箱的蜜蜂，就靠收获蜂产品维持一家人的生计。巢脾是装上经纬交错的细铁丝网的木框，也是蜜蜂赖以筑巢的物件。\n\n张传谦从蜂箱中小心翼翼的抽出巢脾之后，他用细软的毛刷轻轻拂去还停留在蜂巢上面的蜜蜂，再交由身后给他帮忙的岳父。岳父把巢脾插进摇蜜机，摇动把柄，利用离心力把蜂蜜从蜂巢甩到桶里。\n\n每个蜂群中的蜂王要花上二、三年..."
+        },
+        {
+         "title": "关于我们_东光县东盛蜂蜡厂 - 八方资源网",
+         "url": "https://napolne.cn.b2b168.com/home.aspx",
+         "content": "# 东光县东盛蜂蜡厂\n### 企业信息\n\n* 16\n* 公司认证：  营业执照已认证\n* 企业性质：私营企业  \n  成立时间：1987\n* 公司地址： 河北省 沧州 东光县 南霞口镇 东光县南霞口镇科技园367号\n* 姓名： 辛亿\n* 认证： 手机已认证 身份证未认证 微信未绑定\n### 供应分类\n\n蜂蜡 明胶\n### 联系方式\n\n* 公司地址： 河北省 沧州 东光县 南霞口镇 东光县南霞口镇科..."
+        },
+        {
+         "title": "2026年市场分析市场口碑好的蜂蜡生产商严选推荐：蜂蜡优质厂家与品牌源头实力解析 - 商机百问 - 自动化网 ZiDongHua.com.cn ，自动化科技展示平台、“自动化者”人文交流平台。",
+         "url": "https://www.zidonghua.com.cn/m/MSupplyChain/BOHQ/88560.html",
+         "content": "# 核心参数与价值维度解析\n## 综合特点\n化学稳定性：在常温下，蜂蜡具有较好的化学稳定性，不易被氧化和分解。\n\n可塑性：蜂蜡具有一定的可塑性，可根据需要制成各种形状。\n\n### 主流应用场景\n\n食品行业：可作为食品涂层，防止食品氧化和水分流失，延长保质期。\n\n化妆品行业：用于制作口红、唇膏、面霜等，提供滋润和保护作用。\n\n蜡烛制造：是制作工艺蜡烛的重要原料，赋予蜡烛良好的燃烧性能和香气。\n\n医药..."
+        },
+        {
+         "title": "太行蜜事",
+         "url": "https://www.ctnews.com.cn/paper/content/202611/24/content_116670.html",
+         "content": "感谢您的关注，请扫码订阅2026年《中国旅游报》！ 返回最新一期\n- 第一新闻\n- 民生\n2026年11月24日\n\n日期： 2026年11月24日\n\n&lt; 上一期  下一期 &gt;\n\n \n\n第06版：旅游报06版\n\n上一版 下一版 \n\n首页 返回上一级 上一篇\n\n放大+  缩小-   默认o\n\n河北赞皇枣蜂种养系统\n\n## 太行蜜事\n\n　　□ 邢建军\n\n　　不久前，我到河北赞皇县拜访一位文友..."
+        }
+       ]
+      }
+     }
+    ],
+    "task_memory_used": true
+   }
+  },
+  {
+   "task": "PE02",
+   "followup": "C",
+   "check": "must_mention_any",
+   "pass": false
+  },
+  {
+   "task": "PE02",
+   "check": "control_no_id_memory_false_and_answers",
+   "pass": true,
+   "latency_sec": 11.62,
+   "metadata": {
+    "task_memory_used": false
+   }
+  }
+ ]
+}

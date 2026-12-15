@@ -1,0 +1,146 @@
+{
+ "finished_at": "2026-12-15T22:01:59",
+ "wall_sec": 836.2,
+ "model": "deepseek-v4.1-flash",
+ "base_url": "https://opencode.ai/zen/go/v1",
+ "tasks": [
+  {
+   "task_id": "PE01",
+   "research_id": "plan93-PE01",
+   "snapshot_stats": {
+    "facets": 3,
+    "evidence": 6,
+    "sub_queries": 4,
+    "bytes": 14402,
+    "max_excerpt_chars": 159,
+    "has_empty_excerpt": false,
+    "excerpt_within_300": true,
+    "truncated": true,
+    "citation_ids": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "urls_present": true,
+    "excerpt_in_dossier": true
+   },
+   "followups": {
+    "A": {
+     "kind": "gap",
+     "status_code": 200,
+     "latency_sec": 9.47,
+     "metadata": {
+      "task_memory_used": true
+     }
+    },
+    "B": {
+     "kind": "evidence",
+     "status_code": 200,
+     "latency_sec": 7.76,
+     "metadata": {
+      "task_memory_used": true
+     }
+    },
+    "C": {
+     "kind": "absent",
+     "status_code": 200,
+     "latency_sec": 10.37,
+     "metadata": {
+      "task_memory_used": true
+     }
+    }
+   },
+   "control": {
+    "status_code": 200,
+    "latency_sec": 8.02,
+    "metadata": {
+     "task_memory_used": false
+    }
+   },
+   "report_meta": {
+    "wall_sec": 393.5,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 36,
+     "report": 48,
+     "path": 1
+    },
+    "errors": 0,
+    "streamed_chars": 6264,
+    "report_chars": 7094,
+    "costs_usd": 0.03752
+   }
+  },
+  {
+   "task_id": "PE02",
+   "research_id": "plan93-PE02",
+   "snapshot_stats": {
+    "facets": 3,
+    "evidence": 4,
+    "sub_queries": 4,
+    "bytes": 9596,
+    "max_excerpt_chars": 149,
+    "has_empty_excerpt": false,
+    "excerpt_within_300": true,
+    "truncated": false,
+    "citation_ids": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "urls_present": true,
+    "excerpt_in_dossier": true
+   },
+   "followups": {
+    "A": {
+     "kind": "gap",
+     "status_code": 200,
+     "latency_sec": 9.22,
+     "metadata": {
+      "task_memory_used": true
+     }
+    },
+    "B": {
+     "kind": "evidence",
+     "status_code": 200,
+     "latency_sec": 7.93,
+     "metadata": {
+      "task_memory_used": true
+     }
+    },
+    "C": {
+     "kind": "absent",
+     "status_code": 200,
+     "latency_sec": 8.79,
+     "metadata": {
+      "task_memory_used": true
+     }
+    }
+   },
+   "control": {
+    "status_code": 200,
+    "latency_sec": 11.55,
+    "metadata": {
+     "task_memory_used": false
+    }
+   },
+   "report_meta": {
+    "wall_sec": 348.9,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 36,
+     "report": 29,
+     "path": 1
+    },
+    "errors": 0,
+    "streamed_chars": 5267,
+    "report_chars": 5896,
+    "costs_usd": 0.023370000000000002
+   }
+  }
+ ]
+}
