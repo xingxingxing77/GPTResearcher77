@@ -62,11 +62,61 @@ _ANSWER_COVERAGE_PROMPT = """你是研究报告的答案覆盖检查器。给定
 10. 上面 basis 的四种依据类型由每条 slot 的 kind 字段承载，kind 只能是 direct、absence、hedge、existence；旧依据名 "basis": "direct" 与 kind=direct 同义，但输出只写 kind。kind 只记录依据类型，不得用来改变 met、unmet、unknown 的聚合结果。
 11. confirmation_required 缺省为 false，confirmation_quote 缺省为空字符串。只有 state=met 且 kind=existence 时才能设为 true；此时报告原句只表示公开资料尚未确认、需要进一步核实，confirmation_quote 必须与 quote 是同一逐字原句。confirmation_required=false 时 confirmation_quote 必须为空。
 12. 先按方面原文拆出所有需要回答的信息位，再逐项核对。只回答了一部分时，其余 slot 必须是 unmet 或 unknown；不要因为方面里出现一个相关陈述就把整条方面标成 met。明确说没有资料的 slot 按第 5 条记 met，不算其余里的 unmet 或 unknown。
-13. 如果报告明确说某个具体事项没有资料（例如“不涉及 X”“不说明 X”“未提供 X”），而这个事项不是方面原文里的连续片段、无法写成 slot 时，把它列进该方面的 report_absences：item 必须是报告原句里的连续片段（至少 2 个字），quote 必须是那句原句、逐字一致；只列具体的名词性事项，不要把“资料不足/无法确认”这类泛泛说法列进来；没有就输出空列表。
 
 只输出 JSON，不要解释：
-{"answers": [{"facet_index": 0, "slots": [{"slot": "方面原文连续片段", "state": "met", "quote": "报告原句", "kind": "direct", "confirmation_required": false, "confirmation_quote": ""}], "report_absences": [{"item": "报告原句里的具体事项", "quote": "报告原句"}]}]}
+{"answers": [{"facet_index": 0, "slots": [{"slot": "方面原文连续片段", "state": "met", "quote": "报告原句", "kind": "direct", "confirmation_required": false, "confirmation_quote": ""}]}]}
 facet_index 从 0 开始，与方面清单顺序一致；条数必须等于方面数。"""
+
+_REPORT_ABSENCE_PROMPT = """你是研究报告的“资料缺口”抽取员。给你原始任务、方面清单和报告正文。逐个方面找出：报告正文明确说某个具体事项没有资料（例如“没有该信息”“资料未提供”“未说明”“不涉及 X”“未提供 X”）时提到的那个具体事项。
+
+规则：
+1. 只看报告正文，不要用你自己的知识补充。
+2. item 必须是报告原句里的连续片段（至少 2 个字）；quote 必须是那句原句、逐字一致，不得改写、删减、合并或调整语序。
+3. 只列具体的名词性事项，不要把“资料不足 / 无法确认”这类泛泛说法列进来。
+4. 每条事项必须属于方面清单里的一个方面，按方面编号输出。
+5. 方面清单里每个方面都要给结论（可以是空列表），一个都不能漏；没有就输出空列表。
+
+只输出 JSON，不要解释：
+{"items":[{"facet_index":0,"report_absences":[{"item":"报告原句里的具体事项","quote":"报告原句"}]}]}
+facet_index 从 0 开始，与方面清单顺序一致；条数必须等于方面数。"""
+
+
+def _build_report_absence_prompt(query: str, facets: list[str], report_body: str) -> str:
+    lines = [f"原始任务：{query}", "方面清单（编号从 0 开始）："]
+    lines += [f"{i}. {text}" for i, text in enumerate(facets)]
+    lines.append("报告正文：")
+    lines.append(report_body)
+    return _REPORT_ABSENCE_PROMPT + "\n\n" + "\n".join(lines)
+
+
+def _parse_report_absence_items(raw: str, count: int) -> tuple[list[list] | None, str]:
+    """解析专用抽取调用的 JSON；列表为 None 表示整次作废。"""
+    try:
+        parsed = json_repair.loads(raw or "")
+    except Exception:
+        return None, "parse_failed"
+    if not isinstance(parsed, dict):
+        return None, "parse_failed"
+    items = parsed.get("items")
+    if not isinstance(items, list):
+        return None, "parse_failed"
+    if len(items) != count:
+        return None, "count_mismatch"
+    by_index: dict[int, list] = {}
+    for item in items:
+        if not isinstance(item, dict):
+            return None, "parse_failed"
+        index = item.get("facet_index")
+        if type(index) is not int or not 0 <= index < count or index in by_index:
+            return None, "index_mismatch"
+        absences = item.get("report_absences", [])
+        if absences is None:
+            absences = []
+        if not isinstance(absences, list):
+            return None, "absences_not_list"
+        by_index[index] = absences
+    return [by_index[i] for i in range(count)], ""
+
 
 # plan/69：答案覆盖检查等待上限。校准重放对本次调用实测 21 次：2.2–118.1 秒，
 # 其中 3 次超过 100 秒；180 秒在实测最大值上留约 50% 余量（用户 2026-12-05 裁定）。
@@ -494,16 +544,11 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
     all_slots: list[list[dict]] = []
     slot_errors: list[str] = []
     residuals: list[list[str]] = []
-    all_report_absences: list[list[dict]] = []
-    report_absence_errors: list[list[str]] = []
     for facet, row in zip(facets, rows):
         slots, error, residual = _validate_answer_slots(facet, report_body, row.get("slots"))
         all_slots.append(slots)
         slot_errors.append(error)
         residuals.append(residual)
-        absences, abs_errors = _validate_report_absences(row.get("report_absences"), report_body)
-        all_report_absences.append(absences)
-        report_absence_errors.append(abs_errors)
 
     retry_info = {"attempted": False, "facets": 0, "seconds": 0.0, "error": "", "accepted": 0}
     retry_indexes = [
@@ -574,6 +619,33 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
         bases.append(str(slots[0].get("kind") or "") if slots else "")
         statuses.append(status)
 
+    # plan/90 第二版：单独一次调用，只抽“报告明说没有的具体事项”；失败不影响主核对
+    absence_started = time.monotonic()
+    report_absences: list[list[dict]] = [[] for _ in facets]
+    report_absence_errors: list[list[str]] = [[] for _ in facets]
+    absence_source, absence_error = "llm", ""
+    try:
+        absence_raw = await asyncio.wait_for(
+            llm_call(_build_report_absence_prompt(query, facets, report_body)),
+            timeout=_ANSWER_COVERAGE_TIMEOUT_S,
+        )
+    except Exception as exc:  # noqa: BLE001
+        absence_raw = ""
+        absence_source, absence_error = "fallback", type(exc).__name__
+    absence_seconds = round(time.monotonic() - absence_started, 1)
+    if absence_source == "llm":
+        if not str(absence_raw or "").strip():
+            absence_source, absence_error = "fallback", "empty_response"
+        else:
+            absence_rows, absence_reason = _parse_report_absence_items(absence_raw, len(facets))
+            if absence_rows is None:
+                absence_source, absence_error = "fallback", absence_reason
+            else:
+                for index, raw_absences in enumerate(absence_rows):
+                    items, errors = _validate_report_absences(raw_absences, report_body)
+                    report_absences[index] = items
+                    report_absence_errors[index] = errors
+
     return statuses, {
         "source": "llm",
         "seconds": elapsed,
@@ -584,8 +656,11 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
         "slot_errors": slot_errors,
         "uncovered_segments": uncovered_segments,
         "retry": retry_info,
-        "report_absences": all_report_absences,
+        "report_absences": report_absences,
         "report_absence_errors": report_absence_errors,
+        "report_absence_source": absence_source,
+        "report_absence_seconds": absence_seconds,
+        "report_absence_error": absence_error,
     }
 
 
@@ -971,6 +1046,12 @@ class ReportGenerator:
         invalid_slots = sum(bool(error) for error in meta.get("slot_errors", []))
         facts = ctx.fact_counts or {}
         absence_count = sum(len(row or []) for row in absences)
+        if meta.get("report_absence_source") == "fallback":
+            logger.warning(
+                "资料缺口抽取未完成（%.1fs）：%s",
+                float(meta.get("report_absence_seconds") or 0.0),
+                meta.get("report_absence_error") or "",
+            )
         logger.info(
             "答案覆盖检查耗时 %.1fs：方面 %d，已答 %d，未答 %d，未能核对 %d，slot 非法 %d；"
             "事实 %s，已答 %s，未答 %s，未确认 %s，无事实方面 %s；报告明说事项 %d",

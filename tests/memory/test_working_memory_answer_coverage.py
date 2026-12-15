@@ -152,6 +152,13 @@ def _reply(answers: list[dict]) -> str:
     return json.dumps({"answers": answers}, ensure_ascii=False)
 
 
+def _items_reply(*absences_lists: list[dict]) -> str:
+    return json.dumps(
+        {"items": [{"facet_index": i, "report_absences": list(items)} for i, items in enumerate(absences_lists)]},
+        ensure_ascii=False,
+    )
+
+
 def _facet_slots(index: int, *slots: dict) -> dict:
     return {"facet_index": index, "slots": list(slots)}
 
@@ -189,9 +196,16 @@ def _write(monkeypatch, researcher, body: str, llm_reply, timeout: bool = False)
         return body
 
     async def _fake_llm(**kwargs):
-        captured["llm"] = kwargs
+        messages = kwargs.get("messages") or []
+        prompt = str(messages[0].get("content") or "") if messages else ""
+        if prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT):
+            captured["llm"] = kwargs
         if isinstance(llm_reply, Exception):
             raise llm_reply
+        if isinstance(llm_reply, dict):
+            if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
+                return llm_reply.get("absence", "")
+            return llm_reply.get("main", "")
         return llm_reply
 
     async def _timeout(coro, timeout=None):
@@ -650,6 +664,8 @@ def test_quote_in_report_raw_mode_when_normalization_off(monkeypatch) -> None:
 
 def _coverage_run(facet: str, body: str, slots: list[dict]):
     async def llm_call(prompt: str) -> str:
+        if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
+            return _items_reply([])
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
         return _reply([_facet_slots(0, *slots)])
 
@@ -666,6 +682,8 @@ def _coverage_run_sequence(facet: str, body: str, first: list[dict], retry_reply
         prompts.append(prompt)
         if prompt.startswith(writer_mod._ANSWER_SLOT_RETRY_PROMPT):
             return retry_reply
+        if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
+            return _items_reply([])
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
         return _reply([_facet_slots(0, *first)])
 
@@ -834,8 +852,9 @@ def test_retry_fills_missing_segment_and_reaches_full_coverage() -> None:
         "error": "",
         "accepted": 1,
     }
-    assert len(prompts) == 2
-    assert prompts[1].startswith(writer_mod._ANSWER_SLOT_RETRY_PROMPT)
+    logical = [p for p in prompts if not p.startswith(writer_mod._REPORT_ABSENCE_PROMPT)]
+    assert len(logical) == 2
+    assert logical[1].startswith(writer_mod._ANSWER_SLOT_RETRY_PROMPT)
 
 
 def test_retry_still_incomplete_keeps_partial_with_named_segment() -> None:
@@ -866,6 +885,8 @@ def test_retry_timeout_keeps_partial_and_does_not_raise() -> None:
     async def llm_call(prompt: str) -> str:
         if prompt.startswith(writer_mod._ANSWER_SLOT_RETRY_PROMPT):
             raise asyncio.TimeoutError()
+        if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
+            return _items_reply([])
         return _reply([_facet_slots(0, _slot("原料来源", "met", "已披露原料来源。"))])
 
     statuses, meta = asyncio.run(
@@ -1123,6 +1144,8 @@ def test_parse_rejects_bad_top_level_shapes_and_indexes() -> None:
 
 def test_missing_slots_field_only_unknowns_that_facet() -> None:
     async def llm_call(prompt: str) -> str:
+        if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
+            return _items_reply([], [])
         return _reply([
             {"facet_index": 0},
             _facet_slots(1, _slot("乙丙", "unmet")),
@@ -1284,6 +1307,8 @@ def test_prompt_does_not_have_lax_multipart_rule() -> None:
 
 def test_check_answer_coverage_llm_keeps_raw_quotes_and_statuses() -> None:
     async def llm_call(prompt: str) -> str:
+        if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
+            return _items_reply([], [], [])
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
         return _reply([
             _facet_slots(0, _slot("甲乙", "met", "报告里的原句。")),
@@ -1764,6 +1789,8 @@ def _facet_with_absences(index: int, slots: list[dict], absences: list[dict]) ->
 
 def _run_coverage_with_absences(facet: str, body: str, row: dict):
     async def llm_call(prompt: str) -> str:
+        if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
+            return _items_reply(row.get("report_absences") or [])
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
         return _reply([row])
     return asyncio.run(writer_mod.check_answer_coverage_llm("问题", [facet], body, llm_call))
@@ -1773,7 +1800,10 @@ def test_valid_report_absence_is_declared(monkeypatch, list_facets) -> None:
     facet = "防潮服务有哪些内容和流程"
     q1, q2 = "防潮服务包括干燥柜管理。", "资料没有说明防潮剂种类。"
     shape = {"query": "防潮服务有哪些内容和流程？", "facets": [facet], "body": q1 + "\n\n" + q2, "quotes": [q1, q2]}
-    reply = _reply([_facet_with_absences(0, [_slot("防潮服务", "met", q1)], [{"item": "防潮剂种类", "quote": q2}])])
+    reply = {
+        "main": _reply([_facet_slots(0, _slot("防潮服务", "met", q1))]),
+        "absence": _items_reply([{"item": "防潮剂种类", "quote": q2}]),
+    }
     _, report, _ = _run_shape(monkeypatch, shape, reply)
     line = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")][0]
     assert line == f"- {facet}：资料未提供（防潮剂种类）。原文：{q2}"
@@ -1818,9 +1848,10 @@ def test_report_absence_same_quote_merges_into_one_line(monkeypatch, list_facets
     facet = "防潮服务有哪些内容和流程"
     q1 = "资料没有说明防潮剂种类。"
     shape = {"query": "防潮服务有哪些内容和流程？", "facets": [facet], "body": q1, "quotes": [q1]}
-    reply = _reply([_facet_with_absences(
-        0, [_slot("防潮服务", "met", q1, kind="absence")], [{"item": "防潮剂种类", "quote": q1}]
-    )])
+    reply = {
+        "main": _reply([_facet_slots(0, _slot("防潮服务", "met", q1, kind="absence"))]),
+        "absence": _items_reply([{"item": "防潮剂种类", "quote": q1}]),
+    }
     _, report, _ = _run_shape(monkeypatch, shape, reply)
     lines = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")]
     assert len(lines) == 1
@@ -1832,15 +1863,14 @@ def test_report_absences_same_quote_grouped(monkeypatch, list_facets) -> None:
     q = "现有资料没有提供防潮剂种类、湿度阈值和更换周期。"
     body = "防潮服务包括干燥柜管理。\n\n" + q
     shape = {"query": "防潮服务有哪些内容和流程？", "facets": [facet], "body": body, "quotes": [body]}
-    reply = _reply([_facet_with_absences(
-        0,
-        [_slot("防潮服务", "met", "防潮服务包括干燥柜管理。")],
-        [
+    reply = {
+        "main": _reply([_facet_slots(0, _slot("防潮服务", "met", "防潮服务包括干燥柜管理。"))]),
+        "absence": _items_reply([
             {"item": "防潮剂种类", "quote": q},
             {"item": "湿度阈值", "quote": q},
             {"item": "更换周期", "quote": q},
-        ],
-    )])
+        ]),
+    }
     _, report, _ = _run_shape(monkeypatch, shape, reply)
     lines = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")]
     assert len(lines) == 1
@@ -1851,7 +1881,10 @@ def test_missing_facet_does_not_print_report_absences(monkeypatch, list_facets) 
     facet = "防潮服务有哪些内容和流程"
     q = "资料没有说明防潮剂种类。"
     shape = {"query": "防潮服务有哪些内容和流程？", "facets": [facet], "body": q, "quotes": [q]}
-    reply = _reply([_facet_with_absences(0, [_slot(facet, "unmet")], [{"item": "防潮剂种类", "quote": q}])])
+    reply = {
+        "main": _reply([_facet_slots(0, _slot(facet, "unmet"))]),
+        "absence": _items_reply([{"item": "防潮剂种类", "quote": q}]),
+    }
     _, report, _ = _run_shape(monkeypatch, shape, reply)
     declaration = report.split("## 未覆盖/未完成方面", 1)[1]
     line = [ln for ln in declaration.splitlines() if ln.strip().startswith("- ")][0]
@@ -1863,7 +1896,10 @@ def test_report_absence_equal_to_facet_is_suppressed(monkeypatch, list_facets) -
     facet = "防潮剂种类"
     q1, q2 = "防潮剂种类没有说明。", "资料没有说明防潮剂种类。"
     shape = {"query": "防潮剂种类是什么？", "facets": [facet], "body": q1 + "\n\n" + q2, "quotes": [q1, q2]}
-    reply = _reply([_facet_with_absences(0, [_slot(facet, "met", q1)], [{"item": facet, "quote": q2}])])
+    reply = {
+        "main": _reply([_facet_slots(0, _slot(facet, "met", q1))]),
+        "absence": _items_reply([{"item": facet, "quote": q2}]),
+    }
     _, report, _ = _run_shape(monkeypatch, shape, reply)
     line = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")][0]
     assert line == f"- {facet}：资料未提供。原文：{q2}"
@@ -1874,17 +1910,46 @@ def test_report_absence_rule_is_shape_agnostic(monkeypatch, list_facets, name) -
     shape = SHAPES[name]
     extra = "资料没有说明这一事项。"
     body = shape["body"] + "\n\n" + extra
-    reply = _reply([
-        _facet_with_absences(
-            0,
-            [_slot(shape["facets"][0], "met", shape["quotes"][0])],
-            [{"item": "这一事项", "quote": extra}],
-        ),
-        _answered(1, shape["facets"][1], shape["quotes"][1]),
-        _missing(2, shape["facets"][2]),
-    ])
+    reply = {
+        "main": _reply([
+            _facet_slots(0, _slot(shape["facets"][0], "met", shape["quotes"][0])),
+            _answered(1, shape["facets"][1], shape["quotes"][1]),
+            _missing(2, shape["facets"][2]),
+        ]),
+        "absence": _items_reply([{"item": "这一事项", "quote": extra}], [], []),
+    }
     researcher, report, _ = _run_shape(monkeypatch, shape, reply, body=body)
     line = [ln for ln in report.split(ABSENCE_HEADING, 1)[1].splitlines() if ln.strip().startswith("- ")][0]
     assert f"- {shape['facets'][0]}：资料未提供（这一事项）。原文：{extra}" in line
     assert report.startswith(body.rstrip() + "\n\n")
     assert researcher.research_context.fact_coverage == pytest.approx(2 / 3)
+
+
+def test_absence_extractor_timeout_keeps_main_result() -> None:
+    async def llm_call(prompt: str) -> str:
+        if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
+            raise asyncio.TimeoutError()
+        return _reply([_facet_slots(0, _slot("原料来源", "met", "已披露原料来源。"))])
+
+    statuses, meta = asyncio.run(
+        writer_mod.check_answer_coverage_llm("问题", ["原料来源"], "已披露原料来源。", llm_call)
+    )
+    assert statuses == ["answered"]
+    assert meta["report_absences"] == [[]]
+    assert meta["report_absence_source"] == "fallback"
+    assert meta["report_absence_error"] == "TimeoutError"
+
+
+def test_absence_extractor_invalid_json_keeps_main_result() -> None:
+    async def llm_call(prompt: str) -> str:
+        if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
+            return "不是 JSON"
+        return _reply([_facet_slots(0, _slot("原料来源", "met", "已披露原料来源。"))])
+
+    statuses, meta = asyncio.run(
+        writer_mod.check_answer_coverage_llm("问题", ["原料来源"], "已披露原料来源。", llm_call)
+    )
+    assert statuses == ["answered"]
+    assert meta["report_absences"] == [[]]
+    assert meta["report_absence_source"] == "fallback"
+    assert meta["report_absence_error"] == "parse_failed"
