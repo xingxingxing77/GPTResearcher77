@@ -376,7 +376,8 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           report: answer,
-          messages: formattedMessages
+          messages: formattedMessages,
+          research_id: currentResearchId,
         }),
       });
       

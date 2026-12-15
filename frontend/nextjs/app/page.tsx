@@ -90,7 +90,7 @@ export default function Home() {
     }
 
     try {
-      const saved = await saveResearch(snapshot.question, snapshot.answer, snapshot.orderedData, snapshot.reportType);
+      const saved = await saveResearch(snapshot.question, snapshot.answer, snapshot.orderedData, snapshot.reportType, snapshot.researchId);
       setCurrentResearchId(saved.id);
       setCurrentResearchStored(saved.storedOnServer);
       setCurrentReportType(snapshot.reportType || "");
@@ -194,7 +194,8 @@ export default function Home() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           report: answer || "",
-          messages: formattedMessages
+          messages: formattedMessages,
+          ...(currentResearchId ? { research_id: currentResearchId } : {}),
         }),
         signal: controller.signal,
       });

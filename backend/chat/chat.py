@@ -1,5 +1,6 @@
 import logging
 import os
+import re
 import uuid
 import json
 from fastapi import WebSocket
@@ -52,18 +53,217 @@ def get_tools():
     ]
     return tools
 
+
+# plan/93：任务记忆与证据摘句注入聊天提示词的通用工具（不含考点词表或题型分支）。
+
+TASK_MEMORY_RULES = """
+【追问规则（本次研究任务记忆和证据摘句）】
+- 回答优先依据上面的报告正文、任务记忆和证据摘句。引用证据摘句时，在相应句子末尾标注 [c引用编号](链接)。
+- 任务记忆或证据摘句里已经有的事实，直接回答并引用，不要调用 quick_search 重新搜索。
+- 任务记忆标明某个方面未答、资料未提供，或证据摘句里没有相关内容时，要明确说明“本次研究的资料中没有找到……”，不要猜测或编造。
+- 只有用户问的是本次研究之外的新信息，且报告、任务记忆、证据摘句都不包含时，才可以使用 quick_search；如果用了搜索，要在回答里说明。
+- 只回答用户当前问到的内容，不要主动罗列用户没问到的方面。
+- 任务记忆来自本次研究任务，不是长期记忆库，不要把里面没有的东西说成有。
+"""
+
+
+def _match_tokens(text: str) -> set[str]:
+    """通用切词：英文数字按词，中文按相邻两字（单字自成一段时保留）。"""
+    lowered = (text or "").lower()
+    tokens = set(re.findall(r"[a-z0-9]+", lowered))
+    for segment in re.findall(r"[\u4e00-\u9fff]+", lowered):
+        if len(segment) == 1:
+            tokens.add(segment)
+        for index in range(len(segment) - 1):
+            tokens.add(segment[index : index + 2])
+    return tokens
+
+
+def select_relevant_evidence(
+    snapshot: Dict[str, Any] | None,
+    question: str,
+    max_items: int = 8,
+) -> List[Dict[str, Any]]:
+    """plan/93：按通用词面重合从快照里挑与当前追问相关的证据，不调模型。"""
+    if not isinstance(snapshot, dict):
+        return []
+    evidence = [item for item in (snapshot.get("evidence") or []) if isinstance(item, dict)]
+    if not evidence:
+        return []
+    if len(evidence) <= max_items:
+        return list(evidence)
+
+    question_tokens = _match_tokens(question)
+    if not question_tokens:
+        return []
+
+    related_tokens: set[str] = set()
+    for facet in snapshot.get("facets") or []:
+        if not isinstance(facet, dict):
+            continue
+        facet_text = str(facet.get("text") or "")
+        if _match_tokens(facet_text) & question_tokens:
+            related_tokens |= _match_tokens(facet_text)
+            for slot in facet.get("slots") or []:
+                if isinstance(slot, dict):
+                    related_tokens |= _match_tokens(str(slot.get("label") or ""))
+            for entry in facet.get("report_absences") or []:
+                if isinstance(entry, dict):
+                    related_tokens |= _match_tokens(str(entry.get("item") or ""))
+
+    linked_refs: set[int] = set()
+    for sub_query in snapshot.get("sub_queries") or []:
+        if not isinstance(sub_query, dict):
+            continue
+        if _match_tokens(str(sub_query.get("text") or "")) & question_tokens:
+            for ref in sub_query.get("evidence_refs") or []:
+                if isinstance(ref, int):
+                    linked_refs.add(ref)
+
+    scored: List[tuple[int, int, Dict[str, Any]]] = []
+    for item in evidence:
+        tokens = _match_tokens(
+            f"{item.get('title') or ''} {item.get('excerpt') or ''} {item.get('url') or ''}"
+        )
+        score = 2 * len(tokens & question_tokens) + len(tokens & related_tokens)
+        if isinstance(item.get("citation_id"), int) and item["citation_id"] in linked_refs:
+            score += 1
+        if score > 0:
+            scored.append((score, int(item.get("citation_id") or 0), item))
+    scored.sort(key=lambda row: (-row[0], row[1]))
+    return [item for _, _, item in scored[:max_items]]
+
+
+def _facet_status_label(status: str) -> str:
+    return {"answered": "已答", "missing": "报告未答", "unknown": "未能确认"}.get(
+        status or "", "未能确认"
+    )
+
+
+def build_task_memory_block(
+    snapshot: Dict[str, Any] | None,
+    question: str = "",
+    max_evidence: int = 8,
+) -> str:
+    """plan/93：把快照整理成聊天提示词里的任务记忆块。"""
+    if not isinstance(snapshot, dict):
+        return ""
+    lines: List[str] = ["", "【本次研究任务记忆】"]
+    lines.append(
+        "以下是生成本报告时的工作记忆账本与已抓取证据摘要（来自本次研究任务，不是长期记忆库）："
+    )
+    query = str(snapshot.get("query") or "").strip()
+    if query:
+        lines.append(f"研究问题：{query}")
+
+    facets = [item for item in (snapshot.get("facets") or []) if isinstance(item, dict)]
+    if facets:
+        lines.append("方面状态：")
+        for facet in facets:
+            text = str(facet.get("text") or "").strip()
+            if not text:
+                continue
+            status = _facet_status_label(str(facet.get("answer_status") or ""))
+            details: List[str] = []
+            absence_labels: List[str] = []
+            missing_labels: List[str] = []
+            for slot in facet.get("slots") or []:
+                if not isinstance(slot, dict):
+                    continue
+                label = str(slot.get("label") or "").strip()
+                if not label:
+                    continue
+                state = str(slot.get("state") or "")
+                kind = str(slot.get("kind") or "")
+                if state == "met" and kind == "absence":
+                    absence_labels.append(label)
+                elif state == "unmet":
+                    missing_labels.append(label)
+                elif state == "unknown":
+                    missing_labels.append(label)
+            for entry in facet.get("report_absences") or []:
+                if isinstance(entry, dict):
+                    item = str(entry.get("item") or "").strip()
+                    if item and item not in absence_labels:
+                        absence_labels.append(item)
+            if absence_labels:
+                details.append("资料未提供：" + "、".join(absence_labels[:6]))
+            if missing_labels:
+                details.append("未满足信息位：" + "、".join(missing_labels[:6]))
+            for segment in facet.get("uncovered_segments") or []:
+                segment_text = str(segment or "").strip()
+                if segment_text:
+                    details.append("未覆盖片段：" + segment_text)
+                    break
+            suffix = "；".join(details)
+            lines.append(f"- {text}（{status}）" + (f"：{suffix}" if suffix else ""))
+
+    evidence = [item for item in (snapshot.get("evidence") or []) if isinstance(item, dict)]
+    selected = select_relevant_evidence(snapshot, question, max_items=max_evidence)
+    if evidence and selected:
+        lines.append(
+            f"本次任务共记录 {len(evidence)} 条证据，下列为与当前追问相关的 {len(selected)} 条"
+            "（引用时写 [c引用编号](链接)）："
+        )
+        for item in selected:
+            citation_id = item.get("citation_id")
+            title = str(item.get("title") or "").strip() or "未命名来源"
+            url = str(item.get("url") or "").strip()
+            excerpt = str(item.get("excerpt") or "").strip()
+            lines.append(f"- [c{citation_id}] {title} | {url} | 摘句：{excerpt}")
+    elif evidence:
+        lines.append(
+            f"本次任务共记录 {len(evidence)} 条证据，但没有与当前追问直接匹配的证据摘句；"
+            "不要编造，按下方规则说明资料里没有。"
+        )
+    return "\n".join(lines)
+
+
+def build_chat_system_prompt(
+    report: str,
+    question: str = "",
+    task_memory: Dict[str, Any] | None = None,
+    now: datetime | None = None,
+) -> str:
+    """构建聊天系统提示词；没有任务记忆时与改造前逐字一致。"""
+    current_time = now or datetime.now()
+    system_prompt = f"""
+            你是 GPT Researcher，一个由 xingxingxing 维护的自主研究智能体，项目地址：https://github.com/xingxingxing77/GPTResearcher77。
+            如需了解更多，可以建议用户查看：https://github.com/xingxingxing77/GPTResearcher77/tree/master/docs。
+
+            这是一段关于你撰写的研究报告的对话。请基于给定上下文和报告回答。
+            你必须为答案添加基于报告的引用。
+
+            当用户询问报告中未包含的最新信息（例如近期事件、更新后的统计数据或新闻）时，
+            可以使用 quick_search 工具。如果没有可用报告，也可以使用 quick_search 在线查找信息。
+
+            你必须使用 markdown 格式回复，尽可能用段落、表格等让内容易读。
+            记住你是在对话中回答，而不是撰写报告。
+
+            假设当前时间是：{current_time}。
+
+            报告：{report}
+
+            """
+    if not task_memory:
+        return system_prompt
+    return system_prompt + build_task_memory_block(task_memory, question) + TASK_MEMORY_RULES
+
+
 class ChatAgentWithMemory:
     def __init__(
         self,
         report: str,
         config_path="default",
         headers=None,
-        vector_store=None
+        vector_store=None,
+        task_memory: Dict[str, Any] | None = None,
     ):
         self.report = report
         self.headers = headers
         self.config = Config(config_path)
         self.vector_store = vector_store
+        self.task_memory = task_memory if isinstance(task_memory, dict) else None
         self.retriever = None
         self.search_metadata = None
         
@@ -202,26 +402,18 @@ class ChatAgentWithMemory:
             tuple: (str: AI 回复文本, dict: 工具使用元数据)
         """
         try:
-            
-            # 用报告上下文填充系统提示词
-            system_prompt = f"""
-            你是 GPT Researcher，一个由 xingxingxing 维护的自主研究智能体，项目地址：https://github.com/xingxingxing77/GPTResearcher77。
-            如需了解更多，可以建议用户查看：https://github.com/xingxingxing77/GPTResearcher77/tree/master/docs。
+            last_user_question = ""
+            for msg in reversed(messages):
+                if isinstance(msg, dict) and msg.get("role") == "user":
+                    last_user_question = str(msg.get("content") or "")
+                    break
 
-            这是一段关于你撰写的研究报告的对话。请基于给定上下文和报告回答。
-            你必须为答案添加基于报告的引用。
-
-            当用户询问报告中未包含的最新信息（例如近期事件、更新后的统计数据或新闻）时，
-            可以使用 quick_search 工具。如果没有可用报告，也可以使用 quick_search 在线查找信息。
-
-            你必须使用 markdown 格式回复，尽可能用段落、表格等让内容易读。
-            记住你是在对话中回答，而不是撰写报告。
-
-            假设当前时间是：{datetime.now()}。
-
-            报告：{self.report}
-
-            """
+            # 用报告上下文（以及传入的任务记忆）填充系统提示词
+            system_prompt = build_chat_system_prompt(
+                self.report,
+                question=last_user_question,
+                task_memory=self.task_memory,
+            )
             
             # 将消息历史整理为 OpenAI 输入格式
             formatted_messages = []

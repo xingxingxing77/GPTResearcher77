@@ -16,9 +16,11 @@ C6 observe 永不抛；C14 链 fail-open；C15 装配条目带 citation_id。
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import re
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Any, Callable, Iterable
 
 from .model import (
@@ -89,6 +91,22 @@ def _drop_facet_duplicate_labels(facet_text: str, labels: list[str]) -> list[str
     target = normalize(facet_text or "")
     return [label for label in labels if label and normalize(label) != target]
 
+
+def _snapshot_clip(value: Any, limit: int) -> str:
+    """plan/93：把快照里的文本字段裁到上限，不改写内容。"""
+    text = str(value or "").strip()
+    if len(text) <= limit:
+        return text
+    return text[: max(0, limit - 1)].rstrip() + "…"
+
+
+def _snapshot_excerpt(content: str, limit: int) -> str:
+    """plan/93：从来源正文压缩空白后取前 limit 个字符，不存整篇正文。"""
+    text = re.sub(r"\s+", " ", content or "").strip()
+    if len(text) <= limit:
+        return text
+    return text[: max(0, limit - 1)].rstrip() + "…"
+
 # plan/70 修法一：声明小节的两种形态。
 # False：只印数量，不逐条列方面文字，也不调模型；
 # True：逐条列出（声明门关＝剪过括号的方面文字直列；门开＝剪括号＋逐条确认）。
@@ -109,6 +127,21 @@ _ABSENCE_MAX_LINES = 10
 _ABSENCE_OVERFLOW_LABELS = "等共 {n} 项"
 _ABSENCE_OVERFLOW_QUOTES = "等共 {n} 句"
 _ABSENCE_OVERFLOW_LINES = "- 另有 {n} 个方面资料未提供（未展开）"
+
+# plan/93：任务记忆快照的字段与上限（只影响导出，不改账本与判定）。
+TASK_MEMORY_VERSION = 1
+_TASK_MEMORY_MAX_EVIDENCE = 40
+_TASK_MEMORY_EXCERPT_CHARS = 300
+_TASK_MEMORY_MAX_FACETS = 30
+_TASK_MEMORY_MAX_SLOTS_PER_FACET = 8
+_TASK_MEMORY_MAX_ABSENCES = 12
+_TASK_MEMORY_MAX_LEARNINGS = 20
+_TASK_MEMORY_MAX_OPEN_QUESTIONS = 20
+_TASK_MEMORY_MAX_BYTES = 64 * 1024
+_TASK_MEMORY_TITLE_CHARS = 200
+_TASK_MEMORY_URL_CHARS = 1000
+_TASK_MEMORY_TEXT_CHARS = 500
+_TASK_MEMORY_QUOTE_CHARS = 300
 
 __all__ = [
     "ABSENCE_HEADING",
@@ -499,6 +532,159 @@ class ResearchContext:
         if not counts or not counts["total"]:
             return None
         return counts["met"] / counts["total"]
+
+    def export_task_memory(self, research_id: str = "") -> dict:
+        """plan/93：导出本次任务的紧凑记忆快照（纯数据，零 I/O、零模型调用）。
+
+        只读任务账本与来源账本；不修改任何字段。证据短摘句来自本次任务已抓取的
+        来源正文（压缩空白后截断），不保存整篇正文。超出字段上限时截断并置
+        `truncated=True`。
+        """
+        state = self._state
+        truncated = False
+        sources_by_id = {
+            doc.citation_id: doc
+            for doc in self._sources
+            if getattr(doc, "citation_id", None) is not None
+        }
+
+        if len(state.facets) > _TASK_MEMORY_MAX_FACETS:
+            truncated = True
+        facets_snapshot: list[dict] = []
+        for facet in state.facets[:_TASK_MEMORY_MAX_FACETS]:
+            slots_snapshot: list[dict] = []
+            raw_slots = facet.slots or []
+            if len(raw_slots) > _TASK_MEMORY_MAX_SLOTS_PER_FACET:
+                truncated = True
+            for slot in raw_slots[:_TASK_MEMORY_MAX_SLOTS_PER_FACET]:
+                if not isinstance(slot, dict):
+                    continue
+                slots_snapshot.append(
+                    {
+                        "label": _snapshot_clip(slot.get("slot"), _TASK_MEMORY_TEXT_CHARS),
+                        "state": str(slot.get("state") or ""),
+                        "kind": str(slot.get("kind") or ""),
+                        "quote": _snapshot_clip(slot.get("quote"), _TASK_MEMORY_QUOTE_CHARS),
+                    }
+                )
+            raw_absences = facet.report_absences or []
+            if len(raw_absences) > _TASK_MEMORY_MAX_ABSENCES:
+                truncated = True
+            absences_snapshot = [
+                {
+                    "item": _snapshot_clip(entry.get("item"), _TASK_MEMORY_TEXT_CHARS),
+                    "quote": _snapshot_clip(entry.get("quote"), _TASK_MEMORY_QUOTE_CHARS),
+                }
+                for entry in raw_absences[:_TASK_MEMORY_MAX_ABSENCES]
+                if isinstance(entry, dict)
+            ]
+            facets_snapshot.append(
+                {
+                    "facet_id": facet.facet_id,
+                    "text": _snapshot_clip(facet.text, _TASK_MEMORY_TEXT_CHARS),
+                    "plan_status": facet.status,
+                    "evidence_status": facet.evidence_status,
+                    "answer_status": facet.answer_status,
+                    "answer_quote": _snapshot_clip(
+                        facet.answer_quote, _TASK_MEMORY_QUOTE_CHARS
+                    ),
+                    "slots": slots_snapshot,
+                    "report_absences": absences_snapshot,
+                    "uncovered_segments": [
+                        _snapshot_clip(segment, _TASK_MEMORY_TEXT_CHARS)
+                        for segment in (facet.uncovered_segments or [])
+                    ],
+                }
+            )
+
+        if len(state.evidence) > _TASK_MEMORY_MAX_EVIDENCE:
+            truncated = True
+        evidence_snapshot: list[dict] = []
+        for ref in state.evidence[:_TASK_MEMORY_MAX_EVIDENCE]:
+            source = sources_by_id.get(ref.citation_id)
+            title = ""
+            url = str(ref.url or "")
+            excerpt = ""
+            fetched_at = ""
+            if source is not None:
+                title = str(source.title or "")
+                url = str(source.url or url)
+                excerpt = _snapshot_excerpt(source.content, _TASK_MEMORY_EXCERPT_CHARS)
+                fetched = getattr(source, "fetched_at", None)
+                fetched_at = fetched.isoformat() if fetched is not None else ""
+            evidence_snapshot.append(
+                {
+                    "citation_id": ref.citation_id,
+                    "title": _snapshot_clip(title, _TASK_MEMORY_TITLE_CHARS),
+                    "url": _snapshot_clip(url, _TASK_MEMORY_URL_CHARS),
+                    "excerpt": excerpt,
+                    "fetched_at": fetched_at,
+                    "first_query_id": ref.first_query_id,
+                    "query_ids": list(ref.query_ids),
+                }
+            )
+
+        sub_queries_snapshot = [
+            {
+                "query_id": entry.query_id,
+                "text": _snapshot_clip(entry.text, _TASK_MEMORY_TEXT_CHARS),
+                "status": entry.status,
+                "zero_reason": entry.zero_reason,
+                "evidence_refs": list(entry.evidence_refs),
+            }
+            for entry in state.sub_queries
+        ]
+
+        if len(state.learnings) > _TASK_MEMORY_MAX_LEARNINGS:
+            truncated = True
+        learnings_snapshot = [
+            {
+                "text": _snapshot_clip(item.text, _TASK_MEMORY_TEXT_CHARS),
+                "citation_url": _snapshot_clip(item.citation_url, _TASK_MEMORY_URL_CHARS),
+            }
+            for item in state.learnings[:_TASK_MEMORY_MAX_LEARNINGS]
+        ]
+
+        if len(state.open_questions) > _TASK_MEMORY_MAX_OPEN_QUESTIONS:
+            truncated = True
+        open_questions_snapshot = [
+            _snapshot_clip(item, _TASK_MEMORY_TEXT_CHARS)
+            for item in state.open_questions[:_TASK_MEMORY_MAX_OPEN_QUESTIONS]
+        ]
+
+        snapshot: dict = {
+            "version": TASK_MEMORY_VERSION,
+            "research_id": str(research_id or ""),
+            "saved_at": datetime.now().isoformat(timespec="seconds"),
+            "query": str(state.core_query or ""),
+            "role": state.role,
+            "facets": facets_snapshot,
+            "evidence": evidence_snapshot,
+            "sub_queries": sub_queries_snapshot,
+            "open_questions": open_questions_snapshot,
+            "learnings": learnings_snapshot,
+            "truncated": truncated,
+        }
+
+        def _size(value: dict) -> int:
+            return len(json.dumps(value, ensure_ascii=False).encode("utf-8"))
+
+        while _size(snapshot) > _TASK_MEMORY_MAX_BYTES:
+            truncated = True
+            if snapshot["evidence"]:
+                snapshot["evidence"].pop()
+            elif snapshot["learnings"]:
+                snapshot["learnings"].pop()
+            elif snapshot["open_questions"]:
+                snapshot["open_questions"].pop()
+            elif snapshot["facets"]:
+                snapshot["facets"].pop()
+            elif snapshot["sub_queries"]:
+                snapshot["sub_queries"].pop()
+            else:
+                break
+        snapshot["truncated"] = truncated
+        return snapshot
 
     def record_declaration_gate(self, *, source: str, seconds: float, error: str) -> None:
         """plan/70：记录声明门的来源、耗时与错误（四态：llm / fallback / skipped / off）。"""

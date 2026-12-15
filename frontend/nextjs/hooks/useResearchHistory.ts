@@ -164,8 +164,8 @@ export const useResearchHistory = () => {
   }, []); // Empty dependency array - only run once on mount
   
   // Save new research
-  const saveResearch = async (question: string, answer: string, orderedData: Data[], reportType?: string): Promise<{ id: string; storedOnServer: boolean }> => {
-    const id = uuidv4();
+  const saveResearch = async (question: string, answer: string, orderedData: Data[], reportType?: string, preferredId?: string): Promise<{ id: string; storedOnServer: boolean }> => {
+    const id = preferredId || uuidv4();
 
     try {
       // Save to backend

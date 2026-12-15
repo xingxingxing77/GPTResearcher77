@@ -35,6 +35,7 @@ from gpt_researcher.utils.enum import ReportType, Tone
 from chat.chat import ChatAgentWithMemory
 
 from server.report_store import ReportStore
+from server.task_memory_store import load_task_memory, save_task_memory_from_researcher
 from server.error_messages import friendly_error
 
 # MongoDB 服务已移除——不再需要数据库持久化
@@ -67,6 +68,7 @@ class ChatRequest(BaseModel):
     
     report: str
     messages: List[Dict[str, Any]]
+    research_id: str | None = None
 
 
 @asynccontextmanager
@@ -327,6 +329,10 @@ async def write_report(research_request: ResearchRequest, research_id: str = Non
     pdf_path = await write_md_to_pdf(report_information[0], research_id)
     if research_request.report_type != ReportType.MultiAgents.value:
         report, researcher = report_information
+        try:
+            await save_task_memory_from_researcher(researcher, research_id)
+        except Exception as exc:
+            logger.warning("保存任务记忆快照 %s 失败（不影响报告）：%s", research_id, exc)
         response = {
             "research_id": research_id,
             "research_information": {
@@ -409,11 +415,21 @@ async def chat(chat_request: ChatRequest):
     try:
         logger.info(f"收到聊天请求，共 {len(chat_request.messages)} 条消息")
 
-        # 基于报告创建聊天智能体
+        task_memory = await load_task_memory(chat_request.research_id)
+        task_memory_used = task_memory is not None
+        if chat_request.research_id:
+            logger.info(
+                "聊天请求 research_id=%s，任务记忆%s",
+                chat_request.research_id,
+                "已载入" if task_memory_used else "未找到",
+            )
+
+        # 基于报告（以及本次研究的任务记忆）创建聊天智能体
         chat_agent = ChatAgentWithMemory(
             report=chat_request.report,
             config_path="default",
-            headers=None
+            headers=None,
+            task_memory=task_memory,
         )
 
         # 处理聊天并获取带元数据的响应
@@ -424,14 +440,17 @@ async def chat(chat_request: ChatRequest):
         if tool_calls_metadata:
             logger.info(f"使用的工具调用：{json.dumps(tool_calls_metadata)}")
 
+        metadata = {}
+        if tool_calls_metadata:
+            metadata["tool_calls"] = tool_calls_metadata
+        metadata["task_memory_used"] = task_memory_used
+
         # 将响应格式化为带 role、content、timestamp 与 metadata 的 ChatMessage 对象
         response_message = {
             "role": "assistant",
             "content": response_content,
             "timestamp": int(time.time() * 1000),  # Current time in milliseconds
-            "metadata": {
-                "tool_calls": tool_calls_metadata
-            } if tool_calls_metadata else None
+            "metadata": metadata if metadata else None
         }
 
         logger.info(f"返回格式化响应：{json.dumps(response_message)[:100]}……")

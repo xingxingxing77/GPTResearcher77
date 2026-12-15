@@ -884,6 +884,10 @@ class GPTResearcher:
         """
         return self.context
 
+    def export_task_memory(self, research_id: str = "") -> dict:
+        """plan/93：导出本次任务的紧凑记忆快照（纯数据，零模型调用）。"""
+        return self.research_context.export_task_memory(research_id=research_id)
+
     def get_costs(self) -> float:
         """获取累计的 API 总成本。
 

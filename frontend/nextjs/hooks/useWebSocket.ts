@@ -15,6 +15,7 @@ import {
 
 export interface ResearchSnapshot {
   runId: number;
+  researchId: string;
   question: string;
   answer: string;
   orderedData: Data[];
@@ -30,12 +31,20 @@ export interface WebSocketCallbacks {
 
 interface ActiveRun {
   id: number;
+  researchId: string;
   question: string;
   reportType: string;
   state: ResearchState;
   socket: WebSocket | null;
   closedByClient: boolean;
 }
+
+const createResearchId = (runId: number): string => {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `research-${Date.now()}-${runId}`;
+};
 
 export const useWebSocket = (
   setOrderedData: React.Dispatch<React.SetStateAction<Data[]>>,
@@ -75,6 +84,7 @@ export const useWebSocket = (
         setLoading(false);
         callbacksRef.current?.onComplete?.({
           runId: run.id,
+          researchId: run.researchId,
           question: run.question,
           answer: run.state.answer,
           orderedData: run.state.orderedData,
@@ -168,8 +178,10 @@ export const useWebSocket = (
       return;
     }
 
+    const runId = ++runCounterRef.current;
     const run: ActiveRun = {
-      id: ++runCounterRef.current,
+      id: runId,
+      researchId: createResearchId(runId),
       question,
       reportType: chatBoxSettings.report_type,
       state: createConnectingState(question),
@@ -228,6 +240,7 @@ export const useWebSocket = (
         mcp_enabled: mcp_enabled || false,
         mcp_strategy: mcp_strategy || 'fast',
         mcp_configs: mcp_configs || [],
+        research_id: run.researchId,
       };
 
       try {

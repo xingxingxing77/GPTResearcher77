@@ -8,7 +8,7 @@ import { ResearchHistoryItem, Data, ChatMessage } from '../types/data';
 interface ResearchHistoryContextType {
   history: ResearchHistoryItem[];
   loading: boolean;
-  saveResearch: (question: string, answer: string, orderedData: Data[], reportType?: string) => Promise<{ id: string; storedOnServer: boolean }>;
+  saveResearch: (question: string, answer: string, orderedData: Data[], reportType?: string, preferredId?: string) => Promise<{ id: string; storedOnServer: boolean }>;
   updateResearch: (id: string, answer: string, orderedData: Data[]) => Promise<boolean>;
   getResearchById: (id: string) => Promise<ResearchHistoryItem | null>;
   deleteResearch: (id: string) => Promise<boolean>;

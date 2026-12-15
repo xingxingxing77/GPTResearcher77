@@ -23,6 +23,7 @@ import hashlib
 
 from .multi_agent_runner import run_multi_agent_task
 from .error_messages import friendly_error
+from .task_memory_store import load_task_memory, save_task_memory_from_researcher
 
 # 导入聊天智能体
 try:
@@ -187,8 +188,9 @@ async def handle_start_command(websocket, data: str, manager):
     })
 
     sanitized_filename = sanitize_filename(f"task_{int(time.time())}_{task}")
+    memory_id = str(json_data.get("research_id") or sanitized_filename)
 
-    report = await manager.start_streaming(
+    result = await manager.start_streaming(
         task,
         report_type,
         report_source,
@@ -203,7 +205,17 @@ async def handle_start_command(websocket, data: str, manager):
         mcp_configs,
         max_search_results,
         logs_handler=logs_handler,
+        return_researcher=True,
     )
+    if isinstance(result, tuple):
+        report, researcher = result
+    else:
+        report, researcher = result, None
+    if researcher is not None:
+        try:
+            await save_task_memory_from_researcher(researcher, memory_id)
+        except Exception as exc:
+            logger.warning("保存任务记忆快照 %s 失败（不影响报告）：%s", memory_id, exc)
     report = str(report)
     file_paths = await generate_report_files(report, sanitized_filename)
     # 将 JSON 日志路径加入 file_paths
@@ -227,6 +239,7 @@ async def handle_chat_command(websocket, data: str):
         message = chat_data.get("message", "")
         report = chat_data.get("report", "")
         messages = chat_data.get("messages", [])
+        research_id = chat_data.get("research_id")
         
         # 若只提供了 message，则转换为 messages 格式
         if message and not messages:
@@ -249,24 +262,31 @@ async def handle_chat_command(websocket, data: str):
             })
             return
         
-        # 基于报告上下文创建聊天智能体
+        task_memory = await load_task_memory(research_id)
+        task_memory_used = task_memory is not None
+
+        # 基于报告上下文（以及本次研究的任务记忆）创建聊天智能体
         chat_agent = ChatAgentWithMemory(
             report=report,
             config_path="default",
-            headers=None
+            headers=None,
+            task_memory=task_memory,
         )
         
         # 处理聊天
         response_content, tool_calls_metadata = await chat_agent.chat(messages, websocket)
         
+        metadata = {}
+        if tool_calls_metadata:
+            metadata["tool_calls"] = tool_calls_metadata
+        metadata["task_memory_used"] = task_memory_used
+
         # 通过 WebSocket 回传响应
         await websocket.send_json({
             "type": "chat",
             "content": response_content,
             "role": "assistant",
-            "metadata": {
-                "tool_calls": tool_calls_metadata
-            } if tool_calls_metadata else None
+            "metadata": metadata if metadata else None
         })
         
         logger.info(f"聊天响应已发送")

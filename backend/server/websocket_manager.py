@@ -104,7 +104,7 @@ class WebSocketManager:
     再交给 run_agent 跑完整研究；它本身不逐块推送，报告完成后整段返回。
     真正的前端流式输出由 CustomLogsHandler/stream_output 在 run_agent 内部完成。
     """
-    async def start_streaming(self, task, report_type, report_source, source_urls, document_urls, tone, websocket, headers=None, query_domains=[], mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None, logs_handler=None):
+    async def start_streaming(self, task, report_type, report_source, source_urls, document_urls, tone, websocket, headers=None, query_domains=[], mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None, logs_handler=None, return_researcher=False):
         """转发研究请求给 run_agent，返回完整报告（流式输出由日志处理器完成）。"""
         tone = Tone[tone]
         # 在此加入自定义 JSON 配置文件的路径
@@ -122,6 +122,7 @@ class WebSocketManager:
             headers=headers,
             query_domains=query_domains,
             config_path=config_path,
+            return_researcher=return_researcher,
             mcp_enabled=mcp_enabled,
             mcp_strategy=mcp_strategy,
             mcp_configs=mcp_configs,
