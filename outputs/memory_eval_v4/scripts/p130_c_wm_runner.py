@@ -448,6 +448,8 @@ def _task_state_dict(researcher) -> dict | None:
             # plan/88：事实级账本（信息位明细与是否通过校验），供事实级声明与重放
             "slots": [dict(slot) for slot in (getattr(facet, "slots", []) or []) if isinstance(slot, dict)],
             "facts_source": getattr(facet, "facts_source", ""),
+            # plan/90：报告明确说“没有”的具体事项
+            "report_absences": [dict(entry) for entry in (getattr(facet, "report_absences", []) or []) if isinstance(entry, dict)],
         }
         for facet in getattr(state, "facets", [])
     ]
