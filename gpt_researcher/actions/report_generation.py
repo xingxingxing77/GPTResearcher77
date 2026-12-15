@@ -281,6 +281,7 @@ async def generate_report(
     headers=None,
     prompt_family: type[PromptFamily] | PromptFamily = PromptFamily,
     available_images: list = None,
+    extra_system_instruction: str = "",
     **kwargs
 ):
     """
@@ -313,6 +314,8 @@ async def generate_report(
     system_prefix = (
         f"{agent_role_prompt}\n\n{CONTEXT_DATA_DECLARATION}\n\n{CONTEXT_OUTPUT_RULE}"
     )
+    if extra_system_instruction:
+        system_prefix = f"{system_prefix}\n\n{extra_system_instruction}"
 
     if report_type == "subtopic_report":
         content = f"{generate_prompt(query, existing_headers, relevant_written_contents, main_topic, context, report_format=cfg.report_format, tone=tone, total_words=cfg.total_words, language=cfg.language)}"

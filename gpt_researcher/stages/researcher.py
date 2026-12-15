@@ -19,6 +19,11 @@ from ..actions.query_processing import get_search_results, plan_research_outline
 from ..actions.utils import stream_output
 from ..context.model import FacetStatus, Origin, Purpose
 from ..context.selectors import DEFAULT_WEB_MAX_RESULTS, format_context_items
+from ..context.session_reuse import (
+    build_reused_source,
+    find_conflict,
+    select_reuse_candidates,
+)
 from ..document import DocumentLoader, LangChainDocumentLoader, OnlineDocumentLoader
 from ..memory.episodic import RunSnapshot
 from ..retrieval.multi_source import MultiSourceOrchestrator
@@ -904,15 +909,10 @@ class ResearchConductor:
                 sub_queries,
             )
 
-        # 使用 asyncio.gather 异步处理各子查询
+        # 使用 asyncio.gather 异步处理各子查询（plan/94：先按会话复用上一轮证据）
         try:
-            context = list(
-                await asyncio.gather(
-                    *[
-                        self._process_sub_query(sub_query, scraped_data, query_domains)
-                        for sub_query in sub_queries
-                    ]
-                )
+            context = await self._collect_sub_query_contexts(
+                sub_queries, scraped_data, query_domains, ledger_enabled
             )
             retry_enabled = bool(
                 getattr(self.researcher.cfg, "working_memory_retry", False)
@@ -986,6 +986,232 @@ class ResearchConductor:
         except Exception as e:
             self.logger.error(f"网络搜索出错：{e}", exc_info=True)
             return []
+
+    async def _collect_sub_query_contexts(
+        self,
+        sub_queries: list[str],
+        scraped_data: list | None,
+        query_domains: list | None,
+        ledger_enabled: bool,
+    ) -> list[str]:
+        """plan/94：逐子查询收集上下文；有上一轮会话证据时先匹配、能覆盖就跳过检索。"""
+        reuse_state = getattr(self.researcher, "session_reuse", None)
+        if not isinstance(reuse_state, dict):
+            return list(
+                await asyncio.gather(
+                    *[
+                        self._process_sub_query(sub_query, scraped_data, query_domains)
+                        for sub_query in sub_queries
+                    ]
+                )
+            )
+
+        rc = self.researcher.research_context
+        try:
+            enabled = bool(reuse_state.get("enabled"))
+            meta: dict = {
+                "enabled": enabled,
+                "source_research_id": str(reuse_state.get("source_research_id") or ""),
+                "source_saved_at": str(reuse_state.get("source_saved_at") or ""),
+                "skipped_reason": str(reuse_state.get("skipped_reason") or ""),
+                "reused": [],
+                "skipped_retrieval_count": 0,
+                "unmatched_subqueries": 0,
+                "conflicts": [],
+            }
+            reuse_active = enabled and ledger_enabled and bool(reuse_state.get("evidence"))
+            if not reuse_active:
+                if not ledger_enabled:
+                    meta["skipped_reason"] = meta["skipped_reason"] or "ledger_off"
+                meta["unmatched_subqueries"] = len(sub_queries)
+                rc.set_reuse_meta(meta)
+                return list(
+                    await asyncio.gather(
+                        *[
+                            self._process_sub_query(sub_query, scraped_data, query_domains)
+                            for sub_query in sub_queries
+                        ]
+                    )
+                )
+
+            assignments = select_reuse_candidates(
+                sub_queries,
+                reuse_state.get("evidence") or [],
+                reuse_state.get("sub_queries") or [],
+            )
+            by_index = {item["query_index"]: item for item in assignments}
+            results: list[str] = [""] * len(sub_queries)
+            retrieved: set[int] = set()
+
+            async def _run_retrieval(indices: list[int]) -> None:
+                if not indices:
+                    return
+                gathered = await asyncio.gather(
+                    *[
+                        self._process_sub_query(
+                            sub_queries[index], scraped_data, query_domains
+                        )
+                        for index in indices
+                    ]
+                )
+                for index, content in zip(indices, gathered):
+                    results[index] = content
+                retrieved.update(indices)
+
+            initial = [
+                index
+                for index in range(len(sub_queries))
+                if not by_index[index]["candidates"]
+            ]
+            await _run_retrieval(initial)
+
+            # 冲突检测：本轮新检索来源与已选上一轮证据同链接/同标题但内容不同 →
+            # 以新检索为准，移除旧证据；子查询若因此没有可用证据，改为普通检索。
+            while True:
+                new_docs = [
+                    doc
+                    for doc in rc.sources
+                    if getattr(doc, "origin", None) != Origin.PREFETCHED
+                ]
+                newly_empty: list[int] = []
+                for index, item in by_index.items():
+                    candidates = item["candidates"]
+                    if not candidates:
+                        continue
+                    kept = []
+                    for candidate in candidates:
+                        conflict = find_conflict(candidate, new_docs)
+                        if conflict is None:
+                            kept.append(candidate)
+                        else:
+                            meta["conflicts"].append(
+                                {
+                                    "old_citation_id": candidate.get("citation_id"),
+                                    "url": str(candidate.get("url") or ""),
+                                    "title": str(candidate.get("title") or ""),
+                                    "fetched_at": str(candidate.get("fetched_at") or ""),
+                                    "new_url": conflict.get("new_url") or "",
+                                    "new_title": conflict.get("new_title") or "",
+                                    "reason": conflict.get("reason") or "",
+                                    "query": sub_queries[index],
+                                }
+                            )
+                    if len(kept) != len(candidates):
+                        item["candidates"] = kept
+                        if not kept and index not in retrieved:
+                            newly_empty.append(index)
+                if not newly_empty:
+                    break
+                await _run_retrieval(newly_empty)
+
+            for index, item in by_index.items():
+                if not item["candidates"]:
+                    continue
+                content, records = await self._process_reused_sub_query(
+                    sub_queries[index], item["candidates"], reuse_state
+                )
+                results[index] = content
+                meta["reused"].extend(records)
+                meta["skipped_retrieval_count"] += 1
+            meta["unmatched_subqueries"] = sum(
+                1
+                for index in range(len(sub_queries))
+                if not by_index[index]["candidates"]
+            )
+            rc.set_reuse_meta(meta)
+            return results
+        except Exception as exc:
+            self.logger.warning(
+                "会话证据复用失败，回退普通检索：%s", exc, exc_info=True
+            )
+            try:
+                rc.set_reuse_meta(
+                    {
+                        "enabled": False,
+                        "source_research_id": str(
+                            reuse_state.get("source_research_id") or ""
+                        ),
+                        "source_saved_at": str(
+                            reuse_state.get("source_saved_at") or ""
+                        ),
+                        "skipped_reason": "error",
+                        "reused": [],
+                        "skipped_retrieval_count": 0,
+                        "unmatched_subqueries": len(sub_queries),
+                        "conflicts": [],
+                    }
+                )
+            except Exception:
+                pass
+            return list(
+                await asyncio.gather(
+                    *[
+                        self._process_sub_query(sub_query, scraped_data, query_domains)
+                        for sub_query in sub_queries
+                    ]
+                )
+            )
+
+    async def _process_reused_sub_query(
+        self,
+        sub_query: str,
+        candidates: list[dict],
+        reuse_state: dict,
+    ) -> tuple[str, list[dict]]:
+        """plan/94：用上一轮证据直接装配一个子查询的上下文（不调用检索器）。"""
+        rc = self.researcher.research_context
+        ledger_entry = rc.begin_sub_query(sub_query)
+        source_research_id = str(reuse_state.get("source_research_id") or "")
+        source_saved_at = str(reuse_state.get("source_saved_at") or "")
+        docs = []
+        records: list[dict] = []
+        for candidate in candidates:
+            original_text = str(
+                candidate.get("text") or candidate.get("excerpt") or ""
+            )
+            doc = build_reused_source(
+                candidate,
+                source_research_id=source_research_id,
+                source_saved_at=source_saved_at,
+            )
+            if doc is None:
+                continue
+            scoped = rc.observe_scoped([doc])
+            for observed in scoped:
+                rc.mark_reused_source(
+                    observed.citation_id,
+                    source_research_id=str(
+                        candidate.get("source_research_id") or source_research_id
+                    ),
+                    fetched_at=str(
+                        candidate.get("fetched_at") or source_saved_at or ""
+                    ),
+                    original_text=original_text,
+                )
+                if observed not in docs:
+                    docs.append(observed)
+                records.append(
+                    {
+                        "old_citation_id": candidate.get("citation_id"),
+                        "new_citation_id": observed.citation_id,
+                        "url": observed.url,
+                        "title": str(candidate.get("title") or ""),
+                        "fetched_at": str(
+                            candidate.get("fetched_at") or source_saved_at or ""
+                        ),
+                        "query": sub_query,
+                    }
+                )
+        if ledger_entry is not None and docs:
+            rc.link_evidence(ledger_entry.query_id, docs)
+        if docs:
+            combined = format_context_items(
+                docs, top_n=DEFAULT_WEB_MAX_RESULTS
+            ).strip()
+            rc.finish_sub_query(sub_query, "done")
+            return combined, records
+        rc.finish_sub_query(sub_query, "done")
+        return "", records
 
     async def _process_sub_query(
         self,

@@ -26,6 +26,11 @@ from ..utils.llm import construct_subtopics, create_chat_completion
 
 logger = logging.getLogger("research")
 
+_SESSION_REUSE_INSTRUCTION = (
+    "部分来源复用自上一轮研究（来源标题和内容开头已标注“复用自上一轮研究”及抓取日期）。"
+    "引用这些来源时，请说明其来自上一轮研究及抓取日期，不要把它们说成本轮新抓取的资料。"
+)
+
 
 def _no_source_refusal(query: str) -> str:
     """上下文为空时的固定拒答文案（write_report 直接返回它，不调模型）。"""
@@ -854,6 +859,9 @@ class ReportGenerator:
         report_params["context"] = context
         report_params["custom_prompt"] = custom_prompt
         report_params["available_images"] = available_images  # 传入预生成的图片
+        reuse_meta = getattr(self.researcher.research_context, "reuse_meta", None)
+        if isinstance(reuse_meta, dict) and reuse_meta.get("reused"):
+            report_params["extra_system_instruction"] = _SESSION_REUSE_INSTRUCTION
 
         if self.researcher.report_type == "subtopic_report":
             report_params.update({

@@ -23,7 +23,12 @@ import hashlib
 
 from .multi_agent_runner import run_multi_agent_task
 from .error_messages import friendly_error
-from .task_memory_store import load_task_memory, save_task_memory_from_researcher
+from .task_memory_store import (
+    load_task_memory,
+    load_task_memory_for_session,
+    resolve_and_build_reuse,
+    save_task_memory_from_researcher,
+)
 
 # 导入聊天智能体
 try:
@@ -189,6 +194,11 @@ async def handle_start_command(websocket, data: str, manager):
 
     sanitized_filename = sanitize_filename(f"task_{int(time.time())}_{task}")
     memory_id = str(json_data.get("research_id") or sanitized_filename)
+    session_ctx = await resolve_and_build_reuse(
+        session_id=json_data.get("session_id"),
+        parent_research_id=json_data.get("parent_research_id"),
+        exclude_research_id=memory_id,
+    )
 
     result = await manager.start_streaming(
         task,
@@ -206,6 +216,7 @@ async def handle_start_command(websocket, data: str, manager):
         max_search_results,
         logs_handler=logs_handler,
         return_researcher=True,
+        session_reuse=session_ctx.get("reuse_payload"),
     )
     if isinstance(result, tuple):
         report, researcher = result
@@ -213,7 +224,12 @@ async def handle_start_command(websocket, data: str, manager):
         report, researcher = result, None
     if researcher is not None:
         try:
-            await save_task_memory_from_researcher(researcher, memory_id)
+            await save_task_memory_from_researcher(
+                researcher,
+                memory_id,
+                session_id=session_ctx.get("session_id"),
+                parent_research_id=session_ctx.get("parent_research_id"),
+            )
         except Exception as exc:
             logger.warning("保存任务记忆快照 %s 失败（不影响报告）：%s", memory_id, exc)
     report = str(report)
@@ -240,6 +256,7 @@ async def handle_chat_command(websocket, data: str):
         report = chat_data.get("report", "")
         messages = chat_data.get("messages", [])
         research_id = chat_data.get("research_id")
+        session_id = chat_data.get("session_id")
         
         # 若只提供了 message，则转换为 messages 格式
         if message and not messages:
@@ -263,6 +280,8 @@ async def handle_chat_command(websocket, data: str):
             return
         
         task_memory = await load_task_memory(research_id)
+        if task_memory is None and session_id:
+            task_memory = await load_task_memory_for_session(session_id)
         task_memory_used = task_memory is not None
 
         # 基于报告上下文（以及本次研究的任务记忆）创建聊天智能体

@@ -38,6 +38,7 @@ from .selectors.base import ScoredDocument, SelectionResult, format_context_item
 from .selectors.dedupe import DedupeSelector
 from .selectors.relevance import DEFAULT_WEB_MAX_RESULTS, RelevanceSelector
 from .selectors.trust import TrustSelector
+from .session_reuse import SESSION_REUSE_MAX_EVIDENCE, SESSION_REUSE_TEXT_CHARS
 
 logger = logging.getLogger("research")
 
@@ -193,6 +194,9 @@ class ResearchContext:
             constraints=list(constraints or []),
         )
         self._learning_keys: set[tuple[str, str]] = set()
+        # plan/94：跨轮会话复用的记录（只读元数据；不影响现有账本字段语义）。
+        self._reuse_meta: dict[str, Any] | None = None
+        self._reused_provenance: dict[int, dict[str, Any]] = {}
         self._trust: TrustSelector | None = None
         if deps is not None:
             self._trust = TrustSelector(
@@ -533,7 +537,46 @@ class ResearchContext:
             return None
         return counts["met"] / counts["total"]
 
-    def export_task_memory(self, research_id: str = "") -> dict:
+    def set_reuse_meta(self, meta: dict | None) -> None:
+        """plan/94：记录本轮会话复用情况（来源、复用证据、跳过检索数、冲突）。"""
+        self._reuse_meta = dict(meta) if isinstance(meta, dict) else None
+
+    @property
+    def reuse_meta(self) -> dict | None:
+        return dict(self._reuse_meta) if isinstance(self._reuse_meta, dict) else None
+
+    def mark_reused_source(
+        self,
+        citation_id: int,
+        *,
+        source_research_id: str,
+        fetched_at: str,
+        original_text: str,
+    ) -> None:
+        """plan/94：给一条复用来源登记来源研究、抓取日期与原始文本。"""
+        try:
+            key = int(citation_id)
+        except Exception:
+            return
+        self._reused_provenance[key] = {
+            "source_research_id": str(source_research_id or ""),
+            "fetched_at": str(fetched_at or ""),
+            "original_text": str(original_text or ""),
+        }
+
+    def has_reused_sources(self) -> bool:
+        return bool(self._reused_provenance)
+
+    def reused_provenance(self, citation_id: int) -> dict | None:
+        item = self._reused_provenance.get(citation_id)
+        return dict(item) if item else None
+
+    def export_task_memory(
+        self,
+        research_id: str = "",
+        session_id: str = "",
+        parent_research_id: str = "",
+    ) -> dict:
         """plan/93：导出本次任务的紧凑记忆快照（纯数据，零 I/O、零模型调用）。
 
         只读任务账本与来源账本；不修改任何字段。证据短摘句来自本次任务已抓取的
@@ -652,14 +695,46 @@ class ResearchContext:
             for item in state.open_questions[:_TASK_MEMORY_MAX_OPEN_QUESTIONS]
         ]
 
+        reuse_evidence: list[dict] = []
+        for ref in state.evidence:
+            if len(reuse_evidence) >= SESSION_REUSE_MAX_EVIDENCE:
+                truncated = True
+                break
+            source = sources_by_id.get(ref.citation_id)
+            if source is None:
+                continue
+            provenance = self._reused_provenance.get(ref.citation_id) or {}
+            raw_text = provenance.get("original_text") or source.content
+            text = _snapshot_excerpt(raw_text, SESSION_REUSE_TEXT_CHARS)
+            if not text:
+                continue
+            fetched = getattr(source, "fetched_at", None)
+            fetched_at = str(provenance.get("fetched_at") or "")
+            if not fetched_at and fetched is not None:
+                fetched_at = fetched.isoformat()
+            item = {
+                "citation_id": ref.citation_id,
+                "title": _snapshot_clip(str(source.title or ""), _TASK_MEMORY_TITLE_CHARS),
+                "url": _snapshot_clip(str(source.url or ref.url or ""), _TASK_MEMORY_URL_CHARS),
+                "text": text,
+                "fetched_at": fetched_at,
+            }
+            if provenance.get("source_research_id"):
+                item["source_research_id"] = str(provenance["source_research_id"])
+            reuse_evidence.append(item)
+
         snapshot: dict = {
             "version": TASK_MEMORY_VERSION,
             "research_id": str(research_id or ""),
+            "session_id": str(session_id or research_id or ""),
+            "parent_research_id": str(parent_research_id or ""),
             "saved_at": datetime.now().isoformat(timespec="seconds"),
             "query": str(state.core_query or ""),
             "role": state.role,
             "facets": facets_snapshot,
             "evidence": evidence_snapshot,
+            "reuse_evidence": reuse_evidence,
+            "reuse": dict(self._reuse_meta) if isinstance(self._reuse_meta, dict) else None,
             "sub_queries": sub_queries_snapshot,
             "open_questions": open_questions_snapshot,
             "learnings": learnings_snapshot,
@@ -677,6 +752,8 @@ class ResearchContext:
                 snapshot["learnings"].pop()
             elif snapshot["open_questions"]:
                 snapshot["open_questions"].pop()
+            elif snapshot["reuse_evidence"]:
+                snapshot["reuse_evidence"].pop()
             elif snapshot["facets"]:
                 snapshot["facets"].pop()
             elif snapshot["sub_queries"]:

@@ -39,7 +39,7 @@ def _build_context() -> ResearchContext:
     rc = ResearchContext(core_query="测试研究问题", role="分析师")
     docs = rc.observe(
         [
-            _make_doc("https://a.example/1", "第一份来源的正文 " * 60 + "TAILMARKER", title="来源一"),
+            _make_doc("https://a.example/1", "第一份来源的正文 " * 300 + "TAILMARKER", title="来源一"),
             _make_doc("https://a.example/2", "第二份来源只有一小段。", title="来源二"),
         ]
     )
@@ -560,9 +560,11 @@ def test_websocket_start_saves_task_memory_with_research_id(monkeypatch, tmp_pat
     async def _fake_generate_files(report, filename):
         return {"pdf": "a.pdf", "docx": "a.docx", "md": "a.md"}
 
-    async def _fake_save(researcher, research_id):
+    async def _fake_save(researcher, research_id, session_id=None, parent_research_id=None):
         saved["research_id"] = research_id
         saved["researcher"] = researcher
+        saved["session_id"] = session_id
+        saved["parent_research_id"] = parent_research_id
         return True
 
     class _FakeWebSocket:

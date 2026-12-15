@@ -241,6 +241,7 @@ export const useWebSocket = (
         mcp_strategy: mcp_strategy || 'fast',
         mcp_configs: mcp_configs || [],
         research_id: run.researchId,
+        session_id: run.researchId,
       };
 
       try {

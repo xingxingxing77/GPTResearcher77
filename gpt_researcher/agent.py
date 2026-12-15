@@ -81,6 +81,7 @@ class GPTResearcher:
         visited_urls: set | None = None,
         verbose: bool = True,
         context=None,
+        session_reuse: dict | None = None,
         headers: dict | None = None,
         max_subtopics: int = 5,
         log_handler=None,
@@ -190,6 +191,8 @@ class GPTResearcher:
 
         # 上下文账本：全项目唯一的上下文权威（M1 起 context 为其派生视图）。
         # 依赖在 memory 就绪后注入，供 recall 的选择链使用。
+        # plan/94：上一轮任务记忆里可复用的证据（由后端按会话解析后传入）。
+        self.session_reuse = session_reuse if isinstance(session_reuse, dict) else None
         _json_handler = get_task_json_handler()
         self.research_context = ResearchContext(
             core_query=query,
@@ -884,9 +887,18 @@ class GPTResearcher:
         """
         return self.context
 
-    def export_task_memory(self, research_id: str = "") -> dict:
-        """plan/93：导出本次任务的紧凑记忆快照（纯数据，零模型调用）。"""
-        return self.research_context.export_task_memory(research_id=research_id)
+    def export_task_memory(
+        self,
+        research_id: str = "",
+        session_id: str = "",
+        parent_research_id: str = "",
+    ) -> dict:
+        """plan/93/94：导出本次任务的紧凑记忆快照（纯数据，零模型调用）。"""
+        return self.research_context.export_task_memory(
+            research_id=research_id,
+            session_id=session_id,
+            parent_research_id=parent_research_id,
+        )
 
     def get_costs(self) -> float:
         """获取累计的 API 总成本。

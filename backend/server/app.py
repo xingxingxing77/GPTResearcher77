@@ -35,7 +35,12 @@ from gpt_researcher.utils.enum import ReportType, Tone
 from chat.chat import ChatAgentWithMemory
 
 from server.report_store import ReportStore
-from server.task_memory_store import load_task_memory, save_task_memory_from_researcher
+from server.task_memory_store import (
+    load_task_memory,
+    load_task_memory_for_session,
+    resolve_and_build_reuse,
+    save_task_memory_from_researcher,
+)
 from server.error_messages import friendly_error
 
 # MongoDB 服务已移除——不再需要数据库持久化
@@ -61,6 +66,8 @@ class ResearchRequest(BaseModel):
     repo_name: str
     branch_name: str
     generate_in_background: bool = True
+    session_id: str | None = None
+    parent_research_id: str | None = None
 
 
 class ChatRequest(BaseModel):
@@ -69,6 +76,7 @@ class ChatRequest(BaseModel):
     report: str
     messages: List[Dict[str, Any]]
     research_id: str | None = None
+    session_id: str | None = None
 
 
 @asynccontextmanager
@@ -310,6 +318,11 @@ async def add_report_chat_message(research_id: str, request: Request):
 这里负责后端文件产物与 API 响应结构；后台模式下由 BackgroundTasks 调度。
 """
 async def write_report(research_request: ResearchRequest, research_id: str = None):
+    session_ctx = await resolve_and_build_reuse(
+        session_id=getattr(research_request, "session_id", None),
+        parent_research_id=getattr(research_request, "parent_research_id", None),
+        exclude_research_id=research_id,
+    )
     report_information = await run_agent(
         task=research_request.task,
         report_type=research_request.report_type,
@@ -322,7 +335,8 @@ async def write_report(research_request: ResearchRequest, research_id: str = Non
         headers=research_request.headers,
         query_domains=[],
         config_path="",
-        return_researcher=True
+        return_researcher=True,
+        session_reuse=session_ctx.get("reuse_payload"),
     )
 
     docx_path = await write_md_to_word(report_information[0], research_id)
@@ -330,7 +344,12 @@ async def write_report(research_request: ResearchRequest, research_id: str = Non
     if research_request.report_type != ReportType.MultiAgents.value:
         report, researcher = report_information
         try:
-            await save_task_memory_from_researcher(researcher, research_id)
+            await save_task_memory_from_researcher(
+                researcher,
+                research_id,
+                session_id=session_ctx.get("session_id"),
+                parent_research_id=session_ctx.get("parent_research_id"),
+            )
         except Exception as exc:
             logger.warning("保存任务记忆快照 %s 失败（不影响报告）：%s", research_id, exc)
         response = {
@@ -416,11 +435,14 @@ async def chat(chat_request: ChatRequest):
         logger.info(f"收到聊天请求，共 {len(chat_request.messages)} 条消息")
 
         task_memory = await load_task_memory(chat_request.research_id)
+        if task_memory is None and chat_request.session_id:
+            task_memory = await load_task_memory_for_session(chat_request.session_id)
         task_memory_used = task_memory is not None
-        if chat_request.research_id:
+        if chat_request.research_id or chat_request.session_id:
             logger.info(
-                "聊天请求 research_id=%s，任务记忆%s",
+                "聊天请求 research_id=%s session_id=%s，任务记忆%s",
                 chat_request.research_id,
+                chat_request.session_id,
                 "已载入" if task_memory_used else "未找到",
             )
 

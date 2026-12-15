@@ -22,6 +22,7 @@ class BasicReport:
         mcp_configs=None,
         mcp_strategy=None,
         max_search_results=None,
+        session_reuse=None,
     ):
         self.query = query
         self.query_domains = query_domains
@@ -56,6 +57,8 @@ class BasicReport:
             gpt_researcher_params["mcp_configs"] = mcp_configs
         if mcp_strategy is not None:
             gpt_researcher_params["mcp_strategy"] = mcp_strategy
+        if session_reuse is not None:
+            gpt_researcher_params["session_reuse"] = session_reuse
 
         self.gpt_researcher = GPTResearcher(**gpt_researcher_params)
 
