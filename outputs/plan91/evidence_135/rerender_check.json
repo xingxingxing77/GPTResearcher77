@@ -1,0 +1,135 @@
+{
+ "units": 12,
+ "old_absence_lines": 89,
+ "new_absence_lines": 44,
+ "old_max_lines_per_unit": 13,
+ "new_max_lines_per_unit": 7,
+ "old_max_line_len": 283,
+ "new_max_line_len": 347,
+ "unique_items_accounted": 160,
+ "unique_quotes_accounted": 89,
+ "checks": [
+  {
+   "task": "PE01",
+   "old_absence_lines": 4,
+   "new_absence_lines": 2,
+   "old_facets": 2,
+   "new_facets": 2,
+   "expected_lines": 2,
+   "labels_accounted": 17,
+   "quotes_accounted": 4
+  },
+  {
+   "task": "PE02",
+   "old_absence_lines": 6,
+   "new_absence_lines": 3,
+   "old_facets": 3,
+   "new_facets": 3,
+   "expected_lines": 3,
+   "labels_accounted": 13,
+   "quotes_accounted": 6
+  },
+  {
+   "task": "PE03",
+   "old_absence_lines": 9,
+   "new_absence_lines": 5,
+   "old_facets": 5,
+   "new_facets": 5,
+   "expected_lines": 5,
+   "labels_accounted": 10,
+   "quotes_accounted": 9
+  },
+  {
+   "task": "PE04",
+   "old_absence_lines": 11,
+   "new_absence_lines": 3,
+   "old_facets": 3,
+   "new_facets": 3,
+   "expected_lines": 3,
+   "labels_accounted": 13,
+   "quotes_accounted": 11
+  },
+  {
+   "task": "PE05",
+   "old_absence_lines": 5,
+   "new_absence_lines": 4,
+   "old_facets": 4,
+   "new_facets": 4,
+   "expected_lines": 4,
+   "labels_accounted": 5,
+   "quotes_accounted": 5
+  },
+  {
+   "task": "PE06",
+   "old_absence_lines": 9,
+   "new_absence_lines": 3,
+   "old_facets": 3,
+   "new_facets": 3,
+   "expected_lines": 3,
+   "labels_accounted": 12,
+   "quotes_accounted": 9
+  },
+  {
+   "task": "PE07",
+   "old_absence_lines": 4,
+   "new_absence_lines": 3,
+   "old_facets": 3,
+   "new_facets": 3,
+   "expected_lines": 3,
+   "labels_accounted": 8,
+   "quotes_accounted": 4
+  },
+  {
+   "task": "PE08",
+   "old_absence_lines": 6,
+   "new_absence_lines": 3,
+   "old_facets": 3,
+   "new_facets": 3,
+   "expected_lines": 3,
+   "labels_accounted": 7,
+   "quotes_accounted": 6
+  },
+  {
+   "task": "PE09",
+   "old_absence_lines": 2,
+   "new_absence_lines": 2,
+   "old_facets": 2,
+   "new_facets": 2,
+   "expected_lines": 2,
+   "labels_accounted": 5,
+   "quotes_accounted": 2
+  },
+  {
+   "task": "PE10",
+   "old_absence_lines": 13,
+   "new_absence_lines": 5,
+   "old_facets": 5,
+   "new_facets": 5,
+   "expected_lines": 5,
+   "labels_accounted": 15,
+   "quotes_accounted": 13
+  },
+  {
+   "task": "PE11",
+   "old_absence_lines": 11,
+   "new_absence_lines": 7,
+   "old_facets": 7,
+   "new_facets": 7,
+   "expected_lines": 7,
+   "labels_accounted": 26,
+   "quotes_accounted": 11
+  },
+  {
+   "task": "PE12",
+   "old_absence_lines": 9,
+   "new_absence_lines": 4,
+   "old_facets": 4,
+   "new_facets": 4,
+   "expected_lines": 4,
+   "labels_accounted": 29,
+   "quotes_accounted": 9
+  }
+ ],
+ "failures": [],
+ "pass": true
+}

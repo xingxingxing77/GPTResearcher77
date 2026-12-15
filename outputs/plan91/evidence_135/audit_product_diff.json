@@ -1,0 +1,555 @@
+{
+ "range": "工作区相对 HEAD",
+ "volumes": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_domains/holdout": 8,
+  "outputs/wm_eval_shapes_v3/frozen": 52
+ },
+ "product": {
+  "added_lines": 57,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 109,
+    "literal": "等共 {n} 项",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 110,
+    "literal": "等共 {n} 句",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 111,
+    "literal": "- 另有 {n} 个方面资料未提供（未展开）",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 823,
+    "literal": "（{text}）",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 842,
+    "literal": " {overflow}。",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 844,
+    "literal": " {overflow}。",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 847,
+    "literal": "labels",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 848,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 850,
+    "literal": "f\"- {facet.text}：资料未提供{render_labels(labels)}。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 851,
+    "literal": "f\"原文：{render_quotes(quotes)}\"",
+    "kind": "字符串正文"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "tests": {
+  "added_lines": 110,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1969,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1976,
+    "literal": "问题",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1982,
+    "literal": "资料没有说明原料来源。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1982,
+    "literal": "资料没有说明质检流程。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1982,
+    "literal": "资料没有说明供应商数量。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1985,
+    "literal": "原料来源、质检流程以及供应商数量",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1987,
+    "literal": "原料来源",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1987,
+    "literal": "met",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1987,
+    "literal": "absence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1988,
+    "literal": "质检流程",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1988,
+    "literal": "met",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1988,
+    "literal": "absence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1991,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1991,
+    "literal": "供应商数量",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1991,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1992,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1992,
+    "literal": "额外事项",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1992,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1993,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1993,
+    "literal": "另一事项",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1993,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 1999,
+    "literal": "- 原料来源、质检流程以及供应商数量：资料未提供",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2000,
+    "literal": "原料来源",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2000,
+    "literal": "质检流程",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2000,
+    "literal": "供应商数量",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2000,
+    "literal": "额外事项",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2000,
+    "literal": "另一事项",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2002,
+    "literal": "等共 3 句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2007,
+    "literal": "资料没有说明这些事项。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2008,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2008,
+    "literal": "事项{i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2008,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2009,
+    "literal": "这些事项分别是什么",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2013,
+    "literal": "事项1、事项2、事项3、事项4、事项5、事项6 等共 8 项",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2014,
+    "literal": "事项7",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2014,
+    "literal": "事项8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2018,
+    "literal": "资料没有事项一。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2018,
+    "literal": "资料没有事项二。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2018,
+    "literal": "资料没有事项三。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2021,
+    "literal": "各项情况是什么",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2023,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2023,
+    "literal": "事项一",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2023,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2024,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2024,
+    "literal": "事项二",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2024,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2025,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2025,
+    "literal": "事项三",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2025,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2031,
+    "literal": "等共 3 句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2038,
+    "literal": "方面{i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2039,
+    "literal": "事项{i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2039,
+    "literal": "met",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2039,
+    "literal": "资料没有事项{i}。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2039,
+    "literal": "absence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2045,
+    "literal": "- 另有 2 个方面资料未提供（未展开）",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2046,
+    "literal": "方面{i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2047,
+    "literal": "方面11",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2047,
+    "literal": ".join(lines) and ",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2047,
+    "literal": " not in ",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2051,
+    "literal": "资料没有说明防潮剂。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2054,
+    "literal": "防潮服务有哪些内容",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2055,
+    "literal": "防潮剂",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2055,
+    "literal": "met",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2055,
+    "literal": "absence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2057,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2057,
+    "literal": "防潮剂",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2057,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2058,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2058,
+    "literal": "防潮 剂",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2058,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2062,
+    "literal": "。原文：",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2063,
+    "literal": "防潮剂",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2064,
+    "literal": "原文：",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_answer_coverage.py",
+    "line": 2065,
+    "literal": "等共",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ }
+}

@@ -102,6 +102,14 @@ _DECLARATION_COUNT_LINE = (
     "（为避免列出您没有问到的内容，此处不逐条列出）"
 )
 
+# plan/91：资料未提供小节的展示上限（只影响报告文本，不动账本与判定）。
+_ABSENCE_MAX_LABELS = 6
+_ABSENCE_MAX_QUOTES = 2
+_ABSENCE_MAX_LINES = 10
+_ABSENCE_OVERFLOW_LABELS = "等共 {n} 项"
+_ABSENCE_OVERFLOW_QUOTES = "等共 {n} 句"
+_ABSENCE_OVERFLOW_LINES = "- 另有 {n} 个方面资料未提供（未展开）"
+
 __all__ = [
     "ABSENCE_HEADING",
     "CONFIRMATION_HEADING",
@@ -744,6 +752,8 @@ class ResearchContext:
 
         plan/88：行里点名支撑它的事实标签（最多 2 条引句，和引句上限一致）。
         plan/90：报告明确说“没有”的具体事项（report_absences）按原句分组，同一句里的多个事项一起点名。
+        plan/91：同一方面合并为一行；每行事项最多 6 条、原文最多 2 句，整节最多 10 行；
+        被省略的展示项用“等共 N 项 / 等共 N 句 / 另有 N 个方面”如实计数。
         只印方面原文、事实标签、固定措辞和上游已逐字校验过的报告原句；没有这类方面时整节不出现。
         """
         from ..stages.writer import _normalize_quote_text as normalize_quote
@@ -789,7 +799,11 @@ class ResearchContext:
                     extra_groups.append(group)
                 group["labels"].append(item)
 
-            def render(labels: list[str]) -> str:
+            all_groups = groups + extra_groups
+            if not all_groups:
+                continue
+
+            def render_labels(labels: list[str]) -> str:
                 deduped: list[str] = []
                 seen: set[str] = set()
                 for label in labels:
@@ -799,20 +813,49 @@ class ResearchContext:
                     seen.add(normalized)
                     deduped.append(label)
                 deduped = _drop_facet_duplicate_labels(facet.text, deduped)
-                return f"（{'、'.join(deduped)}）" if deduped else ""
+                if not deduped:
+                    return ""
+                total = len(deduped)
+                shown = deduped[:_ABSENCE_MAX_LABELS]
+                text = "、".join(shown)
+                if total > len(shown):
+                    text += " " + _ABSENCE_OVERFLOW_LABELS.format(n=total)
+                return f"（{text}）"
 
-            if groups:
-                labels = [label for group in groups for label in group["labels"]]
-                quotes = [group["quote"] for group in groups]
-                lines.append(
-                    f"- {facet.text}：资料未提供{render(labels)}。"
-                    f"原文：{_join_display_quotes(quotes)}"
-                )
-            for group in extra_groups:
-                lines.append(
-                    f"- {facet.text}：资料未提供{render(group['labels'])}。"
-                    f"原文：{_join_display_quotes([group['quote']])}"
-                )
+            def render_quotes(quotes: list[str]) -> str:
+                deduped: list[str] = []
+                seen: set[str] = set()
+                for quote in quotes:
+                    normalized = normalize_quote(quote)
+                    if not normalized or normalized in seen:
+                        continue
+                    seen.add(normalized)
+                    deduped.append(quote)
+                if not deduped:
+                    return ""
+                total = len(deduped)
+                shown = deduped[:_ABSENCE_MAX_QUOTES]
+                text = _join_display_quotes(shown)
+                if total > len(shown):
+                    overflow = _ABSENCE_OVERFLOW_QUOTES.format(n=total)
+                    if text.endswith("。"):
+                        text = text[:-1] + f" {overflow}。"
+                    else:
+                        text += f" {overflow}。"
+                return text
+
+            labels = [label for group in all_groups for label in group["labels"]]
+            quotes = [group["quote"] for group in all_groups]
+            lines.append(
+                f"- {facet.text}：资料未提供{render_labels(labels)}。"
+                f"原文：{render_quotes(quotes)}"
+            )
+
+        if len(lines) > _ABSENCE_MAX_LINES:
+            overflow = len(lines) - _ABSENCE_MAX_LINES
+            lines = lines[:_ABSENCE_MAX_LINES] + [
+                _ABSENCE_OVERFLOW_LINES.format(n=overflow)
+            ]
         return lines
 
     # ------------------------------------------------------------ 工作记忆台账

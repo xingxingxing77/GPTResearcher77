@@ -1953,3 +1953,113 @@ def test_absence_extractor_invalid_json_keeps_main_result() -> None:
     assert meta["report_absences"] == [[]]
     assert meta["report_absence_source"] == "fallback"
     assert meta["report_absence_error"] == "parse_failed"
+
+
+# ---------------------------------------------------------------- plan/91：声明合并与限条
+
+def _absence_facet(
+    index: int,
+    text: str,
+    slots: list[dict] | None = None,
+    report_absences: list[dict] | None = None,
+) -> FacetStatus:
+    return FacetStatus(
+        facet_id=index,
+        text=text,
+        answer_status="answered",
+        slots=list(slots or []),
+        report_absences=list(report_absences or []),
+    )
+
+
+def _absence_lines(facets: list[FacetStatus]) -> list[str]:
+    ctx = ResearchContext(core_query="问题")
+    ctx.set_facets(facets)
+    return ctx._absence_lines()
+
+
+def test_absence_lines_merge_same_facet_into_one_line() -> None:
+    q1, q2, q3 = "资料没有说明原料来源。", "资料没有说明质检流程。", "资料没有说明供应商数量。"
+    facet = _absence_facet(
+        1,
+        "原料来源、质检流程以及供应商数量",
+        slots=[
+            _slot("原料来源", "met", q1, kind="absence"),
+            _slot("质检流程", "met", q2, kind="absence"),
+        ],
+        report_absences=[
+            {"item": "供应商数量", "quote": q2},
+            {"item": "额外事项", "quote": q3},
+            {"item": "另一事项", "quote": q3},
+        ],
+    )
+    lines = _absence_lines([facet])
+    assert len(lines) == 1
+    line = lines[0]
+    assert line.startswith("- 原料来源、质检流程以及供应商数量：资料未提供")
+    for label in ("原料来源", "质检流程", "供应商数量", "额外事项", "另一事项"):
+        assert label in line
+    assert "等共 3 句" in line
+    assert q1.rstrip("。") in line and q2.rstrip("。") in line
+
+
+def test_absence_lines_cap_labels_at_six_and_count_rest() -> None:
+    q = "资料没有说明这些事项。"
+    items = [{"item": f"事项{i}", "quote": q} for i in range(1, 9)]
+    facet = _absence_facet(1, "这些事项分别是什么", report_absences=items)
+    lines = _absence_lines([facet])
+    assert len(lines) == 1
+    line = lines[0]
+    assert "事项1、事项2、事项3、事项4、事项5、事项6 等共 8 项" in line
+    assert "事项7" not in line and "事项8" not in line
+
+
+def test_absence_lines_cap_quotes_at_two_and_count_rest() -> None:
+    q1, q2, q3 = "资料没有事项一。", "资料没有事项二。", "资料没有事项三。"
+    facet = _absence_facet(
+        1,
+        "各项情况是什么",
+        report_absences=[
+            {"item": "事项一", "quote": q1},
+            {"item": "事项二", "quote": q2},
+            {"item": "事项三", "quote": q3},
+        ],
+    )
+    line = _absence_lines([facet])[0]
+    assert q1.rstrip("。") in line and q2.rstrip("。") in line
+    assert q3.rstrip("。") not in line
+    assert "等共 3 句" in line
+
+
+def test_absence_lines_cap_lines_at_ten_and_count_rest() -> None:
+    facets = [
+        _absence_facet(
+            i,
+            f"方面{i}",
+            slots=[_slot(f"事项{i}", "met", f"资料没有事项{i}。", kind="absence")],
+        )
+        for i in range(1, 13)
+    ]
+    lines = _absence_lines(facets)
+    assert len(lines) == 11
+    assert lines[-1] == "- 另有 2 个方面资料未提供（未展开）"
+    assert all(f"方面{i}" in lines[i - 1] for i in range(1, 11))
+    assert "方面11" not in "\n".join(lines) and "方面12" not in "\n".join(lines)
+
+
+def test_absence_lines_dedupe_labels_and_quotes() -> None:
+    q = "资料没有说明防潮剂。"
+    facet = _absence_facet(
+        1,
+        "防潮服务有哪些内容",
+        slots=[_slot("防潮剂", "met", q, kind="absence")],
+        report_absences=[
+            {"item": "防潮剂", "quote": q},
+            {"item": "防潮 剂", "quote": q + " "},
+        ],
+    )
+    line = _absence_lines([facet])[0]
+    labels_part = line.split("。原文：", 1)[0]
+    assert labels_part.count("防潮剂") == 1
+    assert "原文：" + q.rstrip("。") in line
+    assert "等共" not in line

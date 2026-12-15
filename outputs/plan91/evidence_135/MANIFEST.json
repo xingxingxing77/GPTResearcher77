@@ -1,0 +1,30 @@
+{
+ "evidence": "outputs/plan91/evidence_135",
+ "plan": "plan/91",
+ "written_at": "2026-12-15T19:02:49",
+ "head_at_write": "61f210e0d50b8658f52471a3deac12ce69f32019",
+ "result": "声明合并/限条：存档重放 12 单元，资料未提供行数 89→44（每单元最多 13→7 行），每方面合并为一行，事项 6 条/原文 2 句/整节 10 条上限生效且超出有计数交代；正文与其他小节不变；门 1 508/508；审计 0 命中；花费 0。",
+ "file_count": 4,
+ "files": [
+  {
+   "path": "audit_product_diff.json",
+   "bytes": 14584,
+   "sha256": "164db9b3a99378eebcea585a5ef24435ccf362ff6dfa47896fa0aa7dc976defc"
+  },
+  {
+   "path": "gate1_stdout.txt",
+   "bytes": 4736,
+   "sha256": "3c115c2b7510371328d78fd41c34095794ce4a17e569d75c9e12f973362354c9"
+  },
+  {
+   "path": "p135_a_rerender.py",
+   "bytes": 10250,
+   "sha256": "1b58f461e562d6ac6d2ef97326df069e43ffb422efcc36be842f7421cba0fb27"
+  },
+  {
+   "path": "rerender_check.json",
+   "bytes": 2805,
+   "sha256": "d8b869e9bb651b09f7f0a903e07ef460b4c0632117e77eaa228e2f7fe0491e61"
+  }
+ ]
+}
