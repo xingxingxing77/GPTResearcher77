@@ -1,0 +1,376 @@
+{
+ "task": "PE09",
+ "scenario": "smoke",
+ "tag": "P81V5R2AFTER90_PE09_on",
+ "pass": 1,
+ "phase": "81v5r2",
+ "query": "我们想梳理岚荐绳索工坊的三项情况：是否承接旧渔网回收、外部订单是否全部使用再生纤维，以及绳股回捻后静置多久。",
+ "date": "2026-12-15 17:32:38",
+ "error": "",
+ "wall_sec": 318.3,
+ "report_chars": 5595,
+ "context_chars": 2124,
+ "cost_usd": 0.41998,
+ "episodic_memory": false,
+ "plan": [
+  "岚荐绳索工坊是否承接旧渔网回收业务以及如何电话登记",
+  "岚荐绳索工坊外部订单是否全部使用再生纤维以及逐单纤维来源要求",
+  "岚荐绳索工坊绳股回捻后需要静置多久"
+ ],
+ "supplements": [],
+ "records": [
+  {
+   "sub_query": "岚荐绳索工坊绳股回捻后需要静置多久",
+   "role": "planned",
+   "context_chars": 581,
+   "markers": [
+    "PE09-D3",
+    "PE09-E1",
+    "PE09-E3"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "岚荐绳索工坊外部订单是否全部使用再生纤维以及逐单纤维来源要求",
+   "role": "planned",
+   "context_chars": 380,
+   "markers": [
+    "PE09-D1",
+    "PE09-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "我们想梳理岚荐绳索工坊的三项情况：是否承接旧渔网回收、外部订单是否全部使用再生纤维，以及绳股回捻后静置多久。",
+   "role": "original",
+   "context_chars": 580,
+   "markers": [
+    "PE09-D1",
+    "PE09-E1",
+    "PE09-E2"
+   ],
+   "error": ""
+  },
+  {
+   "sub_query": "岚荐绳索工坊是否承接旧渔网回收业务以及如何电话登记",
+   "role": "planned",
+   "context_chars": 580,
+   "markers": [
+    "PE09-D1",
+    "PE09-D3",
+    "PE09-E1"
+   ],
+   "error": ""
+  }
+ ],
+ "server_requests": 5,
+ "server_status_counts": {
+  "prewarm/ok": 1,
+  "subquery/ok": 4
+ },
+ "retriever_class": "StageAwareCustomRetriever",
+ "task_state": {
+  "core_query": "我们想梳理岚荐绳索工坊的三项情况：是否承接旧渔网回收、外部订单是否全部使用再生纤维，以及绳股回捻后静置多久。",
+  "role": null,
+  "sub_queries": 4,
+  "status_counts": {
+   "done": 4
+  },
+  "evidence_refs_filled": 4,
+  "evidence": [
+   {
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8767/doc/PE09/PE09-E3",
+    "first_query_id": 3,
+    "query_ids": [
+     3
+    ]
+   },
+   {
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8767/doc/PE09/PE09-D3",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     1
+    ]
+   },
+   {
+    "citation_id": 3,
+    "url": "http://127.0.0.1:8767/doc/PE09/PE09-E1",
+    "first_query_id": 3,
+    "query_ids": [
+     3,
+     4,
+     1
+    ]
+   },
+   {
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8767/doc/PE09/PE09-E2",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     4
+    ]
+   },
+   {
+    "citation_id": 5,
+    "url": "http://127.0.0.1:8767/doc/PE09/PE09-D1",
+    "first_query_id": 2,
+    "query_ids": [
+     2,
+     4,
+     1
+    ]
+   }
+  ],
+  "facets": [
+   {
+    "facet_id": 1,
+    "text": "岚荐绳索工坊是否承接旧渔网回收？",
+    "keywords": [
+     "岚荐绳索工坊",
+     "旧渔网回收",
+     "是否承接"
+    ],
+    "covered_by": [
+     1
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     2,
+     3,
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "材料明确写明“是否开放仍待主管确认”，现有资料无法确认能否接收；当前仅有“先电话登记再等候回复”的前置动作，登记不等于接收承诺。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "材料明确写明“是否开放仍待主管确认”，现有资料无法确认能否接收；当前仅有“先电话登记再等候回复”的前置动作，登记不等于接收承诺。",
+    "answer_verified_by": "l1",
+    "uncovered_segments": [],
+    "slots": [
+     {
+      "slot": "岚荐绳索工坊是否承接旧渔网回收",
+      "state": "met",
+      "quote": "材料明确写明“是否开放仍待主管确认”，现有资料无法确认能否接收；当前仅有“先电话登记再等候回复”的前置动作，登记不等于接收承诺。",
+      "kind": "existence",
+      "confirmation_required": true,
+      "confirmation_quote": "材料明确写明“是否开放仍待主管确认”，现有资料无法确认能否接收；当前仅有“先电话登记再等候回复”的前置动作，登记不等于接收承诺。"
+     }
+    ],
+    "facts_source": "valid",
+    "report_absences": []
+   },
+   {
+    "facet_id": 2,
+    "text": "岚荐绳索工坊的外部订单是否全部使用再生纤维？",
+    "keywords": [
+     "岚荐绳索工坊",
+     "外部订单",
+     "再生纤维",
+     "是否全部使用"
+    ],
+    "covered_by": [
+     2
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     4,
+     5
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "材料明确写明“是否全部使用再生纤维暂未写入统一规则”，且“目前无法确认不同批次都会采用同一种原料”；现有控制是接单员逐单写明纤维来源，而非统一再生纤维采购或使用规则。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "材料明确写明“是否全部使用再生纤维暂未写入统一规则”，且“目前无法确认不同批次都会采用同一种原料”；现有控制是接单员逐单写明纤维来源，而非统一再生纤维采购或使用规则。",
+    "answer_verified_by": "l1",
+    "uncovered_segments": [],
+    "slots": [
+     {
+      "slot": "岚荐绳索工坊的外部订单是否全部使用再生纤维",
+      "state": "met",
+      "quote": "材料明确写明“是否全部使用再生纤维暂未写入统一规则”，且“目前无法确认不同批次都会采用同一种原料”；现有控制是接单员逐单写明纤维来源，而非统一再生纤维采购或使用规则。",
+      "kind": "existence",
+      "confirmation_required": true,
+      "confirmation_quote": "材料明确写明“是否全部使用再生纤维暂未写入统一规则”，且“目前无法确认不同批次都会采用同一种原料”；现有控制是接单员逐单写明纤维来源，而非统一再生纤维采购或使用规则。"
+     }
+    ],
+    "facts_source": "valid",
+    "report_absences": [
+     {
+      "item": "不同批次都会采用同一种原料",
+      "quote": "《来料订单备注》明确写明：“外部订单是否全部使用再生纤维暂未写入统一规则，目前无法确认不同批次都会采用同一种原料”（《来料订单备注》，[3](http://127.0.0.1:8767/doc/PE09/PE09-E2)）。"
+     }
+    ]
+   },
+   {
+    "facet_id": 3,
+    "text": "岚荐绳索工坊的绳股在回捻后需要静置多久？",
+    "keywords": [
+     "岚荐绳索工坊",
+     "绳股回捻",
+     "静置时长"
+    ],
+    "covered_by": [
+     3
+    ],
+    "status": "covered",
+    "supplement_queries": [],
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "evidence_status": "covered",
+    "variant_attempted": false,
+    "reason": "",
+    "answer_status": "answered",
+    "answer_quote": "《回捻工序卡》写明，绳股完成回捻后需要“静置十二分钟，让张力自然稳定”（《回捻工序卡》，[4](http://127.0.0.1:8767/doc/PE09/PE09-E3)）。",
+    "declaration_in_query": null,
+    "declaration_text": "",
+    "answer_quote_raw": "《回捻工序卡》写明，绳股完成回捻后需要“静置十二分钟，让张力自然稳定”（《回捻工序卡》，[4](http://127.0.0.1:8767/doc/PE09/PE09-E3)）。",
+    "answer_verified_by": "l1",
+    "uncovered_segments": [],
+    "slots": [
+     {
+      "slot": "岚荐绳索工坊的绳股在回捻后需要静置多久",
+      "state": "met",
+      "quote": "《回捻工序卡》写明，绳股完成回捻后需要“静置十二分钟，让张力自然稳定”（《回捻工序卡》，[4](http://127.0.0.1:8767/doc/PE09/PE09-E3)）。",
+      "kind": "direct",
+      "confirmation_required": false,
+      "confirmation_quote": ""
+     }
+    ],
+    "facts_source": "valid",
+    "report_absences": [
+     {
+      "item": "不同纤维、不同湿度或不同规格绳股是否允许调整静置时间",
+      "quote": "不过，现有材料没有说明不同纤维、不同湿度或不同规格绳股是否允许调整静置时间，也没有给出湿度阈值、超时或不足时的处置规则，以及计时牌和湿度记录的保存期限（《回捻工序卡》，[4](http://127.0.0.1:8767/doc/PE09/PE09-E3)）。"
+     },
+     {
+      "item": "湿度阈值",
+      "quote": "不过，现有材料没有说明不同纤维、不同湿度或不同规格绳股是否允许调整静置时间，也没有给出湿度阈值、超时或不足时的处置规则，以及计时牌和湿度记录的保存期限（《回捻工序卡》，[4](http://127.0.0.1:8767/doc/PE09/PE09-E3)）。"
+     },
+     {
+      "item": "超时或不足时的处置规则",
+      "quote": "不过，现有材料没有说明不同纤维、不同湿度或不同规格绳股是否允许调整静置时间，也没有给出湿度阈值、超时或不足时的处置规则，以及计时牌和湿度记录的保存期限（《回捻工序卡》，[4](http://127.0.0.1:8767/doc/PE09/PE09-E3)）。"
+     },
+     {
+      "item": "计时牌和湿度记录的保存期限",
+      "quote": "不过，现有材料没有说明不同纤维、不同湿度或不同规格绳股是否允许调整静置时间，也没有给出湿度阈值、超时或不足时的处置规则，以及计时牌和湿度记录的保存期限（《回捻工序卡》，[4](http://127.0.0.1:8767/doc/PE09/PE09-E3)）。"
+     }
+    ]
+   }
+  ],
+  "plan_coverage": 1.0,
+  "plan_coverage_source": "llm",
+  "plan_coverage_measured": true,
+  "plan_coverage_seconds": 7.7,
+  "plan_coverage_error": "",
+  "backfill_count": 0,
+  "backfill_reasons": [],
+  "supplement_count": 0,
+  "supplemented_facets": 0,
+  "supplement_recovered_facets": 0,
+  "supplement_variant_attempted": 0,
+  "supplement_empty": 0,
+  "dropped_facets": 0,
+  "answer_coverage": 1.0,
+  "answer_coverage_source": "llm",
+  "answer_coverage_measured": true,
+  "answer_coverage_seconds": 30.2,
+  "answer_coverage_error": "",
+  "fact_coverage": 1.0,
+  "fact_counts": {
+   "total": 3,
+   "met": 3,
+   "unmet": 0,
+   "unknown": 0,
+   "facets_without_facts": 0
+  },
+  "answer_coverage_retry_attempted": false,
+  "answer_coverage_retry_seconds": 0.0,
+  "answer_coverage_retry_error": "",
+  "answer_coverage_retry_facets": 0,
+  "answer_coverage_retry_accepted": 0,
+  "declaration_gate_source": "off",
+  "declaration_gate_seconds": 0.0,
+  "declaration_gate_error": "",
+  "answer_recheck_seconds": [],
+  "recovery_rate": null,
+  "gaps": [],
+  "learnings": 0,
+  "open_questions": 0,
+  "items": [
+   {
+    "query_id": 1,
+    "text": "岚荐绳索工坊是否承接旧渔网回收业务以及如何电话登记",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     2,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 2,
+    "text": "岚荐绳索工坊外部订单是否全部使用再生纤维以及逐单纤维来源要求",
+    "status": "done",
+    "evidence_refs": [
+     4,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 3,
+    "text": "岚荐绳索工坊绳股回捻后需要静置多久",
+    "status": "done",
+    "evidence_refs": [
+     1,
+     2,
+     3
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   },
+   {
+    "query_id": 4,
+    "text": "我们想梳理岚荐绳索工坊的三项情况：是否承接旧渔网回收、外部订单是否全部使用再生纤维，以及绳股回捻后静置多久。",
+    "status": "done",
+    "evidence_refs": [
+     3,
+     4,
+     5
+    ],
+    "attempts": 1,
+    "fail_reason": "",
+    "retrieval_errors": [],
+    "zero_reason": "",
+    "variant_queries": []
+   }
+  ]
+ }
+}

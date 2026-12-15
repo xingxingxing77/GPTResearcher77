@@ -267,7 +267,7 @@ def main() -> int:
                         raw_quotes.append(quote)
             raw_quotes = raw_quotes[:2]
             if not raw_quotes:
-                absence_quote_failures.append({"task_id": tid, "line": line["text"], "reason": "empty_quote"})
+                # plan/90：这类行可能只由 report_absences 支撑，由 report_absence_quotes_verified 检查
                 continue
             for quote in raw_quotes:
                 if writer_mod._normalize_quote_text(quote) not in writer_mod._normalize_quote_text(body):
@@ -279,7 +279,8 @@ def main() -> int:
                 absence_display_mismatches.append({"task_id": tid, "line": line["text"]})
         for index in absent_facet_indexes:
             facet_text = str(facets[index].get("text") or "")
-            if any(line["text"] == facet_text for line in decl_lines):
+            gap_line = next((line for line in decl_lines if line["text"] == facet_text), None)
+            if gap_line and ("报告未回答" in gap_line["marker"] or "未能确认" in gap_line["marker"]):
                 absence_in_gap.append(f"{tid}#{index}")
 
         # plan/88：事实级声明检查（标签来自 info 位，还原成方面原文片段）
