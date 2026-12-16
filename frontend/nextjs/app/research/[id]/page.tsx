@@ -7,6 +7,8 @@ import { preprocessOrderedData } from "@/utils/dataProcessing";
 import { buildBackendUrl, resolveBackendHost } from "@/helpers/backendUrl";
 import { DEFAULT_CHAT_BOX_SETTINGS, normalizeChatBoxSettings } from "@/config/researchOptions";
 import { ChatBoxSettings, Data, ChatData, ChatMessage, QuestionData } from "@/types/data";
+import { buildContinueRequest, stageContinueRequest } from "@/helpers/researchSession";
+import ContinueResearchButton from "@/components/research/ContinueResearchButton";
 import { toast } from "react-hot-toast";
 import { useIsMobile } from "@/hooks/useIsMobile";
 
@@ -41,6 +43,7 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
   const [allLogs, setAllLogs] = useState<any[]>([]);
   const [isStopped, setIsStopped] = useState(false);
   const [currentResearchId, setCurrentResearchId] = useState<string | null>(null);
+  const [reportSessionId, setReportSessionId] = useState<string>(id);
   const [isProcessingChat, setIsProcessingChat] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const isMobile = useIsMobile();
@@ -155,6 +158,11 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
             setQuestion(data.report.question);
             setAnswer(data.report.answer || '');
             setReportType(typeof data.report.report_type === 'string' ? data.report.report_type : '');
+            setReportSessionId(
+              typeof data.report.session_id === 'string' && data.report.session_id.trim()
+                ? data.report.session_id
+                : id
+            );
             setOrderedData(Array.isArray(data.report.orderedData) ? data.report.orderedData : []);
             setStoredOnServer(true);
             setCurrentResearchId(id);
@@ -187,6 +195,11 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
             setQuestion(localItem.question);
             setAnswer(localItem.answer || '');
             setReportType(typeof localItem.report_type === 'string' ? localItem.report_type : '');
+            setReportSessionId(
+              typeof localItem.session_id === 'string' && localItem.session_id.trim()
+                ? localItem.session_id
+                : id
+            );
             setOrderedData(Array.isArray(localItem.orderedData) ? localItem.orderedData : []);
             setServerChatMessages(Array.isArray(localItem.chatMessages) ? localItem.chatMessages : []);
             setStoredOnServer(false);
@@ -218,6 +231,11 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
           setQuestion(localItem.question);
           setAnswer(localItem.answer || '');
           setReportType(typeof localItem.report_type === 'string' ? localItem.report_type : '');
+          setReportSessionId(
+            typeof localItem.session_id === 'string' && localItem.session_id.trim()
+              ? localItem.session_id
+              : id
+          );
           setOrderedData(Array.isArray(localItem.orderedData) ? localItem.orderedData : []);
           setServerChatMessages(Array.isArray(localItem.chatMessages) ? localItem.chatMessages : []);
           setStoredOnServer(false);
@@ -239,6 +257,8 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
             orderedData: Array.isArray(localItem.orderedData) ? JSON.parse(JSON.stringify(localItem.orderedData)) : [],
             chatMessages: Array.isArray(localItem.chatMessages) ? JSON.parse(JSON.stringify(localItem.chatMessages)) : [],
             ...(localItem.report_type ? { report_type: localItem.report_type } : {}),
+            ...(localItem.session_id ? { session_id: localItem.session_id } : {}),
+            ...(localItem.parent_research_id ? { parent_research_id: localItem.parent_research_id } : {}),
           };
           
           const saveResponse = await fetch(resolveApiUrl('/api/reports'), {
@@ -259,6 +279,11 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
           setQuestion(localItem.question);
           setAnswer(localItem.answer || '');
           setReportType(typeof localItem.report_type === 'string' ? localItem.report_type : '');
+          setReportSessionId(
+            typeof localItem.session_id === 'string' && localItem.session_id.trim()
+              ? localItem.session_id
+              : id
+          );
           setOrderedData(Array.isArray(localItem.orderedData) ? localItem.orderedData : []);
           setServerChatMessages(Array.isArray(localItem.chatMessages) ? localItem.chatMessages : []);
           setStoredOnServer(saveResponse.ok);
@@ -271,6 +296,11 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
           setQuestion(localItem.question);
           setAnswer(localItem.answer || '');
           setReportType(typeof localItem.report_type === 'string' ? localItem.report_type : '');
+          setReportSessionId(
+            typeof localItem.session_id === 'string' && localItem.session_id.trim()
+              ? localItem.session_id
+              : id
+          );
           setOrderedData(Array.isArray(localItem.orderedData) ? localItem.orderedData : []);
           setServerChatMessages(Array.isArray(localItem.chatMessages) ? localItem.chatMessages : []);
           setStoredOnServer(false);
@@ -441,6 +471,23 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
     router.push('/');
   };
 
+  const handleContinueResearch = (question: string) => {
+    if (!currentResearchId) return;
+    const request = buildContinueRequest(
+      { id: currentResearchId, session_id: reportSessionId || currentResearchId },
+      question
+    );
+    if (!request) {
+      toast.error('请输入要继续研究的问题');
+      return;
+    }
+    if (!stageContinueRequest(request)) {
+      toast.error('无法暂存继续研究请求，请稍后重试');
+      return;
+    }
+    router.push('/');
+  };
+
   const handleCopyUrl = () => {
     const url = window.location.href;
     navigator.clipboard.writeText(url)
@@ -512,9 +559,14 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
         chatBoxSettings={chatBoxSettings}
         setChatBoxSettings={setChatBoxSettings}
         actions={
-          <button className="wm-chip" type="button" onClick={handleCopyUrl}>
-            分享
-          </button>
+          <>
+            {currentResearchId && !loading && (
+              <ContinueResearchButton onContinue={handleContinueResearch} buttonClassName="wm-chip" />
+            )}
+            <button className="wm-chip" type="button" onClick={handleCopyUrl}>
+              分享
+            </button>
+          </>
         }
         scroll={false}
       >
@@ -536,15 +588,20 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
   };
 
   const desktopActions = currentResearchId ? (
-    storedOnServer ? (
-      <button className="wd-pill" type="button" onClick={handleCopyUrl}>
-        分享
-      </button>
-    ) : (
-      <span className="wd-pill" aria-disabled="true" title="服务器保存失败，报告仅保存在本机">
-        仅保存在本机
-      </span>
-    )
+    <>
+      {!loading && (
+        <ContinueResearchButton onContinue={handleContinueResearch} buttonClassName="wd-pill" />
+      )}
+      {storedOnServer ? (
+        <button className="wd-pill" type="button" onClick={handleCopyUrl}>
+          分享
+        </button>
+      ) : (
+        <span className="wd-pill" aria-disabled="true" title="服务器保存失败，报告仅保存在本机">
+          仅保存在本机
+        </span>
+      )}
+    </>
   ) : null;
 
   if (loading) {

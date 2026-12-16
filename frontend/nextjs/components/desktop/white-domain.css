@@ -1609,3 +1609,69 @@
   text-underline-offset: 2px;
   overflow-wrap: anywhere;
 }
+
+.wd-continue-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 15, 15, 0.58);
+}
+
+.wd-continue-dialog {
+  width: min(520px, 100%);
+  padding: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  background: #ffffff;
+  color: #2f2f2f;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+}
+
+.wd-continue-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.wd-continue-dialog p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6a6a6a;
+}
+
+.wd-continue-dialog textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #d6d6d6;
+  border-radius: 12px;
+  background: #fafafa;
+  color: #2f2f2f;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.wd-continue-dialog textarea:focus {
+  outline: none;
+  border-color: #2f2f2f;
+  background: #ffffff;
+}
+
+.wd-continue-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.wd-continue-actions .wd-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

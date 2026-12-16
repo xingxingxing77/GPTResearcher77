@@ -67,6 +67,11 @@ export interface ChatMessage {
   metadata?: any; // For storing search results and other contextual information
 }
 
+export interface ResearchSessionContext {
+  sessionId?: string;
+  parentResearchId?: string;
+}
+
 export interface ResearchHistoryItem {
   id: string;
   question: string;
@@ -75,4 +80,6 @@ export interface ResearchHistoryItem {
   orderedData: Data[];
   chatMessages?: ChatMessage[];
   report_type?: string;
-} 
+  session_id?: string;
+  parent_research_id?: string;
+}

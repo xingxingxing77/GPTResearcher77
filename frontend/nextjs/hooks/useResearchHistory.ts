@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { toast } from 'react-hot-toast';
 import { v4 as uuidv4 } from 'uuid';
-import { ResearchHistoryItem, Data, ChatMessage } from '../types/data';
+import { ResearchHistoryItem, Data, ChatMessage, ResearchSessionContext } from '../types/data';
 import { buildBackendUrl, resolveBackendHost } from '../helpers/backendUrl';
 
 const backendUrl = (path: string): string => {
@@ -124,6 +124,8 @@ export const useResearchHistory = () => {
               orderedData: report.orderedData || [],
               chatMessages: report.chatMessages || [],
               ...(report.report_type ? { report_type: report.report_type } : {}),
+              ...(report.session_id ? { session_id: report.session_id } : {}),
+              ...(report.parent_research_id ? { parent_research_id: report.parent_research_id } : {}),
             }),
           });
           
@@ -164,8 +166,21 @@ export const useResearchHistory = () => {
   }, []); // Empty dependency array - only run once on mount
   
   // Save new research
-  const saveResearch = async (question: string, answer: string, orderedData: Data[], reportType?: string, preferredId?: string): Promise<{ id: string; storedOnServer: boolean }> => {
+  const saveResearch = async (
+    question: string,
+    answer: string,
+    orderedData: Data[],
+    reportType?: string,
+    preferredId?: string,
+    sessionContext?: ResearchSessionContext
+  ): Promise<{ id: string; storedOnServer: boolean }> => {
     const id = preferredId || uuidv4();
+    const sessionId = sessionContext?.sessionId?.trim() || id;
+    const parentResearchId = sessionContext?.parentResearchId?.trim() || undefined;
+    const sessionFields = {
+      session_id: sessionId,
+      ...(parentResearchId ? { parent_research_id: parentResearchId } : {}),
+    };
 
     try {
       // Save to backend
@@ -181,6 +196,7 @@ export const useResearchHistory = () => {
           orderedData,
           chatMessages: [],
           ...(reportType ? { report_type: reportType } : {}),
+          ...sessionFields,
         }),
       });
       
@@ -197,6 +213,7 @@ export const useResearchHistory = () => {
           chatMessages: [],
           timestamp: Date.now(),
           ...(reportType ? { report_type: reportType } : {}),
+          ...sessionFields,
         };
         
         setHistory(prev => [newResearch, ...prev]);
@@ -226,6 +243,7 @@ export const useResearchHistory = () => {
         chatMessages: [],
         timestamp: Date.now(),
         ...(reportType ? { report_type: reportType } : {}),
+        ...sessionFields,
       };
       
       // Update local state

@@ -8,7 +8,9 @@ import { useResearchHistoryContext } from '@/hooks/ResearchHistoryContext';
 import { startLanggraphResearch } from '../components/Langgraph/Langgraph';
 import { buildBackendUrl, resolveBackendHost } from '../helpers/backendUrl';
 import findDifferences from '../helpers/findDifferences';
-import { Data, ChatBoxSettings, QuestionData, ChatMessage, ChatData } from '../types/data';
+import { Data, ChatBoxSettings, QuestionData, ChatMessage, ChatData, ResearchSessionContext } from '../types/data';
+import { consumePendingContinueRequest } from '../helpers/researchSession';
+import ContinueResearchButton from '../components/research/ContinueResearchButton';
 import { preprocessOrderedData } from '../utils/dataProcessing';
 import { toast } from "react-hot-toast";
 import { DEFAULT_CHAT_BOX_SETTINGS, normalizeChatBoxSettings } from "@/config/researchOptions";
@@ -34,6 +36,7 @@ export default function Home() {
   const [chatBoxSettings, setChatBoxSettings] = useState<ChatBoxSettings>(DEFAULT_CHAT_BOX_SETTINGS);
   const settingsLoadedRef = useRef(false);
   const skipNextSettingsSaveRef = useRef(false);
+  const [settingsReady, setSettingsReady] = useState(false);
 
   useEffect(() => {
     const savedSettings = localStorage.getItem('chatBoxSettings');
@@ -47,6 +50,7 @@ export default function Home() {
       }
     }
     settingsLoadedRef.current = true;
+    setSettingsReady(true);
   }, []);
   const [question, setQuestion] = useState("");
   const [orderedData, setOrderedData] = useState<Data[]>([]);
@@ -57,6 +61,7 @@ export default function Home() {
   const mainContentRef = useRef<HTMLDivElement>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [currentResearchId, setCurrentResearchId] = useState<string | null>(null);
+  const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
   const [currentReportType, setCurrentReportType] = useState("");
   const [currentResearchStored, setCurrentResearchStored] = useState(false);
   const [isProcessingChat, setIsProcessingChat] = useState(false);
@@ -90,8 +95,19 @@ export default function Home() {
     }
 
     try {
-      const saved = await saveResearch(snapshot.question, snapshot.answer, snapshot.orderedData, snapshot.reportType, snapshot.researchId);
+      const saved = await saveResearch(
+        snapshot.question,
+        snapshot.answer,
+        snapshot.orderedData,
+        snapshot.reportType,
+        snapshot.researchId,
+        {
+          sessionId: snapshot.sessionId,
+          ...(snapshot.parentResearchId ? { parentResearchId: snapshot.parentResearchId } : {}),
+        }
+      );
       setCurrentResearchId(saved.id);
+      setCurrentSessionId(snapshot.sessionId || saved.id);
       setCurrentResearchStored(saved.storedOnServer);
       setCurrentReportType(snapshot.reportType || "");
       setIsInChatMode(true);
@@ -265,7 +281,7 @@ export default function Home() {
     }
   };
 
-  const handleDisplayResult = async (newQuestion: string) => {
+  const handleDisplayResult = async (newQuestion: string, sessionContext?: ResearchSessionContext) => {
     const questionText = newQuestion.trim();
     if (!questionText || startingRef.current || loading) {
       return;
@@ -325,6 +341,7 @@ export default function Home() {
     setPromptValue("");
     setAnswer("");
     setCurrentResearchId(null); // Reset current research ID for new research
+    setCurrentSessionId(null);
     setCurrentResearchStored(false);
     setCurrentReportType(chatBoxSettings.report_type);
     setIsStopped(false);
@@ -398,8 +415,32 @@ export default function Home() {
         startingRef.current = false;
       }
     } else {
-      initializeWebSocket(questionText, settingsSnapshot);
+      initializeWebSocket(questionText, settingsSnapshot, sessionContext);
     }
+  };
+
+  const pendingResumeHandledRef = useRef(false);
+
+  useEffect(() => {
+    if (!settingsReady || pendingResumeHandledRef.current) return;
+    pendingResumeHandledRef.current = true;
+    const pending = consumePendingContinueRequest();
+    if (pending) {
+      void handleDisplayResult(pending.question, {
+        sessionId: pending.sessionId,
+        parentResearchId: pending.parentResearchId,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settingsReady]);
+
+  const handleContinueResearch = (nextQuestion: string) => {
+    const questionText = nextQuestion.trim();
+    if (!questionText || !currentResearchId || loading) return;
+    void handleDisplayResult(questionText, {
+      sessionId: currentSessionId || currentResearchId,
+      parentResearchId: currentResearchId,
+    });
   };
 
   const reset = () => {
@@ -415,6 +456,7 @@ export default function Home() {
     setIsStopped(false);
     setIsInChatMode(false);
     setCurrentResearchId(null); // Reset research ID
+    setCurrentSessionId(null);
     setCurrentResearchStored(false);
     setCurrentReportType("");
     setIsProcessingChat(false);
@@ -573,6 +615,9 @@ export default function Home() {
             仅本机
           </span>
         ))}
+      {showResult && currentResearchId && !loading && (
+        <ContinueResearchButton onContinue={handleContinueResearch} buttonClassName="wm-chip" />
+      )}
       {showResult && !loading && (
         <button className="wm-chip" type="button" onClick={handleStartNewResearch}>
           新建
@@ -619,6 +664,9 @@ export default function Home() {
             仅保存在本机
           </span>
         )
+      )}
+      {showResult && currentResearchId && !loading && (
+        <ContinueResearchButton onContinue={handleContinueResearch} buttonClassName="wd-pill" />
       )}
       {showResult && !loading && (
         <button className="wd-pill" data-tone="solid" type="button" onClick={handleStartNewResearch}>

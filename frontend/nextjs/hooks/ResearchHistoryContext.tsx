@@ -2,13 +2,20 @@
 
 import React, { createContext, useContext, ReactNode } from 'react';
 import { useResearchHistory } from './useResearchHistory';
-import { ResearchHistoryItem, Data, ChatMessage } from '../types/data';
+import { ResearchHistoryItem, Data, ChatMessage, ResearchSessionContext } from '../types/data';
 
 // Define the shape of our context
 interface ResearchHistoryContextType {
   history: ResearchHistoryItem[];
   loading: boolean;
-  saveResearch: (question: string, answer: string, orderedData: Data[], reportType?: string, preferredId?: string) => Promise<{ id: string; storedOnServer: boolean }>;
+  saveResearch: (
+    question: string,
+    answer: string,
+    orderedData: Data[],
+    reportType?: string,
+    preferredId?: string,
+    sessionContext?: ResearchSessionContext
+  ) => Promise<{ id: string; storedOnServer: boolean }>;
   updateResearch: (id: string, answer: string, orderedData: Data[]) => Promise<boolean>;
   getResearchById: (id: string) => Promise<ResearchHistoryItem | null>;
   deleteResearch: (id: string) => Promise<boolean>;

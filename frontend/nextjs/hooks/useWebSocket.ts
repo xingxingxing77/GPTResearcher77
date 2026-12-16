@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Data, ChatBoxSettings } from '../types/data';
+import { Data, ChatBoxSettings, ResearchSessionContext } from '../types/data';
+import { resolveRunSessionContext } from '../helpers/researchSession';
 import { buildWebSocketUrl, resolveBackendHost } from '../helpers/backendUrl';
 import {
   ResearchEffect,
@@ -21,6 +22,8 @@ export interface ResearchSnapshot {
   orderedData: Data[];
   paths: Record<string, string>;
   reportType: string;
+  sessionId: string;
+  parentResearchId?: string;
 }
 
 export interface WebSocketCallbacks {
@@ -32,6 +35,8 @@ export interface WebSocketCallbacks {
 interface ActiveRun {
   id: number;
   researchId: string;
+  sessionId: string;
+  parentResearchId: string | null;
   question: string;
   reportType: string;
   state: ResearchState;
@@ -90,6 +95,8 @@ export const useWebSocket = (
           orderedData: run.state.orderedData,
           paths: effect.paths,
           reportType: run.reportType,
+          sessionId: run.sessionId,
+          ...(run.parentResearchId ? { parentResearchId: run.parentResearchId } : {}),
         });
       } else if (effect.type === 'failed') {
         setLoading(false);
@@ -137,7 +144,8 @@ export const useWebSocket = (
 
   const initializeWebSocket = useCallback((
     promptValue: string,
-    chatBoxSettings: ChatBoxSettings
+    chatBoxSettings: ChatBoxSettings,
+    context?: ResearchSessionContext
   ) => {
     const question = promptValue.trim();
     if (!question) {
@@ -179,9 +187,13 @@ export const useWebSocket = (
     }
 
     const runId = ++runCounterRef.current;
+    const researchId = createResearchId(runId);
+    const session = resolveRunSessionContext(researchId, context);
     const run: ActiveRun = {
       id: runId,
-      researchId: createResearchId(runId),
+      researchId,
+      sessionId: session.sessionId,
+      parentResearchId: session.parentResearchId,
       question,
       reportType: chatBoxSettings.report_type,
       state: createConnectingState(question),
@@ -241,7 +253,8 @@ export const useWebSocket = (
         mcp_strategy: mcp_strategy || 'fast',
         mcp_configs: mcp_configs || [],
         research_id: run.researchId,
-        session_id: run.researchId,
+        session_id: run.sessionId,
+        ...(run.parentResearchId ? { parent_research_id: run.parentResearchId } : {}),
       };
 
       try {

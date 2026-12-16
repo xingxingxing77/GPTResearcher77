@@ -243,6 +243,10 @@ async def create_or_update_report(request: Request):
         }
         if data.get("report_type") is not None:
             report["report_type"] = data["report_type"]
+        if isinstance(data.get("session_id"), str) and data["session_id"]:
+            report["session_id"] = data["session_id"]
+        if isinstance(data.get("parent_research_id"), str) and data["parent_research_id"]:
+            report["parent_research_id"] = data["parent_research_id"]
 
         await report_store.upsert_report(research_id, report)
         return {"success": True, "id": research_id}
@@ -266,6 +270,9 @@ async def update_report(research_id: str, request: Request):
         "id": research_id,
         "timestamp": now_ms,
     }
+    for field in ("session_id", "parent_research_id"):
+        if isinstance(updated.get(field), str) and not updated[field]:
+            updated.pop(field, None)
 
     await report_store.upsert_report(research_id, updated)
     return {"success": True, "id": research_id}
