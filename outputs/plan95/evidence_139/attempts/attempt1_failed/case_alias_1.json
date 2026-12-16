@@ -1,0 +1,39 @@
+{
+ "case": {
+  "id": "alias_1",
+  "kind": "alias",
+  "task": "PE02",
+  "seed_query": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+  "gap_query": "槐栈蜂蜡作坊处理原蜡时会不会使用化学漂白工艺？",
+  "target_docs": [
+   "PE02-E1"
+  ],
+  "expected_recovered": true
+ },
+ "semantic_enabled": true,
+ "seed_evidence_refs": [
+  1,
+  2,
+  3
+ ],
+ "seed_context_chars": 582,
+ "gap_zero_reason_before_l2": "no_evidence",
+ "gap_evidence_refs_before_l2": [],
+ "gap_retrieval_requests": 2,
+ "l2_retrieval_delta": 0,
+ "gap_zero_reason_after_l2": "no_evidence",
+ "recovered_by": "",
+ "gap_evidence_refs_after_l2": [],
+ "gap_context_chars_after_l2": 0,
+ "gap_context_after_l2": "",
+ "semantic_reuse_meta": {
+  "enabled": true,
+  "threshold": 0.65,
+  "gaps": 1,
+  "recovered": [],
+  "failed_reason": "no_evidence_to_reuse",
+  "embedding_calls": 0,
+  "embedded_texts": 0,
+  "seconds": 0.0
+ }
+}

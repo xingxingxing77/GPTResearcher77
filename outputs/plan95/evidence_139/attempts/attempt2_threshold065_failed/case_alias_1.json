@@ -1,0 +1,51 @@
+{
+ "case": {
+  "id": "alias_1",
+  "kind": "alias",
+  "task": "PE02",
+  "seed_query": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+  "gap_query": "槐栈蜂蜡作坊处理原蜡时会不会使用化学漂白工艺？",
+  "target_docs": [
+   "PE02-E1"
+  ],
+  "expected_recovered": true
+ },
+ "semantic_enabled": true,
+ "seed_evidence_refs": [
+  1,
+  2,
+  3
+ ],
+ "seed_context_chars": 582,
+ "gap_zero_reason_before_l2": "no_evidence",
+ "gap_evidence_refs_before_l2": [],
+ "gap_retrieval_requests": 2,
+ "l2_retrieval_delta": 0,
+ "gap_zero_reason_after_l2": "",
+ "recovered_by": "ledger_semantic",
+ "gap_evidence_refs_after_l2": [
+  1
+ ],
+ "gap_context_chars_after_l2": 199,
+ "gap_context_after_l2": "来源：http://127.0.0.1:8786/doc/PE02/PE02-E1\n标题：\n内容：# 槐栈蜂蜡作坊：熔蜡工序说明\n\n槐栈蜂蜡作坊的熔蜡工序说明写明，原蜡只经过沉降、过滤和低温定型，不采用化学漂白。操作员会在过滤前后各留一份样品，记录颜色、气味和杂质情况。说明用于指导当班操作和成品复核，不讨论蜡布套装的层数，也没有说明旧蜂巢代炼如何收费。若过滤网出现破损，班组会停止熔蜡并更换滤网。",
+ "semantic_reuse_meta": {
+  "enabled": true,
+  "threshold": 0.65,
+  "gaps": 1,
+  "recovered": [
+   {
+    "query": "槐栈蜂蜡作坊处理原蜡时会不会使用化学漂白工艺？",
+    "query_index": 1,
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8786/doc/PE02/PE02-E1",
+    "title": "",
+    "similarity": 0.8215,
+    "chunk": "槐栈蜂蜡作坊的熔蜡工序说明写明，原蜡只经过沉降、过滤和低温定型，不采用化学漂白"
+   }
+  ],
+  "failed_reason": "",
+  "embedding_calls": 1,
+  "embedded_texts": 10,
+  "seconds": 0.25
+ }
+}

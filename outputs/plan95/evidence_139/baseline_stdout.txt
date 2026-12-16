@@ -1,0 +1,228 @@
+导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+子查询未找到合并上下文：槐栈蜂蜡作坊处理原蜡时会不会使用化学漂白工艺？
+子查询未找到合并上下文：槐栈蜂蜡作坊处理原蜡时会不会使用化学漂白工艺？
+子查询未找到合并上下文：藜坪微耕合作社能租用旋耕机来耕地吗？
+子查询未找到合并上下文：藜坪微耕合作社能租用旋耕机来耕地吗？
+子查询未找到合并上下文：祁汀旧衣修补社周边摊主是否组成五家联合采购？
+子查询未找到合并上下文：祁汀旧衣修补社周边摊主是否组成五家联合采购？
+子查询未找到合并上下文：岐柏陶轮工坊是否接受夜间窑位预约？
+子查询未找到合并上下文：岐柏陶轮工坊是否接受夜间窑位预约？
+{
+ "finished_at": "2026-12-16T17:02:27",
+ "semantic_enabled": false,
+ "threshold_locked": 0.7,
+ "cases": [
+  {
+   "case": {
+    "id": "alias_1",
+    "kind": "alias",
+    "task": "PE02",
+    "seed_query": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+    "gap_query": "槐栈蜂蜡作坊处理原蜡时会不会使用化学漂白工艺？",
+    "target_docs": [
+     "PE02-E1"
+    ],
+    "expected_recovered": true
+   },
+   "semantic_enabled": false,
+   "seed_evidence_refs": [
+    1,
+    2,
+    3
+   ],
+   "seed_context_chars": 582,
+   "gap_zero_reason_before_l2": "no_evidence",
+   "gap_evidence_refs_before_l2": [],
+   "gap_retrieval_requests": 2,
+   "l2_retrieval_delta": 0,
+   "gap_zero_reason_after_l2": "no_evidence",
+   "recovered_by": "",
+   "gap_evidence_refs_after_l2": [],
+   "gap_context_chars_after_l2": 0,
+   "gap_context_after_l2": "",
+   "semantic_reuse_meta": {
+    "enabled": false,
+    "threshold": 0.7,
+    "gaps": 0,
+    "recovered": [],
+    "failed_reason": "disabled",
+    "embedding_calls": 0,
+    "embedded_texts": 0,
+    "seconds": 0.0
+   }
+  },
+  {
+   "case": {
+    "id": "alias_2",
+    "kind": "alias",
+    "task": "PE06",
+    "seed_query": "藜坪微耕合作社是否对外出租旋耕机？",
+    "gap_query": "藜坪微耕合作社能租用旋耕机来耕地吗？",
+    "target_docs": [
+     "PE06-E1"
+    ],
+    "expected_recovered": true
+   },
+   "semantic_enabled": false,
+   "seed_evidence_refs": [
+    1,
+    2,
+    3
+   ],
+   "seed_context_chars": 587,
+   "gap_zero_reason_before_l2": "no_evidence",
+   "gap_evidence_refs_before_l2": [],
+   "gap_retrieval_requests": 2,
+   "l2_retrieval_delta": 0,
+   "gap_zero_reason_after_l2": "no_evidence",
+   "recovered_by": "",
+   "gap_evidence_refs_after_l2": [],
+   "gap_context_chars_after_l2": 0,
+   "gap_context_after_l2": "",
+   "semantic_reuse_meta": {
+    "enabled": false,
+    "threshold": 0.7,
+    "gaps": 0,
+    "recovered": [],
+    "failed_reason": "disabled",
+    "embedding_calls": 0,
+    "embedded_texts": 0,
+    "seconds": 0.0
+   }
+  },
+  {
+   "case": {
+    "id": "neg_1",
+    "kind": "negative",
+    "task": "PE05",
+    "seed_query": "祁汀旧衣修补社的缝线色卡怎么选线？",
+    "gap_query": "祁汀旧衣修补社周边摊主是否组成五家联合采购？",
+    "expected_recovered": false
+   },
+   "semantic_enabled": false,
+   "seed_evidence_refs": [
+    1,
+    2,
+    3
+   ],
+   "seed_context_chars": 582,
+   "gap_zero_reason_before_l2": "no_evidence",
+   "gap_evidence_refs_before_l2": [],
+   "gap_retrieval_requests": 2,
+   "l2_retrieval_delta": 0,
+   "gap_zero_reason_after_l2": "no_evidence",
+   "recovered_by": "",
+   "gap_evidence_refs_after_l2": [],
+   "gap_context_chars_after_l2": 0,
+   "gap_context_after_l2": "",
+   "semantic_reuse_meta": {
+    "enabled": false,
+    "threshold": 0.7,
+    "gaps": 0,
+    "recovered": [],
+    "failed_reason": "disabled",
+    "embedding_calls": 0,
+    "embedded_texts": 0,
+    "seconds": 0.0
+   }
+  },
+  {
+   "case": {
+    "id": "neg_2",
+    "kind": "negative",
+    "task": "PE10",
+    "seed_query": "岐柏陶轮工坊的拉坯工具借还页记录什么？",
+    "gap_query": "岐柏陶轮工坊是否接受夜间窑位预约？",
+    "expected_recovered": false
+   },
+   "semantic_enabled": false,
+   "seed_evidence_refs": [
+    1,
+    2,
+    3
+   ],
+   "seed_context_chars": 576,
+   "gap_zero_reason_before_l2": "no_evidence",
+   "gap_evidence_refs_before_l2": [],
+   "gap_retrieval_requests": 2,
+   "l2_retrieval_delta": 0,
+   "gap_zero_reason_after_l2": "no_evidence",
+   "recovered_by": "",
+   "gap_evidence_refs_after_l2": [],
+   "gap_context_chars_after_l2": 0,
+   "gap_context_after_l2": "",
+   "semantic_reuse_meta": {
+    "enabled": false,
+    "threshold": 0.7,
+    "gaps": 0,
+    "recovered": [],
+    "failed_reason": "disabled",
+    "embedding_calls": 0,
+    "embedded_texts": 0,
+    "seconds": 0.0
+   }
+  },
+  {
+   "case": {
+    "id": "normal_1",
+    "kind": "normal",
+    "task": "PE03",
+    "sub_queries": [
+     "澜序潮汐观测站每月进行几次潮位巡检？"
+    ],
+    "expected_trigger": false
+   },
+   "semantic_enabled": false,
+   "l2_retrieval_delta": 0,
+   "contexts_before_chars": [
+    591
+   ],
+   "contexts_after_chars": [
+    591
+   ],
+   "contexts_unchanged": true,
+   "normal_context_nonempty": true,
+   "semantic_reuse_meta": {
+    "enabled": false,
+    "threshold": 0.7,
+    "gaps": 0,
+    "recovered": [],
+    "failed_reason": "disabled",
+    "embedding_calls": 0,
+    "embedded_texts": 0,
+    "seconds": 0.0
+   }
+  },
+  {
+   "case": {
+    "id": "normal_2",
+    "kind": "normal",
+    "task": "PE07",
+    "sub_queries": [
+     "霁垣小型气象站每轮巡检会清洁几枚风速杯？"
+    ],
+    "expected_trigger": false
+   },
+   "semantic_enabled": false,
+   "l2_retrieval_delta": 0,
+   "contexts_before_chars": [
+    587
+   ],
+   "contexts_after_chars": [
+    587
+   ],
+   "contexts_unchanged": true,
+   "normal_context_nonempty": true,
+   "semantic_reuse_meta": {
+    "enabled": false,
+    "threshold": 0.7,
+    "gaps": 0,
+    "recovered": [],
+    "failed_reason": "disabled",
+    "embedding_calls": 0,
+    "embedded_texts": 0,
+    "seconds": 0.0
+   }
+  }
+ ]
+}

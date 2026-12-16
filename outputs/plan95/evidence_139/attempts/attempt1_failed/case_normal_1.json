@@ -1,0 +1,31 @@
+{
+ "case": {
+  "id": "normal_1",
+  "kind": "normal",
+  "task": "PE03",
+  "sub_queries": [
+   "澜序潮汐观测站每月进行几次潮位巡检？"
+  ],
+  "expected_trigger": false
+ },
+ "semantic_enabled": true,
+ "l2_retrieval_delta": 0,
+ "contexts_before_chars": [
+  591
+ ],
+ "contexts_after_chars": [
+  591
+ ],
+ "contexts_unchanged": true,
+ "normal_context_nonempty": true,
+ "semantic_reuse_meta": {
+  "enabled": true,
+  "threshold": 0.65,
+  "gaps": 0,
+  "recovered": [],
+  "failed_reason": "",
+  "embedding_calls": 0,
+  "embedded_texts": 0,
+  "seconds": 0.0
+ }
+}

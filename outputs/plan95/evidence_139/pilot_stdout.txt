@@ -1,0 +1,160 @@
+{
+ "generated_at": "2026-12-16T17:00:28",
+ "note": "独立校准例，不用于验收样本调参；选满足全部校准例的最高阈值锁定",
+ "grid": [
+  0.55,
+  0.6,
+  0.62,
+  0.65,
+  0.7
+ ],
+ "cases": [
+  {
+   "name": "cal_pos",
+   "task": "PE01",
+   "doc": "PE01-E1",
+   "query": "珉岫菌草培育社一次进棚最多能放多少筐菌包？",
+   "expected_match": true,
+   "best_usable_score": 0.8438,
+   "embedding_seconds": 2.39,
+   "chunks": [
+    {
+     "chunk": "珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批",
+     "score": 0.8438,
+     "negative": false,
+     "entity_overlap": true,
+     "usable": true
+    },
+    {
+     "chunk": "登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签",
+     "score": 0.4637,
+     "negative": false,
+     "entity_overlap": true,
+     "usable": true
+    },
+    {
+     "chunk": "记录用于安排通风与批次追溯，不讨论电费计费方式，也不说明菌种采集来源",
+     "score": 0.4323,
+     "negative": false,
+     "entity_overlap": true,
+     "usable": true
+    }
+   ]
+  },
+  {
+   "name": "cal_neg",
+   "task": "PE04",
+   "doc": "PE04-E1",
+   "query": "涧禾微型气象站是否每周三下午集中更换滤纸？",
+   "expected_match": false,
+   "best_usable_score": 0.6483,
+   "embedding_seconds": 0.05,
+   "chunks": [
+    {
+     "chunk": "涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态",
+     "score": 0.6483,
+     "negative": false,
+     "entity_overlap": true,
+     "usable": true
+    },
+    {
+     "chunk": "两项读数一致后，才记录校准结果并开放当日观测",
+     "score": 0.4457,
+     "negative": false,
+     "entity_overlap": true,
+     "usable": true
+    },
+    {
+     "chunk": "步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明",
+     "score": 0.5035,
+     "negative": true,
+     "entity_overlap": true,
+     "usable": false
+    }
+   ]
+  }
+ ],
+ "grid_results": [
+  {
+   "threshold": 0.55,
+   "outcomes": [
+    [
+     "cal_pos",
+     true,
+     true
+    ],
+    [
+     "cal_neg",
+     true,
+     false
+    ]
+   ],
+   "all_correct": false
+  },
+  {
+   "threshold": 0.6,
+   "outcomes": [
+    [
+     "cal_pos",
+     true,
+     true
+    ],
+    [
+     "cal_neg",
+     true,
+     false
+    ]
+   ],
+   "all_correct": false
+  },
+  {
+   "threshold": 0.62,
+   "outcomes": [
+    [
+     "cal_pos",
+     true,
+     true
+    ],
+    [
+     "cal_neg",
+     true,
+     false
+    ]
+   ],
+   "all_correct": false
+  },
+  {
+   "threshold": 0.65,
+   "outcomes": [
+    [
+     "cal_pos",
+     true,
+     true
+    ],
+    [
+     "cal_neg",
+     false,
+     true
+    ]
+   ],
+   "all_correct": true
+  },
+  {
+   "threshold": 0.7,
+   "outcomes": [
+    [
+     "cal_pos",
+     true,
+     true
+    ],
+    [
+     "cal_neg",
+     false,
+     true
+    ]
+   ],
+   "all_correct": true
+  }
+ ],
+ "locked_threshold": 0.7
+}

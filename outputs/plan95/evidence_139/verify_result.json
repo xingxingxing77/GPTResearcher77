@@ -1,0 +1,172 @@
+{
+ "total": 13,
+ "passed": 13,
+ "failed": [],
+ "all_pass": true,
+ "checks": [
+  {
+   "check": "threshold_locked_matches_pilot",
+   "pass": true,
+   "details": {
+    "pilot": 0.7,
+    "expectations": 0.7
+   }
+  },
+  {
+   "case": "alias_1",
+   "kind": "alias",
+   "check": "alias_rescued_correct_evidence",
+   "pass": true,
+   "details": {
+    "recovered_by": "ledger_semantic",
+    "zero_after": "",
+    "recovered": [
+     {
+      "query": "槐栈蜂蜡作坊处理原蜡时会不会使用化学漂白工艺？",
+      "query_index": 1,
+      "citation_id": 1,
+      "url": "http://127.0.0.1:8786/doc/PE02/PE02-E1",
+      "title": "",
+      "similarity": 0.8215,
+      "chunk": "槐栈蜂蜡作坊的熔蜡工序说明写明，原蜡只经过沉降、过滤和低温定型，不采用化学漂白"
+     }
+    ],
+    "l2_retrieval_delta": 0,
+    "context_chars": 199
+   }
+  },
+  {
+   "case": "alias_1",
+   "kind": "alias",
+   "check": "baseline_without_l2_not_rescued",
+   "pass": true
+  },
+  {
+   "case": "alias_2",
+   "kind": "alias",
+   "check": "alias_rescued_correct_evidence",
+   "pass": true,
+   "details": {
+    "recovered_by": "ledger_semantic",
+    "zero_after": "",
+    "recovered": [
+     {
+      "query": "藜坪微耕合作社能租用旋耕机来耕地吗？",
+      "query_index": 1,
+      "citation_id": 1,
+      "url": "http://127.0.0.1:8786/doc/PE06/PE06-E1",
+      "title": "",
+      "similarity": 0.843,
+      "chunk": "藜坪微耕合作社的设备服务公告写明，合作社只安排操作员上门代耕，不提供旋耕机出租"
+     }
+    ],
+    "l2_retrieval_delta": 0,
+    "context_chars": 202
+   }
+  },
+  {
+   "case": "alias_2",
+   "kind": "alias",
+   "check": "baseline_without_l2_not_rescued",
+   "pass": true
+  },
+  {
+   "case": "neg_1",
+   "kind": "negative",
+   "check": "missing_material_not_falsely_recovered",
+   "pass": true,
+   "details": {
+    "recovered_by": "",
+    "zero_after": "no_evidence",
+    "recovered": [],
+    "context_chars": 0
+   }
+  },
+  {
+   "case": "neg_2",
+   "kind": "negative",
+   "check": "missing_material_not_falsely_recovered",
+   "pass": true,
+   "details": {
+    "recovered_by": "",
+    "zero_after": "no_evidence",
+    "recovered": [],
+    "context_chars": 0
+   }
+  },
+  {
+   "case": "normal_1",
+   "kind": "normal",
+   "check": "normal_no_gap_not_triggered",
+   "pass": true,
+   "details": {
+    "meta": {
+     "enabled": true,
+     "threshold": 0.7,
+     "gaps": 0,
+     "recovered": [],
+     "failed_reason": "",
+     "embedding_calls": 0,
+     "embedded_texts": 0,
+     "seconds": 0.0
+    },
+    "contexts_unchanged": true,
+    "normal_context_nonempty": true
+   }
+  },
+  {
+   "case": "normal_2",
+   "kind": "normal",
+   "check": "normal_no_gap_not_triggered",
+   "pass": true,
+   "details": {
+    "meta": {
+     "enabled": true,
+     "threshold": 0.7,
+     "gaps": 0,
+     "recovered": [],
+     "failed_reason": "",
+     "embedding_calls": 0,
+     "embedded_texts": 0,
+     "seconds": 0.0
+    },
+    "contexts_unchanged": true,
+    "normal_context_nonempty": true
+   }
+  },
+  {
+   "check": "alias_2_of_2",
+   "pass": true,
+   "details": {
+    "alias_pass": 2,
+    "alias_total": 2,
+    "baseline_rescued": 0
+   }
+  },
+  {
+   "check": "negative_0_of_2_false_recovery",
+   "pass": true,
+   "details": {
+    "false_recoveries": 0,
+    "total": 2
+   }
+  },
+  {
+   "check": "normal_2_of_2_unchanged",
+   "pass": true,
+   "details": {
+    "normal_pass": 2,
+    "normal_total": 2
+   }
+  },
+  {
+   "check": "embedding_budget_only_gap_cases",
+   "pass": true,
+   "details": {
+    "formal_embedding_calls": 4,
+    "baseline_embedding_calls": 0,
+    "expected_gap_cases": 4
+   }
+  }
+ ]
+}
