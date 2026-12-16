@@ -100,6 +100,8 @@ class SubQueryStatus:
     zero_reason: str = ""
     # plan/65 r2：P1.5 变体检索时实际用过的查询（审计是否删坏内容词）
     variant_queries: list[str] = field(default_factory=list)
+    # plan/95：缺口语义复用命中时记录恢复方式（空＝未通过语义复用恢复）。
+    recovered_by: str = ""
 
 
 @dataclass

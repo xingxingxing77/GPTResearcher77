@@ -48,6 +48,8 @@ DEFAULT_CONFIG: BaseConfig = {
     # plan/70：印声明之前逐条确认"是不是用户问的事"。校准两轮未过 → 不采纳，
     # 保持默认 false；只作回滚/将来翻案用（环境变量 WORKING_MEMORY_DECLARATION_GATE=true）。
     "WORKING_MEMORY_DECLARATION_GATE": False,
+    # plan/95：缺口语义复用（零模型，本地嵌入 + 实体重合）；默认开启，回滚用环境变量 WORKING_MEMORY_LEDGER_SEMANTIC=false。
+    "WORKING_MEMORY_LEDGER_SEMANTIC": True,
     "MEMORY_DB_PATH": "~/.gpt_researcher/episodic.sqlite3",
     "MEMORY_SCOPE": "default",
     # 情景记忆混合检索（plan/17 D4；原开关与阈值不动）

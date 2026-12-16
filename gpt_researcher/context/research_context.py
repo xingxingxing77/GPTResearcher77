@@ -197,6 +197,8 @@ class ResearchContext:
         # plan/94：跨轮会话复用的记录（只读元数据；不影响现有账本字段语义）。
         self._reuse_meta: dict[str, Any] | None = None
         self._reused_provenance: dict[int, dict[str, Any]] = {}
+        # plan/95：缺口语义复用记录。
+        self._semantic_reuse_meta: dict[str, Any] | None = None
         self._trust: TrustSelector | None = None
         if deps is not None:
             self._trust = TrustSelector(
@@ -571,6 +573,39 @@ class ResearchContext:
         item = self._reused_provenance.get(citation_id)
         return dict(item) if item else None
 
+    def set_semantic_reuse_meta(self, meta: dict | None) -> None:
+        """plan/95：记录本轮缺口语义复用情况（缺口、阈值、命中、耗时、失败原因）。"""
+        self._semantic_reuse_meta = dict(meta) if isinstance(meta, dict) else None
+
+    @property
+    def semantic_reuse_meta(self) -> dict | None:
+        return (
+            dict(self._semantic_reuse_meta)
+            if isinstance(self._semantic_reuse_meta, dict)
+            else None
+        )
+
+    async def embed_texts(self, texts: list[str]) -> list[list[float]]:
+        """plan/95：调用配置的嵌入模型批量取向量（失败抛异常，由调用方放行）。"""
+        if not texts:
+            return []
+        deps = self._deps
+        memory = getattr(deps, "memory", None) if deps is not None else None
+        if memory is None:
+            raise RuntimeError("embedding memory unavailable")
+        embeddings = memory.get_embeddings()
+        if embeddings is None:
+            raise RuntimeError("embedding model unavailable")
+        vectors = await asyncio.to_thread(embeddings.embed_documents, list(texts))
+        if not isinstance(vectors, list) or len(vectors) != len(texts):
+            raise RuntimeError("embedding result size mismatch")
+        normalized: list[list[float]] = []
+        for vector in vectors:
+            if not vector:
+                raise RuntimeError("empty embedding vector")
+            normalized.append([float(value) for value in vector])
+        return normalized
+
     def export_task_memory(
         self,
         research_id: str = "",
@@ -673,6 +708,7 @@ class ResearchContext:
                 "text": _snapshot_clip(entry.text, _TASK_MEMORY_TEXT_CHARS),
                 "status": entry.status,
                 "zero_reason": entry.zero_reason,
+                "recovered_by": entry.recovered_by,
                 "evidence_refs": list(entry.evidence_refs),
             }
             for entry in state.sub_queries
@@ -735,6 +771,11 @@ class ResearchContext:
             "evidence": evidence_snapshot,
             "reuse_evidence": reuse_evidence,
             "reuse": dict(self._reuse_meta) if isinstance(self._reuse_meta, dict) else None,
+            "semantic_reuse": (
+                dict(self._semantic_reuse_meta)
+                if isinstance(self._semantic_reuse_meta, dict)
+                else None
+            ),
             "sub_queries": sub_queries_snapshot,
             "open_questions": open_questions_snapshot,
             "learnings": learnings_snapshot,
