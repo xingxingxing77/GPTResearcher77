@@ -199,6 +199,10 @@ class ResearchContext:
         self._reused_provenance: dict[int, dict[str, Any]] = {}
         # plan/95：缺口语义复用记录。
         self._semantic_reuse_meta: dict[str, Any] | None = None
+        # plan/97：弱证据检出与有界模型改写记录，以及任务内嵌入缓存。
+        self._weak_evidence_meta: dict[str, Any] | None = None
+        self._llm_rewrite_meta: dict[str, Any] | None = None
+        self._embedding_cache: dict[str, list[float]] = {}
         self._trust: TrustSelector | None = None
         if deps is not None:
             self._trust = TrustSelector(
@@ -585,6 +589,51 @@ class ResearchContext:
             else None
         )
 
+    def set_weak_evidence_meta(self, meta: dict | None) -> None:
+        """plan/97：记录本轮弱证据检出情况（阈值、检查数、检出、耗时、失败原因）。"""
+        self._weak_evidence_meta = dict(meta) if isinstance(meta, dict) else None
+
+    @property
+    def weak_evidence_meta(self) -> dict | None:
+        return (
+            dict(self._weak_evidence_meta)
+            if isinstance(self._weak_evidence_meta, dict)
+            else None
+        )
+
+    def set_llm_rewrite_meta(self, meta: dict | None) -> None:
+        """plan/97：记录有界模型改写情况（缺口、调用、查询、耗时、费用、失败原因）。"""
+        self._llm_rewrite_meta = dict(meta) if isinstance(meta, dict) else None
+
+    @property
+    def llm_rewrite_meta(self) -> dict | None:
+        return (
+            dict(self._llm_rewrite_meta)
+            if isinstance(self._llm_rewrite_meta, dict)
+            else None
+        )
+
+    def pending_embedding_texts(self, texts: list[str]) -> list[str]:
+        """plan/97：返回尚未缓存嵌入的文本（去重保序）。"""
+        pending: list[str] = []
+        seen: set[str] = set()
+        for text in texts:
+            key = str(text)
+            if key in self._embedding_cache or key in seen:
+                continue
+            seen.add(key)
+            pending.append(key)
+        return pending
+
+    async def embed_texts_cached(self, texts: list[str]) -> list[list[float]]:
+        """plan/97：任务内按文本缓存嵌入；只对未缓存文本批量调用嵌入模型。"""
+        pending = self.pending_embedding_texts(texts)
+        if pending:
+            vectors = await self.embed_texts(pending)
+            for key, vector in zip(pending, vectors):
+                self._embedding_cache[key] = vector
+        return [self._embedding_cache[str(text)] for text in texts]
+
     async def embed_texts(self, texts: list[str]) -> list[list[float]]:
         """plan/95：调用配置的嵌入模型批量取向量（失败抛异常，由调用方放行）。"""
         if not texts:
@@ -774,6 +823,16 @@ class ResearchContext:
             "semantic_reuse": (
                 dict(self._semantic_reuse_meta)
                 if isinstance(self._semantic_reuse_meta, dict)
+                else None
+            ),
+            "weak_evidence": (
+                dict(self._weak_evidence_meta)
+                if isinstance(self._weak_evidence_meta, dict)
+                else None
+            ),
+            "llm_rewrite": (
+                dict(self._llm_rewrite_meta)
+                if isinstance(self._llm_rewrite_meta, dict)
                 else None
             ),
             "sub_queries": sub_queries_snapshot,

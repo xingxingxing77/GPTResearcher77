@@ -95,12 +95,13 @@ class SubQueryStatus:
     fail_reason: str = ""
     # 检索失败信号摘要（如 HTTP500 / Timeout）；由 conductor 从检索器透传
     retrieval_errors: list[str] = field(default_factory=list)
-    # done 且无证据时的原因标记：retrieval_error / no_evidence / unknown /
+    # done 且有证据但相关性过低时的原因标记（plan/97）：weak_evidence；
+    # 其余 done 且无证据时的原因标记：retrieval_error / no_evidence / unknown /
     # processing_error（P1 补查只允许 retrieval_error 触发）。
     zero_reason: str = ""
     # plan/65 r2：P1.5 变体检索时实际用过的查询（审计是否删坏内容词）
     variant_queries: list[str] = field(default_factory=list)
-    # plan/95：缺口语义复用命中时记录恢复方式（空＝未通过语义复用恢复）。
+    # plan/95/97：缺口恢复方式（ledger_semantic / llm_rewrite；空＝未恢复）。
     recovered_by: str = ""
 
 

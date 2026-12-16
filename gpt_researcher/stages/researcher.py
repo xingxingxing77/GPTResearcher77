@@ -25,8 +25,18 @@ from ..context.semantic_reuse import (
     SEMANTIC_REUSE_MAX_GAPS,
     SEMANTIC_REUSE_MIN_SIMILARITY,
     SEMANTIC_REUSE_TIMEOUT_S,
-    chunk_evidence_text,
     pick_best_semantic_match,
+)
+from ..context.weak_evidence import (
+    LLM_REWRITE_MAX_GAPS,
+    LLM_REWRITE_MAX_TOKENS,
+    LLM_REWRITE_PROMPT,
+    LLM_REWRITE_TIMEOUT_S,
+    WEAK_EVIDENCE_MAX_SIMILARITY,
+    WEAK_EVIDENCE_TIMEOUT_S,
+    max_chunk_similarity,
+    parse_rewrite_queries,
+    source_chunks,
 )
 from ..context.session_reuse import (
     build_reused_source,
@@ -983,7 +993,9 @@ class ResearchConductor:
                         f"工作记忆查询变体补查：{len(variant_retries)} 个缺口"
                     )
             if ledger_enabled:
-                context = await self._apply_semantic_gap_reuse(sub_queries, context)
+                context = await self._apply_gap_recovery(
+                    sub_queries, context, scraped_data, query_domains
+                )
             if ledger_enabled and plan_coverage_enabled:
                 self.researcher.research_context.derive_facet_evidence()
             self.logger.info(f"已从 {len(context)} 个子查询收集上下文")
@@ -998,12 +1010,162 @@ class ResearchConductor:
             self.logger.error(f"网络搜索出错：{e}", exc_info=True)
             return []
 
+    async def _apply_gap_recovery(
+        self,
+        sub_queries: list[str],
+        context: list[str],
+        scraped_data: list | None = None,
+        query_domains: list | None = None,
+    ) -> list[str]:
+        """plan/97：弱证据检出 → 零模型语义复用 → 有界模型改写。"""
+        context = await self._apply_weak_evidence_detection(sub_queries, context)
+        context = await self._apply_semantic_gap_reuse(sub_queries, context)
+        context = await self._apply_bounded_llm_rewrite(
+            sub_queries, context, scraped_data, query_domains
+        )
+        return context
+
+    async def _apply_weak_evidence_detection(
+        self,
+        sub_queries: list[str],
+        context: list[str],
+    ) -> list[str]:
+        """plan/97：有返回来源但查询与来源切片最大余弦低于阈值时记 weak_evidence。"""
+        rc = self.researcher.research_context
+        cfg = getattr(self.researcher, "cfg", None)
+        enabled = bool(getattr(cfg, "working_memory_weak_evidence", True))
+        meta: dict = {
+            "enabled": enabled,
+            "threshold": WEAK_EVIDENCE_MAX_SIMILARITY,
+            "checked": 0,
+            "detected": [],
+            "embedding_calls": 0,
+            "embedded_texts": 0,
+            "seconds": 0.0,
+            "failed_reason": "",
+        }
+        if not enabled:
+            meta["failed_reason"] = "disabled"
+            rc.set_weak_evidence_meta(meta)
+            return context
+        states = {q.text: q for q in rc.state.sub_queries}
+        entries: list[tuple[int, str, object]] = []
+        seen: set[str] = set()
+        for index, sub_query in enumerate(sub_queries):
+            entry = states.get(sub_query)
+            if entry is None or sub_query in seen:
+                continue
+            seen.add(sub_query)
+            if not entry.evidence_refs or entry.zero_reason:
+                continue
+            entries.append((index, sub_query, entry))
+        if not entries:
+            rc.set_weak_evidence_meta(meta)
+            return context
+
+        sources_by_id = {
+            doc.citation_id: doc
+            for doc in rc.sources
+            if getattr(doc, "citation_id", None) is not None
+        }
+        checked_items: list[tuple[int, str, object, list[dict]]] = []
+        query_texts: list[str] = []
+        chunk_texts: list[str] = []
+        for index, sub_query, entry in entries:
+            source_chunks_list: list[dict] = []
+            for citation_id in dict.fromkeys(entry.evidence_refs):
+                if len(source_chunks_list) >= SEMANTIC_REUSE_MAX_EVIDENCE:
+                    break
+                source = sources_by_id.get(citation_id)
+                if source is None:
+                    continue
+                chunks = source_chunks(source)
+                if not chunks:
+                    continue
+                source_chunks_list.append(
+                    {
+                        "citation_id": citation_id,
+                        "url": str(source.url or ""),
+                        "title": str(source.title or ""),
+                        "chunks": chunks,
+                    }
+                )
+                chunk_texts.extend(chunks)
+            if not source_chunks_list:
+                continue
+            query_texts.append(sub_query)
+            checked_items.append((index, sub_query, entry, source_chunks_list))
+        if not checked_items:
+            rc.set_weak_evidence_meta(meta)
+            return context
+
+        texts = query_texts + chunk_texts
+        pending = rc.pending_embedding_texts(texts)
+        meta["embedding_calls"] = 1 if pending else 0
+        meta["embedded_texts"] = len(pending)
+        started = time.monotonic()
+        try:
+            vectors = await asyncio.wait_for(
+                rc.embed_texts_cached(texts), timeout=WEAK_EVIDENCE_TIMEOUT_S
+            )
+        except asyncio.TimeoutError:
+            meta["failed_reason"] = "embedding_timeout"
+            meta["seconds"] = round(time.monotonic() - started, 2)
+            rc.set_weak_evidence_meta(meta)
+            return context
+        except Exception as exc:
+            meta["failed_reason"] = type(exc).__name__ or "embedding_error"
+            meta["seconds"] = round(time.monotonic() - started, 2)
+            rc.set_weak_evidence_meta(meta)
+            return context
+
+        query_count = len(query_texts)
+        query_vectors = vectors[:query_count]
+        rest = vectors[query_count:]
+        cursor = 0
+        meta["checked"] = len(checked_items)
+        for (index, sub_query, entry, source_chunks_list), query_vector in zip(
+            checked_items, query_vectors
+        ):
+            best_score = 0.0
+            best_chunk = ""
+            best_source: dict | None = None
+            for source_info in source_chunks_list:
+                count = len(source_info["chunks"])
+                chunk_vectors = rest[cursor : cursor + count]
+                cursor += count
+                score, chunk = max_chunk_similarity(
+                    query_vector, source_info["chunks"], chunk_vectors
+                )
+                if best_source is None or score > best_score:
+                    best_score = score
+                    best_chunk = chunk
+                    best_source = source_info
+            if best_source is None:
+                continue
+            if best_score < WEAK_EVIDENCE_MAX_SIMILARITY:
+                entry.zero_reason = "weak_evidence"
+                meta["detected"].append(
+                    {
+                        "query": sub_query,
+                        "query_index": index,
+                        "citation_id": best_source["citation_id"],
+                        "url": best_source["url"],
+                        "title": best_source["title"],
+                        "max_similarity": round(best_score, 4),
+                        "chunk": best_chunk[:200],
+                    }
+                )
+        meta["seconds"] = round(time.monotonic() - started, 2)
+        rc.set_weak_evidence_meta(meta)
+        return context
+
     async def _apply_semantic_gap_reuse(
         self,
         sub_queries: list[str],
         context: list[str],
     ) -> list[str]:
-        """plan/95：对 no_evidence 缺口用本次任务证据做零模型语义复用。"""
+        """plan/95/97：对 no_evidence/weak_evidence 缺口用本次任务证据做零模型语义复用。"""
         rc = self.researcher.research_context
         if not bool(getattr(self.researcher.cfg, "working_memory_ledger_semantic", True)):
             rc.set_semantic_reuse_meta(
@@ -1024,7 +1186,11 @@ class ResearchConductor:
         seen: set[str] = set()
         for index, sub_query in enumerate(sub_queries):
             entry = states.get(sub_query)
-            if entry is None or entry.zero_reason != "no_evidence" or sub_query in seen:
+            if (
+                entry is None
+                or entry.zero_reason not in ("no_evidence", "weak_evidence")
+                or sub_query in seen
+            ):
                 continue
             seen.add(sub_query)
             gap_items.append((index, sub_query, entry))
@@ -1057,7 +1223,7 @@ class ResearchConductor:
             if not raw_text:
                 continue
             excerpt = raw_text[:SEMANTIC_REUSE_EVIDENCE_CHARS]
-            chunks = chunk_evidence_text(excerpt)
+            chunks = source_chunks(source)
             if not chunks:
                 continue
             flat_excerpt = re.sub(r"\s+", " ", excerpt).strip()
@@ -1080,10 +1246,11 @@ class ResearchConductor:
         texts = [query for _, query, _ in gap_items] + [
             chunk for candidate in candidates for chunk in candidate["chunks"]
         ]
+        pending = rc.pending_embedding_texts(texts)
         started = time.time()
         try:
             vectors = await asyncio.wait_for(
-                rc.embed_texts(texts), timeout=SEMANTIC_REUSE_TIMEOUT_S
+                rc.embed_texts_cached(texts), timeout=SEMANTIC_REUSE_TIMEOUT_S
             )
         except asyncio.TimeoutError:
             meta["failed_reason"] = "embedding_timeout"
@@ -1095,7 +1262,7 @@ class ResearchConductor:
             meta["seconds"] = round(time.time() - started, 2)
             rc.set_semantic_reuse_meta(meta)
             return context
-        meta["embedding_calls"] = 1
+        meta["embedding_calls"] = 1 if pending else 0
         meta["embedded_texts"] = len(texts)
         gap_count = len(gap_items)
         query_vectors = vectors[:gap_count]
@@ -1118,6 +1285,7 @@ class ResearchConductor:
             source = sources_by_id.get(citation_id)
             if source is None:
                 continue
+            prior_reason = entry.zero_reason
             rc.link_evidence(entry.query_id, [source])
             entry.recovered_by = "ledger_semantic"
             entry.zero_reason = ""
@@ -1128,6 +1296,7 @@ class ResearchConductor:
                 {
                     "query": sub_query,
                     "query_index": index,
+                    "prior_reason": prior_reason,
                     "citation_id": citation_id,
                     "url": source.url,
                     "title": source.title,
@@ -1137,6 +1306,265 @@ class ResearchConductor:
             )
         meta["seconds"] = round(time.time() - started, 2)
         rc.set_semantic_reuse_meta(meta)
+        return context
+
+    def _researcher_cost(self) -> float:
+        getter = getattr(self.researcher, "get_costs", None)
+        if not callable(getter):
+            return 0.0
+        try:
+            return float(getter() or 0.0)
+        except Exception:
+            return 0.0
+
+    async def _rewrite_evidence_relevance(
+        self, query: str, citation_ids: list[int]
+    ) -> tuple[bool | None, float]:
+        """plan/97：改写结果与原缺口的相关度检查；嵌入失败返回 None（按原流程放行）。"""
+        rc = self.researcher.research_context
+        sources_by_id = {
+            doc.citation_id: doc
+            for doc in rc.sources
+            if getattr(doc, "citation_id", None) is not None
+        }
+        chunk_groups: list[list[str]] = []
+        chunk_texts: list[str] = []
+        for citation_id in citation_ids:
+            source = sources_by_id.get(citation_id)
+            if source is None:
+                continue
+            chunks = source_chunks(source)
+            if not chunks:
+                continue
+            chunk_groups.append(chunks)
+            chunk_texts.extend(chunks)
+        if not chunk_groups:
+            return None, 0.0
+        texts = [query, *chunk_texts]
+        try:
+            vectors = await asyncio.wait_for(
+                rc.embed_texts_cached(texts), timeout=WEAK_EVIDENCE_TIMEOUT_S
+            )
+        except Exception:
+            return None, 0.0
+        query_vector = vectors[0]
+        rest = vectors[1:]
+        cursor = 0
+        best = 0.0
+        for chunks in chunk_groups:
+            count = len(chunks)
+            score, _ = max_chunk_similarity(
+                query_vector, chunks, rest[cursor : cursor + count]
+            )
+            cursor += count
+            if score > best:
+                best = score
+        return best >= WEAK_EVIDENCE_MAX_SIMILARITY, round(best, 4)
+
+    def _rollback_rewrite_evidence(self, entry, before_refs: set[int]) -> list[int]:
+        """plan/97：改写结果仍为弱证据时，撤销本次新挂上的证据引用。"""
+        rc = self.researcher.research_context
+        new_ids = [cid for cid in entry.evidence_refs if cid not in before_refs]
+        if not new_ids:
+            return []
+        entry.evidence_refs = [cid for cid in entry.evidence_refs if cid in before_refs]
+        for citation_id in new_ids:
+            ref = next(
+                (item for item in rc.state.evidence if item.citation_id == citation_id),
+                None,
+            )
+            if ref is None:
+                continue
+            ref.query_ids = [
+                query_id for query_id in ref.query_ids if query_id != entry.query_id
+            ]
+            if not ref.query_ids:
+                rc.state.evidence = [
+                    item
+                    for item in rc.state.evidence
+                    if item.citation_id != citation_id
+                ]
+        return new_ids
+
+    async def _apply_bounded_llm_rewrite(
+        self,
+        sub_queries: list[str],
+        context: list[str],
+        scraped_data: list | None = None,
+        query_domains: list | None = None,
+    ) -> list[str]:
+        """plan/97：语义复用后仍缺的缺口，每缺口 1 次、每任务最多 3 个的有界改写。"""
+        rc = self.researcher.research_context
+        cfg = getattr(self.researcher, "cfg", None)
+        enabled = bool(getattr(cfg, "working_memory_llm_rewrite", True))
+        provider = str(getattr(cfg, "fast_llm_provider", "") or "")
+        model = str(getattr(cfg, "fast_llm_model", "") or "")
+        meta: dict = {
+            "enabled": enabled,
+            "gaps": 0,
+            "attempted": [],
+            "llm_calls": 0,
+            "retrieval_calls": 0,
+            "relevance_checks": 0,
+            "recovered": 0,
+            "budget_overrun": False,
+            "model": f"{provider}:{model}" if (provider or model) else "",
+            "failed_reason": "",
+            "seconds": 0.0,
+            "cost_usd": 0.0,
+        }
+        if not enabled:
+            meta["failed_reason"] = "disabled"
+            rc.set_llm_rewrite_meta(meta)
+            return context
+
+        states = {q.text: q for q in rc.state.sub_queries}
+        gap_items: list[tuple[int, str, object, str]] = []
+        seen: set[str] = set()
+        for index, sub_query in enumerate(sub_queries):
+            entry = states.get(sub_query)
+            if entry is None or sub_query in seen:
+                continue
+            seen.add(sub_query)
+            if entry.zero_reason not in ("no_evidence", "weak_evidence"):
+                continue
+            gap_items.append((index, sub_query, entry, entry.zero_reason))
+        meta["gaps"] = min(len(gap_items), LLM_REWRITE_MAX_GAPS)
+        if not gap_items:
+            rc.set_llm_rewrite_meta(meta)
+            return context
+        gap_items = gap_items[:LLM_REWRITE_MAX_GAPS]
+
+        max_tokens = int(
+            getattr(cfg, "fast_token_limit", LLM_REWRITE_MAX_TOKENS)
+            or LLM_REWRITE_MAX_TOKENS
+        )
+        started_all = time.monotonic()
+        total_cost = 0.0
+        for index, sub_query, entry, prior_reason in gap_items:
+            gap_started = time.monotonic()
+            cost_before = self._researcher_cost()
+            attempt: dict = {
+                "query": sub_query,
+                "query_index": index,
+                "prior_reason": prior_reason,
+                "status": "",
+                "queries": [],
+                "queries_tried": [],
+                "rejected_queries": [],
+                "recovered_query": "",
+                "recovered_citation_ids": [],
+                "relevance_score": None,
+                "llm_seconds": 0.0,
+                "seconds": 0.0,
+                "cost_usd": 0.0,
+                "error": "",
+            }
+            llm_started = time.monotonic()
+            meta["llm_calls"] += 1
+            try:
+                response = await asyncio.wait_for(
+                    create_chat_completion(
+                        messages=[
+                            {
+                                "role": "user",
+                                "content": f"{LLM_REWRITE_PROMPT}\n\n问题：{sub_query}",
+                            }
+                        ],
+                        model=model or None,
+                        llm_provider=provider or None,
+                        temperature=0.2,
+                        max_tokens=max_tokens,
+                        llm_kwargs=getattr(cfg, "llm_kwargs", None),
+                        cost_callback=getattr(self.researcher, "add_costs", None),
+                    ),
+                    timeout=LLM_REWRITE_TIMEOUT_S,
+                )
+            except asyncio.TimeoutError:
+                attempt["status"] = "llm_timeout"
+                attempt["error"] = "TimeoutError"
+                attempt["llm_seconds"] = round(time.monotonic() - llm_started, 2)
+            except Exception as exc:
+                attempt["status"] = "llm_error"
+                attempt["error"] = type(exc).__name__ or "llm_error"
+                attempt["llm_seconds"] = round(time.monotonic() - llm_started, 2)
+            else:
+                attempt["llm_seconds"] = round(time.monotonic() - llm_started, 2)
+                parsed = parse_rewrite_queries(response, sub_query)
+                if parsed is None:
+                    attempt["status"] = "parse_failed"
+                    attempt["error"] = "parse_failed"
+                elif not parsed:
+                    attempt["status"] = "no_queries"
+                    attempt["error"] = "no_queries"
+                else:
+                    attempt["queries"] = parsed
+                    recovered = False
+                    for rewritten in parsed:
+                        before_refs = set(entry.evidence_refs)
+                        retry_context = await self._process_sub_query(
+                            sub_query,
+                            scraped_data,
+                            query_domains,
+                            state_text=sub_query,
+                            search_query=rewritten,
+                        )
+                        meta["retrieval_calls"] += 1
+                        attempt["queries_tried"].append(rewritten)
+                        new_ids = [
+                            cid
+                            for cid in entry.evidence_refs
+                            if cid not in before_refs
+                        ]
+                        if not new_ids:
+                            entry.zero_reason = prior_reason
+                            attempt["rejected_queries"].append(
+                                {"query": rewritten, "reason": "no_new_evidence"}
+                            )
+                            continue
+                        meta["relevance_checks"] += 1
+                        is_strong, score = await self._rewrite_evidence_relevance(
+                            sub_query, new_ids
+                        )
+                        if is_strong is False:
+                            self._rollback_rewrite_evidence(entry, before_refs)
+                            entry.zero_reason = prior_reason
+                            attempt["rejected_queries"].append(
+                                {
+                                    "query": rewritten,
+                                    "reason": "weak_result",
+                                    "score": score,
+                                }
+                            )
+                            continue
+                        entry.zero_reason = ""
+                        entry.recovered_by = "llm_rewrite"
+                        if retry_context and retry_context.strip():
+                            context[index] = retry_context.strip()
+                        attempt["status"] = "recovered"
+                        attempt["recovered_query"] = rewritten
+                        attempt["recovered_citation_ids"] = new_ids
+                        attempt["relevance_score"] = score
+                        meta["recovered"] += 1
+                        recovered = True
+                        break
+                    if not recovered and not attempt["status"]:
+                        attempt["status"] = "no_evidence_found"
+                        attempt["error"] = "no_evidence_found"
+                        entry.zero_reason = prior_reason
+            if not attempt["status"]:
+                attempt["status"] = "failed"
+            if attempt["status"] != "recovered":
+                entry.zero_reason = prior_reason
+            attempt_cost = max(0.0, self._researcher_cost() - cost_before)
+            total_cost += attempt_cost
+            attempt["cost_usd"] = round(attempt_cost, 6)
+            attempt["seconds"] = round(time.monotonic() - gap_started, 2)
+            meta["attempted"].append(attempt)
+
+        meta["seconds"] = round(time.monotonic() - started_all, 2)
+        meta["cost_usd"] = round(total_cost, 6)
+        rc.set_llm_rewrite_meta(meta)
         return context
 
     async def _collect_sub_query_contexts(
