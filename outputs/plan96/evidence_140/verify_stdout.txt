@@ -1,0 +1,190 @@
+{
+ "total": 15,
+ "passed": 15,
+ "failed": [],
+ "all_pass": true,
+ "checks": [
+  {
+   "check": "tsc_noemit_passes",
+   "pass": true,
+   "details": {
+    "tail": [
+     "exit=0"
+    ]
+   }
+  },
+  {
+   "check": "frontend_unit_tests_pass",
+   "pass": true,
+   "details": {
+    "tail": [
+     "# suites 0",
+     "# pass 19",
+     "# fail 0",
+     "# cancelled 0",
+     "# skipped 0",
+     "# todo 0",
+     "# duration_ms 108.114",
+     "exit=0"
+    ]
+   }
+  },
+  {
+   "check": "backend_compileall_passes",
+   "pass": true,
+   "details": {
+    "output": "exit=0"
+   }
+  },
+  {
+   "check": "gate1_memory_tests_pass",
+   "pass": true,
+   "details": {
+    "passed": 572
+   }
+  },
+  {
+   "check": "reports_api_field_checks_pass",
+   "pass": true,
+   "details": {
+    "total": 6,
+    "passed": 6,
+    "failed": []
+   }
+  },
+  {
+   "check": "legacy_report_and_continue_context_covered_by_unit",
+   "pass": true,
+   "details": "前端单测 researchSession.test.ts 4 组用例均通过"
+  },
+  {
+   "check": "turn1_ordinary_start_payload",
+   "pass": true,
+   "details": {
+    "research_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "parent_research_id": null,
+    "page": "/"
+   }
+  },
+  {
+   "check": "home_report_continue_entry_triggers_turn2",
+   "pass": true,
+   "details": {
+    "turn1_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "turn1_session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "turn2_id": "b213351f-38d3-405a-9abc-0db25cb925f9",
+    "turn2_payload": {
+     "research_id": "b213351f-38d3-405a-9abc-0db25cb925f9",
+     "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+     "parent_research_id": "a5823bf6-9321-441a-b955-262cba7af178"
+    },
+    "turn2_start_page": "/"
+   }
+  },
+  {
+   "check": "detail_page_reopen_entry_triggers_turn3",
+   "pass": true,
+   "details": {
+    "turn2_id": "b213351f-38d3-405a-9abc-0db25cb925f9",
+    "turn2_session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "detail_fetch_r2_on_detail_page": true,
+    "detail_continue_button_present": true,
+    "triggered_from": "/research/b213351f-38d3-405a-9abc-0db25cb925f9",
+    "turn3_id": "c78319d7-424f-4d09-b604-0054ce5ed842",
+    "turn3_payload": {
+     "research_id": "c78319d7-424f-4d09-b604-0054ce5ed842",
+     "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+     "parent_research_id": "b213351f-38d3-405a-9abc-0db25cb925f9"
+    },
+    "turn3_start_page": "/"
+   }
+  },
+  {
+   "check": "turn2_report_saved_with_session_fields",
+   "pass": true,
+   "details": {
+    "report_fields": {
+     "id": "b213351f-38d3-405a-9abc-0db25cb925f9",
+     "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+     "parent_research_id": "a5823bf6-9321-441a-b955-262cba7af178",
+     "report_type": "research_report",
+     "answer_chars": 3787,
+     "chat_messages": 0
+    },
+    "history_fields": {
+     "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+     "parent_research_id": "a5823bf6-9321-441a-b955-262cba7af178"
+    },
+    "snapshot_session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "snapshot_parent_research_id": "a5823bf6-9321-441a-b955-262cba7af178"
+   }
+  },
+  {
+   "check": "turn2_snapshot_reuses_previous_evidence",
+   "pass": true,
+   "details": {
+    "enabled": true,
+    "source_research_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "reused_count": 10,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0
+   }
+  },
+  {
+   "check": "turn3_report_saved_with_updated_parent_same_session",
+   "pass": true,
+   "details": {
+    "report_fields": {
+     "id": "c78319d7-424f-4d09-b604-0054ce5ed842",
+     "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+     "parent_research_id": "b213351f-38d3-405a-9abc-0db25cb925f9",
+     "report_type": "research_report",
+     "answer_chars": 8716,
+     "chat_messages": 0
+    },
+    "session_ids": {
+     "turn1": "a5823bf6-9321-441a-b955-262cba7af178",
+     "turn2": "a5823bf6-9321-441a-b955-262cba7af178",
+     "turn3": "a5823bf6-9321-441a-b955-262cba7af178"
+    },
+    "parent_research_id": "b213351f-38d3-405a-9abc-0db25cb925f9",
+    "snapshot_parent_research_id": "b213351f-38d3-405a-9abc-0db25cb925f9"
+   }
+  },
+  {
+   "check": "turn1_no_parent_and_no_previous_reuse",
+   "pass": true,
+   "details": {
+    "report_fields": {
+     "id": "a5823bf6-9321-441a-b955-262cba7af178",
+     "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+     "parent_research_id": null,
+     "report_type": "research_report",
+     "answer_chars": 6262,
+     "chat_messages": 0
+    },
+    "snapshot_reuse": null,
+    "snapshot_parent_research_id": ""
+   }
+  },
+  {
+   "check": "ordinary_chat_api_works",
+   "pass": true,
+   "details": {
+    "status_code": 200,
+    "latency_sec": 8.28,
+    "response_chars": 701,
+    "response_preview": "## 结论\n\n报告**明确提到**这个问题，而且给出的结论是：在《熔蜡工序说明》所描述的熔蜡工序中，**不采用化学漂白**。该说明写明，原蜡只经过沉降、过滤和低温定型，不采用化学漂白 [2](http://127.0.0.1:8790/doc/PE02/PE02-E1)。报告还把这一结论列为三项核查中唯一已经获得文件层面证实的项目，状态是“文件层面已确认、待现场复核”。\n\n## 依据与限制\n\n| "
+   }
+  },
+  {
+   "check": "evidence_files_present",
+   "pass": true,
+   "details": {
+    "missing": [],
+    "required_count": 27
+   }
+  }
+ ]
+}

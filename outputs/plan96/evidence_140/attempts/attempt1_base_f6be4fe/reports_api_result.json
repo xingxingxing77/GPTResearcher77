@@ -1,0 +1,81 @@
+{
+ "total": 6,
+ "passed": 6,
+ "failed": [],
+ "all_pass": true,
+ "checks": [
+  {
+   "check": "post_preserves_session_and_parent_fields",
+   "pass": true,
+   "details": {
+    "status_code": 200,
+    "created": {
+     "success": true,
+     "id": "r-continued"
+    },
+    "session_id": "session-1",
+    "parent_research_id": "r-parent"
+   }
+  },
+  {
+   "check": "legacy_report_without_fields_readable",
+   "pass": true,
+   "details": {
+    "status_code": 200,
+    "legacy_keys": [
+     "answer",
+     "chatMessages",
+     "id",
+     "orderedData",
+     "question",
+     "timestamp"
+    ]
+   }
+  },
+  {
+   "check": "put_answer_update_keeps_session_fields",
+   "pass": true,
+   "details": {
+    "status_code": 200,
+    "session_id": "session-1",
+    "parent_research_id": "r-parent"
+   }
+  },
+  {
+   "check": "put_updates_parent_research_id",
+   "pass": true,
+   "details": {
+    "status_code": 200,
+    "parent_research_id": "r-parent-2"
+   }
+  },
+  {
+   "check": "blank_session_fields_not_written",
+   "pass": true,
+   "details": {
+    "keys": [
+     "answer",
+     "chatMessages",
+     "id",
+     "orderedData",
+     "question",
+     "timestamp"
+    ]
+   }
+  },
+  {
+   "check": "list_reports_preserves_fields",
+   "pass": true,
+   "details": {
+    "ids": [
+     "r-continued",
+     "r-legacy"
+    ],
+    "continued": {
+     "session_id": "session-1",
+     "parent_research_id": "r-parent-2"
+    }
+   }
+  }
+ ]
+}

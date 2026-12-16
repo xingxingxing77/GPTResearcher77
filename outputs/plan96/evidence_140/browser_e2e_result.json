@@ -1,0 +1,323 @@
+{
+ "finished_at": "2026-12-16T19:04:48",
+ "plan": "96",
+ "task": "PE02",
+ "model": "deepseek-v4.1-flash",
+ "base_url": "https://opencode.ai/zen/go/v1",
+ "browser_session": "plan96",
+ "backend_runtime": "HEAD archive gpt_researcher/backend + working tree backend/server/app.py",
+ "base_commit": "649c3b75deb843c9bef8ed93ce08250dc8c375b6",
+ "turns": {
+  "turn1": {
+   "report": {
+    "id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "question": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+    "answer_chars": 6262,
+    "answer_preview": "# 槐栈蜂蜡作坊加工边界核查报告\n\n**核查日期：** 2026-12-16  \n**核查对象：** 蜂蜡是否经过化学漂白、蜡布通常几层一套、旧蜂巢能否免费代炼  \n**证据范围：** 检索资料中可去重为三份文件：模具保养册、熔蜡工序说明、发货筐清洁表；同组资料还包含原料接收卡内容。\n\n## 一、核查结论摘要\n\n本报告的核心观点是：三项问题不能同等对待。**化学漂白**在现有工序文件中已有直接、明确的否定性表述，可确认“熔蜡工序不采用化学漂白”，但证据性质是作坊文件自述，仍需现场复核；**蜡布层数**在全部资料中没有任何具体记录，属于未证实；**旧蜂巢免费代炼**既无服务承诺，也无收费说明，不",
+    "timestamp": 1797418526397,
+    "report_type": "research_report",
+    "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "parent_research_id": null
+   },
+   "report_fields": {
+    "id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "parent_research_id": null,
+    "report_type": "research_report",
+    "answer_chars": 6262,
+    "chat_messages": 0
+   },
+   "snapshot_reuse": null,
+   "snapshot_session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+   "snapshot_parent_research_id": "",
+   "history_count": 1
+  },
+  "turn2": {
+   "report": {
+    "id": "b213351f-38d3-405a-9abc-0db25cb925f9",
+    "question": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+    "answer_chars": 3787,
+    "answer_preview": "# 槐栈蜂蜡作坊蜂蜡漂白与蜡布套装层数核查报告\n\n## 一、核查结论\n\n本报告的核心判断如下：**就现有资料而言，槐栈蜂蜡作坊的工序说明明确表示其原蜡不采用化学漂白；但现有资料无法回答“蜡布通常几层一套”。**\n\n第一，关于化学漂白，槐栈蜂蜡作坊《熔蜡工序说明》写明，原蜡“只经过沉降、过滤和低温定型，不采用化学漂白”（槐栈蜂蜡作坊，n.d.，[2](http://127.0.0.1:8790/doc/PE02/PE02-E1)）。这是一条直接、明确的否定性陈述。因此，在“作坊自身工序说明”这一证据层面上，可以回答为：**不经过化学漂白**。\n\n第二，关于蜡布层数，《熔蜡工序说明》同时明确“不讨",
+    "timestamp": 1797418791924,
+    "report_type": "research_report",
+    "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "parent_research_id": "a5823bf6-9321-441a-b955-262cba7af178"
+   },
+   "report_fields": {
+    "id": "b213351f-38d3-405a-9abc-0db25cb925f9",
+    "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "parent_research_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "report_type": "research_report",
+    "answer_chars": 3787,
+    "chat_messages": 0
+   },
+   "snapshot_reuse": {
+    "enabled": true,
+    "source_research_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "source_saved_at": "2026-12-16T18:55:25",
+    "skipped_reason": "",
+    "reused": [
+     {
+      "old_citation_id": 1,
+      "new_citation_id": 1,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+      "title": "",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊的蜂蜡是否经过化学漂白处理"
+     },
+     {
+      "old_citation_id": 2,
+      "new_citation_id": 2,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+      "title": "",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊的蜂蜡是否经过化学漂白处理"
+     },
+     {
+      "old_citation_id": 3,
+      "new_citation_id": 3,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+      "title": "",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊的蜂蜡是否经过化学漂白处理"
+     },
+     {
+      "old_citation_id": 2,
+      "new_citation_id": 2,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+      "title": "",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊熔蜡工序是否采用沉降过滤和低温定型而不做化学漂白"
+     },
+     {
+      "old_citation_id": 2,
+      "new_citation_id": 2,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+      "title": "",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "蜡布通常几层一套 槐栈蜂蜡作坊的蜡布套装由几层组成"
+     },
+     {
+      "old_citation_id": 5,
+      "new_citation_id": 4,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D2",
+      "title": "",
+      "fetched_at": "2026-12-16T18:50:28.634370",
+      "query": "蜡布通常几层一套 槐栈蜂蜡作坊的蜡布套装由几层组成"
+     },
+     {
+      "old_citation_id": 1,
+      "new_citation_id": 1,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+      "title": "",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "蜡布通常几层一套 槐栈蜂蜡作坊的蜡布套装由几层组成"
+     },
+     {
+      "old_citation_id": 1,
+      "new_citation_id": 1,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+      "title": "",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？"
+     },
+     {
+      "old_citation_id": 2,
+      "new_citation_id": 2,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+      "title": "",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？"
+     },
+     {
+      "old_citation_id": 3,
+      "new_citation_id": 3,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+      "title": "",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？"
+     }
+    ],
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": []
+   },
+   "snapshot_session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+   "snapshot_parent_research_id": "a5823bf6-9321-441a-b955-262cba7af178",
+   "history_count": 2
+  },
+  "turn3": {
+   "triggered_from": "/research/b213351f-38d3-405a-9abc-0db25cb925f9",
+   "report": {
+    "id": "c78319d7-424f-4d09-b604-0054ce5ed842",
+    "question": "槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务？再核对一下蜡布通常几层一套。",
+    "answer_chars": 8716,
+    "answer_preview": "# 槐栈蜂蜡作坊旧蜂巢代炼与蜡布套装层数核查报告\n\n## 一、结论摘要\n\n本报告基于当前可检索到的四份文档，对“槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务”以及“蜡布通常几层一套”进行核查。需要先说明的是，以下证据均来自上一轮研究复用的文档，抓取日期为2026-12-16，并非本轮新抓取资料；下文中“复用，2026-12-16”即指该文档复用自上一轮研究、抓取日期为2026-12-16（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)，复用，2026-12-16；[2](http://127.0.0.1:8790/doc/PE02/PE02-D3)，复用，20",
+    "timestamp": 1797419084829,
+    "report_type": "research_report",
+    "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "parent_research_id": "b213351f-38d3-405a-9abc-0db25cb925f9"
+   },
+   "report_fields": {
+    "id": "c78319d7-424f-4d09-b604-0054ce5ed842",
+    "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+    "parent_research_id": "b213351f-38d3-405a-9abc-0db25cb925f9",
+    "report_type": "research_report",
+    "answer_chars": 8716,
+    "chat_messages": 0
+   },
+   "snapshot_reuse": {
+    "enabled": true,
+    "source_research_id": "b213351f-38d3-405a-9abc-0db25cb925f9",
+    "source_saved_at": "2026-12-16T18:59:51",
+    "skipped_reason": "",
+    "reused": [
+     {
+      "old_citation_id": 2,
+      "new_citation_id": 1,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+      "title": "[复用 · 上一轮 2026-12-16]",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务？"
+     },
+     {
+      "old_citation_id": 3,
+      "new_citation_id": 2,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+      "title": "[复用 · 上一轮 2026-12-16]",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务？"
+     },
+     {
+      "old_citation_id": 4,
+      "new_citation_id": 3,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D2",
+      "title": "[复用 · 上一轮 2026-12-16]",
+      "fetched_at": "2026-12-16T18:50:28.634370",
+      "query": "槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务？"
+     },
+     {
+      "old_citation_id": 2,
+      "new_citation_id": 1,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+      "title": "[复用 · 上一轮 2026-12-16]",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊的旧蜂巢代炼怎么收费？"
+     },
+     {
+      "old_citation_id": 3,
+      "new_citation_id": 2,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+      "title": "[复用 · 上一轮 2026-12-16]",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊的旧蜂巢代炼怎么收费？"
+     },
+     {
+      "old_citation_id": 1,
+      "new_citation_id": 4,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+      "title": "[复用 · 上一轮 2026-12-16]",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊的旧蜂巢代炼怎么收费？"
+     },
+     {
+      "old_citation_id": 1,
+      "new_citation_id": 4,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+      "title": "[复用 · 上一轮 2026-12-16]",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "蜡布通常几层一套？"
+     },
+     {
+      "old_citation_id": 2,
+      "new_citation_id": 1,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+      "title": "[复用 · 上一轮 2026-12-16]",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "蜡布通常几层一套？"
+     },
+     {
+      "old_citation_id": 3,
+      "new_citation_id": 2,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+      "title": "[复用 · 上一轮 2026-12-16]",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "蜡布通常几层一套？"
+     },
+     {
+      "old_citation_id": 2,
+      "new_citation_id": 1,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+      "title": "[复用 · 上一轮 2026-12-16]",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务？再核对一下蜡布通常几层一套。"
+     },
+     {
+      "old_citation_id": 3,
+      "new_citation_id": 2,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+      "title": "[复用 · 上一轮 2026-12-16]",
+      "fetched_at": "2026-12-16T18:50:28.603841",
+      "query": "槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务？再核对一下蜡布通常几层一套。"
+     },
+     {
+      "old_citation_id": 4,
+      "new_citation_id": 3,
+      "url": "http://127.0.0.1:8790/doc/PE02/PE02-D2",
+      "title": "[复用 · 上一轮 2026-12-16]",
+      "fetched_at": "2026-12-16T18:50:28.634370",
+      "query": "槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务？再核对一下蜡布通常几层一套。"
+     }
+    ],
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": []
+   },
+   "snapshot_session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+   "snapshot_parent_research_id": "b213351f-38d3-405a-9abc-0db25cb925f9",
+   "history_count": 3
+  }
+ },
+ "ws_start_payloads": [
+  {
+   "task": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+   "report_type": "research_report",
+   "report_source": "web",
+   "tone": "Objective",
+   "query_domains": [],
+   "mcp_enabled": false,
+   "mcp_strategy": "fast",
+   "mcp_configs": [],
+   "research_id": "a5823bf6-9321-441a-b955-262cba7af178",
+   "session_id": "a5823bf6-9321-441a-b955-262cba7af178"
+  },
+  {
+   "task": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+   "report_type": "research_report",
+   "report_source": "web",
+   "tone": "Objective",
+   "query_domains": [],
+   "mcp_enabled": false,
+   "mcp_strategy": "fast",
+   "mcp_configs": [],
+   "research_id": "b213351f-38d3-405a-9abc-0db25cb925f9",
+   "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+   "parent_research_id": "a5823bf6-9321-441a-b955-262cba7af178"
+  },
+  {
+   "task": "槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务？再核对一下蜡布通常几层一套。",
+   "report_type": "research_report",
+   "report_source": "web",
+   "tone": "Objective",
+   "query_domains": [],
+   "mcp_enabled": false,
+   "mcp_strategy": "fast",
+   "mcp_configs": [],
+   "research_id": "c78319d7-424f-4d09-b604-0054ce5ed842",
+   "session_id": "a5823bf6-9321-441a-b955-262cba7af178",
+   "parent_research_id": "b213351f-38d3-405a-9abc-0db25cb925f9"
+  }
+ ],
+ "ordinary_chat_status": 200,
+ "wall_sec": 902.8
+}

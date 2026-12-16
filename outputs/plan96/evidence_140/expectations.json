@@ -1,0 +1,40 @@
+{
+  "written_before_run": "2026-12-16",
+  "plan": "96-同会话继续研究前端入口",
+  "task": {
+    "task_id": "PE02",
+    "frozen": "outputs/wm_eval_partial_v5r2/frozen",
+    "turn1_query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+    "turn2_query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+    "turn3_query": "槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务？再核对一下蜡布通常几层一套。",
+    "ordinary_chat_question": "这篇报告提到蜂蜡会经过化学漂白吗？"
+  },
+  "ports": {
+    "backend": 8100,
+    "frontend": 3100,
+    "dossier": 8790
+  },
+  "expected": {
+    "turn1": {
+      "session_id_equals_own_research_id": true,
+      "has_parent_research_id": false
+    },
+    "turn2": {
+      "session_id_equals_turn1_session_id": true,
+      "parent_research_id_equals_turn1_research_id": true,
+      "reuse_enabled": true,
+      "reuse_source_equals_turn1_research_id": true,
+      "reuse_reused_nonempty": true,
+      "reuse_skipped_retrieval_count_at_least": 1
+    },
+    "turn3": {
+      "triggered_from_detail_page": true,
+      "session_id_equals_turn2_session_id": true,
+      "parent_research_id_equals_turn2_research_id": true
+    },
+    "ordinary_chat": {
+      "status_code": 200,
+      "nonempty_response": true
+    }
+  }
+}

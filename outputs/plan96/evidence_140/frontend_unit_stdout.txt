@@ -1,0 +1,129 @@
+
+> gpt-researcher-ui@0.1.74 test:unit
+> tsc -p tests/tsconfig.test.json && node --test .test-build/tests/backendUrl.test.js .test-build/tests/researchState.test.js .test-build/tests/researchSession.test.js
+
+TAP version 13
+# Subtest: normalizes backend URLs and strips trailing slashes
+ok 1 - normalizes backend URLs and strips trailing slashes
+  ---
+  duration_ms: 1.4285
+  type: 'test'
+  ...
+# Subtest: rejects unsupported or malformed backend URLs
+ok 2 - rejects unsupported or malformed backend URLs
+  ---
+  duration_ms: 0.205
+  type: 'test'
+  ...
+# Subtest: builds ws and wss endpoints from the resolved backend
+ok 3 - builds ws and wss endpoints from the resolved backend
+  ---
+  duration_ms: 0.3126
+  type: 'test'
+  ...
+# Subtest: builds API URLs without dropping the backend path prefix
+ok 4 - builds API URLs without dropping the backend path prefix
+  ---
+  duration_ms: 0.1464
+  type: 'test'
+  ...
+# Subtest: rewrites only local outputs assets
+ok 5 - rewrites only local outputs assets
+  ---
+  duration_ms: 0.2785
+  type: 'test'
+  ...
+# Subtest: leaves HTML untouched when no backend host is available
+ok 6 - leaves HTML untouched when no backend host is available
+  ---
+  duration_ms: 0.0867
+  type: 'test'
+  ...
+# Subtest: resolveReportSessionId uses stored session_id and falls back to report id
+ok 7 - resolveReportSessionId uses stored session_id and falls back to report id
+  ---
+  duration_ms: 0.9043
+  type: 'test'
+  ...
+# Subtest: resolveRunSessionContext keeps new research in its own session and inherits continuation context
+ok 8 - resolveRunSessionContext keeps new research in its own session and inherits continuation context
+  ---
+  duration_ms: 0.6581
+  type: 'test'
+  ...
+# Subtest: buildContinueRequest falls back to report id for legacy reports and rejects blank questions
+ok 9 - buildContinueRequest falls back to report id for legacy reports and rejects blank questions
+  ---
+  duration_ms: 0.1423
+  type: 'test'
+  ...
+# Subtest: stageContinueRequest and consumePendingContinueRequest round-trip once
+ok 10 - stageContinueRequest and consumePendingContinueRequest round-trip once
+  ---
+  duration_ms: 0.3809
+  type: 'test'
+  ...
+# Subtest: consumePendingContinueRequest rejects malformed payloads and clears them
+ok 11 - consumePendingContinueRequest rejects malformed payloads and clears them
+  ---
+  duration_ms: 0.6516
+  type: 'test'
+  ...
+# Subtest: report fragments append in order and report_complete replaces the answer
+ok 12 - report fragments append in order and report_complete replaces the answer
+  ---
+  duration_ms: 0.7937
+  type: 'test'
+  ...
+# Subtest: path completes the run, exposes only string paths, and fires once
+ok 13 - path completes the run, exposes only string paths, and fires once
+  ---
+  duration_ms: 0.596
+  type: 'test'
+  ...
+# Subtest: both error shapes fail the run and keep partial content
+ok 14 - both error shapes fail the run and keep partial content
+  ---
+  duration_ms: 0.273
+  type: 'test'
+  ...
+# Subtest: warnings do not finish a running task
+ok 15 - warnings do not finish a running task
+  ---
+  duration_ms: 0.0953
+  type: 'test'
+  ...
+# Subtest: pong, unknown events, and invalid JSON keep the run alive
+ok 16 - pong, unknown events, and invalid JSON keep the run alive
+  ---
+  duration_ms: 0.1155
+  type: 'test'
+  ...
+# Subtest: closing before completion disconnects, after completion is ignored
+ok 17 - closing before completion disconnects, after completion is ignored
+  ---
+  duration_ms: 0.7372
+  type: 'test'
+  ...
+# Subtest: transport errors and user stops are terminal
+ok 18 - transport errors and user stops are terminal
+  ---
+  duration_ms: 0.1487
+  type: 'test'
+  ...
+# Subtest: normalizePaths ignores non-string values and non-object payloads
+ok 19 - normalizePaths ignores non-string values and non-object payloads
+  ---
+  duration_ms: 0.0877
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108.114
+exit=0
