@@ -138,7 +138,8 @@ def _seed_weak_gap(
 
 def test_config_defaults_and_constants() -> None:
     assert DEFAULT_CONFIG["WORKING_MEMORY_WEAK_EVIDENCE"] is True
-    assert DEFAULT_CONFIG["WORKING_MEMORY_LLM_REWRITE"] is True
+    # plan/97：有界改写功能救回达标但耗时工程门未过，按停止条件默认关闭。
+    assert DEFAULT_CONFIG["WORKING_MEMORY_LLM_REWRITE"] is False
     assert 0.45 <= WEAK_EVIDENCE_MAX_SIMILARITY <= 0.65
     assert LLM_REWRITE_MAX_GAPS == 3
     assert LLM_REWRITE_MAX_QUERIES == 3
