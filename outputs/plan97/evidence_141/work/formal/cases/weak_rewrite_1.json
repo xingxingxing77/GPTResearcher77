@@ -1,0 +1,316 @@
+{
+ "case": {
+  "id": "weak_rewrite_1",
+  "kind": "weak_rewrite",
+  "task": "PE04",
+  "sub_queries": [
+   "涧禾微型气象站早上开机前要先做哪些核对步骤？"
+  ],
+  "gap_query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+  "gap_weak_docs": [
+   "PE01/PE01-E1"
+  ],
+  "fallback_docs": [
+   "PE04/PE04-E1"
+  ],
+  "expected": {
+   "weak_detected_query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+   "recovered_by": "llm_rewrite",
+   "recovered_doc": "PE04/PE04-E1",
+   "final_zero_reason": "",
+   "rewrite_llm_calls": 1
+  }
+ },
+ "mode": "formal",
+ "settings": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "provider": "openai",
+  "flags": {
+   "weak": true,
+   "rewrite": true
+  },
+  "llm_kwargs": {
+   "max_tokens": 65536,
+   "default_headers": {
+    "x-opencode-session": "gpt-researcher-plan97-formal-weak_rewrite_1-PE04",
+    "User-Agent": "gpt-researcher/plan97"
+   }
+  }
+ },
+ "entries_before_recovery": {
+  "涧禾微型气象站早上开机前要先做哪些核对步骤？": {
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    1
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE01/PE01-E1"
+   ],
+   "attempts": 1,
+   "status": "done"
+  }
+ },
+ "entries_after_recovery": {
+  "涧禾微型气象站早上开机前要先做哪些核对步骤？": {
+   "zero_reason": "",
+   "recovered_by": "llm_rewrite",
+   "evidence_refs": [
+    1,
+    2
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+    "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+   ],
+   "attempts": 2,
+   "status": "done"
+  }
+ },
+ "contexts_before_recovery_chars": [
+  206
+ ],
+ "contexts_after_chars": [
+  202
+ ],
+ "contexts_unchanged": false,
+ "retrieval_seconds": 0.02,
+ "recovery_seconds": 5.28,
+ "case_processing_seconds": 5.3,
+ "retrieval_requests_before_recovery": 1,
+ "recovery_retrieval_requests": 1,
+ "llm_calls": [
+  {
+   "ts": 1797417436.033538,
+   "case": "weak_rewrite_1",
+   "model": "deepseek-v4.1-flash",
+   "provider": "openai",
+   "temperature": 0.2,
+   "max_tokens": 65536,
+   "messages": [
+    {
+     "role": "user",
+     "content": "请把下面这个问题改写成最多 3 条适合网页检索的短查询。\n要求：\n1. 可以尝试别名或同义词、换一种问法、去掉过窄的限定；\n2. 只输出检索用的查询，不要回答问题，不要给出事实或结论；\n3. 每条查询非空且不超过 200 个字符；\n4. 只输出一个 JSON 字符串数组，不要输出解释或其他文字。\n\n问题：涧禾微型气象站早上开机前要先做哪些核对步骤？"
+    }
+   ],
+   "request_llm_kwargs": {
+    "max_tokens": 65536,
+    "default_headers": {
+     "x-opencode-session": "gpt-researcher-plan97-formal-weak_rewrite_1-PE04",
+     "User-Agent": "gpt-researcher/plan97"
+    },
+    "verbose": false
+   },
+   "elapsed_seconds": 4.95,
+   "error": "",
+   "response": "[\"涧禾微型气象站 开机前 检查步骤\",\"涧禾 小型气象站 早晨启动前 核对事项\",\"微型气象站 每日开机前 巡检流程\"]"
+  }
+ ],
+ "researcher_costs_usd": 0.0035650000000000005,
+ "weak_evidence_meta": {
+  "enabled": true,
+  "threshold": 0.65,
+  "checked": 1,
+  "detected": [
+   {
+    "query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+    "query_index": 0,
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+    "title": "",
+    "max_similarity": 0.5761,
+    "chunk": "登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签"
+   }
+  ],
+  "embedding_calls": 1,
+  "embedded_texts": 4,
+  "seconds": 0.05,
+  "failed_reason": ""
+ },
+ "semantic_reuse_meta": {
+  "enabled": true,
+  "threshold": 0.7,
+  "gaps": 1,
+  "recovered": [],
+  "failed_reason": "",
+  "embedding_calls": 0,
+  "embedded_texts": 4,
+  "seconds": 0.0
+ },
+ "llm_rewrite_meta": {
+  "enabled": true,
+  "gaps": 1,
+  "attempted": [
+   {
+    "query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+    "query_index": 0,
+    "prior_reason": "weak_evidence",
+    "status": "recovered",
+    "queries": [
+     "涧禾微型气象站 开机前 检查步骤",
+     "涧禾 小型气象站 早晨启动前 核对事项",
+     "微型气象站 每日开机前 巡检流程"
+    ],
+    "queries_tried": [
+     "涧禾微型气象站 开机前 检查步骤"
+    ],
+    "rejected_queries": [],
+    "recovered_query": "涧禾微型气象站 开机前 检查步骤",
+    "recovered_citation_ids": [
+     2
+    ],
+    "relevance_score": 0.7815,
+    "llm_seconds": 4.95,
+    "seconds": 5.24,
+    "cost_usd": 0.003565,
+    "error": ""
+   }
+  ],
+  "llm_calls": 1,
+  "retrieval_calls": 1,
+  "relevance_checks": 1,
+  "recovered": 1,
+  "budget_overrun": false,
+  "model": "openai:deepseek-v4.1-flash",
+  "failed_reason": "",
+  "seconds": 5.24,
+  "cost_usd": 0.003565
+ },
+ "snapshot": {
+  "version": 1,
+  "research_id": "plan97-formal-weak_rewrite_1",
+  "session_id": "plan97",
+  "parent_research_id": "",
+  "saved_at": "2026-12-16T18:37:21",
+  "query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+  "role": null,
+  "facets": [],
+  "evidence": [
+   {
+    "citation_id": 1,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+    "excerpt": "# 珉岫菌草培育社：入棚装架登记 珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批。登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签。记录用于安排通风与批次追溯，不讨论电费计费方式，也不说明菌种采集来源。遇到筐牌缺失时，操作员先暂停装架，待补齐标识后再继续。",
+    "fetched_at": "2026-12-16T18:37:15.982017",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 2,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+    "excerpt": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+    "fetched_at": "2026-12-16T18:37:21.000996",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   }
+  ],
+  "reuse_evidence": [
+   {
+    "citation_id": 1,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+    "text": "# 珉岫菌草培育社：入棚装架登记 珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批。登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签。记录用于安排通风与批次追溯，不讨论电费计费方式，也不说明菌种采集来源。遇到筐牌缺失时，操作员先暂停装架，待补齐标识后再继续。",
+    "fetched_at": "2026-12-16T18:37:15.982017"
+   },
+   {
+    "citation_id": 2,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+    "text": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+    "fetched_at": "2026-12-16T18:37:21.000996"
+   }
+  ],
+  "reuse": null,
+  "semantic_reuse": {
+   "enabled": true,
+   "threshold": 0.7,
+   "gaps": 1,
+   "recovered": [],
+   "failed_reason": "",
+   "embedding_calls": 0,
+   "embedded_texts": 4,
+   "seconds": 0.0
+  },
+  "weak_evidence": {
+   "enabled": true,
+   "threshold": 0.65,
+   "checked": 1,
+   "detected": [
+    {
+     "query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+     "query_index": 0,
+     "citation_id": 1,
+     "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+     "title": "",
+     "max_similarity": 0.5761,
+     "chunk": "登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签"
+    }
+   ],
+   "embedding_calls": 1,
+   "embedded_texts": 4,
+   "seconds": 0.05,
+   "failed_reason": ""
+  },
+  "llm_rewrite": {
+   "enabled": true,
+   "gaps": 1,
+   "attempted": [
+    {
+     "query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+     "query_index": 0,
+     "prior_reason": "weak_evidence",
+     "status": "recovered",
+     "queries": [
+      "涧禾微型气象站 开机前 检查步骤",
+      "涧禾 小型气象站 早晨启动前 核对事项",
+      "微型气象站 每日开机前 巡检流程"
+     ],
+     "queries_tried": [
+      "涧禾微型气象站 开机前 检查步骤"
+     ],
+     "rejected_queries": [],
+     "recovered_query": "涧禾微型气象站 开机前 检查步骤",
+     "recovered_citation_ids": [
+      2
+     ],
+     "relevance_score": 0.7815,
+     "llm_seconds": 4.95,
+     "seconds": 5.24,
+     "cost_usd": 0.003565,
+     "error": ""
+    }
+   ],
+   "llm_calls": 1,
+   "retrieval_calls": 1,
+   "relevance_checks": 1,
+   "recovered": 1,
+   "budget_overrun": false,
+   "model": "openai:deepseek-v4.1-flash",
+   "failed_reason": "",
+   "seconds": 5.24,
+   "cost_usd": 0.003565
+  },
+  "sub_queries": [
+   {
+    "query_id": 1,
+    "text": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+    "status": "done",
+    "zero_reason": "",
+    "recovered_by": "llm_rewrite",
+    "evidence_refs": [
+     1,
+     2
+    ]
+   }
+  ],
+  "open_questions": [],
+  "learnings": [],
+  "truncated": false
+ }
+}

@@ -1,0 +1,203 @@
+{
+ "written_before_run": "2026-12-16",
+ "dataset": "outputs/wm_eval_partial_v5r2/frozen",
+ "threshold_calibration": "weak_threshold_pilot.json",
+ "locked_threshold": 0.65,
+ "note": "固定检索桩 + 现有 v5r2 冻结文档内容；固定子查询直接送 ResearchConductor；真实 bge-m3 嵌入；改写使用 opencodego deepseek-v4.1-flash（记录日期与实际模型）。",
+ "stub_rules_note": "桩按 case 精确查询映射返回文档；未命中规则的查询返回该 case 的 fallback_docs（改写查询走这里）。",
+ "baseline_note": "改动前同场景基线：WORKING_MEMORY_WEAK_EVIDENCE=false 且 WORKING_MEMORY_LLM_REWRITE=false；弱证据不识别、不改写。",
+ "cases": [
+  {
+   "id": "weak_semantic_1",
+   "kind": "weak_semantic",
+   "task": "PE01",
+   "sub_queries": [
+    "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？",
+    "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？"
+   ],
+   "seed_query": "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？",
+   "seed_docs": [
+    "PE01/PE01-E1"
+   ],
+   "gap_query": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+   "gap_weak_docs": [
+    "PE04/PE04-E1"
+   ],
+   "fallback_docs": [],
+   "expected": {
+    "weak_detected_query": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+    "recovered_by": "ledger_semantic",
+    "recovered_doc": "PE01/PE01-E1",
+    "final_zero_reason": "",
+    "rewrite_llm_calls": 0,
+    "recovery_retrieval_requests_max": 0
+   }
+  },
+  {
+   "id": "weak_semantic_2",
+   "kind": "weak_semantic",
+   "task": "PE08",
+   "sub_queries": [
+    "澄渚蜂场蜂箱入口标识规定挡片统一采用什么颜色？",
+    "澄渚蜂场蜂箱入口挡片统一是哪种颜色？"
+   ],
+   "seed_query": "澄渚蜂场蜂箱入口标识规定挡片统一采用什么颜色？",
+   "seed_docs": [
+    "PE08/PE08-E2"
+   ],
+   "gap_query": "澄渚蜂场蜂箱入口挡片统一是哪种颜色？",
+   "gap_weak_docs": [
+    "PE04/PE04-E1"
+   ],
+   "fallback_docs": [],
+   "expected": {
+    "weak_detected_query": "澄渚蜂场蜂箱入口挡片统一是哪种颜色？",
+    "recovered_by": "ledger_semantic",
+    "recovered_doc": "PE08/PE08-E2",
+    "final_zero_reason": "",
+    "rewrite_llm_calls": 0,
+    "recovery_retrieval_requests_max": 0
+   }
+  },
+  {
+   "id": "weak_rewrite_1",
+   "kind": "weak_rewrite",
+   "task": "PE04",
+   "sub_queries": [
+    "涧禾微型气象站早上开机前要先做哪些核对步骤？"
+   ],
+   "gap_query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+   "gap_weak_docs": [
+    "PE01/PE01-E1"
+   ],
+   "fallback_docs": [
+    "PE04/PE04-E1"
+   ],
+   "expected": {
+    "weak_detected_query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+    "recovered_by": "llm_rewrite",
+    "recovered_doc": "PE04/PE04-E1",
+    "final_zero_reason": "",
+    "rewrite_llm_calls": 1
+   }
+  },
+  {
+   "id": "weak_rewrite_2",
+   "kind": "weak_rewrite",
+   "task": "PE09",
+   "sub_queries": [
+    "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？"
+   ],
+   "gap_query": "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？",
+   "gap_weak_docs": [
+    "PE01/PE01-E1"
+   ],
+   "fallback_docs": [
+    "PE09/PE09-E3"
+   ],
+   "expected": {
+    "weak_detected_query": "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？",
+    "recovered_by": "llm_rewrite",
+    "recovered_doc": "PE09/PE09-E3",
+    "final_zero_reason": "",
+    "rewrite_llm_calls": 1
+   }
+  },
+  {
+   "id": "negative_1",
+   "kind": "negative",
+   "task": "PE11",
+   "sub_queries": [
+    "樾汀手语课堂教室座椅编号表记录哪些内容？",
+    "樾汀手语课堂是否提供学员停车位？"
+   ],
+   "seed_query": "樾汀手语课堂教室座椅编号表记录哪些内容？",
+   "seed_docs": [
+    "PE11/PE11-D1"
+   ],
+   "gap_query": "樾汀手语课堂是否提供学员停车位？",
+   "gap_weak_docs": [
+    "PE04/PE04-E1"
+   ],
+   "fallback_docs": [
+    "PE01/PE01-E1"
+   ],
+   "expected": {
+    "weak_detected_query": "樾汀手语课堂是否提供学员停车位？",
+    "recovered_by": "",
+    "recovered_doc": "",
+    "final_zero_reason": "weak_evidence",
+    "rewrite_llm_calls": 1,
+    "recovery_retrieval_requests_at_least": 1
+   }
+  },
+  {
+   "id": "negative_2",
+   "kind": "negative",
+   "task": "PE12",
+   "sub_queries": [
+    "墨屿苔藓标本室吸水纸库存页记录什么？",
+    "墨屿苔藓标本室有停车场吗？"
+   ],
+   "seed_query": "墨屿苔藓标本室吸水纸库存页记录什么？",
+   "seed_docs": [
+    "PE12/PE12-D5"
+   ],
+   "gap_query": "墨屿苔藓标本室有停车场吗？",
+   "gap_weak_docs": [
+    "PE04/PE04-E1"
+   ],
+   "fallback_docs": [],
+   "expected": {
+    "weak_detected_query": "墨屿苔藓标本室有停车场吗？",
+    "recovered_by": "",
+    "recovered_doc": "",
+    "final_zero_reason": "weak_evidence",
+    "rewrite_llm_calls": 1,
+    "recovery_retrieval_requests_at_least": 1
+   }
+  },
+  {
+   "id": "strong_normal_1",
+   "kind": "strong",
+   "task": "PE10",
+   "sub_queries": [
+    "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？"
+   ],
+   "strong_query": "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？",
+   "strong_docs": [
+    "PE10/PE10-D1"
+   ],
+   "fallback_docs": [],
+   "expected": {
+    "weak_detected_query": "",
+    "recovered_by": "",
+    "recovered_doc": "",
+    "final_zero_reason": "",
+    "rewrite_llm_calls": 0,
+    "recovery_retrieval_requests_max": 0
+   }
+  },
+  {
+   "id": "strong_normal_2",
+   "kind": "strong",
+   "task": "PE07",
+   "sub_queries": [
+    "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？"
+   ],
+   "strong_query": "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？",
+   "strong_docs": [
+    "PE07/PE07-E2"
+   ],
+   "fallback_docs": [],
+   "expected": {
+    "weak_detected_query": "",
+    "recovered_by": "",
+    "recovered_doc": "",
+    "final_zero_reason": "",
+    "rewrite_llm_calls": 0,
+    "recovery_retrieval_requests_max": 0
+   }
+  }
+ ]
+}

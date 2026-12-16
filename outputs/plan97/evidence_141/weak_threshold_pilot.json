@@ -1,0 +1,455 @@
+{
+ "generated_at": "2026-12-16T18:28:00",
+ "dataset": "outputs/wm_eval_partial_v5r2/frozen",
+ "embedding": "ollama:bge-m3",
+ "note": "独立校准例，不用于验收样本调参；按 selection_rule 取最高正确阈值",
+ "grid": [
+  0.45,
+  0.5,
+  0.55,
+  0.6,
+  0.65
+ ],
+ "examples": [
+  {
+   "name": "pos_1",
+   "task": "PE02",
+   "doc": "PE02-E1",
+   "query": "槐栈蜂蜡作坊的原蜡是否采用化学漂白？",
+   "expected_strong": true,
+   "score": 0.8147,
+   "embedding_seconds": 2.42,
+   "chunks": [
+    {
+     "chunk": "槐栈蜂蜡作坊的熔蜡工序说明写明，原蜡只经过沉降、过滤和低温定型，不采用化学漂白",
+     "score": 0.8147
+    },
+    {
+     "chunk": "操作员会在过滤前后各留一份样品，记录颜色、气味和杂质情况",
+     "score": 0.3694
+    },
+    {
+     "chunk": "说明用于指导当班操作和成品复核，不讨论蜡布套装的层数，也没有说明旧蜂巢代炼如何收费",
+     "score": 0.5433
+    }
+   ]
+  },
+  {
+   "name": "pos_2",
+   "task": "PE03",
+   "doc": "PE03-E1",
+   "query": "澜序潮汐观测站公开说明提到潮位读数发布频率和什么流程？",
+   "expected_strong": true,
+   "score": 0.9274,
+   "embedding_seconds": 0.07,
+   "chunks": [
+    {
+     "chunk": "澜序潮汐观测站的公开说明介绍了潮位读数的发布频率和异常复核流程",
+     "score": 0.9274
+    },
+    {
+     "chunk": "现有公示页没有列出月度潮位巡检次数，尚无法确认这一安排，需要向值班室进一步核实",
+     "score": 0.5915
+    },
+    {
+     "chunk": "说明还提示，读者不能只凭单次曲线判断设备是否稳定",
+     "score": 0.478
+    }
+   ]
+  },
+  {
+   "name": "pos_3",
+   "task": "PE05",
+   "doc": "PE05-E2",
+   "query": "祁汀旧衣修补社缝线色卡怎么选线？",
+   "expected_strong": true,
+   "score": 0.7816,
+   "embedding_seconds": 0.06,
+   "chunks": [
+    {
+     "chunk": "祁汀旧衣修补社的缝线色卡按冷暖色系排列，修衣员会先在衣角内侧试线，确认颜色接近后再正式缝合",
+     "score": 0.7816
+    },
+    {
+     "chunk": "色卡说明只帮助选线，不说明羽绒服改袖口是否接单，也不涉及其他摊主的采购关系",
+     "score": 0.602
+    },
+    {
+     "chunk": "试线后用软布擦去粉痕，并把使用过的线轴放回对应格位",
+     "score": 0.5805
+    }
+   ]
+  },
+  {
+   "name": "pos_4",
+   "task": "PE06",
+   "doc": "PE06-E2",
+   "query": "藜坪微耕合作社草绳库存卡登记什么？",
+   "expected_strong": true,
+   "score": 0.8227,
+   "embedding_seconds": 0.08,
+   "chunks": [
+    {
+     "chunk": "藜坪微耕合作社的草绳库存卡登记入库捆数、干燥状态和存放位置，库管会抽查绳面是否有霉斑",
+     "score": 0.8227
+    },
+    {
+     "chunk": "卡片只反映库存盘点，没有装箱数量，也没有发货时效说明",
+     "score": 0.601
+    },
+    {
+     "chunk": "受潮草绳要移到通风架晾干，确认气味正常后再回库",
+     "score": 0.5266
+    }
+   ]
+  },
+  {
+   "name": "neg_cross",
+   "task": "PE02",
+   "doc": "PE02-E1",
+   "query": "澜序潮汐观测站潮位读数多久发布一次？",
+   "expected_strong": false,
+   "score": 0.4216,
+   "embedding_seconds": 0.05,
+   "chunks": [
+    {
+     "chunk": "槐栈蜂蜡作坊的熔蜡工序说明写明，原蜡只经过沉降、过滤和低温定型，不采用化学漂白",
+     "score": 0.2815
+    },
+    {
+     "chunk": "操作员会在过滤前后各留一份样品，记录颜色、气味和杂质情况",
+     "score": 0.4216
+    },
+    {
+     "chunk": "说明用于指导当班操作和成品复核，不讨论蜡布套装的层数，也没有说明旧蜂巢代炼如何收费",
+     "score": 0.369
+    }
+   ]
+  },
+  {
+   "name": "neg_same_org",
+   "task": "PE05",
+   "doc": "PE05-E2",
+   "query": "祁汀旧衣修补社是否提供羽绒服改袖口服务？",
+   "expected_strong": false,
+   "score": 0.6019,
+   "embedding_seconds": 0.06,
+   "chunks": [
+    {
+     "chunk": "祁汀旧衣修补社的缝线色卡按冷暖色系排列，修衣员会先在衣角内侧试线，确认颜色接近后再正式缝合",
+     "score": 0.6019
+    },
+    {
+     "chunk": "色卡说明只帮助选线，不说明羽绒服改袖口是否接单，也不涉及其他摊主的采购关系",
+     "score": 0.5904
+    },
+    {
+     "chunk": "试线后用软布擦去粉痕，并把使用过的线轴放回对应格位",
+     "score": 0.3869
+    }
+   ]
+  },
+  {
+   "name": "neg_unrelated",
+   "task": "PE06",
+   "doc": "PE06-E1",
+   "query": "兰城烘焙坊的烤箱如何校准温度？",
+   "expected_strong": false,
+   "score": 0.4218,
+   "embedding_seconds": 0.07,
+   "chunks": [
+    {
+     "chunk": "藜坪微耕合作社的设备服务公告写明，合作社只安排操作员上门代耕，不提供旋耕机出租",
+     "score": 0.3685
+    },
+    {
+     "chunk": "需要代耕的农户先登记地块位置和作业时段，由调度员按顺序回电确认",
+     "score": 0.3263
+    },
+    {
+     "chunk": "公告只说明设备服务边界，没有草绳装箱规格，也没有雨季发货承诺",
+     "score": 0.4218
+    }
+   ]
+  }
+ ],
+ "grid_results": [
+  {
+   "threshold": 0.45,
+   "all_correct": false,
+   "outcomes": [
+    {
+     "name": "pos_1",
+     "score": 0.8147,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_2",
+     "score": 0.9274,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_3",
+     "score": 0.7816,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_4",
+     "score": 0.8227,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "neg_cross",
+     "score": 0.4216,
+     "predicted_strong": false,
+     "expected_strong": false,
+     "correct": true
+    },
+    {
+     "name": "neg_same_org",
+     "score": 0.6019,
+     "predicted_strong": true,
+     "expected_strong": false,
+     "correct": false
+    },
+    {
+     "name": "neg_unrelated",
+     "score": 0.4218,
+     "predicted_strong": false,
+     "expected_strong": false,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "threshold": 0.5,
+   "all_correct": false,
+   "outcomes": [
+    {
+     "name": "pos_1",
+     "score": 0.8147,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_2",
+     "score": 0.9274,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_3",
+     "score": 0.7816,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_4",
+     "score": 0.8227,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "neg_cross",
+     "score": 0.4216,
+     "predicted_strong": false,
+     "expected_strong": false,
+     "correct": true
+    },
+    {
+     "name": "neg_same_org",
+     "score": 0.6019,
+     "predicted_strong": true,
+     "expected_strong": false,
+     "correct": false
+    },
+    {
+     "name": "neg_unrelated",
+     "score": 0.4218,
+     "predicted_strong": false,
+     "expected_strong": false,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "threshold": 0.55,
+   "all_correct": false,
+   "outcomes": [
+    {
+     "name": "pos_1",
+     "score": 0.8147,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_2",
+     "score": 0.9274,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_3",
+     "score": 0.7816,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_4",
+     "score": 0.8227,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "neg_cross",
+     "score": 0.4216,
+     "predicted_strong": false,
+     "expected_strong": false,
+     "correct": true
+    },
+    {
+     "name": "neg_same_org",
+     "score": 0.6019,
+     "predicted_strong": true,
+     "expected_strong": false,
+     "correct": false
+    },
+    {
+     "name": "neg_unrelated",
+     "score": 0.4218,
+     "predicted_strong": false,
+     "expected_strong": false,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "threshold": 0.6,
+   "all_correct": false,
+   "outcomes": [
+    {
+     "name": "pos_1",
+     "score": 0.8147,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_2",
+     "score": 0.9274,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_3",
+     "score": 0.7816,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_4",
+     "score": 0.8227,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "neg_cross",
+     "score": 0.4216,
+     "predicted_strong": false,
+     "expected_strong": false,
+     "correct": true
+    },
+    {
+     "name": "neg_same_org",
+     "score": 0.6019,
+     "predicted_strong": true,
+     "expected_strong": false,
+     "correct": false
+    },
+    {
+     "name": "neg_unrelated",
+     "score": 0.4218,
+     "predicted_strong": false,
+     "expected_strong": false,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "threshold": 0.65,
+   "all_correct": true,
+   "outcomes": [
+    {
+     "name": "pos_1",
+     "score": 0.8147,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_2",
+     "score": 0.9274,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_3",
+     "score": 0.7816,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "pos_4",
+     "score": 0.8227,
+     "predicted_strong": true,
+     "expected_strong": true,
+     "correct": true
+    },
+    {
+     "name": "neg_cross",
+     "score": 0.4216,
+     "predicted_strong": false,
+     "expected_strong": false,
+     "correct": true
+    },
+    {
+     "name": "neg_same_org",
+     "score": 0.6019,
+     "predicted_strong": false,
+     "expected_strong": false,
+     "correct": true
+    },
+    {
+     "name": "neg_unrelated",
+     "score": 0.4218,
+     "predicted_strong": false,
+     "expected_strong": false,
+     "correct": true
+    }
+   ]
+  }
+ ],
+ "locked_threshold": 0.65,
+ "total_seconds": 2.81
+}

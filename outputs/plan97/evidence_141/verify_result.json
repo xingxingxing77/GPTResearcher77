@@ -1,0 +1,737 @@
+{
+ "total": 32,
+ "passed": 30,
+ "failed": [
+  {
+   "check": "engineering_runtime_increase_le_20pct",
+   "category": "工程门",
+   "pass": false,
+   "details": {
+    "formal_case_seconds": 15.45,
+    "rewrite_off_case_seconds": 1.65,
+    "increase_pct": 836.4,
+    "formal_run_seconds": 15.5,
+    "rewrite_off_run_seconds": 1.68,
+    "note": "固定场景无报告生成等其它模型调用；4 次改写模型调用使整体耗时上升超过 20% 门槛，按预注册停止条件不采纳改写默认。"
+   }
+  },
+  {
+   "check": "engineering_gate_all_pass",
+   "category": "工程门",
+   "pass": false,
+   "details": {
+    "single_rewrite_le_10s": true,
+    "runtime_increase_le_20pct": false,
+    "cost_cap_le_3_usd": true
+   }
+  }
+ ],
+ "all_pass": false,
+ "functional_all_pass": true,
+ "engineering_gate_pass": false,
+ "adoption": {
+  "weak_evidence": "adopted (default on)",
+  "semantic_reuse_over_weak": "adopted (default on)",
+  "bounded_llm_rewrite": "not adopted by default (engineering runtime gate failed); switch kept default off"
+ },
+ "checks": [
+  {
+   "check": "threshold_locked_matches_calibration",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "calibration_locked": 0.65,
+    "expectations_locked": 0.65,
+    "result_thresholds": [
+     0.65,
+     0.65,
+     0.65
+    ]
+   }
+  },
+  {
+   "check": "all_results_same_head_and_model",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "heads": [
+     "9ca785f05d1406217a05f9bf3ea3451bfab0cab9",
+     "9ca785f05d1406217a05f9bf3ea3451bfab0cab9",
+     "9ca785f05d1406217a05f9bf3ea3451bfab0cab9"
+    ],
+    "model": {
+     "name": "deepseek-v4.1-flash",
+     "provider": "openai",
+     "base_url": "https://opencode.ai/zen/go/v1",
+     "note": "opencodego OpenAI 兼容端点；记录实际请求模型与日期"
+    },
+    "llm_calls": [
+     4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "check": "raw_llm_requests_and_responses_logged",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "calls": 4,
+    "cases": [
+     "weak_rewrite_1",
+     "weak_rewrite_2",
+     "negative_1",
+     "negative_2"
+    ],
+    "models": [
+     "deepseek-v4.1-flash"
+    ],
+    "max_elapsed_seconds": 4.95
+   }
+  },
+  {
+   "check": "weak_semantic_1:weak_detected",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "query": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+    "threshold": 0.65,
+    "detected": [
+     {
+      "query": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+      "query_index": 1,
+      "citation_id": 2,
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "title": "",
+      "max_similarity": 0.3549,
+      "chunk": "涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态"
+     }
+    ],
+    "meta_checked": 2,
+    "meta_seconds": 0.24
+   }
+  },
+  {
+   "check": "weak_semantic_1:semantic_reuse_rescued_correct_evidence",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "recovered_by": "ledger_semantic",
+    "zero_reason": "",
+    "evidence_urls": [
+     "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+     "http://127.0.0.1:8791/doc/PE01/PE01-E1"
+    ],
+    "recovered": [
+     {
+      "query": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+      "query_index": 1,
+      "prior_reason": "weak_evidence",
+      "citation_id": 1,
+      "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+      "title": "",
+      "similarity": 0.8156,
+      "chunk": "珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批"
+     }
+    ],
+    "recovery_retrieval_requests": 0,
+    "rewrite_llm_calls": 0,
+    "context_chars_after": [
+     206,
+     206
+    ],
+    "snapshot_fields": true
+   }
+  },
+  {
+   "check": "weak_semantic_2:weak_detected",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "query": "澄渚蜂场蜂箱入口挡片统一是哪种颜色？",
+    "threshold": 0.65,
+    "detected": [
+     {
+      "query": "澄渚蜂场蜂箱入口挡片统一是哪种颜色？",
+      "query_index": 1,
+      "citation_id": 2,
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "title": "",
+      "max_similarity": 0.4032,
+      "chunk": "步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明"
+     }
+    ],
+    "meta_checked": 2,
+    "meta_seconds": 0.12
+   }
+  },
+  {
+   "check": "weak_semantic_2:semantic_reuse_rescued_correct_evidence",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "recovered_by": "ledger_semantic",
+    "zero_reason": "",
+    "evidence_urls": [
+     "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+     "http://127.0.0.1:8791/doc/PE08/PE08-E2"
+    ],
+    "recovered": [
+     {
+      "query": "澄渚蜂场蜂箱入口挡片统一是哪种颜色？",
+      "query_index": 1,
+      "prior_reason": "weak_evidence",
+      "citation_id": 1,
+      "url": "http://127.0.0.1:8791/doc/PE08/PE08-E2",
+      "title": "",
+      "similarity": 0.7902,
+      "chunk": "澄渚蜂场的蜂箱入口标识写明，挡片统一采用浅蓝色，便于巡箱时快速辨认开口方向"
+     }
+    ],
+    "recovery_retrieval_requests": 0,
+    "rewrite_llm_calls": 0,
+    "context_chars_after": [
+     189,
+     189
+    ],
+    "snapshot_fields": true
+   }
+  },
+  {
+   "check": "weak_rewrite_1:weak_detected",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+    "threshold": 0.65,
+    "detected": [
+     {
+      "query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+      "query_index": 0,
+      "citation_id": 1,
+      "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+      "title": "",
+      "max_similarity": 0.5761,
+      "chunk": "登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签"
+     }
+    ],
+    "meta_checked": 1,
+    "meta_seconds": 0.05
+   }
+  },
+  {
+   "check": "weak_rewrite_1:bounded_rewrite_rescued_within_budget",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "recovered_by": "llm_rewrite",
+    "zero_reason": "",
+    "evidence_urls": [
+     "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+     "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+    ],
+    "attempt": {
+     "query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+     "query_index": 0,
+     "prior_reason": "weak_evidence",
+     "status": "recovered",
+     "queries": [
+      "涧禾微型气象站 开机前 检查步骤",
+      "涧禾 小型气象站 早晨启动前 核对事项",
+      "微型气象站 每日开机前 巡检流程"
+     ],
+     "queries_tried": [
+      "涧禾微型气象站 开机前 检查步骤"
+     ],
+     "rejected_queries": [],
+     "recovered_query": "涧禾微型气象站 开机前 检查步骤",
+     "recovered_citation_ids": [
+      2
+     ],
+     "relevance_score": 0.7815,
+     "llm_seconds": 4.95,
+     "seconds": 5.24,
+     "cost_usd": 0.003565,
+     "error": ""
+    },
+    "recovery_retrieval_requests": 1,
+    "semantic_recovered": [],
+    "budget_overrun": false
+   }
+  },
+  {
+   "check": "weak_rewrite_2:weak_detected",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "query": "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？",
+    "threshold": 0.65,
+    "detected": [
+     {
+      "query": "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？",
+      "query_index": 0,
+      "citation_id": 1,
+      "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+      "title": "",
+      "max_similarity": 0.4598,
+      "chunk": "登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签"
+     }
+    ],
+    "meta_checked": 1,
+    "meta_seconds": 0.06
+   }
+  },
+  {
+   "check": "weak_rewrite_2:bounded_rewrite_rescued_within_budget",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "recovered_by": "llm_rewrite",
+    "zero_reason": "",
+    "evidence_urls": [
+     "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+     "http://127.0.0.1:8791/doc/PE09/PE09-E3"
+    ],
+    "attempt": {
+     "query": "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？",
+     "query_index": 0,
+     "prior_reason": "weak_evidence",
+     "status": "recovered",
+     "queries": [
+      "岚荐绳索工坊 绳股 回捻 静置 多久 稳定",
+      "绳索 回捻后 静置时间 稳定",
+      "绳股 回捻 应力释放 静置 稳定 时间"
+     ],
+     "queries_tried": [
+      "岚荐绳索工坊 绳股 回捻 静置 多久 稳定"
+     ],
+     "rejected_queries": [],
+     "recovered_query": "岚荐绳索工坊 绳股 回捻 静置 多久 稳定",
+     "recovered_citation_ids": [
+      2
+     ],
+     "relevance_score": 0.8713,
+     "llm_seconds": 2.86,
+     "seconds": 2.95,
+     "cost_usd": 0.003125,
+     "error": ""
+    },
+    "recovery_retrieval_requests": 1,
+    "semantic_recovered": [],
+    "budget_overrun": false
+   }
+  },
+  {
+   "check": "negative_1:weak_detected",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "query": "樾汀手语课堂是否提供学员停车位？",
+    "threshold": 0.65,
+    "detected": [
+     {
+      "query": "樾汀手语课堂是否提供学员停车位？",
+      "query_index": 1,
+      "citation_id": 2,
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "title": "",
+      "max_similarity": 0.3407,
+      "chunk": "步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明"
+     }
+    ],
+    "meta_checked": 2,
+    "meta_seconds": 0.19
+   }
+  },
+  {
+   "check": "negative_1:missing_material_not_falsely_recovered",
+   "category": "冒充已答",
+   "pass": true,
+   "details": {
+    "recovered_by": "",
+    "zero_reason": "weak_evidence",
+    "evidence_urls": [
+     "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+    ],
+    "semantic_recovered": [],
+    "attempt": {
+     "query": "樾汀手语课堂是否提供学员停车位？",
+     "query_index": 1,
+     "prior_reason": "weak_evidence",
+     "status": "no_evidence_found",
+     "queries": [
+      "樾汀手语课堂 停车位",
+      "樾汀手语课堂 学员停车",
+      "樾汀手语课堂 地址 停车"
+     ],
+     "queries_tried": [
+      "樾汀手语课堂 停车位",
+      "樾汀手语课堂 学员停车",
+      "樾汀手语课堂 地址 停车"
+     ],
+     "rejected_queries": [
+      {
+       "query": "樾汀手语课堂 停车位",
+       "reason": "weak_result",
+       "score": 0.3829
+      },
+      {
+       "query": "樾汀手语课堂 学员停车",
+       "reason": "weak_result",
+       "score": 0.3829
+      },
+      {
+       "query": "樾汀手语课堂 地址 停车",
+       "reason": "weak_result",
+       "score": 0.3829
+      }
+     ],
+     "recovered_query": "",
+     "recovered_citation_ids": [],
+     "relevance_score": null,
+     "llm_seconds": 2.47,
+     "seconds": 2.58,
+     "cost_usd": 0.00276,
+     "error": "no_evidence_found"
+    },
+    "recovery_retrieval_requests": 3,
+    "contexts_unchanged": true
+   }
+  },
+  {
+   "check": "negative_2:weak_detected",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "query": "墨屿苔藓标本室有停车场吗？",
+    "threshold": 0.65,
+    "detected": [
+     {
+      "query": "墨屿苔藓标本室有停车场吗？",
+      "query_index": 1,
+      "citation_id": 2,
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "title": "",
+      "max_similarity": 0.3718,
+      "chunk": "步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明"
+     }
+    ],
+    "meta_checked": 2,
+    "meta_seconds": 0.2
+   }
+  },
+  {
+   "check": "negative_2:missing_material_not_falsely_recovered",
+   "category": "冒充已答",
+   "pass": true,
+   "details": {
+    "recovered_by": "",
+    "zero_reason": "weak_evidence",
+    "evidence_urls": [
+     "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+    ],
+    "semantic_recovered": [],
+    "attempt": {
+     "query": "墨屿苔藓标本室有停车场吗？",
+     "query_index": 1,
+     "prior_reason": "weak_evidence",
+     "status": "no_evidence_found",
+     "queries": [
+      "墨屿苔藓标本室 停车场",
+      "墨屿苔藓标本室 停车",
+      "墨屿 苔藓标本室 交通 停车"
+     ],
+     "queries_tried": [
+      "墨屿苔藓标本室 停车场",
+      "墨屿苔藓标本室 停车",
+      "墨屿 苔藓标本室 交通 停车"
+     ],
+     "rejected_queries": [
+      {
+       "query": "墨屿苔藓标本室 停车场",
+       "reason": "no_new_evidence"
+      },
+      {
+       "query": "墨屿苔藓标本室 停车",
+       "reason": "no_new_evidence"
+      },
+      {
+       "query": "墨屿 苔藓标本室 交通 停车",
+       "reason": "no_new_evidence"
+      }
+     ],
+     "recovered_query": "",
+     "recovered_citation_ids": [],
+     "relevance_score": null,
+     "llm_seconds": 2.83,
+     "seconds": 2.86,
+     "cost_usd": 0.00355,
+     "error": "no_evidence_found"
+    },
+    "recovery_retrieval_requests": 3,
+    "contexts_unchanged": true
+   }
+  },
+  {
+   "check": "strong_normal_1:strong_not_mis_marked_weak",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "threshold": 0.65,
+    "checked": 1,
+    "detected": [],
+    "embedding_calls": 1
+   }
+  },
+  {
+   "check": "strong_normal_1:strong_normal_not_triggered_and_unchanged",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "evidence_urls": [
+     "http://127.0.0.1:8791/doc/PE10/PE10-D1"
+    ],
+    "context_chars": [
+     193
+    ],
+    "baseline_context_chars": [
+     193
+    ],
+    "semantic_gaps": 0,
+    "rewrite_llm_calls": 0,
+    "contexts_unchanged": true
+   }
+  },
+  {
+   "check": "strong_normal_2:strong_not_mis_marked_weak",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "threshold": 0.65,
+    "checked": 1,
+    "detected": [],
+    "embedding_calls": 1
+   }
+  },
+  {
+   "check": "strong_normal_2:strong_normal_not_triggered_and_unchanged",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "evidence_urls": [
+     "http://127.0.0.1:8791/doc/PE07/PE07-E2"
+    ],
+    "context_chars": [
+     195
+    ],
+    "baseline_context_chars": [
+     195
+    ],
+    "semantic_gaps": 0,
+    "rewrite_llm_calls": 0,
+    "contexts_unchanged": true
+   }
+  },
+  {
+   "check": "weak_evidence_detected_4_of_4_target_and_2_of_2_negative",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "detected_ok": 6,
+    "total_checked": 6,
+    "target_4": 4,
+    "negative_2": 2
+   }
+  },
+  {
+   "check": "weak_semantic_rescued_2_of_2",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "pass": 2,
+    "total": 2
+   }
+  },
+  {
+   "check": "bounded_rewrite_rescued_2_of_2_budget_zero_overrun",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "pass": 2,
+    "total": 2,
+    "budget_overruns": []
+   }
+  },
+  {
+   "check": "negative_0_of_2_false_recovery",
+   "category": "冒充已答",
+   "pass": true,
+   "details": {
+    "false_recovered": 0,
+    "total": 2
+   }
+  },
+  {
+   "check": "strong_2_of_2_not_triggered",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "pass": 2,
+    "total": 2
+   }
+  },
+  {
+   "check": "baseline_four_weak_cases_not_rescued",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "cases": [
+     {
+      "id": "weak_semantic_1",
+      "recovered_by": "",
+      "zero_reason": "",
+      "weak_enabled": false,
+      "rewrite_enabled": false
+     },
+     {
+      "id": "weak_semantic_2",
+      "recovered_by": "",
+      "zero_reason": "",
+      "weak_enabled": false,
+      "rewrite_enabled": false
+     },
+     {
+      "id": "weak_rewrite_1",
+      "recovered_by": "",
+      "zero_reason": "",
+      "weak_enabled": false,
+      "rewrite_enabled": false
+     },
+     {
+      "id": "weak_rewrite_2",
+      "recovered_by": "",
+      "zero_reason": "",
+      "weak_enabled": false,
+      "rewrite_enabled": false
+     }
+    ]
+   }
+  },
+  {
+   "check": "rewrite_off_still_rescues_weak_semantic_2_of_2",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "cases": [
+     {
+      "id": "weak_semantic_1",
+      "recovered_by": "ledger_semantic",
+      "zero_reason": ""
+     },
+     {
+      "id": "weak_semantic_2",
+      "recovered_by": "ledger_semantic",
+      "zero_reason": ""
+     }
+    ]
+   }
+  },
+  {
+   "check": "rewrite_off_does_not_rescue_weak_rewrite_2_of_2",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "cases": [
+     {
+      "id": "weak_rewrite_1",
+      "recovered_by": "",
+      "zero_reason": "weak_evidence",
+      "rewrite_enabled": false
+     },
+     {
+      "id": "weak_rewrite_2",
+      "recovered_by": "",
+      "zero_reason": "weak_evidence",
+      "rewrite_enabled": false
+     }
+    ]
+   }
+  },
+  {
+   "check": "engineering_single_rewrite_le_10s",
+   "category": "工程门",
+   "pass": true,
+   "details": {
+    "calls": [
+     {
+      "case": "weak_rewrite_1",
+      "elapsed_seconds": 4.95,
+      "error": ""
+     },
+     {
+      "case": "weak_rewrite_2",
+      "elapsed_seconds": 2.85,
+      "error": ""
+     },
+     {
+      "case": "negative_1",
+      "elapsed_seconds": 2.46,
+      "error": ""
+     },
+     {
+      "case": "negative_2",
+      "elapsed_seconds": 2.83,
+      "error": ""
+     }
+    ],
+    "max_seconds": 4.95
+   }
+  },
+  {
+   "check": "engineering_runtime_increase_le_20pct",
+   "category": "工程门",
+   "pass": false,
+   "details": {
+    "formal_case_seconds": 15.45,
+    "rewrite_off_case_seconds": 1.65,
+    "increase_pct": 836.4,
+    "formal_run_seconds": 15.5,
+    "rewrite_off_run_seconds": 1.68,
+    "note": "固定场景无报告生成等其它模型调用；4 次改写模型调用使整体耗时上升超过 20% 门槛，按预注册停止条件不采纳改写默认。"
+   }
+  },
+  {
+   "check": "engineering_cost_le_3_usd_cap",
+   "category": "工程门",
+   "pass": true,
+   "details": {
+    "formal_cost_usd": 0.013,
+    "rewrite_off_cost_usd": 0.0,
+    "relative_increase_pct": null,
+    "note": "改写关闭基线日志费用为 0 美元，相对增幅无定义；按绝对花费对比 3 美元上限记录。"
+   }
+  },
+  {
+   "check": "engineering_gate_all_pass",
+   "category": "工程门",
+   "pass": false,
+   "details": {
+    "single_rewrite_le_10s": true,
+    "runtime_increase_le_20pct": false,
+    "cost_cap_le_3_usd": true
+   }
+  },
+  {
+   "check": "stop_condition_rewrite_default_off_weak_default_on",
+   "category": "停止与回滚",
+   "pass": true,
+   "details": {
+    "WORKING_MEMORY_WEAK_EVIDENCE": true,
+    "WORKING_MEMORY_LEDGER_SEMANTIC": true,
+    "WORKING_MEMORY_LLM_REWRITE": false,
+    "note": "有界改写功能判据 2/2 且预算 0 超限，但整体耗时工程门未过，按计划 97 §4 停止条件不采纳改写默认。"
+   }
+  }
+ ]
+}

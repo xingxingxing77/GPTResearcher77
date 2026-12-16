@@ -1,0 +1,198 @@
+{
+ "case": {
+  "id": "strong_normal_2",
+  "kind": "strong",
+  "task": "PE07",
+  "sub_queries": [
+   "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？"
+  ],
+  "strong_query": "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？",
+  "strong_docs": [
+   "PE07/PE07-E2"
+  ],
+  "fallback_docs": [],
+  "expected": {
+   "weak_detected_query": "",
+   "recovered_by": "",
+   "recovered_doc": "",
+   "final_zero_reason": "",
+   "rewrite_llm_calls": 0,
+   "recovery_retrieval_requests_max": 0
+  }
+ },
+ "mode": "rewrite_off",
+ "settings": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "provider": "openai",
+  "flags": {
+   "weak": true,
+   "rewrite": false
+  },
+  "llm_kwargs": {
+   "max_tokens": 65536,
+   "default_headers": {
+    "x-opencode-session": "gpt-researcher-plan97-rewrite_off-strong_normal_2-PE07",
+    "User-Agent": "gpt-researcher/plan97"
+   }
+  }
+ },
+ "entries_before_recovery": {
+  "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？": {
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    1
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE07/PE07-E2"
+   ],
+   "attempts": 1,
+   "status": "done"
+  }
+ },
+ "entries_after_recovery": {
+  "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？": {
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    1
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE07/PE07-E2"
+   ],
+   "attempts": 1,
+   "status": "done"
+  }
+ },
+ "contexts_before_recovery_chars": [
+  195
+ ],
+ "contexts_after_chars": [
+  195
+ ],
+ "contexts_unchanged": true,
+ "retrieval_seconds": 0.05,
+ "recovery_seconds": 0.06,
+ "case_processing_seconds": 0.11,
+ "retrieval_requests_before_recovery": 1,
+ "recovery_retrieval_requests": 0,
+ "llm_calls": [],
+ "researcher_costs_usd": 0.0,
+ "weak_evidence_meta": {
+  "enabled": true,
+  "threshold": 0.65,
+  "checked": 1,
+  "detected": [],
+  "embedding_calls": 1,
+  "embedded_texts": 4,
+  "seconds": 0.06,
+  "failed_reason": ""
+ },
+ "semantic_reuse_meta": {
+  "enabled": true,
+  "threshold": 0.7,
+  "gaps": 0,
+  "recovered": [],
+  "failed_reason": "",
+  "embedding_calls": 0,
+  "embedded_texts": 0,
+  "seconds": 0.0
+ },
+ "llm_rewrite_meta": {
+  "enabled": false,
+  "gaps": 0,
+  "attempted": [],
+  "llm_calls": 0,
+  "retrieval_calls": 0,
+  "relevance_checks": 0,
+  "recovered": 0,
+  "budget_overrun": false,
+  "model": "openai:deepseek-v4.1-flash",
+  "failed_reason": "disabled",
+  "seconds": 0.0,
+  "cost_usd": 0.0
+ },
+ "snapshot": {
+  "version": 1,
+  "research_id": "plan97-rewrite_off-strong_normal_2",
+  "session_id": "plan97",
+  "parent_research_id": "",
+  "saved_at": "2026-12-16T18:37:12",
+  "query": "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？",
+  "role": null,
+  "facets": [],
+  "evidence": [
+   {
+    "citation_id": 1,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE07/PE07-E2",
+    "excerpt": "# 霁垣小型气象站：风速杯巡检表 霁垣小型气象站的巡检表要求每轮清洁六枚风速杯，并检查杯口是否变形。维护员先用软刷沿杯壁扫尘，再用干布擦去轴座附近的细沙。表格还记录风向标转动是否顺畅，但不涉及雨量桶内部结构。若某个杯口出现缺口，整组风速杯要停用，等更换后重新做平衡检查。维护结束后拍照留档。",
+    "fetched_at": "2026-12-16T18:37:12.242117",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   }
+  ],
+  "reuse_evidence": [
+   {
+    "citation_id": 1,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE07/PE07-E2",
+    "text": "# 霁垣小型气象站：风速杯巡检表 霁垣小型气象站的巡检表要求每轮清洁六枚风速杯，并检查杯口是否变形。维护员先用软刷沿杯壁扫尘，再用干布擦去轴座附近的细沙。表格还记录风向标转动是否顺畅，但不涉及雨量桶内部结构。若某个杯口出现缺口，整组风速杯要停用，等更换后重新做平衡检查。维护结束后拍照留档。",
+    "fetched_at": "2026-12-16T18:37:12.242117"
+   }
+  ],
+  "reuse": null,
+  "semantic_reuse": {
+   "enabled": true,
+   "threshold": 0.7,
+   "gaps": 0,
+   "recovered": [],
+   "failed_reason": "",
+   "embedding_calls": 0,
+   "embedded_texts": 0,
+   "seconds": 0.0
+  },
+  "weak_evidence": {
+   "enabled": true,
+   "threshold": 0.65,
+   "checked": 1,
+   "detected": [],
+   "embedding_calls": 1,
+   "embedded_texts": 4,
+   "seconds": 0.06,
+   "failed_reason": ""
+  },
+  "llm_rewrite": {
+   "enabled": false,
+   "gaps": 0,
+   "attempted": [],
+   "llm_calls": 0,
+   "retrieval_calls": 0,
+   "relevance_checks": 0,
+   "recovered": 0,
+   "budget_overrun": false,
+   "model": "openai:deepseek-v4.1-flash",
+   "failed_reason": "disabled",
+   "seconds": 0.0,
+   "cost_usd": 0.0
+  },
+  "sub_queries": [
+   {
+    "query_id": 1,
+    "text": "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？",
+    "status": "done",
+    "zero_reason": "",
+    "recovered_by": "",
+    "evidence_refs": [
+     1
+    ]
+   }
+  ],
+  "open_questions": [],
+  "learnings": [],
+  "truncated": false
+ }
+}

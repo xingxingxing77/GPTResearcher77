@@ -1,0 +1,2961 @@
+{
+ "range": "f4ab9d8..9ca785f",
+ "volumes": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_domains/holdout": 8,
+  "outputs/wm_eval_shapes_v3/frozen": 52
+ },
+ "product": {
+  "added_lines": 604,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "gpt_researcher/config/variables/default.py",
+    "line": 54,
+    "literal": "WORKING_MEMORY_WEAK_EVIDENCE",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/config/variables/default.py",
+    "line": 57,
+    "literal": "WORKING_MEMORY_LLM_REWRITE",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 828,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/research_context.py",
+    "line": 833,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/context/weak_evidence.py",
+    "line": 30,
+    "literal": "LLM_REWRITE_PROMPT = \"\"\"请把下面这个问题改写成最多 3 条适合网页检索的短查询。",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/context/weak_evidence.py",
+    "line": 31,
+    "literal": "要求：",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/context/weak_evidence.py",
+    "line": 32,
+    "literal": "1. 可以尝试别名或同义词、换一种问法、去掉过窄的限定；",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/context/weak_evidence.py",
+    "line": 33,
+    "literal": "2. 只输出检索用的查询，不要回答问题，不要给出事实或结论；",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/context/weak_evidence.py",
+    "line": 34,
+    "literal": "3. 每条查询非空且不超过 200 个字符；",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/context/weak_evidence.py",
+    "line": 35,
+    "literal": "4. 只输出一个 JSON 字符串数组，不要输出解释或其他文字。\"\"\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "gpt_researcher/context/weak_evidence.py",
+    "line": 40,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1035,
+    "literal": "cfg",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1036,
+    "literal": "working_memory_weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1038,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1039,
+    "literal": "threshold",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1040,
+    "literal": "checked",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1041,
+    "literal": "detected",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1042,
+    "literal": "embedding_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1043,
+    "literal": "embedded_texts",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1044,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1045,
+    "literal": "failed_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1048,
+    "literal": "failed_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1048,
+    "literal": "disabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1069,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1087,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1088,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1089,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1090,
+    "literal": "chunks",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1104,
+    "literal": "embedding_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1105,
+    "literal": "embedded_texts",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1112,
+    "literal": "failed_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1112,
+    "literal": "embedding_timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1113,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1117,
+    "literal": "failed_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1117,
+    "literal": "embedding_error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1118,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1126,
+    "literal": "checked",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1134,
+    "literal": "chunks",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1138,
+    "literal": "chunks",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1147,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1148,
+    "literal": "detected",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1150,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1151,
+    "literal": "query_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1152,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1152,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1153,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1153,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1154,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1154,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1155,
+    "literal": "max_similarity",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1156,
+    "literal": "chunk",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1159,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1191,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1191,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1265,
+    "literal": "embedding_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1299,
+    "literal": "prior_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1312,
+    "literal": "get_costs",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1328,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1398,
+    "literal": "cfg",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1399,
+    "literal": "working_memory_llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1400,
+    "literal": "fast_llm_provider",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1401,
+    "literal": "fast_llm_model",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1403,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1404,
+    "literal": "gaps",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1405,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1406,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1407,
+    "literal": "retrieval_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1408,
+    "literal": "relevance_checks",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1409,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1410,
+    "literal": "budget_overrun",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1411,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1411,
+    "literal": "{provider}:{model}",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1412,
+    "literal": "failed_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1413,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1414,
+    "literal": "cost_usd",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1417,
+    "literal": "failed_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1417,
+    "literal": "disabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1429,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1429,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1432,
+    "literal": "gaps",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1439,
+    "literal": "fast_token_limit",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1448,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1449,
+    "literal": "query_index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1450,
+    "literal": "prior_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1451,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1452,
+    "literal": "queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1453,
+    "literal": "queries_tried",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1454,
+    "literal": "rejected_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1455,
+    "literal": "recovered_query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1456,
+    "literal": "recovered_citation_ids",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1457,
+    "literal": "relevance_score",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1458,
+    "literal": "llm_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1459,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1460,
+    "literal": "cost_usd",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1461,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1464,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1470,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1470,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1471,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1478,
+    "literal": "llm_kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1479,
+    "literal": "add_costs",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1484,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1484,
+    "literal": "llm_timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1485,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1485,
+    "literal": "TimeoutError",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1486,
+    "literal": "llm_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1488,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1488,
+    "literal": "llm_error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1489,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1489,
+    "literal": "llm_error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1490,
+    "literal": "llm_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1492,
+    "literal": "llm_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1495,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1495,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1496,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1496,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1498,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1498,
+    "literal": "no_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1499,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1499,
+    "literal": "no_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1501,
+    "literal": "queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1512,
+    "literal": "retrieval_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1513,
+    "literal": "queries_tried",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1521,
+    "literal": "rejected_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1522,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1522,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1522,
+    "literal": "no_new_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1525,
+    "literal": "relevance_checks",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1532,
+    "literal": "rejected_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1534,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1535,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1535,
+    "literal": "weak_result",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1536,
+    "literal": "score",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1541,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1544,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1544,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1545,
+    "literal": "recovered_query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1546,
+    "literal": "recovered_citation_ids",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1547,
+    "literal": "relevance_score",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1548,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1551,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1552,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1552,
+    "literal": "no_evidence_found",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1553,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1553,
+    "literal": "no_evidence_found",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1555,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1556,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1556,
+    "literal": "failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1557,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1557,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1561,
+    "literal": "cost_usd",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1562,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1563,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1565,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1566,
+    "literal": "cost_usd",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "tests": {
+  "added_lines": 583,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 37,
+    "literal": "ok",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 48,
+    "literal": "fail",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 49,
+    "literal": "embedding down",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 50,
+    "literal": "timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 78,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 95,
+    "literal": "openai",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 96,
+    "literal": "mock-model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 103,
+    "literal": "costs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 113,
+    "literal": "done",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 119,
+    "literal": "done",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 120,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 132,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 140,
+    "literal": "WORKING_MEMORY_WEAK_EVIDENCE",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 142,
+    "literal": "WORKING_MEMORY_LLM_REWRITE",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 151,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 151,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 151,
+    "literal": "第一句。第二句！第三句？",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 153,
+    "literal": "第一句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 153,
+    "literal": "第二句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 153,
+    "literal": "第三句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 162,
+    "literal": "查询甲",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 162,
+    "literal": "查询乙",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 162,
+    "literal": "查询甲",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 162,
+    "literal": "查询丙",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 162,
+    "literal": "查询丁",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 163,
+    "literal": "原查询",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 165,
+    "literal": "查询甲",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 165,
+    "literal": "查询乙",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 165,
+    "literal": "查询丙",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 166,
+    "literal": "[\"原查询\", \"新查询\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 166,
+    "literal": "原查询",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 166,
+    "literal": "新查询",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 167,
+    "literal": "[]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 167,
+    "literal": "原查询",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 168,
+    "literal": "不是 JSON",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 168,
+    "literal": "原查询",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 169,
+    "literal": "{\"a\": 1}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 169,
+    "literal": "原查询",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 170,
+    "literal": "[\"\", \"查询\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 170,
+    "literal": "原查询",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 171,
+    "literal": "[1, \"查询\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 171,
+    "literal": "原查询",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 172,
+    "literal": "[\"",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 172,
+    "literal": "\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 172,
+    "literal": "原查询",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 173,
+    "literal": "[\"",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 173,
+    "literal": "\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 173,
+    "literal": "原查询",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 180,
+    "literal": "WEAK_EVIDENCE_MAX_SIMILARITY",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 183,
+    "literal": "q_strong",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 184,
+    "literal": "doc_strong",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 185,
+    "literal": "q_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 186,
+    "literal": "doc_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 191,
+    "literal": "q_strong",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 191,
+    "literal": "https://example.test/s",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 191,
+    "literal": "doc_strong",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 191,
+    "literal": "doc_strong 答案",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 194,
+    "literal": "q_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 194,
+    "literal": "https://example.test/w",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 194,
+    "literal": "doc_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 194,
+    "literal": "doc_weak 杂项",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 198,
+    "literal": "q_strong",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 198,
+    "literal": "q_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 198,
+    "literal": "strong ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 198,
+    "literal": "weak ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 201,
+    "literal": "strong ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 201,
+    "literal": "weak ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 203,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 206,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 207,
+    "literal": "threshold",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 208,
+    "literal": "checked",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 209,
+    "literal": "embedding_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 210,
+    "literal": "detected",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 211,
+    "literal": "detected",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 212,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 212,
+    "literal": "q_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 213,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 214,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 214,
+    "literal": "https://example.test/w",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 215,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 215,
+    "literal": "doc_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 216,
+    "literal": "max_similarity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 217,
+    "literal": "r-weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 218,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 218,
+    "literal": "detected",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 218,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 218,
+    "literal": "q_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 219,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 219,
+    "literal": "zero_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 219,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 220,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 225,
+    "literal": "fail",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 225,
+    "literal": "RuntimeError",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 225,
+    "literal": "timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 225,
+    "literal": "embedding_timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 229,
+    "literal": "q_plain",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 229,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 229,
+    "literal": "普通正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 231,
+    "literal": "timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 232,
+    "literal": "WEAK_EVIDENCE_TIMEOUT_S",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 234,
+    "literal": "WEAK_EVIDENCE_TIMEOUT_S",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 236,
+    "literal": "q_plain",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 236,
+    "literal": "ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 238,
+    "literal": "ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 241,
+    "literal": "detected",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 242,
+    "literal": "failed_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 249,
+    "literal": "q_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 249,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 249,
+    "literal": "正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 251,
+    "literal": "q_off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 251,
+    "literal": "ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 252,
+    "literal": "ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 256,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 257,
+    "literal": "failed_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 257,
+    "literal": "disabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 258,
+    "literal": "detected",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 265,
+    "literal": "alias",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 269,
+    "literal": "alias seed question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 270,
+    "literal": "https://example.test/target",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 270,
+    "literal": "alias target",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 270,
+    "literal": "alias target answer content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 275,
+    "literal": "alias gap question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 276,
+    "literal": "https://example.test/noise",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 276,
+    "literal": "noise",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 276,
+    "literal": "noise unrelated body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 280,
+    "literal": "alias seed question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 280,
+    "literal": "alias gap question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 281,
+    "literal": "seed ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 281,
+    "literal": "weak ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 284,
+    "literal": "alias target answer content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 285,
+    "literal": "ledger_semantic",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 290,
+    "literal": "gaps",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 291,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 291,
+    "literal": "prior_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 291,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 292,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 292,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 293,
+    "literal": "r-sem",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 294,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 294,
+    "literal": "recovered_by",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 294,
+    "literal": "ledger_semantic",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 298,
+    "literal": "alias",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 302,
+    "literal": "alias seed question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 303,
+    "literal": "https://example.test/target",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 303,
+    "literal": "alias target",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 303,
+    "literal": "alias target answer",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 305,
+    "literal": "alias error question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 306,
+    "literal": "alias error question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 306,
+    "literal": "done",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 306,
+    "literal": "HTTP500",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 307,
+    "literal": "retrieval_error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 310,
+    "literal": "alias seed question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 310,
+    "literal": "alias error question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 310,
+    "literal": "ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 314,
+    "literal": "retrieval_error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 317,
+    "literal": "gaps",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 318,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 326,
+    "literal": "rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 328,
+    "literal": "rewrite question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 333,
+    "literal": "cost_callback",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 336,
+    "literal": "[\"rewrite alpha\", \"rewrite beta\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 345,
+    "literal": "rewrite alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 347,
+    "literal": "https://example.test/new",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 347,
+    "literal": "rewrite doc",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 347,
+    "literal": "rewrite answer content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 350,
+    "literal": "rewrite context body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 351,
+    "literal": "成功拿到证据后不应继续尝试下一条改写查询",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 353,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 356,
+    "literal": "rewrite question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 358,
+    "literal": "rewrite context body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 360,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 362,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 362,
+    "literal": "mock-model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 363,
+    "literal": "llm_provider",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 363,
+    "literal": "openai",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 364,
+    "literal": "max_tokens",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 365,
+    "literal": "JSON",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 365,
+    "literal": "messages",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 365,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 367,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 368,
+    "literal": "gaps",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 369,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 370,
+    "literal": "retrieval_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 371,
+    "literal": "relevance_checks",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 372,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 373,
+    "literal": "budget_overrun",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 374,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 374,
+    "literal": "openai:mock-model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 375,
+    "literal": "cost_usd",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 376,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 377,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 377,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 378,
+    "literal": "queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 378,
+    "literal": "rewrite alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 378,
+    "literal": "rewrite beta",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 379,
+    "literal": "queries_tried",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 379,
+    "literal": "rewrite alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 380,
+    "literal": "recovered_query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 380,
+    "literal": "rewrite alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 381,
+    "literal": "cost_usd",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 382,
+    "literal": "relevance_score",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 383,
+    "literal": "r-rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 384,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 384,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 385,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 385,
+    "literal": "recovered_by",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 385,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 390,
+    "literal": "timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 390,
+    "literal": "llm_timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 391,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 391,
+    "literal": "llm_error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 392,
+    "literal": "parse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 392,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 394,
+    "literal": "rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 396,
+    "literal": "rewrite question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 399,
+    "literal": "timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 401,
+    "literal": "[\"late\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 402,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 403,
+    "literal": "llm down",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 404,
+    "literal": "not json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 406,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 407,
+    "literal": "timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 408,
+    "literal": "LLM_REWRITE_TIMEOUT_S",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 410,
+    "literal": "LLM_REWRITE_TIMEOUT_S",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 412,
+    "literal": "rewrite question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 415,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 418,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 419,
+    "literal": "retrieval_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 420,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 420,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 421,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 421,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 421,
+    "literal": "TimeoutError",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 421,
+    "literal": "RuntimeError",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 421,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 425,
+    "literal": "rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 427,
+    "literal": "rewrite question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 430,
+    "literal": "[\"rewrite weak\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 440,
+    "literal": "https://example.test/unrelated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 440,
+    "literal": "noise",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 440,
+    "literal": "unrelated body noise",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 443,
+    "literal": "unrelated context",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 445,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 448,
+    "literal": "rewrite question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 451,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 456,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 457,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 458,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 458,
+    "literal": "no_evidence_found",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 459,
+    "literal": "rejected_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 459,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 459,
+    "literal": "weak_result",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 463,
+    "literal": "alias",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 468,
+    "literal": "alias gap question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 469,
+    "literal": "https://example.test/weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 469,
+    "literal": "noise",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 469,
+    "literal": "noise body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 473,
+    "literal": "[\"alias retry one\", \"alias retry two\", \"alias retry three\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 484,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 487,
+    "literal": "alias gap question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 487,
+    "literal": "weak ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 489,
+    "literal": "weak ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 490,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 494,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 495,
+    "literal": "retrieval_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 496,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 497,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 498,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 498,
+    "literal": "no_evidence_found",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 499,
+    "literal": "queries_tried",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 501,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 501,
+    "literal": "no_new_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 501,
+    "literal": "rejected_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 506,
+    "literal": "rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 508,
+    "literal": "rewrite gap {i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 512,
+    "literal": "[]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 514,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 519,
+    "literal": "gaps",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 520,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 521,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 522,
+    "literal": "budget_overrun",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 523,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 524,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 524,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 524,
+    "literal": "no_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 530,
+    "literal": "rewrite question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 533,
+    "literal": "关闭开关时不应调用模型",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 535,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 537,
+    "literal": "rewrite question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 540,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 542,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 543,
+    "literal": "failed_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 543,
+    "literal": "disabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 544,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 545,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 551,
+    "literal": "q_strong",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 552,
+    "literal": "doc_strong",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 553,
+    "literal": "q_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 554,
+    "literal": "doc_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 559,
+    "literal": "q_strong",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 559,
+    "literal": "https://example.test/s",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 559,
+    "literal": "doc_strong",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 559,
+    "literal": "doc_strong 正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 562,
+    "literal": "q_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 562,
+    "literal": "https://example.test/w",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 562,
+    "literal": "doc_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 562,
+    "literal": "doc_weak 正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 564,
+    "literal": "unmatched gap",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 567,
+    "literal": "[]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 569,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 572,
+    "literal": "q_strong",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 572,
+    "literal": "q_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 572,
+    "literal": "unmatched gap",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 573,
+    "literal": "strong ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 573,
+    "literal": "weak ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 576,
+    "literal": "strong ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 576,
+    "literal": "weak ctx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 577,
+    "literal": "r-order",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 578,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 578,
+    "literal": "detected",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 578,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 578,
+    "literal": "q_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 579,
+    "literal": "semantic_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 579,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 580,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 580,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 582,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 582,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 582,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 583,
+    "literal": "q_weak",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 583,
+    "literal": "unmatched gap",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ }
+}

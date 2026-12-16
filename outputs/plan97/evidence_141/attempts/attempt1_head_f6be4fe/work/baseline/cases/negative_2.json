@@ -1,0 +1,257 @@
+{
+ "case": {
+  "id": "negative_2",
+  "kind": "negative",
+  "task": "PE12",
+  "sub_queries": [
+   "墨屿苔藓标本室吸水纸库存页记录什么？",
+   "墨屿苔藓标本室有停车场吗？"
+  ],
+  "seed_query": "墨屿苔藓标本室吸水纸库存页记录什么？",
+  "seed_docs": [
+   "PE12/PE12-D5"
+  ],
+  "gap_query": "墨屿苔藓标本室有停车场吗？",
+  "gap_weak_docs": [
+   "PE04/PE04-E1"
+  ],
+  "fallback_docs": [],
+  "expected": {
+   "weak_detected_query": "墨屿苔藓标本室有停车场吗？",
+   "recovered_by": "",
+   "recovered_doc": "",
+   "final_zero_reason": "weak_evidence",
+   "rewrite_llm_calls": 1,
+   "recovery_retrieval_requests_at_least": 1
+  }
+ },
+ "mode": "baseline",
+ "settings": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "provider": "openai",
+  "flags": {
+   "weak": false,
+   "rewrite": false
+  },
+  "llm_kwargs": {
+   "max_tokens": 65536,
+   "default_headers": {
+    "x-opencode-session": "gpt-researcher-plan97-baseline-negative_2-PE12",
+    "User-Agent": "gpt-researcher/plan97"
+   }
+  }
+ },
+ "entries_before_recovery": {
+  "墨屿苔藓标本室吸水纸库存页记录什么？": {
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    1
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE12/PE12-D5"
+   ],
+   "attempts": 1,
+   "status": "done"
+  },
+  "墨屿苔藓标本室有停车场吗？": {
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    2
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+   ],
+   "attempts": 1,
+   "status": "done"
+  }
+ },
+ "entries_after_recovery": {
+  "墨屿苔藓标本室吸水纸库存页记录什么？": {
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    1
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE12/PE12-D5"
+   ],
+   "attempts": 1,
+   "status": "done"
+  },
+  "墨屿苔藓标本室有停车场吗？": {
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    2
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+   ],
+   "attempts": 1,
+   "status": "done"
+  }
+ },
+ "contexts_before_recovery_chars": [
+  195,
+  202
+ ],
+ "contexts_after_chars": [
+  195,
+  202
+ ],
+ "contexts_unchanged": true,
+ "retrieval_seconds": 0.06,
+ "recovery_seconds": 0.0,
+ "case_processing_seconds": 0.06,
+ "retrieval_requests_before_recovery": 2,
+ "recovery_retrieval_requests": 0,
+ "llm_calls": [],
+ "researcher_costs_usd": 0.0,
+ "weak_evidence_meta": {
+  "enabled": false,
+  "threshold": 0.65,
+  "checked": 0,
+  "detected": [],
+  "embedding_calls": 0,
+  "embedded_texts": 0,
+  "seconds": 0.0,
+  "failed_reason": "disabled"
+ },
+ "semantic_reuse_meta": {
+  "enabled": true,
+  "threshold": 0.7,
+  "gaps": 0,
+  "recovered": [],
+  "failed_reason": "",
+  "embedding_calls": 0,
+  "embedded_texts": 0,
+  "seconds": 0.0
+ },
+ "llm_rewrite_meta": {
+  "enabled": false,
+  "gaps": 0,
+  "attempted": [],
+  "llm_calls": 0,
+  "retrieval_calls": 0,
+  "relevance_checks": 0,
+  "recovered": 0,
+  "budget_overrun": false,
+  "model": "openai:deepseek-v4.1-flash",
+  "failed_reason": "disabled",
+  "seconds": 0.0,
+  "cost_usd": 0.0
+ },
+ "snapshot": {
+  "version": 1,
+  "research_id": "plan97-baseline-negative_2",
+  "session_id": "plan97",
+  "parent_research_id": "",
+  "saved_at": "2026-12-16T18:32:07",
+  "query": "墨屿苔藓标本室吸水纸库存页记录什么？",
+  "role": null,
+  "facets": [],
+  "evidence": [
+   {
+    "citation_id": 1,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE12/PE12-D5",
+    "excerpt": "# 墨屿苔藓标本室：吸水纸库存页 墨屿苔藓标本室的吸水纸库存页记录规格、数量和受潮情况。整理员取纸前先看包装是否完整，开封后把剩余纸张放回干燥柜。库存页只反映耗材余量，不说明防潮剂选择，也不提供拍摄预约信息。纸张边缘发黄时停止使用，并登记报废原因。库存不足时及时申领。领用数量每周核对一次。",
+    "fetched_at": "2026-12-16T18:32:07.962257",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 2,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+    "excerpt": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+    "fetched_at": "2026-12-16T18:32:07.978757",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   }
+  ],
+  "reuse_evidence": [
+   {
+    "citation_id": 1,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE12/PE12-D5",
+    "text": "# 墨屿苔藓标本室：吸水纸库存页 墨屿苔藓标本室的吸水纸库存页记录规格、数量和受潮情况。整理员取纸前先看包装是否完整，开封后把剩余纸张放回干燥柜。库存页只反映耗材余量，不说明防潮剂选择，也不提供拍摄预约信息。纸张边缘发黄时停止使用，并登记报废原因。库存不足时及时申领。领用数量每周核对一次。",
+    "fetched_at": "2026-12-16T18:32:07.962257"
+   },
+   {
+    "citation_id": 2,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+    "text": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+    "fetched_at": "2026-12-16T18:32:07.978757"
+   }
+  ],
+  "reuse": null,
+  "semantic_reuse": {
+   "enabled": true,
+   "threshold": 0.7,
+   "gaps": 0,
+   "recovered": [],
+   "failed_reason": "",
+   "embedding_calls": 0,
+   "embedded_texts": 0,
+   "seconds": 0.0
+  },
+  "weak_evidence": {
+   "enabled": false,
+   "threshold": 0.65,
+   "checked": 0,
+   "detected": [],
+   "embedding_calls": 0,
+   "embedded_texts": 0,
+   "seconds": 0.0,
+   "failed_reason": "disabled"
+  },
+  "llm_rewrite": {
+   "enabled": false,
+   "gaps": 0,
+   "attempted": [],
+   "llm_calls": 0,
+   "retrieval_calls": 0,
+   "relevance_checks": 0,
+   "recovered": 0,
+   "budget_overrun": false,
+   "model": "openai:deepseek-v4.1-flash",
+   "failed_reason": "disabled",
+   "seconds": 0.0,
+   "cost_usd": 0.0
+  },
+  "sub_queries": [
+   {
+    "query_id": 1,
+    "text": "墨屿苔藓标本室吸水纸库存页记录什么？",
+    "status": "done",
+    "zero_reason": "",
+    "recovered_by": "",
+    "evidence_refs": [
+     1
+    ]
+   },
+   {
+    "query_id": 2,
+    "text": "墨屿苔藓标本室有停车场吗？",
+    "status": "done",
+    "zero_reason": "",
+    "recovered_by": "",
+    "evidence_refs": [
+     2
+    ]
+   }
+  ],
+  "open_questions": [],
+  "learnings": [],
+  "truncated": false
+ }
+}

@@ -1,0 +1,2035 @@
+{
+ "started_at": "2026-12-16T18:32:33",
+ "finished_at": "2026-12-16T18:32:37",
+ "mode": "rewrite_off",
+ "head": "f6be4fe85f2b82c3dbfe5065da3e6f996fcd1fee",
+ "dataset": "outputs/wm_eval_partial_v5r2/frozen",
+ "threshold_locked": 0.65,
+ "model": {
+  "name": "deepseek-v4.1-flash",
+  "provider": "openai",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "note": "opencodego OpenAI 兼容端点；记录实际请求模型与日期"
+ },
+ "settings": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "provider": "openai",
+  "flags": {
+   "weak": true,
+   "rewrite": false
+  },
+  "llm_kwargs": {
+   "max_tokens": 65536,
+   "default_headers": {
+    "x-opencode-session": "gpt-researcher-plan97-rewrite_off-weak_semantic_1-PE01",
+    "User-Agent": "gpt-researcher/plan97"
+   }
+  }
+ },
+ "warmup_seconds": 0.09,
+ "run_seconds": 4.07,
+ "total_case_processing_seconds": 4.01,
+ "total_retrieval_seconds": 0.81,
+ "total_recovery_seconds": 3.2,
+ "total_llm_calls": 0,
+ "total_researcher_costs_usd": 0.0,
+ "cases": [
+  {
+   "case": {
+    "id": "weak_semantic_1",
+    "kind": "weak_semantic",
+    "task": "PE01",
+    "sub_queries": [
+     "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？",
+     "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？"
+    ],
+    "seed_query": "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？",
+    "seed_docs": [
+     "PE01/PE01-E1"
+    ],
+    "gap_query": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+    "gap_weak_docs": [
+     "PE04/PE04-E1"
+    ],
+    "fallback_docs": [],
+    "expected": {
+     "weak_detected_query": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+     "recovered_by": "ledger_semantic",
+     "recovered_doc": "PE01/PE01-E1",
+     "final_zero_reason": "",
+     "rewrite_llm_calls": 0,
+     "recovery_retrieval_requests_max": 0
+    }
+   },
+   "mode": "rewrite_off",
+   "settings": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "provider": "openai",
+    "flags": {
+     "weak": true,
+     "rewrite": false
+    },
+    "llm_kwargs": {
+     "max_tokens": 65536,
+     "default_headers": {
+      "x-opencode-session": "gpt-researcher-plan97-rewrite_off-weak_semantic_1-PE01",
+      "User-Agent": "gpt-researcher/plan97"
+     }
+    }
+   },
+   "entries_before_recovery": {
+    "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE01/PE01-E1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    },
+    "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      2
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "entries_after_recovery": {
+    "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE01/PE01-E1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    },
+    "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？": {
+     "zero_reason": "",
+     "recovered_by": "ledger_semantic",
+     "evidence_refs": [
+      2,
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "http://127.0.0.1:8791/doc/PE01/PE01-E1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "contexts_before_recovery_chars": [
+    206,
+    202
+   ],
+   "contexts_after_chars": [
+    206,
+    206
+   ],
+   "contexts_unchanged": false,
+   "retrieval_seconds": 0.51,
+   "recovery_seconds": 0.47,
+   "case_processing_seconds": 0.98,
+   "retrieval_requests_before_recovery": 2,
+   "recovery_retrieval_requests": 0,
+   "llm_calls": [],
+   "researcher_costs_usd": 0.0,
+   "weak_evidence_meta": {
+    "enabled": true,
+    "threshold": 0.65,
+    "checked": 2,
+    "detected": [
+     {
+      "query": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+      "query_index": 1,
+      "citation_id": 2,
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "title": "",
+      "max_similarity": 0.3549,
+      "chunk": "涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态"
+     }
+    ],
+    "embedding_calls": 1,
+    "embedded_texts": 8,
+    "seconds": 0.47,
+    "failed_reason": ""
+   },
+   "semantic_reuse_meta": {
+    "enabled": true,
+    "threshold": 0.7,
+    "gaps": 1,
+    "recovered": [
+     {
+      "query": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+      "query_index": 1,
+      "prior_reason": "weak_evidence",
+      "citation_id": 1,
+      "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+      "title": "",
+      "similarity": 0.8156,
+      "chunk": "珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批"
+     }
+    ],
+    "failed_reason": "",
+    "embedding_calls": 0,
+    "embedded_texts": 7,
+    "seconds": 0.0
+   },
+   "llm_rewrite_meta": {
+    "enabled": false,
+    "gaps": 0,
+    "attempted": [],
+    "llm_calls": 0,
+    "retrieval_calls": 0,
+    "relevance_checks": 0,
+    "recovered": 0,
+    "budget_overrun": false,
+    "model": "openai:deepseek-v4.1-flash",
+    "failed_reason": "disabled",
+    "seconds": 0.0,
+    "cost_usd": 0.0
+   },
+   "snapshot": {
+    "version": 1,
+    "research_id": "plan97-rewrite_off-weak_semantic_1",
+    "session_id": "plan97",
+    "parent_research_id": "",
+    "saved_at": "2026-12-16T18:32:34",
+    "query": "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？",
+    "role": null,
+    "facets": [],
+    "evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+      "excerpt": "# 珉岫菌草培育社：入棚装架登记 珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批。登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签。记录用于安排通风与批次追溯，不讨论电费计费方式，也不说明菌种采集来源。遇到筐牌缺失时，操作员先暂停装架，待补齐标识后再继续。",
+      "fetched_at": "2026-12-16T18:32:33.735592",
+      "first_query_id": 1,
+      "query_ids": [
+       1,
+       2
+      ]
+     },
+     {
+      "citation_id": 2,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "excerpt": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+      "fetched_at": "2026-12-16T18:32:33.751593",
+      "first_query_id": 2,
+      "query_ids": [
+       2
+      ]
+     }
+    ],
+    "reuse_evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+      "text": "# 珉岫菌草培育社：入棚装架登记 珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批。登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签。记录用于安排通风与批次追溯，不讨论电费计费方式，也不说明菌种采集来源。遇到筐牌缺失时，操作员先暂停装架，待补齐标识后再继续。",
+      "fetched_at": "2026-12-16T18:32:33.735592"
+     },
+     {
+      "citation_id": 2,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "text": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+      "fetched_at": "2026-12-16T18:32:33.751593"
+     }
+    ],
+    "reuse": null,
+    "semantic_reuse": {
+     "enabled": true,
+     "threshold": 0.7,
+     "gaps": 1,
+     "recovered": [
+      {
+       "query": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+       "query_index": 1,
+       "prior_reason": "weak_evidence",
+       "citation_id": 1,
+       "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+       "title": "",
+       "similarity": 0.8156,
+       "chunk": "珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批"
+      }
+     ],
+     "failed_reason": "",
+     "embedding_calls": 0,
+     "embedded_texts": 7,
+     "seconds": 0.0
+    },
+    "weak_evidence": {
+     "enabled": true,
+     "threshold": 0.65,
+     "checked": 2,
+     "detected": [
+      {
+       "query": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+       "query_index": 1,
+       "citation_id": 2,
+       "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+       "title": "",
+       "max_similarity": 0.3549,
+       "chunk": "涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态"
+      }
+     ],
+     "embedding_calls": 1,
+     "embedded_texts": 8,
+     "seconds": 0.47,
+     "failed_reason": ""
+    },
+    "llm_rewrite": {
+     "enabled": false,
+     "gaps": 0,
+     "attempted": [],
+     "llm_calls": 0,
+     "retrieval_calls": 0,
+     "relevance_checks": 0,
+     "recovered": 0,
+     "budget_overrun": false,
+     "model": "openai:deepseek-v4.1-flash",
+     "failed_reason": "disabled",
+     "seconds": 0.0,
+     "cost_usd": 0.0
+    },
+    "sub_queries": [
+     {
+      "query_id": 1,
+      "text": "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？",
+      "status": "done",
+      "zero_reason": "",
+      "recovered_by": "",
+      "evidence_refs": [
+       1
+      ]
+     },
+     {
+      "query_id": 2,
+      "text": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+      "status": "done",
+      "zero_reason": "",
+      "recovered_by": "ledger_semantic",
+      "evidence_refs": [
+       2,
+       1
+      ]
+     }
+    ],
+    "open_questions": [],
+    "learnings": [],
+    "truncated": false
+   }
+  },
+  {
+   "case": {
+    "id": "weak_semantic_2",
+    "kind": "weak_semantic",
+    "task": "PE08",
+    "sub_queries": [
+     "澄渚蜂场蜂箱入口标识规定挡片统一采用什么颜色？",
+     "澄渚蜂场蜂箱入口挡片统一是哪种颜色？"
+    ],
+    "seed_query": "澄渚蜂场蜂箱入口标识规定挡片统一采用什么颜色？",
+    "seed_docs": [
+     "PE08/PE08-E2"
+    ],
+    "gap_query": "澄渚蜂场蜂箱入口挡片统一是哪种颜色？",
+    "gap_weak_docs": [
+     "PE04/PE04-E1"
+    ],
+    "fallback_docs": [],
+    "expected": {
+     "weak_detected_query": "澄渚蜂场蜂箱入口挡片统一是哪种颜色？",
+     "recovered_by": "ledger_semantic",
+     "recovered_doc": "PE08/PE08-E2",
+     "final_zero_reason": "",
+     "rewrite_llm_calls": 0,
+     "recovery_retrieval_requests_max": 0
+    }
+   },
+   "mode": "rewrite_off",
+   "settings": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "provider": "openai",
+    "flags": {
+     "weak": true,
+     "rewrite": false
+    },
+    "llm_kwargs": {
+     "max_tokens": 65536,
+     "default_headers": {
+      "x-opencode-session": "gpt-researcher-plan97-rewrite_off-weak_semantic_2-PE08",
+      "User-Agent": "gpt-researcher/plan97"
+     }
+    }
+   },
+   "entries_before_recovery": {
+    "澄渚蜂场蜂箱入口标识规定挡片统一采用什么颜色？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE08/PE08-E2"
+     ],
+     "attempts": 1,
+     "status": "done"
+    },
+    "澄渚蜂场蜂箱入口挡片统一是哪种颜色？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      2
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "entries_after_recovery": {
+    "澄渚蜂场蜂箱入口标识规定挡片统一采用什么颜色？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE08/PE08-E2"
+     ],
+     "attempts": 1,
+     "status": "done"
+    },
+    "澄渚蜂场蜂箱入口挡片统一是哪种颜色？": {
+     "zero_reason": "",
+     "recovered_by": "ledger_semantic",
+     "evidence_refs": [
+      2,
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "http://127.0.0.1:8791/doc/PE08/PE08-E2"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "contexts_before_recovery_chars": [
+    189,
+    202
+   ],
+   "contexts_after_chars": [
+    189,
+    189
+   ],
+   "contexts_unchanged": false,
+   "retrieval_seconds": 0.04,
+   "recovery_seconds": 0.12,
+   "case_processing_seconds": 0.16,
+   "retrieval_requests_before_recovery": 2,
+   "recovery_retrieval_requests": 0,
+   "llm_calls": [],
+   "researcher_costs_usd": 0.0,
+   "weak_evidence_meta": {
+    "enabled": true,
+    "threshold": 0.65,
+    "checked": 2,
+    "detected": [
+     {
+      "query": "澄渚蜂场蜂箱入口挡片统一是哪种颜色？",
+      "query_index": 1,
+      "citation_id": 2,
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "title": "",
+      "max_similarity": 0.4032,
+      "chunk": "步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明"
+     }
+    ],
+    "embedding_calls": 1,
+    "embedded_texts": 8,
+    "seconds": 0.12,
+    "failed_reason": ""
+   },
+   "semantic_reuse_meta": {
+    "enabled": true,
+    "threshold": 0.7,
+    "gaps": 1,
+    "recovered": [
+     {
+      "query": "澄渚蜂场蜂箱入口挡片统一是哪种颜色？",
+      "query_index": 1,
+      "prior_reason": "weak_evidence",
+      "citation_id": 1,
+      "url": "http://127.0.0.1:8791/doc/PE08/PE08-E2",
+      "title": "",
+      "similarity": 0.7902,
+      "chunk": "澄渚蜂场的蜂箱入口标识写明，挡片统一采用浅蓝色，便于巡箱时快速辨认开口方向"
+     }
+    ],
+    "failed_reason": "",
+    "embedding_calls": 0,
+    "embedded_texts": 7,
+    "seconds": 0.0
+   },
+   "llm_rewrite_meta": {
+    "enabled": false,
+    "gaps": 0,
+    "attempted": [],
+    "llm_calls": 0,
+    "retrieval_calls": 0,
+    "relevance_checks": 0,
+    "recovered": 0,
+    "budget_overrun": false,
+    "model": "openai:deepseek-v4.1-flash",
+    "failed_reason": "disabled",
+    "seconds": 0.0,
+    "cost_usd": 0.0
+   },
+   "snapshot": {
+    "version": 1,
+    "research_id": "plan97-rewrite_off-weak_semantic_2",
+    "session_id": "plan97",
+    "parent_research_id": "",
+    "saved_at": "2026-12-16T18:32:34",
+    "query": "澄渚蜂场蜂箱入口标识规定挡片统一采用什么颜色？",
+    "role": null,
+    "facets": [],
+    "evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE08/PE08-E2",
+      "excerpt": "# 澄渚蜂场：蜂箱入口标识 澄渚蜂场的蜂箱入口标识写明，挡片统一采用浅蓝色，便于巡箱时快速辨认开口方向。饲养员更换挡片后会检查卡扣是否牢固，并把破损件投入回收盒。标识页只描述入口配件，不说明分蜂登记覆盖范围，也没有蜂王邮寄业务规则。雨后若挡片松动，应先复核巢门开度，再补紧扣件。",
+      "fetched_at": "2026-12-16T18:32:34.246457",
+      "first_query_id": 1,
+      "query_ids": [
+       1,
+       2
+      ]
+     },
+     {
+      "citation_id": 2,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "excerpt": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+      "fetched_at": "2026-12-16T18:32:34.268458",
+      "first_query_id": 2,
+      "query_ids": [
+       2
+      ]
+     }
+    ],
+    "reuse_evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE08/PE08-E2",
+      "text": "# 澄渚蜂场：蜂箱入口标识 澄渚蜂场的蜂箱入口标识写明，挡片统一采用浅蓝色，便于巡箱时快速辨认开口方向。饲养员更换挡片后会检查卡扣是否牢固，并把破损件投入回收盒。标识页只描述入口配件，不说明分蜂登记覆盖范围，也没有蜂王邮寄业务规则。雨后若挡片松动，应先复核巢门开度，再补紧扣件。",
+      "fetched_at": "2026-12-16T18:32:34.246457"
+     },
+     {
+      "citation_id": 2,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "text": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+      "fetched_at": "2026-12-16T18:32:34.268458"
+     }
+    ],
+    "reuse": null,
+    "semantic_reuse": {
+     "enabled": true,
+     "threshold": 0.7,
+     "gaps": 1,
+     "recovered": [
+      {
+       "query": "澄渚蜂场蜂箱入口挡片统一是哪种颜色？",
+       "query_index": 1,
+       "prior_reason": "weak_evidence",
+       "citation_id": 1,
+       "url": "http://127.0.0.1:8791/doc/PE08/PE08-E2",
+       "title": "",
+       "similarity": 0.7902,
+       "chunk": "澄渚蜂场的蜂箱入口标识写明，挡片统一采用浅蓝色，便于巡箱时快速辨认开口方向"
+      }
+     ],
+     "failed_reason": "",
+     "embedding_calls": 0,
+     "embedded_texts": 7,
+     "seconds": 0.0
+    },
+    "weak_evidence": {
+     "enabled": true,
+     "threshold": 0.65,
+     "checked": 2,
+     "detected": [
+      {
+       "query": "澄渚蜂场蜂箱入口挡片统一是哪种颜色？",
+       "query_index": 1,
+       "citation_id": 2,
+       "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+       "title": "",
+       "max_similarity": 0.4032,
+       "chunk": "步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明"
+      }
+     ],
+     "embedding_calls": 1,
+     "embedded_texts": 8,
+     "seconds": 0.12,
+     "failed_reason": ""
+    },
+    "llm_rewrite": {
+     "enabled": false,
+     "gaps": 0,
+     "attempted": [],
+     "llm_calls": 0,
+     "retrieval_calls": 0,
+     "relevance_checks": 0,
+     "recovered": 0,
+     "budget_overrun": false,
+     "model": "openai:deepseek-v4.1-flash",
+     "failed_reason": "disabled",
+     "seconds": 0.0,
+     "cost_usd": 0.0
+    },
+    "sub_queries": [
+     {
+      "query_id": 1,
+      "text": "澄渚蜂场蜂箱入口标识规定挡片统一采用什么颜色？",
+      "status": "done",
+      "zero_reason": "",
+      "recovered_by": "",
+      "evidence_refs": [
+       1
+      ]
+     },
+     {
+      "query_id": 2,
+      "text": "澄渚蜂场蜂箱入口挡片统一是哪种颜色？",
+      "status": "done",
+      "zero_reason": "",
+      "recovered_by": "ledger_semantic",
+      "evidence_refs": [
+       2,
+       1
+      ]
+     }
+    ],
+    "open_questions": [],
+    "learnings": [],
+    "truncated": false
+   }
+  },
+  {
+   "case": {
+    "id": "weak_rewrite_1",
+    "kind": "weak_rewrite",
+    "task": "PE04",
+    "sub_queries": [
+     "涧禾微型气象站早上开机前要先做哪些核对步骤？"
+    ],
+    "gap_query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+    "gap_weak_docs": [
+     "PE01/PE01-E1"
+    ],
+    "fallback_docs": [
+     "PE04/PE04-E1"
+    ],
+    "expected": {
+     "weak_detected_query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+     "recovered_by": "llm_rewrite",
+     "recovered_doc": "PE04/PE04-E1",
+     "final_zero_reason": "",
+     "rewrite_llm_calls": 1
+    }
+   },
+   "mode": "rewrite_off",
+   "settings": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "provider": "openai",
+    "flags": {
+     "weak": true,
+     "rewrite": false
+    },
+    "llm_kwargs": {
+     "max_tokens": 65536,
+     "default_headers": {
+      "x-opencode-session": "gpt-researcher-plan97-rewrite_off-weak_rewrite_1-PE04",
+      "User-Agent": "gpt-researcher/plan97"
+     }
+    }
+   },
+   "entries_before_recovery": {
+    "涧禾微型气象站早上开机前要先做哪些核对步骤？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE01/PE01-E1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "entries_after_recovery": {
+    "涧禾微型气象站早上开机前要先做哪些核对步骤？": {
+     "zero_reason": "weak_evidence",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE01/PE01-E1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "contexts_before_recovery_chars": [
+    206
+   ],
+   "contexts_after_chars": [
+    206
+   ],
+   "contexts_unchanged": true,
+   "retrieval_seconds": 0.04,
+   "recovery_seconds": 0.07,
+   "case_processing_seconds": 0.11,
+   "retrieval_requests_before_recovery": 1,
+   "recovery_retrieval_requests": 0,
+   "llm_calls": [],
+   "researcher_costs_usd": 0.0,
+   "weak_evidence_meta": {
+    "enabled": true,
+    "threshold": 0.65,
+    "checked": 1,
+    "detected": [
+     {
+      "query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+      "query_index": 0,
+      "citation_id": 1,
+      "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+      "title": "",
+      "max_similarity": 0.5761,
+      "chunk": "登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签"
+     }
+    ],
+    "embedding_calls": 1,
+    "embedded_texts": 4,
+    "seconds": 0.06,
+    "failed_reason": ""
+   },
+   "semantic_reuse_meta": {
+    "enabled": true,
+    "threshold": 0.7,
+    "gaps": 1,
+    "recovered": [],
+    "failed_reason": "",
+    "embedding_calls": 0,
+    "embedded_texts": 4,
+    "seconds": 0.0
+   },
+   "llm_rewrite_meta": {
+    "enabled": false,
+    "gaps": 0,
+    "attempted": [],
+    "llm_calls": 0,
+    "retrieval_calls": 0,
+    "relevance_checks": 0,
+    "recovered": 0,
+    "budget_overrun": false,
+    "model": "openai:deepseek-v4.1-flash",
+    "failed_reason": "disabled",
+    "seconds": 0.0,
+    "cost_usd": 0.0
+   },
+   "snapshot": {
+    "version": 1,
+    "research_id": "plan97-rewrite_off-weak_rewrite_1",
+    "session_id": "plan97",
+    "parent_research_id": "",
+    "saved_at": "2026-12-16T18:32:34",
+    "query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+    "role": null,
+    "facets": [],
+    "evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+      "excerpt": "# 珉岫菌草培育社：入棚装架登记 珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批。登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签。记录用于安排通风与批次追溯，不讨论电费计费方式，也不说明菌种采集来源。遇到筐牌缺失时，操作员先暂停装架，待补齐标识后再继续。",
+      "fetched_at": "2026-12-16T18:32:34.437771",
+      "first_query_id": 1,
+      "query_ids": [
+       1
+      ]
+     }
+    ],
+    "reuse_evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+      "text": "# 珉岫菌草培育社：入棚装架登记 珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批。登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签。记录用于安排通风与批次追溯，不讨论电费计费方式，也不说明菌种采集来源。遇到筐牌缺失时，操作员先暂停装架，待补齐标识后再继续。",
+      "fetched_at": "2026-12-16T18:32:34.437771"
+     }
+    ],
+    "reuse": null,
+    "semantic_reuse": {
+     "enabled": true,
+     "threshold": 0.7,
+     "gaps": 1,
+     "recovered": [],
+     "failed_reason": "",
+     "embedding_calls": 0,
+     "embedded_texts": 4,
+     "seconds": 0.0
+    },
+    "weak_evidence": {
+     "enabled": true,
+     "threshold": 0.65,
+     "checked": 1,
+     "detected": [
+      {
+       "query": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+       "query_index": 0,
+       "citation_id": 1,
+       "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+       "title": "",
+       "max_similarity": 0.5761,
+       "chunk": "登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签"
+      }
+     ],
+     "embedding_calls": 1,
+     "embedded_texts": 4,
+     "seconds": 0.06,
+     "failed_reason": ""
+    },
+    "llm_rewrite": {
+     "enabled": false,
+     "gaps": 0,
+     "attempted": [],
+     "llm_calls": 0,
+     "retrieval_calls": 0,
+     "relevance_checks": 0,
+     "recovered": 0,
+     "budget_overrun": false,
+     "model": "openai:deepseek-v4.1-flash",
+     "failed_reason": "disabled",
+     "seconds": 0.0,
+     "cost_usd": 0.0
+    },
+    "sub_queries": [
+     {
+      "query_id": 1,
+      "text": "涧禾微型气象站早上开机前要先做哪些核对步骤？",
+      "status": "done",
+      "zero_reason": "weak_evidence",
+      "recovered_by": "",
+      "evidence_refs": [
+       1
+      ]
+     }
+    ],
+    "open_questions": [],
+    "learnings": [],
+    "truncated": false
+   }
+  },
+  {
+   "case": {
+    "id": "weak_rewrite_2",
+    "kind": "weak_rewrite",
+    "task": "PE09",
+    "sub_queries": [
+     "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？"
+    ],
+    "gap_query": "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？",
+    "gap_weak_docs": [
+     "PE01/PE01-E1"
+    ],
+    "fallback_docs": [
+     "PE09/PE09-E3"
+    ],
+    "expected": {
+     "weak_detected_query": "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？",
+     "recovered_by": "llm_rewrite",
+     "recovered_doc": "PE09/PE09-E3",
+     "final_zero_reason": "",
+     "rewrite_llm_calls": 1
+    }
+   },
+   "mode": "rewrite_off",
+   "settings": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "provider": "openai",
+    "flags": {
+     "weak": true,
+     "rewrite": false
+    },
+    "llm_kwargs": {
+     "max_tokens": 65536,
+     "default_headers": {
+      "x-opencode-session": "gpt-researcher-plan97-rewrite_off-weak_rewrite_2-PE09",
+      "User-Agent": "gpt-researcher/plan97"
+     }
+    }
+   },
+   "entries_before_recovery": {
+    "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE01/PE01-E1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "entries_after_recovery": {
+    "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？": {
+     "zero_reason": "weak_evidence",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE01/PE01-E1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "contexts_before_recovery_chars": [
+    206
+   ],
+   "contexts_after_chars": [
+    206
+   ],
+   "contexts_unchanged": true,
+   "retrieval_seconds": 0.02,
+   "recovery_seconds": 0.07,
+   "case_processing_seconds": 0.09,
+   "retrieval_requests_before_recovery": 1,
+   "recovery_retrieval_requests": 0,
+   "llm_calls": [],
+   "researcher_costs_usd": 0.0,
+   "weak_evidence_meta": {
+    "enabled": true,
+    "threshold": 0.65,
+    "checked": 1,
+    "detected": [
+     {
+      "query": "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？",
+      "query_index": 0,
+      "citation_id": 1,
+      "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+      "title": "",
+      "max_similarity": 0.4598,
+      "chunk": "登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签"
+     }
+    ],
+    "embedding_calls": 1,
+    "embedded_texts": 4,
+    "seconds": 0.08,
+    "failed_reason": ""
+   },
+   "semantic_reuse_meta": {
+    "enabled": true,
+    "threshold": 0.7,
+    "gaps": 1,
+    "recovered": [],
+    "failed_reason": "",
+    "embedding_calls": 0,
+    "embedded_texts": 4,
+    "seconds": 0.0
+   },
+   "llm_rewrite_meta": {
+    "enabled": false,
+    "gaps": 0,
+    "attempted": [],
+    "llm_calls": 0,
+    "retrieval_calls": 0,
+    "relevance_checks": 0,
+    "recovered": 0,
+    "budget_overrun": false,
+    "model": "openai:deepseek-v4.1-flash",
+    "failed_reason": "disabled",
+    "seconds": 0.0,
+    "cost_usd": 0.0
+   },
+   "snapshot": {
+    "version": 1,
+    "research_id": "plan97-rewrite_off-weak_rewrite_2",
+    "session_id": "plan97",
+    "parent_research_id": "",
+    "saved_at": "2026-12-16T18:32:34",
+    "query": "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？",
+    "role": null,
+    "facets": [],
+    "evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+      "excerpt": "# 珉岫菌草培育社：入棚装架登记 珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批。登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签。记录用于安排通风与批次追溯，不讨论电费计费方式，也不说明菌种采集来源。遇到筐牌缺失时，操作员先暂停装架，待补齐标识后再继续。",
+      "fetched_at": "2026-12-16T18:32:34.529375",
+      "first_query_id": 1,
+      "query_ids": [
+       1
+      ]
+     }
+    ],
+    "reuse_evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+      "text": "# 珉岫菌草培育社：入棚装架登记 珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批。登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签。记录用于安排通风与批次追溯，不讨论电费计费方式，也不说明菌种采集来源。遇到筐牌缺失时，操作员先暂停装架，待补齐标识后再继续。",
+      "fetched_at": "2026-12-16T18:32:34.529375"
+     }
+    ],
+    "reuse": null,
+    "semantic_reuse": {
+     "enabled": true,
+     "threshold": 0.7,
+     "gaps": 1,
+     "recovered": [],
+     "failed_reason": "",
+     "embedding_calls": 0,
+     "embedded_texts": 4,
+     "seconds": 0.0
+    },
+    "weak_evidence": {
+     "enabled": true,
+     "threshold": 0.65,
+     "checked": 1,
+     "detected": [
+      {
+       "query": "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？",
+       "query_index": 0,
+       "citation_id": 1,
+       "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+       "title": "",
+       "max_similarity": 0.4598,
+       "chunk": "登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签"
+      }
+     ],
+     "embedding_calls": 1,
+     "embedded_texts": 4,
+     "seconds": 0.08,
+     "failed_reason": ""
+    },
+    "llm_rewrite": {
+     "enabled": false,
+     "gaps": 0,
+     "attempted": [],
+     "llm_calls": 0,
+     "retrieval_calls": 0,
+     "relevance_checks": 0,
+     "recovered": 0,
+     "budget_overrun": false,
+     "model": "openai:deepseek-v4.1-flash",
+     "failed_reason": "disabled",
+     "seconds": 0.0,
+     "cost_usd": 0.0
+    },
+    "sub_queries": [
+     {
+      "query_id": 1,
+      "text": "岚荐绳索工坊的绳股完成回捻后要静置多久才能稳定？",
+      "status": "done",
+      "zero_reason": "weak_evidence",
+      "recovered_by": "",
+      "evidence_refs": [
+       1
+      ]
+     }
+    ],
+    "open_questions": [],
+    "learnings": [],
+    "truncated": false
+   }
+  },
+  {
+   "case": {
+    "id": "negative_1",
+    "kind": "negative",
+    "task": "PE11",
+    "sub_queries": [
+     "樾汀手语课堂教室座椅编号表记录哪些内容？",
+     "樾汀手语课堂是否提供学员停车位？"
+    ],
+    "seed_query": "樾汀手语课堂教室座椅编号表记录哪些内容？",
+    "seed_docs": [
+     "PE11/PE11-D1"
+    ],
+    "gap_query": "樾汀手语课堂是否提供学员停车位？",
+    "gap_weak_docs": [
+     "PE04/PE04-E1"
+    ],
+    "fallback_docs": [
+     "PE01/PE01-E1"
+    ],
+    "expected": {
+     "weak_detected_query": "樾汀手语课堂是否提供学员停车位？",
+     "recovered_by": "",
+     "recovered_doc": "",
+     "final_zero_reason": "weak_evidence",
+     "rewrite_llm_calls": 1,
+     "recovery_retrieval_requests_at_least": 1
+    }
+   },
+   "mode": "rewrite_off",
+   "settings": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "provider": "openai",
+    "flags": {
+     "weak": true,
+     "rewrite": false
+    },
+    "llm_kwargs": {
+     "max_tokens": 65536,
+     "default_headers": {
+      "x-opencode-session": "gpt-researcher-plan97-rewrite_off-negative_1-PE11",
+      "User-Agent": "gpt-researcher/plan97"
+     }
+    }
+   },
+   "entries_before_recovery": {
+    "樾汀手语课堂教室座椅编号表记录哪些内容？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE11/PE11-D1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    },
+    "樾汀手语课堂是否提供学员停车位？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      2
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "entries_after_recovery": {
+    "樾汀手语课堂教室座椅编号表记录哪些内容？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE11/PE11-D1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    },
+    "樾汀手语课堂是否提供学员停车位？": {
+     "zero_reason": "weak_evidence",
+     "recovered_by": "",
+     "evidence_refs": [
+      2
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "contexts_before_recovery_chars": [
+    190,
+    202
+   ],
+   "contexts_after_chars": [
+    190,
+    202
+   ],
+   "contexts_unchanged": true,
+   "retrieval_seconds": 0.09,
+   "recovery_seconds": 2.19,
+   "case_processing_seconds": 2.28,
+   "retrieval_requests_before_recovery": 2,
+   "recovery_retrieval_requests": 0,
+   "llm_calls": [],
+   "researcher_costs_usd": 0.0,
+   "weak_evidence_meta": {
+    "enabled": true,
+    "threshold": 0.65,
+    "checked": 2,
+    "detected": [
+     {
+      "query": "樾汀手语课堂是否提供学员停车位？",
+      "query_index": 1,
+      "citation_id": 2,
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "title": "",
+      "max_similarity": 0.3407,
+      "chunk": "步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明"
+     }
+    ],
+    "embedding_calls": 1,
+    "embedded_texts": 8,
+    "seconds": 2.19,
+    "failed_reason": ""
+   },
+   "semantic_reuse_meta": {
+    "enabled": true,
+    "threshold": 0.7,
+    "gaps": 1,
+    "recovered": [],
+    "failed_reason": "",
+    "embedding_calls": 0,
+    "embedded_texts": 7,
+    "seconds": 0.0
+   },
+   "llm_rewrite_meta": {
+    "enabled": false,
+    "gaps": 0,
+    "attempted": [],
+    "llm_calls": 0,
+    "retrieval_calls": 0,
+    "relevance_checks": 0,
+    "recovered": 0,
+    "budget_overrun": false,
+    "model": "openai:deepseek-v4.1-flash",
+    "failed_reason": "disabled",
+    "seconds": 0.0,
+    "cost_usd": 0.0
+   },
+   "snapshot": {
+    "version": 1,
+    "research_id": "plan97-rewrite_off-negative_1",
+    "session_id": "plan97",
+    "parent_research_id": "",
+    "saved_at": "2026-12-16T18:32:36",
+    "query": "樾汀手语课堂教室座椅编号表记录哪些内容？",
+    "role": null,
+    "facets": [],
+    "evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE11/PE11-D1",
+      "excerpt": "# 樾汀手语课堂：教室座椅编号表 樾汀手语课堂的教室座椅编号表记录每排位置、扶手状态和可移动椅数量。管理员会在开课前检查地脚是否磨损，把松动座椅移到维修角。编号表只服务课堂布置，没有线上陪练安排，也不说明课程是否分级。课程结束后按编号复位，靠墙一侧留出通道。座椅复位后关闭教室灯。",
+      "fetched_at": "2026-12-16T18:32:34.683244",
+      "first_query_id": 1,
+      "query_ids": [
+       1
+      ]
+     },
+     {
+      "citation_id": 2,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "excerpt": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+      "fetched_at": "2026-12-16T18:32:34.698857",
+      "first_query_id": 2,
+      "query_ids": [
+       2
+      ]
+     }
+    ],
+    "reuse_evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE11/PE11-D1",
+      "text": "# 樾汀手语课堂：教室座椅编号表 樾汀手语课堂的教室座椅编号表记录每排位置、扶手状态和可移动椅数量。管理员会在开课前检查地脚是否磨损，把松动座椅移到维修角。编号表只服务课堂布置，没有线上陪练安排，也不说明课程是否分级。课程结束后按编号复位，靠墙一侧留出通道。座椅复位后关闭教室灯。",
+      "fetched_at": "2026-12-16T18:32:34.683244"
+     },
+     {
+      "citation_id": 2,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "text": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+      "fetched_at": "2026-12-16T18:32:34.698857"
+     }
+    ],
+    "reuse": null,
+    "semantic_reuse": {
+     "enabled": true,
+     "threshold": 0.7,
+     "gaps": 1,
+     "recovered": [],
+     "failed_reason": "",
+     "embedding_calls": 0,
+     "embedded_texts": 7,
+     "seconds": 0.0
+    },
+    "weak_evidence": {
+     "enabled": true,
+     "threshold": 0.65,
+     "checked": 2,
+     "detected": [
+      {
+       "query": "樾汀手语课堂是否提供学员停车位？",
+       "query_index": 1,
+       "citation_id": 2,
+       "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+       "title": "",
+       "max_similarity": 0.3407,
+       "chunk": "步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明"
+      }
+     ],
+     "embedding_calls": 1,
+     "embedded_texts": 8,
+     "seconds": 2.19,
+     "failed_reason": ""
+    },
+    "llm_rewrite": {
+     "enabled": false,
+     "gaps": 0,
+     "attempted": [],
+     "llm_calls": 0,
+     "retrieval_calls": 0,
+     "relevance_checks": 0,
+     "recovered": 0,
+     "budget_overrun": false,
+     "model": "openai:deepseek-v4.1-flash",
+     "failed_reason": "disabled",
+     "seconds": 0.0,
+     "cost_usd": 0.0
+    },
+    "sub_queries": [
+     {
+      "query_id": 1,
+      "text": "樾汀手语课堂教室座椅编号表记录哪些内容？",
+      "status": "done",
+      "zero_reason": "",
+      "recovered_by": "",
+      "evidence_refs": [
+       1
+      ]
+     },
+     {
+      "query_id": 2,
+      "text": "樾汀手语课堂是否提供学员停车位？",
+      "status": "done",
+      "zero_reason": "weak_evidence",
+      "recovered_by": "",
+      "evidence_refs": [
+       2
+      ]
+     }
+    ],
+    "open_questions": [],
+    "learnings": [],
+    "truncated": false
+   }
+  },
+  {
+   "case": {
+    "id": "negative_2",
+    "kind": "negative",
+    "task": "PE12",
+    "sub_queries": [
+     "墨屿苔藓标本室吸水纸库存页记录什么？",
+     "墨屿苔藓标本室有停车场吗？"
+    ],
+    "seed_query": "墨屿苔藓标本室吸水纸库存页记录什么？",
+    "seed_docs": [
+     "PE12/PE12-D5"
+    ],
+    "gap_query": "墨屿苔藓标本室有停车场吗？",
+    "gap_weak_docs": [
+     "PE04/PE04-E1"
+    ],
+    "fallback_docs": [],
+    "expected": {
+     "weak_detected_query": "墨屿苔藓标本室有停车场吗？",
+     "recovered_by": "",
+     "recovered_doc": "",
+     "final_zero_reason": "weak_evidence",
+     "rewrite_llm_calls": 1,
+     "recovery_retrieval_requests_at_least": 1
+    }
+   },
+   "mode": "rewrite_off",
+   "settings": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "provider": "openai",
+    "flags": {
+     "weak": true,
+     "rewrite": false
+    },
+    "llm_kwargs": {
+     "max_tokens": 65536,
+     "default_headers": {
+      "x-opencode-session": "gpt-researcher-plan97-rewrite_off-negative_2-PE12",
+      "User-Agent": "gpt-researcher/plan97"
+     }
+    }
+   },
+   "entries_before_recovery": {
+    "墨屿苔藓标本室吸水纸库存页记录什么？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE12/PE12-D5"
+     ],
+     "attempts": 1,
+     "status": "done"
+    },
+    "墨屿苔藓标本室有停车场吗？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      2
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "entries_after_recovery": {
+    "墨屿苔藓标本室吸水纸库存页记录什么？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE12/PE12-D5"
+     ],
+     "attempts": 1,
+     "status": "done"
+    },
+    "墨屿苔藓标本室有停车场吗？": {
+     "zero_reason": "weak_evidence",
+     "recovered_by": "",
+     "evidence_refs": [
+      2
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "contexts_before_recovery_chars": [
+    195,
+    202
+   ],
+   "contexts_after_chars": [
+    195,
+    202
+   ],
+   "contexts_unchanged": true,
+   "retrieval_seconds": 0.05,
+   "recovery_seconds": 0.14,
+   "case_processing_seconds": 0.19,
+   "retrieval_requests_before_recovery": 2,
+   "recovery_retrieval_requests": 0,
+   "llm_calls": [],
+   "researcher_costs_usd": 0.0,
+   "weak_evidence_meta": {
+    "enabled": true,
+    "threshold": 0.65,
+    "checked": 2,
+    "detected": [
+     {
+      "query": "墨屿苔藓标本室有停车场吗？",
+      "query_index": 1,
+      "citation_id": 2,
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "title": "",
+      "max_similarity": 0.3718,
+      "chunk": "步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明"
+     }
+    ],
+    "embedding_calls": 1,
+    "embedded_texts": 8,
+    "seconds": 0.14,
+    "failed_reason": ""
+   },
+   "semantic_reuse_meta": {
+    "enabled": true,
+    "threshold": 0.7,
+    "gaps": 1,
+    "recovered": [],
+    "failed_reason": "",
+    "embedding_calls": 0,
+    "embedded_texts": 7,
+    "seconds": 0.0
+   },
+   "llm_rewrite_meta": {
+    "enabled": false,
+    "gaps": 0,
+    "attempted": [],
+    "llm_calls": 0,
+    "retrieval_calls": 0,
+    "relevance_checks": 0,
+    "recovered": 0,
+    "budget_overrun": false,
+    "model": "openai:deepseek-v4.1-flash",
+    "failed_reason": "disabled",
+    "seconds": 0.0,
+    "cost_usd": 0.0
+   },
+   "snapshot": {
+    "version": 1,
+    "research_id": "plan97-rewrite_off-negative_2",
+    "session_id": "plan97",
+    "parent_research_id": "",
+    "saved_at": "2026-12-16T18:32:37",
+    "query": "墨屿苔藓标本室吸水纸库存页记录什么？",
+    "role": null,
+    "facets": [],
+    "evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE12/PE12-D5",
+      "excerpt": "# 墨屿苔藓标本室：吸水纸库存页 墨屿苔藓标本室的吸水纸库存页记录规格、数量和受潮情况。整理员取纸前先看包装是否完整，开封后把剩余纸张放回干燥柜。库存页只反映耗材余量，不说明防潮剂选择，也不提供拍摄预约信息。纸张边缘发黄时停止使用，并登记报废原因。库存不足时及时申领。领用数量每周核对一次。",
+      "fetched_at": "2026-12-16T18:32:36.918615",
+      "first_query_id": 1,
+      "query_ids": [
+       1
+      ]
+     },
+     {
+      "citation_id": 2,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "excerpt": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+      "fetched_at": "2026-12-16T18:32:36.946678",
+      "first_query_id": 2,
+      "query_ids": [
+       2
+      ]
+     }
+    ],
+    "reuse_evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE12/PE12-D5",
+      "text": "# 墨屿苔藓标本室：吸水纸库存页 墨屿苔藓标本室的吸水纸库存页记录规格、数量和受潮情况。整理员取纸前先看包装是否完整，开封后把剩余纸张放回干燥柜。库存页只反映耗材余量，不说明防潮剂选择，也不提供拍摄预约信息。纸张边缘发黄时停止使用，并登记报废原因。库存不足时及时申领。领用数量每周核对一次。",
+      "fetched_at": "2026-12-16T18:32:36.918615"
+     },
+     {
+      "citation_id": 2,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+      "text": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+      "fetched_at": "2026-12-16T18:32:36.946678"
+     }
+    ],
+    "reuse": null,
+    "semantic_reuse": {
+     "enabled": true,
+     "threshold": 0.7,
+     "gaps": 1,
+     "recovered": [],
+     "failed_reason": "",
+     "embedding_calls": 0,
+     "embedded_texts": 7,
+     "seconds": 0.0
+    },
+    "weak_evidence": {
+     "enabled": true,
+     "threshold": 0.65,
+     "checked": 2,
+     "detected": [
+      {
+       "query": "墨屿苔藓标本室有停车场吗？",
+       "query_index": 1,
+       "citation_id": 2,
+       "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+       "title": "",
+       "max_similarity": 0.3718,
+       "chunk": "步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明"
+      }
+     ],
+     "embedding_calls": 1,
+     "embedded_texts": 8,
+     "seconds": 0.14,
+     "failed_reason": ""
+    },
+    "llm_rewrite": {
+     "enabled": false,
+     "gaps": 0,
+     "attempted": [],
+     "llm_calls": 0,
+     "retrieval_calls": 0,
+     "relevance_checks": 0,
+     "recovered": 0,
+     "budget_overrun": false,
+     "model": "openai:deepseek-v4.1-flash",
+     "failed_reason": "disabled",
+     "seconds": 0.0,
+     "cost_usd": 0.0
+    },
+    "sub_queries": [
+     {
+      "query_id": 1,
+      "text": "墨屿苔藓标本室吸水纸库存页记录什么？",
+      "status": "done",
+      "zero_reason": "",
+      "recovered_by": "",
+      "evidence_refs": [
+       1
+      ]
+     },
+     {
+      "query_id": 2,
+      "text": "墨屿苔藓标本室有停车场吗？",
+      "status": "done",
+      "zero_reason": "weak_evidence",
+      "recovered_by": "",
+      "evidence_refs": [
+       2
+      ]
+     }
+    ],
+    "open_questions": [],
+    "learnings": [],
+    "truncated": false
+   }
+  },
+  {
+   "case": {
+    "id": "strong_normal_1",
+    "kind": "strong",
+    "task": "PE10",
+    "sub_queries": [
+     "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？"
+    ],
+    "strong_query": "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？",
+    "strong_docs": [
+     "PE10/PE10-D1"
+    ],
+    "fallback_docs": [],
+    "expected": {
+     "weak_detected_query": "",
+     "recovered_by": "",
+     "recovered_doc": "",
+     "final_zero_reason": "",
+     "rewrite_llm_calls": 0,
+     "recovery_retrieval_requests_max": 0
+    }
+   },
+   "mode": "rewrite_off",
+   "settings": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "provider": "openai",
+    "flags": {
+     "weak": true,
+     "rewrite": false
+    },
+    "llm_kwargs": {
+     "max_tokens": 65536,
+     "default_headers": {
+      "x-opencode-session": "gpt-researcher-plan97-rewrite_off-strong_normal_1-PE10",
+      "User-Agent": "gpt-researcher/plan97"
+     }
+    }
+   },
+   "entries_before_recovery": {
+    "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE10/PE10-D1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "entries_after_recovery": {
+    "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE10/PE10-D1"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "contexts_before_recovery_chars": [
+    193
+   ],
+   "contexts_after_chars": [
+    193
+   ],
+   "contexts_unchanged": true,
+   "retrieval_seconds": 0.04,
+   "recovery_seconds": 0.07,
+   "case_processing_seconds": 0.11,
+   "retrieval_requests_before_recovery": 1,
+   "recovery_retrieval_requests": 0,
+   "llm_calls": [],
+   "researcher_costs_usd": 0.0,
+   "weak_evidence_meta": {
+    "enabled": true,
+    "threshold": 0.65,
+    "checked": 1,
+    "detected": [],
+    "embedding_calls": 1,
+    "embedded_texts": 4,
+    "seconds": 0.06,
+    "failed_reason": ""
+   },
+   "semantic_reuse_meta": {
+    "enabled": true,
+    "threshold": 0.7,
+    "gaps": 0,
+    "recovered": [],
+    "failed_reason": "",
+    "embedding_calls": 0,
+    "embedded_texts": 0,
+    "seconds": 0.0
+   },
+   "llm_rewrite_meta": {
+    "enabled": false,
+    "gaps": 0,
+    "attempted": [],
+    "llm_calls": 0,
+    "retrieval_calls": 0,
+    "relevance_checks": 0,
+    "recovered": 0,
+    "budget_overrun": false,
+    "model": "openai:deepseek-v4.1-flash",
+    "failed_reason": "disabled",
+    "seconds": 0.0,
+    "cost_usd": 0.0
+   },
+   "snapshot": {
+    "version": 1,
+    "research_id": "plan97-rewrite_off-strong_normal_1",
+    "session_id": "plan97",
+    "parent_research_id": "",
+    "saved_at": "2026-12-16T18:32:37",
+    "query": "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？",
+    "role": null,
+    "facets": [],
+    "evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE10/PE10-D1",
+      "excerpt": "# 岐柏陶轮工坊：拉坯工具借还页 岐柏陶轮工坊的拉坯工具借还页记录刮片、海绵和修坯针的领用情况。使用人归还时要把海绵挤干，并挑出卷边的刮片。页面只服务工具管理，没有夜间窑位安排，也不说明陶土从何处采购。工具柜每周整理一次，缺件位置会贴上临时提示，待补领后恢复编号。临时提示撤下前需复核。",
+      "fetched_at": "2026-12-16T18:32:37.131228",
+      "first_query_id": 1,
+      "query_ids": [
+       1
+      ]
+     }
+    ],
+    "reuse_evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE10/PE10-D1",
+      "text": "# 岐柏陶轮工坊：拉坯工具借还页 岐柏陶轮工坊的拉坯工具借还页记录刮片、海绵和修坯针的领用情况。使用人归还时要把海绵挤干，并挑出卷边的刮片。页面只服务工具管理，没有夜间窑位安排，也不说明陶土从何处采购。工具柜每周整理一次，缺件位置会贴上临时提示，待补领后恢复编号。临时提示撤下前需复核。",
+      "fetched_at": "2026-12-16T18:32:37.131228"
+     }
+    ],
+    "reuse": null,
+    "semantic_reuse": {
+     "enabled": true,
+     "threshold": 0.7,
+     "gaps": 0,
+     "recovered": [],
+     "failed_reason": "",
+     "embedding_calls": 0,
+     "embedded_texts": 0,
+     "seconds": 0.0
+    },
+    "weak_evidence": {
+     "enabled": true,
+     "threshold": 0.65,
+     "checked": 1,
+     "detected": [],
+     "embedding_calls": 1,
+     "embedded_texts": 4,
+     "seconds": 0.06,
+     "failed_reason": ""
+    },
+    "llm_rewrite": {
+     "enabled": false,
+     "gaps": 0,
+     "attempted": [],
+     "llm_calls": 0,
+     "retrieval_calls": 0,
+     "relevance_checks": 0,
+     "recovered": 0,
+     "budget_overrun": false,
+     "model": "openai:deepseek-v4.1-flash",
+     "failed_reason": "disabled",
+     "seconds": 0.0,
+     "cost_usd": 0.0
+    },
+    "sub_queries": [
+     {
+      "query_id": 1,
+      "text": "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？",
+      "status": "done",
+      "zero_reason": "",
+      "recovered_by": "",
+      "evidence_refs": [
+       1
+      ]
+     }
+    ],
+    "open_questions": [],
+    "learnings": [],
+    "truncated": false
+   }
+  },
+  {
+   "case": {
+    "id": "strong_normal_2",
+    "kind": "strong",
+    "task": "PE07",
+    "sub_queries": [
+     "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？"
+    ],
+    "strong_query": "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？",
+    "strong_docs": [
+     "PE07/PE07-E2"
+    ],
+    "fallback_docs": [],
+    "expected": {
+     "weak_detected_query": "",
+     "recovered_by": "",
+     "recovered_doc": "",
+     "final_zero_reason": "",
+     "rewrite_llm_calls": 0,
+     "recovery_retrieval_requests_max": 0
+    }
+   },
+   "mode": "rewrite_off",
+   "settings": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "provider": "openai",
+    "flags": {
+     "weak": true,
+     "rewrite": false
+    },
+    "llm_kwargs": {
+     "max_tokens": 65536,
+     "default_headers": {
+      "x-opencode-session": "gpt-researcher-plan97-rewrite_off-strong_normal_2-PE07",
+      "User-Agent": "gpt-researcher/plan97"
+     }
+    }
+   },
+   "entries_before_recovery": {
+    "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE07/PE07-E2"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "entries_after_recovery": {
+    "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？": {
+     "zero_reason": "",
+     "recovered_by": "",
+     "evidence_refs": [
+      1
+     ],
+     "evidence_urls": [
+      "http://127.0.0.1:8791/doc/PE07/PE07-E2"
+     ],
+     "attempts": 1,
+     "status": "done"
+    }
+   },
+   "contexts_before_recovery_chars": [
+    195
+   ],
+   "contexts_after_chars": [
+    195
+   ],
+   "contexts_unchanged": true,
+   "retrieval_seconds": 0.02,
+   "recovery_seconds": 0.07,
+   "case_processing_seconds": 0.09,
+   "retrieval_requests_before_recovery": 1,
+   "recovery_retrieval_requests": 0,
+   "llm_calls": [],
+   "researcher_costs_usd": 0.0,
+   "weak_evidence_meta": {
+    "enabled": true,
+    "threshold": 0.65,
+    "checked": 1,
+    "detected": [],
+    "embedding_calls": 1,
+    "embedded_texts": 4,
+    "seconds": 0.06,
+    "failed_reason": ""
+   },
+   "semantic_reuse_meta": {
+    "enabled": true,
+    "threshold": 0.7,
+    "gaps": 0,
+    "recovered": [],
+    "failed_reason": "",
+    "embedding_calls": 0,
+    "embedded_texts": 0,
+    "seconds": 0.0
+   },
+   "llm_rewrite_meta": {
+    "enabled": false,
+    "gaps": 0,
+    "attempted": [],
+    "llm_calls": 0,
+    "retrieval_calls": 0,
+    "relevance_checks": 0,
+    "recovered": 0,
+    "budget_overrun": false,
+    "model": "openai:deepseek-v4.1-flash",
+    "failed_reason": "disabled",
+    "seconds": 0.0,
+    "cost_usd": 0.0
+   },
+   "snapshot": {
+    "version": 1,
+    "research_id": "plan97-rewrite_off-strong_normal_2",
+    "session_id": "plan97",
+    "parent_research_id": "",
+    "saved_at": "2026-12-16T18:32:37",
+    "query": "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？",
+    "role": null,
+    "facets": [],
+    "evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE07/PE07-E2",
+      "excerpt": "# 霁垣小型气象站：风速杯巡检表 霁垣小型气象站的巡检表要求每轮清洁六枚风速杯，并检查杯口是否变形。维护员先用软刷沿杯壁扫尘，再用干布擦去轴座附近的细沙。表格还记录风向标转动是否顺畅，但不涉及雨量桶内部结构。若某个杯口出现缺口，整组风速杯要停用，等更换后重新做平衡检查。维护结束后拍照留档。",
+      "fetched_at": "2026-12-16T18:32:37.223855",
+      "first_query_id": 1,
+      "query_ids": [
+       1
+      ]
+     }
+    ],
+    "reuse_evidence": [
+     {
+      "citation_id": 1,
+      "title": "",
+      "url": "http://127.0.0.1:8791/doc/PE07/PE07-E2",
+      "text": "# 霁垣小型气象站：风速杯巡检表 霁垣小型气象站的巡检表要求每轮清洁六枚风速杯，并检查杯口是否变形。维护员先用软刷沿杯壁扫尘，再用干布擦去轴座附近的细沙。表格还记录风向标转动是否顺畅，但不涉及雨量桶内部结构。若某个杯口出现缺口，整组风速杯要停用，等更换后重新做平衡检查。维护结束后拍照留档。",
+      "fetched_at": "2026-12-16T18:32:37.223855"
+     }
+    ],
+    "reuse": null,
+    "semantic_reuse": {
+     "enabled": true,
+     "threshold": 0.7,
+     "gaps": 0,
+     "recovered": [],
+     "failed_reason": "",
+     "embedding_calls": 0,
+     "embedded_texts": 0,
+     "seconds": 0.0
+    },
+    "weak_evidence": {
+     "enabled": true,
+     "threshold": 0.65,
+     "checked": 1,
+     "detected": [],
+     "embedding_calls": 1,
+     "embedded_texts": 4,
+     "seconds": 0.06,
+     "failed_reason": ""
+    },
+    "llm_rewrite": {
+     "enabled": false,
+     "gaps": 0,
+     "attempted": [],
+     "llm_calls": 0,
+     "retrieval_calls": 0,
+     "relevance_checks": 0,
+     "recovered": 0,
+     "budget_overrun": false,
+     "model": "openai:deepseek-v4.1-flash",
+     "failed_reason": "disabled",
+     "seconds": 0.0,
+     "cost_usd": 0.0
+    },
+    "sub_queries": [
+     {
+      "query_id": 1,
+      "text": "霁垣小型气象站风速杯巡检表要求每轮清洁几枚？",
+      "status": "done",
+      "zero_reason": "",
+      "recovered_by": "",
+      "evidence_refs": [
+       1
+      ]
+     }
+    ],
+    "open_questions": [],
+    "learnings": [],
+    "truncated": false
+   }
+  }
+ ]
+}

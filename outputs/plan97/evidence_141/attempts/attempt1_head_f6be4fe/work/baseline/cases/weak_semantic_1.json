@@ -1,0 +1,257 @@
+{
+ "case": {
+  "id": "weak_semantic_1",
+  "kind": "weak_semantic",
+  "task": "PE01",
+  "sub_queries": [
+   "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？",
+   "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？"
+  ],
+  "seed_query": "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？",
+  "seed_docs": [
+   "PE01/PE01-E1"
+  ],
+  "gap_query": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+  "gap_weak_docs": [
+   "PE04/PE04-E1"
+  ],
+  "fallback_docs": [],
+  "expected": {
+   "weak_detected_query": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+   "recovered_by": "ledger_semantic",
+   "recovered_doc": "PE01/PE01-E1",
+   "final_zero_reason": "",
+   "rewrite_llm_calls": 0,
+   "recovery_retrieval_requests_max": 0
+  }
+ },
+ "mode": "baseline",
+ "settings": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "provider": "openai",
+  "flags": {
+   "weak": false,
+   "rewrite": false
+  },
+  "llm_kwargs": {
+   "max_tokens": 65536,
+   "default_headers": {
+    "x-opencode-session": "gpt-researcher-plan97-baseline-weak_semantic_1-PE01",
+    "User-Agent": "gpt-researcher/plan97"
+   }
+  }
+ },
+ "entries_before_recovery": {
+  "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？": {
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    1
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE01/PE01-E1"
+   ],
+   "attempts": 1,
+   "status": "done"
+  },
+  "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？": {
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    2
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+   ],
+   "attempts": 1,
+   "status": "done"
+  }
+ },
+ "entries_after_recovery": {
+  "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？": {
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    1
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE01/PE01-E1"
+   ],
+   "attempts": 1,
+   "status": "done"
+  },
+  "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？": {
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    2
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE04/PE04-E1"
+   ],
+   "attempts": 1,
+   "status": "done"
+  }
+ },
+ "contexts_before_recovery_chars": [
+  206,
+  202
+ ],
+ "contexts_after_chars": [
+  206,
+  202
+ ],
+ "contexts_unchanged": true,
+ "retrieval_seconds": 0.5,
+ "recovery_seconds": 0.0,
+ "case_processing_seconds": 0.5,
+ "retrieval_requests_before_recovery": 2,
+ "recovery_retrieval_requests": 0,
+ "llm_calls": [],
+ "researcher_costs_usd": 0.0,
+ "weak_evidence_meta": {
+  "enabled": false,
+  "threshold": 0.65,
+  "checked": 0,
+  "detected": [],
+  "embedding_calls": 0,
+  "embedded_texts": 0,
+  "seconds": 0.0,
+  "failed_reason": "disabled"
+ },
+ "semantic_reuse_meta": {
+  "enabled": true,
+  "threshold": 0.7,
+  "gaps": 0,
+  "recovered": [],
+  "failed_reason": "",
+  "embedding_calls": 0,
+  "embedded_texts": 0,
+  "seconds": 0.0
+ },
+ "llm_rewrite_meta": {
+  "enabled": false,
+  "gaps": 0,
+  "attempted": [],
+  "llm_calls": 0,
+  "retrieval_calls": 0,
+  "relevance_checks": 0,
+  "recovered": 0,
+  "budget_overrun": false,
+  "model": "openai:deepseek-v4.1-flash",
+  "failed_reason": "disabled",
+  "seconds": 0.0,
+  "cost_usd": 0.0
+ },
+ "snapshot": {
+  "version": 1,
+  "research_id": "plan97-baseline-weak_semantic_1",
+  "session_id": "plan97",
+  "parent_research_id": "",
+  "saved_at": "2026-12-16T18:32:07",
+  "query": "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？",
+  "role": null,
+  "facets": [],
+  "evidence": [
+   {
+    "citation_id": 1,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+    "excerpt": "# 珉岫菌草培育社：入棚装架登记 珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批。登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签。记录用于安排通风与批次追溯，不讨论电费计费方式，也不说明菌种采集来源。遇到筐牌缺失时，操作员先暂停装架，待补齐标识后再继续。",
+    "fetched_at": "2026-12-16T18:32:07.743913",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   },
+   {
+    "citation_id": 2,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+    "excerpt": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+    "fetched_at": "2026-12-16T18:32:07.746913",
+    "first_query_id": 2,
+    "query_ids": [
+     2
+    ]
+   }
+  ],
+  "reuse_evidence": [
+   {
+    "citation_id": 1,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE01/PE01-E1",
+    "text": "# 珉岫菌草培育社：入棚装架登记 珉岫菌草培育社的草菌包入棚登记写明，单次装架作业最多可放入一百二十八筐，超过这一数量要拆成两批。登记员会同时核对筐牌、湿度读数和入棚时刻，并由复核人补签。记录用于安排通风与批次追溯，不讨论电费计费方式，也不说明菌种采集来源。遇到筐牌缺失时，操作员先暂停装架，待补齐标识后再继续。",
+    "fetched_at": "2026-12-16T18:32:07.743913"
+   },
+   {
+    "citation_id": 2,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE04/PE04-E1",
+    "text": "# 涧禾微型气象站：晨间校准步骤 涧禾微型气象站的晨间校准步骤规定，值班员先比对干湿球读数，再检查水杯液面和纱布状态。两项读数一致后，才记录校准结果并开放当日观测。步骤单只描述开机前检查，没有滤纸更换排期，也没有数据如何转交外部的说明。若两组读数偏差明显，值班员要先更换纱布并重新静置，确认稳定后再登记。",
+    "fetched_at": "2026-12-16T18:32:07.746913"
+   }
+  ],
+  "reuse": null,
+  "semantic_reuse": {
+   "enabled": true,
+   "threshold": 0.7,
+   "gaps": 0,
+   "recovered": [],
+   "failed_reason": "",
+   "embedding_calls": 0,
+   "embedded_texts": 0,
+   "seconds": 0.0
+  },
+  "weak_evidence": {
+   "enabled": false,
+   "threshold": 0.65,
+   "checked": 0,
+   "detected": [],
+   "embedding_calls": 0,
+   "embedded_texts": 0,
+   "seconds": 0.0,
+   "failed_reason": "disabled"
+  },
+  "llm_rewrite": {
+   "enabled": false,
+   "gaps": 0,
+   "attempted": [],
+   "llm_calls": 0,
+   "retrieval_calls": 0,
+   "relevance_checks": 0,
+   "recovered": 0,
+   "budget_overrun": false,
+   "model": "openai:deepseek-v4.1-flash",
+   "failed_reason": "disabled",
+   "seconds": 0.0,
+   "cost_usd": 0.0
+  },
+  "sub_queries": [
+   {
+    "query_id": 1,
+    "text": "珉岫菌草培育社草菌包入棚装架一次最多能放多少筐？",
+    "status": "done",
+    "zero_reason": "",
+    "recovered_by": "",
+    "evidence_refs": [
+     1
+    ]
+   },
+   {
+    "query_id": 2,
+    "text": "珉岫菌草培育社每回上架作业一次能盛下多少筐草菌包？",
+    "status": "done",
+    "zero_reason": "",
+    "recovered_by": "",
+    "evidence_refs": [
+     2
+    ]
+   }
+  ],
+  "open_questions": [],
+  "learnings": [],
+  "truncated": false
+ }
+}

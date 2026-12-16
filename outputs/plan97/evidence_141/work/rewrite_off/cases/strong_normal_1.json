@@ -1,0 +1,198 @@
+{
+ "case": {
+  "id": "strong_normal_1",
+  "kind": "strong",
+  "task": "PE10",
+  "sub_queries": [
+   "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？"
+  ],
+  "strong_query": "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？",
+  "strong_docs": [
+   "PE10/PE10-D1"
+  ],
+  "fallback_docs": [],
+  "expected": {
+   "weak_detected_query": "",
+   "recovered_by": "",
+   "recovered_doc": "",
+   "final_zero_reason": "",
+   "rewrite_llm_calls": 0,
+   "recovery_retrieval_requests_max": 0
+  }
+ },
+ "mode": "rewrite_off",
+ "settings": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "provider": "openai",
+  "flags": {
+   "weak": true,
+   "rewrite": false
+  },
+  "llm_kwargs": {
+   "max_tokens": 65536,
+   "default_headers": {
+    "x-opencode-session": "gpt-researcher-plan97-rewrite_off-strong_normal_1-PE10",
+    "User-Agent": "gpt-researcher/plan97"
+   }
+  }
+ },
+ "entries_before_recovery": {
+  "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？": {
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    1
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE10/PE10-D1"
+   ],
+   "attempts": 1,
+   "status": "done"
+  }
+ },
+ "entries_after_recovery": {
+  "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？": {
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    1
+   ],
+   "evidence_urls": [
+    "http://127.0.0.1:8791/doc/PE10/PE10-D1"
+   ],
+   "attempts": 1,
+   "status": "done"
+  }
+ },
+ "contexts_before_recovery_chars": [
+  193
+ ],
+ "contexts_after_chars": [
+  193
+ ],
+ "contexts_unchanged": true,
+ "retrieval_seconds": 0.04,
+ "recovery_seconds": 0.05,
+ "case_processing_seconds": 0.09,
+ "retrieval_requests_before_recovery": 1,
+ "recovery_retrieval_requests": 0,
+ "llm_calls": [],
+ "researcher_costs_usd": 0.0,
+ "weak_evidence_meta": {
+  "enabled": true,
+  "threshold": 0.65,
+  "checked": 1,
+  "detected": [],
+  "embedding_calls": 1,
+  "embedded_texts": 4,
+  "seconds": 0.05,
+  "failed_reason": ""
+ },
+ "semantic_reuse_meta": {
+  "enabled": true,
+  "threshold": 0.7,
+  "gaps": 0,
+  "recovered": [],
+  "failed_reason": "",
+  "embedding_calls": 0,
+  "embedded_texts": 0,
+  "seconds": 0.0
+ },
+ "llm_rewrite_meta": {
+  "enabled": false,
+  "gaps": 0,
+  "attempted": [],
+  "llm_calls": 0,
+  "retrieval_calls": 0,
+  "relevance_checks": 0,
+  "recovered": 0,
+  "budget_overrun": false,
+  "model": "openai:deepseek-v4.1-flash",
+  "failed_reason": "disabled",
+  "seconds": 0.0,
+  "cost_usd": 0.0
+ },
+ "snapshot": {
+  "version": 1,
+  "research_id": "plan97-rewrite_off-strong_normal_1",
+  "session_id": "plan97",
+  "parent_research_id": "",
+  "saved_at": "2026-12-16T18:37:12",
+  "query": "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？",
+  "role": null,
+  "facets": [],
+  "evidence": [
+   {
+    "citation_id": 1,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE10/PE10-D1",
+    "excerpt": "# 岐柏陶轮工坊：拉坯工具借还页 岐柏陶轮工坊的拉坯工具借还页记录刮片、海绵和修坯针的领用情况。使用人归还时要把海绵挤干，并挑出卷边的刮片。页面只服务工具管理，没有夜间窑位安排，也不说明陶土从何处采购。工具柜每周整理一次，缺件位置会贴上临时提示，待补领后恢复编号。临时提示撤下前需复核。",
+    "fetched_at": "2026-12-16T18:37:12.134606",
+    "first_query_id": 1,
+    "query_ids": [
+     1
+    ]
+   }
+  ],
+  "reuse_evidence": [
+   {
+    "citation_id": 1,
+    "title": "",
+    "url": "http://127.0.0.1:8791/doc/PE10/PE10-D1",
+    "text": "# 岐柏陶轮工坊：拉坯工具借还页 岐柏陶轮工坊的拉坯工具借还页记录刮片、海绵和修坯针的领用情况。使用人归还时要把海绵挤干，并挑出卷边的刮片。页面只服务工具管理，没有夜间窑位安排，也不说明陶土从何处采购。工具柜每周整理一次，缺件位置会贴上临时提示，待补领后恢复编号。临时提示撤下前需复核。",
+    "fetched_at": "2026-12-16T18:37:12.134606"
+   }
+  ],
+  "reuse": null,
+  "semantic_reuse": {
+   "enabled": true,
+   "threshold": 0.7,
+   "gaps": 0,
+   "recovered": [],
+   "failed_reason": "",
+   "embedding_calls": 0,
+   "embedded_texts": 0,
+   "seconds": 0.0
+  },
+  "weak_evidence": {
+   "enabled": true,
+   "threshold": 0.65,
+   "checked": 1,
+   "detected": [],
+   "embedding_calls": 1,
+   "embedded_texts": 4,
+   "seconds": 0.05,
+   "failed_reason": ""
+  },
+  "llm_rewrite": {
+   "enabled": false,
+   "gaps": 0,
+   "attempted": [],
+   "llm_calls": 0,
+   "retrieval_calls": 0,
+   "relevance_checks": 0,
+   "recovered": 0,
+   "budget_overrun": false,
+   "model": "openai:deepseek-v4.1-flash",
+   "failed_reason": "disabled",
+   "seconds": 0.0,
+   "cost_usd": 0.0
+  },
+  "sub_queries": [
+   {
+    "query_id": 1,
+    "text": "岐柏陶轮工坊的拉坯工具借还页登记哪些工具？",
+    "status": "done",
+    "zero_reason": "",
+    "recovered_by": "",
+    "evidence_refs": [
+     1
+    ]
+   }
+  ],
+  "open_questions": [],
+  "learnings": [],
+  "truncated": false
+ }
+}

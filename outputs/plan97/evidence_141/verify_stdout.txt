@@ -1,0 +1,30 @@
+{
+ "total": 32,
+ "passed": 30,
+ "all_pass": false,
+ "functional_all_pass": true,
+ "engineering_gate_pass": false,
+ "failed": [
+  {
+   "check": "engineering_runtime_increase_le_20pct",
+   "category": "工程门",
+   "details": {
+    "formal_case_seconds": 15.45,
+    "rewrite_off_case_seconds": 1.65,
+    "increase_pct": 836.4,
+    "formal_run_seconds": 15.5,
+    "rewrite_off_run_seconds": 1.68,
+    "note": "固定场景无报告生成等其它模型调用；4 次改写模型调用使整体耗时上升超过 20% 门槛，按预注册停止条件不采纳改写默认。"
+   }
+  },
+  {
+   "check": "engineering_gate_all_pass",
+   "category": "工程门",
+   "details": {
+    "single_rewrite_le_10s": true,
+    "runtime_increase_le_20pct": false,
+    "cost_cap_le_3_usd": true
+   }
+  }
+ ]
+}
