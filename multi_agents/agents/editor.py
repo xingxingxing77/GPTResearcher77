@@ -56,7 +56,7 @@ class EditorAgent:
     最终只把每个子图的 draft 收集成 research_data 返回；审阅/修订的中间状态不向上传播。
     它并发调用的是图而不是单次搜索，章节数就是并发数。
     """
-    async def run_parallel_research(self, research_state: Dict[str, Any]) -> Dict[str, Dict[str, str]]:
+    async def run_parallel_research(self, research_state: Dict[str, Any]) -> Dict[str, Any]:
         """
         为每个章节并行跑「研究→审阅→修订」子图，返回各章节草稿。
 
@@ -80,11 +80,17 @@ class EditorAgent:
                 research_state, query, title), config={"tags": ["gpt-researcher"]})
             for query in pending
         ]
-        results = [
-            result["draft"] for result in await asyncio.gather(*final_drafts)
-        ]
+        results = await asyncio.gather(*final_drafts)
+        drafts: Dict[str, Any] = {}
+        snapshots: List[dict] = []
+        for result in results:
+            drafts.update(result.get("draft") or {})
+            snapshots.extend(result.get("task_memory_snapshots") or [])
 
-        return {"research_data": {k: v for result in results for k, v in result.items()}}
+        update: Dict[str, Any] = {"research_data": drafts}
+        if snapshots:
+            update["task_memory_snapshots"] = snapshots
+        return update
 
     # 构建含人工反馈的提示词
     def _create_planning_prompt(self, initial_research: str, include_human_feedback: bool,

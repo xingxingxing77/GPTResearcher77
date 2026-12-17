@@ -24,6 +24,8 @@ class ResearchState(TypedDict):
     conclusion: str               # 结论
     sources: List[str]            # 引用来源列表
     report: str                   # 最终报告 Markdown 文本
+    task_memory_snapshots: Annotated[List[dict], operator.add]  # 各子研究导出的任务记忆快照（只读汇总输入）
+    task_memory: dict             # 汇总后的任务记忆快照（只读汇总字段，不覆盖 report）
     fact_check_notes: str         # 事实核查问题清单（通过核查时为 None）
     diagrams: List[str]           # Mermaid 图表列表
     fact_check_revision_count: int  # 事实核查修订次数

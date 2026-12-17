@@ -17,8 +17,8 @@ load_dotenv()
 def open_task():
     # 获取当前脚本所在目录
     current_dir = os.path.dirname(os.path.abspath(__file__))
-    # 构造 task.json 的绝对路径
-    task_json_path = os.path.join(current_dir, 'task.json')
+    # 构造 task.json 的绝对路径；测试可用环境变量指向临时任务配置
+    task_json_path = os.environ.get("MULTI_AGENTS_TASK_PATH") or os.path.join(current_dir, 'task.json')
     
     with open(task_json_path, 'r') as f:
         task = json.load(f)
@@ -39,9 +39,18 @@ def open_task():
 
 
 # 将一个查询字符串装进task模板中，交给多智能体总编跑完，把最终报告传出去
-async def run_research_task(query, websocket=None, stream_output=None, tone=Tone.Objective, headers=None):
+async def run_research_task(query, websocket=None, stream_output=None, tone=Tone.Objective, headers=None,
+                            session_reuse=None, session_id=None, parent_research_id=None, research_id=None):
     task = open_task()
     task["query"] = query
+    if research_id:
+        task["research_id"] = str(research_id)
+    if session_id:
+        task["session_id"] = str(session_id)
+    if parent_research_id:
+        task["parent_research_id"] = str(parent_research_id)
+    if isinstance(session_reuse, dict):
+        task["session_reuse"] = session_reuse
 
     chief_editor = ChiefEditorAgent(task, websocket, stream_output, tone, headers)
     research_report = await chief_editor.run_research_task()

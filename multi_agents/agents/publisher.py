@@ -1,9 +1,14 @@
+import logging
+
 from .utils.file_formats import \
     write_md_to_pdf, \
     write_md_to_word, \
     write_text_to_md
 
 from .utils.views import print_agent_output
+from ..memory.task_memory import merge_task_memory_snapshots
+
+logger = logging.getLogger(__name__)
 
 
 class PublisherAgent:
@@ -70,4 +75,19 @@ class PublisherAgent:
         else:
             print_agent_output(output="正在基于已检索的数据发布最终研究报告……", agent="PUBLISHER")
         final_research_report = await self.publish_research_report(research_state, publish_formats)
-        return {"report": final_research_report}
+        update = {"report": final_research_report}
+        snapshots = research_state.get("task_memory_snapshots") or []
+        if snapshots:
+            try:
+                task = task if isinstance(task, dict) else {}
+                update["task_memory"] = merge_task_memory_snapshots(
+                    snapshots,
+                    research_id=str(task.get("research_id") or ""),
+                    session_id=str(task.get("session_id") or ""),
+                    parent_research_id=str(task.get("parent_research_id") or ""),
+                    query=str(task.get("query") or ""),
+                    role="multi_agent",
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("汇总多智能体任务记忆快照失败：%s", exc)
+        return update

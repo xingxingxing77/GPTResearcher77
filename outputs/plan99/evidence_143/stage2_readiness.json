@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-17",
+ "python": "E:\\GPT Researcher\\.venv\\Scripts\\python.exe",
+ "python_exists": true,
+ "node": "C:\\Users\\LUBIYUE\\AppData\\Roaming\\fnm\\aliases\\default\\node.EXE",
+ "npm": "C:\\Users\\LUBIYUE\\AppData\\Roaming\\fnm\\aliases\\default\\npm.CMD",
+ "langgraph_cli": null,
+ "langgraph_cli_available": false,
+ "langgraph_cli_note": "主 venv 与 PATH 未找到 langgraph 可执行文件；阶段二运行 p143_d_e2e_langgraph.py 前需确认或安装 langgraph-cli。",
+ "ports": {
+  "backend": 8100,
+  "frontend": 3100,
+  "dossier": 8790,
+  "langgraph": 2024
+ },
+ "frozen_task": "PE02",
+ "frozen_dir_exists": true,
+ "phase2_scripts": [
+  "p143_b_dossier_server.py",
+  "p143_c_e2e_backend_multi_agent.py",
+  "p143_d_e2e_langgraph.py",
+  "p143_e_verify.py",
+  "p143_f_manifest.py"
+ ],
+ "phase2_run_commands": [
+  ".venv/Scripts/python.exe outputs/plan99/evidence_143/p143_c_e2e_backend_multi_agent.py",
+  ".venv/Scripts/python.exe outputs/plan99/evidence_143/p143_d_e2e_langgraph.py",
+  ".venv/Scripts/python.exe outputs/plan99/evidence_143/p143_e_verify.py",
+  ".venv/Scripts/python.exe outputs/plan99/evidence_143/p143_f_manifest.py"
+ ],
+ "notes": [
+  "阶段二脚本会启动本地资料袋/后端/LangGraph 服务并调用真实模型，按预注册由主会话统一排队执行。",
+  "后端多智能体脚本使用临时任务配置把 max_sections 改为 1，不改 multi_agents/task.json 默认值。",
+  "LangGraph 前端图输入只发送 task 字段，避免配置里的占位字段导致状态合并类型错误。"
+ ]
+}

@@ -14,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List
 
+from gpt_researcher.context.research_context import TASK_MEMORY_VERSION
 from gpt_researcher.context.session_reuse import (
     SESSION_REUSE_MAX_AGE_DAYS,
     is_session_reuse_expired,
@@ -207,6 +208,41 @@ async def save_task_memory_from_researcher(
         logger.warning("导出任务记忆快照 %s 失败：%s", research_id, exc)
         return False
     return await get_task_memory_store().put(research_id, snapshot)
+
+
+async def save_task_memory_snapshot(
+    snapshot: Dict[str, Any] | None,
+    research_id: str,
+    session_id: str | None = None,
+    parent_research_id: str | None = None,
+) -> bool:
+    """plan/99：保存多智能体汇总快照（或前端提交的最终快照）；失败不外抛。"""
+    if not task_memory_enabled() or not research_id or not isinstance(snapshot, dict):
+        return False
+    resolved_session = str(session_id or snapshot.get("session_id") or research_id)
+    resolved_parent = str(parent_research_id or snapshot.get("parent_research_id") or "")
+    try:
+        stored = dict(snapshot)
+        stored["research_id"] = str(research_id)
+        stored["session_id"] = resolved_session
+        stored["parent_research_id"] = resolved_parent
+        stored.setdefault("version", TASK_MEMORY_VERSION)
+        stored.setdefault("saved_at", datetime.now().isoformat(timespec="seconds"))
+        stored.setdefault("query", "")
+        stored.setdefault("role", "")
+        stored.setdefault("facets", [])
+        stored.setdefault("evidence", [])
+        stored.setdefault("reuse_evidence", [])
+        stored.setdefault("reuse", None)
+        stored.setdefault("sub_queries", [])
+        stored.setdefault("learnings", [])
+        stored.setdefault("open_questions", [])
+        stored.setdefault("truncated", False)
+        json.dumps(stored, ensure_ascii=False)
+    except Exception as exc:
+        logger.warning("整理任务记忆快照 %s 失败：%s", research_id, exc)
+        return False
+    return await get_task_memory_store().put(research_id, stored)
 
 
 async def load_task_memory(research_id: str | None) -> Dict[str, Any] | None:

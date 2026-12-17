@@ -1,0 +1,96 @@
+{
+ "evidence_dir": "outputs/plan99/evidence_143",
+ "note": "计划 99 多智能体研究通道接入工作记忆验收证据",
+ "files": [
+  {
+   "path": "audit_product_diff.json",
+   "bytes": 158787,
+   "sha256": "3f70917ddc043bf562aa5671e8b810ceaba0448c0b5f342605e92512d375ecdf"
+  },
+  {
+   "path": "audit_stdout.txt",
+   "bytes": 616,
+   "sha256": "a77fc50c1ae741b0f51c01caa0056d285cc5c8e4964c8e7ce59fb31643c88de3"
+  },
+  {
+   "path": "backend_related_tests_stdout.txt",
+   "bytes": 1592,
+   "sha256": "2bdcb768a264f6058c72e58df7533e76d40c3bbea4d1b56f3055e4b592ce0aa7"
+  },
+  {
+   "path": "compileall_stdout.txt",
+   "bytes": 10,
+   "sha256": "f184d1cadfad6b7b314198f7f105b9ed3b9762b324ba9382b50d28576d9756f7"
+  },
+  {
+   "path": "environment_note.txt",
+   "bytes": 196,
+   "sha256": "84277406349dff3baf85cb541c033b33ea8fab8a5289491ded41b5ad78a9db27"
+  },
+  {
+   "path": "expectations.json",
+   "bytes": 3368,
+   "sha256": "c40739ff080a5469487a1d608e7906a4f6afef276193d00ae446d142c5b1f3d8"
+  },
+  {
+   "path": "frontend_unit_stdout.txt",
+   "bytes": 5315,
+   "sha256": "eb3b10c2ca1b9b3fdccf68844b915fa9092f3c8081a059c7a474b7017f6b180a"
+  },
+  {
+   "path": "gate1_stdout.txt",
+   "bytes": 5216,
+   "sha256": "ea3312131d4d42c5d35c378834660b8cd5b51d597cde261cae49830a88cce25a"
+  },
+  {
+   "path": "p143_0_run_stage1_checks.py",
+   "bytes": 3709,
+   "sha256": "31d8d5fffbb1d199193d694af3c6738d70ea944286f35295d6eacd9df95714fb"
+  },
+  {
+   "path": "p143_a_audit.py",
+   "bytes": 4125,
+   "sha256": "8b0dc66f29f744dcb53a84e7ff42f9130febc45b8b257538650b3538722ee3c8"
+  },
+  {
+   "path": "p143_b_dossier_server.py",
+   "bytes": 2352,
+   "sha256": "b1d18b4130c48027507fed8672c975eb4d29b97b93e4102d3b39f8d541037915"
+  },
+  {
+   "path": "p143_c_e2e_backend_multi_agent.py",
+   "bytes": 17025,
+   "sha256": "ae539642f073bf5c58d3eb054710346936a1aa361ddd36987da81f1091d90261"
+  },
+  {
+   "path": "p143_d_e2e_langgraph.py",
+   "bytes": 21832,
+   "sha256": "1a2403a56ec9d7f426541e95c1b14a42b565c80fbed7c790798a0ac2542d8f3e"
+  },
+  {
+   "path": "p143_e_verify.py",
+   "bytes": 9693,
+   "sha256": "0c2c6dd79ad6401f95b71f61371d07f4a88e78bc17c1cd8e63295343347f4b46"
+  },
+  {
+   "path": "p143_f_manifest.py",
+   "bytes": 1165,
+   "sha256": "38edba3d8e398068f3ceba024cc48f08b8df9cbcc07ccac59d0d49368e61c34e"
+  },
+  {
+   "path": "stage2_readiness.json",
+   "bytes": 1591,
+   "sha256": "5965317b85a0788a35088c89da241be01a2e24bf51bc8278c34da76cf8307cc6"
+  },
+  {
+   "path": "tsc_stdout.txt",
+   "bytes": 10,
+   "sha256": "f184d1cadfad6b7b314198f7f105b9ed3b9762b324ba9382b50d28576d9756f7"
+  },
+  {
+   "path": "verify_result.json",
+   "bytes": 1309,
+   "sha256": "aec82ce1dff5321e61899f8c690a9158cd0d13a673677bcead72e517ba7760cd"
+  }
+ ]
+}
