@@ -105,6 +105,62 @@ add(
     },
 )
 
+# ------------------------------------------------------------------ 门 1 / 编译 / 形状审计
+
+_GATE1_PATH = HERE / "gate1_stdout.txt"
+_GATE1_TEXT = _GATE1_PATH.read_text(encoding="utf-8", errors="replace") if _GATE1_PATH.is_file() else ""
+add(
+    "gate1_memory_suite_all_pass",
+    "577 passed" in _GATE1_TEXT and " failed" not in _GATE1_TEXT,
+    "防改坏",
+    {"source": "gate1_stdout.txt", "contains_577_passed": "577 passed" in _GATE1_TEXT},
+)
+
+_COMPILEALL_PATH = HERE / "compileall_stdout.txt"
+_COMPILEALL_TEXT = (
+    _COMPILEALL_PATH.read_text(encoding="utf-8", errors="replace")
+    if _COMPILEALL_PATH.is_file()
+    else ""
+)
+_COMPILE_TARGETS = [
+    "gpt_researcher/stages/researcher.py",
+    "gpt_researcher/context/weak_evidence.py",
+    "gpt_researcher/config/variables/default.py",
+    "tests/memory/test_working_memory_weak_evidence.py",
+]
+add(
+    "changed_files_compileall_passed",
+    all(name in _COMPILEALL_TEXT for name in _COMPILE_TARGETS)
+    and "SyntaxError" not in _COMPILEALL_TEXT
+    and "Error" not in _COMPILEALL_TEXT,
+    "防改坏",
+    {
+        "source": "compileall_stdout.txt",
+        "targets": _COMPILE_TARGETS,
+        "observed_lines": [line.strip() for line in _COMPILEALL_TEXT.splitlines() if line.strip()],
+    },
+)
+
+_AUDIT_PATH = HERE / "audit_product_diff.json"
+_AUDIT = json.loads(_AUDIT_PATH.read_text(encoding="utf-8")) if _AUDIT_PATH.is_file() else {}
+_AUDIT_PRODUCT = ((_AUDIT.get("product") or {}).get("hit_counts") or {})
+_AUDIT_TESTS = ((_AUDIT.get("tests") or {}).get("hit_counts") or {})
+add(
+    "shape_audit_product_and_tests_zero_hits",
+    bool(_AUDIT)
+    and all(
+        int(value or 0) == 0
+        for counts in (_AUDIT_PRODUCT, _AUDIT_TESTS)
+        for value in counts.values()
+    ),
+    "防改坏",
+    {
+        "source": "audit_product_diff.json",
+        "product_hits": _AUDIT_PRODUCT,
+        "test_hits": _AUDIT_TESTS,
+    },
+)
+
 # ------------------------------------------------------------------ 阈值与一致性
 
 add(

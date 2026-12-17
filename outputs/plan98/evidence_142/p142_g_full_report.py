@@ -38,7 +38,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 FROZEN = ROOT / "outputs" / "wm_eval_partial_v5r2" / "frozen"
 WORK = HERE / "work" / "full_report"
-PYTHON = str(ROOT / ".venv" / "Scripts" / "python.exe")
+_DEFAULT_PYTHON = ROOT / ".venv" / "Scripts" / "python.exe"
+PYTHON = str(_DEFAULT_PYTHON if _DEFAULT_PYTHON.is_file() else Path("E:/GPT Researcher/.venv/Scripts/python.exe"))
 DOSSIER_PORT = 8791
 COST_STOP_USD = 10.0
 
@@ -348,33 +349,41 @@ def parent_main(args) -> int:
             llm_log = WORK / f"llm_calls_{mode}_run{index}.jsonl"
             log_path = WORK / f"{mode}_run{index}.log"
             with log_path.open("w", encoding="utf-8") as log:
-                proc = subprocess.run(
-                    [
-                        PYTHON,
-                        str(Path(__file__).resolve()),
-                        "--worker",
-                        "--mode",
-                        mode,
-                        "--task-id",
-                        task_id,
-                        "--run",
-                        str(index),
-                        "--result-path",
-                        str(result_path),
-                        "--llm-log",
-                        str(llm_log),
-                    ],
-                    cwd=str(ROOT),
-                    env=run_env,
-                    stdout=log,
-                    stderr=subprocess.STDOUT,
-                )
+                try:
+                    proc = subprocess.run(
+                        [
+                            PYTHON,
+                            str(Path(__file__).resolve()),
+                            "--worker",
+                            "--mode",
+                            mode,
+                            "--task-id",
+                            task_id,
+                            "--run",
+                            str(index),
+                            "--result-path",
+                            str(result_path),
+                            "--llm-log",
+                            str(llm_log),
+                        ],
+                        cwd=str(ROOT),
+                        env=run_env,
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                        timeout=1200,
+                    )
+                except subprocess.TimeoutExpired:
+                    stopped_reason = f"worker {mode} run {index} 超时 1200 秒"
+                    break
             if not result_path.is_file():
                 stopped_reason = f"worker {mode} run {index} 未生成结果（退出码 {proc.returncode}）"
                 break
             row = json.loads(result_path.read_text(encoding="utf-8"))
             runs.append(row)
             total_cost += float(row.get("costs_usd") or 0.0)
+            if row.get("error"):
+                stopped_reason = f"worker {mode} run {index} 异常：{row['error']}"
+                break
             if total_cost > COST_STOP_USD:
                 stopped_reason = f"总费用 {round(total_cost, 6)} 美元超过 {COST_STOP_USD} 美元上限"
                 break

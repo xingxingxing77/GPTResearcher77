@@ -1,0 +1,119 @@
+{
+ "task_id": "PE01",
+ "task_query": "我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。",
+ "fixed_sub_queries": [
+  "珉岫菌草培育社单次装架最多能放入多少筐草菌包？",
+  "珉岫菌草培育社每月的电费按什么标准计算？",
+  "珉岫菌草培育社的菌种是否只从野外采集？",
+  "我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。"
+ ],
+ "mode": "off",
+ "run": 1,
+ "date": "2026-12-17",
+ "head": "a53bd938711a997e9733f9a33888d0d18e9c0ef0",
+ "model": {
+  "name": "deepseek-v4.1-flash",
+  "provider": "openai",
+  "base_url": "https://opencode.ai/zen/go/v1"
+ },
+ "wall_seconds": 148.08,
+ "conduct_seconds": 22.36,
+ "report_seconds": 124.4,
+ "report_chars": 6914,
+ "costs_usd": 0.187405,
+ "rewrite_meta": {
+  "enabled": false,
+  "gaps": 0,
+  "attempted": [],
+  "llm_calls": 0,
+  "retrieval_calls": 0,
+  "relevance_checks": 0,
+  "recovered": 0,
+  "budget_overrun": false,
+  "model": "openai:deepseek-v4.1-flash",
+  "failed_reason": "disabled",
+  "seconds": 0.0,
+  "stage_seconds": 0.0,
+  "llm_phase_seconds": 0.0,
+  "concurrency": 0,
+  "max_concurrent_llm": 0,
+  "cost_usd": 0.0
+ },
+ "weak_evidence_meta": {
+  "enabled": true,
+  "threshold": 0.65,
+  "checked": 4,
+  "detected": [
+   {
+    "query": "珉岫菌草培育社每月的电费按什么标准计算？",
+    "query_index": 1,
+    "citation_id": 4,
+    "url": "http://127.0.0.1:8791/doc/PE01/PE01-D3",
+    "title": "",
+    "max_similarity": 0.537,
+    "chunk": "珉岫菌草培育社的消防通道检查由晚班人员执行，重点查看灭火器压力表、应急灯和门口堆物"
+   }
+  ],
+  "embedding_calls": 1,
+  "embedded_texts": 22,
+  "seconds": 0.67,
+  "failed_reason": ""
+ },
+ "semantic_reuse_meta": {
+  "enabled": true,
+  "threshold": 0.7,
+  "gaps": 1,
+  "recovered": [],
+  "failed_reason": "",
+  "embedding_calls": 0,
+  "embedded_texts": 19,
+  "seconds": 0.0
+ },
+ "sub_queries": [
+  {
+   "query": "珉岫菌草培育社单次装架最多能放入多少筐草菌包？",
+   "status": "done",
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "query": "珉岫菌草培育社每月的电费按什么标准计算？",
+   "status": "done",
+   "zero_reason": "weak_evidence",
+   "recovered_by": "",
+   "evidence_refs": [
+    4
+   ]
+  },
+  {
+   "query": "珉岫菌草培育社的菌种是否只从野外采集？",
+   "status": "done",
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    5,
+    6
+   ]
+  },
+  {
+   "query": "我们在整理珉岫菌草培育社的现场台账，想了解草菌包一次能入棚多少筐、每月电费按什么标准计算，以及菌种是否只从野外采集。",
+   "status": "done",
+   "zero_reason": "",
+   "recovered_by": "",
+   "evidence_refs": [
+    1,
+    5,
+    4
+   ]
+  }
+ ],
+ "llm_calls_observed": 0,
+ "rewrite_llm_calls": 0,
+ "llm_log": "E:\\GPT Researcher\\.worktrees\\plan98\\outputs\\plan98\\evidence_142\\work\\full_report\\llm_calls_off_run1.jsonl",
+ "error": ""
+}

@@ -32,7 +32,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 FROZEN = ROOT / "outputs" / "wm_eval_partial_v5r2" / "frozen"
 WORK = HERE / "work"
-PYTHON = str(ROOT / ".venv" / "Scripts" / "python.exe")
+_DEFAULT_PYTHON = ROOT / ".venv" / "Scripts" / "python.exe"
+PYTHON = str(_DEFAULT_PYTHON if _DEFAULT_PYTHON.is_file() else Path("E:/GPT Researcher/.venv/Scripts/python.exe"))
 DOSSIER_PORT = 8791
 
 
