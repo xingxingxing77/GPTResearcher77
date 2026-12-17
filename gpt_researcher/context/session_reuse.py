@@ -48,12 +48,27 @@ def _content_fingerprint(text: Any) -> str:
     return hashlib.md5(normalized.encode("utf-8")).hexdigest()
 
 
+def reuse_source_key(item: dict) -> tuple[str, str]:
+    """同一来源的身份：归一化链接 + 内容指纹（plan/100）。"""
+    return (
+        _normalize_url(item.get("url")),
+        _content_fingerprint(item.get("text") or item.get("excerpt") or ""),
+    )
+
+
 def select_reuse_candidates(
     sub_queries: Iterable[str],
     reuse_evidence: Iterable[dict],
     previous_sub_queries: Iterable[dict] | None = None,
 ) -> list[dict]:
-    """逐子查询匹配上一轮证据；返回与子查询等长的分配结果。"""
+    """跨子查询统一匹配上一轮证据；返回与子查询等长的分配结果。
+
+    先按既有词面重合规则为每个子查询算候选，再汇总所有候选的唯一来源（归一化
+    链接 + 内容指纹），按跨子查询最高重合分取前 SESSION_REUSE_MAX_CANDIDATES 份
+    （同分按上一轮顺序）；每个子查询只保留属于这些来源的候选，因唯一来源上限
+    落选的子查询返回空候选以回退正常检索。
+    """
+    queries = [str(query or "") for query in (sub_queries or [])]
     evidence = [item for item in (reuse_evidence or []) if isinstance(item, dict)]
     linked: dict[int, list[str]] = {}
     for entry in previous_sub_queries or []:
@@ -65,6 +80,7 @@ def select_reuse_candidates(
                 linked.setdefault(ref, []).append(text)
 
     corpus: list[tuple[dict, set[str]]] = []
+    canonical_items: dict[tuple[str, str], dict] = {}
     for item in evidence:
         citation_id = item.get("citation_id")
         pieces = [
@@ -74,10 +90,11 @@ def select_reuse_candidates(
         if isinstance(citation_id, int):
             pieces.extend(linked.get(citation_id, []))
         corpus.append((item, match_tokens(" ".join(pieces))))
+        canonical_items.setdefault(reuse_source_key(item), item)
 
-    results: list[dict] = []
-    for index, query in enumerate(sub_queries or []):
-        query = str(query or "")
+    per_query_candidates: list[list[tuple[int, int, dict]]] = []
+    unique_scores: dict[tuple[str, str], tuple[int, int]] = {}
+    for query in queries:
         query_tokens = match_tokens(query)
         scored: list[tuple[int, int, dict]] = []
         if query_tokens:
@@ -86,19 +103,44 @@ def select_reuse_candidates(
                 if score > 0:
                     scored.append((score, position, item))
         if not scored:
-            results.append({"query_index": index, "query": query, "candidates": []})
+            per_query_candidates.append([])
             continue
         scored.sort(key=lambda row: (-row[0], row[1]))
         top_score = scored[0][0]
         if top_score < SESSION_REUSE_MIN_OVERLAP:
-            results.append({"query_index": index, "query": query, "candidates": []})
+            per_query_candidates.append([])
             continue
         threshold = max(SESSION_REUSE_MIN_OVERLAP, top_score // 2)
-        chosen: list[dict] = []
-        for score, _position, item in scored:
+        chosen: list[tuple[int, int, dict]] = []
+        for score, position, item in scored:
             if score < threshold or len(chosen) >= SESSION_REUSE_MAX_CANDIDATES:
                 break
-            chosen.append({**item, "overlap": score})
+            chosen.append((score, position, item))
+        per_query_candidates.append(chosen)
+        for score, position, item in chosen:
+            key = reuse_source_key(item)
+            current = unique_scores.get(key)
+            if current is None:
+                unique_scores[key] = (score, position)
+            else:
+                unique_scores[key] = (max(current[0], score), min(current[1], position))
+
+    ranked_keys = sorted(
+        unique_scores, key=lambda key: (-unique_scores[key][0], unique_scores[key][1])
+    )
+    selected_keys = set(ranked_keys[:SESSION_REUSE_MAX_CANDIDATES])
+
+    results: list[dict] = []
+    for index, query in enumerate(queries):
+        chosen: list[dict] = []
+        seen_keys: set[tuple[str, str]] = set()
+        for score, _position, item in per_query_candidates[index]:
+            key = reuse_source_key(item)
+            if key not in selected_keys or key in seen_keys:
+                continue
+            seen_keys.add(key)
+            canonical = canonical_items.get(key, item)
+            chosen.append({**canonical, "overlap": score})
         results.append({"query_index": index, "query": query, "candidates": chosen})
     return results
 

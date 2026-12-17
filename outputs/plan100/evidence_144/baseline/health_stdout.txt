@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-17",
+ "code_root": "E:\\GPT Researcher\\.worktrees\\plan100-baseline",
+ "ollama_11434": {
+  "status": 200,
+  "has_bge_m3": true,
+  "models": [
+   "bge-m3-cpu:latest",
+   "bge-m3:latest"
+  ]
+ },
+ "model_probe": {
+  "model": "deepseek-v4.1-flash",
+  "base_url_set": true,
+  "api_key_set": true,
+  "status": 200,
+  "returned_model": "deepseek-v4.1-flash",
+  "seconds": 2.0
+ },
+ "head": "7b3758958a2fe6707cbfe82466e3a02b78eccd93",
+ "dataset_sha256": "5a688d28d7584788f6677d506d8be4e578e954e56394ef48c803d25ab0f872ce",
+ "base_frozen_tasks_sha256": "90fcf0651a2c7e554729c7c063a2e6806ce1807ad2522fe90419134c81a626e9"
+}

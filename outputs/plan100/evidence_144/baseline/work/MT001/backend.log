@@ -1,0 +1,225 @@
+INFO:     Started server process [29924]
+INFO:     Waiting for application startup.
+2026-12-17 17:03:28,571 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57760 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57778 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-17 17:03:28,885 - INFO - 收到 WebSocket 消息：start {"task": "星澜能源 2023 年和 2025 年两次海上风电项目的配额分别是多……
+2026-12-17 17:03:28,885 - INFO - 正在处理 start 命令
+2026-12-17 17:03:29,855 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-17 17:03:31,705 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-17 17:03:45,924 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:03:45,935 - research - INFO - 开始研究查询：星澜能源 2023 年和 2025 年两次海上风电项目的配额分别是多少？两个项目的并网时间分别是什么？公司总部位于哪个城市？
+2026-12-17 17:03:45,936 - research - INFO - 启用的检索器：['CustomRetriever']
+INFO:     [17:03:45] 🔍 正在启动研究任务：“星澜能源 2023 年和 2025 年两次海上风电项目的配额分别是多少？两个项目的并网时间分别是什么？公司总部位于哪个城市？”……
+INFO:     [17:03:45] 📈 商业分析师
+2026-12-17 17:03:45,937 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-17 17:03:45,938 - research - INFO - 开始网络搜索，查询：星澜能源 2023 年和 2025 年两次海上风电项目的配额分别是多少？两个项目的并网时间分别是什么？公司总部位于哪个城市？
+INFO:     [17:03:45] 🌐 正在浏览网络，以进一步了解任务：星澜能源 2023 年和 2025 年两次海上风电项目的配额分别是多少？两个项目的并网时间分别是什么？公司总部位于哪个城市？……
+2026-12-17 17:03:45,947 - research - INFO - 已获得初始搜索结果：3 条
+INFO:     [17:03:45] 🤔 正在规划研究策略与子任务……
+2026-12-17 17:03:52,007 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:03:52,008 - research - INFO - 研究大纲已规划：['星澜能源2023年海晏一期海上风电项目的开发配额和并网时间是多少', '星澜能源2025年澜川二期海上风电项目的开发配额和预计并网时间是多少', '星澜能源公司总部位于哪个城市']
+2026-12-17 17:03:52,008 - research - INFO - 已生成子查询：['星澜能源2023年海晏一期海上风电项目的开发配额和并网时间是多少', '星澜能源2025年澜川二期海上风电项目的开发配额和预计并网时间是多少', '星澜能源公司总部位于哪个城市']
+2026-12-17 17:04:03,180 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:04:03,182 - research - INFO - 计划覆盖检查耗时 11.2s：方面 5，补充 0
+INFO:     [17:04:03] 🗂️ 我将基于以下查询开展研究：['星澜能源2023年海晏一期海上风电项目的开发配额和并网时间是多少', '星澜能源2025年澜川二期海上风电项目的开发配额和预计并网时间是多少', '星澜能源公司总部位于哪个城市', '星澜能源 2023 年和 2025 年两次海上风电项目的配额分别是多少？两个项目的并网时间分别是什么？公司总部位于哪个城市？']……
+INFO:     [17:04:03] 
+🔍 正在研究：“星澜能源2023年海晏一期海上风电项目的开发配额和并网时间是多少”……
+INFO:     [17:04:03] 
+🔍 正在研究：“星澜能源2025年澜川二期海上风电项目的开发配额和预计并网时间是多少”……
+INFO:     [17:04:03] 
+🔍 正在研究：“星澜能源公司总部位于哪个城市”……
+INFO:     [17:04:03] 
+🔍 正在研究：“星澜能源 2023 年和 2025 年两次海上风电项目的配额分别是多少？两个项目的并网时间分别是什么？公司总部位于哪个城市？”……
+INFO:     [17:04:03] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [17:04:03] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [17:04:03] 📄 已抓取 0 个页面的内容
+INFO:     [17:04:03] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [17:04:03] 🌐 抓取完成
+2026-12-17 17:04:03,217 - research - INFO - 抓取数据大小：3
+2026-12-17 17:04:03,219 - research - INFO - “星澜能源2023年海晏一期海上风电项目的开发配额和并网时间是多少”的合并上下文：1103 字符
+INFO:     [17:04:03] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [17:04:03] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [17:04:03] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [17:04:03] 📄 已抓取 0 个页面的内容
+INFO:     [17:04:03] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [17:04:03] 🌐 抓取完成
+2026-12-17 17:04:03,230 - research - INFO - 抓取数据大小：3
+2026-12-17 17:04:03,232 - research - INFO - “星澜能源2025年澜川二期海上风电项目的开发配额和预计并网时间是多少”的合并上下文：1103 字符
+INFO:     [17:04:03] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [17:04:03] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [17:04:03] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [17:04:03] 📄 已抓取 0 个页面的内容
+INFO:     [17:04:03] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [17:04:03] 🌐 抓取完成
+2026-12-17 17:04:03,242 - research - INFO - 抓取数据大小：3
+2026-12-17 17:04:03,245 - research - INFO - “星澜能源公司总部位于哪个城市”的合并上下文：574 字符
+INFO:     [17:04:03] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [17:04:03] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [17:04:03] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [17:04:03] 📄 已抓取 0 个页面的内容
+INFO:     [17:04:03] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [17:04:03] 🌐 抓取完成
+2026-12-17 17:04:03,256 - research - INFO - 抓取数据大小：3
+2026-12-17 17:04:03,260 - research - INFO - “星澜能源 2023 年和 2025 年两次海上风电项目的配额分别是多少？两个项目的并网时间分别是什么？公司总部位于哪个城市？”的合并上下文：1103 字符
+INFO:     [17:04:03] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-17 17:04:10,376 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-17 17:04:10,412 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-17 17:04:10,412 - research - INFO - 合并后的上下文大小：3886
+INFO:     [17:04:10] 研究步骤已完成。
+💸 研究总费用：$0.03671
+2026-12-17 17:04:10,420 - research - INFO - 研究完成。上下文大小：3886
+INFO:     [17:04:10] ✍️ 正在为《星澜能源 2023 年和 2025 年两次海上风电项目的配额分别是多少？两个项目的并网时间分别是什么？公司总部位于哪个城市？》撰写报告……
+2026-12-17 17:04:14,533 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:04:40,865 - INFO - ping
+2026-12-17 17:05:51,717 - INFO - ping
+2026-12-17 17:06:05,605 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:06:21,720 - INFO - ping
+2026-12-17 17:06:51,721 - INFO - ping
+2026-12-17 17:06:53,461 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:06:53,475 - research - INFO - 答案覆盖检查耗时 43.9s：方面 5，已答 5，未答 0，未能核对 0，slot 非法 0；事实 5，已答 5，未答 0，未确认 0，无事实方面 0；报告明说事项 1
+INFO:     [17:06:53] 📝 已完成《星澜能源 2023 年和 2025 年两次海上风电项目的配额分别是多少？两个项目的并网时间分别是什么？公司总部位于哪个城市？》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797498208_964e01ca4a.pdf
+报告已写入 outputs/task_1797498208_964e01ca4a.docx
+2026-12-17 17:06:55,938 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan100-baseline\backend\server\server_utils.py", line 444, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')
+INFO:     127.0.0.1:60176 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-17 17:06:56,002 - INFO - 收到 WebSocket 消息：start {"task": "海晏一期海上风电项目的全容量并网日期是哪一天？", "report_……
+2026-12-17 17:06:56,002 - INFO - 正在处理 start 命令
+2026-12-17 17:07:04,624 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:07:04,627 - research - INFO - 开始研究查询：海晏一期海上风电项目的全容量并网日期是哪一天？
+2026-12-17 17:07:04,627 - research - INFO - 启用的检索器：['CustomRetriever']
+INFO:     [17:07:04] 🔍 正在启动研究任务：“海晏一期海上风电项目的全容量并网日期是哪一天？”……
+INFO:     [17:07:04] ⚡ 能源分析师
+2026-12-17 17:07:04,629 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-17 17:07:04,629 - research - INFO - 开始网络搜索，查询：海晏一期海上风电项目的全容量并网日期是哪一天？
+INFO:     [17:07:04] 🌐 正在浏览网络，以进一步了解任务：海晏一期海上风电项目的全容量并网日期是哪一天？……
+2026-12-17 17:07:04,637 - research - INFO - 已获得初始搜索结果：2 条
+INFO:     [17:07:04] 🤔 正在规划研究策略与子任务……
+2026-12-17 17:07:08,565 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:07:08,567 - research - INFO - 研究大纲已规划：['海晏一期海上风电项目全容量并网日期是哪一天', '海晏一期海上风电项目什么时候实现全容量并网', '海晏一期海上风电全容量并网时间']
+2026-12-17 17:07:08,567 - research - INFO - 已生成子查询：['海晏一期海上风电项目全容量并网日期是哪一天', '海晏一期海上风电项目什么时候实现全容量并网', '海晏一期海上风电全容量并网时间']
+2026-12-17 17:07:13,741 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:07:13,743 - research - INFO - 计划覆盖检查耗时 5.2s：方面 1，补充 0
+INFO:     [17:07:13] 🗂️ 我将基于以下查询开展研究：['海晏一期海上风电项目全容量并网日期是哪一天', '海晏一期海上风电项目什么时候实现全容量并网', '海晏一期海上风电全容量并网时间', '海晏一期海上风电项目的全容量并网日期是哪一天？']……
+2026-12-17 17:07:14,367 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-17 17:07:14,441 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-17 17:07:14,441 - research - INFO - 合并后的上下文大小：5807
+INFO:     [17:07:14] 研究步骤已完成。
+💸 研究总费用：$0.0201
+2026-12-17 17:07:14,471 - research - INFO - 研究完成。上下文大小：5807
+INFO:     [17:07:14] ✍️ 正在为《海晏一期海上风电项目的全容量并网日期是哪一天？》撰写报告……
+2026-12-17 17:07:16,582 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:08:24,086 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:08:42,049 - INFO - ping
+2026-12-17 17:09:11,468 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:09:11,491 - research - INFO - 答案覆盖检查耗时 12.0s：方面 1，已答 1，未答 0，未能核对 0，slot 非法 0；事实 1，已答 1，未答 0，未确认 0，无事实方面 0；报告明说事项 10
+INFO:     [17:09:11] 📝 已完成《海晏一期海上风电项目的全容量并网日期是哪一天？》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797498416_92858a7527.pdf
+报告已写入 outputs/task_1797498416_92858a7527.docx
+2026-12-17 17:09:12,159 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan100-baseline\backend\server\server_utils.py", line 444, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')
+INFO:     127.0.0.1:50122 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-17 17:09:12,192 - INFO - 收到 WebSocket 消息：start {"task": "澜川二期海上风电项目的开发配额是多少兆瓦？", "report_ty……
+2026-12-17 17:09:12,192 - INFO - 正在处理 start 命令
+2026-12-17 17:09:18,892 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:09:18,895 - research - INFO - 开始研究查询：澜川二期海上风电项目的开发配额是多少兆瓦？
+2026-12-17 17:09:18,895 - research - INFO - 启用的检索器：['CustomRetriever']
+INFO:     [17:09:18] 🔍 正在启动研究任务：“澜川二期海上风电项目的开发配额是多少兆瓦？”……
+INFO:     [17:09:18] ⚡ 能源分析师
+2026-12-17 17:09:18,896 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-17 17:09:18,896 - research - INFO - 开始网络搜索，查询：澜川二期海上风电项目的开发配额是多少兆瓦？
+INFO:     [17:09:18] 🌐 正在浏览网络，以进一步了解任务：澜川二期海上风电项目的开发配额是多少兆瓦？……
+2026-12-17 17:09:18,918 - research - INFO - 已获得初始搜索结果：1 条
+INFO:     [17:09:18] 🤔 正在规划研究策略与子任务……
+2026-12-17 17:09:27,754 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:09:27,755 - research - INFO - 研究大纲已规划：['澜川二期海上风电项目开发配额是多少兆瓦', '华澜能源澜川二期海上风电项目2025年开发配额兆瓦', '澜川二期海上风电项目核准装机容量与华澜能源950兆瓦海上风电配额关系']
+2026-12-17 17:09:27,755 - research - INFO - 已生成子查询：['澜川二期海上风电项目开发配额是多少兆瓦', '华澜能源澜川二期海上风电项目2025年开发配额兆瓦', '澜川二期海上风电项目核准装机容量与华澜能源950兆瓦海上风电配额关系']
+2026-12-17 17:09:34,081 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:09:34,083 - research - INFO - 计划覆盖检查耗时 6.3s：方面 1，补充 0
+INFO:     [17:09:34] 🗂️ 我将基于以下查询开展研究：['澜川二期海上风电项目开发配额是多少兆瓦', '华澜能源澜川二期海上风电项目2025年开发配额兆瓦', '澜川二期海上风电项目核准装机容量与华澜能源950兆瓦海上风电配额关系', '澜川二期海上风电项目的开发配额是多少兆瓦？']……
+2026-12-17 17:09:34,452 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-17 17:09:34,458 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-17 17:09:34,458 - research - INFO - 合并后的上下文大小：6071
+INFO:     [17:09:34] 研究步骤已完成。
+💸 研究总费用：$0.023195
+2026-12-17 17:09:34,461 - research - INFO - 研究完成。上下文大小：6071
+INFO:     [17:09:34] ✍️ 正在为《澜川二期海上风电项目的开发配额是多少兆瓦？》撰写报告……
+2026-12-17 17:09:36,632 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:10:32,975 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:10:38,755 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:10:38,758 - research - INFO - 答案覆盖检查耗时 8.3s：方面 1，已答 1，未答 0，未能核对 0，slot 非法 0；事实 1，已答 1，未答 0，未确认 0，无事实方面 0；报告明说事项 0
+INFO:     [17:10:38] 📝 已完成《澜川二期海上风电项目的开发配额是多少兆瓦？》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797498552_2fbeb3742a.pdf
+报告已写入 outputs/task_1797498552_2fbeb3742a.docx
+2026-12-17 17:10:39,500 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan100-baseline\backend\server\server_utils.py", line 444, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')
