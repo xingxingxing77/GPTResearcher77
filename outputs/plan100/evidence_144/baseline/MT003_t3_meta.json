@@ -1,0 +1,138 @@
+{
+ "label": "baseline",
+ "unit": "MT003",
+ "turn": 3,
+ "research_id": "plan100-baseline-MT003-t3",
+ "session_id": "MT003",
+ "parent_research_id": "plan100-baseline-MT003-t2",
+ "query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？",
+ "exclude_docs": [
+  "WM010-E1",
+  "WM010-E2"
+ ],
+ "wall_sec": 149.0,
+ "event_counts": {
+  "no_type": 1,
+  "logs": 8,
+  "report": 51,
+  "path": 1
+ },
+ "errors": 0,
+ "report_chars": 5204,
+ "costs_usd": 0.032350000000000004,
+ "retrieval_requests": 1,
+ "retrieval_queries": [
+  "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？"
+ ],
+ "dossier_log_slice": "baseline\\work\\MT003\\turn3_server.jsonl",
+ "snapshot_saved": true,
+ "snapshot_reuse": {
+  "enabled": true,
+  "source_research_id": "plan100-baseline-MT003-t2",
+  "source_saved_at": "2026-12-17T17:10:55",
+  "skipped_reason": "",
+  "reused": [
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2024年版分布式光伏补贴政策的补贴标准是多少"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2024年版分布式光伏补贴政策的补贴标准是多少"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2024年版分布式光伏补贴政策的补贴标准是多少"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2024年分布式光伏补贴政策 工商业屋顶度电补贴标准"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2024年分布式光伏补贴政策 工商业屋顶度电补贴标准"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2024年分布式光伏补贴政策 工商业屋顶度电补贴标准"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2024年版分布式光伏补贴 补贴金额 补贴期限 申报条件"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2024年版分布式光伏补贴 补贴金额 补贴期限 申报条件"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2024年版分布式光伏补贴 补贴金额 补贴期限 申报条件"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？"
+   }
+  ],
+  "skipped_retrieval_count": 4,
+  "unmatched_subqueries": 0,
+  "conflicts": []
+ },
+ "snapshot_session_id": "MT003",
+ "snapshot_parent_research_id": "plan100-baseline-MT003-t2"
+}

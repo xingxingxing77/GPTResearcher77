@@ -1,0 +1,52 @@
+{
+ "total": 129,
+ "passed": 129,
+ "all_pass": true,
+ "failed": [],
+ "retrieval": {
+  "baseline_total": 21,
+  "after_total": 21
+ },
+ "cost_usd": {
+  "baseline_total": 0.362935,
+  "after_total": 0.29432
+ },
+ "targets_after": [
+  {
+   "unit": "MT001",
+   "turn": 2,
+   "present": true,
+   "alias_hit": "2025 年 6 月"
+  },
+  {
+   "unit": "MT001",
+   "turn": 3,
+   "present": true,
+   "alias_hit": "800 兆瓦"
+  },
+  {
+   "unit": "MT002",
+   "turn": 2,
+   "present": true,
+   "alias_hit": "3.2 %"
+  },
+  {
+   "unit": "MT002",
+   "turn": 3,
+   "present": true,
+   "alias_hit": "20 亿"
+  },
+  {
+   "unit": "MT003",
+   "turn": 2,
+   "present": true,
+   "alias_hit": "2022 年 7 月"
+  },
+  {
+   "unit": "MT003",
+   "turn": 3,
+   "present": true,
+   "alias_hit": "0.15 元/千瓦时"
+  }
+ ]
+}

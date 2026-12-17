@@ -1,0 +1,137 @@
+{
+ "label": "baseline",
+ "unit": "MT003",
+ "turn": 2,
+ "research_id": "plan100-baseline-MT003-t2",
+ "session_id": "MT003",
+ "parent_research_id": "plan100-baseline-MT003-t1",
+ "query": "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？",
+ "exclude_docs": [
+  "WM010-E1"
+ ],
+ "wall_sec": 128.5,
+ "event_counts": {
+  "no_type": 1,
+  "logs": 8,
+  "report": 46,
+  "path": 1
+ },
+ "errors": 0,
+ "report_chars": 5071,
+ "costs_usd": 0.034185,
+ "retrieval_requests": 1,
+ "retrieval_queries": [
+  "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？"
+ ],
+ "dossier_log_slice": "baseline\\work\\MT003\\turn2_server.jsonl",
+ "snapshot_saved": true,
+ "snapshot_reuse": {
+  "enabled": true,
+  "source_research_id": "plan100-baseline-MT003-t1",
+  "source_saved_at": "2026-12-17T17:08:46",
+  "skipped_reason": "",
+  "reused": [
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+    "title": "",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2022年版分布式光伏补贴政策开始实施日期"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+    "title": "",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2022年版分布式光伏补贴政策开始实施日期"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+    "title": "",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2022年版分布式光伏补贴政策开始实施日期"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+    "title": "",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2022年分布式光伏补贴政策实施时间"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+    "title": "",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2022年分布式光伏补贴政策实施时间"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+    "title": "",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2022年分布式光伏补贴政策实施时间"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+    "title": "",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2022年版分布式光伏补贴政策从哪一天开始实施"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+    "title": "",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2022年版分布式光伏补贴政策从哪一天开始实施"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+    "title": "",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市2022年版分布式光伏补贴政策从哪一天开始实施"
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+    "title": "",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？"
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+    "title": "",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？"
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+    "title": "",
+    "fetched_at": "2026-12-17T17:04:55.990662",
+    "query": "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？"
+   }
+  ],
+  "skipped_retrieval_count": 4,
+  "unmatched_subqueries": 0,
+  "conflicts": []
+ },
+ "snapshot_session_id": "MT003",
+ "snapshot_parent_research_id": "plan100-baseline-MT003-t1"
+}

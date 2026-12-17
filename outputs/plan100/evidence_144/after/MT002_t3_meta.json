@@ -1,0 +1,205 @@
+{
+ "label": "after",
+ "unit": "MT002",
+ "turn": 3,
+ "research_id": "plan100-after-MT002-t3",
+ "session_id": "MT002",
+ "parent_research_id": "plan100-after-MT002-t2",
+ "query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+ "exclude_docs": [
+  "WM003-E1",
+  "WM003-E2"
+ ],
+ "wall_sec": 181.2,
+ "event_counts": {
+  "no_type": 1,
+  "logs": 8,
+  "report": 47,
+  "path": 1
+ },
+ "errors": 0,
+ "report_chars": 6624,
+ "costs_usd": 0.025635,
+ "retrieval_requests": 1,
+ "retrieval_queries": [
+  "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？"
+ ],
+ "dossier_log_slice": "after\\work\\MT002\\turn3_server.jsonl",
+ "snapshot_saved": true,
+ "snapshot_reuse": {
+  "enabled": true,
+  "source_research_id": "plan100-after-MT002-t2",
+  "source_saved_at": "2026-12-17T17:19:52",
+  "skipped_reason": "",
+  "reused": [
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.649399",
+    "query": "恒远资本 2025 年第二期绿色债券发行规模是多少亿元",
+    "query_index": 0,
+    "rendered": true
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.650698",
+    "query": "恒远资本 2025 年第二期绿色债券发行规模是多少亿元",
+    "query_index": 0,
+    "rendered": true
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.650698",
+    "query": "恒远资本 2025 年第二期绿色债券发行规模是多少亿元",
+    "query_index": 0,
+    "rendered": true
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.649399",
+    "query": "恒远资本 2025 年第二期绿色债券募集说明书 发行规模 亿元",
+    "query_index": 1,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.650698",
+    "query": "恒远资本 2025 年第二期绿色债券募集说明书 发行规模 亿元",
+    "query_index": 1,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.650698",
+    "query": "恒远资本 2025 年第二期绿色债券募集说明书 发行规模 亿元",
+    "query_index": 1,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.649399",
+    "query": "恒远资本第二期绿色债券 2025 年发行总额 票面利率 期限",
+    "query_index": 2,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.650698",
+    "query": "恒远资本第二期绿色债券 2025 年发行总额 票面利率 期限",
+    "query_index": 2,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.650698",
+    "query": "恒远资本第二期绿色债券 2025 年发行总额 票面利率 期限",
+    "query_index": 2,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.649399",
+    "query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+    "query_index": 3,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.650698",
+    "query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+    "query_index": 3,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.650698",
+    "query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+    "query_index": 3,
+    "rendered": false
+   }
+  ],
+  "unique_sources": [
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.649399",
+    "query_indices": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.650698",
+    "query_indices": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "old_citation_id": 3,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+    "title": "[复用 · 上一轮 2026-12-17]",
+    "fetched_at": "2026-12-17T17:14:35.650698",
+    "query_indices": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "unique_source_count": 3,
+  "deduped_count": 9,
+  "skipped_retrieval_count": 4,
+  "unmatched_subqueries": 0,
+  "conflicts": []
+ },
+ "snapshot_session_id": "MT002",
+ "snapshot_parent_research_id": "plan100-after-MT002-t2"
+}

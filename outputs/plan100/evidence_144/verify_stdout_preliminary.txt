@@ -1,0 +1,179 @@
+{
+ "total": 129,
+ "passed": 123,
+ "all_pass": false,
+ "failed": [
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "covered_subqueries_no_retrieval",
+   "pass": false,
+   "details": {
+    "covered_queries": [
+     "海晏一期海上风电场全容量并网时间最新消息",
+     "海晏一期海上风电项目什么时候实现全容量并网",
+     "海晏一期海上风电项目全容量并网日期",
+     "海晏一期海上风电项目的全容量并网日期是哪一天？"
+    ],
+    "retrieval_queries": [
+     "海晏一期海上风电项目的全容量并网日期是哪一天？"
+    ],
+    "covered_retrieved": [
+     "海晏一期海上风电项目的全容量并网日期是哪一天？"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "covered_subqueries_no_retrieval",
+   "pass": false,
+   "details": {
+    "covered_queries": [
+     "2025年华澜能源海上风电开发计划中澜川二期获得多少兆瓦配额",
+     "华澜能源澜川二期海上风电项目2025年开发配额是多少兆瓦",
+     "澜川二期海上风电项目的开发配额是多少兆瓦？",
+     "澜川二期海上风电项目的核准装机容量和开发配额"
+    ],
+    "retrieval_queries": [
+     "澜川二期海上风电项目的开发配额是多少兆瓦？"
+    ],
+    "covered_retrieved": [
+     "澜川二期海上风电项目的开发配额是多少兆瓦？"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "covered_subqueries_no_retrieval",
+   "pass": false,
+   "details": {
+    "covered_queries": [
+     "恒远资本 2024 年第一期绿色债券的票面利率是多少？",
+     "恒远资本2024年第一期绿色债券募集说明书票面利率",
+     "恒远资本2024年第一期绿色债券发行公告中的票面利率",
+     "恒远资本2024年第一期绿色债券票面利率是多少"
+    ],
+    "retrieval_queries": [
+     "恒远资本 2024 年第一期绿色债券的票面利率是多少？"
+    ],
+    "covered_retrieved": [
+     "恒远资本 2024 年第一期绿色债券的票面利率是多少？"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "covered_subqueries_no_retrieval",
+   "pass": false,
+   "details": {
+    "covered_queries": [
+     "恒远资本 2025 年第二期绿色债券募集说明书 发行规模 亿元",
+     "恒远资本 2025 年第二期绿色债券发行规模是多少亿元",
+     "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+     "恒远资本第二期绿色债券 2025 年发行总额 票面利率 期限"
+    ],
+    "retrieval_queries": [
+     "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？"
+    ],
+    "covered_retrieved": [
+     "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "covered_subqueries_no_retrieval",
+   "pass": false,
+   "details": {
+    "covered_queries": [
+     "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？",
+     "东岭市2022年分布式光伏补贴政策实施日期是什么时候",
+     "东岭市2022年版分布式光伏补贴政策从哪一天开始实施",
+     "东岭市2022年版分布式光伏补贴政策何时生效"
+    ],
+    "retrieval_queries": [
+     "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？"
+    ],
+    "covered_retrieved": [
+     "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "covered_subqueries_no_retrieval",
+   "pass": false,
+   "details": {
+    "covered_queries": [
+     "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？",
+     "东岭市2024年分布式光伏补贴政策的补贴期限、装机规模要求和并网后申报期限是什么",
+     "东岭市2024年版分布式光伏补贴政策规定的补贴标准是多少",
+     "东岭市经济和信息化局2024年分布式光伏补贴政策中工商业屋顶项目的度电补贴标准是多少"
+    ],
+    "retrieval_queries": [
+     "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？"
+    ],
+    "covered_retrieved": [
+     "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？"
+    ]
+   }
+  }
+ ],
+ "retrieval": {
+  "baseline_total": 21,
+  "after_total": 21
+ },
+ "cost_usd": {
+  "baseline_total": 0.362935,
+  "after_total": 0.29432
+ },
+ "targets_after": [
+  {
+   "unit": "MT001",
+   "turn": 2,
+   "present": true,
+   "alias_hit": "2025 年 6 月"
+  },
+  {
+   "unit": "MT001",
+   "turn": 3,
+   "present": true,
+   "alias_hit": "800 兆瓦"
+  },
+  {
+   "unit": "MT002",
+   "turn": 2,
+   "present": true,
+   "alias_hit": "3.2 %"
+  },
+  {
+   "unit": "MT002",
+   "turn": 3,
+   "present": true,
+   "alias_hit": "20 亿"
+  },
+  {
+   "unit": "MT003",
+   "turn": 2,
+   "present": true,
+   "alias_hit": "2022 年 7 月"
+  },
+  {
+   "unit": "MT003",
+   "turn": 3,
+   "present": true,
+   "alias_hit": "0.15 元/千瓦时"
+  }
+ ]
+}

@@ -1,0 +1,252 @@
+INFO:     Started server process [29956]
+INFO:     Waiting for application startup.
+2026-12-17 17:14:04,015 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8102 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50774 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59663 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-17 17:14:04,481 - INFO - 收到 WebSocket 消息：start {"task": "恒远资本 2024 年和 2025 年发行的两期绿色债券规模分别是多……
+2026-12-17 17:14:04,481 - INFO - 正在处理 start 命令
+2026-12-17 17:14:05,508 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-17 17:14:07,444 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-17 17:14:26,039 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:14:26,051 - research - INFO - 开始研究查询：恒远资本 2024 年和 2025 年发行的两期绿色债券规模分别是多少？两期债券的票面利率分别是多少？公司注册地在哪？
+2026-12-17 17:14:26,051 - research - INFO - 启用的检索器：['CustomRetriever']
+INFO:     [17:14:26] 🔍 正在启动研究任务：“恒远资本 2024 年和 2025 年发行的两期绿色债券规模分别是多少？两期债券的票面利率分别是多少？公司注册地在哪？”……
+INFO:     [17:14:26] 💰 金融分析师
+2026-12-17 17:14:26,053 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-17 17:14:26,053 - research - INFO - 开始网络搜索，查询：恒远资本 2024 年和 2025 年发行的两期绿色债券规模分别是多少？两期债券的票面利率分别是多少？公司注册地在哪？
+INFO:     [17:14:26] 🌐 正在浏览网络，以进一步了解任务：恒远资本 2024 年和 2025 年发行的两期绿色债券规模分别是多少？两期债券的票面利率分别是多少？公司注册地在哪？……
+2026-12-17 17:14:26,085 - research - INFO - 已获得初始搜索结果：3 条
+INFO:     [17:14:26] 🤔 正在规划研究策略与子任务……
+2026-12-17 17:14:29,957 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:14:29,958 - research - INFO - 研究大纲已规划：['恒远资本2024年第一期绿色债券的发行规模和票面利率是多少', '恒远资本2025年第二期绿色债券的发行规模和票面利率是多少', '恒远资本公司的注册地在哪里']
+2026-12-17 17:14:29,958 - research - INFO - 已生成子查询：['恒远资本2024年第一期绿色债券的发行规模和票面利率是多少', '恒远资本2025年第二期绿色债券的发行规模和票面利率是多少', '恒远资本公司的注册地在哪里']
+2026-12-17 17:14:35,603 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:14:35,610 - research - INFO - 计划覆盖检查耗时 5.6s：方面 5，补充 0
+INFO:     [17:14:35] 🗂️ 我将基于以下查询开展研究：['恒远资本2024年第一期绿色债券的发行规模和票面利率是多少', '恒远资本2025年第二期绿色债券的发行规模和票面利率是多少', '恒远资本公司的注册地在哪里', '恒远资本 2024 年和 2025 年发行的两期绿色债券规模分别是多少？两期债券的票面利率分别是多少？公司注册地在哪？']……
+INFO:     [17:14:35] 
+🔍 正在研究：“恒远资本2024年第一期绿色债券的发行规模和票面利率是多少”……
+INFO:     [17:14:35] 
+🔍 正在研究：“恒远资本2025年第二期绿色债券的发行规模和票面利率是多少”……
+INFO:     [17:14:35] 
+🔍 正在研究：“恒远资本公司的注册地在哪里”……
+INFO:     [17:14:35] 
+🔍 正在研究：“恒远资本 2024 年和 2025 年发行的两期绿色债券规模分别是多少？两期债券的票面利率分别是多少？公司注册地在哪？”……
+INFO:     [17:14:35] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [17:14:35] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [17:14:35] 📄 已抓取 0 个页面的内容
+INFO:     [17:14:35] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [17:14:35] 🌐 抓取完成
+2026-12-17 17:14:35,649 - research - INFO - 抓取数据大小：3
+2026-12-17 17:14:35,654 - research - INFO - “恒远资本2024年第一期绿色债券的发行规模和票面利率是多少”的合并上下文：671 字符
+INFO:     [17:14:35] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [17:14:35] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [17:14:35] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [17:14:35] 📄 已抓取 0 个页面的内容
+INFO:     [17:14:35] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [17:14:35] 🌐 抓取完成
+2026-12-17 17:14:35,674 - research - INFO - 抓取数据大小：3
+2026-12-17 17:14:35,679 - research - INFO - “恒远资本2025年第二期绿色债券的发行规模和票面利率是多少”的合并上下文：671 字符
+INFO:     [17:14:35] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [17:14:35] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [17:14:35] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [17:14:35] 📄 已抓取 0 个页面的内容
+INFO:     [17:14:35] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [17:14:35] 🌐 抓取完成
+2026-12-17 17:14:35,693 - research - INFO - 抓取数据大小：3
+2026-12-17 17:14:35,698 - research - INFO - “恒远资本公司的注册地在哪里”的合并上下文：390 字符
+INFO:     [17:14:35] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [17:14:35] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [17:14:35] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [17:14:35] 📄 已抓取 0 个页面的内容
+INFO:     [17:14:35] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [17:14:35] 🌐 抓取完成
+2026-12-17 17:14:35,715 - research - INFO - 抓取数据大小：3
+2026-12-17 17:14:35,719 - research - INFO - “恒远资本 2024 年和 2025 年发行的两期绿色债券规模分别是多少？两期债券的票面利率分别是多少？公司注册地在哪？”的合并上下文：671 字符
+INFO:     [17:14:35] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-17 17:14:36,307 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-17 17:14:36,319 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-17 17:14:36,319 - research - INFO - 合并后的上下文大小：2406
+INFO:     [17:14:36] 研究步骤已完成。
+💸 研究总费用：$0.03324
+2026-12-17 17:14:36,326 - research - INFO - 研究完成。上下文大小：2406
+INFO:     [17:14:36] ✍️ 正在为《恒远资本 2024 年和 2025 年发行的两期绿色债券规模分别是多少？两期债券的票面利率分别是多少？公司注册地在哪？》撰写报告……
+2026-12-17 17:14:37,341 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:15:06,749 - INFO - ping
+2026-12-17 17:15:36,760 - INFO - ping
+2026-12-17 17:16:06,760 - INFO - ping
+2026-12-17 17:16:36,765 - INFO - ping
+2026-12-17 17:17:45,914 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:17:51,595 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:17:51,597 - research - INFO - 答案覆盖检查耗时 18.7s：方面 5，已答 5，未答 0，未能核对 0，slot 非法 0；事实 5，已答 5，未答 0，未确认 0，无事实方面 0；报告明说事项 0
+INFO:     [17:17:51] 📝 已完成《恒远资本 2024 年和 2025 年发行的两期绿色债券规模分别是多少？两期债券的票面利率分别是多少？公司注册地在哪？》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797498844_938e6038db.pdf
+报告已写入 outputs/task_1797498844_938e6038db.docx
+2026-12-17 17:17:52,326 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan100\backend\server\server_utils.py", line 444, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')
+INFO:     127.0.0.1:60421 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-17 17:17:52,344 - INFO - 收到 WebSocket 消息：start {"task": "恒远资本 2024 年第一期绿色债券的票面利率是多少？", "rep……
+2026-12-17 17:17:52,344 - INFO - 正在处理 start 命令
+2026-12-17 17:18:12,149 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:18:12,157 - WARNING - 使用 json_repair 解析智能体 JSON 失败：AttributeError: 'str' object has no attribute 'get'
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan100\gpt_researcher\actions\agent_creator.py", line 57, in choose_agent
+    agent_dict = json.loads(response)
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan100\gpt_researcher\actions\agent_creator.py", line 79, in handle_json_error
+    if agent_dict.get("server") and agent_dict.get("agent_role_prompt"):
+       ^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+2026-12-17 17:18:12,158 - INFO - LLM 响应中未找到有效 JSON，回退到默认智能体。
+2026-12-17 17:18:12,159 - research - INFO - 开始研究查询：恒远资本 2024 年第一期绿色债券的票面利率是多少？
+2026-12-17 17:18:12,159 - research - INFO - 启用的检索器：['CustomRetriever']
+INFO:     [17:18:12] 🔍 正在启动研究任务：“恒远资本 2024 年第一期绿色债券的票面利率是多少？”……
+INFO:     [17:18:12] 默认智能体
+2026-12-17 17:18:12,162 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-17 17:18:12,162 - research - INFO - 开始网络搜索，查询：恒远资本 2024 年第一期绿色债券的票面利率是多少？
+INFO:     [17:18:12] 🌐 正在浏览网络，以进一步了解任务：恒远资本 2024 年第一期绿色债券的票面利率是多少？……
+2026-12-17 17:18:12,173 - research - INFO - 已获得初始搜索结果：2 条
+INFO:     [17:18:12] 🤔 正在规划研究策略与子任务……
+2026-12-17 17:18:21,757 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:18:21,758 - research - INFO - 研究大纲已规划：['恒远资本2024年第一期绿色债券票面利率是多少', '恒远资本2024年第一期绿色债券发行公告中的票面利率', '恒远资本2024年第一期绿色债券募集说明书票面利率']
+2026-12-17 17:18:21,758 - research - INFO - 已生成子查询：['恒远资本2024年第一期绿色债券票面利率是多少', '恒远资本2024年第一期绿色债券发行公告中的票面利率', '恒远资本2024年第一期绿色债券募集说明书票面利率']
+2026-12-17 17:18:27,451 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:18:27,453 - research - INFO - 计划覆盖检查耗时 5.7s：方面 1，补充 0
+INFO:     [17:18:27] 🗂️ 我将基于以下查询开展研究：['恒远资本2024年第一期绿色债券票面利率是多少', '恒远资本2024年第一期绿色债券发行公告中的票面利率', '恒远资本2024年第一期绿色债券募集说明书票面利率', '恒远资本 2024 年第一期绿色债券的票面利率是多少？']……
+2026-12-17 17:18:27,905 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-17 17:18:27,920 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-17 17:18:27,921 - research - INFO - 合并后的上下文大小：1010
+INFO:     [17:18:27] 研究步骤已完成。
+💸 研究总费用：$0.03521
+2026-12-17 17:18:27,925 - research - INFO - 研究完成。上下文大小：1010
+INFO:     [17:18:27] ✍️ 正在为《恒远资本 2024 年第一期绿色债券的票面利率是多少？》撰写报告……
+2026-12-17 17:18:28,628 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:19:16,793 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:19:40,670 - INFO - ping
+2026-12-17 17:19:52,221 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:19:52,223 - research - INFO - 答案覆盖检查耗时 6.1s：方面 1，已答 1，未答 0，未能核对 0，slot 非法 0；事实 1，已答 1，未答 0，未确认 0，无事实方面 0；报告明说事项 1
+INFO:     [17:19:52] 📝 已完成《恒远资本 2024 年第一期绿色债券的票面利率是多少？》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797499072_cac533014b.pdf
+报告已写入 outputs/task_1797499072_cac533014b.docx
+2026-12-17 17:19:52,719 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan100\backend\server\server_utils.py", line 444, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')
+INFO:     127.0.0.1:61256 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-17 17:19:52,771 - INFO - 收到 WebSocket 消息：start {"task": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？", "r……
+2026-12-17 17:19:52,771 - INFO - 正在处理 start 命令
+2026-12-17 17:20:02,922 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:20:02,924 - research - INFO - 开始研究查询：恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？
+2026-12-17 17:20:02,924 - research - INFO - 启用的检索器：['CustomRetriever']
+INFO:     [17:20:02] 🔍 正在启动研究任务：“恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？”……
+INFO:     [17:20:02] 💰 金融分析师
+2026-12-17 17:20:02,925 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-17 17:20:02,925 - research - INFO - 开始网络搜索，查询：恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？
+INFO:     [17:20:02] 🌐 正在浏览网络，以进一步了解任务：恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？……
+2026-12-17 17:20:02,930 - research - INFO - 已获得初始搜索结果：1 条
+INFO:     [17:20:02] 🤔 正在规划研究策略与子任务……
+2026-12-17 17:20:09,728 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:20:09,730 - research - INFO - 研究大纲已规划：['恒远资本 2025 年第二期绿色债券发行规模是多少亿元', '恒远资本 2025 年第二期绿色债券募集说明书 发行规模 亿元', '恒远资本第二期绿色债券 2025 年发行总额 票面利率 期限']
+2026-12-17 17:20:09,730 - research - INFO - 已生成子查询：['恒远资本 2025 年第二期绿色债券发行规模是多少亿元', '恒远资本 2025 年第二期绿色债券募集说明书 发行规模 亿元', '恒远资本第二期绿色债券 2025 年发行总额 票面利率 期限']
+2026-12-17 17:20:15,131 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:20:15,137 - research - INFO - 计划覆盖检查耗时 5.4s：方面 1，补充 0
+INFO:     [17:20:15] 🗂️ 我将基于以下查询开展研究：['恒远资本 2025 年第二期绿色债券发行规模是多少亿元', '恒远资本 2025 年第二期绿色债券募集说明书 发行规模 亿元', '恒远资本第二期绿色债券 2025 年发行总额 票面利率 期限', '恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？']……
+2026-12-17 17:20:15,580 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-17 17:20:15,587 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-17 17:20:15,587 - research - INFO - 合并后的上下文大小：1076
+INFO:     [17:20:15] 研究步骤已完成。
+💸 研究总费用：$0.025635
+2026-12-17 17:20:15,590 - research - INFO - 研究完成。上下文大小：1076
+INFO:     [17:20:15] ✍️ 正在为《恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？》撰写报告……
+2026-12-17 17:20:16,187 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:20:45,597 - INFO - ping
+2026-12-17 17:21:15,604 - INFO - ping
+2026-12-17 17:22:18,749 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:22:32,594 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:22:36,876 - INFO - ping
+2026-12-17 17:22:53,146 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:22:53,157 - research - INFO - 答案覆盖检查耗时 11.9s：方面 1，已答 1，未答 0，未能核对 0，slot 非法 0；事实 3，已答 3，未答 0，未确认 0，无事实方面 0；报告明说事项 2
+INFO:     [17:22:53] 📝 已完成《恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797499192_a78dc26d50.pdf
+报告已写入 outputs/task_1797499192_a78dc26d50.docx
+2026-12-17 17:22:53,971 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan100\backend\server\server_utils.py", line 444, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')

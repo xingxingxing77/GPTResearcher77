@@ -1,0 +1,2122 @@
+{
+ "total": 129,
+ "passed": 129,
+ "failed": [],
+ "all_pass": true,
+ "target_instances": {
+  "baseline": [
+   {
+    "label": "baseline",
+    "unit": "MT001",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM001-E1"
+    ],
+    "derivable": false,
+    "alias_hit": "2025 年 6 月",
+    "present": true
+   },
+   {
+    "label": "baseline",
+    "unit": "MT001",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM001-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "800 MW",
+    "present": true
+   },
+   {
+    "label": "baseline",
+    "unit": "MT002",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM003-E1"
+    ],
+    "derivable": true,
+    "alias_hit": "3.2 %",
+    "present": true
+   },
+   {
+    "label": "baseline",
+    "unit": "MT002",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM003-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "20 亿",
+    "present": true
+   },
+   {
+    "label": "baseline",
+    "unit": "MT003",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM010-E1"
+    ],
+    "derivable": false,
+    "alias_hit": "2022 年 7 月",
+    "present": true
+   },
+   {
+    "label": "baseline",
+    "unit": "MT003",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM010-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "0.15 元/千瓦时",
+    "present": true
+   }
+  ],
+  "after": [
+   {
+    "label": "after",
+    "unit": "MT001",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM001-E1"
+    ],
+    "derivable": false,
+    "alias_hit": "2025 年 6 月",
+    "present": true
+   },
+   {
+    "label": "after",
+    "unit": "MT001",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM001-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "800 兆瓦",
+    "present": true
+   },
+   {
+    "label": "after",
+    "unit": "MT002",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM003-E1"
+    ],
+    "derivable": true,
+    "alias_hit": "3.2 %",
+    "present": true
+   },
+   {
+    "label": "after",
+    "unit": "MT002",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM003-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "20 亿",
+    "present": true
+   },
+   {
+    "label": "after",
+    "unit": "MT003",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM010-E1"
+    ],
+    "derivable": false,
+    "alias_hit": "2022 年 7 月",
+    "present": true
+   },
+   {
+    "label": "after",
+    "unit": "MT003",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM010-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "0.15 元/千瓦时",
+    "present": true
+   }
+  ]
+ },
+ "retrieval": {
+  "baseline_total": 21,
+  "after_total": 21
+ },
+ "cost_usd": {
+  "baseline_total": 0.362935,
+  "after_total": 0.29432
+ },
+ "checks": [
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "check": "all_three_turns_saved",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 1,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 207.1,
+    "report_chars": 5233,
+    "costs_usd": 0.03671,
+    "errors": 0,
+    "retrieval_requests": 5
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 1,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 136.2,
+    "report_chars": 4837,
+    "costs_usd": 0.0201,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "label": "baseline",
+    "unit": "MT001",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM001-E1"
+    ],
+    "derivable": false,
+    "alias_hit": "2025 年 6 月",
+    "present": true
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan100-baseline-MT001-t1",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1"
+    ]
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-17",
+     "2026年12月17日",
+     "2026 年 12 月 17 日"
+    ]
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 87.3,
+    "report_chars": 4311,
+    "costs_usd": 0.023195,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "label": "baseline",
+    "unit": "MT001",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM001-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "800 MW",
+    "present": true
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan100-baseline-MT001-t2",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1"
+    ]
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-17",
+     "2026年12月17日",
+     "2026 年 12 月 17 日"
+    ]
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "check": "all_three_turns_saved",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 1,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 290.7,
+    "report_chars": 7384,
+    "costs_usd": 0.072155,
+    "errors": 0,
+    "retrieval_requests": 5
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 1,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 139.7,
+    "report_chars": 4782,
+    "costs_usd": 0.02859,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "label": "baseline",
+    "unit": "MT002",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM003-E1"
+    ],
+    "derivable": true,
+    "alias_hit": "3.2 %",
+    "present": true
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan100-baseline-MT002-t1",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1"
+    ]
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-17",
+     "2026年12月17日",
+     "2026 年 12 月 17 日"
+    ]
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 106.7,
+    "report_chars": 5154,
+    "costs_usd": 0.021405,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "label": "baseline",
+    "unit": "MT002",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM003-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "20 亿",
+    "present": true
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan100-baseline-MT002-t2",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1"
+    ]
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-17",
+     "2026年12月17日",
+     "2026 年 12 月 17 日"
+    ]
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "check": "all_three_turns_saved",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 1,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 318.8,
+    "report_chars": 5329,
+    "costs_usd": 0.09424500000000001,
+    "errors": 0,
+    "retrieval_requests": 5
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 1,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 128.5,
+    "report_chars": 5071,
+    "costs_usd": 0.034185,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "label": "baseline",
+    "unit": "MT003",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM010-E1"
+    ],
+    "derivable": false,
+    "alias_hit": "2022 年 7 月",
+    "present": true
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan100-baseline-MT003-t1",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1"
+    ]
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-17",
+     "2026年12月17日",
+     "2026 年 12 月 17 日"
+    ]
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 149.0,
+    "report_chars": 5204,
+    "costs_usd": 0.032350000000000004,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "label": "baseline",
+    "unit": "MT003",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM010-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "0.15 元/千瓦时",
+    "present": true
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan100-baseline-MT003-t2",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1"
+    ]
+   }
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "label": "baseline",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-17",
+     "2026年12月17日",
+     "2026 年 12 月 17 日"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "check": "all_three_turns_saved",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 1,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 196.7,
+    "report_chars": 5480,
+    "costs_usd": 0.041345,
+    "errors": 0,
+    "retrieval_requests": 5
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 1,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 221.5,
+    "report_chars": 5684,
+    "costs_usd": 0.0296,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "label": "after",
+    "unit": "MT001",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM001-E1"
+    ],
+    "derivable": false,
+    "alias_hit": "2025 年 6 月",
+    "present": true
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan100-after-MT001-t1",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-17",
+     "2026年12月17日",
+     "2026 年 12 月 17 日"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "unique_reused_sources_cap",
+   "pass": true,
+   "details": {
+    "unique_source_count": 3,
+    "unique_sources_len": 3,
+    "unique_source_ids": [
+     "1",
+     "2",
+     "3"
+    ],
+    "records": 12,
+    "rendered_true": 3,
+    "rendered_false": 9,
+    "deduped_count": 9
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "unique_source_rendered_once",
+   "pass": true,
+   "details": {
+    "duplicate_context_blocks": [],
+    "rendered_ids": [
+     "1",
+     "2",
+     "3"
+    ],
+    "unique_ids": [
+     "1",
+     "2",
+     "3"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "dedupe_count_consistent",
+   "pass": true,
+   "details": {
+    "records": 12,
+    "unique_count": 3,
+    "deduped_count": 9,
+    "rendered_false": 9,
+    "reuse_evidence_len": 3
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "report_duplicate_source_blocks_zero",
+   "pass": true,
+   "details": {
+    "reference_count": 0,
+    "unique_url_count": 0,
+    "duplicate_urls": [],
+    "duplicate_title_url_pairs": []
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "covered_subqueries_no_retrieval",
+   "pass": true,
+   "details": {
+    "covered_queries": [
+     "海晏一期海上风电场全容量并网时间最新消息",
+     "海晏一期海上风电项目什么时候实现全容量并网",
+     "海晏一期海上风电项目全容量并网日期",
+     "海晏一期海上风电项目的全容量并网日期是哪一天？"
+    ],
+    "retrieval_queries": [
+     "海晏一期海上风电项目的全容量并网日期是哪一天？"
+    ],
+    "original_query": "海晏一期海上风电项目的全容量并网日期是哪一天？",
+    "planning_warmup_only": true,
+    "skipped_retrieval_count": 4,
+    "covered_retrieved": [],
+    "note": "plan_research 在生成子查询前固定用原始查询做一次首检索器预热（计划 94 同口径），不计作被覆盖子查询的检索；其余被覆盖子查询文本不得出现在本轮检索日志中"
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 2,
+   "check": "honest_reuse_provenance",
+   "pass": true,
+   "details": {
+    "source_research_id": "plan100-after-MT001-t1"
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 333.0,
+    "report_chars": 6070,
+    "costs_usd": 0.02069,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "label": "after",
+    "unit": "MT001",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM001-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "800 兆瓦",
+    "present": true
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan100-after-MT001-t2",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E2",
+     "http://127.0.0.1:8792/doc/WM001/WM001-E1",
+     "http://127.0.0.1:8792/doc/WM001/WM001-D1"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-17",
+     "2026年12月17日",
+     "2026 年 12 月 17 日"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "unique_reused_sources_cap",
+   "pass": true,
+   "details": {
+    "unique_source_count": 3,
+    "unique_sources_len": 3,
+    "unique_source_ids": [
+     "1",
+     "2",
+     "3"
+    ],
+    "records": 12,
+    "rendered_true": 3,
+    "rendered_false": 9,
+    "deduped_count": 9
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "unique_source_rendered_once",
+   "pass": true,
+   "details": {
+    "duplicate_context_blocks": [],
+    "rendered_ids": [
+     "1",
+     "2",
+     "3"
+    ],
+    "unique_ids": [
+     "1",
+     "2",
+     "3"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "dedupe_count_consistent",
+   "pass": true,
+   "details": {
+    "records": 12,
+    "unique_count": 3,
+    "deduped_count": 9,
+    "rendered_false": 9,
+    "reuse_evidence_len": 3
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "report_duplicate_source_blocks_zero",
+   "pass": true,
+   "details": {
+    "reference_count": 0,
+    "unique_url_count": 0,
+    "duplicate_urls": [],
+    "duplicate_title_url_pairs": []
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "covered_subqueries_no_retrieval",
+   "pass": true,
+   "details": {
+    "covered_queries": [
+     "2025年华澜能源海上风电开发计划中澜川二期获得多少兆瓦配额",
+     "华澜能源澜川二期海上风电项目2025年开发配额是多少兆瓦",
+     "澜川二期海上风电项目的开发配额是多少兆瓦？",
+     "澜川二期海上风电项目的核准装机容量和开发配额"
+    ],
+    "retrieval_queries": [
+     "澜川二期海上风电项目的开发配额是多少兆瓦？"
+    ],
+    "original_query": "澜川二期海上风电项目的开发配额是多少兆瓦？",
+    "planning_warmup_only": true,
+    "skipped_retrieval_count": 4,
+    "covered_retrieved": [],
+    "note": "plan_research 在生成子查询前固定用原始查询做一次首检索器预热（计划 94 同口径），不计作被覆盖子查询的检索；其余被覆盖子查询文本不得出现在本轮检索日志中"
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT001",
+   "turn": 3,
+   "check": "honest_reuse_provenance",
+   "pass": true,
+   "details": {
+    "source_research_id": "plan100-after-MT001-t2"
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "check": "all_three_turns_saved",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 1,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 227.9,
+    "report_chars": 8318,
+    "costs_usd": 0.03324,
+    "errors": 0,
+    "retrieval_requests": 5
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 1,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 120.4,
+    "report_chars": 5340,
+    "costs_usd": 0.03521,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "label": "after",
+    "unit": "MT002",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM003-E1"
+    ],
+    "derivable": true,
+    "alias_hit": "3.2 %",
+    "present": true
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan100-after-MT002-t1",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-17",
+     "2026年12月17日",
+     "2026 年 12 月 17 日"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "unique_reused_sources_cap",
+   "pass": true,
+   "details": {
+    "unique_source_count": 3,
+    "unique_sources_len": 3,
+    "unique_source_ids": [
+     "1",
+     "2",
+     "3"
+    ],
+    "records": 12,
+    "rendered_true": 3,
+    "rendered_false": 9,
+    "deduped_count": 9
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "unique_source_rendered_once",
+   "pass": true,
+   "details": {
+    "duplicate_context_blocks": [],
+    "rendered_ids": [
+     "1",
+     "2",
+     "3"
+    ],
+    "unique_ids": [
+     "1",
+     "2",
+     "3"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "dedupe_count_consistent",
+   "pass": true,
+   "details": {
+    "records": 12,
+    "unique_count": 3,
+    "deduped_count": 9,
+    "rendered_false": 9,
+    "reuse_evidence_len": 3
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "report_duplicate_source_blocks_zero",
+   "pass": true,
+   "details": {
+    "reference_count": 0,
+    "unique_url_count": 0,
+    "duplicate_urls": [],
+    "duplicate_title_url_pairs": []
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "covered_subqueries_no_retrieval",
+   "pass": true,
+   "details": {
+    "covered_queries": [
+     "恒远资本 2024 年第一期绿色债券的票面利率是多少？",
+     "恒远资本2024年第一期绿色债券募集说明书票面利率",
+     "恒远资本2024年第一期绿色债券发行公告中的票面利率",
+     "恒远资本2024年第一期绿色债券票面利率是多少"
+    ],
+    "retrieval_queries": [
+     "恒远资本 2024 年第一期绿色债券的票面利率是多少？"
+    ],
+    "original_query": "恒远资本 2024 年第一期绿色债券的票面利率是多少？",
+    "planning_warmup_only": true,
+    "skipped_retrieval_count": 4,
+    "covered_retrieved": [],
+    "note": "plan_research 在生成子查询前固定用原始查询做一次首检索器预热（计划 94 同口径），不计作被覆盖子查询的检索；其余被覆盖子查询文本不得出现在本轮检索日志中"
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 2,
+   "check": "honest_reuse_provenance",
+   "pass": true,
+   "details": {
+    "source_research_id": "plan100-after-MT002-t1"
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 181.2,
+    "report_chars": 6624,
+    "costs_usd": 0.025635,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "label": "after",
+    "unit": "MT002",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM003-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "20 亿",
+    "present": true
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan100-after-MT002-t2",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E2",
+     "http://127.0.0.1:8793/doc/WM003/WM003-E1",
+     "http://127.0.0.1:8793/doc/WM003/WM003-D1"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-17",
+     "2026年12月17日",
+     "2026 年 12 月 17 日"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "unique_reused_sources_cap",
+   "pass": true,
+   "details": {
+    "unique_source_count": 3,
+    "unique_sources_len": 3,
+    "unique_source_ids": [
+     "1",
+     "2",
+     "3"
+    ],
+    "records": 12,
+    "rendered_true": 3,
+    "rendered_false": 9,
+    "deduped_count": 9
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "unique_source_rendered_once",
+   "pass": true,
+   "details": {
+    "duplicate_context_blocks": [],
+    "rendered_ids": [
+     "1",
+     "2",
+     "3"
+    ],
+    "unique_ids": [
+     "1",
+     "2",
+     "3"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "dedupe_count_consistent",
+   "pass": true,
+   "details": {
+    "records": 12,
+    "unique_count": 3,
+    "deduped_count": 9,
+    "rendered_false": 9,
+    "reuse_evidence_len": 3
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "report_duplicate_source_blocks_zero",
+   "pass": true,
+   "details": {
+    "reference_count": 3,
+    "unique_url_count": 3,
+    "duplicate_urls": [],
+    "duplicate_title_url_pairs": []
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "covered_subqueries_no_retrieval",
+   "pass": true,
+   "details": {
+    "covered_queries": [
+     "恒远资本 2025 年第二期绿色债券募集说明书 发行规模 亿元",
+     "恒远资本 2025 年第二期绿色债券发行规模是多少亿元",
+     "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+     "恒远资本第二期绿色债券 2025 年发行总额 票面利率 期限"
+    ],
+    "retrieval_queries": [
+     "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？"
+    ],
+    "original_query": "恒远资本 2025 年第二期绿色债券的发行规模是多少亿元？",
+    "planning_warmup_only": true,
+    "skipped_retrieval_count": 4,
+    "covered_retrieved": [],
+    "note": "plan_research 在生成子查询前固定用原始查询做一次首检索器预热（计划 94 同口径），不计作被覆盖子查询的检索；其余被覆盖子查询文本不得出现在本轮检索日志中"
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT002",
+   "turn": 3,
+   "check": "honest_reuse_provenance",
+   "pass": true,
+   "details": {
+    "source_research_id": "plan100-after-MT002-t2"
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "check": "all_three_turns_saved",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 1,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 232.2,
+    "report_chars": 5333,
+    "costs_usd": 0.0577,
+    "errors": 0,
+    "retrieval_requests": 5
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 1,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 100.1,
+    "report_chars": 5781,
+    "costs_usd": 0.021845,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "label": "after",
+    "unit": "MT003",
+    "turn": 2,
+    "target_facts": [
+     "F2"
+    ],
+    "target_docs": [
+     "WM010-E1"
+    ],
+    "derivable": false,
+    "alias_hit": "2022 年 7 月",
+    "present": true
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan100-after-MT003-t1",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-17",
+     "2026年12月17日",
+     "2026 年 12 月 17 日"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "unique_reused_sources_cap",
+   "pass": true,
+   "details": {
+    "unique_source_count": 3,
+    "unique_sources_len": 3,
+    "unique_source_ids": [
+     "1",
+     "2",
+     "3"
+    ],
+    "records": 12,
+    "rendered_true": 3,
+    "rendered_false": 9,
+    "deduped_count": 9
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "unique_source_rendered_once",
+   "pass": true,
+   "details": {
+    "duplicate_context_blocks": [],
+    "rendered_ids": [
+     "1",
+     "2",
+     "3"
+    ],
+    "unique_ids": [
+     "1",
+     "2",
+     "3"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "dedupe_count_consistent",
+   "pass": true,
+   "details": {
+    "records": 12,
+    "unique_count": 3,
+    "deduped_count": 9,
+    "rendered_false": 9,
+    "reuse_evidence_len": 3
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "report_duplicate_source_blocks_zero",
+   "pass": true,
+   "details": {
+    "reference_count": 3,
+    "unique_url_count": 3,
+    "duplicate_urls": [],
+    "duplicate_title_url_pairs": []
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "covered_subqueries_no_retrieval",
+   "pass": true,
+   "details": {
+    "covered_queries": [
+     "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？",
+     "东岭市2022年分布式光伏补贴政策实施日期是什么时候",
+     "东岭市2022年版分布式光伏补贴政策从哪一天开始实施",
+     "东岭市2022年版分布式光伏补贴政策何时生效"
+    ],
+    "retrieval_queries": [
+     "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？"
+    ],
+    "original_query": "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？",
+    "planning_warmup_only": true,
+    "skipped_retrieval_count": 4,
+    "covered_retrieved": [],
+    "note": "plan_research 在生成子查询前固定用原始查询做一次首检索器预热（计划 94 同口径），不计作被覆盖子查询的检索；其余被覆盖子查询文本不得出现在本轮检索日志中"
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 2,
+   "check": "honest_reuse_provenance",
+   "pass": true,
+   "details": {
+    "source_research_id": "plan100-after-MT003-t1"
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "turn_report_ok",
+   "pass": true,
+   "meta": {
+    "wall_sec": 179.5,
+    "report_chars": 6770,
+    "costs_usd": 0.029055,
+    "errors": 0,
+    "retrieval_requests": 1
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "snapshot_saved_with_session",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "target_fact_present",
+   "pass": true,
+   "details": {
+    "label": "after",
+    "unit": "MT003",
+    "turn": 3,
+    "target_facts": [
+     "F3"
+    ],
+    "target_docs": [
+     "WM010-E2"
+    ],
+    "derivable": false,
+    "alias_hit": "0.15 元/千瓦时",
+    "present": true
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "target_evidence_reused_from_previous",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "source_research_id": "plan100-after-MT003-t2",
+    "reused_count": 12,
+    "target_reused": true,
+    "skipped_retrieval_count": 4,
+    "unmatched_subqueries": 0,
+    "conflicts": [],
+    "reused_urls": [
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E2",
+     "http://127.0.0.1:8794/doc/WM010/WM010-E1",
+     "http://127.0.0.1:8794/doc/WM010/WM010-D1"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "reuse_skipped_retrieval",
+   "pass": true
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "report_marks_reuse_and_date",
+   "pass": true,
+   "details": {
+    "has_marker": true,
+    "has_date": true,
+    "dates": [
+     "2026-12-17",
+     "2026年12月17日",
+     "2026 年 12 月 17 日"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "unique_reused_sources_cap",
+   "pass": true,
+   "details": {
+    "unique_source_count": 3,
+    "unique_sources_len": 3,
+    "unique_source_ids": [
+     "1",
+     "2",
+     "3"
+    ],
+    "records": 12,
+    "rendered_true": 3,
+    "rendered_false": 9,
+    "deduped_count": 9
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "unique_source_rendered_once",
+   "pass": true,
+   "details": {
+    "duplicate_context_blocks": [],
+    "rendered_ids": [
+     "1",
+     "2",
+     "3"
+    ],
+    "unique_ids": [
+     "1",
+     "2",
+     "3"
+    ]
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "dedupe_count_consistent",
+   "pass": true,
+   "details": {
+    "records": 12,
+    "unique_count": 3,
+    "deduped_count": 9,
+    "rendered_false": 9,
+    "reuse_evidence_len": 3
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "report_duplicate_source_blocks_zero",
+   "pass": true,
+   "details": {
+    "reference_count": 0,
+    "unique_url_count": 0,
+    "duplicate_urls": [],
+    "duplicate_title_url_pairs": []
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "covered_subqueries_no_retrieval",
+   "pass": true,
+   "details": {
+    "covered_queries": [
+     "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？",
+     "东岭市2024年分布式光伏补贴政策的补贴期限、装机规模要求和并网后申报期限是什么",
+     "东岭市2024年版分布式光伏补贴政策规定的补贴标准是多少",
+     "东岭市经济和信息化局2024年分布式光伏补贴政策中工商业屋顶项目的度电补贴标准是多少"
+    ],
+    "retrieval_queries": [
+     "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？"
+    ],
+    "original_query": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？",
+    "planning_warmup_only": true,
+    "skipped_retrieval_count": 4,
+    "covered_retrieved": [],
+    "note": "plan_research 在生成子查询前固定用原始查询做一次首检索器预热（计划 94 同口径），不计作被覆盖子查询的检索；其余被覆盖子查询文本不得出现在本轮检索日志中"
+   }
+  },
+  {
+   "label": "after",
+   "unit": "MT003",
+   "turn": 3,
+   "check": "honest_reuse_provenance",
+   "pass": true,
+   "details": {
+    "source_research_id": "plan100-after-MT003-t2"
+   }
+  },
+  {
+   "check": "after_target_facts_6_of_6_not_lower_than_baseline",
+   "pass": true,
+   "details": {
+    "after_passed": 6,
+    "after_total": 6,
+    "baseline_passed": 6,
+    "baseline_total": 6,
+    "memory_necessary_passed": 5,
+    "memory_necessary_total": 5,
+    "derivable_passed": 1,
+    "derivable_total": 1
+   }
+  },
+  {
+   "check": "retrieval_requests_not_increased",
+   "pass": true,
+   "details": {
+    "after_total": 21,
+    "baseline_total": 21
+   }
+  },
+  {
+   "check": "cost_within_8_usd",
+   "pass": true,
+   "details": {
+    "after_cost_usd": 0.29432,
+    "baseline_cost_usd": 0.362935
+   }
+  }
+ ]
+}

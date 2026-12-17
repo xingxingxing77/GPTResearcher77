@@ -1,0 +1,232 @@
+INFO:     Started server process [32412]
+INFO:     Waiting for application startup.
+2026-12-17 17:03:28,571 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8103 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57761 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57779 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-17 17:03:28,886 - INFO - 收到 WebSocket 消息：start {"task": "东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准……
+2026-12-17 17:03:28,886 - INFO - 正在处理 start 命令
+2026-12-17 17:03:29,855 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-17 17:03:31,705 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-17 17:03:58,891 - INFO - ping
+2026-12-17 17:04:28,894 - INFO - ping
+2026-12-17 17:04:31,919 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:04:31,932 - research - INFO - 开始研究查询：东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？
+2026-12-17 17:04:31,932 - research - INFO - 启用的检索器：['CustomRetriever']
+INFO:     [17:04:31] 🔍 正在启动研究任务：“东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？”……
+INFO:     [17:04:31] 📜 政策研究员
+2026-12-17 17:04:31,934 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-17 17:04:31,934 - research - INFO - 开始网络搜索，查询：东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？
+INFO:     [17:04:31] 🌐 正在浏览网络，以进一步了解任务：东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？……
+2026-12-17 17:04:31,963 - research - INFO - 已获得初始搜索结果：3 条
+INFO:     [17:04:31] 🤔 正在规划研究策略与子任务……
+2026-12-17 17:04:38,828 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:04:38,831 - research - INFO - 研究大纲已规划：['东岭市 2022 年版分布式光伏补贴政策 工商业屋顶 补贴标准 实施时间 发布部门', '东岭市 2024 年版分布式光伏补贴政策 工商业屋顶 公共机构 补贴标准 实施时间 发布部门', '东岭市分布式光伏补贴政策 2022 年版 2024 年版 度电补贴 实施日期 牵头发布部门']
+2026-12-17 17:04:38,831 - research - INFO - 已生成子查询：['东岭市 2022 年版分布式光伏补贴政策 工商业屋顶 补贴标准 实施时间 发布部门', '东岭市 2024 年版分布式光伏补贴政策 工商业屋顶 公共机构 补贴标准 实施时间 发布部门', '东岭市分布式光伏补贴政策 2022 年版 2024 年版 度电补贴 实施日期 牵头发布部门']
+2026-12-17 17:04:55,943 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:04:55,948 - research - INFO - 计划覆盖检查耗时 17.1s：方面 5，补充 0
+INFO:     [17:04:55] 🗂️ 我将基于以下查询开展研究：['东岭市 2022 年版分布式光伏补贴政策 工商业屋顶 补贴标准 实施时间 发布部门', '东岭市 2024 年版分布式光伏补贴政策 工商业屋顶 公共机构 补贴标准 实施时间 发布部门', '东岭市分布式光伏补贴政策 2022 年版 2024 年版 度电补贴 实施日期 牵头发布部门', '东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？']……
+INFO:     [17:04:55] 
+🔍 正在研究：“东岭市 2022 年版分布式光伏补贴政策 工商业屋顶 补贴标准 实施时间 发布部门”……
+INFO:     [17:04:55] 
+🔍 正在研究：“东岭市 2024 年版分布式光伏补贴政策 工商业屋顶 公共机构 补贴标准 实施时间 发布部门”……
+INFO:     [17:04:55] 
+🔍 正在研究：“东岭市分布式光伏补贴政策 2022 年版 2024 年版 度电补贴 实施日期 牵头发布部门”……
+INFO:     [17:04:55] 
+🔍 正在研究：“东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？”……
+INFO:     [17:04:55] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [17:04:55] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [17:04:55] 📄 已抓取 0 个页面的内容
+INFO:     [17:04:55] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [17:04:55] 🌐 抓取完成
+2026-12-17 17:04:55,990 - research - INFO - 抓取数据大小：3
+2026-12-17 17:04:55,995 - research - INFO - “东岭市 2022 年版分布式光伏补贴政策 工商业屋顶 补贴标准 实施时间 发布部门”的合并上下文：661 字符
+INFO:     [17:04:55] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [17:04:56] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [17:04:56] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [17:04:56] 📄 已抓取 0 个页面的内容
+INFO:     [17:04:56] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [17:04:56] 🌐 抓取完成
+2026-12-17 17:04:56,019 - research - INFO - 抓取数据大小：3
+2026-12-17 17:04:56,033 - research - INFO - “东岭市 2024 年版分布式光伏补贴政策 工商业屋顶 公共机构 补贴标准 实施时间 发布部门”的合并上下文：661 字符
+INFO:     [17:04:56] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [17:04:56] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [17:04:56] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [17:04:56] 📄 已抓取 0 个页面的内容
+INFO:     [17:04:56] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [17:04:56] 🌐 抓取完成
+2026-12-17 17:04:56,058 - research - INFO - 抓取数据大小：3
+2026-12-17 17:04:56,064 - research - INFO - “东岭市分布式光伏补贴政策 2022 年版 2024 年版 度电补贴 实施日期 牵头发布部门”的合并上下文：661 字符
+INFO:     [17:04:56] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [17:04:56] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [17:04:56] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [17:04:56] 📄 已抓取 0 个页面的内容
+INFO:     [17:04:56] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [17:04:56] 🌐 抓取完成
+2026-12-17 17:04:56,095 - research - INFO - 抓取数据大小：3
+2026-12-17 17:04:56,102 - research - INFO - “东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？”的合并上下文：661 字符
+INFO:     [17:04:56] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-17 17:04:56,400 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-17 17:04:56,413 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-17 17:04:56,413 - research - INFO - 合并后的上下文大小：2647
+INFO:     [17:04:56] 研究步骤已完成。
+💸 研究总费用：$0.09424500000000001
+2026-12-17 17:04:56,425 - research - INFO - 研究完成。上下文大小：2647
+INFO:     [17:04:56] ✍️ 正在为《东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？》撰写报告……
+2026-12-17 17:05:00,176 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:05:26,938 - INFO - ping
+2026-12-17 17:05:56,932 - INFO - ping
+2026-12-17 17:07:05,971 - INFO - ping
+2026-12-17 17:07:28,822 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:07:35,975 - INFO - ping
+2026-12-17 17:08:02,084 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:08:05,991 - INFO - ping
+2026-12-17 17:08:36,017 - INFO - ping
+2026-12-17 17:08:46,380 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:08:46,391 - research - INFO - 答案覆盖检查耗时 52.9s：方面 5，已答 5，未答 0，未能核对 0，slot 非法 0；事实 13，已答 13，未答 0，未确认 0，无事实方面 0；报告明说事项 0
+INFO:     [17:08:46] 📝 已完成《东岭市 2022 年和 2024 年两版分布式光伏补贴政策的补贴标准分别是多少？两版政策的实施时间分别是什么？该政策由哪个部门发布？》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797498208_865cb88bf4.pdf
+报告已写入 outputs/task_1797498208_865cb88bf4.docx
+2026-12-17 17:08:47,724 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan100-baseline\backend\server\server_utils.py", line 444, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')
+INFO:     127.0.0.1:59940 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-17 17:08:47,752 - INFO - 收到 WebSocket 消息：start {"task": "东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？", ……
+2026-12-17 17:08:47,752 - INFO - 正在处理 start 命令
+2026-12-17 17:09:07,067 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:09:07,070 - research - INFO - 开始研究查询：东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？
+2026-12-17 17:09:07,070 - research - INFO - 启用的检索器：['CustomRetriever']
+INFO:     [17:09:07] 🔍 正在启动研究任务：“东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？”……
+INFO:     [17:09:07] 📊 政策研究员
+2026-12-17 17:09:07,072 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-17 17:09:07,072 - research - INFO - 开始网络搜索，查询：东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？
+INFO:     [17:09:07] 🌐 正在浏览网络，以进一步了解任务：东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？……
+2026-12-17 17:09:07,102 - research - INFO - 已获得初始搜索结果：2 条
+INFO:     [17:09:07] 🤔 正在规划研究策略与子任务……
+2026-12-17 17:09:12,808 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:09:12,809 - research - INFO - 研究大纲已规划：['东岭市2022年版分布式光伏补贴政策开始实施日期', '东岭市2022年分布式光伏补贴政策实施时间', '东岭市2022年版分布式光伏补贴政策从哪一天开始实施']
+2026-12-17 17:09:12,809 - research - INFO - 已生成子查询：['东岭市2022年版分布式光伏补贴政策开始实施日期', '东岭市2022年分布式光伏补贴政策实施时间', '东岭市2022年版分布式光伏补贴政策从哪一天开始实施']
+2026-12-17 17:09:17,384 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:09:17,386 - research - INFO - 计划覆盖检查耗时 4.6s：方面 1，补充 0
+INFO:     [17:09:17] 🗂️ 我将基于以下查询开展研究：['东岭市2022年版分布式光伏补贴政策开始实施日期', '东岭市2022年分布式光伏补贴政策实施时间', '东岭市2022年版分布式光伏补贴政策从哪一天开始实施', '东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？']……
+2026-12-17 17:09:17,936 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-17 17:09:17,945 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-17 17:09:17,945 - research - INFO - 合并后的上下文大小：4039
+INFO:     [17:09:17] 研究步骤已完成。
+💸 研究总费用：$0.034185
+2026-12-17 17:09:17,959 - research - INFO - 研究完成。上下文大小：4039
+INFO:     [17:09:17] ✍️ 正在为《东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？》撰写报告……
+2026-12-17 17:09:21,004 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:10:30,093 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:10:41,252 - INFO - ping
+2026-12-17 17:10:55,325 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:10:55,333 - research - INFO - 答案覆盖检查耗时 19.7s：方面 1，已答 1，未答 0，未能核对 0，slot 非法 0；事实 1，已答 1，未答 0，未确认 0，无事实方面 0；报告明说事项 1
+INFO:     [17:10:55] 📝 已完成《东岭市 2022 年版分布式光伏补贴政策是从哪一天开始实施的？》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797498527_60e5b5c87b.pdf
+报告已写入 outputs/task_1797498527_60e5b5c87b.docx
+2026-12-17 17:10:56,258 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan100-baseline\backend\server\server_utils.py", line 444, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')
+INFO:     127.0.0.1:49279 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-17 17:10:56,293 - INFO - 收到 WebSocket 消息：start {"task": "东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？", "r……
+2026-12-17 17:10:56,293 - INFO - 正在处理 start 命令
+2026-12-17 17:11:04,865 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:11:04,868 - research - INFO - 开始研究查询：东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？
+2026-12-17 17:11:04,868 - research - INFO - 启用的检索器：['CustomRetriever']
+INFO:     [17:11:04] 🔍 正在启动研究任务：“东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？”……
+INFO:     [17:11:04] ⚡ 能源政策分析师
+2026-12-17 17:11:04,871 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-17 17:11:04,871 - research - INFO - 开始网络搜索，查询：东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？
+INFO:     [17:11:04] 🌐 正在浏览网络，以进一步了解任务：东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？……
+2026-12-17 17:11:04,876 - research - INFO - 已获得初始搜索结果：1 条
+INFO:     [17:11:04] 🤔 正在规划研究策略与子任务……
+2026-12-17 17:11:10,528 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:11:10,531 - research - INFO - 研究大纲已规划：['东岭市2024年版分布式光伏补贴政策的补贴标准是多少', '东岭市2024年分布式光伏补贴政策 工商业屋顶度电补贴标准', '东岭市2024年版分布式光伏补贴 补贴金额 补贴期限 申报条件']
+2026-12-17 17:11:10,532 - research - INFO - 已生成子查询：['东岭市2024年版分布式光伏补贴政策的补贴标准是多少', '东岭市2024年分布式光伏补贴政策 工商业屋顶度电补贴标准', '东岭市2024年版分布式光伏补贴 补贴金额 补贴期限 申报条件']
+2026-12-17 17:11:24,271 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:11:24,272 - research - INFO - 计划覆盖检查耗时 13.8s：方面 1，补充 0
+INFO:     [17:11:24] 🗂️ 我将基于以下查询开展研究：['东岭市2024年版分布式光伏补贴政策的补贴标准是多少', '东岭市2024年分布式光伏补贴政策 工商业屋顶度电补贴标准', '东岭市2024年版分布式光伏补贴 补贴金额 补贴期限 申报条件', '东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？']……
+2026-12-17 17:11:24,822 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-17 17:11:24,829 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-17 17:11:24,829 - research - INFO - 合并后的上下文大小：4303
+INFO:     [17:11:24] 研究步骤已完成。
+💸 研究总费用：$0.032350000000000004
+2026-12-17 17:11:24,832 - research - INFO - 研究完成。上下文大小：4303
+INFO:     [17:11:24] ✍️ 正在为《东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？》撰写报告……
+2026-12-17 17:11:26,331 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:12:47,175 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:12:49,346 - INFO - ping
+2026-12-17 17:13:19,353 - INFO - ping
+2026-12-17 17:13:24,378 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 17:13:24,393 - research - INFO - 答案覆盖检查耗时 27.8s：方面 1，已答 1，未答 0，未能核对 0，slot 非法 0；事实 1，已答 1，未答 0，未确认 0，无事实方面 0；报告明说事项 3
+INFO:     [17:13:24] 📝 已完成《东岭市 2024 年版分布式光伏补贴政策的补贴标准是多少？》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797498656_b7fdf8fc5c.pdf
+报告已写入 outputs/task_1797498656_b7fdf8fc5c.docx
+2026-12-17 17:13:25,319 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan100-baseline\backend\server\server_utils.py", line 444, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')

@@ -1,0 +1,2136 @@
+time=2026-12-17T17:02:34.933+08:00 level=INFO source=routes.go:2474 msg="server config" env="map[CUDA_VISIBLE_DEVICES: GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: LLAMA_ARG_FIT: LLAMA_ARG_FIT_TARGET: NO_PROXY:localhost,127.0.0.1,::1 OLLAMA_CONTEXT_LENGTH:0 OLLAMA_CREATE_REMOTE:false OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GO_TEMPLATE:true OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11434 OLLAMA_IGPU_ENABLE: OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MAX_TRANSFER_STREAMS:4 OLLAMA_MODELS:D:\\Ollama model-location OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:true ROCR_VISIBLE_DEVICES:]"
+time=2026-12-17T17:02:34.956+08:00 level=INFO source=routes.go:2476 msg="Ollama cloud disabled: false"
+time=2026-12-17T17:02:34.965+08:00 level=INFO source=images.go:1033 msg="total blobs: 6"
+time=2026-12-17T17:02:34.968+08:00 level=INFO source=images.go:1042 msg="total unused blobs removed: 0"
+time=2026-12-17T17:02:34.969+08:00 level=INFO source=routes.go:2536 msg="Listening on 127.0.0.1:11434 (version 0.40.13)"
+time=2026-12-17T17:02:34.992+08:00 level=INFO source=runner.go:60 msg="discovering available GPUs..."
+time=2026-12-17T17:02:35.841+08:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=3h16m14.135098023s consecutive_failures=0
+time=2026-12-17T17:02:45.445+08:00 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=CUDA compute=8.9 name=CUDA0 description="NVIDIA GeForce RTX 4060 Laptop GPU" libdirs=ollama,cuda_v13 driver=13.5 pci_id=0000:01:00.0 type=discrete total="8.0 GiB" available="6.9 GiB"
+time=2026-12-17T17:02:45.445+08:00 level=INFO source=routes.go:2586 msg="vram-based default context" total_vram="8.0 GiB" default_num_ctx=4096
+[GIN] 2026/12/17 - 17:02:45 | 500 |   4.33ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/12/17 - 17:02:45 | 500 |    3.8ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/12/17 - 17:02:45 | 200 |    8.6ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/12/17 - 17:02:58 | 200 |   5.91ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/12/17 - 17:03:20 | 200 |  13.21ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/12/17 - 17:03:21 | 200 |   9.32ms |       127.0.0.1 | GET      "/api/tags"
+time=2026-12-17T17:04:03.271+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+time=2026-12-17T17:04:03.271+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:04:03.271+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+time=2026-12-17T17:04:03.271+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:04:04.466+08:00 level=INFO source=sched.go:1183 msg="disabling mmap for llama-server load by default" model="D:\\Ollama model-location\\blobs\\sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c" reason=windows_cuda
+time=2026-12-17T17:04:04.466+08:00 level=INFO source=server.go:107 msg="using llama-server for model" model="D:\\Ollama model-location\\blobs\\sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c"
+time=2026-12-17T17:04:04.487+08:00 level=INFO source=llama_server.go:467 msg="starting llama-server" cmd="C:\\Users\\LUBIYUE\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe --model D:\\Ollama model-location\\blobs\\sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c --port 50622 --host 127.0.0.1 --no-webui --offline -c 4096 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --load-mode none --flash-attn auto --embedding -b 2048 -ub 2048 --context-shift --keep 4"
+time=2026-12-17T17:04:04.495+08:00 level=INFO source=sched.go:658 msg="system memory" total="15.8 GiB" free="2.3 GiB" free_swap="17.5 GiB"
+time=2026-12-17T17:04:04.495+08:00 level=INFO source=sched.go:665 msg="gpu memory" id=0 library=CUDA available="6.5 GiB" free="6.9 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-12-17T17:04:04.495+08:00 level=INFO source=llama_server.go:1098 msg="loading model via llama-server" model="D:\\Ollama model-location\\blobs\\sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c"
+time=2026-12-17T17:04:04.495+08:00 level=INFO source=llama_server.go:1351 msg="waiting for llama-server to start responding"
+time=2026-12-17T17:04:04.496+08:00 level=INFO source=llama_server.go:1406 msg="waiting for llama-server to become available" status="llm server error"
+srv  llama_server: initializing ...
+load_backend: loaded CPU backend from C:\Users\LUBIYUE\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-alderlake.dll
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+load_backend: loaded CUDA backend from C:\Users\LUBIYUE\AppData\Local\Programs\Ollama\lib\ollama\cuda_v13\ggml-cuda.dll
+cmn  common_param: common_params_print_info: build 1 (39febd2ad) with Clang 18.1.8 for Windows AMD64
+cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+cmn  common_param: device_info:
+cmn  common_param:   - CPU     : 13th Gen Intel(R) Core(TM) i7-13620H (16176 MiB, 2150 MiB free)
+cmn  common_param:   - CUDA0   : NVIDIA GeForce RTX 4060 Laptop GPU (8187 MiB, 7106 MiB free)
+cmn  common_param: system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,890,1000,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | 
+srv  init_listene: The UI is disabled
+srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+srv          init: using 15 threads for HTTP server
+srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+srv    load_model: loading model 'D:\Ollama model-location\blobs\sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c'
+srv    load_model: local path 'D:\Ollama model-location\blobs\sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c'
+cmn  common_fit_a: fitting params to device memory ...
+cmn  common_fit_a: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+common_params_fit_impl: getting device memory data for initial parameters:
+time=2026-12-17T17:04:05.000+08:00 level=INFO source=llama_server.go:1406 msg="waiting for llama-server to become available" status="llm server loading model"
+common_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - CUDA0 (RTX 4060 Laptop GPU) |  8187 = 7106 + ( 657 =   577 +       0 +      80) +         424 |
+common_memory_breakdown_print: |   - Host                        |                  568 =   520 +       0 +      48                |
+common_params_fit_impl: projected to use 657 MiB of device memory vs. 7106 MiB of free device memory
+common_params_fit_impl: will leave 6448 >= 1024 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.72 seconds
+llama_model_loader: loaded meta data with 33 key-value pairs and 389 tensors from D:\Ollama model-location\blobs\sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = bert
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                         general.size_label str              = 567M
+llama_model_loader: - kv   3:                            general.license str              = mit
+llama_model_loader: - kv   4:                               general.tags arr[str,4]       = ["sentence-transformers", "feature-ex...
+llama_model_loader: - kv   5:                           bert.block_count u32              = 24
+llama_model_loader: - kv   6:                        bert.context_length u32              = 8192
+llama_model_loader: - kv   7:                      bert.embedding_length u32              = 1024
+llama_model_loader: - kv   8:                   bert.feed_forward_length u32              = 4096
+llama_model_loader: - kv   9:                  bert.attention.head_count u32              = 16
+llama_model_loader: - kv  10:          bert.attention.layer_norm_epsilon f32              = 0.000010
+llama_model_loader: - kv  11:                          general.file_type u32              = 1
+llama_model_loader: - kv  12:                      bert.attention.causal bool             = false
+llama_model_loader: - kv  13:                          bert.pooling_type u32              = 2
+llama_model_loader: - kv  14:                       tokenizer.ggml.model str              = t5
+llama_model_loader: - kv  15:                         tokenizer.ggml.pre str              = default
+llama_model_loader: - kv  16:                      tokenizer.ggml.tokens arr[str,250002]  = ["<s>", "<pad>", "</s>", "<unk>", ","...
+llama_model_loader: - kv  17:                      tokenizer.ggml.scores arr[f32,250002]  = [0.000000, 0.000000, 0.000000, 0.0000...
+llama_model_loader: - kv  18:                  tokenizer.ggml.token_type arr[i32,250002]  = [3, 3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  19:            tokenizer.ggml.add_space_prefix bool             = true
+llama_model_loader: - kv  20:            tokenizer.ggml.token_type_count u32              = 1
+llama_model_loader: - kv  21:    tokenizer.ggml.remove_extra_whitespaces bool             = true
+llama_model_loader: - kv  22:        tokenizer.ggml.precompiled_charsmap arr[u8,237539]   = [0, 180, 2, 0, 0, 132, 0, 0, 0, 0, 0,...
+llama_model_loader: - kv  23:                tokenizer.ggml.bos_token_id u32              = 0
+llama_model_loader: - kv  24:                tokenizer.ggml.eos_token_id u32              = 2
+llama_model_loader: - kv  25:            tokenizer.ggml.unknown_token_id u32              = 3
+llama_model_loader: - kv  26:          tokenizer.ggml.seperator_token_id u32              = 2
+llama_model_loader: - kv  27:            tokenizer.ggml.padding_token_id u32              = 1
+llama_model_loader: - kv  28:                tokenizer.ggml.cls_token_id u32              = 0
+llama_model_loader: - kv  29:               tokenizer.ggml.mask_token_id u32              = 250001
+llama_model_loader: - kv  30:               tokenizer.ggml.add_bos_token bool             = true
+llama_model_loader: - kv  31:               tokenizer.ggml.add_eos_token bool             = true
+llama_model_loader: - kv  32:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  244 tensors
+llama_model_loader: - type  f16:  145 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = F16
+print_info: file size   = 1.07 GiB (16.25 BPW) 
+llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 4060 Laptop GPU) (0000:01:00.0) - 7106 MiB free
+load: model vocab missing newline token, using special_pad_id instead
+load: 0 unused tokens
+load: printing all EOG tokens:
+load:   - 2 ('</s>')
+load: special tokens cache size = 4
+load: token to piece cache size = 2.1668 MB
+print_info: arch                  = bert
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 8192
+print_info: n_embd_inp            = 1024
+print_info: n_embd                = 1024
+print_info: n_embd_out            = 1024
+print_info: n_layer               = 24
+print_info: n_layer_all           = 24
+print_info: n_head                = 16
+print_info: n_head_kv             = 16
+print_info: n_rot                 = 64
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 64
+print_info: n_embd_head_v         = 64
+print_info: n_gqa                 = 1
+print_info: n_embd_k_gqa          = 1024
+print_info: n_embd_v_gqa          = 1024
+print_info: f_norm_eps            = 1.0e-05
+print_info: f_norm_rms_eps        = 0.0e+00
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 4096
+print_info: n_expert              = 0
+print_info: n_expert_used         = 0
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 0
+print_info: pooling type          = 2
+print_info: rope type             = 2
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 10000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 8192
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = 335M
+print_info: model params          = 566.70 M
+print_info: general.name          = n/a
+print_info: vocab type            = UGM
+print_info: n_vocab               = 250002
+print_info: n_merges              = 0
+print_info: BOS token             = 0 '<s>'
+print_info: EOS token             = 2 '</s>'
+print_info: UNK token             = 3 '<unk>'
+print_info: SEP token             = 2 '</s>'
+print_info: PAD token             = 1 '<pad>'
+print_info: MASK token            = 250001 '[PAD250000]'
+print_info: LF token              = 0 '<s>'
+print_info: EOG token             = 2 '</s>'
+print_info: max token length      = 48
+load_tensors: loading model tensors, this can take a while... (load_mode = none)
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 23 repeating layers to GPU
+load_tensors: offloaded 25/25 layers to GPU
+load_tensors:        CUDA0 model buffer size =   577.23 MiB
+load_tensors:    CUDA_Host model buffer size =   520.29 MiB
+cmn  common_init_: added </s> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 4096
+llama_context: n_ctx_seq             = 4096
+llama_context: n_batch               = 2048
+llama_context: n_ubatch              = 2048
+llama_context: causal_attn           = 0
+llama_context: flash_attn            = auto
+llama_context: kv_unified            = false
+llama_context: freq_base             = 10000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 2048
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (4096) < n_ctx_train (8192) -- the full capacity of the model will not be utilized
+llama_context:  CUDA_Host  output buffer size =     0.96 MiB
+sched_reserve: reserving ...
+resolve_fused_ops: Flash Attention enabled
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:      CUDA0 compute buffer size =    80.03 MiB
+sched_reserve:  CUDA_Host compute buffer size =    48.05 MiB
+sched_reserve: graph: nodes = 830, splits = 2, input objects = 5, input tensors = 8
+sched_reserve: reserve took 12.48 ms, sched copies = 1
+cmn          init: llama threadpool init, n_threads = 8
+cmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting
+cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+srv    load_model: speculative decoding not supported by this context
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+srv    load_model: use `--cache-ram 0` to disable the prompt cache
+srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+srv          init: idle slots will be saved to prompt cache upon starting a new task
+srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+srv          init: init: chat template, thinking = 0
+srv          init: preserve_reasoning kwarg: not supported by template
+srv  server_run_i: model loaded
+srv  server_on_li: listening on http://127.0.0.1:50622
+srv  update_slots: all slots are idle
+time=2026-12-17T17:04:07.264+08:00 level=INFO source=llama_server.go:1418 msg="llama-server started in 2.77 seconds"
+time=2026-12-17T17:04:07.264+08:00 level=INFO source=images.go:431 msg="template selection" model=registry.ollama.ai/library/bge-m3:latest selected=none renderer="" parser="" go_template=null chat_template=null harmony=null renderer_parser=null
+time=2026-12-17T17:04:07.264+08:00 level=INFO source=sched.go:782 msg="loaded runners" count=1
+time=2026-12-17T17:04:07.264+08:00 level=INFO source=llama_server.go:1351 msg="waiting for llama-server to start responding"
+time=2026-12-17T17:04:07.266+08:00 level=INFO source=llama_server.go:1418 msg="llama-server started in 2.77 seconds"
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 33
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 0 | stop processing: n_tokens = 33, truncated = 0
+slot prompt_clear: id  0 | task 0 | clearing prompt with 33 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 2861511
+slot launch_slot_: id  0 | task 2 | processing task, is_child = 0
+slot   operator(): id  0 | task 2 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 26
+slot   operator(): id  0 | task 2 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 2 | stop processing: n_tokens = 26, truncated = 0
+slot prompt_clear: id  0 | task 2 | clearing prompt with 26 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 2894216
+slot launch_slot_: id  0 | task 4 | processing task, is_child = 0
+slot   operator(): id  0 | task 4 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 4 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 4 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 4 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 2905480
+slot launch_slot_: id  0 | task 6 | processing task, is_child = 0
+slot   operator(): id  0 | task 6 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 42
+slot   operator(): id  0 | task 6 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 6 | stop processing: n_tokens = 42, truncated = 0
+slot prompt_clear: id  0 | task 6 | clearing prompt with 42 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 2917842
+slot launch_slot_: id  0 | task 8 | processing task, is_child = 0
+slot   operator(): id  0 | task 8 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 8 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 8 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 8 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 2929914
+slot launch_slot_: id  0 | task 10 | processing task, is_child = 0
+slot   operator(): id  0 | task 10 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 46
+slot   operator(): id  0 | task 10 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 10 | stop processing: n_tokens = 46, truncated = 0
+slot prompt_clear: id  0 | task 10 | clearing prompt with 46 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 2941649
+slot launch_slot_: id  0 | task 12 | processing task, is_child = 0
+slot   operator(): id  0 | task 12 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 12 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 12 | stop processing: n_tokens = 22, truncated = 0
+slot prompt_clear: id  0 | task 12 | clearing prompt with 22 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 2955642
+slot launch_slot_: id  0 | task 14 | processing task, is_child = 0
+slot   operator(): id  0 | task 14 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 29
+slot   operator(): id  0 | task 14 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 14 | stop processing: n_tokens = 29, truncated = 0
+slot prompt_clear: id  0 | task 14 | clearing prompt with 29 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 2980400
+slot launch_slot_: id  0 | task 16 | processing task, is_child = 0
+slot   operator(): id  0 | task 16 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 27
+slot   operator(): id  0 | task 16 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 16 | stop processing: n_tokens = 27, truncated = 0
+slot prompt_clear: id  0 | task 16 | clearing prompt with 27 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 2991370
+slot launch_slot_: id  0 | task 18 | processing task, is_child = 0
+slot   operator(): id  0 | task 18 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 49
+slot   operator(): id  0 | task 18 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 18 | stop processing: n_tokens = 49, truncated = 0
+slot prompt_clear: id  0 | task 18 | clearing prompt with 49 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 3038345
+slot launch_slot_: id  0 | task 20 | processing task, is_child = 0
+slot   operator(): id  0 | task 20 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 11
+slot   operator(): id  0 | task 20 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 20 | stop processing: n_tokens = 11, truncated = 0
+slot prompt_clear: id  0 | task 20 | clearing prompt with 11 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 5686151
+slot launch_slot_: id  0 | task 22 | processing task, is_child = 0
+slot   operator(): id  0 | task 22 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 55
+slot   operator(): id  0 | task 22 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 22 | stop processing: n_tokens = 55, truncated = 0
+slot prompt_clear: id  0 | task 22 | clearing prompt with 55 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 5710556
+slot launch_slot_: id  0 | task 24 | processing task, is_child = 0
+slot   operator(): id  0 | task 24 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 45
+slot   operator(): id  0 | task 24 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 24 | stop processing: n_tokens = 45, truncated = 0
+slot prompt_clear: id  0 | task 24 | clearing prompt with 45 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 5726796
+slot launch_slot_: id  0 | task 26 | processing task, is_child = 0
+slot   operator(): id  0 | task 26 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 26 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 26 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 26 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 5743926
+slot launch_slot_: id  0 | task 28 | processing task, is_child = 0
+slot   operator(): id  0 | task 28 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 25
+slot   operator(): id  0 | task 28 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 28 | stop processing: n_tokens = 25, truncated = 0
+slot prompt_clear: id  0 | task 28 | clearing prompt with 25 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 5770442
+slot launch_slot_: id  0 | task 30 | processing task, is_child = 0
+slot   operator(): id  0 | task 30 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 55
+slot   operator(): id  0 | task 30 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 30 | stop processing: n_tokens = 55, truncated = 0
+slot prompt_clear: id  0 | task 30 | clearing prompt with 55 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 5785121
+slot launch_slot_: id  0 | task 32 | processing task, is_child = 0
+slot   operator(): id  0 | task 32 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 38
+slot   operator(): id  0 | task 32 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 32 | stop processing: n_tokens = 38, truncated = 0
+slot prompt_clear: id  0 | task 32 | clearing prompt with 38 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 5799991
+slot launch_slot_: id  0 | task 34 | processing task, is_child = 0
+slot   operator(): id  0 | task 34 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 34 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 34 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 34 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 5815710
+slot launch_slot_: id  0 | task 36 | processing task, is_child = 0
+slot   operator(): id  0 | task 36 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 26
+slot   operator(): id  0 | task 36 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 36 | stop processing: n_tokens = 26, truncated = 0
+slot prompt_clear: id  0 | task 36 | clearing prompt with 26 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:04:10 | 200 |     7.1s |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:04:31.334+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+time=2026-12-17T17:04:31.334+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:04:31.334+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:04:31.334+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 5829500
+slot launch_slot_: id  0 | task 38 | processing task, is_child = 0
+slot   operator(): id  0 | task 38 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 38 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 38 | stop processing: n_tokens = 22, truncated = 0
+slot prompt_clear: id  0 | task 38 | clearing prompt with 22 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 27021422
+slot launch_slot_: id  0 | task 40 | processing task, is_child = 0
+slot   operator(): id  0 | task 40 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 42
+slot   operator(): id  0 | task 40 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 40 | stop processing: n_tokens = 42, truncated = 0
+slot prompt_clear: id  0 | task 40 | clearing prompt with 42 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 27037079
+slot launch_slot_: id  0 | task 42 | processing task, is_child = 0
+slot   operator(): id  0 | task 42 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 13
+slot   operator(): id  0 | task 42 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 42 | stop processing: n_tokens = 13, truncated = 0
+slot prompt_clear: id  0 | task 42 | clearing prompt with 13 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 27085763
+slot launch_slot_: id  0 | task 44 | processing task, is_child = 0
+slot   operator(): id  0 | task 44 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 44 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 44 | stop processing: n_tokens = 18, truncated = 0
+slot prompt_clear: id  0 | task 44 | clearing prompt with 18 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 27105301
+slot launch_slot_: id  0 | task 46 | processing task, is_child = 0
+slot   operator(): id  0 | task 46 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 39
+slot   operator(): id  0 | task 46 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 46 | stop processing: n_tokens = 39, truncated = 0
+slot prompt_clear: id  0 | task 46 | clearing prompt with 39 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 27116513
+slot launch_slot_: id  0 | task 48 | processing task, is_child = 0
+slot   operator(): id  0 | task 48 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 27
+slot   operator(): id  0 | task 48 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 48 | stop processing: n_tokens = 27, truncated = 0
+slot prompt_clear: id  0 | task 48 | clearing prompt with 27 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 27128594
+slot launch_slot_: id  0 | task 50 | processing task, is_child = 0
+slot   operator(): id  0 | task 50 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 10
+slot   operator(): id  0 | task 50 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 50 | stop processing: n_tokens = 10, truncated = 0
+slot prompt_clear: id  0 | task 50 | clearing prompt with 10 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 27157721
+slot launch_slot_: id  0 | task 52 | processing task, is_child = 0
+slot   operator(): id  0 | task 52 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 56
+slot   operator(): id  0 | task 52 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 52 | stop processing: n_tokens = 56, truncated = 0
+slot prompt_clear: id  0 | task 52 | clearing prompt with 56 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 27169819
+slot launch_slot_: id  0 | task 54 | processing task, is_child = 0
+slot   operator(): id  0 | task 54 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 55
+slot   operator(): id  0 | task 54 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 54 | stop processing: n_tokens = 55, truncated = 0
+slot prompt_clear: id  0 | task 54 | clearing prompt with 55 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 27199365
+slot launch_slot_: id  0 | task 56 | processing task, is_child = 0
+slot   operator(): id  0 | task 56 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 56 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 56 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 56 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 27214239
+slot launch_slot_: id  0 | task 58 | processing task, is_child = 0
+slot   operator(): id  0 | task 58 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 58 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 58 | stop processing: n_tokens = 22, truncated = 0
+slot prompt_clear: id  0 | task 58 | clearing prompt with 22 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 27226017
+slot launch_slot_: id  0 | task 60 | processing task, is_child = 0
+slot   operator(): id  0 | task 60 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 14
+slot   operator(): id  0 | task 60 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 60 | stop processing: n_tokens = 14, truncated = 0
+slot prompt_clear: id  0 | task 60 | clearing prompt with 14 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 27269559
+slot launch_slot_: id  0 | task 62 | processing task, is_child = 0
+slot   operator(): id  0 | task 62 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 62 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 62 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 62 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:04:31 | 200 | 495.99ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:04:56.120+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:04:56.120+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+time=2026-12-17T17:04:56.120+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+time=2026-12-17T17:04:56.120+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 27283717
+slot launch_slot_: id  0 | task 64 | processing task, is_child = 0
+slot   operator(): id  0 | task 64 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 44
+slot   operator(): id  0 | task 64 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 64 | stop processing: n_tokens = 44, truncated = 0
+slot prompt_clear: id  0 | task 64 | clearing prompt with 44 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 51602238
+slot launch_slot_: id  0 | task 66 | processing task, is_child = 0
+slot   operator(): id  0 | task 66 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 32
+slot   operator(): id  0 | task 66 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 66 | stop processing: n_tokens = 32, truncated = 0
+slot prompt_clear: id  0 | task 66 | clearing prompt with 32 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 51621951
+slot launch_slot_: id  0 | task 68 | processing task, is_child = 0
+slot   operator(): id  0 | task 68 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 68 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 68 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 68 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 51644430
+slot launch_slot_: id  0 | task 70 | processing task, is_child = 0
+slot   operator(): id  0 | task 70 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 29
+slot   operator(): id  0 | task 70 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 70 | stop processing: n_tokens = 29, truncated = 0
+slot prompt_clear: id  0 | task 70 | clearing prompt with 29 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 51661862
+slot launch_slot_: id  0 | task 72 | processing task, is_child = 0
+slot   operator(): id  0 | task 72 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 14
+slot   operator(): id  0 | task 72 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 72 | stop processing: n_tokens = 14, truncated = 0
+slot prompt_clear: id  0 | task 72 | clearing prompt with 14 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 51674475
+slot launch_slot_: id  0 | task 74 | processing task, is_child = 0
+slot   operator(): id  0 | task 74 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 71
+slot   operator(): id  0 | task 74 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 74 | stop processing: n_tokens = 71, truncated = 0
+slot prompt_clear: id  0 | task 74 | clearing prompt with 71 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 51693390
+slot launch_slot_: id  0 | task 76 | processing task, is_child = 0
+slot   operator(): id  0 | task 76 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 33
+slot   operator(): id  0 | task 76 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 76 | stop processing: n_tokens = 33, truncated = 0
+slot prompt_clear: id  0 | task 76 | clearing prompt with 33 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 51717199
+slot launch_slot_: id  0 | task 78 | processing task, is_child = 0
+slot   operator(): id  0 | task 78 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 32
+slot   operator(): id  0 | task 78 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 78 | stop processing: n_tokens = 32, truncated = 0
+slot prompt_clear: id  0 | task 78 | clearing prompt with 32 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 51735925
+slot launch_slot_: id  0 | task 80 | processing task, is_child = 0
+slot   operator(): id  0 | task 80 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 54
+slot   operator(): id  0 | task 80 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 80 | stop processing: n_tokens = 54, truncated = 0
+slot prompt_clear: id  0 | task 80 | clearing prompt with 54 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 51754485
+slot launch_slot_: id  0 | task 82 | processing task, is_child = 0
+slot   operator(): id  0 | task 82 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 82 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 82 | stop processing: n_tokens = 17, truncated = 0
+slot prompt_clear: id  0 | task 82 | clearing prompt with 17 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 51771771
+slot launch_slot_: id  0 | task 84 | processing task, is_child = 0
+slot   operator(): id  0 | task 84 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 16
+slot   operator(): id  0 | task 84 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 84 | stop processing: n_tokens = 16, truncated = 0
+slot prompt_clear: id  0 | task 84 | clearing prompt with 16 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 51820300
+slot launch_slot_: id  0 | task 86 | processing task, is_child = 0
+slot   operator(): id  0 | task 86 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 75
+slot   operator(): id  0 | task 86 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 86 | stop processing: n_tokens = 75, truncated = 0
+slot prompt_clear: id  0 | task 86 | clearing prompt with 75 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 51836591
+slot launch_slot_: id  0 | task 88 | processing task, is_child = 0
+slot   operator(): id  0 | task 88 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 88 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 88 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 88 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:04:56 | 200 | 286.22ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:07:13.767+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+time=2026-12-17T17:07:13.767+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+time=2026-12-17T17:07:13.767+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:07:13.767+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 51855438
+slot launch_slot_: id  0 | task 90 | processing task, is_child = 0
+slot   operator(): id  0 | task 90 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 19
+slot   operator(): id  0 | task 90 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 90 | stop processing: n_tokens = 19, truncated = 0
+slot prompt_clear: id  0 | task 90 | clearing prompt with 19 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 189576935
+slot launch_slot_: id  0 | task 92 | processing task, is_child = 0
+slot   operator(): id  0 | task 92 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 92 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 92 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 92 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 189595614
+slot launch_slot_: id  0 | task 94 | processing task, is_child = 0
+slot   operator(): id  0 | task 94 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 94 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 94 | stop processing: n_tokens = 18, truncated = 0
+slot prompt_clear: id  0 | task 94 | clearing prompt with 18 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 189614011
+slot launch_slot_: id  0 | task 96 | processing task, is_child = 0
+slot   operator(): id  0 | task 96 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 96 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 96 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 96 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 189645729
+slot launch_slot_: id  0 | task 98 | processing task, is_child = 0
+slot   operator(): id  0 | task 98 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 77
+slot   operator(): id  0 | task 98 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 98 | stop processing: n_tokens = 77, truncated = 0
+slot prompt_clear: id  0 | task 98 | clearing prompt with 77 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 189671869
+slot launch_slot_: id  0 | task 100 | processing task, is_child = 0
+slot   operator(): id  0 | task 100 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 71
+slot   operator(): id  0 | task 100 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 100 | stop processing: n_tokens = 71, truncated = 0
+slot prompt_clear: id  0 | task 100 | clearing prompt with 71 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 189692516
+slot launch_slot_: id  0 | task 102 | processing task, is_child = 0
+slot   operator(): id  0 | task 102 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 45
+slot   operator(): id  0 | task 102 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 102 | stop processing: n_tokens = 45, truncated = 0
+slot prompt_clear: id  0 | task 102 | clearing prompt with 45 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 189711971
+slot launch_slot_: id  0 | task 104 | processing task, is_child = 0
+slot   operator(): id  0 | task 104 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 14
+slot   operator(): id  0 | task 104 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 104 | stop processing: n_tokens = 14, truncated = 0
+slot prompt_clear: id  0 | task 104 | clearing prompt with 14 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 189741598
+slot launch_slot_: id  0 | task 106 | processing task, is_child = 0
+slot   operator(): id  0 | task 106 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 16
+slot   operator(): id  0 | task 106 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 106 | stop processing: n_tokens = 16, truncated = 0
+slot prompt_clear: id  0 | task 106 | clearing prompt with 16 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 189760055
+slot launch_slot_: id  0 | task 108 | processing task, is_child = 0
+slot   operator(): id  0 | task 108 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 77
+slot   operator(): id  0 | task 108 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 108 | stop processing: n_tokens = 77, truncated = 0
+slot prompt_clear: id  0 | task 108 | clearing prompt with 77 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 189791022
+slot launch_slot_: id  0 | task 110 | processing task, is_child = 0
+slot   operator(): id  0 | task 110 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 110 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 110 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 110 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:07:14 | 200 | 604.09ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:08:43.755+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:08:43.755+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:08:43.755+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+time=2026-12-17T17:08:43.755+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 189820297
+slot launch_slot_: id  0 | task 112 | processing task, is_child = 0
+slot   operator(): id  0 | task 112 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 112 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 112 | stop processing: n_tokens = 18, truncated = 0
+slot prompt_clear: id  0 | task 112 | clearing prompt with 18 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 279404138
+slot launch_slot_: id  0 | task 114 | processing task, is_child = 0
+slot   operator(): id  0 | task 114 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 10
+slot   operator(): id  0 | task 114 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 114 | stop processing: n_tokens = 10, truncated = 0
+slot prompt_clear: id  0 | task 114 | clearing prompt with 10 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 279549017
+slot launch_slot_: id  0 | task 116 | processing task, is_child = 0
+slot   operator(): id  0 | task 116 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 116 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 116 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 116 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 279561382
+slot launch_slot_: id  0 | task 118 | processing task, is_child = 0
+slot   operator(): id  0 | task 118 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 118 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 118 | stop processing: n_tokens = 20, truncated = 0
+slot prompt_clear: id  0 | task 118 | clearing prompt with 20 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 279572777
+slot launch_slot_: id  0 | task 120 | processing task, is_child = 0
+slot   operator(): id  0 | task 120 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 61
+slot   operator(): id  0 | task 120 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 120 | stop processing: n_tokens = 61, truncated = 0
+slot prompt_clear: id  0 | task 120 | clearing prompt with 61 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 279584672
+slot launch_slot_: id  0 | task 122 | processing task, is_child = 0
+slot   operator(): id  0 | task 122 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 122 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 122 | stop processing: n_tokens = 18, truncated = 0
+slot prompt_clear: id  0 | task 122 | clearing prompt with 18 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 279596006
+slot launch_slot_: id  0 | task 124 | processing task, is_child = 0
+slot   operator(): id  0 | task 124 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 78
+slot   operator(): id  0 | task 124 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 124 | stop processing: n_tokens = 78, truncated = 0
+slot prompt_clear: id  0 | task 124 | clearing prompt with 78 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 279610136
+slot launch_slot_: id  0 | task 126 | processing task, is_child = 0
+slot   operator(): id  0 | task 126 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 77
+slot   operator(): id  0 | task 126 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 126 | stop processing: n_tokens = 77, truncated = 0
+slot prompt_clear: id  0 | task 126 | clearing prompt with 77 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 279627666
+slot launch_slot_: id  0 | task 128 | processing task, is_child = 0
+slot   operator(): id  0 | task 128 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 13
+slot   operator(): id  0 | task 128 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 128 | stop processing: n_tokens = 13, truncated = 0
+slot prompt_clear: id  0 | task 128 | clearing prompt with 13 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 279641276
+slot launch_slot_: id  0 | task 130 | processing task, is_child = 0
+slot   operator(): id  0 | task 130 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 14
+slot   operator(): id  0 | task 130 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 130 | stop processing: n_tokens = 14, truncated = 0
+slot prompt_clear: id  0 | task 130 | clearing prompt with 14 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 279654027
+slot launch_slot_: id  0 | task 132 | processing task, is_child = 0
+slot   operator(): id  0 | task 132 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 132 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 132 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 132 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:08:44 | 200 | 461.08ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:09:17.411+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:09:17.411+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:09:17.411+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+time=2026-12-17T17:09:17.411+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 279670344
+slot launch_slot_: id  0 | task 134 | processing task, is_child = 0
+slot   operator(): id  0 | task 134 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 134 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 134 | stop processing: n_tokens = 22, truncated = 0
+slot prompt_clear: id  0 | task 134 | clearing prompt with 22 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 313146300
+slot launch_slot_: id  0 | task 136 | processing task, is_child = 0
+slot   operator(): id  0 | task 136 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 19
+slot   operator(): id  0 | task 136 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 136 | stop processing: n_tokens = 19, truncated = 0
+slot prompt_clear: id  0 | task 136 | clearing prompt with 19 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 313167342
+slot launch_slot_: id  0 | task 138 | processing task, is_child = 0
+slot   operator(): id  0 | task 138 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 15
+slot   operator(): id  0 | task 138 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 138 | stop processing: n_tokens = 15, truncated = 0
+slot prompt_clear: id  0 | task 138 | clearing prompt with 15 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 313208998
+slot launch_slot_: id  0 | task 140 | processing task, is_child = 0
+slot   operator(): id  0 | task 140 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 140 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 140 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 140 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 313234712
+slot launch_slot_: id  0 | task 142 | processing task, is_child = 0
+slot   operator(): id  0 | task 142 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 32
+slot   operator(): id  0 | task 142 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 142 | stop processing: n_tokens = 32, truncated = 0
+slot prompt_clear: id  0 | task 142 | clearing prompt with 32 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 313264134
+slot launch_slot_: id  0 | task 144 | processing task, is_child = 0
+slot   operator(): id  0 | task 144 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 93
+slot   operator(): id  0 | task 144 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 144 | stop processing: n_tokens = 93, truncated = 0
+slot prompt_clear: id  0 | task 144 | clearing prompt with 93 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 313289638
+slot launch_slot_: id  0 | task 146 | processing task, is_child = 0
+slot   operator(): id  0 | task 146 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 146 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 146 | stop processing: n_tokens = 17, truncated = 0
+slot prompt_clear: id  0 | task 146 | clearing prompt with 17 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 313309778
+slot launch_slot_: id  0 | task 148 | processing task, is_child = 0
+slot   operator(): id  0 | task 148 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 148 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 148 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 148 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 313329336
+slot launch_slot_: id  0 | task 150 | processing task, is_child = 0
+slot   operator(): id  0 | task 150 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 97
+slot   operator(): id  0 | task 150 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 150 | stop processing: n_tokens = 97, truncated = 0
+slot prompt_clear: id  0 | task 150 | clearing prompt with 97 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 313344357
+slot launch_slot_: id  0 | task 152 | processing task, is_child = 0
+slot   operator(): id  0 | task 152 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 76
+slot   operator(): id  0 | task 152 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 152 | stop processing: n_tokens = 76, truncated = 0
+slot prompt_clear: id  0 | task 152 | clearing prompt with 76 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 313365652
+slot launch_slot_: id  0 | task 154 | processing task, is_child = 0
+slot   operator(): id  0 | task 154 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 154 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 154 | stop processing: n_tokens = 17, truncated = 0
+slot prompt_clear: id  0 | task 154 | clearing prompt with 17 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:09:17 | 200 | 530.66ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:09:34.098+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:09:34.098+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+time=2026-12-17T17:09:34.098+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:09:34.098+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 313390808
+slot launch_slot_: id  0 | task 156 | processing task, is_child = 0
+slot   operator(): id  0 | task 156 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 156 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 156 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 156 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 329738190
+slot launch_slot_: id  0 | task 158 | processing task, is_child = 0
+slot   operator(): id  0 | task 158 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 19
+slot   operator(): id  0 | task 158 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 158 | stop processing: n_tokens = 19, truncated = 0
+slot prompt_clear: id  0 | task 158 | clearing prompt with 19 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 329752652
+slot launch_slot_: id  0 | task 160 | processing task, is_child = 0
+slot   operator(): id  0 | task 160 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 160 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 160 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 160 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 329765987
+slot launch_slot_: id  0 | task 162 | processing task, is_child = 0
+slot   operator(): id  0 | task 162 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 162 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 162 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 162 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 329786521
+slot launch_slot_: id  0 | task 164 | processing task, is_child = 0
+slot   operator(): id  0 | task 164 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 45
+slot   operator(): id  0 | task 164 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 164 | stop processing: n_tokens = 45, truncated = 0
+slot prompt_clear: id  0 | task 164 | clearing prompt with 45 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 329803857
+slot launch_slot_: id  0 | task 166 | processing task, is_child = 0
+slot   operator(): id  0 | task 166 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 21
+slot   operator(): id  0 | task 166 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 166 | stop processing: n_tokens = 21, truncated = 0
+slot prompt_clear: id  0 | task 166 | clearing prompt with 21 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 329820943
+slot launch_slot_: id  0 | task 168 | processing task, is_child = 0
+slot   operator(): id  0 | task 168 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 77
+slot   operator(): id  0 | task 168 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 168 | stop processing: n_tokens = 77, truncated = 0
+slot prompt_clear: id  0 | task 168 | clearing prompt with 77 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 329837828
+slot launch_slot_: id  0 | task 170 | processing task, is_child = 0
+slot   operator(): id  0 | task 170 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 77
+slot   operator(): id  0 | task 170 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 170 | stop processing: n_tokens = 77, truncated = 0
+slot prompt_clear: id  0 | task 170 | clearing prompt with 77 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 329852758
+slot launch_slot_: id  0 | task 172 | processing task, is_child = 0
+slot   operator(): id  0 | task 172 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 71
+slot   operator(): id  0 | task 172 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 172 | stop processing: n_tokens = 71, truncated = 0
+slot prompt_clear: id  0 | task 172 | clearing prompt with 71 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 329867902
+slot launch_slot_: id  0 | task 174 | processing task, is_child = 0
+slot   operator(): id  0 | task 174 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 174 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 174 | stop processing: n_tokens = 18, truncated = 0
+slot prompt_clear: id  0 | task 174 | clearing prompt with 18 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 329887535
+slot launch_slot_: id  0 | task 176 | processing task, is_child = 0
+slot   operator(): id  0 | task 176 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 176 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 176 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 176 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:09:34 | 200 | 354.58ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:11:00.490+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+time=2026-12-17T17:11:00.490+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+time=2026-12-17T17:11:00.490+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:11:00.490+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 329906685
+slot launch_slot_: id  0 | task 178 | processing task, is_child = 0
+slot   operator(): id  0 | task 178 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 178 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 178 | stop processing: n_tokens = 20, truncated = 0
+slot prompt_clear: id  0 | task 178 | clearing prompt with 20 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 416216037
+slot launch_slot_: id  0 | task 180 | processing task, is_child = 0
+slot   operator(): id  0 | task 180 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 61
+slot   operator(): id  0 | task 180 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 180 | stop processing: n_tokens = 61, truncated = 0
+slot prompt_clear: id  0 | task 180 | clearing prompt with 61 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 416318347
+slot launch_slot_: id  0 | task 182 | processing task, is_child = 0
+slot   operator(): id  0 | task 182 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 182 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 182 | stop processing: n_tokens = 17, truncated = 0
+slot prompt_clear: id  0 | task 182 | clearing prompt with 17 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 416333611
+slot launch_slot_: id  0 | task 184 | processing task, is_child = 0
+slot   operator(): id  0 | task 184 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 184 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 184 | stop processing: n_tokens = 18, truncated = 0
+slot prompt_clear: id  0 | task 184 | clearing prompt with 18 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 416347800
+slot launch_slot_: id  0 | task 186 | processing task, is_child = 0
+slot   operator(): id  0 | task 186 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 10
+slot   operator(): id  0 | task 186 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 186 | stop processing: n_tokens = 10, truncated = 0
+slot prompt_clear: id  0 | task 186 | clearing prompt with 10 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 416359066
+slot launch_slot_: id  0 | task 188 | processing task, is_child = 0
+slot   operator(): id  0 | task 188 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 19
+slot   operator(): id  0 | task 188 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 188 | stop processing: n_tokens = 19, truncated = 0
+slot prompt_clear: id  0 | task 188 | clearing prompt with 19 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 416376697
+slot launch_slot_: id  0 | task 190 | processing task, is_child = 0
+slot   operator(): id  0 | task 190 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 13
+slot   operator(): id  0 | task 190 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 190 | stop processing: n_tokens = 13, truncated = 0
+slot prompt_clear: id  0 | task 190 | clearing prompt with 13 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 416389093
+slot launch_slot_: id  0 | task 192 | processing task, is_child = 0
+slot   operator(): id  0 | task 192 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 78
+slot   operator(): id  0 | task 192 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 192 | stop processing: n_tokens = 78, truncated = 0
+slot prompt_clear: id  0 | task 192 | clearing prompt with 78 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 416405905
+slot launch_slot_: id  0 | task 194 | processing task, is_child = 0
+slot   operator(): id  0 | task 194 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 14
+slot   operator(): id  0 | task 194 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 194 | stop processing: n_tokens = 14, truncated = 0
+slot prompt_clear: id  0 | task 194 | clearing prompt with 14 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 416418897
+slot launch_slot_: id  0 | task 196 | processing task, is_child = 0
+slot   operator(): id  0 | task 196 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 77
+slot   operator(): id  0 | task 196 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 196 | stop processing: n_tokens = 77, truncated = 0
+slot prompt_clear: id  0 | task 196 | clearing prompt with 77 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 416434679
+slot launch_slot_: id  0 | task 198 | processing task, is_child = 0
+slot   operator(): id  0 | task 198 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 198 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 198 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 198 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:11:00 | 200 | 509.04ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:11:24.290+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:11:24.290+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:11:24.290+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+time=2026-12-17T17:11:24.290+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 416452493
+slot launch_slot_: id  0 | task 200 | processing task, is_child = 0
+slot   operator(): id  0 | task 200 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 200 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 200 | stop processing: n_tokens = 17, truncated = 0
+slot prompt_clear: id  0 | task 200 | clearing prompt with 17 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 440064843
+slot launch_slot_: id  0 | task 202 | processing task, is_child = 0
+slot   operator(): id  0 | task 202 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 32
+slot   operator(): id  0 | task 202 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 202 | stop processing: n_tokens = 32, truncated = 0
+slot prompt_clear: id  0 | task 202 | clearing prompt with 32 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 440117025
+slot launch_slot_: id  0 | task 204 | processing task, is_child = 0
+slot   operator(): id  0 | task 204 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 76
+slot   operator(): id  0 | task 204 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 204 | stop processing: n_tokens = 76, truncated = 0
+slot prompt_clear: id  0 | task 204 | clearing prompt with 76 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 440135628
+slot launch_slot_: id  0 | task 206 | processing task, is_child = 0
+slot   operator(): id  0 | task 206 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 206 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 206 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 206 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 440154190
+slot launch_slot_: id  0 | task 208 | processing task, is_child = 0
+slot   operator(): id  0 | task 208 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 208 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 208 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 208 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 440171498
+slot launch_slot_: id  0 | task 210 | processing task, is_child = 0
+slot   operator(): id  0 | task 210 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 93
+slot   operator(): id  0 | task 210 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 210 | stop processing: n_tokens = 93, truncated = 0
+slot prompt_clear: id  0 | task 210 | clearing prompt with 93 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 440189746
+slot launch_slot_: id  0 | task 212 | processing task, is_child = 0
+slot   operator(): id  0 | task 212 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 97
+slot   operator(): id  0 | task 212 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 212 | stop processing: n_tokens = 97, truncated = 0
+slot prompt_clear: id  0 | task 212 | clearing prompt with 97 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 440207455
+slot launch_slot_: id  0 | task 214 | processing task, is_child = 0
+slot   operator(): id  0 | task 214 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 214 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 214 | stop processing: n_tokens = 20, truncated = 0
+slot prompt_clear: id  0 | task 214 | clearing prompt with 20 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 440226440
+slot launch_slot_: id  0 | task 216 | processing task, is_child = 0
+slot   operator(): id  0 | task 216 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 23
+slot   operator(): id  0 | task 216 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 216 | stop processing: n_tokens = 23, truncated = 0
+slot prompt_clear: id  0 | task 216 | clearing prompt with 23 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 440246317
+slot launch_slot_: id  0 | task 218 | processing task, is_child = 0
+slot   operator(): id  0 | task 218 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 218 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 218 | stop processing: n_tokens = 22, truncated = 0
+slot prompt_clear: id  0 | task 218 | clearing prompt with 22 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 440261035
+slot launch_slot_: id  0 | task 220 | processing task, is_child = 0
+slot   operator(): id  0 | task 220 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 23
+slot   operator(): id  0 | task 220 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 220 | stop processing: n_tokens = 23, truncated = 0
+slot prompt_clear: id  0 | task 220 | clearing prompt with 23 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:11:24 | 200 | 533.23ms |       127.0.0.1 | POST     "/api/embed"
+[GIN] 2026/12/17 - 17:13:56 | 200 |  15.03ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/12/17 - 17:13:56 | 200 |  10.47ms |       127.0.0.1 | GET      "/api/tags"
+time=2026-12-17T17:14:35.730+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+time=2026-12-17T17:14:35.730+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:14:35.730+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:14:35.730+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 440278475
+slot launch_slot_: id  0 | task 222 | processing task, is_child = 0
+slot   operator(): id  0 | task 222 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 39
+slot   operator(): id  0 | task 222 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 222 | stop processing: n_tokens = 39, truncated = 0
+slot prompt_clear: id  0 | task 222 | clearing prompt with 39 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631429703
+slot launch_slot_: id  0 | task 224 | processing task, is_child = 0
+slot   operator(): id  0 | task 224 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 10
+slot   operator(): id  0 | task 224 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 224 | stop processing: n_tokens = 10, truncated = 0
+slot prompt_clear: id  0 | task 224 | clearing prompt with 10 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631441550
+slot launch_slot_: id  0 | task 226 | processing task, is_child = 0
+slot   operator(): id  0 | task 226 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 56
+slot   operator(): id  0 | task 226 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 226 | stop processing: n_tokens = 56, truncated = 0
+slot prompt_clear: id  0 | task 226 | clearing prompt with 56 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631479172
+slot launch_slot_: id  0 | task 228 | processing task, is_child = 0
+slot   operator(): id  0 | task 228 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 14
+slot   operator(): id  0 | task 228 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 228 | stop processing: n_tokens = 14, truncated = 0
+slot prompt_clear: id  0 | task 228 | clearing prompt with 14 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631495047
+slot launch_slot_: id  0 | task 230 | processing task, is_child = 0
+slot   operator(): id  0 | task 230 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 21
+slot   operator(): id  0 | task 230 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 230 | stop processing: n_tokens = 21, truncated = 0
+slot prompt_clear: id  0 | task 230 | clearing prompt with 21 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631512156
+slot launch_slot_: id  0 | task 232 | processing task, is_child = 0
+slot   operator(): id  0 | task 232 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 55
+slot   operator(): id  0 | task 232 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 232 | stop processing: n_tokens = 55, truncated = 0
+slot prompt_clear: id  0 | task 232 | clearing prompt with 55 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631527237
+slot launch_slot_: id  0 | task 234 | processing task, is_child = 0
+slot   operator(): id  0 | task 234 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 21
+slot   operator(): id  0 | task 234 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 234 | stop processing: n_tokens = 21, truncated = 0
+slot prompt_clear: id  0 | task 234 | clearing prompt with 21 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631543322
+slot launch_slot_: id  0 | task 236 | processing task, is_child = 0
+slot   operator(): id  0 | task 236 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 13
+slot   operator(): id  0 | task 236 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 236 | stop processing: n_tokens = 13, truncated = 0
+slot prompt_clear: id  0 | task 236 | clearing prompt with 13 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631558824
+slot launch_slot_: id  0 | task 238 | processing task, is_child = 0
+slot   operator(): id  0 | task 238 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 10
+slot   operator(): id  0 | task 238 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 238 | stop processing: n_tokens = 10, truncated = 0
+slot prompt_clear: id  0 | task 238 | clearing prompt with 10 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631574160
+slot launch_slot_: id  0 | task 240 | processing task, is_child = 0
+slot   operator(): id  0 | task 240 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 240 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 240 | stop processing: n_tokens = 22, truncated = 0
+slot prompt_clear: id  0 | task 240 | clearing prompt with 22 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631591442
+slot launch_slot_: id  0 | task 242 | processing task, is_child = 0
+slot   operator(): id  0 | task 242 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 42
+slot   operator(): id  0 | task 242 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 242 | stop processing: n_tokens = 42, truncated = 0
+slot prompt_clear: id  0 | task 242 | clearing prompt with 42 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631607802
+slot launch_slot_: id  0 | task 244 | processing task, is_child = 0
+slot   operator(): id  0 | task 244 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 244 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 244 | stop processing: n_tokens = 20, truncated = 0
+slot prompt_clear: id  0 | task 244 | clearing prompt with 20 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631626639
+slot launch_slot_: id  0 | task 246 | processing task, is_child = 0
+slot   operator(): id  0 | task 246 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 19
+slot   operator(): id  0 | task 246 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 246 | stop processing: n_tokens = 19, truncated = 0
+slot prompt_clear: id  0 | task 246 | clearing prompt with 19 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631643411
+slot launch_slot_: id  0 | task 248 | processing task, is_child = 0
+slot   operator(): id  0 | task 248 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 248 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 248 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 248 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631679348
+slot launch_slot_: id  0 | task 250 | processing task, is_child = 0
+slot   operator(): id  0 | task 250 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 23
+slot   operator(): id  0 | task 250 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 250 | stop processing: n_tokens = 23, truncated = 0
+slot prompt_clear: id  0 | task 250 | clearing prompt with 23 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631693083
+slot launch_slot_: id  0 | task 252 | processing task, is_child = 0
+slot   operator(): id  0 | task 252 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 15
+slot   operator(): id  0 | task 252 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 252 | stop processing: n_tokens = 15, truncated = 0
+slot prompt_clear: id  0 | task 252 | clearing prompt with 15 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631709774
+slot launch_slot_: id  0 | task 254 | processing task, is_child = 0
+slot   operator(): id  0 | task 254 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 44
+slot   operator(): id  0 | task 254 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 254 | stop processing: n_tokens = 44, truncated = 0
+slot prompt_clear: id  0 | task 254 | clearing prompt with 44 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631725223
+slot launch_slot_: id  0 | task 256 | processing task, is_child = 0
+slot   operator(): id  0 | task 256 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 256 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 256 | stop processing: n_tokens = 18, truncated = 0
+slot prompt_clear: id  0 | task 256 | clearing prompt with 18 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631743432
+slot launch_slot_: id  0 | task 258 | processing task, is_child = 0
+slot   operator(): id  0 | task 258 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 38
+slot   operator(): id  0 | task 258 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 258 | stop processing: n_tokens = 38, truncated = 0
+slot prompt_clear: id  0 | task 258 | clearing prompt with 38 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:14:36 | 200 | 580.41ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:14:43.356+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:14:43.356+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:14:43.356+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+time=2026-12-17T17:14:43.356+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 631760775
+slot launch_slot_: id  0 | task 260 | processing task, is_child = 0
+slot   operator(): id  0 | task 260 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 33
+slot   operator(): id  0 | task 260 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 260 | stop processing: n_tokens = 33, truncated = 0
+slot prompt_clear: id  0 | task 260 | clearing prompt with 33 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639044285
+slot launch_slot_: id  0 | task 262 | processing task, is_child = 0
+slot   operator(): id  0 | task 262 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 25
+slot   operator(): id  0 | task 262 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 262 | stop processing: n_tokens = 25, truncated = 0
+slot prompt_clear: id  0 | task 262 | clearing prompt with 25 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639062691
+slot launch_slot_: id  0 | task 264 | processing task, is_child = 0
+slot   operator(): id  0 | task 264 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 264 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 264 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 264 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639078509
+slot launch_slot_: id  0 | task 266 | processing task, is_child = 0
+slot   operator(): id  0 | task 266 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 55
+slot   operator(): id  0 | task 266 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 266 | stop processing: n_tokens = 55, truncated = 0
+slot prompt_clear: id  0 | task 266 | clearing prompt with 55 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639097532
+slot launch_slot_: id  0 | task 268 | processing task, is_child = 0
+slot   operator(): id  0 | task 268 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 268 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 268 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 268 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639124358
+slot launch_slot_: id  0 | task 270 | processing task, is_child = 0
+slot   operator(): id  0 | task 270 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 55
+slot   operator(): id  0 | task 270 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 270 | stop processing: n_tokens = 55, truncated = 0
+slot prompt_clear: id  0 | task 270 | clearing prompt with 55 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639144307
+slot launch_slot_: id  0 | task 272 | processing task, is_child = 0
+slot   operator(): id  0 | task 272 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 272 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 272 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 272 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639158712
+slot launch_slot_: id  0 | task 274 | processing task, is_child = 0
+slot   operator(): id  0 | task 274 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 49
+slot   operator(): id  0 | task 274 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 274 | stop processing: n_tokens = 49, truncated = 0
+slot prompt_clear: id  0 | task 274 | clearing prompt with 49 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639173324
+slot launch_slot_: id  0 | task 276 | processing task, is_child = 0
+slot   operator(): id  0 | task 276 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 38
+slot   operator(): id  0 | task 276 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 276 | stop processing: n_tokens = 38, truncated = 0
+slot prompt_clear: id  0 | task 276 | clearing prompt with 38 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639197086
+slot launch_slot_: id  0 | task 278 | processing task, is_child = 0
+slot   operator(): id  0 | task 278 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 45
+slot   operator(): id  0 | task 278 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 278 | stop processing: n_tokens = 45, truncated = 0
+slot prompt_clear: id  0 | task 278 | clearing prompt with 45 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639213285
+slot launch_slot_: id  0 | task 280 | processing task, is_child = 0
+slot   operator(): id  0 | task 280 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 280 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 280 | stop processing: n_tokens = 22, truncated = 0
+slot prompt_clear: id  0 | task 280 | clearing prompt with 22 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639230122
+slot launch_slot_: id  0 | task 282 | processing task, is_child = 0
+slot   operator(): id  0 | task 282 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 46
+slot   operator(): id  0 | task 282 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 282 | stop processing: n_tokens = 46, truncated = 0
+slot prompt_clear: id  0 | task 282 | clearing prompt with 46 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639244813
+slot launch_slot_: id  0 | task 284 | processing task, is_child = 0
+slot   operator(): id  0 | task 284 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 29
+slot   operator(): id  0 | task 284 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 284 | stop processing: n_tokens = 29, truncated = 0
+slot prompt_clear: id  0 | task 284 | clearing prompt with 29 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639264855
+slot launch_slot_: id  0 | task 286 | processing task, is_child = 0
+slot   operator(): id  0 | task 286 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 26
+slot   operator(): id  0 | task 286 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 286 | stop processing: n_tokens = 26, truncated = 0
+slot prompt_clear: id  0 | task 286 | clearing prompt with 26 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639278931
+slot launch_slot_: id  0 | task 288 | processing task, is_child = 0
+slot   operator(): id  0 | task 288 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 288 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 288 | stop processing: n_tokens = 22, truncated = 0
+slot prompt_clear: id  0 | task 288 | clearing prompt with 22 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639292545
+slot launch_slot_: id  0 | task 290 | processing task, is_child = 0
+slot   operator(): id  0 | task 290 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 290 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 290 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 290 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:14:43 | 200 | 501.07ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:14:54.173+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:14:54.173+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:14:54.173+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+time=2026-12-17T17:14:54.173+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 639310432
+slot launch_slot_: id  0 | task 292 | processing task, is_child = 0
+slot   operator(): id  0 | task 292 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 29
+slot   operator(): id  0 | task 292 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 292 | stop processing: n_tokens = 29, truncated = 0
+slot prompt_clear: id  0 | task 292 | clearing prompt with 29 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 649822931
+slot launch_slot_: id  0 | task 294 | processing task, is_child = 0
+slot   operator(): id  0 | task 294 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 294 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 294 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 294 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 649837923
+slot launch_slot_: id  0 | task 296 | processing task, is_child = 0
+slot   operator(): id  0 | task 296 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 32
+slot   operator(): id  0 | task 296 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 296 | stop processing: n_tokens = 32, truncated = 0
+slot prompt_clear: id  0 | task 296 | clearing prompt with 32 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 649854389
+slot launch_slot_: id  0 | task 298 | processing task, is_child = 0
+slot   operator(): id  0 | task 298 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 54
+slot   operator(): id  0 | task 298 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 298 | stop processing: n_tokens = 54, truncated = 0
+slot prompt_clear: id  0 | task 298 | clearing prompt with 54 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 649873649
+slot launch_slot_: id  0 | task 300 | processing task, is_child = 0
+slot   operator(): id  0 | task 300 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 16
+slot   operator(): id  0 | task 300 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 300 | stop processing: n_tokens = 16, truncated = 0
+slot prompt_clear: id  0 | task 300 | clearing prompt with 16 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 649888655
+slot launch_slot_: id  0 | task 302 | processing task, is_child = 0
+slot   operator(): id  0 | task 302 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 75
+slot   operator(): id  0 | task 302 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 302 | stop processing: n_tokens = 75, truncated = 0
+slot prompt_clear: id  0 | task 302 | clearing prompt with 75 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 649903334
+slot launch_slot_: id  0 | task 304 | processing task, is_child = 0
+slot   operator(): id  0 | task 304 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 14
+slot   operator(): id  0 | task 304 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 304 | stop processing: n_tokens = 14, truncated = 0
+slot prompt_clear: id  0 | task 304 | clearing prompt with 14 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 649914849
+slot launch_slot_: id  0 | task 306 | processing task, is_child = 0
+slot   operator(): id  0 | task 306 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 30
+slot   operator(): id  0 | task 306 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 306 | stop processing: n_tokens = 30, truncated = 0
+slot prompt_clear: id  0 | task 306 | clearing prompt with 30 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 649929155
+slot launch_slot_: id  0 | task 308 | processing task, is_child = 0
+slot   operator(): id  0 | task 308 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 44
+slot   operator(): id  0 | task 308 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 308 | stop processing: n_tokens = 44, truncated = 0
+slot prompt_clear: id  0 | task 308 | clearing prompt with 44 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 649943829
+slot launch_slot_: id  0 | task 310 | processing task, is_child = 0
+slot   operator(): id  0 | task 310 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 310 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 310 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 310 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 649955576
+slot launch_slot_: id  0 | task 312 | processing task, is_child = 0
+slot   operator(): id  0 | task 312 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 312 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 312 | stop processing: n_tokens = 17, truncated = 0
+slot prompt_clear: id  0 | task 312 | clearing prompt with 17 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 649968583
+slot launch_slot_: id  0 | task 314 | processing task, is_child = 0
+slot   operator(): id  0 | task 314 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 71
+slot   operator(): id  0 | task 314 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 314 | stop processing: n_tokens = 71, truncated = 0
+slot prompt_clear: id  0 | task 314 | clearing prompt with 71 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 649981742
+slot launch_slot_: id  0 | task 316 | processing task, is_child = 0
+slot   operator(): id  0 | task 316 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 316 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 316 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 316 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 649993935
+slot launch_slot_: id  0 | task 318 | processing task, is_child = 0
+slot   operator(): id  0 | task 318 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 318 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 318 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 318 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 650007721
+slot launch_slot_: id  0 | task 320 | processing task, is_child = 0
+slot   operator(): id  0 | task 320 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 320 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 320 | stop processing: n_tokens = 17, truncated = 0
+slot prompt_clear: id  0 | task 320 | clearing prompt with 17 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 650021112
+slot launch_slot_: id  0 | task 322 | processing task, is_child = 0
+slot   operator(): id  0 | task 322 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 55
+slot   operator(): id  0 | task 322 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 322 | stop processing: n_tokens = 55, truncated = 0
+slot prompt_clear: id  0 | task 322 | clearing prompt with 55 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:14:54 | 200 | 407.53ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:17:41.090+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:17:41.091+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+time=2026-12-17T17:17:41.091+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+time=2026-12-17T17:17:41.091+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 650034230
+slot launch_slot_: id  0 | task 324 | processing task, is_child = 0
+slot   operator(): id  0 | task 324 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 324 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 324 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 324 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 816699735
+slot launch_slot_: id  0 | task 326 | processing task, is_child = 0
+slot   operator(): id  0 | task 326 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 45
+slot   operator(): id  0 | task 326 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 326 | stop processing: n_tokens = 45, truncated = 0
+slot prompt_clear: id  0 | task 326 | clearing prompt with 45 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 816775555
+slot launch_slot_: id  0 | task 328 | processing task, is_child = 0
+slot   operator(): id  0 | task 328 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 15
+slot   operator(): id  0 | task 328 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 328 | stop processing: n_tokens = 15, truncated = 0
+slot prompt_clear: id  0 | task 328 | clearing prompt with 15 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 816785627
+slot launch_slot_: id  0 | task 330 | processing task, is_child = 0
+slot   operator(): id  0 | task 330 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 77
+slot   operator(): id  0 | task 330 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 330 | stop processing: n_tokens = 77, truncated = 0
+slot prompt_clear: id  0 | task 330 | clearing prompt with 77 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 816802923
+slot launch_slot_: id  0 | task 332 | processing task, is_child = 0
+slot   operator(): id  0 | task 332 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 77
+slot   operator(): id  0 | task 332 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 332 | stop processing: n_tokens = 77, truncated = 0
+slot prompt_clear: id  0 | task 332 | clearing prompt with 77 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 816816764
+slot launch_slot_: id  0 | task 334 | processing task, is_child = 0
+slot   operator(): id  0 | task 334 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 334 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 334 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 334 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 816833296
+slot launch_slot_: id  0 | task 336 | processing task, is_child = 0
+slot   operator(): id  0 | task 336 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 19
+slot   operator(): id  0 | task 336 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 336 | stop processing: n_tokens = 19, truncated = 0
+slot prompt_clear: id  0 | task 336 | clearing prompt with 19 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 816847938
+slot launch_slot_: id  0 | task 338 | processing task, is_child = 0
+slot   operator(): id  0 | task 338 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 71
+slot   operator(): id  0 | task 338 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 338 | stop processing: n_tokens = 71, truncated = 0
+slot prompt_clear: id  0 | task 338 | clearing prompt with 71 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 816859554
+slot launch_slot_: id  0 | task 340 | processing task, is_child = 0
+slot   operator(): id  0 | task 340 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 16
+slot   operator(): id  0 | task 340 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 340 | stop processing: n_tokens = 16, truncated = 0
+slot prompt_clear: id  0 | task 340 | clearing prompt with 16 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 816871444
+slot launch_slot_: id  0 | task 342 | processing task, is_child = 0
+slot   operator(): id  0 | task 342 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 342 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 342 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 342 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 816882728
+slot launch_slot_: id  0 | task 344 | processing task, is_child = 0
+slot   operator(): id  0 | task 344 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 16
+slot   operator(): id  0 | task 344 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 344 | stop processing: n_tokens = 16, truncated = 0
+slot prompt_clear: id  0 | task 344 | clearing prompt with 16 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:17:41 | 200 | 349.95ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:18:18.520+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+time=2026-12-17T17:18:18.520+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:18:18.520+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:18:18.520+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 816895236
+slot launch_slot_: id  0 | task 346 | processing task, is_child = 0
+slot   operator(): id  0 | task 346 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 346 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 346 | stop processing: n_tokens = 22, truncated = 0
+slot prompt_clear: id  0 | task 346 | clearing prompt with 22 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 853997967
+slot launch_slot_: id  0 | task 348 | processing task, is_child = 0
+slot   operator(): id  0 | task 348 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 348 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 348 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 348 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 854012939
+slot launch_slot_: id  0 | task 350 | processing task, is_child = 0
+slot   operator(): id  0 | task 350 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 350 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 350 | stop processing: n_tokens = 17, truncated = 0
+slot prompt_clear: id  0 | task 350 | clearing prompt with 17 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 854026567
+slot launch_slot_: id  0 | task 352 | processing task, is_child = 0
+slot   operator(): id  0 | task 352 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 32
+slot   operator(): id  0 | task 352 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 352 | stop processing: n_tokens = 32, truncated = 0
+slot prompt_clear: id  0 | task 352 | clearing prompt with 32 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 854038418
+slot launch_slot_: id  0 | task 354 | processing task, is_child = 0
+slot   operator(): id  0 | task 354 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 354 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 354 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 354 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 854050975
+slot launch_slot_: id  0 | task 356 | processing task, is_child = 0
+slot   operator(): id  0 | task 356 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 97
+slot   operator(): id  0 | task 356 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 356 | stop processing: n_tokens = 97, truncated = 0
+slot prompt_clear: id  0 | task 356 | clearing prompt with 97 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 854064687
+slot launch_slot_: id  0 | task 358 | processing task, is_child = 0
+slot   operator(): id  0 | task 358 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 358 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 358 | stop processing: n_tokens = 17, truncated = 0
+slot prompt_clear: id  0 | task 358 | clearing prompt with 17 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 854076866
+slot launch_slot_: id  0 | task 360 | processing task, is_child = 0
+slot   operator(): id  0 | task 360 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 19
+slot   operator(): id  0 | task 360 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 360 | stop processing: n_tokens = 19, truncated = 0
+slot prompt_clear: id  0 | task 360 | clearing prompt with 19 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 854089669
+slot launch_slot_: id  0 | task 362 | processing task, is_child = 0
+slot   operator(): id  0 | task 362 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 93
+slot   operator(): id  0 | task 362 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 362 | stop processing: n_tokens = 93, truncated = 0
+slot prompt_clear: id  0 | task 362 | clearing prompt with 93 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 854103540
+slot launch_slot_: id  0 | task 364 | processing task, is_child = 0
+slot   operator(): id  0 | task 364 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 76
+slot   operator(): id  0 | task 364 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 364 | stop processing: n_tokens = 76, truncated = 0
+slot prompt_clear: id  0 | task 364 | clearing prompt with 76 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 854117187
+slot launch_slot_: id  0 | task 366 | processing task, is_child = 0
+slot   operator(): id  0 | task 366 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 366 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 366 | stop processing: n_tokens = 17, truncated = 0
+slot prompt_clear: id  0 | task 366 | clearing prompt with 17 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:18:18 | 200 | 154.78ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:18:27.489+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:18:27.489+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:18:27.489+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+time=2026-12-17T17:18:27.489+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 854130344
+slot launch_slot_: id  0 | task 368 | processing task, is_child = 0
+slot   operator(): id  0 | task 368 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 10
+slot   operator(): id  0 | task 368 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 368 | stop processing: n_tokens = 10, truncated = 0
+slot prompt_clear: id  0 | task 368 | clearing prompt with 10 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 863179852
+slot launch_slot_: id  0 | task 370 | processing task, is_child = 0
+slot   operator(): id  0 | task 370 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 370 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 370 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 370 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 863211241
+slot launch_slot_: id  0 | task 372 | processing task, is_child = 0
+slot   operator(): id  0 | task 372 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 61
+slot   operator(): id  0 | task 372 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 372 | stop processing: n_tokens = 61, truncated = 0
+slot prompt_clear: id  0 | task 372 | clearing prompt with 61 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 863227258
+slot launch_slot_: id  0 | task 374 | processing task, is_child = 0
+slot   operator(): id  0 | task 374 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 14
+slot   operator(): id  0 | task 374 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 374 | stop processing: n_tokens = 14, truncated = 0
+slot prompt_clear: id  0 | task 374 | clearing prompt with 14 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 863239746
+slot launch_slot_: id  0 | task 376 | processing task, is_child = 0
+slot   operator(): id  0 | task 376 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 376 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 376 | stop processing: n_tokens = 18, truncated = 0
+slot prompt_clear: id  0 | task 376 | clearing prompt with 18 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 863254217
+slot launch_slot_: id  0 | task 378 | processing task, is_child = 0
+slot   operator(): id  0 | task 378 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 378 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 378 | stop processing: n_tokens = 18, truncated = 0
+slot prompt_clear: id  0 | task 378 | clearing prompt with 18 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 863275149
+slot launch_slot_: id  0 | task 380 | processing task, is_child = 0
+slot   operator(): id  0 | task 380 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 78
+slot   operator(): id  0 | task 380 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 380 | stop processing: n_tokens = 78, truncated = 0
+slot prompt_clear: id  0 | task 380 | clearing prompt with 78 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 863290332
+slot launch_slot_: id  0 | task 382 | processing task, is_child = 0
+slot   operator(): id  0 | task 382 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 77
+slot   operator(): id  0 | task 382 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 382 | stop processing: n_tokens = 77, truncated = 0
+slot prompt_clear: id  0 | task 382 | clearing prompt with 77 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 863306200
+slot launch_slot_: id  0 | task 384 | processing task, is_child = 0
+slot   operator(): id  0 | task 384 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 13
+slot   operator(): id  0 | task 384 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 384 | stop processing: n_tokens = 13, truncated = 0
+slot prompt_clear: id  0 | task 384 | clearing prompt with 13 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 863320404
+slot launch_slot_: id  0 | task 386 | processing task, is_child = 0
+slot   operator(): id  0 | task 386 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 386 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 386 | stop processing: n_tokens = 17, truncated = 0
+slot prompt_clear: id  0 | task 386 | clearing prompt with 17 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 863336939
+slot launch_slot_: id  0 | task 388 | processing task, is_child = 0
+slot   operator(): id  0 | task 388 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 388 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 388 | stop processing: n_tokens = 20, truncated = 0
+slot prompt_clear: id  0 | task 388 | clearing prompt with 20 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:18:27 | 200 | 418.16ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:20:03.833+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:20:03.833+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:20:03.833+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+time=2026-12-17T17:20:03.833+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 863349050
+slot launch_slot_: id  0 | task 390 | processing task, is_child = 0
+slot   operator(): id  0 | task 390 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 390 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 390 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 390 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 959485553
+slot launch_slot_: id  0 | task 392 | processing task, is_child = 0
+slot   operator(): id  0 | task 392 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 29
+slot   operator(): id  0 | task 392 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 392 | stop processing: n_tokens = 29, truncated = 0
+slot prompt_clear: id  0 | task 392 | clearing prompt with 29 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 959535069
+slot launch_slot_: id  0 | task 394 | processing task, is_child = 0
+slot   operator(): id  0 | task 394 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 30
+slot   operator(): id  0 | task 394 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 394 | stop processing: n_tokens = 30, truncated = 0
+slot prompt_clear: id  0 | task 394 | clearing prompt with 30 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 959554746
+slot launch_slot_: id  0 | task 396 | processing task, is_child = 0
+slot   operator(): id  0 | task 396 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 396 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 396 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 396 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 959567442
+slot launch_slot_: id  0 | task 398 | processing task, is_child = 0
+slot   operator(): id  0 | task 398 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 93
+slot   operator(): id  0 | task 398 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 398 | stop processing: n_tokens = 93, truncated = 0
+slot prompt_clear: id  0 | task 398 | clearing prompt with 93 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 959581390
+slot launch_slot_: id  0 | task 400 | processing task, is_child = 0
+slot   operator(): id  0 | task 400 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 32
+slot   operator(): id  0 | task 400 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 400 | stop processing: n_tokens = 32, truncated = 0
+slot prompt_clear: id  0 | task 400 | clearing prompt with 32 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 959595982
+slot launch_slot_: id  0 | task 402 | processing task, is_child = 0
+slot   operator(): id  0 | task 402 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 402 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 402 | stop processing: n_tokens = 22, truncated = 0
+slot prompt_clear: id  0 | task 402 | clearing prompt with 22 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 959610416
+slot launch_slot_: id  0 | task 404 | processing task, is_child = 0
+slot   operator(): id  0 | task 404 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 404 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 404 | stop processing: n_tokens = 17, truncated = 0
+slot prompt_clear: id  0 | task 404 | clearing prompt with 17 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 959625694
+slot launch_slot_: id  0 | task 406 | processing task, is_child = 0
+slot   operator(): id  0 | task 406 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 76
+slot   operator(): id  0 | task 406 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 406 | stop processing: n_tokens = 76, truncated = 0
+slot prompt_clear: id  0 | task 406 | clearing prompt with 76 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 959643192
+slot launch_slot_: id  0 | task 408 | processing task, is_child = 0
+slot   operator(): id  0 | task 408 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 408 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 408 | stop processing: n_tokens = 20, truncated = 0
+slot prompt_clear: id  0 | task 408 | clearing prompt with 20 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 959656245
+slot launch_slot_: id  0 | task 410 | processing task, is_child = 0
+slot   operator(): id  0 | task 410 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 97
+slot   operator(): id  0 | task 410 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 410 | stop processing: n_tokens = 97, truncated = 0
+slot prompt_clear: id  0 | task 410 | clearing prompt with 97 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:20:04 | 200 | 382.23ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:20:15.151+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+time=2026-12-17T17:20:15.151+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:20:15.151+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+time=2026-12-17T17:20:15.151+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 959669663
+slot launch_slot_: id  0 | task 412 | processing task, is_child = 0
+slot   operator(): id  0 | task 412 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 412 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 412 | stop processing: n_tokens = 18, truncated = 0
+slot prompt_clear: id  0 | task 412 | clearing prompt with 18 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 970788739
+slot launch_slot_: id  0 | task 414 | processing task, is_child = 0
+slot   operator(): id  0 | task 414 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 414 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 414 | stop processing: n_tokens = 20, truncated = 0
+slot prompt_clear: id  0 | task 414 | clearing prompt with 20 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 970922772
+slot launch_slot_: id  0 | task 416 | processing task, is_child = 0
+slot   operator(): id  0 | task 416 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 21
+slot   operator(): id  0 | task 416 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 416 | stop processing: n_tokens = 21, truncated = 0
+slot prompt_clear: id  0 | task 416 | clearing prompt with 21 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 970935580
+slot launch_slot_: id  0 | task 418 | processing task, is_child = 0
+slot   operator(): id  0 | task 418 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 14
+slot   operator(): id  0 | task 418 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 418 | stop processing: n_tokens = 14, truncated = 0
+slot prompt_clear: id  0 | task 418 | clearing prompt with 14 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 970945941
+slot launch_slot_: id  0 | task 420 | processing task, is_child = 0
+slot   operator(): id  0 | task 420 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 10
+slot   operator(): id  0 | task 420 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 420 | stop processing: n_tokens = 10, truncated = 0
+slot prompt_clear: id  0 | task 420 | clearing prompt with 10 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 970956617
+slot launch_slot_: id  0 | task 422 | processing task, is_child = 0
+slot   operator(): id  0 | task 422 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 422 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 422 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 422 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 970969018
+slot launch_slot_: id  0 | task 424 | processing task, is_child = 0
+slot   operator(): id  0 | task 424 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 13
+slot   operator(): id  0 | task 424 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 424 | stop processing: n_tokens = 13, truncated = 0
+slot prompt_clear: id  0 | task 424 | clearing prompt with 13 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 970980688
+slot launch_slot_: id  0 | task 426 | processing task, is_child = 0
+slot   operator(): id  0 | task 426 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 61
+slot   operator(): id  0 | task 426 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 426 | stop processing: n_tokens = 61, truncated = 0
+slot prompt_clear: id  0 | task 426 | clearing prompt with 61 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 970998520
+slot launch_slot_: id  0 | task 428 | processing task, is_child = 0
+slot   operator(): id  0 | task 428 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 78
+slot   operator(): id  0 | task 428 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 428 | stop processing: n_tokens = 78, truncated = 0
+slot prompt_clear: id  0 | task 428 | clearing prompt with 78 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 971012323
+slot launch_slot_: id  0 | task 430 | processing task, is_child = 0
+slot   operator(): id  0 | task 430 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 77
+slot   operator(): id  0 | task 430 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 430 | stop processing: n_tokens = 77, truncated = 0
+slot prompt_clear: id  0 | task 430 | clearing prompt with 77 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 971025600
+slot launch_slot_: id  0 | task 432 | processing task, is_child = 0
+slot   operator(): id  0 | task 432 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 21
+slot   operator(): id  0 | task 432 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 432 | stop processing: n_tokens = 21, truncated = 0
+slot prompt_clear: id  0 | task 432 | clearing prompt with 21 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:20:15 | 200 | 431.17ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-12-17T17:23:35.733+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=tfs_z
+time=2026-12-17T17:23:35.733+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat
+time=2026-12-17T17:23:35.733+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_eta
+time=2026-12-17T17:23:35.733+08:00 level=WARN source=types.go:1131 msg="invalid option provided" option=mirostat_tau
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 971037570
+slot launch_slot_: id  0 | task 434 | processing task, is_child = 0
+slot   operator(): id  0 | task 434 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 19
+slot   operator(): id  0 | task 434 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 434 | stop processing: n_tokens = 19, truncated = 0
+slot prompt_clear: id  0 | task 434 | clearing prompt with 19 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 1171386620
+slot launch_slot_: id  0 | task 436 | processing task, is_child = 0
+slot   operator(): id  0 | task 436 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 436 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 436 | stop processing: n_tokens = 24, truncated = 0
+slot prompt_clear: id  0 | task 436 | clearing prompt with 24 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 1171483542
+slot launch_slot_: id  0 | task 438 | processing task, is_child = 0
+slot   operator(): id  0 | task 438 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 23
+slot   operator(): id  0 | task 438 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 438 | stop processing: n_tokens = 23, truncated = 0
+slot prompt_clear: id  0 | task 438 | clearing prompt with 23 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 1171494361
+slot launch_slot_: id  0 | task 440 | processing task, is_child = 0
+slot   operator(): id  0 | task 440 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 440 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 440 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 440 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 1171511674
+slot launch_slot_: id  0 | task 442 | processing task, is_child = 0
+slot   operator(): id  0 | task 442 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 77
+slot   operator(): id  0 | task 442 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 442 | stop processing: n_tokens = 77, truncated = 0
+slot prompt_clear: id  0 | task 442 | clearing prompt with 77 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 1171524577
+slot launch_slot_: id  0 | task 444 | processing task, is_child = 0
+slot   operator(): id  0 | task 444 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 23
+slot   operator(): id  0 | task 444 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 444 | stop processing: n_tokens = 23, truncated = 0
+slot prompt_clear: id  0 | task 444 | clearing prompt with 23 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 1171540816
+slot launch_slot_: id  0 | task 446 | processing task, is_child = 0
+slot   operator(): id  0 | task 446 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 77
+slot   operator(): id  0 | task 446 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 446 | stop processing: n_tokens = 77, truncated = 0
+slot prompt_clear: id  0 | task 446 | clearing prompt with 77 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 1171560547
+slot launch_slot_: id  0 | task 448 | processing task, is_child = 0
+slot   operator(): id  0 | task 448 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 19
+slot   operator(): id  0 | task 448 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 448 | stop processing: n_tokens = 19, truncated = 0
+slot prompt_clear: id  0 | task 448 | clearing prompt with 19 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 1171574040
+slot launch_slot_: id  0 | task 450 | processing task, is_child = 0
+slot   operator(): id  0 | task 450 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 45
+slot   operator(): id  0 | task 450 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 450 | stop processing: n_tokens = 45, truncated = 0
+slot prompt_clear: id  0 | task 450 | clearing prompt with 45 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 1171590374
+slot launch_slot_: id  0 | task 452 | processing task, is_child = 0
+slot   operator(): id  0 | task 452 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 452 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 452 | stop processing: n_tokens = 28, truncated = 0
+slot prompt_clear: id  0 | task 452 | clearing prompt with 28 tokens
+srv  update_slots: all slots are idle
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 1171608731
+slot launch_slot_: id  0 | task 454 | processing task, is_child = 0
+slot   operator(): id  0 | task 454 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 71
+slot   operator(): id  0 | task 454 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 454 | stop processing: n_tokens = 71, truncated = 0
+slot prompt_clear: id  0 | task 454 | clearing prompt with 71 tokens
+srv  update_slots: all slots are idle
+[GIN] 2026/12/17 - 17:23:36 | 200 | 440.42ms |       127.0.0.1 | POST     "/api/embed"
+[GIN] 2026/12/17 - 17:32:35 | 200 |  35.04ms |       127.0.0.1 | GET      "/api/tags"

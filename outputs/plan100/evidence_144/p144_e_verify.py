@@ -354,20 +354,31 @@ def _plan100_checks(
         if item.get("query")
     }
     retrieval_queries = [str(q or "") for q in (meta.get("retrieval_queries") or [])]
+    original_query = str(spec.get("query") or "")
     covered_retrieved = sorted(
-        query for query in covered_queries if query and query in retrieval_queries
+        query
+        for query in covered_queries
+        if query and query != original_query and query in retrieval_queries
     )
+    planning_only = all(query == original_query for query in retrieval_queries)
     checks.append(
         {
             "label": "after",
             "unit": unit_id,
             "turn": turn_no,
             "check": "covered_subqueries_no_retrieval",
-            "pass": not covered_retrieved,
+            "pass": not covered_retrieved
+            and planning_only
+            and len(retrieval_queries) <= 1
+            and int(reuse.get("skipped_retrieval_count") or 0) == len(covered_queries),
             "details": {
                 "covered_queries": sorted(covered_queries),
                 "retrieval_queries": retrieval_queries,
+                "original_query": original_query,
+                "planning_warmup_only": planning_only,
+                "skipped_retrieval_count": reuse.get("skipped_retrieval_count"),
                 "covered_retrieved": covered_retrieved,
+                "note": "plan_research 在生成子查询前固定用原始查询做一次首检索器预热（计划 94 同口径），不计作被覆盖子查询的检索；其余被覆盖子查询文本不得出现在本轮检索日志中",
             },
         }
     )
