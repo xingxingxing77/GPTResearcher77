@@ -1,0 +1,1857 @@
+{
+ "range": "工作区相对 HEAD",
+ "volumes": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_domains/holdout": 8,
+  "outputs/wm_eval_shapes_v3/frozen": 52
+ },
+ "product": {
+  "added_lines": 216,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "gpt_researcher/config/variables/default.py",
+    "line": 57,
+    "literal": "WORKING_MEMORY_LLM_REWRITE",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1417,
+    "literal": "stage_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1418,
+    "literal": "llm_phase_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1419,
+    "literal": "concurrency",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1420,
+    "literal": "max_concurrent_llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1451,
+    "literal": "add_costs",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1470,
+    "literal": "timeout_scope",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1472,
+    "literal": "value",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1484,
+    "literal": "value",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1490,
+    "literal": "index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1491,
+    "literal": "sub_query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1492,
+    "literal": "entry",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1493,
+    "literal": "prior_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1494,
+    "literal": "attempt",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1495,
+    "literal": "cost",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1496,
+    "literal": "cost_callback",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1497,
+    "literal": "response",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1498,
+    "literal": "started",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1499,
+    "literal": "before_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1502,
+    "literal": "concurrency",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1503,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1505,
+    "literal": "now",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1505,
+    "literal": "max",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1508,
+    "literal": "attempt",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1509,
+    "literal": "sub_query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1513,
+    "literal": "now",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1514,
+    "literal": "max",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1514,
+    "literal": "max",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1514,
+    "literal": "now",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1520,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1520,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1521,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1528,
+    "literal": "llm_kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1529,
+    "literal": "cost_callback",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1534,
+    "literal": "now",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1539,
+    "literal": "timeout_scope",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1539,
+    "literal": "call",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1561,
+    "literal": "attempt",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1563,
+    "literal": "response",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1564,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1565,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1565,
+    "literal": "llm_timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1566,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1566,
+    "literal": "TimeoutError",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1567,
+    "literal": "timeout_scope",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1567,
+    "literal": "stage",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1570,
+    "literal": "response",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1572,
+    "literal": "response",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1573,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1574,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1574,
+    "literal": "llm_timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1575,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1575,
+    "literal": "TimeoutError",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1576,
+    "literal": "timeout_scope",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1576,
+    "literal": "stage",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1578,
+    "literal": "response",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1579,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1580,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1580,
+    "literal": "llm_error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1581,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1581,
+    "literal": "llm_error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1582,
+    "literal": "llm_phase_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1583,
+    "literal": "max_concurrent_llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1583,
+    "literal": "max",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1586,
+    "literal": "index",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1587,
+    "literal": "sub_query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1588,
+    "literal": "entry",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1589,
+    "literal": "prior_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1590,
+    "literal": "attempt",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1592,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1593,
+    "literal": "response",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1595,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1595,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1596,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1596,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1598,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1598,
+    "literal": "no_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1599,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1599,
+    "literal": "no_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1601,
+    "literal": "queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1612,
+    "literal": "retrieval_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1613,
+    "literal": "queries_tried",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1621,
+    "literal": "rejected_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1622,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1622,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1622,
+    "literal": "no_new_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1625,
+    "literal": "relevance_checks",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1632,
+    "literal": "rejected_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1634,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1635,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1635,
+    "literal": "weak_result",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1636,
+    "literal": "score",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1641,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1644,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1644,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1645,
+    "literal": "recovered_query",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1646,
+    "literal": "recovered_citation_ids",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1647,
+    "literal": "relevance_score",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1648,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1651,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1652,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1652,
+    "literal": "no_evidence_found",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1653,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1653,
+    "literal": "no_evidence_found",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1656,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1656,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1657,
+    "literal": "before_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1658,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1659,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1659,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1660,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1660,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1666,
+    "literal": "cost_usd",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1666,
+    "literal": "cost",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1666,
+    "literal": "value",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1667,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1667,
+    "literal": "started",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1671,
+    "literal": "cost",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1671,
+    "literal": "value",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1673,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1674,
+    "literal": "stage_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1674,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1675,
+    "literal": "cost_usd",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1676,
+    "literal": "budget_overrun",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1677,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1678,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1680,
+    "literal": "queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1681,
+    "literal": "queries_tried",
+    "kind": "字符串"
+   },
+   {
+    "file": "gpt_researcher/stages/researcher.py",
+    "line": 1682,
+    "literal": "attempted",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "tests": {
+  "added_lines": 281,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 144,
+    "literal": "WORKING_MEMORY_LLM_REWRITE",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 372,
+    "literal": "failed_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 381,
+    "literal": "concurrency",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 382,
+    "literal": "max_concurrent_llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 383,
+    "literal": "stage_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 383,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 384,
+    "literal": "llm_phase_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 392,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 392,
+    "literal": "llm_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 393,
+    "literal": "timeout_scope",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 532,
+    "literal": "concurrency",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 533,
+    "literal": "max_concurrent_llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 541,
+    "literal": "rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 543,
+    "literal": "rewrite parallel {i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 545,
+    "literal": "now",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 545,
+    "literal": "max",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 545,
+    "literal": "calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 548,
+    "literal": "messages",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 548,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 549,
+    "literal": "calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 549,
+    "literal": "问题：",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 550,
+    "literal": "now",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 551,
+    "literal": "max",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 551,
+    "literal": "max",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 551,
+    "literal": "now",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 554,
+    "literal": "[]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 556,
+    "literal": "now",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 558,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 565,
+    "literal": "max",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 566,
+    "literal": "calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 569,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 570,
+    "literal": "gaps",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 571,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 572,
+    "literal": "concurrency",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 573,
+    "literal": "max_concurrent_llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 574,
+    "literal": "retrieval_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 575,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 576,
+    "literal": "budget_overrun",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 577,
+    "literal": "stage_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 577,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 578,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 579,
+    "literal": "llm_phase_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 580,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 581,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 582,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 582,
+    "literal": "no_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 583,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 583,
+    "literal": "llm_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 584,
+    "literal": "timeout_scope",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 585,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 591,
+    "literal": "rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 593,
+    "literal": "rewrite fast gap",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 594,
+    "literal": "rewrite slow gap",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 595,
+    "literal": "rewrite parse gap",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 601,
+    "literal": "messages",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 601,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 604,
+    "literal": "[\"late query\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 606,
+    "literal": "not json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 607,
+    "literal": "[\"rewrite fast alpha\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 616,
+    "literal": "rewrite fast alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 618,
+    "literal": "https://example.test/fast",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 618,
+    "literal": "rewrite doc",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 618,
+    "literal": "rewrite answer content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 621,
+    "literal": "fast rewrite context",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 622,
+    "literal": "超时或解析失败的缺口不应触发检索",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 624,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 625,
+    "literal": "LLM_REWRITE_TOTAL_TIMEOUT_S",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 626,
+    "literal": "LLM_REWRITE_TIMEOUT_S",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 636,
+    "literal": "fast rewrite context",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 638,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 639,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 641,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 644,
+    "literal": "gaps",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 645,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 646,
+    "literal": "retrieval_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 647,
+    "literal": "relevance_checks",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 648,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 649,
+    "literal": "concurrency",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 650,
+    "literal": "max_concurrent_llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 651,
+    "literal": "budget_overrun",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 652,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 652,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 653,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 653,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 654,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 654,
+    "literal": "llm_timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 655,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 655,
+    "literal": "TimeoutError",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 656,
+    "literal": "timeout_scope",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 656,
+    "literal": "stage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 657,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 657,
+    "literal": "parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 658,
+    "literal": "stage_seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 658,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 662,
+    "literal": "rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 664,
+    "literal": "rewrite all slow {i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 669,
+    "literal": "[\"late query\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 671,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 672,
+    "literal": "LLM_REWRITE_TOTAL_TIMEOUT_S",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 673,
+    "literal": "LLM_REWRITE_TIMEOUT_S",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 682,
+    "literal": "gaps",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 683,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 684,
+    "literal": "retrieval_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 685,
+    "literal": "relevance_checks",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 686,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 687,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 689,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 689,
+    "literal": "llm_timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 690,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 690,
+    "literal": "TimeoutError",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 691,
+    "literal": "timeout_scope",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 691,
+    "literal": "stage",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 692,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 694,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 698,
+    "literal": "rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 700,
+    "literal": "rewrite timeout gap",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 701,
+    "literal": "rewrite error gap",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 702,
+    "literal": "rewrite recover gap",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 708,
+    "literal": "messages",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 708,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 711,
+    "literal": "[\"late\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 713,
+    "literal": "llm down",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 714,
+    "literal": "[\"rewrite recover alpha\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 723,
+    "literal": "rewrite recover alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 725,
+    "literal": "https://example.test/ok",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 725,
+    "literal": "rewrite ok",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 725,
+    "literal": "rewrite answer content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 728,
+    "literal": "recovered context",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 729,
+    "literal": "超时或失败的缺口不应触发检索",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 731,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 732,
+    "literal": "LLM_REWRITE_TIMEOUT_S",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 733,
+    "literal": "LLM_REWRITE_TOTAL_TIMEOUT_S",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 740,
+    "literal": "recovered context",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 741,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 742,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 744,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 746,
+    "literal": "gaps",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 747,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 748,
+    "literal": "retrieval_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 749,
+    "literal": "relevance_checks",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 750,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 751,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 751,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 752,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 752,
+    "literal": "llm_timeout",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 753,
+    "literal": "timeout_scope",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 753,
+    "literal": "call",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 754,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 754,
+    "literal": "llm_error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 755,
+    "literal": "error",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 755,
+    "literal": "RuntimeError",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 756,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 756,
+    "literal": "recovered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 760,
+    "literal": "rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 762,
+    "literal": "rewrite budget {i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 768,
+    "literal": "[\"q one\", \"q two\", \"q three\", \"q four\"]",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 779,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 789,
+    "literal": "gaps",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 790,
+    "literal": "llm_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 791,
+    "literal": "concurrency",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 792,
+    "literal": "max_concurrent_llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 793,
+    "literal": "retrieval_calls",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 794,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 795,
+    "literal": "attempted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 796,
+    "literal": "queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 797,
+    "literal": "queries_tried",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 798,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 798,
+    "literal": "no_evidence_found",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 799,
+    "literal": "budget_overrun",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 800,
+    "literal": "no_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 822,
+    "literal": "concurrency",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 823,
+    "literal": "max_concurrent_llm",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_weak_evidence.py",
+    "line": 824,
+    "literal": "stage_seconds",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ }
+}

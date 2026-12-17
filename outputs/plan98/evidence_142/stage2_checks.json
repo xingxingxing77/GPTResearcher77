@@ -1,0 +1,109 @@
+{
+ "stage": "阶段二（固定场景 + 完整报告开/关对照 + 确定性检查 + 证据；真实模型已跑）",
+ "date": "2026-12-17",
+ "worktree": "E:/GPT Researcher/.worktrees/plan98",
+ "branch": "plan98-rewrite-timing",
+ "code_head": "a53bd938711a997e9733f9a33888d0d18e9c0ef0",
+ "model": {
+  "name": "deepseek-v4.1-flash",
+  "provider": "openai",
+  "base_url": "https://opencode.ai/zen/go/v1"
+ },
+ "health": {
+  "script": "p142_0_health.py",
+  "result": "health_plan98.json",
+  "stdout": "health_stdout.txt",
+  "ollama_11434": "200，bge-m3 存在",
+  "model_probe": "200，返回 deepseek-v4.1-flash，1.16 秒",
+  "date": "2026-12-17"
+ },
+ "task_selection": {
+  "script": "p142_a_select_task.py",
+  "result": "task_selection.json",
+  "selected_task": "PE01",
+  "selection_reason": "含 weak_evidence 剩余缺口（珉岫菌草培育社每月的电费按什么标准计算？）",
+  "weak_candidates": ["PE01", "PE03", "PE05", "PE10", "PE11"],
+  "llm_calls_total": 0
+ },
+ "fixed_scenarios": {
+  "formal": {
+   "result": "scenarios_result.json",
+   "stdout": "scenarios_stdout.txt",
+   "run_seconds": 21.57,
+   "total_case_processing_seconds": 21.51,
+   "total_recovery_seconds": 19.74,
+   "total_llm_calls": 4,
+   "total_researcher_costs_usd": 0.013375,
+   "raw_llm_calls": "work/formal/llm_calls.jsonl",
+   "max_single_llm_seconds": 8.68
+  },
+  "rewrite_off": {
+   "result": "rewrite_off_result.json",
+   "stdout": "rewrite_off_stdout.txt",
+   "run_seconds": 3.44,
+   "total_llm_calls": 0,
+   "total_researcher_costs_usd": 0.0
+  },
+  "baseline": {
+   "result": "baseline_result.json",
+   "stdout": "baseline_stdout.txt",
+   "run_seconds": 1.12,
+   "total_llm_calls": 0,
+   "total_researcher_costs_usd": 0.0
+  },
+  "criteria": {
+   "weak_evidence_detected": "6/6",
+   "weak_semantic_rescued": "2/2",
+   "bounded_rewrite_rescued": "2/2",
+   "bounded_rewrite_budget_overruns": 0,
+   "negative_false_recovery": "0/2",
+   "strong_not_triggered": "2/2",
+   "rewrite_stage_seconds": {"weak_rewrite_1": 9.08, "weak_rewrite_2": 4.28, "negative_1": 2.59, "negative_2": 2.5},
+   "rewrite_stage_limit_seconds": 12.0
+  }
+ },
+ "full_report": {
+  "script": "p142_g_full_report.py",
+  "result": "full_report_result.json",
+  "stdout": "full_report_stdout.txt",
+  "harness_controls": "full_report_harness_controls.json",
+  "task_id": "PE01",
+  "order": [["off", 1], ["on", 1], ["off", 2], ["on", 2]],
+  "on_wall_seconds": [146.22, 115.35],
+  "off_wall_seconds": [148.08, 131.94],
+  "on_wall_avg_seconds": 130.78,
+  "off_wall_avg_seconds": 140.01,
+  "wall_increase_pct": -6.59,
+  "wall_gate_le_10pct": true,
+  "on_costs_usd": [0.21391, 0.183805],
+  "off_costs_usd": [0.187405, 0.16651],
+  "on_cost_avg_usd": 0.198857,
+  "off_cost_avg_usd": 0.176957,
+  "cost_increase_pct": 12.38,
+  "max_on_cost_usd": 0.21391,
+  "cost_gate_le_15pct_and_le_3usd": true,
+  "total_cost_usd": 0.75163,
+  "total_cost_le_10usd": true,
+  "rewrite_stage_seconds_on": [3.7, 3.77],
+  "rewrite_recovered_on": [0, 0],
+  "rewrite_note": "两轮开启改写均对 PE01 电费缺口发起 1 次模型改写（每缺口 1 次、并发 1、无预算超限、阶段 ≤12 秒）；三条改写查询均被弱结果或无新证据拒绝，保持诚实缺口。",
+  "raw_rewrite_logs": ["work/full_report/llm_calls_on_run1.jsonl", "work/full_report/llm_calls_on_run2.jsonl"],
+  "per_run_results": ["work/full_report/off_run1.json", "work/full_report/on_run1.json", "work/full_report/off_run2.json", "work/full_report/on_run2.json"]
+ },
+ "verification": {
+  "script": "p142_d_verify.py",
+  "result": "verify_result.json",
+  "stdout": "verify_stdout.txt",
+  "total": 33,
+  "passed": 33,
+  "all_pass": true,
+  "functional_all_pass": true,
+  "engineering_gate_pass": true,
+  "failed": []
+ },
+ "independent_review": "计划 98 预注册未要求独立复审/裁定链；按预注册写死的确定性判据和 p142_d_verify.py 结果判定。",
+ "caveats": [
+  "完整报告每轮结果 JSON 保存了耗时、费用、改写元数据、弱证据/语义复用元数据、子查询状态与证据引用、改写原始请求/响应；报告正文未单独写成 .md 文件（每轮记录了 report_chars）。",
+  "健康检查后 Ollama 曾空闲退出，已重新启动 ollama serve 供预检与跑批使用；跑批期间无其他模型批次。"
+ ]
+}

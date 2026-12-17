@@ -1,0 +1,61 @@
+{
+ "stage": "阶段一（实现 + 门 1 + 编译 + 形状审计；未跑真实模型）",
+ "date": "2026-12-17",
+ "worktree": "E:/GPT Researcher/.worktrees/plan98",
+ "branch": "plan98-rewrite-timing",
+ "base_head": "7b37589",
+ "gate1": {
+  "command": "pytest tests/memory -q",
+  "python": "E:/GPT Researcher/.venv/Scripts/python.exe",
+  "collected": 577,
+  "passed": 577,
+  "failed": 0,
+  "baseline_before_changes": {"passed": 571, "failed": 1, "collected": 572, "same_failure": true},
+  "before_lf_restore": {
+   "passed": 576,
+   "failed": 1,
+   "collected": 577,
+   "failed_test": "tests/memory/test_plan69_tooling.py::test_v3_frozen_volume_loads_with_pinned_sha",
+   "stdout": "gate1_before_lf_restore_stdout.txt",
+   "failure_cause": "工作树检出时 core.autocrlf=true 把已跟踪冻结文件转成 CRLF；主工作区同文件为 LF 且 SHA 与用例固定值一致。旧失败记录已完整保留。"
+  },
+  "frozen_lf_restore": {
+   "normalized_files": 533,
+   "scope": "outputs/wm_eval* 中与主工作区仅差 CRLF 的已跟踪文件（含冻结 tasks/manifest/dossier/multiturn.json）",
+   "method": "按主工作区原始 LF 字节恢复；git update-index --assume-unchanged 保持工作树干净；未提交这些文件",
+   "named_files_sha256": {
+    "outputs/wm_eval_shapes_v3/frozen/tasks.json": "9cc7aff100598dc836b548d71bf63cfb814936cddd6da5218cf46688e3d8e69c",
+    "outputs/wm_eval/frozen/tasks.json": "90fcf0651a2c7e554729c7c063a2e6806ce1807ad2522fe90419134c81a626e9",
+    "outputs/wm_eval_long/multiturn.json": "5a688d28d7584788f6677d506d8be4e578e954e56394ef48c803d25ab0f872ce"
+   },
+   "skipped_non_crlf_diff": [
+    "outputs/wm_eval/work/server.jsonl",
+    "outputs/wm_eval_partial_v1/frozen/tasks.json"
+   ]
+  },
+  "weak_evidence_tests": {"passed": 20, "total": 20, "stdout": "weak_evidence_tests_stdout.txt"},
+  "stdout": "gate1_stdout.txt"
+ },
+ "compileall": {
+  "command": "python -m compileall -f gpt_researcher/stages/researcher.py gpt_researcher/context/weak_evidence.py gpt_researcher/config/variables/default.py tests/memory/test_working_memory_weak_evidence.py",
+  "exit_code": 0,
+  "stdout": "compileall_stdout.txt"
+ },
+ "shape_audit": {
+  "script": "p142_e_audit.py",
+  "exit_code": 0,
+  "product_added_lines": 216,
+  "test_added_lines": 281,
+  "product_hits": {"实体": 0, "年份（代码或提示词正文，违规）": 0, "年份（注释或文档字符串，需解释）": 0, "指标词": 0, "指代词": 0},
+  "test_hits": {"实体": 0, "年份（代码或提示词正文，违规）": 0, "年份（注释或文档字符串，需解释）": 0, "指标词": 0, "指代词": 0},
+  "stdout": "audit_stdout.txt",
+  "result": "audit_product_diff.json"
+ },
+ "planned_stage2": {
+  "fixed_scenarios": "p142_c_scenarios.py + p142_d_verify.py（沿用计划 97 的 8 个固定案例，端口 8791）",
+  "task_selection": "p142_a_select_task.py（确定性预检，选出含 weak_evidence 剩余缺口的 v5r2 任务）",
+  "full_report": "p142_g_full_report.py（开/关改写各 2 遍，交替顺序，固定资料袋 + 固定子查询，总费用上限 10 美元）",
+  "harness_controls": "full_report_harness_controls.json（工装控制，不改产品默认；开/关除改写开关外配置和模型一致）",
+  "not_run": true
+ }
+}

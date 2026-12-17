@@ -52,9 +52,9 @@ DEFAULT_CONFIG: BaseConfig = {
     "WORKING_MEMORY_LEDGER_SEMANTIC": True,
     # plan/97：弱证据检出（返回来源与查询最大余弦低于阈值记 weak_evidence）；默认开启，回滚用环境变量 WORKING_MEMORY_WEAK_EVIDENCE=false。
     "WORKING_MEMORY_WEAK_EVIDENCE": True,
-    # plan/97：有界模型改写（每缺口 1 次、每任务最多 3 个缺口）；固定场景耗时工程门未过，
-    # 按停止条件不采纳默认、保持 false；开关保留供以后重新预注册（验收/实验用环境变量设 true）。
-    "WORKING_MEMORY_LLM_REWRITE": False,
+    # plan/98：有界模型改写（每缺口 1 次、每任务最多 3 个缺口、3 缺口并行、整段 10 秒总时限）；
+    # 默认开启，回滚用环境变量 WORKING_MEMORY_LLM_REWRITE=false。
+    "WORKING_MEMORY_LLM_REWRITE": True,
     "MEMORY_DB_PATH": "~/.gpt_researcher/episodic.sqlite3",
     "MEMORY_SCOPE": "default",
     # 情景记忆混合检索（plan/17 D4；原开关与阈值不动）
