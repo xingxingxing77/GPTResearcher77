@@ -25,7 +25,7 @@ mod.PRODUCT_PATHS = [
 ]
 mod.TEST_PATHS = ["tests/memory/test_working_memory_multi_agent_task_memory.py"]
 # 代码提交 3e1a0d1 相对基线 7b37589 的改动；提交后工作区相对 HEAD 为空，仍按该范围审计。
-RANGE = os.environ.get("PLAN99_AUDIT_RANGE", "7b37589..3e1a0d1")
+RANGE = os.environ.get("PLAN99_AUDIT_RANGE", "7b37589..16291d0")
 
 entities_by_volume = {vol: mod.load_entities(ROOT / vol) for vol in mod.VOLUMES}
 product_rows = mod.added_lines(mod.PRODUCT_PATHS, RANGE)

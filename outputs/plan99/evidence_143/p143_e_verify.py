@@ -215,6 +215,21 @@ def main() -> int:
             cross_body,
         )
 
+    ordinary_summary = read_json("ordinary_smoke_summary.json")
+    if isinstance(ordinary_summary, dict):
+        ordinary_snapshot = ordinary_summary.get("snapshot") or {}
+        add(
+            "ordinary_path_no_regression",
+            ordinary_summary.get("errors") == 0
+            and int(ordinary_summary.get("report_chars") or 0) > 0
+            and ordinary_summary.get("snapshot_present") is True
+            and ordinary_snapshot.get("research_id") == "plan99-pe02-ordinary"
+            and ordinary_snapshot.get("session_id") == "plan99-pe02-ordinary"
+            and not ordinary_snapshot.get("parent_research_id")
+            and int(ordinary_snapshot.get("evidence") or 0) >= 1,
+            ordinary_summary,
+        )
+
     passed = sum(1 for item in checks if item["pass"])
     result = {
         "total": len(checks),

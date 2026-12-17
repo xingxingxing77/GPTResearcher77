@@ -75,6 +75,7 @@ def build_env() -> dict[str, str]:
             "RETRIEVER_ENDPOINT": f"http://127.0.0.1:{DOSSIER_PORT}/search",
             "RETRIEVER_ARG_TASK": TASK_ID,
             "MEMORY_ENABLED": "false",
+            "TAVILY_API_KEY": "",
             "MAX_ITERATIONS": "3",
             "CURATE_SOURCES": "false",
             "NO_PROXY": "localhost,127.0.0.1,::1",

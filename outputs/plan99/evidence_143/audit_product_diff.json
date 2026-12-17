@@ -1,5 +1,5 @@
 {
- "range": "7b37589..3e1a0d1",
+ "range": "7b37589",
  "volumes": {
   "outputs/wm_eval/frozen": 45,
   "outputs/wm_eval_long/frozen": 6,
@@ -11,7 +11,7 @@
   "outputs/wm_eval_shapes_v3/frozen": 52
  },
  "product": {
-  "added_lines": 696,
+  "added_lines": 699,
   "entity_hits": [],
   "year_hits": [],
   "metric_hits": [],
@@ -321,6 +321,42 @@
     "file": "backend/server/websocket_manager.py",
     "line": 211,
     "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/ag2/agents/orchestrator.py",
+    "line": 44,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/ag2/agents/orchestrator.py",
+    "line": 44,
+    "literal": "deepseek-v4.1-flash",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/ag2/task.json",
+    "line": 12,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/ag2/task.json",
+    "line": 12,
+    "literal": "deepseek-v4.1-flash",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agent.py",
+    "line": 8,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agent.py",
+    "line": 8,
+    "literal": "deepseek-v4.1-flash",
     "kind": "字符串"
    },
    {
