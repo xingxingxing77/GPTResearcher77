@@ -12,10 +12,12 @@ from gpt_researcher.config.variables.default import DEFAULT_CONFIG
 from gpt_researcher.context.model import Origin, SourceDocument
 from gpt_researcher.context.research_context import ResearchContext
 from gpt_researcher.context.weak_evidence import (
+    LLM_REWRITE_MAX_CONCURRENCY,
     LLM_REWRITE_MAX_GAPS,
     LLM_REWRITE_MAX_QUERIES,
     LLM_REWRITE_QUERY_MAX_CHARS,
     LLM_REWRITE_TIMEOUT_S,
+    LLM_REWRITE_TOTAL_TIMEOUT_S,
     WEAK_EVIDENCE_MAX_SIMILARITY,
     max_chunk_similarity,
     parse_rewrite_queries,
@@ -138,13 +140,15 @@ def _seed_weak_gap(
 
 def test_config_defaults_and_constants() -> None:
     assert DEFAULT_CONFIG["WORKING_MEMORY_WEAK_EVIDENCE"] is True
-    # plan/97：有界改写功能救回达标但耗时工程门未过，按停止条件默认关闭。
-    assert DEFAULT_CONFIG["WORKING_MEMORY_LLM_REWRITE"] is False
+    # plan/98：有界改写改为最多 3 缺口并行 + 10 秒总时限，默认开启（回滚用环境变量关闭）。
+    assert DEFAULT_CONFIG["WORKING_MEMORY_LLM_REWRITE"] is True
     assert 0.45 <= WEAK_EVIDENCE_MAX_SIMILARITY <= 0.65
     assert LLM_REWRITE_MAX_GAPS == 3
+    assert LLM_REWRITE_MAX_CONCURRENCY == 3
     assert LLM_REWRITE_MAX_QUERIES == 3
     assert LLM_REWRITE_QUERY_MAX_CHARS == 200
     assert LLM_REWRITE_TIMEOUT_S == 10.0
+    assert LLM_REWRITE_TOTAL_TIMEOUT_S == 10.0
 
 
 def test_source_chunks_and_max_similarity() -> None:
@@ -365,6 +369,7 @@ def test_bounded_rewrite_recovers_gap_once_and_records_fields(monkeypatch) -> No
     assert "JSON" in llm_calls[0]["messages"][0]["content"]
     meta = rc.llm_rewrite_meta
     assert meta["enabled"] is True
+    assert meta["failed_reason"] == ""
     assert meta["gaps"] == 1
     assert meta["llm_calls"] == 1
     assert meta["retrieval_calls"] == 1
@@ -373,6 +378,10 @@ def test_bounded_rewrite_recovers_gap_once_and_records_fields(monkeypatch) -> No
     assert meta["budget_overrun"] is False
     assert meta["model"] == "openai:mock-model"
     assert meta["cost_usd"] == pytest.approx(researcher.costs)
+    assert meta["concurrency"] == 1
+    assert meta["max_concurrent_llm"] == 1
+    assert meta["stage_seconds"] == pytest.approx(meta["seconds"])
+    assert meta["llm_phase_seconds"] >= 0.0
     attempt = meta["attempted"][0]
     assert attempt["status"] == "recovered"
     assert attempt["queries"] == ["rewrite alpha", "rewrite beta"]
@@ -380,6 +389,8 @@ def test_bounded_rewrite_recovers_gap_once_and_records_fields(monkeypatch) -> No
     assert attempt["recovered_query"] == "rewrite alpha"
     assert attempt["cost_usd"] == pytest.approx(0.25)
     assert attempt["relevance_score"] >= WEAK_EVIDENCE_MAX_SIMILARITY
+    assert attempt["seconds"] >= attempt["llm_seconds"]
+    assert attempt["timeout_scope"] == ""
     snapshot = rc.export_task_memory(research_id="r-rewrite")
     assert snapshot["llm_rewrite"]["llm_calls"] == 1
     assert snapshot["sub_queries"][0]["recovered_by"] == "llm_rewrite"
@@ -518,10 +529,275 @@ def test_bounded_rewrite_caps_three_gaps_per_task(monkeypatch) -> None:
     meta = rc.llm_rewrite_meta
     assert meta["gaps"] == LLM_REWRITE_MAX_GAPS
     assert meta["llm_calls"] == LLM_REWRITE_MAX_GAPS
+    assert meta["concurrency"] == LLM_REWRITE_MAX_CONCURRENCY
+    assert meta["max_concurrent_llm"] <= LLM_REWRITE_MAX_CONCURRENCY
     assert len(meta["attempted"]) == LLM_REWRITE_MAX_GAPS
     assert meta["budget_overrun"] is False
     assert all(entry.zero_reason == "no_evidence" for entry in entries)
     assert meta["attempted"][0]["status"] == "no_queries"
+
+
+def test_bounded_rewrite_parallel_calls_up_to_three_gaps(monkeypatch) -> None:
+    embeddings = _FakeEmbeddings(mapping={"rewrite": [1.0, 0.0]})
+    conductor, rc, _, _ = _make_conductor(embeddings)
+    queries = [f"rewrite parallel {i}" for i in range(LLM_REWRITE_MAX_GAPS)]
+    entries = [_seed_no_evidence_gap(rc, query) for query in queries]
+    active = {"now": 0, "max": 0, "calls": []}
+
+    async def fake_llm(**kwargs):
+        content = kwargs["messages"][0]["content"]
+        active["calls"].append(content.split("问题：", 1)[-1].strip())
+        active["now"] += 1
+        active["max"] = max(active["max"], active["now"])
+        try:
+            await asyncio.sleep(0.08)
+            return "[]"
+        finally:
+            active["now"] -= 1
+
+    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    started = time.monotonic()
+    results = asyncio.run(
+        conductor._apply_bounded_llm_rewrite(queries, [""] * len(queries), None, [])
+    )
+    elapsed = time.monotonic() - started
+    assert results == [""] * len(queries)
+    assert active["max"] == LLM_REWRITE_MAX_CONCURRENCY == 3
+    assert sorted(active["calls"]) == sorted(queries)
+    assert elapsed < 0.22
+    meta = rc.llm_rewrite_meta
+    assert meta["enabled"] is True
+    assert meta["gaps"] == LLM_REWRITE_MAX_GAPS
+    assert meta["llm_calls"] == LLM_REWRITE_MAX_GAPS
+    assert meta["concurrency"] == LLM_REWRITE_MAX_CONCURRENCY
+    assert meta["max_concurrent_llm"] == LLM_REWRITE_MAX_CONCURRENCY
+    assert meta["retrieval_calls"] == 0
+    assert meta["recovered"] == 0
+    assert meta["budget_overrun"] is False
+    assert meta["stage_seconds"] == pytest.approx(meta["seconds"])
+    assert meta["seconds"] > 0.0
+    assert meta["llm_phase_seconds"] > 0.0
+    assert len(meta["attempted"]) == LLM_REWRITE_MAX_GAPS
+    for attempt in meta["attempted"]:
+        assert attempt["status"] == "no_queries"
+        assert attempt["seconds"] >= attempt["llm_seconds"]
+        assert attempt["timeout_scope"] == ""
+    assert all(entry.zero_reason == "no_evidence" for entry in entries)
+
+
+def test_bounded_rewrite_total_timeout_keeps_fast_gaps_and_drops_pending(
+    monkeypatch,
+) -> None:
+    embeddings = _FakeEmbeddings(mapping={"rewrite": [1.0, 0.0]})
+    conductor, rc, _, _ = _make_conductor(embeddings)
+    fast_query = "rewrite fast gap"
+    slow_query = "rewrite slow gap"
+    bad_query = "rewrite parse gap"
+    fast_entry = _seed_no_evidence_gap(rc, fast_query)
+    slow_entry = _seed_no_evidence_gap(rc, slow_query)
+    bad_entry = _seed_no_evidence_gap(rc, bad_query)
+
+    async def fake_llm(**kwargs):
+        content = kwargs["messages"][0]["content"]
+        if slow_query in content:
+            await asyncio.sleep(0.4)
+            return '["late query"]'
+        if bad_query in content:
+            return "not json"
+        return '["rewrite fast alpha"]'
+
+    async def fake_process(
+        sub_query,
+        scraped_data=None,
+        query_domains=None,
+        state_text=None,
+        search_query=None,
+    ):
+        if search_query == "rewrite fast alpha":
+            added = rc.observe(
+                [_doc("https://example.test/fast", "rewrite doc", "rewrite answer content")]
+            )
+            rc.link_evidence(fast_entry.query_id, added)
+            return "fast rewrite context"
+        raise AssertionError("超时或解析失败的缺口不应触发检索")
+
+    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    monkeypatch.setattr(researcher_module, "LLM_REWRITE_TOTAL_TIMEOUT_S", 0.08)
+    monkeypatch.setattr(researcher_module, "LLM_REWRITE_TIMEOUT_S", 10.0)
+    conductor._process_sub_query = fake_process
+    started = time.monotonic()
+    results = asyncio.run(
+        conductor._apply_bounded_llm_rewrite(
+            [fast_query, slow_query, bad_query], ["", "", ""], None, []
+        )
+    )
+    elapsed = time.monotonic() - started
+    assert elapsed < 0.35
+    assert results == ["fast rewrite context", "", ""]
+    assert fast_entry.zero_reason == ""
+    assert fast_entry.recovered_by == "llm_rewrite"
+    assert slow_entry.zero_reason == "no_evidence"
+    assert slow_entry.recovered_by == ""
+    assert bad_entry.zero_reason == "no_evidence"
+    assert bad_entry.recovered_by == ""
+    meta = rc.llm_rewrite_meta
+    assert meta["gaps"] == 3
+    assert meta["llm_calls"] == 3
+    assert meta["retrieval_calls"] == 1
+    assert meta["relevance_checks"] == 1
+    assert meta["recovered"] == 1
+    assert meta["concurrency"] == 3
+    assert meta["max_concurrent_llm"] == 3
+    assert meta["budget_overrun"] is False
+    attempts = {item["query"]: item for item in meta["attempted"]}
+    assert attempts[fast_query]["status"] == "recovered"
+    assert attempts[slow_query]["status"] == "llm_timeout"
+    assert attempts[slow_query]["error"] == "TimeoutError"
+    assert attempts[slow_query]["timeout_scope"] == "stage"
+    assert attempts[bad_query]["status"] == "parse_failed"
+    assert meta["stage_seconds"] == pytest.approx(meta["seconds"])
+
+
+def test_bounded_rewrite_total_timeout_abandons_all_pending(monkeypatch) -> None:
+    embeddings = _FakeEmbeddings(mapping={"rewrite": [1.0, 0.0]})
+    conductor, rc, _, _ = _make_conductor(embeddings)
+    queries = [f"rewrite all slow {i}" for i in range(LLM_REWRITE_MAX_GAPS)]
+    entries = [_seed_no_evidence_gap(rc, query) for query in queries]
+
+    async def fake_llm(**kwargs):
+        await asyncio.sleep(0.3)
+        return '["late query"]'
+
+    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    monkeypatch.setattr(researcher_module, "LLM_REWRITE_TOTAL_TIMEOUT_S", 0.05)
+    monkeypatch.setattr(researcher_module, "LLM_REWRITE_TIMEOUT_S", 10.0)
+    started = time.monotonic()
+    results = asyncio.run(
+        conductor._apply_bounded_llm_rewrite(queries, [""] * len(queries), None, [])
+    )
+    elapsed = time.monotonic() - started
+    assert elapsed < 0.25
+    assert results == [""] * len(queries)
+    meta = rc.llm_rewrite_meta
+    assert meta["gaps"] == LLM_REWRITE_MAX_GAPS
+    assert meta["llm_calls"] == LLM_REWRITE_MAX_GAPS
+    assert meta["retrieval_calls"] == 0
+    assert meta["relevance_checks"] == 0
+    assert meta["recovered"] == 0
+    assert len(meta["attempted"]) == LLM_REWRITE_MAX_GAPS
+    assert all(
+        attempt["status"] == "llm_timeout"
+        and attempt["error"] == "TimeoutError"
+        and attempt["timeout_scope"] == "stage"
+        for attempt in meta["attempted"]
+    )
+    assert all(entry.zero_reason == "no_evidence" for entry in entries)
+
+
+def test_bounded_rewrite_per_gap_timeout_and_error_isolated(monkeypatch) -> None:
+    embeddings = _FakeEmbeddings(mapping={"rewrite": [1.0, 0.0]})
+    conductor, rc, _, _ = _make_conductor(embeddings)
+    timeout_query = "rewrite timeout gap"
+    error_query = "rewrite error gap"
+    ok_query = "rewrite recover gap"
+    timeout_entry = _seed_no_evidence_gap(rc, timeout_query)
+    error_entry = _seed_no_evidence_gap(rc, error_query)
+    ok_entry = _seed_no_evidence_gap(rc, ok_query)
+
+    async def fake_llm(**kwargs):
+        content = kwargs["messages"][0]["content"]
+        if timeout_query in content:
+            await asyncio.sleep(0.2)
+            return '["late"]'
+        if error_query in content:
+            raise RuntimeError("llm down")
+        return '["rewrite recover alpha"]'
+
+    async def fake_process(
+        sub_query,
+        scraped_data=None,
+        query_domains=None,
+        state_text=None,
+        search_query=None,
+    ):
+        if search_query == "rewrite recover alpha":
+            added = rc.observe(
+                [_doc("https://example.test/ok", "rewrite ok", "rewrite answer content")]
+            )
+            rc.link_evidence(ok_entry.query_id, added)
+            return "recovered context"
+        raise AssertionError("超时或失败的缺口不应触发检索")
+
+    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    monkeypatch.setattr(researcher_module, "LLM_REWRITE_TIMEOUT_S", 0.03)
+    monkeypatch.setattr(researcher_module, "LLM_REWRITE_TOTAL_TIMEOUT_S", 10.0)
+    conductor._process_sub_query = fake_process
+    results = asyncio.run(
+        conductor._apply_bounded_llm_rewrite(
+            [timeout_query, error_query, ok_query], ["", "", ""], None, []
+        )
+    )
+    assert results == ["", "", "recovered context"]
+    assert timeout_entry.zero_reason == "no_evidence"
+    assert error_entry.zero_reason == "no_evidence"
+    assert ok_entry.zero_reason == ""
+    assert ok_entry.recovered_by == "llm_rewrite"
+    meta = rc.llm_rewrite_meta
+    assert meta["gaps"] == 3
+    assert meta["llm_calls"] == 3
+    assert meta["retrieval_calls"] == 1
+    assert meta["relevance_checks"] == 1
+    assert meta["recovered"] == 1
+    attempts = {item["query"]: item for item in meta["attempted"]}
+    assert attempts[timeout_query]["status"] == "llm_timeout"
+    assert attempts[timeout_query]["timeout_scope"] == "call"
+    assert attempts[error_query]["status"] == "llm_error"
+    assert attempts[error_query]["error"] == "RuntimeError"
+    assert attempts[ok_query]["status"] == "recovered"
+
+
+def test_bounded_rewrite_budget_caps_gaps_calls_and_queries(monkeypatch) -> None:
+    embeddings = _FakeEmbeddings(mapping={"rewrite": [1.0, 0.0]})
+    conductor, rc, _, _ = _make_conductor(embeddings)
+    queries = [f"rewrite budget {i}" for i in range(LLM_REWRITE_MAX_GAPS + 1)]
+    entries = [_seed_no_evidence_gap(rc, query) for query in queries]
+    llm_calls: list[dict] = []
+
+    async def fake_llm(**kwargs):
+        llm_calls.append(kwargs)
+        return '["q one", "q two", "q three", "q four"]'
+
+    async def fake_process(
+        sub_query,
+        scraped_data=None,
+        query_domains=None,
+        state_text=None,
+        search_query=None,
+    ):
+        return ""
+
+    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    conductor._process_sub_query = fake_process
+    results = asyncio.run(
+        conductor._apply_bounded_llm_rewrite(
+            queries, [""] * len(queries), None, []
+        )
+    )
+    assert results == [""] * len(queries)
+    assert len(llm_calls) == LLM_REWRITE_MAX_GAPS
+    meta = rc.llm_rewrite_meta
+    assert meta["gaps"] == LLM_REWRITE_MAX_GAPS
+    assert meta["llm_calls"] == LLM_REWRITE_MAX_GAPS
+    assert meta["concurrency"] == LLM_REWRITE_MAX_CONCURRENCY
+    assert meta["max_concurrent_llm"] <= LLM_REWRITE_MAX_CONCURRENCY
+    assert meta["retrieval_calls"] == LLM_REWRITE_MAX_GAPS * LLM_REWRITE_MAX_QUERIES
+    assert len(meta["attempted"]) == LLM_REWRITE_MAX_GAPS
+    for attempt in meta["attempted"]:
+        assert len(attempt["queries"]) == LLM_REWRITE_MAX_QUERIES
+        assert len(attempt["queries_tried"]) == LLM_REWRITE_MAX_QUERIES
+        assert attempt["status"] == "no_evidence_found"
+    assert meta["budget_overrun"] is False
+    assert all(entry.zero_reason == "no_evidence" for entry in entries)
 
 
 def test_bounded_rewrite_switch_off(monkeypatch) -> None:
@@ -543,6 +819,9 @@ def test_bounded_rewrite_switch_off(monkeypatch) -> None:
     assert meta["failed_reason"] == "disabled"
     assert meta["llm_calls"] == 0
     assert meta["attempted"] == []
+    assert meta["concurrency"] == 0
+    assert meta["max_concurrent_llm"] == 0
+    assert meta["stage_seconds"] == 0.0
 
 
 def test_gap_recovery_runs_detection_then_semantic_then_rewrite(monkeypatch) -> None:

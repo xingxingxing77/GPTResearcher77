@@ -28,10 +28,13 @@ from ..context.semantic_reuse import (
     pick_best_semantic_match,
 )
 from ..context.weak_evidence import (
+    LLM_REWRITE_MAX_CONCURRENCY,
     LLM_REWRITE_MAX_GAPS,
+    LLM_REWRITE_MAX_QUERIES,
     LLM_REWRITE_MAX_TOKENS,
     LLM_REWRITE_PROMPT,
     LLM_REWRITE_TIMEOUT_S,
+    LLM_REWRITE_TOTAL_TIMEOUT_S,
     WEAK_EVIDENCE_MAX_SIMILARITY,
     WEAK_EVIDENCE_TIMEOUT_S,
     max_chunk_similarity,
@@ -1393,7 +1396,7 @@ class ResearchConductor:
         scraped_data: list | None = None,
         query_domains: list | None = None,
     ) -> list[str]:
-        """plan/97：语义复用后仍缺的缺口，每缺口 1 次、每任务最多 3 个的有界改写。"""
+        """plan/97/98：语义复用后仍缺的缺口，每缺口 1 次、每任务最多 3 个并行、总时限 10 秒的有界改写。"""
         rc = self.researcher.research_context
         cfg = getattr(self.researcher, "cfg", None)
         enabled = bool(getattr(cfg, "working_memory_llm_rewrite", True))
@@ -1411,6 +1414,10 @@ class ResearchConductor:
             "model": f"{provider}:{model}" if (provider or model) else "",
             "failed_reason": "",
             "seconds": 0.0,
+            "stage_seconds": 0.0,
+            "llm_phase_seconds": 0.0,
+            "concurrency": 0,
+            "max_concurrent_llm": 0,
             "cost_usd": 0.0,
         }
         if not enabled:
@@ -1440,10 +1447,11 @@ class ResearchConductor:
             or LLM_REWRITE_MAX_TOKENS
         )
         started_all = time.monotonic()
-        total_cost = 0.0
+        stage_cost_before = self._researcher_cost()
+        base_add_costs = getattr(self.researcher, "add_costs", None)
+
+        jobs: list[dict] = []
         for index, sub_query, entry, prior_reason in gap_items:
-            gap_started = time.monotonic()
-            cost_before = self._researcher_cost()
             attempt: dict = {
                 "query": sub_query,
                 "query_index": index,
@@ -1459,111 +1467,221 @@ class ResearchConductor:
                 "seconds": 0.0,
                 "cost_usd": 0.0,
                 "error": "",
+                "timeout_scope": "",
             }
+            gap_cost = {"value": 0.0}
+
+            def _cost_callback(
+                cost: float,
+                *,
+                _gap_cost: dict = gap_cost,
+                _base_add_costs=base_add_costs,
+            ) -> None:
+                try:
+                    amount = float(cost)
+                except Exception:
+                    amount = 0.0
+                _gap_cost["value"] += max(0.0, amount)
+                if callable(_base_add_costs):
+                    _base_add_costs(cost)
+
+            jobs.append(
+                {
+                    "index": index,
+                    "sub_query": sub_query,
+                    "entry": entry,
+                    "prior_reason": prior_reason,
+                    "attempt": attempt,
+                    "cost": gap_cost,
+                    "cost_callback": _cost_callback,
+                    "response": None,
+                    "started": time.monotonic(),
+                    "before_refs": set(entry.evidence_refs),
+                }
+            )
+        meta["concurrency"] = min(len(jobs), LLM_REWRITE_MAX_CONCURRENCY)
+        meta["llm_calls"] = len(jobs)
+        semaphore = asyncio.Semaphore(LLM_REWRITE_MAX_CONCURRENCY)
+        active = {"now": 0, "max": 0}
+
+        async def _run_llm(job: dict):
+            attempt = job["attempt"]
+            sub_query = job["sub_query"]
             llm_started = time.monotonic()
-            meta["llm_calls"] += 1
             try:
-                response = await asyncio.wait_for(
-                    create_chat_completion(
-                        messages=[
-                            {
-                                "role": "user",
-                                "content": f"{LLM_REWRITE_PROMPT}\n\n问题：{sub_query}",
-                            }
-                        ],
-                        model=model or None,
-                        llm_provider=provider or None,
-                        temperature=0.2,
-                        max_tokens=max_tokens,
-                        llm_kwargs=getattr(cfg, "llm_kwargs", None),
-                        cost_callback=getattr(self.researcher, "add_costs", None),
-                    ),
-                    timeout=LLM_REWRITE_TIMEOUT_S,
-                )
+                async with semaphore:
+                    active["now"] += 1
+                    active["max"] = max(active["max"], active["now"])
+                    try:
+                        response = await asyncio.wait_for(
+                            create_chat_completion(
+                                messages=[
+                                    {
+                                        "role": "user",
+                                        "content": f"{LLM_REWRITE_PROMPT}\n\n问题：{sub_query}",
+                                    }
+                                ],
+                                model=model or None,
+                                llm_provider=provider or None,
+                                temperature=0.2,
+                                max_tokens=max_tokens,
+                                llm_kwargs=getattr(cfg, "llm_kwargs", None),
+                                cost_callback=job["cost_callback"],
+                            ),
+                            timeout=LLM_REWRITE_TIMEOUT_S,
+                        )
+                    finally:
+                        active["now"] -= 1
+                return response
             except asyncio.TimeoutError:
                 attempt["status"] = "llm_timeout"
                 attempt["error"] = "TimeoutError"
-                attempt["llm_seconds"] = round(time.monotonic() - llm_started, 2)
+                attempt["timeout_scope"] = "call"
+                return None
+            except asyncio.CancelledError:
+                raise
             except Exception as exc:
                 attempt["status"] = "llm_error"
                 attempt["error"] = type(exc).__name__ or "llm_error"
+                return None
+            finally:
                 attempt["llm_seconds"] = round(time.monotonic() - llm_started, 2)
-            else:
-                attempt["llm_seconds"] = round(time.monotonic() - llm_started, 2)
-                parsed = parse_rewrite_queries(response, sub_query)
-                if parsed is None:
-                    attempt["status"] = "parse_failed"
-                    attempt["error"] = "parse_failed"
-                elif not parsed:
-                    attempt["status"] = "no_queries"
-                    attempt["error"] = "no_queries"
-                else:
-                    attempt["queries"] = parsed
-                    recovered = False
-                    for rewritten in parsed:
-                        before_refs = set(entry.evidence_refs)
-                        retry_context = await self._process_sub_query(
-                            sub_query,
-                            scraped_data,
-                            query_domains,
-                            state_text=sub_query,
-                            search_query=rewritten,
-                        )
-                        meta["retrieval_calls"] += 1
-                        attempt["queries_tried"].append(rewritten)
-                        new_ids = [
-                            cid
-                            for cid in entry.evidence_refs
-                            if cid not in before_refs
-                        ]
-                        if not new_ids:
-                            entry.zero_reason = prior_reason
-                            attempt["rejected_queries"].append(
-                                {"query": rewritten, "reason": "no_new_evidence"}
+
+        llm_phase_started = time.monotonic()
+        tasks = [asyncio.create_task(_run_llm(job)) for job in jobs]
+        _, pending = await asyncio.wait(
+            tasks, timeout=LLM_REWRITE_TOTAL_TIMEOUT_S
+        )
+        pending_set = set(pending)
+        if pending:
+            for task in pending:
+                task.cancel()
+            await asyncio.gather(*pending, return_exceptions=True)
+        for task, job in zip(tasks, jobs):
+            attempt = job["attempt"]
+            if task in pending_set:
+                job["response"] = None
+                if not attempt["status"]:
+                    attempt["status"] = "llm_timeout"
+                    attempt["error"] = "TimeoutError"
+                    attempt["timeout_scope"] = "stage"
+                continue
+            try:
+                job["response"] = task.result()
+            except asyncio.CancelledError:
+                job["response"] = None
+                if not attempt["status"]:
+                    attempt["status"] = "llm_timeout"
+                    attempt["error"] = "TimeoutError"
+                    attempt["timeout_scope"] = "stage"
+            except Exception as exc:
+                job["response"] = None
+                if not attempt["status"]:
+                    attempt["status"] = "llm_error"
+                    attempt["error"] = type(exc).__name__ or "llm_error"
+        meta["llm_phase_seconds"] = round(time.monotonic() - llm_phase_started, 2)
+        meta["max_concurrent_llm"] = active["max"]
+
+        for job in jobs:
+            index = job["index"]
+            sub_query = job["sub_query"]
+            entry = job["entry"]
+            prior_reason = job["prior_reason"]
+            attempt = job["attempt"]
+            try:
+                if not attempt["status"]:
+                    parsed = parse_rewrite_queries(job["response"], sub_query)
+                    if parsed is None:
+                        attempt["status"] = "parse_failed"
+                        attempt["error"] = "parse_failed"
+                    elif not parsed:
+                        attempt["status"] = "no_queries"
+                        attempt["error"] = "no_queries"
+                    else:
+                        attempt["queries"] = parsed
+                        recovered = False
+                        for rewritten in parsed:
+                            before_refs = set(entry.evidence_refs)
+                            retry_context = await self._process_sub_query(
+                                sub_query,
+                                scraped_data,
+                                query_domains,
+                                state_text=sub_query,
+                                search_query=rewritten,
                             )
-                            continue
-                        meta["relevance_checks"] += 1
-                        is_strong, score = await self._rewrite_evidence_relevance(
-                            sub_query, new_ids
-                        )
-                        if is_strong is False:
-                            self._rollback_rewrite_evidence(entry, before_refs)
-                            entry.zero_reason = prior_reason
-                            attempt["rejected_queries"].append(
-                                {
-                                    "query": rewritten,
-                                    "reason": "weak_result",
-                                    "score": score,
-                                }
+                            meta["retrieval_calls"] += 1
+                            attempt["queries_tried"].append(rewritten)
+                            new_ids = [
+                                cid
+                                for cid in entry.evidence_refs
+                                if cid not in before_refs
+                            ]
+                            if not new_ids:
+                                entry.zero_reason = prior_reason
+                                attempt["rejected_queries"].append(
+                                    {"query": rewritten, "reason": "no_new_evidence"}
+                                )
+                                continue
+                            meta["relevance_checks"] += 1
+                            is_strong, score = await self._rewrite_evidence_relevance(
+                                sub_query, new_ids
                             )
-                            continue
-                        entry.zero_reason = ""
-                        entry.recovered_by = "llm_rewrite"
-                        if retry_context and retry_context.strip():
-                            context[index] = retry_context.strip()
-                        attempt["status"] = "recovered"
-                        attempt["recovered_query"] = rewritten
-                        attempt["recovered_citation_ids"] = new_ids
-                        attempt["relevance_score"] = score
-                        meta["recovered"] += 1
-                        recovered = True
-                        break
-                    if not recovered and not attempt["status"]:
-                        attempt["status"] = "no_evidence_found"
-                        attempt["error"] = "no_evidence_found"
-                        entry.zero_reason = prior_reason
+                            if is_strong is False:
+                                self._rollback_rewrite_evidence(entry, before_refs)
+                                entry.zero_reason = prior_reason
+                                attempt["rejected_queries"].append(
+                                    {
+                                        "query": rewritten,
+                                        "reason": "weak_result",
+                                        "score": score,
+                                    }
+                                )
+                                continue
+                            entry.zero_reason = ""
+                            entry.recovered_by = "llm_rewrite"
+                            if retry_context and retry_context.strip():
+                                context[index] = retry_context.strip()
+                            attempt["status"] = "recovered"
+                            attempt["recovered_query"] = rewritten
+                            attempt["recovered_citation_ids"] = new_ids
+                            attempt["relevance_score"] = score
+                            meta["recovered"] += 1
+                            recovered = True
+                            break
+                        if not recovered and not attempt["status"]:
+                            attempt["status"] = "no_evidence_found"
+                            attempt["error"] = "no_evidence_found"
+                            entry.zero_reason = prior_reason
+            except Exception as exc:
+                if attempt["status"] != "recovered":
+                    self._rollback_rewrite_evidence(entry, job["before_refs"])
+                    if not attempt["status"]:
+                        attempt["status"] = "error"
+                        attempt["error"] = type(exc).__name__ or "error"
+                    entry.zero_reason = prior_reason
             if not attempt["status"]:
                 attempt["status"] = "failed"
             if attempt["status"] != "recovered":
                 entry.zero_reason = prior_reason
-            attempt_cost = max(0.0, self._researcher_cost() - cost_before)
-            total_cost += attempt_cost
-            attempt["cost_usd"] = round(attempt_cost, 6)
-            attempt["seconds"] = round(time.monotonic() - gap_started, 2)
+            attempt["cost_usd"] = round(job["cost"]["value"], 6)
+            attempt["seconds"] = round(time.monotonic() - job["started"], 2)
             meta["attempted"].append(attempt)
 
-        meta["seconds"] = round(time.monotonic() - started_all, 2)
-        meta["cost_usd"] = round(total_cost, 6)
+        stage_cost = max(0.0, self._researcher_cost() - stage_cost_before)
+        callback_cost = sum(job["cost"]["value"] for job in jobs)
+        elapsed = time.monotonic() - started_all
+        meta["seconds"] = round(elapsed, 2)
+        meta["stage_seconds"] = meta["seconds"]
+        meta["cost_usd"] = round(max(stage_cost, callback_cost), 6)
+        meta["budget_overrun"] = (
+            meta["llm_calls"] > LLM_REWRITE_MAX_GAPS
+            or len(meta["attempted"]) > LLM_REWRITE_MAX_GAPS
+            or any(
+                len(attempt.get("queries") or []) > LLM_REWRITE_MAX_QUERIES
+                or len(attempt.get("queries_tried") or []) > LLM_REWRITE_MAX_QUERIES
+                for attempt in meta["attempted"]
+            )
+        )
         rc.set_llm_rewrite_meta(meta)
         return context
 

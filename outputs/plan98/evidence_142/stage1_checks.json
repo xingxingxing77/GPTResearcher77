@@ -1,0 +1,43 @@
+{
+ "stage": "阶段一（实现 + 门 1 + 编译 + 形状审计；未跑真实模型）",
+ "date": "2026-12-17",
+ "worktree": "E:/GPT Researcher/.worktrees/plan98",
+ "branch": "plan98-rewrite-timing",
+ "base_head": "7b37589",
+ "gate1": {
+  "command": "pytest tests/memory -q",
+  "python": "E:/GPT Researcher/.venv/Scripts/python.exe",
+  "collected": 577,
+  "passed": 576,
+  "failed": 1,
+  "failed_test": "tests/memory/test_plan69_tooling.py::test_v3_frozen_volume_loads_with_pinned_sha",
+  "failed_test_is_preexisting": true,
+  "baseline_before_changes": {"passed": 571, "failed": 1, "collected": 572, "same_failure": true},
+  "failure_cause": "工作树检出时 core.autocrlf=true 把已跟踪的 outputs/wm_eval_shapes_v3/frozen/tasks.json 转成 CRLF；主工作区同文件为 LF 且 SHA 与用例固定值一致。未修改冻结数据（计划 98 §5 禁止改冻结卷）。",
+  "v3_tasks_sha256_main": "9cc7aff100598dc836b548d71bf63cfb814936cddd6da5218cf46688e3d8e69c",
+  "v3_tasks_sha256_worktree": "3a949ac6a4a0632c424ecab891c76c262e39ef776103bdccc27605a3ac285d56",
+  "weak_evidence_tests": {"passed": 20, "total": 20, "stdout": "weak_evidence_tests_stdout.txt"},
+  "stdout": "gate1_stdout.txt"
+ },
+ "compileall": {
+  "command": "python -m compileall -f gpt_researcher/stages/researcher.py gpt_researcher/context/weak_evidence.py gpt_researcher/config/variables/default.py tests/memory/test_working_memory_weak_evidence.py",
+  "exit_code": 0,
+  "stdout": "compileall_stdout.txt"
+ },
+ "shape_audit": {
+  "script": "p142_e_audit.py",
+  "exit_code": 0,
+  "product_added_lines": 216,
+  "test_added_lines": 281,
+  "product_hits": {"实体": 0, "年份（代码或提示词正文，违规）": 0, "年份（注释或文档字符串，需解释）": 0, "指标词": 0, "指代词": 0},
+  "test_hits": {"实体": 0, "年份（代码或提示词正文，违规）": 0, "年份（注释或文档字符串，需解释）": 0, "指标词": 0, "指代词": 0},
+  "stdout": "audit_stdout.txt",
+  "result": "audit_product_diff.json"
+ },
+ "planned_stage2": {
+  "fixed_scenarios": "p142_c_scenarios.py + p142_d_verify.py（沿用计划 97 的 8 个固定案例，端口 8791）",
+  "task_selection": "p142_a_select_task.py（确定性预检，选出含 weak_evidence 剩余缺口的 v5r2 任务）",
+  "full_report": "p142_g_full_report.py（开/关改写各 2 遍，交替顺序，固定资料袋 + 固定子查询，总费用上限 10 美元）",
+  "not_run": true
+ }
+}
