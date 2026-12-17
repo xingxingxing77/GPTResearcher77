@@ -5,6 +5,10 @@
 - 固定任务：task_selection.json 选出的 v5r2 冻结任务；子查询固定为该题冻结
   sub_questions（加原始 query），由验收工装替换 plan_research，避免规划波动；
   其余流程走产品完整报告路径（conduct_research + write_report）。
+- 工装控制，不改产品默认：替换 plan_research 为固定子查询、并在开/关两种模式
+  都设 WORKING_MEMORY_PLAN_COVERAGE=false，均只属于本轮验收工装（产品 default.py
+  未改、默认仍开启计划覆盖）；开/关两种模式除 WORKING_MEMORY_LLM_REWRITE 外，
+  所有环境变量、模型、接口地址、token 额度、资料袋、日期、提交与样本保持一致。
 - 开/关改写各 2 遍，交替顺序，同模型、同日期、同配置；记录总墙钟、改写阶段耗时、
   调用次数、费用与原始改写请求/响应；总费用超过 10 美元时按预注册停止。
 

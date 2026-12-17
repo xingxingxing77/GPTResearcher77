@@ -1,0 +1,13 @@
+{
+ "plan": "98",
+ "topic": "阶段二完整报告路径开/关改写对照的验收工装控制（不改产品默认）",
+ "controls": {
+  "plan_research": "验收工装把 plan_research 固定为所选 v5r2 冻结任务的 sub_questions（再加原始 query），不调用规划模型，避免规划波动；产品代码与默认行为不变。",
+  "WORKING_MEMORY_PLAN_COVERAGE": "开/关两种模式都设为 false，避免计划覆盖检查的额外模型调用与补充子查询；产品 default.py 的默认值仍为 true，本轮不修改。"
+ },
+ "same_between_modes": "开/关两种模式除 WORKING_MEMORY_LLM_REWRITE 外，所有环境变量、模型（OPENCODE_MODEL）、接口地址、token 额度、资料袋/检索桩、日期、代码提交与样本完全一致。",
+ "rewrite_switch": "开启模式 WORKING_MEMORY_LLM_REWRITE=true；关闭模式 WORKING_MEMORY_LLM_REWRITE=false。",
+ "product_defaults_unchanged": true,
+ "implementation": "p142_g_full_report.py 的 build_run_env 统一生成开/关配置，只改 WORKING_MEMORY_LLM_REWRITE；p142_d_verify.py 校验 4 次运行同 task/model/date/head。",
+ "model_and_config_consistency_check": "p142_d_verify.py: full_report_engineering_gate 的 same_meta 检查"
+}
