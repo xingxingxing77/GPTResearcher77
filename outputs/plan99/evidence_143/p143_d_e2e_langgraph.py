@@ -129,10 +129,19 @@ def wait_langgraph(timeout_s: int) -> bool:
 
 
 def find_langgraph_cli() -> str:
+    # 优先级：LANGGRAPH_CLI 环境变量 → 工作树隔离 venv（.venv-langgraph）→ 主 venv / PATH
     candidates: list[Path] = []
     override = os.environ.get("LANGGRAPH_CLI", "").strip()
     if override:
         candidates.append(Path(override))
+    isolated = ROOT / ".venv-langgraph" / "Scripts"
+    candidates.extend(
+        [
+            isolated / "langgraph.exe",
+            isolated / "langgraph",
+            isolated / "langgraph.cmd",
+        ]
+    )
     venv_dir = Path(PYTHON).resolve().parent
     candidates.extend(
         [

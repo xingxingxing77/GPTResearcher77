@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -23,11 +24,13 @@ mod.PRODUCT_PATHS = [
     "backend/server/task_memory_store.py",
 ]
 mod.TEST_PATHS = ["tests/memory/test_working_memory_multi_agent_task_memory.py"]
+# 代码提交 3e1a0d1 相对基线 7b37589 的改动；提交后工作区相对 HEAD 为空，仍按该范围审计。
+RANGE = os.environ.get("PLAN99_AUDIT_RANGE", "7b37589..3e1a0d1")
 
 entities_by_volume = {vol: mod.load_entities(ROOT / vol) for vol in mod.VOLUMES}
-product_rows = mod.added_lines(mod.PRODUCT_PATHS, None)
+product_rows = mod.added_lines(mod.PRODUCT_PATHS, RANGE)
 product = mod.audit(product_rows, entities_by_volume)
-test_rows = mod.added_lines(mod.TEST_PATHS, None)
+test_rows = mod.added_lines(mod.TEST_PATHS, RANGE)
 tests = mod.audit(test_rows, entities_by_volume)
 
 frontend_paths = [
@@ -38,7 +41,7 @@ frontend_paths = [
     "frontend/nextjs/package.json",
     "frontend/nextjs/tests/tsconfig.test.json",
 ]
-frontend_rows = mod.added_lines(frontend_paths, None)
+frontend_rows = mod.added_lines(frontend_paths, RANGE)
 frontend_hits = {"entity_hits": [], "year_hits": [], "metric_hits": [], "pronoun_hits": []}
 for row in frontend_rows:
     text = row["text"]
@@ -58,7 +61,7 @@ for row in frontend_rows:
             frontend_hits["pronoun_hits"].append({**row, "word": word})
 
 result = {
-    "range": "工作区相对 HEAD（含未跟踪新文件）",
+    "range": RANGE,
     "volumes": {vol: len(ents) for vol, ents in entities_by_volume.items()},
     "product": {
         "added_lines": len(product_rows),

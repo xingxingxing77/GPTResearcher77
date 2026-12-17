@@ -2,6 +2,8 @@
 """plan/99 阶段一检查执行器：把门1、前端单测/类型检查、编译与形状审计输出存入证据目录。"""
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -40,43 +42,46 @@ def run(name: str, cmd: list[str], cwd: Path) -> int:
 
 
 def main() -> int:
-    # 工作树以 core.autocrlf=true 签出，冻结卷 tasks.json 为 CRLF，而考卷指纹按原始 LF 记录；
-    # 跑门 1 时临时还原为 LF（与仓库 blob 一致），跑完恢复工作树原样，避免改动冻结数据状态。
-    original = FROZEN_V3.read_bytes()
-    normalized = original.replace(b"\r\n", b"\n")
-    note_path = HERE / "environment_note.txt"
-    note_path.write_text(
-        "工作树签出把 outputs/wm_eval_shapes_v3/frozen/tasks.json 转成了 CRLF，"
-        "门 1 的考卷指纹测试按仓库 blob（LF）校验；运行门 1 前临时换行为 LF，跑完恢复 CRLF。\n",
+    # 冻结 JSON 已从主工作区恢复为原始 LF 字节，并用 git update-index --assume-unchanged
+    # 保持工作树干净（不提交这些文件）；门 1 直接使用原始文件运行。
+    hashes = {}
+    for rel in (
+        "outputs/wm_eval_shapes_v3/frozen/tasks.json",
+        "outputs/wm_eval/frozen/tasks.json",
+        "outputs/wm_eval_long/multiturn.json",
+    ):
+        hashes[rel] = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+    (HERE / "frozen_hashes.json").write_text(
+        json.dumps(hashes, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    (HERE / "environment_note.txt").write_text(
+        "工作树冻结 JSON 已按主工作区原始 LF 字节恢复（至少核对 wm_eval_shapes_v3/frozen/tasks.json、"
+        "wm_eval/frozen/tasks.json、wm_eval_long/multiturn.json 等），并用 git update-index "
+        "--assume-unchanged 保持工作树干净且不提交这些文件；门 1 直接使用恢复后的 LF 文件运行。\n",
         encoding="utf-8",
     )
     exits: dict[str, int] = {}
-    try:
-        if normalized != original:
-            FROZEN_V3.write_bytes(normalized)
-        exits["gate1"] = run(
-            "gate1_stdout.txt",
-            [PYTHON, "-m", "pytest", "tests/memory", "-q"],
-            ROOT,
-        )
-        exits["related_backend"] = run(
-            "backend_related_tests_stdout.txt",
-            [
-                PYTHON,
-                "-m",
-                "pytest",
-                "tests/test_websocket_manager.py",
-                "tests/test_trace_task_isolation.py",
-                "tests/test_multi_agents_partial_replan.py",
-                "tests/test_multi_agents_workflow_smoke.py",
-                "tests/test_report_type_enum.py",
-                "tests/test_localization_zh.py",
-                "-q",
-            ],
-            ROOT,
-        )
-    finally:
-        FROZEN_V3.write_bytes(original)
+    exits["gate1"] = run(
+        "gate1_stdout.txt",
+        [PYTHON, "-m", "pytest", "tests/memory", "-q"],
+        ROOT,
+    )
+    exits["related_backend"] = run(
+        "backend_related_tests_stdout.txt",
+        [
+            PYTHON,
+            "-m",
+            "pytest",
+            "tests/test_websocket_manager.py",
+            "tests/test_trace_task_isolation.py",
+            "tests/test_multi_agents_partial_replan.py",
+            "tests/test_multi_agents_workflow_smoke.py",
+            "tests/test_report_type_enum.py",
+            "tests/test_localization_zh.py",
+            "-q",
+        ],
+        ROOT,
+    )
 
     npm = shutil.which("npm") or "npm"
     npx = shutil.which("npx") or "npx"
