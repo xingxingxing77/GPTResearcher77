@@ -1,0 +1,61 @@
+{
+ "evidence_dir": "outputs/plan100/evidence_144",
+ "note": "计划 100 跨轮复用上下文去重与来源选择验收证据",
+ "files": [
+  {
+   "path": "audit_product_diff.json",
+   "bytes": 27506,
+   "sha256": "62993f3056dd901db9cb643c8bdd1d6c2024e482406d6d20245f990c64bd904d"
+  },
+  {
+   "path": "audit_stdout.txt",
+   "bytes": 473,
+   "sha256": "1a21e727db69ef159594a5f5cf7e56ff82ab6b355876c538edb48bf0dfb7f737"
+  },
+  {
+   "path": "compileall_stdout.txt",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "expectations.json",
+   "bytes": 4309,
+   "sha256": "d96b0d1bbff12609ffe648df0a7183962eaad40184d22670f206721b7ac5a0b1"
+  },
+  {
+   "path": "gate1_stdout.txt",
+   "bytes": 5087,
+   "sha256": "a436fe9132bc15860315c10c48262ce7f44a1b96b3a26406823057c134666e42"
+  },
+  {
+   "path": "p144_a_audit.py",
+   "bytes": 2189,
+   "sha256": "762fcef315be172cb99c6499b143df7edcd7c251e3ca85959c29c302e5ee701a"
+  },
+  {
+   "path": "p144_b_dossier_server.py",
+   "bytes": 2187,
+   "sha256": "dd4c1feecbd3b93d31cb087a9b824cd5db80c18d0aa08ef8389365906a6d985e"
+  },
+  {
+   "path": "p144_c_multiturn_e2e.py",
+   "bytes": 16505,
+   "sha256": "bee3400a2805d30f192ee8287a4c487451c220a94854c044e1ae4421e966052d"
+  },
+  {
+   "path": "p144_d_health.py",
+   "bytes": 3821,
+   "sha256": "5ead7a869c92bfa3f3ff7a5fccbeaa4bed660fb9a0b94ea248b8458d66d9529f"
+  },
+  {
+   "path": "p144_e_verify.py",
+   "bytes": 18915,
+   "sha256": "22e928c82982a60d324f2269963421acb81c4899ec2fd9ee2bcdb749a708736e"
+  },
+  {
+   "path": "p144_f_manifest.py",
+   "bytes": 1065,
+   "sha256": "aea690ea31951b92f8025b61cd4b7f730906b4a26e1115513608b38e9c7d2b88"
+  }
+ ]
+}

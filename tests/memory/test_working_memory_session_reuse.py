@@ -535,3 +535,200 @@ def test_conductor_expired_or_disabled_payload_runs_plain_retrieval(monkeypatch)
     assert meta["enabled"] is False
     assert meta["skipped_reason"] == "expired"
     assert meta["reused"] == []
+
+
+# ------------------------------------------------------------------ plan/100 去重与来源上限
+
+
+def test_select_reuse_candidates_dedupes_identical_source_identity() -> None:
+    evidence = [
+        _evidence_row(
+            1,
+            "Alpha project",
+            "alpha beta capacity details",
+            url="https://example.test/shared/",
+        ),
+        _evidence_row(
+            2,
+            "Alpha copy",
+            "alpha beta capacity details",
+            url="https://EXAMPLE.test/shared",
+        ),
+    ]
+    assignments = select_reuse_candidates(
+        ["alpha beta capacity", "alpha beta capacity details"], evidence
+    )
+    assert len(assignments) == 2
+    for item in assignments:
+        candidates = item["candidates"]
+        assert len(candidates) == 1
+        assert candidates[0]["citation_id"] == 1
+
+
+def test_select_reuse_candidates_global_cap_three_with_previous_order_tie() -> None:
+    evidence = [
+        _evidence_row(1, "Alpha doc", "alpha amber anchor"),
+        _evidence_row(2, "Beta doc", "beta birch breeze"),
+        _evidence_row(3, "Gamma doc", "gamma ginkgo grain"),
+        _evidence_row(4, "Delta doc", "delta dune drift"),
+    ]
+    sub_queries = [
+        "alpha amber anchor",
+        "beta birch breeze",
+        "gamma ginkgo grain",
+        "delta dune drift",
+    ]
+    assignments = select_reuse_candidates(sub_queries, evidence)
+    assert [item["candidates"][0]["citation_id"] for item in assignments[:3]] == [1, 2, 3]
+    assert assignments[3]["candidates"] == []
+
+
+def test_select_reuse_candidates_ranks_by_highest_overlap_across_subqueries() -> None:
+    evidence = [
+        _evidence_row(1, "", "alpha beta"),
+        _evidence_row(2, "", "gamma delta epsilon zeta"),
+        _evidence_row(3, "", "gamma delta epsilon"),
+        _evidence_row(4, "", "gamma delta"),
+    ]
+    assignments = select_reuse_candidates(
+        ["alpha beta", "gamma delta epsilon zeta"], evidence
+    )
+    assert [c["citation_id"] for c in assignments[0]["candidates"]] == [1]
+    assert [c["citation_id"] for c in assignments[1]["candidates"]] == [2, 3]
+
+
+def test_conductor_renders_shared_source_once_and_links_all_subqueries(monkeypatch) -> None:
+    payload = {
+        "enabled": True,
+        "source_research_id": "prev-1",
+        "source_saved_at": "1800-12-15T10:00:00",
+        "skipped_reason": "",
+        "evidence": [
+            _evidence_row(
+                1,
+                "Alpha project",
+                "alpha beta capacity details",
+                url="https://example.test/shared",
+            ),
+            _evidence_row(2, "Gamma note", "gamma delta value"),
+        ],
+        "sub_queries": [],
+    }
+    conductor, researcher, calls = _make_conductor(payload, monkeypatch)
+    queries = ["alpha beta capacity", "alpha beta capacity details"]
+
+    async def run() -> list[str]:
+        return await conductor._collect_sub_query_contexts(
+            queries, [], [], ledger_enabled=True
+        )
+
+    results = asyncio.run(run())
+    assert calls == []
+    assert "复用自上一轮研究 prev-1" in results[0]
+    assert results[1] == ""
+    combined = " ".join(text for text in results if text)
+    assert combined.count("alpha beta capacity details") == 1
+
+    states = {q.text: q for q in researcher.research_context.state.sub_queries}
+    for query in queries:
+        assert states[query].status == "done"
+        assert states[query].evidence_refs == [1]
+
+    meta = researcher.research_context.reuse_meta
+    assert meta["skipped_retrieval_count"] == 2
+    assert meta["unmatched_subqueries"] == 0
+    assert [r["query"] for r in meta["reused"]] == queries
+    assert [r["rendered"] for r in meta["reused"]] == [True, False]
+    assert meta["unique_source_count"] == 1
+    assert len(meta["unique_sources"]) == 1
+    assert meta["unique_sources"][0]["old_citation_id"] == 1
+    assert meta["unique_sources"][0]["new_citation_id"] == 1
+    assert meta["unique_sources"][0]["query_indices"] == [0, 1]
+    assert meta["deduped_count"] == 1
+
+    snapshot = researcher.research_context.export_task_memory(
+        research_id="r2", session_id="s1", parent_research_id="prev-1"
+    )
+    reuse_snapshot = snapshot["reuse"]
+    assert reuse_snapshot["unique_source_count"] == 1
+    assert reuse_snapshot["unique_sources"][0]["url"] == "https://example.test/shared"
+    assert reuse_snapshot["deduped_count"] == 1
+    assert [r["rendered"] for r in reuse_snapshot["reused"]] == [True, False]
+    assert len(snapshot["reuse_evidence"]) == 1
+
+
+def test_conductor_over_cap_subquery_falls_back_to_retrieval(monkeypatch) -> None:
+    payload = {
+        "enabled": True,
+        "source_research_id": "prev-1",
+        "source_saved_at": "1800-12-15T10:00:00",
+        "skipped_reason": "",
+        "evidence": [
+            _evidence_row(1, "Alpha doc", "alpha amber anchor"),
+            _evidence_row(2, "Beta doc", "beta birch breeze"),
+            _evidence_row(3, "Gamma doc", "gamma ginkgo grain"),
+            _evidence_row(4, "Delta doc", "delta dune drift"),
+        ],
+        "sub_queries": [],
+    }
+    conductor, researcher, calls = _make_conductor(payload, monkeypatch)
+    queries = [
+        "alpha amber anchor",
+        "beta birch breeze",
+        "gamma ginkgo grain",
+        "delta dune drift",
+    ]
+
+    async def run() -> list[str]:
+        return await conductor._collect_sub_query_contexts(
+            queries, [], [], ledger_enabled=True
+        )
+
+    results = asyncio.run(run())
+    assert calls == [queries[3]]
+    for index in range(3):
+        assert "复用自上一轮研究 prev-1" in results[index]
+    assert "new retrieved content" in results[3]
+    meta = researcher.research_context.reuse_meta
+    assert meta["skipped_retrieval_count"] == 3
+    assert meta["unmatched_subqueries"] == 1
+    assert meta["unique_source_count"] == 3
+    assert [s["old_citation_id"] for s in meta["unique_sources"]] == [1, 2, 3]
+    assert len(meta["reused"]) == 3
+    assert meta["deduped_count"] == 0
+
+
+def test_conductor_conflict_removes_shared_source_for_all_subqueries(monkeypatch) -> None:
+    payload = {
+        "enabled": True,
+        "source_research_id": "prev-1",
+        "source_saved_at": "1800-12-15T10:00:00",
+        "skipped_reason": "",
+        "evidence": [
+            _evidence_row(
+                1,
+                "Alpha project",
+                "alpha beta capacity details",
+                url="https://new.example/1",
+            )
+        ],
+        "sub_queries": [],
+    }
+    conductor, researcher, calls = _make_conductor(payload, monkeypatch)
+    queries = ["alpha beta capacity", "alpha beta capacity details", "zzzz unrelated topic"]
+
+    async def run() -> list[str]:
+        return await conductor._collect_sub_query_contexts(
+            queries, [], [], ledger_enabled=True
+        )
+
+    results = asyncio.run(run())
+    assert sorted(calls) == sorted(queries)
+    assert all("new retrieved content" in text for text in results)
+    meta = researcher.research_context.reuse_meta
+    assert meta["reused"] == []
+    assert meta["unique_sources"] == []
+    assert meta["unique_source_count"] == 0
+    assert meta["deduped_count"] == 0
+    assert meta["skipped_retrieval_count"] == 0
+    assert meta["conflicts"] and meta["conflicts"][0]["reason"] == "same_url"

@@ -41,6 +41,7 @@ from ..context.weak_evidence import (
 from ..context.session_reuse import (
     build_reused_source,
     find_conflict,
+    reuse_source_key,
     select_reuse_candidates,
 )
 from ..document import DocumentLoader, LangChainDocumentLoader, OnlineDocumentLoader
@@ -1595,6 +1596,9 @@ class ResearchConductor:
                 "source_saved_at": str(reuse_state.get("source_saved_at") or ""),
                 "skipped_reason": str(reuse_state.get("skipped_reason") or ""),
                 "reused": [],
+                "unique_sources": [],
+                "unique_source_count": 0,
+                "deduped_count": 0,
                 "skipped_retrieval_count": 0,
                 "unmatched_subqueries": 0,
                 "conflicts": [],
@@ -1684,15 +1688,28 @@ class ResearchConductor:
                     break
                 await _run_retrieval(newly_empty)
 
-            for index, item in by_index.items():
-                if not item["candidates"]:
+            rendered_keys: set[tuple[str, str]] = set()
+            unique_sources_by_key: dict[tuple[str, str], dict] = {}
+            for index in range(len(sub_queries)):
+                item = by_index.get(index)
+                if item is None or not item["candidates"]:
                     continue
                 content, records = await self._process_reused_sub_query(
-                    sub_queries[index], item["candidates"], reuse_state
+                    sub_queries[index],
+                    item["candidates"],
+                    reuse_state,
+                    query_index=index,
+                    rendered_keys=rendered_keys,
+                    unique_sources=unique_sources_by_key,
                 )
                 results[index] = content
                 meta["reused"].extend(records)
                 meta["skipped_retrieval_count"] += 1
+            meta["unique_sources"] = list(unique_sources_by_key.values())
+            meta["unique_source_count"] = len(meta["unique_sources"])
+            meta["deduped_count"] = sum(
+                1 for record in meta["reused"] if not record.get("rendered")
+            )
             meta["unmatched_subqueries"] = sum(
                 1
                 for index in range(len(sub_queries))
@@ -1716,6 +1733,9 @@ class ResearchConductor:
                         ),
                         "skipped_reason": "error",
                         "reused": [],
+                        "unique_sources": [],
+                        "unique_source_count": 0,
+                        "deduped_count": 0,
                         "skipped_retrieval_count": 0,
                         "unmatched_subqueries": len(sub_queries),
                         "conflicts": [],
@@ -1737,15 +1757,27 @@ class ResearchConductor:
         sub_query: str,
         candidates: list[dict],
         reuse_state: dict,
+        *,
+        query_index: int | None = None,
+        rendered_keys: set[tuple[str, str]] | None = None,
+        unique_sources: dict[tuple[str, str], dict] | None = None,
     ) -> tuple[str, list[dict]]:
-        """plan/94：用上一轮证据直接装配一个子查询的上下文（不调用检索器）。"""
+        """plan/94/100：用上一轮证据直接装配一个子查询的上下文（不调用检索器）。
+
+        同一来源（归一化链接 + 内容指纹）一轮只渲染一次：后续覆盖它的子查询仍
+        挂回证据引用并跳过检索，但返回空文本、不重复拼接来源内容。
+        """
         rc = self.researcher.research_context
         ledger_entry = rc.begin_sub_query(sub_query)
         source_research_id = str(reuse_state.get("source_research_id") or "")
         source_saved_at = str(reuse_state.get("source_saved_at") or "")
+        if rendered_keys is None:
+            rendered_keys = set()
         docs = []
+        render_docs = []
         records: list[dict] = []
         for candidate in candidates:
+            key = reuse_source_key(candidate)
             original_text = str(
                 candidate.get("text") or candidate.get("excerpt") or ""
             )
@@ -1770,23 +1802,43 @@ class ResearchConductor:
                 )
                 if observed not in docs:
                     docs.append(observed)
-                records.append(
-                    {
-                        "old_citation_id": candidate.get("citation_id"),
-                        "new_citation_id": observed.citation_id,
-                        "url": observed.url,
-                        "title": str(candidate.get("title") or ""),
-                        "fetched_at": str(
-                            candidate.get("fetched_at") or source_saved_at or ""
-                        ),
-                        "query": sub_query,
-                    }
-                )
+                should_render = key not in rendered_keys
+                if should_render:
+                    rendered_keys.add(key)
+                    if observed not in render_docs:
+                        render_docs.append(observed)
+                record = {
+                    "old_citation_id": candidate.get("citation_id"),
+                    "new_citation_id": observed.citation_id,
+                    "url": observed.url,
+                    "title": str(candidate.get("title") or ""),
+                    "fetched_at": str(
+                        candidate.get("fetched_at") or source_saved_at or ""
+                    ),
+                    "query": sub_query,
+                    "query_index": query_index,
+                    "rendered": should_render,
+                }
+                records.append(record)
+                if unique_sources is not None:
+                    entry = unique_sources.get(key)
+                    if entry is None:
+                        entry = {
+                            "old_citation_id": candidate.get("citation_id"),
+                            "new_citation_id": observed.citation_id,
+                            "url": observed.url,
+                            "title": str(candidate.get("title") or ""),
+                            "fetched_at": record["fetched_at"],
+                            "query_indices": [],
+                        }
+                        unique_sources[key] = entry
+                    if query_index is not None and query_index not in entry["query_indices"]:
+                        entry["query_indices"].append(query_index)
         if ledger_entry is not None and docs:
             rc.link_evidence(ledger_entry.query_id, docs)
-        if docs:
+        if render_docs:
             combined = format_context_items(
-                docs, top_n=DEFAULT_WEB_MAX_RESULTS
+                render_docs, top_n=DEFAULT_WEB_MAX_RESULTS
             ).strip()
             rc.finish_sub_query(sub_query, "done")
             return combined, records
