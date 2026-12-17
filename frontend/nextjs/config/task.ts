@@ -2,7 +2,7 @@ export const task = {
   "task": {
     "query": "Is AI in a hype cycle?",
     "include_human_feedback": false,
-    "model": "gpt-4o",
+    "model": "deepseek-v4.1-flash",
     "max_sections": 3,
     "publish_formats": {
       "markdown": true,
