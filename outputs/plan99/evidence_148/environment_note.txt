@@ -1,0 +1,1 @@
+工作树冻结 JSON 已按主工作区原始 LF 字节恢复（至少核对 wm_eval_shapes_v3/frozen/tasks.json、wm_eval/frozen/tasks.json、wm_eval_long/multiturn.json 等），并用 git update-index --assume-unchanged 保持工作树干净且不提交这些文件；门 1 直接使用恢复后的 LF 文件运行。

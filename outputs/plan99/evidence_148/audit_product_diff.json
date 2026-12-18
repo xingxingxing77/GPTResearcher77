@@ -1,0 +1,6160 @@
+{
+ "range": "7b37589..81cd0c7",
+ "volumes": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_domains/holdout": 8,
+  "outputs/wm_eval_shapes_v3/frozen": 52
+ },
+ "product": {
+  "added_lines": 700,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "backend/server/app.py",
+    "line": 330,
+    "literal": "/api/task-memory/reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 344,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 344,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 345,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 345,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 346,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 346,
+    "literal": "reuse_payload",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 349,
+    "literal": "读取任务记忆复用载荷失败（按无复用处理）：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 351,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 352,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 353,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 357,
+    "literal": "/api/task-memory/snapshot",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 367,
+    "literal": "success",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 367,
+    "literal": "saved",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 369,
+    "literal": "接收前端任务记忆快照失败（不影响报告）：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 370,
+    "literal": "success",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 370,
+    "literal": "saved",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 400,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 401,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 439,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 440,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/app.py",
+    "line": 443,
+    "literal": "保存多智能体任务记忆快照 %s 失败（不影响报告）：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 222,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 223,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 234,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 235,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/server_utils.py",
+    "line": 238,
+    "literal": "保存多智能体任务记忆快照 %s 失败（不影响报告）：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 222,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 223,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 226,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 227,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 228,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 229,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 230,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 230,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 231,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 232,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 233,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 234,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 235,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 236,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 237,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 238,
+    "literal": "learnings",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 239,
+    "literal": "open_questions",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 240,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/task_memory_store.py",
+    "line": 243,
+    "literal": "整理任务记忆快照 %s 失败：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/websocket_manager.py",
+    "line": 107,
+    "literal": "fast",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/websocket_manager.py",
+    "line": 144,
+    "literal": "fast",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/websocket_manager.py",
+    "line": 177,
+    "literal": "fast",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/websocket_manager.py",
+    "line": 210,
+    "literal": "report",
+    "kind": "字符串"
+   },
+   {
+    "file": "backend/server/websocket_manager.py",
+    "line": 211,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/ag2/agents/orchestrator.py",
+    "line": 44,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/ag2/agents/orchestrator.py",
+    "line": 44,
+    "literal": "deepseek-v4.1-flash",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/ag2/task.json",
+    "line": 12,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/ag2/task.json",
+    "line": 12,
+    "literal": "deepseek-v4.1-flash",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agent.py",
+    "line": 8,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agent.py",
+    "line": 8,
+    "literal": "deepseek-v4.1-flash",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/editor.py",
+    "line": 87,
+    "literal": "draft",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/editor.py",
+    "line": 88,
+    "literal": "task_memory_snapshots",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/editor.py",
+    "line": 90,
+    "literal": "research_data",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/editor.py",
+    "line": 92,
+    "literal": "task_memory_snapshots",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/publisher.py",
+    "line": 78,
+    "literal": "report",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/publisher.py",
+    "line": 79,
+    "literal": "task_memory_snapshots",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/publisher.py",
+    "line": 83,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/publisher.py",
+    "line": 85,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/publisher.py",
+    "line": 86,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/publisher.py",
+    "line": 87,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/publisher.py",
+    "line": 88,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/publisher.py",
+    "line": 89,
+    "literal": "multi_agent",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/publisher.py",
+    "line": 92,
+    "literal": "汇总多智能体任务记忆快照失败：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 24,
+    "literal": "session_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 26,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 26,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 27,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 27,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 28,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 28,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 29,
+    "literal": "session_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 35,
+    "literal": "research_report",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 38,
+    "literal": "web",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 56,
+    "literal": "session_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 64,
+    "literal": "export_task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 66,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 67,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 68,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 75,
+    "literal": "导出多智能体子研究任务记忆失败：%s",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 78,
+    "literal": "research_report",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 79,
+    "literal": "web",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 96,
+    "literal": "web",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 116,
+    "literal": "web",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 138,
+    "literal": "verbose",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 144,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 144,
+    "literal": "initial_research",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 146,
+    "literal": "task_memory_snapshots",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 173,
+    "literal": "draft",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/researcher.py",
+    "line": 175,
+    "literal": "task_memory_snapshots",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/main.py",
+    "line": 21,
+    "literal": "MULTI_AGENTS_TASK_PATH",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/main.py",
+    "line": 21,
+    "literal": "task.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/main.py",
+    "line": 47,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/main.py",
+    "line": 49,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/main.py",
+    "line": 51,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/main.py",
+    "line": 53,
+    "literal": "session_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 45,
+    "literal": ", str(text or ",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 46,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 51,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 53,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 54,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 58,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 60,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 61,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 73,
+    "literal": "first_query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 80,
+    "literal": "query_ids",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 85,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 86,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 86,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 87,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 87,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 88,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 89,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 91,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 91,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 92,
+    "literal": "first_query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 93,
+    "literal": "query_ids",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 99,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 108,
+    "literal": "label",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 108,
+    "literal": "label",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 109,
+    "literal": "state",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 109,
+    "literal": "state",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 110,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 110,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 111,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 111,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 114,
+    "literal": "report_absences",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 123,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 123,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 124,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 124,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 128,
+    "literal": "facet_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 129,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 129,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 130,
+    "literal": "plan_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 130,
+    "literal": "plan_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 131,
+    "literal": "evidence_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 131,
+    "literal": "evidence_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 132,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 132,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 133,
+    "literal": "answer_quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 134,
+    "literal": "answer_quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 136,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 137,
+    "literal": "report_absences",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 138,
+    "literal": "uncovered_segments",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 140,
+    "literal": "uncovered_segments",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 151,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 152,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 156,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 160,
+    "literal": "new_citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 164,
+    "literal": "new_citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 166,
+    "literal": "conflicts",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 170,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 171,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 171,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 172,
+    "literal": "source_saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 172,
+    "literal": "source_saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 173,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 173,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 174,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 175,
+    "literal": "skipped_retrieval_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 176,
+    "literal": "skipped_retrieval_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 178,
+    "literal": "unmatched_subqueries",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 179,
+    "literal": "unmatched_subqueries",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 181,
+    "literal": "conflicts",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 197,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 214,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 217,
+    "literal": "query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 223,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 226,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 227,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 244,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 247,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 254,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 260,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 268,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 269,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 269,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 270,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 270,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 271,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 272,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 272,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 274,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 275,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 275,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 278,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 281,
+    "literal": "query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 283,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 292,
+    "literal": "query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 295,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 295,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 296,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 296,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 297,
+    "literal": "zero_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 297,
+    "literal": "zero_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 298,
+    "literal": "recovered_by",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 298,
+    "literal": "recovered_by",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 299,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 303,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 315,
+    "literal": "learnings",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 323,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 323,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 324,
+    "literal": "citation_url",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 325,
+    "literal": "citation_url",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 330,
+    "literal": "open_questions",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 338,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 352,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 352,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 357,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 357,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 361,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 362,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 363,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 364,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 365,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 365,
+    "literal": "seconds",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 366,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 367,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 368,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 369,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 370,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 371,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 372,
+    "literal": "semantic_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 372,
+    "literal": "semantic_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 373,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 373,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 374,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 374,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 375,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 376,
+    "literal": "open_questions",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 377,
+    "literal": "learnings",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 378,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 382,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 386,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 387,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 388,
+    "literal": "learnings",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 389,
+    "literal": "learnings",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 390,
+    "literal": "open_questions",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 391,
+    "literal": "open_questions",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 392,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 393,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 394,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 395,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 396,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 397,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/memory/task_memory.py",
+    "line": 400,
+    "literal": "truncated",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "tests": {
+  "added_lines": 835,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 20,
+    "literal": "backend",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 28,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 29,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 29,
+    "literal": "Title {citation_id}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 30,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 31,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 32,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 32,
+    "literal": "1800-01-01T00:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 33,
+    "literal": "first_query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 34,
+    "literal": "query_ids",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 40,
+    "literal": "sub question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 51,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 52,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 52,
+    "literal": "sub-research",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 53,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 53,
+    "literal": "sub-session",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 54,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 55,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 55,
+    "literal": "1800-01-01T00:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 56,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 57,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 57,
+    "literal": "analyst",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 58,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 59,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 60,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 61,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 62,
+    "literal": "semantic_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 63,
+    "literal": "weak_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 64,
+    "literal": "llm_rewrite",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 65,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 66,
+    "literal": "open_questions",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 67,
+    "literal": "learnings",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 68,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 77,
+    "literal": "initial question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 80,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 80,
+    "literal": "alpha body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 80,
+    "literal": "Alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 81,
+    "literal": "first_query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 82,
+    "literal": "query_ids",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 84,
+    "literal": "https://example.test/b",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 84,
+    "literal": "beta body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 84,
+    "literal": "Beta",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 87,
+    "literal": "query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 87,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 87,
+    "literal": "alpha query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 87,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 87,
+    "literal": "done",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 87,
+    "literal": "zero_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 87,
+    "literal": "recovered_by",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 87,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 88,
+    "literal": "query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 88,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 88,
+    "literal": "beta query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 88,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 88,
+    "literal": "done",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 88,
+    "literal": "zero_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 88,
+    "literal": "recovered_by",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 88,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 91,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 91,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 91,
+    "literal": "Alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 91,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 91,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 91,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 91,
+    "literal": "alpha body full",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 91,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 91,
+    "literal": "1800-01-01T00:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 94,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 95,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 95,
+    "literal": "prev-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 96,
+    "literal": "source_saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 96,
+    "literal": "1799-12-31T00:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 97,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 98,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 98,
+    "literal": "old_citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 98,
+    "literal": "new_citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 98,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 98,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 98,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 98,
+    "literal": "Alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 98,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 98,
+    "literal": "1800-01-01T00:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 98,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 98,
+    "literal": "alpha query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 99,
+    "literal": "skipped_retrieval_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 100,
+    "literal": "unmatched_subqueries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 101,
+    "literal": "conflicts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 105,
+    "literal": "facet_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 106,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 106,
+    "literal": "facet one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 107,
+    "literal": "plan_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 107,
+    "literal": "covered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 108,
+    "literal": "evidence_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 108,
+    "literal": "covered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 109,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 109,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 110,
+    "literal": "answer_quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 110,
+    "literal": "quote one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 111,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 111,
+    "literal": "label",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 111,
+    "literal": "slot one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 111,
+    "literal": "state",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 111,
+    "literal": "met",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 111,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 111,
+    "literal": "direct",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 111,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 111,
+    "literal": "quote one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 112,
+    "literal": "report_absences",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 113,
+    "literal": "uncovered_segments",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 118,
+    "literal": "section question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 120,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 120,
+    "literal": "alpha body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 120,
+    "literal": "Alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 121,
+    "literal": "https://example.test/b",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 121,
+    "literal": "beta body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 121,
+    "literal": "Beta",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 122,
+    "literal": "https://example.test/c",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 122,
+    "literal": "gamma body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 122,
+    "literal": "Gamma",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 125,
+    "literal": "query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 125,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 125,
+    "literal": "alpha again",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 125,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 125,
+    "literal": "done",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 125,
+    "literal": "zero_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 125,
+    "literal": "recovered_by",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 125,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 126,
+    "literal": "query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 126,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 126,
+    "literal": "beta again",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 126,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 126,
+    "literal": "done",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 126,
+    "literal": "zero_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 126,
+    "literal": "recovered_by",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 126,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 129,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 129,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 129,
+    "literal": "Gamma",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 129,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 129,
+    "literal": "https://example.test/c",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 129,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 129,
+    "literal": "gamma body full",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 129,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 129,
+    "literal": "1800-01-01T00:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 132,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 133,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 134,
+    "literal": "source_saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 135,
+    "literal": "skipped_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 136,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 137,
+    "literal": "skipped_retrieval_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 138,
+    "literal": "unmatched_subqueries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 139,
+    "literal": "conflicts",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 141,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 141,
+    "literal": "learning one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 141,
+    "literal": "citation_url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 141,
+    "literal": "https://example.test/c",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 142,
+    "literal": "open one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 147,
+    "literal": "r-merged",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 148,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 149,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 150,
+    "literal": "main question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 151,
+    "literal": "multi_agent",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 152,
+    "literal": "1800-01-02T00:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 155,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 155,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 156,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 156,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 157,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 158,
+    "literal": "https://example.test/b",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 159,
+    "literal": "https://example.test/c",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 161,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 161,
+    "literal": "r-merged",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 162,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 162,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 163,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 163,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 164,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 164,
+    "literal": "main question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 165,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 165,
+    "literal": "multi_agent",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 166,
+    "literal": "saved_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 166,
+    "literal": "1800-01-02T00:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 167,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 170,
+    "literal": "query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 170,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 171,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 171,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 172,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 172,
+    "literal": "first_query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 173,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 173,
+    "literal": "query_ids",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 174,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 174,
+    "literal": "first_query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 176,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 176,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 177,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 177,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 177,
+    "literal": "alpha body full",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 178,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 178,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 179,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 179,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 179,
+    "literal": "prev-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 180,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 180,
+    "literal": "skipped_retrieval_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 181,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 181,
+    "literal": "unmatched_subqueries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 182,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 182,
+    "literal": "reused",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 182,
+    "literal": "new_citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 183,
+    "literal": "facet_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 183,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 184,
+    "literal": "learnings",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 184,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 184,
+    "literal": "learning one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 185,
+    "literal": "open_questions",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 185,
+    "literal": "open one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 192,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 192,
+    "literal": "body one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 193,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 193,
+    "literal": "body two",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 198,
+    "literal": "https://example.test/b",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 198,
+    "literal": "body one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 201,
+    "literal": "r1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 202,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 202,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 203,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 203,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 204,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 205,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 206,
+    "literal": "https://example.test/b",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 212,
+    "literal": "https://example.test/{i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 212,
+    "literal": "body {i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 215,
+    "literal": "query_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 215,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 215,
+    "literal": "many",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 215,
+    "literal": "status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 215,
+    "literal": "done",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 215,
+    "literal": "zero_reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 215,
+    "literal": "recovered_by",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 215,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 219,
+    "literal": "r-cap",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 221,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 222,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 222,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 223,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 224,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 224,
+    "literal": "evidence_refs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 232,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 233,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 233,
+    "literal": "Title {index}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 234,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 234,
+    "literal": "https://example.test/r{index}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 235,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 235,
+    "literal": "prefix-{index} ",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 235,
+    "literal": "word ",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 236,
+    "literal": "fetched_at",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 236,
+    "literal": "1800-01-01T00:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 239,
+    "literal": "https://example.test/r{i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 239,
+    "literal": "body {i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 242,
+    "literal": "r-reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 244,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 245,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 246,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 246,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 247,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 247,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 252,
+    "literal": "facet_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 253,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 253,
+    "literal": "facet text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 254,
+    "literal": "plan_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 254,
+    "literal": "covered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 255,
+    "literal": "evidence_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 255,
+    "literal": "covered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 256,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 256,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 257,
+    "literal": "answer_quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 257,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 258,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 258,
+    "literal": "label",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 258,
+    "literal": "slot {i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 258,
+    "literal": "state",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 258,
+    "literal": "met",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 258,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 258,
+    "literal": "direct",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 258,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 259,
+    "literal": "report_absences",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 259,
+    "literal": "item",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 259,
+    "literal": "item {i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 259,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 260,
+    "literal": "uncovered_segments",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 260,
+    "literal": "segment",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 264,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 264,
+    "literal": "learning {i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 264,
+    "literal": "citation_url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 264,
+    "literal": "https://example.test",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 265,
+    "literal": "question {i}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 267,
+    "literal": "r-caps",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 268,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 269,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 269,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 270,
+    "literal": "facets",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 270,
+    "literal": "report_absences",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 271,
+    "literal": "learnings",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 272,
+    "literal": "open_questions",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 273,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 281,
+    "literal": "facet_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 282,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 282,
+    "literal": "方面",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 282,
+    "literal": "文字",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 283,
+    "literal": "plan_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 283,
+    "literal": "covered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 284,
+    "literal": "evidence_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 284,
+    "literal": "covered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 285,
+    "literal": "answer_status",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 285,
+    "literal": "answered",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 286,
+    "literal": "answer_quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 286,
+    "literal": "引句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 287,
+    "literal": "slots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 288,
+    "literal": "label",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 288,
+    "literal": "state",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 288,
+    "literal": "met",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 288,
+    "literal": "kind",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 288,
+    "literal": "direct",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 288,
+    "literal": "quote",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 288,
+    "literal": "引句",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 291,
+    "literal": "report_absences",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 292,
+    "literal": "uncovered_segments",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 295,
+    "literal": "r-bytes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 296,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 298,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 304,
+    "literal": "r-trunc",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 305,
+    "literal": "1800-01-01T00:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 307,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 308,
+    "literal": "r-empty",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 308,
+    "literal": "1800-01-01T00:00:00",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 309,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 309,
+    "literal": "r-empty",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 310,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 310,
+    "literal": "r-empty",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 311,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 312,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 313,
+    "literal": "reuse_evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 314,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 315,
+    "literal": "truncated",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 322,
+    "literal": "multi_agents.agents.researcher",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 329,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 335,
+    "literal": "report for {self.query}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 340,
+    "literal": "https://example.test/{self.query}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 340,
+    "literal": "body {self.query}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 343,
+    "literal": "GPTResearcher",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 345,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 345,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 345,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 345,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 345,
+    "literal": "alpha beta",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 347,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 347,
+    "literal": "main question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 348,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 348,
+    "literal": "r-main",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 349,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 349,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 350,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 350,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 351,
+    "literal": "session_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 354,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 355,
+    "literal": "initial_research",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 355,
+    "literal": "report for main question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 356,
+    "literal": "task_memory_snapshots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 357,
+    "literal": "session_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 358,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 358,
+    "literal": "main question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 360,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 360,
+    "literal": "topic",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 360,
+    "literal": "section one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 361,
+    "literal": "draft",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 361,
+    "literal": "section one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 361,
+    "literal": "report for section one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 362,
+    "literal": "task_memory_snapshots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 363,
+    "literal": "session_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 364,
+    "literal": "report_type",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 364,
+    "literal": "subtopic_report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 368,
+    "literal": "multi_agents.agents.researcher",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 372,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 378,
+    "literal": "report ok",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 381,
+    "literal": "export failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 383,
+    "literal": "GPTResearcher",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 385,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 385,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 386,
+    "literal": "initial_research",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 386,
+    "literal": "report ok",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 387,
+    "literal": "task_memory_snapshots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 391,
+    "literal": "multi_agents.agents.editor",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 395,
+    "literal": "topic",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 397,
+    "literal": "draft",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 397,
+    "literal": "draft {topic}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 398,
+    "literal": "task_memory_snapshots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 401,
+    "literal": "https://example.test/{topic}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 401,
+    "literal": "body {topic}",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 411,
+    "literal": "_create_workflow",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 413,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 413,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 413,
+    "literal": "main",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 413,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 413,
+    "literal": "r-main",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 414,
+    "literal": "sections",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 414,
+    "literal": "section one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 414,
+    "literal": "section two",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 415,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 415,
+    "literal": "Title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 416,
+    "literal": "research_data",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 419,
+    "literal": "research_data",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 420,
+    "literal": "section one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 420,
+    "literal": "draft section one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 421,
+    "literal": "section two",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 421,
+    "literal": "draft section two",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 423,
+    "literal": "task_memory_snapshots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 424,
+    "literal": "task_memory_snapshots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 426,
+    "literal": "sections",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 426,
+    "literal": "research_data",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 426,
+    "literal": "existing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 426,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 426,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 432,
+    "literal": "multi_agents.agents.publisher",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 433,
+    "literal": "tmp-output",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 435,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 436,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 436,
+    "literal": "main question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 437,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 437,
+    "literal": "r-main",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 438,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 438,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 439,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 439,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 440,
+    "literal": "publish_formats",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 442,
+    "literal": "sections",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 442,
+    "literal": "section one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 443,
+    "literal": "research_data",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 443,
+    "literal": "section one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 443,
+    "literal": "draft section one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 444,
+    "literal": "sources",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 445,
+    "literal": "headers",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 446,
+    "literal": "task_memory_snapshots",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 448,
+    "literal": "initial",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 449,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 449,
+    "literal": "alpha body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 452,
+    "literal": "section one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 454,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 454,
+    "literal": "alpha body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 455,
+    "literal": "https://example.test/b",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 455,
+    "literal": "beta body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 461,
+    "literal": "draft section one",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 461,
+    "literal": "report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 462,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 462,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 462,
+    "literal": "r-main",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 463,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 463,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 463,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 464,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 464,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 464,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 465,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 465,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 465,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 469,
+    "literal": "multi_agents.main",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 474,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 477,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 479,
+    "literal": "report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 479,
+    "literal": "multi report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 480,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 481,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 482,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 482,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 483,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 483,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 484,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 484,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 488,
+    "literal": "ChiefEditorAgent",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 489,
+    "literal": "task.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 491,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 491,
+    "literal": "old",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 491,
+    "literal": "max_sections",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 491,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 491,
+    "literal": "demo",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 492,
+    "literal": "utf-8",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 494,
+    "literal": "MULTI_AGENTS_TASK_PATH",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 495,
+    "literal": "STRATEGIC_LLM",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 496,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 496,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 496,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 496,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 496,
+    "literal": "alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 500,
+    "literal": "new query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 502,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 503,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 504,
+    "literal": "r-2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 507,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 508,
+    "literal": "query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 508,
+    "literal": "new query",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 509,
+    "literal": "max_sections",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 510,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 510,
+    "literal": "demo",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 511,
+    "literal": "session_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 512,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 512,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 513,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 513,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 514,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 514,
+    "literal": "r-2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 515,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 515,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 515,
+    "literal": "r-2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 516,
+    "literal": "report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 516,
+    "literal": "multi report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 523,
+    "literal": "server.task_memory_store",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 524,
+    "literal": "TASK_MEMORY_STORE_PATH",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 524,
+    "literal": "task_memory.json",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 525,
+    "literal": "WORKING_MEMORY_TASK_MEMORY",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 527,
+    "literal": "main",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 528,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 528,
+    "literal": "alpha body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 533,
+    "literal": "r-saved",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 533,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 533,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 535,
+    "literal": "r-saved",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 536,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 536,
+    "literal": "r-saved",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 537,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 537,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 538,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 538,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 539,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 539,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 541,
+    "literal": "WORKING_MEMORY_TASK_MEMORY",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 541,
+    "literal": "false",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 542,
+    "literal": "r-off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 543,
+    "literal": "r-off",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 544,
+    "literal": "WORKING_MEMORY_TASK_MEMORY",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 546,
+    "literal": "r-bad",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 548,
+    "literal": "bad",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 548,
+    "literal": "r-bad2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 554,
+    "literal": "server.server_utils",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 557,
+    "literal": "main",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 558,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 558,
+    "literal": "alpha body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 560,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 560,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 560,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 560,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 560,
+    "literal": "alpha body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 564,
+    "literal": "args",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 565,
+    "literal": "kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 566,
+    "literal": "multi agent report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 569,
+    "literal": "resolve",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 571,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 571,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 572,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 572,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 573,
+    "literal": "parent_snapshot",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 573,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 573,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 574,
+    "literal": "reuse_payload",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 578,
+    "literal": "snapshot",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 579,
+    "literal": "save",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 583,
+    "literal": "report_for_files",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 584,
+    "literal": "pdf",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 584,
+    "literal": "a.pdf",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 584,
+    "literal": "docx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 584,
+    "literal": "a.docx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 584,
+    "literal": "md",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 584,
+    "literal": "a.md",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 593,
+    "literal": "resolve_and_build_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 594,
+    "literal": "save_task_memory_snapshot",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 595,
+    "literal": "generate_report_files",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 599,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 599,
+    "literal": "multi question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 600,
+    "literal": "report_type",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 600,
+    "literal": "multi_agents",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 601,
+    "literal": "report_source",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 601,
+    "literal": "web",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 602,
+    "literal": "tone",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 602,
+    "literal": "Objective",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 603,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 603,
+    "literal": "r-ws-ma",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 604,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 604,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 605,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 605,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 610,
+    "literal": "start ",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 611,
+    "literal": "kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 611,
+    "literal": "session_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 612,
+    "literal": "kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 612,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 612,
+    "literal": "r-ws-ma",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 613,
+    "literal": "kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 613,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 613,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 614,
+    "literal": "kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 614,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 614,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 615,
+    "literal": "kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 615,
+    "literal": "return_researcher",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 616,
+    "literal": "snapshot",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 617,
+    "literal": "save",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 617,
+    "literal": "r-ws-ma",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 617,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 617,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 618,
+    "literal": "report_for_files",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 618,
+    "literal": "multi agent report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 619,
+    "literal": "type",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 619,
+    "literal": "path",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 625,
+    "literal": "server.websocket_manager",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 627,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 627,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 631,
+    "literal": "report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 631,
+    "literal": "multi report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 631,
+    "literal": "task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 637,
+    "literal": "run_multi_agent_task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 638,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 638,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 644,
+    "literal": "web",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 652,
+    "literal": "r-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 653,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 654,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 656,
+    "literal": "multi report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 657,
+    "literal": "session_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 658,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 658,
+    "literal": "r-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 659,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 659,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 660,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 660,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 665,
+    "literal": "web",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 673,
+    "literal": "multi report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 679,
+    "literal": "server.app",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 681,
+    "literal": "main",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 681,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 681,
+    "literal": "alpha body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 684,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 684,
+    "literal": "s-http",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 684,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 684,
+    "literal": "p-http",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 684,
+    "literal": "reuse_payload",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 687,
+    "literal": "run_kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 688,
+    "literal": "multi report body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 691,
+    "literal": "docx_report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 692,
+    "literal": "a.docx",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 695,
+    "literal": "pdf_report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 696,
+    "literal": "a.pdf",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 699,
+    "literal": "saved",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 702,
+    "literal": "resolve_and_build_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 703,
+    "literal": "run_agent",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 704,
+    "literal": "write_md_to_word",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 705,
+    "literal": "write_md_to_pdf",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 706,
+    "literal": "save_task_memory_snapshot",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 708,
+    "literal": "multi question",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 709,
+    "literal": "multi_agents",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 710,
+    "literal": "web",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 711,
+    "literal": "Objective",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 714,
+    "literal": "s-http",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 715,
+    "literal": "p-http",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 717,
+    "literal": "r-http",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 718,
+    "literal": "run_kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 718,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 718,
+    "literal": "s-http",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 719,
+    "literal": "run_kwargs",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 719,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 719,
+    "literal": "p-http",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 720,
+    "literal": "docx_report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 720,
+    "literal": "multi report body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 721,
+    "literal": "pdf_report",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 721,
+    "literal": "multi report body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 722,
+    "literal": "saved",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 722,
+    "literal": "r-http",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 722,
+    "literal": "s-http",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 722,
+    "literal": "p-http",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 723,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 723,
+    "literal": "r-http",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 727,
+    "literal": "server.app",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 730,
+    "literal": "enabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 731,
+    "literal": "source_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 731,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 732,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 732,
+    "literal": "citation_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 732,
+    "literal": "url",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 732,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 732,
+    "literal": "text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 732,
+    "literal": "alpha body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 733,
+    "literal": "sub_queries",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 739,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 739,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 740,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 740,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 741,
+    "literal": "parent_snapshot",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 741,
+    "literal": "research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 741,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 741,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 741,
+    "literal": "excerpt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 741,
+    "literal": "full",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 742,
+    "literal": "reuse_payload",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 745,
+    "literal": "resolve_and_build_reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 748,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 748,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 748,
+    "literal": "r-2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 752,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 752,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 753,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 753,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 754,
+    "literal": "exclude_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 754,
+    "literal": "r-2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 756,
+    "literal": "session_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 756,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 757,
+    "literal": "parent_research_id",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 757,
+    "literal": "p-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 758,
+    "literal": "reuse",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 759,
+    "literal": "parent_snapshot",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 760,
+    "literal": "snapshot",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 764,
+    "literal": "server.app",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 768,
+    "literal": "save",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 771,
+    "literal": "save_task_memory_snapshot",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 772,
+    "literal": "version",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 772,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 774,
+    "literal": "r-2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 775,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 776,
+    "literal": "r-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 780,
+    "literal": "success",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 780,
+    "literal": "saved",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 781,
+    "literal": "save",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 781,
+    "literal": "r-2",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 781,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 781,
+    "literal": "r-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 784,
+    "literal": "store failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 786,
+    "literal": "save_task_memory_snapshot",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 788,
+    "literal": "success",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 788,
+    "literal": "saved",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 792,
+    "literal": "server.app",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 796,
+    "literal": "default",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 800,
+    "literal": "answer",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 802,
+    "literal": "main",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 802,
+    "literal": "https://example.test/a",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 802,
+    "literal": "alpha body",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 808,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 810,
+    "literal": "ChatAgentWithMemory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 811,
+    "literal": "load_task_memory",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 812,
+    "literal": "load_task_memory_for_session",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 817,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 817,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 817,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 817,
+    "literal": "alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 818,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 819,
+    "literal": "s-1",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 823,
+    "literal": "response",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 823,
+    "literal": "metadata",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 823,
+    "literal": "task_memory_used",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 827,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 827,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 827,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 827,
+    "literal": "alpha",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 828,
+    "literal": "missing",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 829,
+    "literal": "other",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 833,
+    "literal": "response",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 833,
+    "literal": "metadata",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "line": 833,
+    "literal": "task_memory_used",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "frontend": {
+  "added_lines": 426,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "hit_counts": {
+   "实体": 0,
+   "年份": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ }
+}
