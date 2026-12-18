@@ -40,6 +40,7 @@ from server.task_memory_store import (
     load_task_memory_for_session,
     resolve_and_build_reuse,
     save_task_memory_from_researcher,
+    save_task_memory_snapshot,
 )
 from server.error_messages import friendly_error
 
@@ -77,6 +78,14 @@ class ChatRequest(BaseModel):
     messages: List[Dict[str, Any]]
     research_id: str | None = None
     session_id: str | None = None
+
+
+class TaskMemorySnapshotRequest(BaseModel):
+    """plan/99：前端提交多智能体最终任务记忆快照（字段可选，失败放行）。"""
+    research_id: str = ""
+    session_id: str | None = None
+    parent_research_id: str | None = None
+    snapshot: Dict[str, Any] | None = None
 
 
 @asynccontextmanager
@@ -318,6 +327,49 @@ async def add_report_chat_message(research_id: str, request: Request):
     return {"success": True, "id": research_id}
 
 
+@app.get("/api/task-memory/reuse")
+async def get_task_memory_reuse(
+    session_id: str | None = None,
+    parent_research_id: str | None = None,
+    exclude_research_id: str | None = None,
+):
+    """plan/99：LangGraph 独立服务路径启动前读取上一轮复用载荷（不返回快照全文）。"""
+    try:
+        resolved = await resolve_and_build_reuse(
+            session_id=session_id,
+            parent_research_id=parent_research_id,
+            exclude_research_id=exclude_research_id,
+        )
+        return {
+            "session_id": str(resolved.get("session_id") or ""),
+            "parent_research_id": str(resolved.get("parent_research_id") or ""),
+            "reuse": resolved.get("reuse_payload"),
+        }
+    except Exception as exc:
+        logger.warning("读取任务记忆复用载荷失败（按无复用处理）：%s", exc)
+        return {
+            "session_id": str(session_id or ""),
+            "parent_research_id": str(parent_research_id or ""),
+            "reuse": None,
+        }
+
+
+@app.post("/api/task-memory/snapshot")
+async def submit_task_memory_snapshot(payload: TaskMemorySnapshotRequest):
+    """plan/99：接收前端提交的多智能体最终快照；任何失败都放行（返回 saved=false）。"""
+    try:
+        saved = await save_task_memory_snapshot(
+            payload.snapshot,
+            payload.research_id,
+            session_id=payload.session_id,
+            parent_research_id=payload.parent_research_id,
+        )
+        return {"success": bool(saved), "saved": bool(saved)}
+    except Exception as exc:
+        logger.warning("接收前端任务记忆快照失败（不影响报告）：%s", exc)
+        return {"success": False, "saved": False}
+
+
 """
 `/report/` 的落盘任务：调用 run_agent 生成报告文本，再同时写出 docx 与 pdf，
 普通报告还会返回来源 URL、成本、已访问 URL 与图片等元数据。
@@ -344,12 +396,18 @@ async def write_report(research_request: ResearchRequest, research_id: str = Non
         config_path="",
         return_researcher=True,
         session_reuse=session_ctx.get("reuse_payload"),
+        research_id=research_id,
+        session_id=session_ctx.get("session_id"),
+        parent_research_id=session_ctx.get("parent_research_id"),
     )
 
-    docx_path = await write_md_to_word(report_information[0], research_id)
-    pdf_path = await write_md_to_pdf(report_information[0], research_id)
-    if research_request.report_type != ReportType.MultiAgents.value:
+    if isinstance(report_information, tuple):
         report, researcher = report_information
+    else:
+        report, researcher = report_information, None
+    docx_path = await write_md_to_word(report, research_id)
+    pdf_path = await write_md_to_pdf(report, research_id)
+    if research_request.report_type != ReportType.MultiAgents.value:
         try:
             await save_task_memory_from_researcher(
                 researcher,
@@ -373,6 +431,16 @@ async def write_report(research_request: ResearchRequest, research_id: str = Non
             "pdf_path": pdf_path
         }
     else:
+        if isinstance(researcher, dict):
+            try:
+                await save_task_memory_snapshot(
+                    researcher,
+                    research_id,
+                    session_id=session_ctx.get("session_id"),
+                    parent_research_id=session_ctx.get("parent_research_id"),
+                )
+            except Exception as exc:
+                logger.warning("保存多智能体任务记忆快照 %s 失败（不影响报告）：%s", research_id, exc)
         response = { "research_id": research_id, "report": "", "docx_path": docx_path, "pdf_path": pdf_path }
 
     return response

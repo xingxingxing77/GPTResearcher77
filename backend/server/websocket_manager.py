@@ -104,7 +104,7 @@ class WebSocketManager:
     再交给 run_agent 跑完整研究；它本身不逐块推送，报告完成后整段返回。
     真正的前端流式输出由 CustomLogsHandler/stream_output 在 run_agent 内部完成。
     """
-    async def start_streaming(self, task, report_type, report_source, source_urls, document_urls, tone, websocket, headers=None, query_domains=[], mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None, logs_handler=None, return_researcher=False, session_reuse=None):
+    async def start_streaming(self, task, report_type, report_source, source_urls, document_urls, tone, websocket, headers=None, query_domains=[], mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None, logs_handler=None, return_researcher=False, session_reuse=None, research_id=None, session_id=None, parent_research_id=None):
         """转发研究请求给 run_agent，返回完整报告（流式输出由日志处理器完成）。"""
         tone = Tone[tone]
         # 在此加入自定义 JSON 配置文件的路径
@@ -129,6 +129,9 @@ class WebSocketManager:
             max_search_results=max_search_results,
             logs_handler=logs_handler,
             session_reuse=session_reuse,
+            research_id=research_id,
+            session_id=session_id,
+            parent_research_id=parent_research_id,
         )
         return report
 
@@ -138,7 +141,7 @@ WebSocket 与 `/report/` 两条主入口的总调度器：根据 report_type 选
 最后返回报告文本；普通报告在 return_researcher=True 时还会附带底层 researcher 实例。
 注意它不是只跑 GPTResearcher：multi_agents 分支取的是图执行结果里的 report 字符串。
 """
-async def run_agent(task, report_type, report_source, source_urls, document_urls, tone: Tone, websocket, stream_output=stream_output, headers=None, query_domains=[], config_path="", return_researcher=False, mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None, logs_handler=None, session_reuse=None):
+async def run_agent(task, report_type, report_source, source_urls, document_urls, tone: Tone, websocket, stream_output=stream_output, headers=None, query_domains=[], config_path="", return_researcher=False, mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None, logs_handler=None, session_reuse=None, research_id=None, session_id=None, parent_research_id=None):
     """按 report_type 调度三条报告链路，返回报告文本（普通报告可附带 researcher 实例）。"""
     # 每个任务绑定自己的 JSON 汇，并发时不写混；未传入时新建
     logs_handler = logs_handler or CustomLogsHandler(websocket, task)
@@ -163,12 +166,15 @@ async def run_agent(task, report_type, report_source, source_urls, document_urls
             max_search_results=max_search_results,
             logs_handler=logs_handler,
             session_reuse=session_reuse,
+            research_id=research_id,
+            session_id=session_id,
+            parent_research_id=parent_research_id,
         )
     finally:
         reset_task_json_handler(trace_token)
 
 
-async def _dispatch_agent(task, report_type, report_source, source_urls, document_urls, tone: Tone, websocket, logs_handler, stream_output=stream_output, headers=None, query_domains=[], config_path="", return_researcher=False, mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None, session_reuse=None):
+async def _dispatch_agent(task, report_type, report_source, source_urls, document_urls, tone: Tone, websocket, logs_handler, stream_output=stream_output, headers=None, query_domains=[], config_path="", return_researcher=False, mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None, session_reuse=None, research_id=None, session_id=None, parent_research_id=None):
     """按 report_type 分发三条链路；由 run_agent 在任务级 JSON 汇绑定后调用。"""
 
     # 记录 MCP 初始化。检索器与策略是按请求在 GPTResearcher 内部
@@ -187,15 +193,24 @@ async def _dispatch_agent(task, report_type, report_source, source_urls, documen
     if report_type not in {t.value for t in ReportType}:
         logger.warning("未知的 report_type=%r，按摘要报告处理", report_type)
 
+    task_memory = None
     if report_type == ReportType.MultiAgents.value:
-        report = await run_multi_agent_task(
+        state = await run_multi_agent_task(
             query=task, 
             websocket=logs_handler,  # Use logs_handler instead of raw websocket
             stream_output=stream_output, 
             tone=tone, 
-            headers=headers
+            headers=headers,
+            session_reuse=session_reuse,
+            research_id=research_id,
+            session_id=session_id,
+            parent_research_id=parent_research_id,
         )
-        report = report.get("report", "")
+        if isinstance(state, dict):
+            report = state.get("report", "")
+            task_memory = state.get("task_memory")
+        else:
+            report = str(state or "")
 
     elif report_type == ReportType.DetailedReport.value:
         researcher = DetailedReport(
@@ -235,6 +250,8 @@ async def _dispatch_agent(task, report_type, report_source, source_urls, documen
         )
         report = await researcher.run()
 
+    if report_type == ReportType.MultiAgents.value and return_researcher:
+        return report, task_memory
     if report_type != ReportType.MultiAgents.value and return_researcher:
         return report, researcher.gpt_researcher
     else:

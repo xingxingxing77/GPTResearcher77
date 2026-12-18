@@ -1,0 +1,91 @@
+WARNING:dotenv.main:python-dotenv could not parse statement starting at line 35
+WARNING:dotenv.main:python-dotenv could not parse statement starting at line 71
+INFO:langgraph_api.cli:
+
+        Welcome to
+
+╦  ┌─┐┌┐┌┌─┐╔═╗┬─┐┌─┐┌─┐┬ ┬
+║  ├─┤││││ ┬║ ╦├┬┘├─┤├─┘├─┤
+╩═╝┴ ┴┘└┘└─┘╚═╝┴└─┴ ┴┴  ┴ ┴
+
+- 🚀 API: [36mhttp://127.0.0.1:2024[0m
+- 🎨 Studio UI: [36mhttps://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024[0m
+- 📚 API Docs: [36mhttp://127.0.0.1:2024/docs[0m
+
+This in-memory server is designed for development and testing.
+For production use, please use LangSmith Deployment.
+
+
+2026-12-18T09:45:53.799889Z [info     ] Using auth of type=noop        [langgraph_api.auth.middleware] api_variant=local_dev langgraph_api_version=0.20.4 thread_name=MainThread
+2026-12-18T09:45:53.843475Z [info     ] Starting LangGraph runtime with langgraph-api=0.20.4 [langgraph_api.runtime.lifespan] api_variant=local_dev langgraph_api_version=0.20.4 thread_name=asyncio_0 version=0.20.4
+2026-12-18T09:45:53.885853Z [info     ] Initializing gRPC client pool  [langgraph_api.grpc.client] api_variant=local_dev langgraph_api_version=0.20.4 pool_size=5 server_address=127.0.0.1:62184 thread_name=asyncio_0
+2026-12-18T09:45:53.909605Z [info     ] gRPC client pool initialized with 5 clients [langgraph_api.grpc.client] api_variant=local_dev langgraph_api_version=0.20.4 thread_name=asyncio_0
+2026-12-18T09:45:53.909605Z [info     ] Waiting for gRPC server to be ready [langgraph_api.grpc.client] api_variant=local_dev interval_seconds=0.5 langgraph_api_version=0.20.4 max_attempts=540 thread_name=asyncio_0 timeout_seconds=270.0
+2026-12-18T09:45:53.912739Z [info     ] gRPC server is ready           [langgraph_api.grpc.client] api_variant=local_dev attempt=1 elapsed_seconds=0.002 langgraph_api_version=0.20.4 thread_name=asyncio_0
+2026-12-18T09:45:53.913496Z [info     ] OTel metrics reporter initialized [langgraph_api.metrics_otlp] api_variant=local_dev backends=['prometheus'] langgraph_api_version=0.20.4 max_emitting_tier=2 metric_prefix=lg_api_ thread_name=MainThread
+2026-12-18T09:45:53.914531Z [info     ] In-memory runtime, skipping metadata loop [langgraph_api.metadata] api_variant=local_dev langgraph_api_version=0.20.4 thread_name=MainThread
+2026-12-18T09:45:53.914531Z [info     ] Using default store backend.   [langgraph_api.runtime.lifespan] api_variant=local_dev langgraph_api_version=0.20.4 thread_name=asyncio_0
+2026-12-18T09:45:53.915500Z [info     ] Starting OTLP metrics collector loop [langgraph_api.metrics_collector] api_variant=local_dev interval_secs=60 langgraph_api_version=0.20.4 thread_name=asyncio_1
+2026-12-18T09:45:53.915500Z [info     ] This is a noop license middleware. No license check is performed. [langgraph_license.validation] api_variant=local_dev langgraph_api_version=0.20.4 thread_name=asyncio_2
+2026-12-18T09:45:53.915500Z [info     ] Caching importlib.metadata.packages_distributions() [langgraph_api.graph] api_variant=local_dev langgraph_api_version=0.20.4 thread_name=MainThread
+2026-12-18T09:45:53.917500Z [warning  ] E:\GPT Researcher\.worktrees\plan99\.venv-langgraph\Lib\site-packages\structlog\stdlib.py:1166: UserWarning: Remove `format_exc_info` from your processor chain if you want pretty exceptions.
+  ed = p(logger, meth_name, ed)  # type: ignore[arg-type]
+ [py.warnings] api_variant=local_dev langgraph_api_version=0.20.4 thread_name=asyncio_0
+2026-12-18T09:45:53.916500Z [info     ] Importing graph profiling      [langgraph_api.timing.timer] api_variant=local_dev elapsed_seconds=1.739999970595818e-05 graph_id=agent langgraph_api_version=0.20.4 module=..\..\..\..\multi_agents\agent.py name=_graph_from_spec path=None thread_name=asyncio_0
+TypeError("the 'package' argument is required to perform a relative import for '..\\\\..\\\\..\\\\..\\\\multi_agents\\\\agent.py'")
+2026-12-18T09:45:53.916500Z [info     ] Worker stats                   [langgraph_api.metrics_collector] active=0 api_variant=local_dev available=1 langgraph_api_version=0.20.4 max=1 thread_name=asyncio_1
+2026-12-18T09:45:53.924500Z [error    ] Graph 'agent' failed to load: TypeError: the 'package' argument is required to perform a relative import for '..\\..\\..\\..\\multi_agents\\agent.py' [langgraph_api.runtime.lifespan] action=fix_user_graph api_variant=local_dev error_boundary=user_graph error_message="TypeError: the 'package' argument is required to perform a relative import for '..\\\\..\\\\..\\\\..\\\\multi_agents\\\\agent.py'" error_type=TypeError graph_id=agent langgraph_api_version=0.20.4 location=..\..\..\..\multi_agents\agent.py summary="TypeError: TypeError: the 'package' argument is required to perform a relative import for '..\\\\..\\\\..\\\\..\\\\multi_agents\\\\agent.py'" thread_name=asyncio_2 user_traceback='Traceback (most recent call last):\n  File "E:\\GPT Researcher\\.worktrees\\plan99\\.venv-langgraph\\Lib\\site-packages\\langgraph_api\\graph.py", line 672, in collect_graphs_from_env\n    graph = await run_in_executor(None, _graph_from_spec, spec)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "E:\\GPT Researcher\\.worktrees\\plan99\\.venv-langgraph\\Lib\\site-packages\\langgraph_api\\utils\\config.py", line 145, in run_in_executor\n    return await asyncio.get_running_loop().run_in_executor(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\LUBIYUE\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\Lib\\concurrent\\futures\\thread.py", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "E:\\GPT Researcher\\.worktrees\\plan99\\.venv-langgraph\\Lib\\site-packages\\langgraph_api\\utils\\config.py", line 136, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "E:\\GPT Researcher\\.worktrees\\plan99\\.venv-langgraph\\Lib\\site-packages\\langgraph_api\\timing\\timer.py", line 101, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "E:\\GPT Researcher\\.worktrees\\plan99\\.venv-langgraph\\Lib\\site-packages\\langgraph_api\\graph.py", line 798, in _graph_from_spec\n    module = importlib.import_module(spec.module)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\LUBIYUE\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\Lib\\importlib\\__init__.py", line 121, in import_module\n    raise TypeError(msg.format(name))\nTypeError: the \'package\' argument is required to perform a relative import for \'..\\\\..\\\\..\\\\..\\\\multi_agents\\\\agent.py\'\n'
+2026-12-18T09:45:53.926125Z [info     ] Shutting down remote graphs    [langgraph_api.graph] api_variant=local_dev langgraph_api_version=0.20.4 thread_name=MainThread
+2026-12-18T09:45:53.936121Z [info     ] Closing gRPC client pool (5 clients) [langgraph_api.grpc.client] api_variant=local_dev langgraph_api_version=0.20.4 thread_name=asyncio_2
+time=2026-12-18T17:45:53.939+08:00 level=ERROR _msg="finished call" protocol=grpc grpc.component=server grpc.service=coreApi.Runs grpc.method=Stats grpc.method_type=unary peer.address=127.0.0.1:62200 grpc.start_time=2026-12-18T17:45:53+08:00 grpc.code=Internal grpc.error="failed to get run stats counts" error="internal: failed to get run stats counts; from: context canceled" _err-at=**/persistence/repos/runs_repo.go:1674 grpc.time_ms=13.868
+2026-12-18T09:45:53.941914Z [error    ] Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan99\.venv-langgraph\Lib\site-packages\langgraph_api\graph.py", line 672, in collect_graphs_from_env
+    graph = await run_in_executor(None, _graph_from_spec, spec)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.worktrees\plan99\.venv-langgraph\Lib\site-packages\langgraph_api\utils\config.py", line 145, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.worktrees\plan99\.venv-langgraph\Lib\site-packages\langgraph_api\utils\config.py", line 136, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.worktrees\plan99\.venv-langgraph\Lib\site-packages\langgraph_api\timing\timer.py", line 101, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.worktrees\plan99\.venv-langgraph\Lib\site-packages\langgraph_api\graph.py", line 798, in _graph_from_spec
+    module = importlib.import_module(spec.module)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\importlib\__init__.py", line 121, in import_module
+    raise TypeError(msg.format(name))
+TypeError: the 'package' argument is required to perform a relative import for '..\\..\\..\\..\\multi_agents\\agent.py'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan99\.venv-langgraph\Lib\site-packages\starlette\routing.py", line 661, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.worktrees\plan99\.venv-langgraph\Lib\site-packages\langgraph_api\timing\timer.py", line 240, in combined_lifespan
+    await stack.enter_async_context(ls(app))
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\contextlib.py", line 650, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.worktrees\plan99\.venv-langgraph\Lib\site-packages\langgraph_api\runtime\lifespan.py", line 39, in lifespan
+    async with (
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.worktrees\plan99\.venv-langgraph\Lib\site-packages\langgraph_api\runtime\lifespan.py", line 237, in _lifespan
+    await graph.collect_graphs_from_env(True)
+  File "E:\GPT Researcher\.worktrees\plan99\.venv-langgraph\Lib\site-packages\langgraph_api\graph.py", line 674, in collect_graphs_from_env
+    raise GraphLoadError(spec, exc) from exc
+langgraph_api.utils.errors.GraphLoadError: Failed to load graph 'agent' from ..\..\..\..\multi_agents\agent.py: the 'package' argument is required to perform a relative import for '..\\..\\..\\..\\multi_agents\\agent.py'
+ [uvicorn.error] api_variant=local_dev langgraph_api_version=0.20.4 thread_name=MainThread
+2026-12-18T09:45:53.941914Z [error    ] Application startup failed. Exiting. [uvicorn.error] api_variant=local_dev langgraph_api_version=0.20.4 thread_name=MainThread

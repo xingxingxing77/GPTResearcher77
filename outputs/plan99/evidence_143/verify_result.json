@@ -1,0 +1,76 @@
+{
+ "total": 6,
+ "passed": 6,
+ "failed": 0,
+ "stage2_checked": false,
+ "checks": [
+  {
+   "check": "gate1_memory_tests_pass",
+   "pass": true,
+   "details": {
+    "passed": 591
+   }
+  },
+  {
+   "check": "related_backend_tests_pass",
+   "pass": true,
+   "details": {
+    "tail": [
+     "",
+     "exit=0"
+    ]
+   }
+  },
+  {
+   "check": "frontend_unit_tests_pass",
+   "pass": true,
+   "details": {
+    "pass": 24
+   }
+  },
+  {
+   "check": "tsc_noemit_passes",
+   "pass": true,
+   "details": {
+    "tail": [
+     "exit=0"
+    ]
+   }
+  },
+  {
+   "check": "compileall_passes",
+   "pass": true,
+   "details": {
+    "tail": [
+     "exit=0"
+    ]
+   }
+  },
+  {
+   "check": "shape_audit_zero_hits",
+   "pass": true,
+   "details": {
+    "product": {
+     "实体": 0,
+     "年份（代码或提示词正文，违规）": 0,
+     "年份（注释或文档字符串，需解释）": 0,
+     "指标词": 0,
+     "指代词": 0
+    },
+    "tests": {
+     "实体": 0,
+     "年份（代码或提示词正文，违规）": 0,
+     "年份（注释或文档字符串，需解释）": 0,
+     "指标词": 0,
+     "指代词": 0
+    },
+    "frontend": {
+     "实体": 0,
+     "年份": 0,
+     "指标词": 0,
+     "指代词": 0
+    }
+   }
+  }
+ ]
+}

@@ -9,7 +9,12 @@ import { startLanggraphResearch } from '../components/Langgraph/Langgraph';
 import { buildBackendUrl, resolveBackendHost } from '../helpers/backendUrl';
 import findDifferences from '../helpers/findDifferences';
 import { Data, ChatBoxSettings, QuestionData, ChatMessage, ChatData, ResearchSessionContext } from '../types/data';
-import { consumePendingContinueRequest } from '../helpers/researchSession';
+import { consumePendingContinueRequest, resolveRunSessionContext } from '../helpers/researchSession';
+import {
+  createLanggraphResearchId,
+  fetchLanggraphReusePayload,
+  submitLanggraphSnapshot,
+} from '../helpers/langgraphTaskMemory';
 import ContinueResearchButton from '../components/research/ContinueResearchButton';
 import { preprocessOrderedData } from '../utils/dataProcessing';
 import { toast } from "react-hot-toast";
@@ -355,11 +360,35 @@ export default function Home() {
     if (willUseLanggraph) {
       langgraphStopRef.current = false;
       const langgraphRunId = `langgraph-${Date.now()}`;
+      const researchId = createLanggraphResearchId();
+      const session = resolveRunSessionContext(researchId, sessionContext);
+      let backendHost = '';
+      try {
+        const resolution = resolveBackendHost();
+        if (!resolution.error) {
+          backendHost = resolution.host;
+        }
+      } catch (error) {
+        console.warn('解析后端地址失败，LangGraph 路径按无复用载荷继续：', error);
+      }
+      const reusePayload = backendHost
+        ? await fetchLanggraphReusePayload(backendHost, {
+            sessionId: session.sessionId,
+            parentResearchId: session.parentResearchId,
+            excludeResearchId: researchId,
+          })
+        : null;
       try {
         const { streamResponse, host, thread_id } = await startLanggraphResearch(
           questionText,
           chatBoxSettings.report_source,
-          langgraphHostUrl
+          langgraphHostUrl,
+          {
+            researchId,
+            sessionId: session.sessionId,
+            parentResearchId: session.parentResearchId,
+            reusePayload,
+          }
         );
         const langsmithGuiLink = `https://smith.langchain.com/studio/thread/${thread_id}?baseUrl=${host}`;
         const collectedData: Data[] = [
@@ -370,14 +399,25 @@ export default function Home() {
 
         let previousChunk = null;
         let finalReport = '';
+        let finalSnapshot: Record<string, unknown> | null = null;
         for await (const chunk of streamResponse) {
           if (langgraphStopRef.current) break;
-          if (chunk.data.report != null && chunk.data.report != "Full report content here") {
-            finalReport = chunk.data.report;
-            collectedData.push({ ...chunk.data, output: chunk.data.report, type: 'report' } as unknown as Data);
+          const chunkData =
+            chunk && typeof chunk === 'object' && chunk.data && typeof chunk.data === 'object'
+              ? (chunk.data as Record<string, unknown>)
+              : null;
+          if (chunkData) {
+            const candidate = chunkData.task_memory;
+            if (candidate && typeof candidate === 'object' && !Array.isArray(candidate)) {
+              finalSnapshot = candidate as Record<string, unknown>;
+            }
+          }
+          if (chunkData && chunkData.report != null && chunkData.report != "Full report content here") {
+            finalReport = String(chunkData.report);
+            collectedData.push({ ...chunkData, output: chunkData.report, type: 'report' } as unknown as Data);
             setOrderedData([...collectedData]);
             setAnswer(finalReport);
-          } else if (previousChunk) {
+          } else if (previousChunk && chunkData) {
             const differences = findDifferences(previousChunk, chunk);
             collectedData.push({
               type: 'differences',
@@ -401,8 +441,34 @@ export default function Home() {
 
         if (!completedRunIdsRef.current.has(langgraphRunId)) {
           completedRunIdsRef.current.add(langgraphRunId);
-          const saved = await saveResearch(questionText, finalReport, collectedData, chatBoxSettings.report_type);
+          if (backendHost && finalSnapshot) {
+            try {
+              await submitLanggraphSnapshot(
+                backendHost,
+                {
+                  researchId,
+                  sessionId: session.sessionId,
+                  parentResearchId: session.parentResearchId,
+                },
+                finalSnapshot
+              );
+            } catch (error) {
+              console.warn('提交任务记忆快照失败（不影响报告）：', error);
+            }
+          }
+          const saved = await saveResearch(
+            questionText,
+            finalReport,
+            collectedData,
+            chatBoxSettings.report_type,
+            researchId,
+            {
+              sessionId: session.sessionId,
+              ...(session.parentResearchId ? { parentResearchId: session.parentResearchId } : {}),
+            }
+          );
           setCurrentResearchId(saved.id);
+          setCurrentSessionId(session.sessionId);
           setCurrentResearchStored(saved.storedOnServer);
           setCurrentReportType(chatBoxSettings.report_type);
           setIsInChatMode(true);

@@ -1,0 +1,90 @@
+{
+  "written_before_run": "2026-12-17",
+  "plan": "99-多智能体研究通道接入工作记忆",
+  "stage1": {
+    "gate1_command": "pytest tests/memory -q",
+    "frontend_unit_command": "npm run test:unit",
+    "tsc_command": "npx tsc --noEmit",
+    "compileall_command": "python -m compileall multi_agents backend/server tests/memory/test_working_memory_multi_agent_task_memory.py",
+    "audit_command": "python outputs/plan99/evidence_143/p143_a_audit.py",
+    "expected": {
+      "gate1_all_pass": true,
+      "frontend_unit_all_pass": true,
+      "tsc_no_errors": true,
+      "compileall_exit_zero": true,
+      "audit_hits_zero": true
+    }
+  },
+  "task": {
+    "task_id": "PE02",
+    "frozen": "outputs/wm_eval_partial_v5r2/frozen",
+    "turn1_query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+    "turn2_query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+    "followup_evidence_question": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+    "ordinary_chat_question": "这篇报告提到蜂蜡会经过化学漂白吗？",
+    "multi_agents": {
+      "max_sections": 1,
+      "task_config_note": "测试用临时任务配置，只把 max_sections 改为 1，不改 multi_agents/task.json 默认值"
+    }
+  },
+  "ports": {
+    "backend": 8100,
+    "frontend": 3100,
+    "dossier": 8790,
+    "langgraph": 2024
+  },
+  "expected": {
+    "backend_multi_agent": {
+      "turn1": {
+        "snapshot_exists": true,
+        "research_id_equals_requested": true,
+        "session_id_equals_research_id": true,
+        "parent_research_id_empty": true,
+        "evidence_nonempty": true,
+        "citation_ids_continuous_from_1": true,
+        "evidence_count_at_most": 40,
+        "reuse_evidence_count_at_most": 20,
+        "reuse_evidence_text_at_most": 1200,
+        "snapshot_bytes_at_most": 65536
+      },
+      "followup": {
+        "status_code": 200,
+        "nonempty_response": true,
+        "task_memory_used": true,
+        "cites_evidence": true
+      },
+      "turn2": {
+        "session_id_equals_turn1_session_id": true,
+        "parent_research_id_equals_turn1_research_id": true,
+        "reuse_enabled": true,
+        "reuse_source_equals_turn1_research_id": true,
+        "reuse_skipped_retrieval_count_at_least": 1
+      }
+    },
+    "langgraph": {
+      "reuse_before_turn1_is_none": true,
+      "turn1_task_input_has_session_fields": true,
+      "turn1_snapshot_saved": true,
+      "snapshot_readable_by_research_id": true,
+      "turn1_followup_task_memory_used": true,
+      "turn2_reuse_payload_enabled": true,
+      "turn2_task_input_includes_reuse_payload": true,
+      "turn2_session_id_equals_turn1": true,
+      "turn2_parent_research_id_equals_turn1": true,
+      "report_saved_with_session_fields": true,
+      "report_records_parent_research_id": true
+    },
+    "honesty": {
+      "no_fabricated_claims": true,
+      "cross_session_snapshot_not_readable": true
+    },
+    "ordinary_path": {
+      "no_session_fields_behaves_as_before": true,
+      "ordinary_report_snapshot_saved": true
+    }
+  },
+  "cost": {
+    "max_total_usd": 8,
+    "record": "记录模型名、接口地址、日期、调用次数与耗时；费用按可用计费信息记录"
+  }
+}

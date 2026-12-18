@@ -1,0 +1,24 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\GPT Researcher\.worktrees\plan99
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 16 items
+
+tests\test_websocket_manager.py ...                                      [ 18%]
+tests\test_trace_task_isolation.py ..                                    [ 31%]
+tests\test_multi_agents_partial_replan.py ...                            [ 50%]
+tests\test_multi_agents_workflow_smoke.py .                              [ 56%]
+tests\test_report_type_enum.py ..                                        [ 68%]
+tests\test_localization_zh.py .....                                      [100%]
+
+============================== warnings summary ===============================
+gpt_researcher\scraper\pymupdf\pymupdf.py:5
+  E:\GPT Researcher\.worktrees\plan99\gpt_researcher\scraper\pymupdf\pymupdf.py:5: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.document_loaders import PyMuPDFLoader
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 16 passed, 1 warning in 7.52s ========================
+
+exit=0

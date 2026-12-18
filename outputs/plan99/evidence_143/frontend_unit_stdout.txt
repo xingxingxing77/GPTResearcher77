@@ -1,0 +1,160 @@
+
+> gpt-researcher-ui@0.1.74 test:unit
+> tsc -p tests/tsconfig.test.json && node --test .test-build/tests/backendUrl.test.js .test-build/tests/researchState.test.js .test-build/tests/researchSession.test.js .test-build/tests/langgraphTaskMemory.test.js
+
+TAP version 13
+# Subtest: normalizes backend URLs and strips trailing slashes
+ok 1 - normalizes backend URLs and strips trailing slashes
+  ---
+  duration_ms: 2.3365
+  type: 'test'
+  ...
+# Subtest: rejects unsupported or malformed backend URLs
+ok 2 - rejects unsupported or malformed backend URLs
+  ---
+  duration_ms: 0.2218
+  type: 'test'
+  ...
+# Subtest: builds ws and wss endpoints from the resolved backend
+ok 3 - builds ws and wss endpoints from the resolved backend
+  ---
+  duration_ms: 0.3314
+  type: 'test'
+  ...
+# Subtest: builds API URLs without dropping the backend path prefix
+ok 4 - builds API URLs without dropping the backend path prefix
+  ---
+  duration_ms: 0.1414
+  type: 'test'
+  ...
+# Subtest: rewrites only local outputs assets
+ok 5 - rewrites only local outputs assets
+  ---
+  duration_ms: 0.2495
+  type: 'test'
+  ...
+# Subtest: leaves HTML untouched when no backend host is available
+ok 6 - leaves HTML untouched when no backend host is available
+  ---
+  duration_ms: 0.0892
+  type: 'test'
+  ...
+# Subtest: buildTaskMemoryReuseUrl encodes session and parent fields and skips blanks
+ok 7 - buildTaskMemoryReuseUrl encodes session and parent fields and skips blanks
+  ---
+  duration_ms: 1.2044
+  type: 'test'
+  ...
+# Subtest: extractReusePayload only accepts an object payload and fetch tolerates failures
+ok 8 - extractReusePayload only accepts an object payload and fetch tolerates failures
+  ---
+  duration_ms: 1.4281
+  type: 'test'
+  ...
+# Subtest: buildLanggraphGraphInput adds query, identity and reuse payload without mutating base task
+ok 9 - buildLanggraphGraphInput adds query, identity and reuse payload without mutating base task
+  ---
+  duration_ms: 0.3613
+  type: 'test'
+  ...
+# Subtest: buildLanggraphSnapshotRequest carries research and session fields
+ok 10 - buildLanggraphSnapshotRequest carries research and session fields
+  ---
+  duration_ms: 0.3756
+  type: 'test'
+  ...
+# Subtest: submitLanggraphSnapshot posts the snapshot body and treats backend failures as non-fatal
+ok 11 - submitLanggraphSnapshot posts the snapshot body and treats backend failures as non-fatal
+  ---
+  duration_ms: 1.5628
+  type: 'test'
+  ...
+# Subtest: resolveReportSessionId uses stored session_id and falls back to report id
+ok 12 - resolveReportSessionId uses stored session_id and falls back to report id
+  ---
+  duration_ms: 1.4921
+  type: 'test'
+  ...
+# Subtest: resolveRunSessionContext keeps new research in its own session and inherits continuation context
+ok 13 - resolveRunSessionContext keeps new research in its own session and inherits continuation context
+  ---
+  duration_ms: 1.642
+  type: 'test'
+  ...
+# Subtest: buildContinueRequest falls back to report id for legacy reports and rejects blank questions
+ok 14 - buildContinueRequest falls back to report id for legacy reports and rejects blank questions
+  ---
+  duration_ms: 0.3439
+  type: 'test'
+  ...
+# Subtest: stageContinueRequest and consumePendingContinueRequest round-trip once
+ok 15 - stageContinueRequest and consumePendingContinueRequest round-trip once
+  ---
+  duration_ms: 0.6122
+  type: 'test'
+  ...
+# Subtest: consumePendingContinueRequest rejects malformed payloads and clears them
+ok 16 - consumePendingContinueRequest rejects malformed payloads and clears them
+  ---
+  duration_ms: 0.5336
+  type: 'test'
+  ...
+# Subtest: report fragments append in order and report_complete replaces the answer
+ok 17 - report fragments append in order and report_complete replaces the answer
+  ---
+  duration_ms: 1.7348
+  type: 'test'
+  ...
+# Subtest: path completes the run, exposes only string paths, and fires once
+ok 18 - path completes the run, exposes only string paths, and fires once
+  ---
+  duration_ms: 2.0863
+  type: 'test'
+  ...
+# Subtest: both error shapes fail the run and keep partial content
+ok 19 - both error shapes fail the run and keep partial content
+  ---
+  duration_ms: 1.1936
+  type: 'test'
+  ...
+# Subtest: warnings do not finish a running task
+ok 20 - warnings do not finish a running task
+  ---
+  duration_ms: 0.4775
+  type: 'test'
+  ...
+# Subtest: pong, unknown events, and invalid JSON keep the run alive
+ok 21 - pong, unknown events, and invalid JSON keep the run alive
+  ---
+  duration_ms: 0.5604
+  type: 'test'
+  ...
+# Subtest: closing before completion disconnects, after completion is ignored
+ok 22 - closing before completion disconnects, after completion is ignored
+  ---
+  duration_ms: 0.6033
+  type: 'test'
+  ...
+# Subtest: transport errors and user stops are terminal
+ok 23 - transport errors and user stops are terminal
+  ---
+  duration_ms: 0.2716
+  type: 'test'
+  ...
+# Subtest: normalizePaths ignores non-string values and non-object payloads
+ok 24 - normalizePaths ignores non-string values and non-object payloads
+  ---
+  duration_ms: 0.1696
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 155.8725
+
+exit=0

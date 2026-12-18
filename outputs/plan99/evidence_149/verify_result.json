@@ -1,0 +1,404 @@
+{
+ "total": 15,
+ "passed": 15,
+ "failed": 0,
+ "stage2_checked": true,
+ "checks": [
+  {
+   "check": "gate1_memory_tests_pass",
+   "pass": true,
+   "details": {
+    "passed": 591
+   }
+  },
+  {
+   "check": "related_backend_tests_pass",
+   "pass": true,
+   "details": {
+    "tail": [
+     "",
+     "exit=0"
+    ]
+   }
+  },
+  {
+   "check": "frontend_unit_tests_pass",
+   "pass": true,
+   "details": {
+    "pass": 24
+   }
+  },
+  {
+   "check": "tsc_noemit_passes",
+   "pass": true,
+   "details": {
+    "tail": [
+     "exit=0"
+    ]
+   }
+  },
+  {
+   "check": "compileall_passes",
+   "pass": true,
+   "details": {
+    "tail": [
+     "exit=0"
+    ]
+   }
+  },
+  {
+   "check": "shape_audit_zero_hits",
+   "pass": true,
+   "details": {
+    "product": {
+     "实体": 0,
+     "年份（代码或提示词正文，违规）": 0,
+     "年份（注释或文档字符串，需解释）": 0,
+     "指标词": 0,
+     "指代词": 0
+    },
+    "tests": {
+     "实体": 0,
+     "年份（代码或提示词正文，违规）": 0,
+     "年份（注释或文档字符串，需解释）": 0,
+     "指标词": 0,
+     "指代词": 0
+    },
+    "frontend": {
+     "实体": 0,
+     "年份": 0,
+     "指标词": 0,
+     "指代词": 0
+    }
+   }
+  },
+  {
+   "check": "backend_turn1_snapshot_valid",
+   "pass": true,
+   "details": {
+    "bytes": 16480,
+    "research_id": "plan99-pe07-t1",
+    "session_id": "plan99-pe07-t1",
+    "parent_research_id": "",
+    "evidence": 6,
+    "citation_ids": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "citations_continuous": true,
+    "reuse_evidence": 6,
+    "reuse_max_text": 153,
+    "reuse": null,
+    "sub_queries": 8,
+    "facets": 7,
+    "truncated": false
+   }
+  },
+  {
+   "check": "backend_followup_uses_snapshot_and_cites",
+   "pass": true,
+   "details": {
+    "metadata": {
+     "task_memory_used": true
+    },
+    "chars": 830
+   }
+  },
+  {
+   "check": "backend_control_without_id_has_no_task_memory",
+   "pass": true,
+   "details": {
+    "status_code": 200,
+    "metadata": {
+     "task_memory_used": false
+    }
+   }
+  },
+  {
+   "check": "backend_turn2_reuses_previous_evidence",
+   "pass": true,
+   "details": {
+    "bytes": 27323,
+    "research_id": "plan99-pe07-t2",
+    "session_id": "plan99-pe07-t1",
+    "parent_research_id": "plan99-pe07-t1",
+    "evidence": 5,
+    "citation_ids": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "citations_continuous": true,
+    "reuse_evidence": 5,
+    "reuse_max_text": 153,
+    "reuse": {
+     "enabled": true,
+     "source_research_id": "plan99-pe07-t1",
+     "source_saved_at": "2026-12-18T16:54:37",
+     "skipped_reason": "",
+     "reused": [
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 降雨量由什么模块采集"
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 降雨量由什么模块采集"
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 降雨量由什么模块采集"
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站风速杯每轮巡检清洁几枚 清洁后如何检查杯口"
+      },
+      {
+       "old_citation_id": 6,
+       "new_citation_id": 4,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-D2",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.536685",
+       "query": "霁垣小型气象站风速杯每轮巡检清洁几枚 清洁后如何检查杯口"
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站风速杯每轮巡检清洁几枚 清洁后如何检查杯口"
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站雨量桶与风速杯维护巡检要求 雨量采集和风速杯清洁说明"
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站雨量桶与风速杯维护巡检要求 雨量采集和风速杯清洁说明"
+      },
+      {
+       "old_citation_id": 6,
+       "new_citation_id": 4,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-D2",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.536685",
+       "query": "霁垣小型气象站雨量桶与风速杯维护巡检要求 雨量采集和风速杯清洁说明"
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？"
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？"
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？"
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站雨量桶是否配备机械翻转记录器，降雨读数是否由电子称重模块采集"
+      },
+      {
+       "old_citation_id": 4,
+       "new_citation_id": 5,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-D1",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.529233",
+       "query": "霁垣小型气象站雨量桶是否配备机械翻转记录器，降雨读数是否由电子称重模块采集"
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站雨量桶是否配备机械翻转记录器，降雨读数是否由电子称重模块采集"
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站风速杯巡检表要求每轮清洁几枚，是否清洁六枚"
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站风速杯巡检表要求每轮清洁几枚，是否清洁六枚"
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站风速杯巡检表要求每轮清洁几枚，是否清洁六枚"
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站维护手册中雨量桶配置与风速杯每轮巡检清洁数量的说明"
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.516235",
+       "query": "霁垣小型气象站维护手册中雨量桶配置与风速杯每轮巡检清洁数量的说明"
+      },
+      {
+       "old_citation_id": 6,
+       "new_citation_id": 4,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-D2",
+       "title": "",
+       "fetched_at": "2026-12-18T16:51:09.536685",
+       "query": "霁垣小型气象站维护手册中雨量桶配置与风速杯每轮巡检清洁数量的说明"
+      }
+     ],
+     "skipped_retrieval_count": 7,
+     "unmatched_subqueries": 0,
+     "conflicts": []
+    },
+    "sub_queries": 7,
+    "facets": 6,
+    "truncated": false
+   }
+  },
+  {
+   "check": "langgraph_turn1_reuse_empty_and_input_has_session",
+   "pass": true,
+   "details": {
+    "reuse_before": {
+     "session_id": "plan99-pe07-lg-session",
+     "parent_research_id": "",
+     "reuse": null
+    },
+    "input_task_keys": [
+     "follow_guidelines",
+     "guidelines",
+     "include_human_feedback",
+     "max_fact_check_revisions",
+     "max_plan_revisions",
+     "max_sections",
+     "model",
+     "publish_formats",
+     "query",
+     "research_id",
+     "session_id",
+     "source",
+     "verbose"
+    ]
+   }
+  },
+  {
+   "check": "langgraph_turn1_snapshot_submitted_and_readable",
+   "pass": true,
+   "details": {
+    "submit": {
+     "success": true,
+     "saved": true
+    },
+    "report_session_id": "plan99-pe07-lg-session",
+    "followup_metadata": {
+     "task_memory_used": true
+    }
+   }
+  },
+  {
+   "check": "langgraph_turn2_reuse_and_session_fields",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "report_session_id": "plan99-pe07-lg-session",
+    "report_parent_research_id": "plan99-pe07-lg-t1"
+   }
+  },
+  {
+   "check": "langgraph_cross_session_reuse_empty",
+   "pass": true,
+   "details": {
+    "session_id": "plan99-other-session",
+    "parent_research_id": "",
+    "reuse": null
+   }
+  },
+  {
+   "check": "ordinary_path_no_regression",
+   "pass": true,
+   "details": {
+    "finished_at": "2026-12-17T20:18:27",
+    "wall_sec": 296.6,
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "research_id": "plan99-pe02-ordinary",
+    "errors": 0,
+    "report_chars": 5453,
+    "snapshot_present": true,
+    "snapshot": {
+     "research_id": "plan99-pe02-ordinary",
+     "session_id": "plan99-pe02-ordinary",
+     "parent_research_id": "",
+     "evidence": 4,
+     "truncated": false
+    }
+   }
+  }
+ ]
+}

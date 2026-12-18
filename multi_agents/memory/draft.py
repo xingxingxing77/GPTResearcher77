@@ -9,3 +9,4 @@ class DraftState(TypedDict):
     review: str
     revision_notes: str
     draft_revision_count: int
+    task_memory_snapshots: List[dict]

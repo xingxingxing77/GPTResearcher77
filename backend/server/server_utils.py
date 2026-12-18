@@ -28,6 +28,7 @@ from .task_memory_store import (
     load_task_memory_for_session,
     resolve_and_build_reuse,
     save_task_memory_from_researcher,
+    save_task_memory_snapshot,
 )
 
 # 导入聊天智能体
@@ -217,12 +218,25 @@ async def handle_start_command(websocket, data: str, manager):
         logs_handler=logs_handler,
         return_researcher=True,
         session_reuse=session_ctx.get("reuse_payload"),
+        research_id=memory_id,
+        session_id=session_ctx.get("session_id"),
+        parent_research_id=session_ctx.get("parent_research_id"),
     )
     if isinstance(result, tuple):
         report, researcher = result
     else:
         report, researcher = result, None
-    if researcher is not None:
+    if isinstance(researcher, dict):
+        try:
+            await save_task_memory_snapshot(
+                researcher,
+                memory_id,
+                session_id=session_ctx.get("session_id"),
+                parent_research_id=session_ctx.get("parent_research_id"),
+            )
+        except Exception as exc:
+            logger.warning("保存多智能体任务记忆快照 %s 失败（不影响报告）：%s", memory_id, exc)
+    elif researcher is not None:
         try:
             await save_task_memory_from_researcher(
                 researcher,
