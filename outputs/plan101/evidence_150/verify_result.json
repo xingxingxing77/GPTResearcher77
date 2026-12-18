@@ -1,0 +1,1383 @@
+{
+ "total": 22,
+ "passed": 20,
+ "failed": 2,
+ "checks": [
+  {
+   "check": "gate1_memory_tests_pass",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "passed": 614
+   }
+  },
+  {
+   "check": "related_multiagent_tests_pass",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "passed": 22
+   }
+  },
+  {
+   "check": "frontend_unit_tests_pass",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "pass": 24
+   }
+  },
+  {
+   "check": "tsc_noemit_passes",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "tail": "exit=0\n"
+   }
+  },
+  {
+   "check": "compileall_passes",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "tail": "exit=0\n"
+   }
+  },
+  {
+   "check": "shape_audit_zero_hits",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "hit_sum": 0,
+    "range": "73ef49d..HEAD"
+   }
+  },
+  {
+   "check": "injected_error_probe_passes",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "checks": {
+     "round1_reported_section_critical": true,
+     "round1_reported_intro_critical": true,
+     "round1_reported_conclusion_critical": true,
+     "section_changed": true,
+     "introduction_changed": true,
+     "conclusion_changed": true,
+     "round2_no_critical": true,
+     "route1_revise": true,
+     "route2_accept": true
+    },
+    "round1_issues": 4,
+    "round2_issues": 1
+   }
+  },
+  {
+   "check": "PE02_backend_turn1_report_snapshot",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "turn1": {
+     "wall_sec": 801.1,
+     "errors": 0,
+     "report_chars": 9125,
+     "snapshot": {
+      "bytes": 27809,
+      "research_id": "plan101-pe02-t1",
+      "session_id": "plan101-pe02-t1",
+      "parent_research_id": "",
+      "evidence": 5,
+      "citation_ids": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "citations_continuous": true,
+      "reuse_evidence": 5,
+      "reuse_max_text": 149,
+      "reuse": null,
+      "sub_queries": 8,
+      "facets": 9,
+      "truncated": false
+     }
+    }
+   }
+  },
+  {
+   "check": "PE02_backend_followup_and_control",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "followup_meta": {
+     "task_memory_used": true
+    },
+    "followup_chars": 352,
+    "control_meta": {
+     "task_memory_used": false
+    }
+   }
+  },
+  {
+   "check": "PE02_backend_turn2_reuse",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "turn2": {
+     "wall_sec": 840.2,
+     "errors": 0,
+     "report_chars": 10246,
+     "snapshot": {
+      "bytes": 33496,
+      "research_id": "plan101-pe02-t2",
+      "session_id": "plan101-pe02-t1",
+      "parent_research_id": "plan101-pe02-t1",
+      "evidence": 8,
+      "citation_ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "citations_continuous": true,
+      "reuse_evidence": 5,
+      "reuse_max_text": 149,
+      "reuse": {
+       "enabled": true,
+       "source_research_id": "plan101-pe02-t1",
+       "source_saved_at": "2026-12-18T21:17:51",
+       "skipped_reason": "",
+       "reused": [
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 沉降 过滤 低温定型",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 沉降 过滤 低温定型",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 沉降 过滤 低温定型",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 蜡布 套装 通常几层一套",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 蜡布 套装 通常几层一套",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "蜂蜡蜡布套装 层数配置 槐栈蜂蜡作坊",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡工序是否采用化学漂白 过滤前后留样记录",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡工序是否采用化学漂白 过滤前后留样记录",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡工序是否采用化学漂白 过滤前后留样记录",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊蜡布通常几层一套 套装层数说明",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊蜡布通常几层一套 套装层数说明",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡说明是否提到化学漂白和蜡布层数 信息缺口核查",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡说明是否提到化学漂白和蜡布层数 信息缺口核查",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡说明是否提到化学漂白和蜡布层数 信息缺口核查",
+         "query_index": 2,
+         "rendered": false
+        }
+       ],
+       "skipped_retrieval_count": 7,
+       "unmatched_subqueries": 0,
+       "conflicts": []
+      },
+      "sub_queries": 7,
+      "facets": 5,
+      "truncated": true
+     }
+    },
+    "reuse_enabled": true,
+    "skipped": 7
+   }
+  },
+  {
+   "check": "PE02_fact_check_real_and_bounded",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "revision_count": 1,
+    "metrics": {
+     "segments": [
+      {
+       "model_calls": 19,
+       "fact_check_rounds": 1,
+       "fact_check_failed_rounds": 0,
+       "fact_check_pass_count": 1,
+       "fallback_count": 0,
+       "empty_llm_responses": 0
+      },
+      {
+       "model_calls": 24,
+       "fact_check_rounds": 2,
+       "fact_check_failed_rounds": 1,
+       "fact_check_pass_count": 1,
+       "fallback_count": 0,
+       "empty_llm_responses": 0
+      }
+     ],
+     "totals": {
+      "model_calls": 43,
+      "fact_check_rounds": 3,
+      "fact_check_failed_rounds": 1,
+      "fact_check_pass_count": 2,
+      "fallback_count": 0,
+      "empty_llm_responses": 0
+     }
+    },
+    "errors": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "check": "PE02_total_model_calls_le_60pct_baseline",
+   "category": "修法目标",
+   "pass": false,
+   "details": {
+    "total_model_calls": 43,
+    "baseline_full_two_turn_model_calls": 49,
+    "threshold_60pct_full": 29.4,
+    "turn1_model_calls": 19,
+    "baseline_turn1_model_calls": 29,
+    "threshold_60pct_turn1": 17.4,
+    "segments_model_calls": [
+     19,
+     24
+    ]
+   }
+  },
+  {
+   "check": "PE07_backend_turn1_report_snapshot",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "turn1": {
+     "wall_sec": 657.0,
+     "errors": 0,
+     "report_chars": 6005,
+     "snapshot": {
+      "bytes": 17041,
+      "research_id": "plan101-pe07-t1",
+      "session_id": "plan101-pe07-t1",
+      "parent_research_id": "",
+      "evidence": 6,
+      "citation_ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "citations_continuous": true,
+      "reuse_evidence": 6,
+      "reuse_max_text": 153,
+      "reuse": null,
+      "sub_queries": 7,
+      "facets": 6,
+      "truncated": false
+     }
+    }
+   }
+  },
+  {
+   "check": "PE07_backend_followup_and_control",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "followup_meta": {
+     "task_memory_used": true
+    },
+    "followup_chars": 288,
+    "control_meta": {
+     "task_memory_used": false
+    }
+   }
+  },
+  {
+   "check": "PE07_backend_turn2_reuse",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "turn2": {
+     "wall_sec": 506.8,
+     "errors": 0,
+     "report_chars": 6498,
+     "snapshot": {
+      "bytes": 25103,
+      "research_id": "plan101-pe07-t2",
+      "session_id": "plan101-pe07-t1",
+      "parent_research_id": "plan101-pe07-t1",
+      "evidence": 9,
+      "citation_ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "citations_continuous": true,
+      "reuse_evidence": 5,
+      "reuse_max_text": 153,
+      "reuse": {
+       "enabled": true,
+       "source_research_id": "plan101-pe07-t1",
+       "source_saved_at": "2026-12-18T20:55:07",
+       "skipped_reason": "",
+       "reused": [
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶采用电子称重模块采集降雨读数吗",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量桶采用电子称重模块采集降雨读数吗",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站每轮巡检需要清洁几枚风速杯",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站每轮巡检需要清洁几枚风速杯",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 配置页说明",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 6,
+         "new_citation_id": 9,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 配置页说明",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 配置页说明",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站风速杯每轮巡检清洁几枚 巡检表要求",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶电子称重采集与风速杯清洁数量核查",
+         "query_index": 2,
+         "rendered": false
+        }
+       ],
+       "skipped_retrieval_count": 7,
+       "unmatched_subqueries": 0,
+       "conflicts": []
+      },
+      "sub_queries": 7,
+      "facets": 4,
+      "truncated": false
+     }
+    },
+    "reuse_enabled": true,
+    "skipped": 7
+   }
+  },
+  {
+   "check": "PE07_fact_check_real_and_bounded",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "revision_count": 2,
+    "metrics": {
+     "segments": [
+      {
+       "model_calls": 20,
+       "fact_check_rounds": 2,
+       "fact_check_failed_rounds": 1,
+       "fact_check_pass_count": 1,
+       "fallback_count": 0,
+       "empty_llm_responses": 0
+      },
+      {
+       "model_calls": 24,
+       "fact_check_rounds": 2,
+       "fact_check_failed_rounds": 1,
+       "fact_check_pass_count": 1,
+       "fallback_count": 0,
+       "empty_llm_responses": 0
+      }
+     ],
+     "totals": {
+      "model_calls": 44,
+      "fact_check_rounds": 4,
+      "fact_check_failed_rounds": 2,
+      "fact_check_pass_count": 2,
+      "fallback_count": 0,
+      "empty_llm_responses": 0
+     }
+    },
+    "errors": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "check": "PE07_total_model_calls_le_60pct_baseline",
+   "category": "修法目标",
+   "pass": false,
+   "details": {
+    "total_model_calls": 44,
+    "baseline_full_two_turn_model_calls": 22,
+    "threshold_60pct_full": 13.2,
+    "turn1_model_calls": 20,
+    "baseline_turn1_model_calls": 22,
+    "threshold_60pct_turn1": 13.2,
+    "segments_model_calls": [
+     20,
+     24
+    ]
+   }
+  },
+  {
+   "check": "langgraph_turn1_contract",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "turn1": {
+     "wall_sec": 431.3,
+     "report_chars": 7492,
+     "snapshot_present": true,
+     "snapshot": {
+      "research_id": "plan101-pe07-lg-t1",
+      "session_id": "plan101-pe07-lg-session",
+      "parent_research_id": "",
+      "truncated": false
+     },
+     "snapshot_submit": {
+      "status_code": 200,
+      "body": {
+       "success": true,
+       "saved": true
+      }
+     }
+    },
+    "report_session": "plan101-pe07-lg-session",
+    "followup_meta": {
+     "task_memory_used": true
+    }
+   }
+  },
+  {
+   "check": "langgraph_turn2_reuse_and_session",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "turn2": {
+     "wall_sec": 597.6,
+     "report_chars": 10132,
+     "snapshot_present": true,
+     "snapshot_submit": {
+      "status_code": 200,
+      "body": {
+       "success": true,
+       "saved": true
+      }
+     }
+    },
+    "reuse_enabled": true,
+    "skipped": 7,
+    "report_session": "plan101-pe07-lg-session",
+    "report_parent": "plan101-pe07-lg-t1"
+   }
+  },
+  {
+   "check": "langgraph_cross_session_isolated",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "session_id": "plan99-other-session",
+    "parent_research_id": "",
+    "reuse": null
+   }
+  },
+  {
+   "check": "langgraph_fact_check_metrics",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "fact_check_revision_count_from_log": 2,
+    "fact_check_pass_count_from_log": 2,
+    "fact_check_rounds_from_log": 4,
+    "model_calls": 42,
+    "wall_sec": 1028.9,
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1"
+   }
+  },
+  {
+   "check": "ordinary_path_no_regression",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "finished_at": "2026-12-18T22:00:28",
+    "wall_sec": 235.2,
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "research_id": "plan101-pe07-ordinary",
+    "errors": 0,
+    "report_chars": 4496,
+    "snapshot_present": true,
+    "snapshot": {
+     "research_id": "plan101-pe07-ordinary",
+     "session_id": "plan101-pe07-ordinary",
+     "parent_research_id": "",
+     "evidence": 6,
+     "truncated": false
+    }
+   }
+  }
+ ],
+ "task_metrics": {
+  "PE02": {
+   "summary": {
+    "finished_at": "2026-12-18T21:32:03",
+    "wall_sec": 1663.9,
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "task_id": "PE02",
+    "max_sections": 1,
+    "fact_check_revision_count_from_log": 1,
+    "fact_check_pass_count_from_log": 2,
+    "fact_check_rounds_from_log": 3,
+    "model_calls": 43,
+    "turn1": {
+     "wall_sec": 801.1,
+     "errors": 0,
+     "report_chars": 9125,
+     "snapshot": {
+      "bytes": 27809,
+      "research_id": "plan101-pe02-t1",
+      "session_id": "plan101-pe02-t1",
+      "parent_research_id": "",
+      "evidence": 5,
+      "citation_ids": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "citations_continuous": true,
+      "reuse_evidence": 5,
+      "reuse_max_text": 149,
+      "reuse": null,
+      "sub_queries": 8,
+      "facets": 9,
+      "truncated": false
+     }
+    },
+    "followup": {
+     "status_code": 200,
+     "latency_sec": 5.17,
+     "metadata": {
+      "task_memory_used": true
+     }
+    },
+    "control": {
+     "status_code": 200,
+     "metadata": {
+      "task_memory_used": false
+     }
+    },
+    "turn2": {
+     "wall_sec": 840.2,
+     "errors": 0,
+     "report_chars": 10246,
+     "snapshot": {
+      "bytes": 33496,
+      "research_id": "plan101-pe02-t2",
+      "session_id": "plan101-pe02-t1",
+      "parent_research_id": "plan101-pe02-t1",
+      "evidence": 8,
+      "citation_ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "citations_continuous": true,
+      "reuse_evidence": 5,
+      "reuse_max_text": 149,
+      "reuse": {
+       "enabled": true,
+       "source_research_id": "plan101-pe02-t1",
+       "source_saved_at": "2026-12-18T21:17:51",
+       "skipped_reason": "",
+       "reused": [
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 沉降 过滤 低温定型",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 沉降 过滤 低温定型",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 沉降 过滤 低温定型",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 蜡布 套装 通常几层一套",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 蜡布 套装 通常几层一套",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "蜂蜡蜡布套装 层数配置 槐栈蜂蜡作坊",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡工序是否采用化学漂白 过滤前后留样记录",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡工序是否采用化学漂白 过滤前后留样记录",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡工序是否采用化学漂白 过滤前后留样记录",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊蜡布通常几层一套 套装层数说明",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊蜡布通常几层一套 套装层数说明",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡说明是否提到化学漂白和蜡布层数 信息缺口核查",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡说明是否提到化学漂白和蜡布层数 信息缺口核查",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡说明是否提到化学漂白和蜡布层数 信息缺口核查",
+         "query_index": 2,
+         "rendered": false
+        }
+       ],
+       "skipped_retrieval_count": 7,
+       "unmatched_subqueries": 0,
+       "conflicts": []
+      },
+      "sub_queries": 7,
+      "facets": 5,
+      "truncated": true
+     }
+    }
+   },
+   "metrics": {
+    "segments": [
+     {
+      "model_calls": 19,
+      "fact_check_rounds": 1,
+      "fact_check_failed_rounds": 0,
+      "fact_check_pass_count": 1,
+      "fallback_count": 0,
+      "empty_llm_responses": 0
+     },
+     {
+      "model_calls": 24,
+      "fact_check_rounds": 2,
+      "fact_check_failed_rounds": 1,
+      "fact_check_pass_count": 1,
+      "fallback_count": 0,
+      "empty_llm_responses": 0
+     }
+    ],
+    "totals": {
+     "model_calls": 43,
+     "fact_check_rounds": 3,
+     "fact_check_failed_rounds": 1,
+     "fact_check_pass_count": 2,
+     "fallback_count": 0,
+     "empty_llm_responses": 0
+    }
+   },
+   "baseline": {
+    "source": "outputs/plan99/evidence_143/work/backend.log",
+    "baseline_turn1_model_calls": 29,
+    "baseline_turn2_model_calls": 20,
+    "baseline_turn1_failed_fact_check_rounds": 4,
+    "baseline_full_two_turn_model_calls": 49,
+    "threshold_60pct_turn1": 17.4,
+    "threshold_60pct_full_two_turn": 29.4,
+    "mode": "default max_fact_check_revisions=3; turn1 failed with MaxFactCheckRevisionsExceededError (4 rounds)"
+   }
+  },
+  "PE07": {
+   "summary": {
+    "finished_at": "2026-12-18T21:03:42",
+    "wall_sec": 1183.6,
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "task_id": "PE07",
+    "max_sections": 1,
+    "fact_check_revision_count_from_log": 2,
+    "fact_check_pass_count_from_log": 2,
+    "fact_check_rounds_from_log": 4,
+    "model_calls": 44,
+    "turn1": {
+     "wall_sec": 657.0,
+     "errors": 0,
+     "report_chars": 6005,
+     "snapshot": {
+      "bytes": 17041,
+      "research_id": "plan101-pe07-t1",
+      "session_id": "plan101-pe07-t1",
+      "parent_research_id": "",
+      "evidence": 6,
+      "citation_ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "citations_continuous": true,
+      "reuse_evidence": 6,
+      "reuse_max_text": 153,
+      "reuse": null,
+      "sub_queries": 7,
+      "facets": 6,
+      "truncated": false
+     }
+    },
+    "followup": {
+     "status_code": 200,
+     "latency_sec": 3.4,
+     "metadata": {
+      "task_memory_used": true
+     }
+    },
+    "control": {
+     "status_code": 200,
+     "metadata": {
+      "task_memory_used": false
+     }
+    },
+    "turn2": {
+     "wall_sec": 506.8,
+     "errors": 0,
+     "report_chars": 6498,
+     "snapshot": {
+      "bytes": 25103,
+      "research_id": "plan101-pe07-t2",
+      "session_id": "plan101-pe07-t1",
+      "parent_research_id": "plan101-pe07-t1",
+      "evidence": 9,
+      "citation_ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "citations_continuous": true,
+      "reuse_evidence": 5,
+      "reuse_max_text": 153,
+      "reuse": {
+       "enabled": true,
+       "source_research_id": "plan101-pe07-t1",
+       "source_saved_at": "2026-12-18T20:55:07",
+       "skipped_reason": "",
+       "reused": [
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶采用电子称重模块采集降雨读数吗",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量桶采用电子称重模块采集降雨读数吗",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站每轮巡检需要清洁几枚风速杯",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站每轮巡检需要清洁几枚风速杯",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 配置页说明",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 6,
+         "new_citation_id": 9,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 配置页说明",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 配置页说明",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站风速杯每轮巡检清洁几枚 巡检表要求",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶电子称重采集与风速杯清洁数量核查",
+         "query_index": 2,
+         "rendered": false
+        }
+       ],
+       "skipped_retrieval_count": 7,
+       "unmatched_subqueries": 0,
+       "conflicts": []
+      },
+      "sub_queries": 7,
+      "facets": 4,
+      "truncated": false
+     }
+    }
+   },
+   "metrics": {
+    "segments": [
+     {
+      "model_calls": 20,
+      "fact_check_rounds": 2,
+      "fact_check_failed_rounds": 1,
+      "fact_check_pass_count": 1,
+      "fallback_count": 0,
+      "empty_llm_responses": 0
+     },
+     {
+      "model_calls": 24,
+      "fact_check_rounds": 2,
+      "fact_check_failed_rounds": 1,
+      "fact_check_pass_count": 1,
+      "fallback_count": 0,
+      "empty_llm_responses": 0
+     }
+    ],
+    "totals": {
+     "model_calls": 44,
+     "fact_check_rounds": 4,
+     "fact_check_failed_rounds": 2,
+     "fact_check_pass_count": 2,
+     "fallback_count": 0,
+     "empty_llm_responses": 0
+    }
+   },
+   "baseline": {
+    "source": "outputs/plan99/evidence_146/work/backend.log",
+    "baseline_turn1_model_calls": 22,
+    "baseline_turn2_model_calls": 0,
+    "baseline_turn1_failed_fact_check_rounds": 4,
+    "baseline_full_two_turn_model_calls": 22,
+    "threshold_60pct_turn1": 13.2,
+    "mode": "default max_fact_check_revisions=3; fail-fast after turn1 MaxFactCheckRevisionsExceededError (4 rounds)"
+   }
+  }
+ }
+}

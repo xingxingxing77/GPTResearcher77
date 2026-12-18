@@ -1,0 +1,26 @@
+{
+ "note": "多智能体调用的费用产品未汇总；以下仅统计日志中研究模块打印的“研究总费用”行，另记录 HTTP 模型调用次数。",
+ "sources": {
+  "PE02_backend": {
+   "model_calls": 43,
+   "subresearch_cost_lines": 4,
+   "subresearch_cost_sum": 0.25398
+  },
+  "PE07_backend": {
+   "model_calls": 44,
+   "subresearch_cost_lines": 4,
+   "subresearch_cost_sum": 0.181285
+  },
+  "PE07_langgraph": {
+   "model_calls": 42,
+   "subresearch_cost_lines": 4,
+   "subresearch_cost_sum": 0.155935
+  },
+  "ordinary": {
+   "model_calls": 6,
+   "subresearch_cost_lines": 1,
+   "subresearch_cost_sum": 0.034775
+  }
+ },
+ "subresearch_cost_total": 0.625975
+}
