@@ -26,6 +26,13 @@ class ResearchState(TypedDict):
     report: str                   # 最终报告 Markdown 文本
     task_memory_snapshots: Annotated[List[dict], operator.add]  # 各子研究导出的任务记忆快照（只读汇总输入）
     task_memory: dict             # 汇总后的任务记忆快照（只读汇总字段，不覆盖 report）
-    fact_check_notes: str         # 事实核查问题清单（通过核查时为 None）
+    fact_check_notes: str         # 事实核查问题文本（通过核查时为 None；保留以兼容旧路径）
+    fact_check_mode: str          # 事实核查模式：structured / legacy_fallback
+    fact_check_issues: List[dict]  # 本轮结构化问题清单（location/claim/evidence/severity/fix_instruction/key）
+    previous_fact_check_issues: List[dict]  # 上一轮问题清单（用于跨轮问题指纹比对）
+    unresolved_fact_issues: List[dict]      # 结构性未解决问题（重复两轮/无补丁且重合，不再触发修订）
+    fact_check_summary: str       # 核查摘要或回退标记（如 structured_parse_failed）
+    section_revision_applied: List[dict]    # 本轮实际应用的修订记录（引言/结论/章节补丁）
+    section_revision_dropped: List[dict]    # 被丢弃的章节补丁及原因
     diagrams: List[str]           # Mermaid 图表列表
     fact_check_revision_count: int  # 事实核查修订次数
