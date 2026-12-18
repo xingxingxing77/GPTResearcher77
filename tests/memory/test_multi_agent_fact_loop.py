@@ -289,6 +289,29 @@ def test_fact_checker_minor_only_does_not_trigger_revision(monkeypatch):
     assert decide_fact_route({**result, "fact_check_mode": "structured"}, 3) == "accept"
 
 
+def test_call_model_passes_configured_smart_token_limit(monkeypatch):
+    import multi_agents.agents.utils.llms as llms
+
+    captured = {}
+
+    async def fake_create(**kwargs):
+        captured.update(kwargs)
+        return "ok"
+
+    class FakeConfig:
+        smart_token_limit = 65536
+        smart_llm_provider = "openai"
+        llm_kwargs = {}
+
+    monkeypatch.setattr(llms, "Config", FakeConfig)
+    monkeypatch.setattr(llms, "create_chat_completion", fake_create)
+    result = asyncio.run(
+        llms.call_model([{"role": "user", "content": "x"}], "test-model")
+    )
+    assert result == "ok"
+    assert captured["max_tokens"] == 65536
+
+
 def test_switches_default_on_and_env_false(monkeypatch):
     monkeypatch.delenv("MULTI_AGENTS_STRUCTURED_FACT_CHECK", raising=False)
     monkeypatch.delenv("MULTI_AGENTS_FACT_SECTION_REVISIONS", raising=False)

@@ -13,12 +13,14 @@ async def call_model(
 ):
 
     cfg = Config()
+    max_tokens = int(getattr(cfg, "smart_token_limit", 0) or 0) or 65536
 
     try:
         response = await create_chat_completion(
             model=model,
             messages=prompt,
             temperature=0,
+            max_tokens=max_tokens,
             llm_provider=cfg.smart_llm_provider,
             llm_kwargs=cfg.llm_kwargs,
             # cost_callback=cost_callback,
