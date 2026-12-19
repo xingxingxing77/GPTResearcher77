@@ -26,6 +26,7 @@ from .error_messages import friendly_error
 from .task_memory_store import (
     load_task_memory,
     load_task_memory_for_session,
+    load_task_memory_status,
     resolve_and_build_reuse,
     save_task_memory_from_researcher,
     save_task_memory_snapshot,
@@ -297,6 +298,9 @@ async def handle_chat_command(websocket, data: str):
         if task_memory is None and session_id:
             task_memory = await load_task_memory_for_session(session_id)
         task_memory_used = task_memory is not None
+        task_memory_status = "used" if task_memory_used else await load_task_memory_status(
+            research_id, session_id
+        )
 
         # 基于报告上下文（以及本次研究的任务记忆）创建聊天智能体
         chat_agent = ChatAgentWithMemory(
@@ -313,6 +317,7 @@ async def handle_chat_command(websocket, data: str):
         if tool_calls_metadata:
             metadata["tool_calls"] = tool_calls_metadata
         metadata["task_memory_used"] = task_memory_used
+        metadata["task_memory_status"] = task_memory_status
 
         # 通过 WebSocket 回传响应
         await websocket.send_json({

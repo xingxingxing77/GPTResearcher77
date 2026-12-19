@@ -12,7 +12,7 @@ import logging
 import os
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 from gpt_researcher.context.research_context import TASK_MEMORY_VERSION
 from gpt_researcher.context.session_reuse import (
@@ -49,6 +49,7 @@ class TaskMemoryStore:
     def __init__(self, path: Path):
         self._path = Path(path)
         self._lock = asyncio.Lock()
+        self._corrupt = False
 
     @property
     def path(self) -> Path:
@@ -57,19 +58,50 @@ class TaskMemoryStore:
     async def _ensure_parent_dir(self) -> None:
         self._path.parent.mkdir(parents=True, exist_ok=True)
 
+    async def _backup_corrupt_unlocked(self) -> str:
+        """plan/103：损坏的存储文件先改名备份，避免下一次保存覆盖其他研究的快照。"""
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        candidate = self._path.with_name(f"{self._path.stem}.corrupt-{stamp}{self._path.suffix}")
+        index = 1
+        while candidate.exists():
+            candidate = self._path.with_name(
+                f"{self._path.stem}.corrupt-{stamp}-{index}{self._path.suffix}"
+            )
+            index += 1
+        try:
+            self._path.rename(candidate)
+            return candidate.name
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("任务记忆存储损坏文件改名备份失败：%s", exc)
+            return ""
+
     async def _read_all_unlocked(self) -> Dict[str, Dict[str, Any]]:
         if not self._path.exists():
+            self._corrupt = False
             return {}
         try:
             data = json.loads(self._path.read_text(encoding="utf-8"))
             if isinstance(data, dict):
+                self._corrupt = False
                 return data  # type: ignore[return-value]
+            self._corrupt = True
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            logger.warning("任务记忆存储读取失败（按空处理）：%s", exc)
+            self._corrupt = True
+            return {}
         except Exception as exc:
             logger.warning("任务记忆存储读取失败（按空处理）：%s", exc)
+            self._corrupt = False
+            return {}
         return {}
 
     async def _write_all_unlocked(self, data: Dict[str, Dict[str, Any]]) -> None:
         await self._ensure_parent_dir()
+        if self._corrupt:
+            backup = await self._backup_corrupt_unlocked()
+            if backup:
+                logger.warning("任务记忆存储文件损坏，已改名备份为 %s 后重建", backup)
+            self._corrupt = False
         tmp_path = self._path.with_suffix(self._path.suffix + ".tmp")
         tmp_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         tmp_path.replace(self._path)
@@ -85,6 +117,23 @@ class TaskMemoryStore:
         except Exception as exc:
             logger.warning("任务记忆存储读取 %s 失败：%s", research_id, exc)
             return None
+
+    async def get_with_status(self, research_id: str) -> Tuple[Dict[str, Any] | None, str]:
+        """plan/103：返回 (快照, 状态)；状态为 used / not_found / store_corrupt。"""
+        if not research_id:
+            return None, "no_id"
+        try:
+            async with self._lock:
+                data = await self._read_all_unlocked()
+                if self._corrupt:
+                    return None, "store_corrupt"
+                snapshot = data.get(research_id)
+                if isinstance(snapshot, dict):
+                    return snapshot, "used"
+                return None, "not_found"
+        except Exception as exc:
+            logger.warning("任务记忆存储读取 %s 失败：%s", research_id, exc)
+            return None, "not_found"
 
     async def put(self, research_id: str, snapshot: Dict[str, Any]) -> bool:
         if not research_id or not isinstance(snapshot, dict):
@@ -257,6 +306,39 @@ async def load_task_memory_for_session(session_id: str | None) -> Dict[str, Any]
     if not session_id or not task_memory_enabled():
         return None
     return await get_task_memory_store().find_latest_by_session(session_id)
+
+
+async def load_task_memory_status(
+    research_id: str | None,
+    session_id: str | None = None,
+) -> str:
+    """plan/103：返回任务记忆状态字符串。
+
+    判定顺序：开关关闭 -> disabled；无研究编号也无会话编号 -> no_id；
+    存储损坏 -> store_corrupt；找到快照 -> used；其余 -> not_found。
+    """
+    if not task_memory_enabled():
+        return "disabled"
+    if not research_id and not session_id:
+        return "no_id"
+    store = get_task_memory_store()
+    if research_id:
+        snapshot, status = await store.get_with_status(research_id)
+        if status == "store_corrupt":
+            return "store_corrupt"
+        if snapshot is not None:
+            return "used"
+    if session_id:
+        try:
+            latest = await store.find_latest_by_session(session_id)
+        except Exception:  # noqa: BLE001
+            latest = None
+        if latest is not None:
+            return "used"
+    _, probe_status = await store.get_with_status(research_id or session_id or "")
+    if probe_status == "store_corrupt":
+        return "store_corrupt"
+    return "not_found"
 
 
 def build_session_reuse_payload(

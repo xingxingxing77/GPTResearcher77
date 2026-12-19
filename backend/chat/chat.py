@@ -60,10 +60,16 @@ TASK_MEMORY_RULES = """
 【追问规则（本次研究任务记忆和证据摘句）】
 - 回答优先依据上面的报告正文、任务记忆和证据摘句。引用证据摘句时，在相应句子末尾标注 [c引用编号](链接)。
 - 任务记忆或证据摘句里已经有的事实，直接回答并引用，不要调用 quick_search 重新搜索。
-- 任务记忆标明某个方面未答、资料未提供，或证据摘句里没有相关内容时，要明确说明“本次研究的资料中没有找到……”，不要猜测或编造，也不要用 quick_search 代替本次研究缺失的资料。
+- 任务记忆标明某个方面未答、资料未提供时，要明确说明“本次研究的资料中没有找到……”，不要猜测或编造，也不要用 quick_search 代替本次研究缺失的资料。
+- 如果只是本次保存的证据摘句里没有找到相关内容，要说明“本次保存的证据摘句里没有找到……，完整来源未保存，不能断定资料里没有”，不要把它说成资料没有，也不要编造。
+- 证据摘句只是来源正文开头的节选，不是全文；快照可能超出上限被裁剪，没展示的内容不能当作资料没有。
 - 只有当用户明确询问本次研究之外的最新外部信息（例如近期新闻、最新动态）时，才可以使用 quick_search；如果用了搜索，要在回答里说明搜索到的内容不属于本次研究资料。
 - 只回答用户当前问到的内容，不要主动罗列用户没问到的方面。
 - 任务记忆来自本次研究任务，不是长期记忆库，不要把里面没有的东西说成有。
+"""
+
+TASK_MEMORY_NO_SEARCH_NOTE = """
+- 当前环境未配置联网搜索，quick_search 不可用；遇到需要最新外部信息的问题，如实说明联网搜索不可用，不要编造。
 """
 
 
@@ -214,7 +220,15 @@ def build_task_memory_block(
     elif evidence:
         lines.append(
             f"本次任务共记录 {len(evidence)} 条证据，但没有与当前追问直接匹配的证据摘句；"
-            "不要编造，按下方规则说明资料里没有。"
+            "不要编造，按下方规则说明“本次保存的证据摘句里没有找到，不能断定资料里没有”，不要把它说成资料没有。"
+        )
+    lines.append(
+        "说明：上面每条“摘句”只是来源正文开头的节选，不是全文；本次共记录 "
+        f"{len(evidence)} 条证据，展示了 {len(selected)} 条。"
+    )
+    if snapshot.get("truncated"):
+        lines.append(
+            "注意：本次任务记忆快照超出了上限被裁剪（truncated=true），没有展示的内容不能当作资料没有。"
         )
     return "\n".join(lines)
 
@@ -224,6 +238,7 @@ def build_chat_system_prompt(
     question: str = "",
     task_memory: Dict[str, Any] | None = None,
     now: datetime | None = None,
+    search_available: bool = True,
 ) -> str:
     """构建聊天系统提示词；没有任务记忆时与改造前逐字一致。"""
     current_time = now or datetime.now()
@@ -247,7 +262,8 @@ def build_chat_system_prompt(
             """
     if not task_memory:
         return system_prompt
-    return system_prompt + build_task_memory_block(task_memory, question) + TASK_MEMORY_RULES
+    rules = TASK_MEMORY_RULES if search_available else TASK_MEMORY_RULES + TASK_MEMORY_NO_SEARCH_NOTE
+    return system_prompt + build_task_memory_block(task_memory, question) + rules
 
 
 class ChatAgentWithMemory:
@@ -359,7 +375,20 @@ class ChatAgentWithMemory:
     """
     async def process_chat_completion(self, messages: List[Dict[str, str]]):
         """执行一轮工具调用并把结果回填给 LLM，同时补搜一次以生成前端元数据。"""
-                # 使用工具函数创建搜索工具
+        token_limit = getattr(self.config, "smart_token_limit", 65536)
+        if getattr(self, "tavily_client", None) is None:
+            # plan/103：未配置搜索密钥时不把搜索工具交给模型，直接普通补全。
+            response = await create_chat_completion(
+                model=self.config.smart_llm_model,
+                messages=messages,
+                temperature=0.4,
+                max_tokens=token_limit,
+                llm_provider=self.config.smart_llm_provider,
+                llm_kwargs=self.config.llm_kwargs,
+            )
+            return response, []
+
+        # 使用工具函数创建搜索工具
         search_tool = create_search_tool(self.quick_search)
         
         # 使用支持工具调用的聊天补全工具
@@ -369,6 +398,7 @@ class ChatAgentWithMemory:
             model=self.config.smart_llm_model,
             llm_provider=self.config.smart_llm_provider,
             llm_kwargs=self.config.llm_kwargs,
+            max_tokens=token_limit,
         )
         
         # 处理元数据，使其匹配聊天系统预期格式
@@ -428,6 +458,7 @@ class ChatAgentWithMemory:
                 self.report,
                 question=last_user_question,
                 task_memory=self.task_memory,
+                search_available=getattr(self, "tavily_client", None) is not None,
             )
             
             # 将消息历史整理为 OpenAI 输入格式

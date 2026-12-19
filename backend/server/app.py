@@ -38,6 +38,7 @@ from server.report_store import ReportStore
 from server.task_memory_store import (
     load_task_memory,
     load_task_memory_for_session,
+    load_task_memory_status,
     resolve_and_build_reuse,
     save_task_memory_from_researcher,
     save_task_memory_snapshot,
@@ -513,6 +514,9 @@ async def chat(chat_request: ChatRequest):
         if task_memory is None and chat_request.session_id:
             task_memory = await load_task_memory_for_session(chat_request.session_id)
         task_memory_used = task_memory is not None
+        task_memory_status = "used" if task_memory_used else await load_task_memory_status(
+            chat_request.research_id, chat_request.session_id
+        )
         if chat_request.research_id or chat_request.session_id:
             logger.info(
                 "聊天请求 research_id=%s session_id=%s，任务记忆%s",
@@ -541,6 +545,7 @@ async def chat(chat_request: ChatRequest):
         if tool_calls_metadata:
             metadata["tool_calls"] = tool_calls_metadata
         metadata["task_memory_used"] = task_memory_used
+        metadata["task_memory_status"] = task_memory_status
 
         # 将响应格式化为带 role、content、timestamp 与 metadata 的 ChatMessage 对象
         response_message = {
