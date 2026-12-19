@@ -1,0 +1,2 @@
+{"ts": 1797687936.5787933, "pid": 29880, "argv": ["-m", "backend.server.app:app", "--host", "127.0.0.1"], "mode": "model_exception_completion", "patch": "chat_patched", "detail": "model_exception_completion"}
+{"ts": 1797687937.796865, "pid": 29880, "argv": ["E:\\GPT Researcher\\.venv\\Lib\\site-packages\\uvicorn\\__main__.py", "backend.server.app:app", "--host", "127.0.0.1"], "mode": "model_exception_completion", "patch": "create_chat_completion", "detail": "raise_timeout"}

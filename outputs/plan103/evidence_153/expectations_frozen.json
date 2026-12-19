@@ -1,0 +1,39 @@
+{
+ "sha256": "57c22ba3fb325756bcb1a0fdc6cec34df5d2b5674fe05e48974a8a5f85826799",
+ "bytes": 30992,
+ "frozen_at": "2026-12-19T21:01:18",
+ "source": "authoring/expectations.json",
+ "freeze_script": "p153_b_freeze_expectations.py",
+ "checks": {
+  "counts": {
+   "question_form": {
+    "PE02": 5,
+    "PE07": 5
+   },
+   "channel_new": 1,
+   "search_boundary": {
+    "PE02": 2,
+    "PE07": 2
+   }
+  },
+  "premise_failures": {
+   "PE02": [
+    "PE02-QF-3:numeric_conflict"
+   ],
+   "PE07": [
+    "PE07-QF-3:numeric_conflict"
+   ]
+  },
+  "constructed_snapshots": [
+   "constructed/PE02_excerpt_short.json",
+   "constructed/PE02_truncated.json",
+   "constructed/PE07_excerpt_short.json",
+   "constructed/PE07_truncated.json",
+   "constructed/PE07_chan_excerpt_short_ma.json",
+   "constructed/PE07_chan_excerpt_short_lg.json"
+  ],
+  "warnings": [],
+  "errors": [],
+  "ok": true
+ }
+}

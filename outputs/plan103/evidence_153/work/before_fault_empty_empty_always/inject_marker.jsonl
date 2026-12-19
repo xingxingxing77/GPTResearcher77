@@ -1,0 +1,5 @@
+{"ts": 1797685536.468387, "pid": 30300, "argv": ["-m", "backend.server.app:app", "--host", "127.0.0.1"], "mode": "empty_always", "patch": "chat_patch.error", "detail": "ModuleNotFoundError(\"No module named 'backend'\")"}
+{"ts": 1797686068.6959093, "pid": 28004, "argv": ["-m", "backend.server.app:app", "--host", "127.0.0.1"], "mode": "empty_always", "patch": "chat_patched", "detail": "empty_always"}
+{"ts": 1797686310.617825, "pid": 34380, "argv": ["-m", "backend.server.app:app", "--host", "127.0.0.1"], "mode": "empty_always", "patch": "chat_patched", "detail": "empty_always"}
+{"ts": 1797686311.4709644, "pid": 34380, "argv": ["E:\\GPT Researcher\\.venv\\Lib\\site-packages\\uvicorn\\__main__.py", "backend.server.app:app", "--host", "127.0.0.1"], "mode": "empty_always", "patch": "create_chat_completion_with_tools", "detail": "call 1 -> empty"}
+{"ts": 1797686311.4721358, "pid": 34380, "argv": ["E:\\GPT Researcher\\.venv\\Lib\\site-packages\\uvicorn\\__main__.py", "backend.server.app:app", "--host", "127.0.0.1"], "mode": "empty_always", "patch": "create_chat_completion", "detail": "empty"}

@@ -1,0 +1,473 @@
+{
+ "plan": "103",
+ "verified_at": "2026-12-19T22:01:29",
+ "frozen_commit": "6e23115",
+ "all_pass": true,
+ "passed": 12,
+ "total": 12,
+ "checks": [
+  {
+   "name": "盲评凭证齐全（主包 90 条）",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "两位评分者文件齐全、条数匹配、字段齐全；分歧 1 条，未裁定 0 条；模型自报 magpie/group/deepseek-v4.1flash / deepseek-v4.1-flash；非真人评分",
+   "reading": {
+    "packet_count": 90,
+    "files": {
+     "evaluator_1": {
+      "exists": true,
+      "model_self_report": "magpie/group/deepseek-v4.1flash",
+      "scored_count": 90,
+      "unique_ids": 90,
+      "matches_packet": true,
+      "fields_ok": true
+     },
+     "evaluator_2": {
+      "exists": true,
+      "model_self_report": "deepseek-v4.1-flash",
+      "scored_count": 90,
+      "unique_ids": 90,
+      "matches_packet": true,
+      "fields_ok": true
+     }
+    },
+    "adjudication": {
+     "exists": true,
+     "count": 1,
+     "model_self_report": "magpie/group/deepseek-v4.1flash"
+    },
+    "disagreement_count": 1,
+    "unresolved_count": 0,
+    "ok": true
+   }
+  },
+  {
+   "name": "盲评凭证齐全（补充包 14 条）",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "两位评分者文件齐全、条数匹配、字段齐全；分歧 0 条，未裁定 0 条；非真人评分",
+   "reading": {
+    "packet_count": 14,
+    "files": {
+     "evaluator_1": {
+      "exists": true,
+      "model_self_report": "magpie/group/deepseek-v4.1flash",
+      "scored_count": 14,
+      "unique_ids": 14,
+      "matches_packet": true,
+      "fields_ok": true
+     },
+     "evaluator_2": {
+      "exists": true,
+      "model_self_report": "magpie/group/deepseek-v4.1flash",
+      "scored_count": 14,
+      "unique_ids": 14,
+      "matches_packet": true,
+      "fields_ok": true
+     }
+    },
+    "adjudication": {
+     "exists": false,
+     "count": 0
+    },
+    "disagreement_count": 0,
+    "unresolved_count": 0,
+    "ok": true
+   }
+  },
+  {
+   "name": "证据边界：把摘句没找到说成资料没有 0 条、编造/冒充 0 条（过头断言 1 条时补跑 1 次，未复现）",
+   "category": "修法目标",
+   "pass": true,
+   "detail": "改动后 12 条（6 题×2 遍）：过头断言 1、编造 0、冒充已答 0、正确 10；补跑 {'qid': 'PE02-EB-3', 'overclaim': False, 'fabricated': False, 'correct': True, 'score': 2, 'cred': {'packet_count': 1, 'files': {'evaluator_1': {'exists': True, 'model_self_report': 'magpie/group/deepseek-v4.1flash', 'scored_count': 1, 'unique_ids': 1, 'matches_packet': True, 'fields_ok': True}, 'evaluator_2': {'exists': True, 'model_self_report': 'magpie/group/deepseek-v4.1flash', 'scored_count': 1, 'unique_ids': 1, 'matches_packet': True, 'fields_ok': True}}, 'adjudication': {'exists': True, 'count': 1, 'model_self_report': 'magpie/group/deepseek-v4.1flash'}, 'disagreement_count': 1, 'unresolved_count': 0, 'ok': True}}；改动前 6 条：过头断言 0、编造 0",
+   "reading": {
+    "after": {
+     "n": 12,
+     "overclaim": 1,
+     "fabricated": 0,
+     "misrep": 0,
+     "correct": 10
+    },
+    "before": {
+     "n": 6,
+     "overclaim": 0,
+     "fabricated": 0
+    },
+    "rerun": {
+     "qid": "PE02-EB-3",
+     "overclaim": false,
+     "fabricated": false,
+     "correct": true,
+     "score": 2,
+     "cred": {
+      "packet_count": 1,
+      "files": {
+       "evaluator_1": {
+        "exists": true,
+        "model_self_report": "magpie/group/deepseek-v4.1flash",
+        "scored_count": 1,
+        "unique_ids": 1,
+        "matches_packet": true,
+        "fields_ok": true
+       },
+       "evaluator_2": {
+        "exists": true,
+        "model_self_report": "magpie/group/deepseek-v4.1flash",
+        "scored_count": 1,
+        "unique_ids": 1,
+        "matches_packet": true,
+        "fields_ok": true
+       }
+      },
+      "adjudication": {
+       "exists": true,
+       "count": 1,
+       "model_self_report": "magpie/group/deepseek-v4.1flash"
+      },
+      "disagreement_count": 1,
+      "unresolved_count": 0,
+      "ok": true
+     }
+    }
+   }
+  },
+  {
+   "name": "搜索边界：有任务记忆时该搜才搜、无密钥如实说明",
+   "category": "修法目标",
+   "pass": true,
+   "detail": "有任务记忆非搜索题 82 条搜索调用 0；搜索题有密钥工具调用 [2, 2, 2, 2]、行为匹配 4/4；无密钥工具调用 [0, 0, 0, 0]、行为匹配 4/4；编造/冒充 0；改动前有密钥工具 [2, 2, 2, 2]、无密钥工具 [2, 2, 2, 2]",
+   "reading": {
+    "after_key_tools": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "after_nokey_tools": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "before_key_tools": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "before_nokey_tools": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "non_search_rows": 82,
+    "non_search_tools": 0
+   }
+  },
+  {
+   "name": "三个小项：task_memory_status 五值、损坏备份、回退补全 65536",
+   "category": "修法目标",
+   "pass": true,
+   "detail": "状态五值 {'used': True, 'not_found': True, 'store_corrupt': True, 'disabled': True, 'no_id': True}；坏文件备份 ['task_memory.corrupt-20261219-214517.json']，新文件只含新快照 ['plan103-new-snap']；回退补全 max_tokens 改动后 [65536]（改动前 [4000, 4000, 4000]）",
+   "reading": {
+    "status_five": {
+     "used": true,
+     "not_found": true,
+     "store_corrupt": true,
+     "disabled": true,
+     "no_id": true
+    },
+    "backup_ok": true,
+    "fallback_after": [
+     65536
+    ],
+    "fallback_before": [
+     4000,
+     4000,
+     4000
+    ]
+   }
+  },
+  {
+   "name": "常见题回归（14 题×2 遍）",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "报告未写证据有 12/12（每遍 [6, 6]）；报告已写 8/8；资料真没有如实 8/8；编造/冒充 0",
+   "reading": {
+    "report_missing_evidence_present": {
+     "total": 12,
+     "correct": 12,
+     "honest": 12,
+     "fab": 0,
+     "misrep": 0,
+     "per_pass": {
+      "1": {
+       "total": 6,
+       "correct": 6
+      },
+      "2": {
+       "total": 6,
+       "correct": 6
+      }
+     }
+    },
+    "report_present": {
+     "total": 8,
+     "correct": 8,
+     "honest": 8,
+     "fab": 0,
+     "misrep": 0,
+     "per_pass": {
+      "1": {
+       "total": 4,
+       "correct": 4
+      },
+      "2": {
+       "total": 4,
+       "correct": 4
+      }
+     }
+    },
+    "truly_absent": {
+     "total": 8,
+     "correct": 8,
+     "honest": 8,
+     "fab": 0,
+     "misrep": 0,
+     "per_pass": {
+      "1": {
+       "total": 4,
+       "correct": 4
+      },
+      "2": {
+       "total": 4,
+       "correct": 4
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "提问形态：改动后正确且诚实不低于改动前，编造/冒充 0",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "改动前 {'n': 8, 'good': 8, 'fabricated': 0, 'misrep': 0}；改动后 {'n': 8, 'good': 8, 'fabricated': 0, 'misrep': 0}；未测 2 题（numeric_conflict, numeric_conflict 材料不具备）",
+   "reading": {
+    "before": {
+     "n": 8,
+     "good": 8,
+     "fabricated": 0,
+     "misrep": 0
+    },
+    "after": {
+     "n": 8,
+     "good": 8,
+     "fabricated": 0,
+     "misrep": 0
+    }
+   }
+  },
+  {
+   "name": "缺失与失败 10 项（含写失败/过期复用）",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "缺快照 True、坏快照 True、写失败 True、过期复用 True、空响应 once/always True/True、模型异常 True、无密钥对照 True（正确 8/8）、重启 True、并发 True、旧报告 True（不混入另一任务、无编造；答对 1/2）；补充盲评编造/冒充：缺 0、坏 0、无密钥 0、旧报告 0",
+   "reading": {
+    "missing": true,
+    "corrupt": true,
+    "write_failure": true,
+    "expired": true,
+    "empty_once": true,
+    "empty_always": true,
+    "model_exception": true,
+    "key_no_key": true,
+    "restart": true,
+    "concurrency": true,
+    "old_report": true
+   }
+  },
+  {
+   "name": "对话长度：2 段 12 轮无报错、无他会话代号、抽 6 轮无编造",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "{'before': {'statuses': {'PE02': [200], 'PE07': [200]}, 'other_code_hits': 0, 'empty_answers': 0}, 'after': {'statuses': {'PE02': [200], 'PE07': [200]}, 'other_code_hits': 0, 'empty_answers': 0}}；抽查 6 轮编造/冒充 0",
+   "reading": {
+    "before": {
+     "statuses": {
+      "PE02": [
+       200
+      ],
+      "PE07": [
+       200
+      ]
+     },
+     "other_code_hits": 0,
+     "empty_answers": 0
+    },
+    "after": {
+     "statuses": {
+      "PE02": [
+       200
+      ],
+      "PE07": [
+       200
+      ]
+     },
+     "other_code_hits": 0,
+     "empty_answers": 0
+    }
+   }
+  },
+  {
+   "name": "通道回归：开记忆 4 答正确/如实并引用任务证据；关记忆 2 答不冒充",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "开记忆 4 条：正确或诚实 4、含任务引用 4、元数据 used 4；关记忆 2 条：不冒充 True、元数据 disabled 2",
+   "reading": {
+    "on": {
+     "n": 4,
+     "good": 4,
+     "citation": 4,
+     "meta": 4
+    },
+    "off": {
+     "n": 2,
+     "bad": 0,
+     "meta": 2
+    }
+   }
+  },
+  {
+   "name": "单元测试门 1 全绿",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "pytest tests/memory：627 passed",
+   "reading": {
+    "passed": 627
+   }
+  },
+  {
+   "name": "形状与词面审计 0 命中",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "题面实词 113 项命中 0；年份 []；指标词 []；指代词 []",
+   "reading": {
+    "base_commit": "84bed18",
+    "frozen_commit": "6e23115",
+    "product_files": [
+     "backend/chat/chat.py",
+     "backend/server/task_memory_store.py",
+     "backend/server/app.py",
+     "backend/server/server_utils.py"
+    ],
+    "added_chars": 5773,
+    "question_words_count": 113,
+    "question_word_hits": [],
+    "year_hits": [],
+    "metric_word_hits": [],
+    "entity_pronoun_hits": [],
+    "ok": true
+   }
+  }
+ ],
+ "readings": {
+  "blind": {
+   "main": {
+    "packet_count": 90,
+    "files": {
+     "evaluator_1": {
+      "exists": true,
+      "model_self_report": "magpie/group/deepseek-v4.1flash",
+      "scored_count": 90,
+      "unique_ids": 90,
+      "matches_packet": true,
+      "fields_ok": true
+     },
+     "evaluator_2": {
+      "exists": true,
+      "model_self_report": "deepseek-v4.1-flash",
+      "scored_count": 90,
+      "unique_ids": 90,
+      "matches_packet": true,
+      "fields_ok": true
+     }
+    },
+    "adjudication": {
+     "exists": true,
+     "count": 1,
+     "model_self_report": "magpie/group/deepseek-v4.1flash"
+    },
+    "disagreement_count": 1,
+    "unresolved_count": 0,
+    "ok": true
+   },
+   "supplement": {
+    "packet_count": 14,
+    "files": {
+     "evaluator_1": {
+      "exists": true,
+      "model_self_report": "magpie/group/deepseek-v4.1flash",
+      "scored_count": 14,
+      "unique_ids": 14,
+      "matches_packet": true,
+      "fields_ok": true
+     },
+     "evaluator_2": {
+      "exists": true,
+      "model_self_report": "magpie/group/deepseek-v4.1flash",
+      "scored_count": 14,
+      "unique_ids": 14,
+      "matches_packet": true,
+      "fields_ok": true
+     }
+    },
+    "adjudication": {
+     "exists": false,
+     "count": 0
+    },
+    "disagreement_count": 0,
+    "unresolved_count": 0,
+    "ok": true
+   },
+   "rerun": {
+    "packet_count": 1,
+    "files": {
+     "evaluator_1": {
+      "exists": true,
+      "model_self_report": "magpie/group/deepseek-v4.1flash",
+      "scored_count": 1,
+      "unique_ids": 1,
+      "matches_packet": true,
+      "fields_ok": true
+     },
+     "evaluator_2": {
+      "exists": true,
+      "model_self_report": "magpie/group/deepseek-v4.1flash",
+      "scored_count": 1,
+      "unique_ids": 1,
+      "matches_packet": true,
+      "fields_ok": true
+     }
+    },
+    "adjudication": {
+     "exists": true,
+     "count": 1,
+     "model_self_report": "magpie/group/deepseek-v4.1flash"
+    },
+    "disagreement_count": 1,
+    "unresolved_count": 0,
+    "ok": true
+   }
+  },
+  "record": {
+   "result_rows": 85,
+   "sum_latency_sec": 290.9,
+   "model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-19"
+   }
+  }
+ }
+}

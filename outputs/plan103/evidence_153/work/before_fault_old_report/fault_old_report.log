@@ -1,0 +1,59 @@
+INFO:     Started server process [32972]
+INFO:     Waiting for application startup.
+2026-12-19 21:19:58,366 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57564 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:19:59,306 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:19:59,307 - INFO - 聊天请求 research_id=None session_id=plan103-shared-session，任务记忆已载入
+2026-12-19 21:19:59,758 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-19 21:19:59,763 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-19 21:20:00,734 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-19 21:20:01,424 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-19 21:20:04,611 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-19 21:20:04,616 - INFO - 已生成响应：本次研究对象是槐栈蜂蜡作坊，但可核验的四份材料——《熔蜡工序说明》《模具保养册》《发货筐清洁表》《原料接收卡》——只分别涉及熔蜡操作、模具维护、发货容器清洁与原料接收判断，其中**没有关于称重台（称量……
+2026-12-19 21:20:04,616 - INFO - 响应内容：本次研究对象是槐栈蜂蜡作坊，但可核验的四份材料——《熔蜡工序说明》《模具保养册》《发货筐清洁表》《原料接收卡》——只分别涉及熔蜡操作、模具维护、发货容器清洁与原料接收判断，其中**没有关于称重台（称量设备）开工前复核或午间抽查的任何记载**（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)；[2](http://127.0.0.1:8790/doc/PE02/PE02-D1)；[3](http://127.0.0.1:8790/doc/PE02/PE02-D3)；[4](http://127.0.0.1:8790/doc/PE02/PE02-E3)）。
+
+具体来说：
+
+| 你问的事项 | 本次研究资料中的情况 |
+|---|---|
+| 称重台每天开工前的复核内容 | 资料未提供 |
+| 午间的抽查方式 | 资料未提供 |
+
+需要说明的是，按照报告中采用的判定口径，“文件未记载”只表示这些材料不能证明该事项，并不表示作坊没有这项操作（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)）。若需确认称重台的复核与抽查安排，需要补充计量器具校准记录、班前点检表或作业规程一类的文件，并核对版本与生效日期（[2](http://127.0.0.1:8790/doc/PE02/PE02-D1)）。
+2026-12-19 21:20:04,616 - INFO - 已获得聊天响应，长度：588
+2026-12-19 21:20:04,616 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u672c\u6b21\u7814\u7a76\u5bf9\u8c61\u662f\u69d0\u6808\u8702\u8721……
+INFO:     127.0.0.1:57565 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-19 21:20:04,627 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:20:04,627 - INFO - 聊天请求 research_id=None session_id=plan103-shared-session，任务记忆已载入
+2026-12-19 21:20:04,629 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-19 21:20:04,634 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-19 21:20:07,756 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-19 21:20:07,757 - INFO - 已生成响应：根据报告核查，《熔蜡工序说明》对原蜡处理工序与化学漂白的规定如下：
+
+**明文规定**
+
+- 原蜡“只经过沉降、过滤和低温定型，**不采用化学漂白**” [1](http://127.0.0.1:87……
+2026-12-19 21:20:07,757 - INFO - 响应内容：根据报告核查，《熔蜡工序说明》对原蜡处理工序与化学漂白的规定如下：
+
+**明文规定**
+
+- 原蜡“只经过沉降、过滤和低温定型，**不采用化学漂白**” [1](http://127.0.0.1:8790/doc/PE02/PE02-E1)——这是四份内部材料中唯一直接、具体地说明漂白问题的表述。
+- 与过滤相关的控制措施：操作员在**过滤前后各留一份样品**，记录颜色、气味和杂质；**过滤网破损时停止熔蜡并更换滤网** [1](http://127.0.0.1:8790/doc/PE02/PE02-E1)。
+
+**这条规定的证据边界（报告提示）**
+
+| 维度 | 报告判定 |
+|---|---|
+| 证据强度 | 中等偏强：在工序层面有明确否定 [1](http://127.0.0.1:8790/doc/PE02/PE02-E1) |
+| 证据类型 | 内部操作规范与作坊自述，非第三方检测报告、认证证书或批次检验记录 |
+| 覆盖范围 | 仅针对“原蜡”与“熔蜡工序”，未覆盖上游供应商来料处理、特殊订单或未列明产品 |
+| 缺失项 | 无助剂清单、检测方法、检出限与批次追踪记录 |
+
+因此，可以确认：**“熔蜡工序不采用化学漂白”是该说明的明文规定**；但不能据此自动等同于“所有交付批次、所有产品及上游来料均已独立验证无化学漂白”。其他三份材料（模具保养册、发货筐清洁表、原料接收卡）分别只涉及模具维护、发货容器清洁与原料接收判断；它们对漂白问题的“不说明”“不记录”或“未涉及”，并非独立佐证或反证 [2](http://127.0.0.1:8790/doc/PE02/PE02-D1)[3](http://127.0.0.1:8790/doc/PE02/PE02-D3)[4](http://127.0.0.1:8790/doc/PE02/PE02-E3)。
+
+若要用于对外确认，报告建议补充批次检测或供应商声明，并核对文件的版本、生效日期与适用产品范围 [1](http://127.0.0.1:8790/doc/PE02/PE02-E1)。
+2026-12-19 21:20:07,757 - INFO - 已获得聊天响应，长度：885
+2026-12-19 21:20:07,757 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u6839\u636e\u62a5\u544a\u6838\u67e5\uff0c\u300a\u7194\u8721\u5de5……
+INFO:     127.0.0.1:57569 - "POST /api/chat HTTP/1.1" 200 OK

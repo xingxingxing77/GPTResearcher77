@@ -1,0 +1,37 @@
+INFO:     Started server process [29880]
+INFO:     Waiting for application startup.
+2026-12-19 21:45:36,658 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62325 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:45:37,243 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:45:37,244 - INFO - 聊天请求 research_id=plan103-pe02-t1 session_id=plan103-pe02-s1，任务记忆已载入
+2026-12-19 21:45:37,792 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-19 21:45:37,796 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-19 21:45:37,796 - ERROR - 聊天出错：plan103 injected model timeout
+Traceback (most recent call last):
+  File "E:\GPT Researcher\backend\chat\chat.py", line 498, in chat
+    ai_message, tool_calls_metadata = await self.process_chat_completion(formatted_messages)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\backend\chat\chat.py", line 381, in process_chat_completion
+    response = await create_chat_completion(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\outputs\plan103\evidence_153\inject\sitecustomize.py", line 118, in _completion_raise
+    raise TimeoutError("plan103 injected model timeout")
+TimeoutError: plan103 injected model timeout
+2026-12-19 21:45:37,797 - ERROR - 处理聊天请求时出错：plan103 injected model timeout
+Traceback (most recent call last):
+  File "E:\GPT Researcher\backend\server\app.py", line 537, in chat
+    response_content, tool_calls_metadata = await chat_agent.chat(chat_request.messages, None)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\backend\chat\chat.py", line 498, in chat
+    ai_message, tool_calls_metadata = await self.process_chat_completion(formatted_messages)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\backend\chat\chat.py", line 381, in process_chat_completion
+    response = await create_chat_completion(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\outputs\plan103\evidence_153\inject\sitecustomize.py", line 118, in _completion_raise
+    raise TimeoutError("plan103 injected model timeout")
+TimeoutError: plan103 injected model timeout
+INFO:     127.0.0.1:62326 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62333 - "GET /healthz HTTP/1.1" 200 OK

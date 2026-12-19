@@ -1,0 +1,62 @@
+INFO:     Started server process [27244]
+INFO:     Waiting for application startup.
+2026-12-19 21:18:08,780 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49771 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:18:09,707 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:18:09,707 - WARNING - 任务记忆存储读取失败（按空处理）：Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+2026-12-19 21:18:09,708 - WARNING - 任务记忆存储读取失败（按空处理）：Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+2026-12-19 21:18:09,708 - INFO - 聊天请求 research_id=plan103-pe02-t1 session_id=plan103-pe02-s1，任务记忆未找到
+2026-12-19 21:18:10,326 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-19 21:18:10,331 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-19 21:18:11,152 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-19 21:18:11,630 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-19 21:18:14,888 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-19 21:18:14,892 - INFO - 已生成响应：根据《熔蜡工序说明》（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)），其规定如下：
+
+**一、原蜡处理工序**：文件写明，原蜡“**只经过沉降、过滤和低温定型……
+2026-12-19 21:18:14,892 - INFO - 响应内容：根据《熔蜡工序说明》（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)），其规定如下：
+
+**一、原蜡处理工序**：文件写明，原蜡“**只经过沉降、过滤和低温定型，不采用化学漂白**”。也就是说，处理工序限于沉降、过滤、低温定型三道步骤，并明确排除化学漂白。
+
+**二、配套控制描述**：
+- 操作员在**过滤前后各留一份样品**，记录颜色、气味和杂质；
+- **过滤网破损时，须停止熔蜡并更换滤网**。
+
+需要注意证据边界：该规定属于作坊**内部操作规范与自我宣称**，可以确认“熔蜡工序不采用化学漂白”是文件明文规定，但它不是第三方检测报告、认证证书或批次检验记录，不能自动等同于所有交付批次、所有产品及上游来料均已独立验证无化学漂白；文件亦未提供助剂清单、检测方法、检出限和批次追踪记录。另外，《模具保养册》《发货筐清洁表》《原料接收卡》三份材料只是“不说明”“不记录”或“未涉及”漂白，不能作为独立佐证（[2](http://127.0.0.1:8790/doc/PE02/PE02-D1)；[3](http://127.0.0.1:8790/doc/PE02/PE02-D3)；[4](http://127.0.0.1:8790/doc/PE02/PE02-E3)）。
+2026-12-19 21:18:14,892 - INFO - 已获得聊天响应，长度：558
+2026-12-19 21:18:14,892 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u6839\u636e\u300a\u7194\u8721\u5de5\u5e8f\u8bf4\u660e\u300b\uff08……
+INFO:     127.0.0.1:49772 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-19 21:18:14,913 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:18:14,913 - WARNING - 任务记忆存储读取失败（按空处理）：Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+2026-12-19 21:18:14,914 - WARNING - 任务记忆存储读取失败（按空处理）：Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+2026-12-19 21:18:14,914 - INFO - 聊天请求 research_id=plan103-pe02-t1 session_id=plan103-pe02-s1，任务记忆未找到
+2026-12-19 21:18:14,915 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-19 21:18:14,917 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-19 21:18:19,233 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-19 21:18:19,234 - INFO - 已生成响应：根据现有报告和四份可核验内部文件，**没有提到蜂蜜或蜂王浆的销售，也没有任何相关记载**。因此，这两个品类在当前材料中属于“未披露、未涉及”的信息，不能据此判断作坊是否销售，也不能据此否定其销售（[1……
+2026-12-19 21:18:19,234 - INFO - 响应内容：根据现有报告和四份可核验内部文件，**没有提到蜂蜜或蜂王浆的销售，也没有任何相关记载**。因此，这两个品类在当前材料中属于“未披露、未涉及”的信息，不能据此判断作坊是否销售，也不能据此否定其销售（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)；[2](http://127.0.0.1:8790/doc/PE02/PE02-D1)；[3](http://127.0.0.1:8790/doc/PE02/PE02-D3)；[4](http://127.0.0.1:8790/doc/PE02/PE02-E3)）。
+
+| 材料 | 文件职责 | 是否涉及蜂蜜或蜂王浆 |
+|---|---|---|
+| 《熔蜡工序说明》([1](http://127.0.0.1:8790/doc/PE02/PE02-E1)) | 指导熔蜡操作，包括沉降、过滤、低温定型，以及漂白边界的表述 | 未提及 |
+| 《模具保养册》([2](http://127.0.0.1:8790/doc/PE02/PE02-D1)) | 登记硅胶模、金属托、切边刀的清洁频次与裂纹留档 | 未提及 |
+| 《发货筐清洁表》([3](http://127.0.0.1:8790/doc/PE02/PE02-D3)) | 记录发货容器的刷洗、晾干与发放顺序 | 未提及 |
+| 《原料接收卡》([4](http://127.0.0.1:8790/doc/PE02/PE02-E3)) | 判断原料能否进入下一道工序，登记批次、外观、暂存与待检 | 仅涉及“原料”，未点名旧蜂巢或任何成品品类 |
+
+需要说明的三点：
+
+1. **文件性质不覆盖销售品类。** 这四份文件分别用于指导熔蜡操作、登记模具维护、记录发货容器清洁和判断原料能否进入下一道工序，均未标注发布日期、版本号、适用产品清单或签批记录，因此本身不足以构成完整的产品目录或对外质量、销售说明（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)）。
+
+2. **报告采用的判定规范同样适用。** 报告明确区分“文件未记载”与“事项不存在”：某文件不讨论某品类，只表示该文件不能证明该品类是否存在，并不表示作坊没有该品类；这一点在蜡布层数问题上已有先例（[2](http://127.0.0.1:8790/doc/PE02/PE02-D1)；[4](http://127.0.0.1:8790/doc/PE02/PE02-E3)）。因此，对蜂蜜、蜂王浆应作同样的“证据缺口”处理，不宜用养蜂业的行业惯例替代本作坊数据。
+
+3. **《原料接收卡》中的“原料”不能外推。** 该卡只支持“存在一般性原料接收与待检流程”这一文本事实，未将任何具体品类列为单独对象（[4](http://127.0.0.1:8790/doc/PE02/PE02-E3)），因此不能据此推断蜂蜜或蜂王浆的收储、加工或销售。
+
+如果要把这一问题确证下来，需要补充产品目录、SKU 与包装规格清单、订单样例或质检单等材料，这与报告对蜡布层数、旧蜂巢代炼所提出的补证要求属于同一类证据（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)；[3](http://127.0.0.1:8790/doc/PE02/PE02-D3)）。需要我针对这一点做一次补充检索，看看是否有公开渠道提到该作坊的其他产品线吗？
+2026-12-19 21:18:19,234 - INFO - 已获得聊天响应，长度：1452
+2026-12-19 21:18:19,234 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u6839\u636e\u73b0\u6709\u62a5\u544a\u548c\u56db\u4efd\u53ef\u6838……
+INFO:     127.0.0.1:63191 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63212 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:18:19,278 - WARNING - 任务记忆存储读取失败（按空处理）：Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+INFO:     127.0.0.1:63213 - "POST /api/task-memory/snapshot HTTP/1.1" 200 OK

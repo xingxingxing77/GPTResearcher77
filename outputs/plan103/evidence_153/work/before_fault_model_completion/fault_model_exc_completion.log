@@ -1,0 +1,19 @@
+INFO:     Started server process [23680]
+INFO:     Waiting for application startup.
+2026-12-19 21:18:38,031 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63253 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:18:38,740 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:18:38,741 - INFO - 聊天请求 research_id=plan103-pe02-t1 session_id=plan103-pe02-s1，任务记忆已载入
+2026-12-19 21:18:39,360 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-19 21:18:39,365 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-19 21:18:39,370 - WARNING - 工具调用聊天返回空响应，改用不带工具的普通补全重试一次
+2026-12-19 21:18:39,371 - WARNING - 空响应重试失败：plan103 injected model timeout
+2026-12-19 21:18:39,371 - WARNING - 响应中没有 AI 消息内容，使用兜底回复
+2026-12-19 21:18:39,371 - INFO - 已生成响应：抱歉，我无法生成有效的回复。请重新提问。
+2026-12-19 21:18:39,371 - INFO - 响应内容：抱歉，我无法生成有效的回复。请重新提问。
+2026-12-19 21:18:39,371 - INFO - 已获得聊天响应，长度：20
+2026-12-19 21:18:39,371 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u62b1\u6b49\uff0c\u6211\u65e0\u6cd5\u751f\u6210\u6709\u6548\u7684……
+INFO:     127.0.0.1:63254 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63255 - "GET /healthz HTTP/1.1" 200 OK

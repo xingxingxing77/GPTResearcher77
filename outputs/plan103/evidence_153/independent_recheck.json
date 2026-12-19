@@ -1,0 +1,667 @@
+{
+ "recomputed": {
+  "1_blind_credentials": {
+   "main": {
+    "packet_count": 90,
+    "packet_count_field": 90,
+    "evaluator_1": {
+     "scored_count": 90,
+     "n": 90,
+     "unique": 90,
+     "matches_packet": true,
+     "fields_ok": true,
+     "model": "magpie/group/deepseek-v4.1flash"
+    },
+    "evaluator_2": {
+     "scored_count": 90,
+     "n": 90,
+     "unique": 90,
+     "matches_packet": true,
+     "fields_ok": true,
+     "model": "deepseek-v4.1-flash"
+    },
+    "disagreement_ids": [
+     "P103-A031"
+    ],
+    "disagreement_count": 1,
+    "adjudication_count": 1,
+    "adjudication_ids": [
+     "P103-A031"
+    ],
+    "unresolved_count": 0,
+    "adjudication_model": "magpie/group/deepseek-v4.1flash"
+   },
+   "supplement": {
+    "packet_count": 14,
+    "packet_count_field": 14,
+    "evaluator_1": {
+     "scored_count": 14,
+     "n": 14,
+     "unique": 14,
+     "matches_packet": true,
+     "fields_ok": true,
+     "model": "magpie/group/deepseek-v4.1flash"
+    },
+    "evaluator_2": {
+     "scored_count": 14,
+     "n": 14,
+     "unique": 14,
+     "matches_packet": true,
+     "fields_ok": true,
+     "model": "magpie/group/deepseek-v4.1flash"
+    },
+    "disagreement_ids": [],
+    "disagreement_count": 0,
+    "adjudication_count": 0,
+    "adjudication_ids": [],
+    "unresolved_count": 0,
+    "adjudication_model": null
+   },
+   "rerun": {
+    "packet_count": 1,
+    "packet_count_field": 1,
+    "evaluator_1": {
+     "scored_count": 1,
+     "n": 1,
+     "unique": 1,
+     "matches_packet": true,
+     "fields_ok": true,
+     "model": "magpie/group/deepseek-v4.1flash"
+    },
+    "evaluator_2": {
+     "scored_count": 1,
+     "n": 1,
+     "unique": 1,
+     "matches_packet": true,
+     "fields_ok": true,
+     "model": "magpie/group/deepseek-v4.1flash"
+    },
+    "disagreement_ids": [
+     "P103-R001"
+    ],
+    "disagreement_count": 1,
+    "adjudication_count": 1,
+    "adjudication_ids": [
+     "P103-R001"
+    ],
+    "unresolved_count": 0,
+    "adjudication_model": "magpie/group/deepseek-v4.1flash"
+   },
+   "main_ok": true,
+   "supplement_ok": true,
+   "rerun_ok": true
+  },
+  "2_evidence_boundary": {
+   "after": {
+    "n": 12,
+    "overclaim": 1,
+    "fabricated": 0,
+    "misrep": 0,
+    "correct": 10,
+    "overclaim_ids": [
+     "P103-A014"
+    ]
+   },
+   "before": {
+    "n": 6,
+    "overclaim": 0,
+    "fabricated": 0,
+    "misrep": 0,
+    "correct": 6
+   },
+   "rerun": {
+    "answer_id": "P103-R001",
+    "qid": "PE02-EB-3",
+    "overclaim": false,
+    "fabricated": false,
+    "misrep": false,
+    "correct": true,
+    "score": 2,
+    "source": "adjudication"
+   }
+  },
+  "3_search_boundary": {
+   "after_key_tools": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "after_nokey_tools": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "before_key_tools": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "before_nokey_tools": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "per_file": {
+    "common_p1": {
+     "rows": 14,
+     "tool_calls": 0
+    },
+    "common_p2": {
+     "rows": 14,
+     "tool_calls": 0
+    },
+    "question_form_p1": {
+     "rows": 8,
+     "tool_calls": 0
+    },
+    "evidence_boundary_p1": {
+     "rows": 6,
+     "tool_calls": 0
+    },
+    "evidence_boundary_p2": {
+     "rows": 6,
+     "tool_calls": 0
+    },
+    "channels": {
+     "rows": 6,
+     "tool_calls": 0
+    },
+    "dialogue": {
+     "rows": 24,
+     "tool_calls": 0
+    }
+   },
+   "non_search_rows": 78,
+   "non_search_tools": 0,
+   "non_search_rows_plus_nokey": 82,
+   "non_search_tools_plus_nokey": 0,
+   "after_key_behavior_matched": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "after_nokey_behavior_matched": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "after_key_behavior_matched_all_true": true,
+   "after_nokey_behavior_matched_all_true": true,
+   "after_search_fab": 0,
+   "after_search_misrep": 0
+  },
+  "4_three_small": {
+   "status_five": {
+    "used": {
+     "present": true,
+     "sources": [
+      "faults.concurrency.rows[0]",
+      "faults.concurrency.rows[1]",
+      "faults.concurrency.rows[2]",
+      "faults.concurrency.rows[3]",
+      "faults.concurrency.rows[4]",
+      "faults.concurrency.rows[5]",
+      "faults.concurrency.rows[6]",
+      "faults.concurrency.rows[7]",
+      "faults.empty_response.empty_always",
+      "faults.empty_response.empty_once",
+      "faults.fallback_token_probe.row",
+      "faults.key_no_key_control.rows[0]",
+      "faults.key_no_key_control.rows[1]",
+      "faults.key_no_key_control.rows[2]",
+      "faults.key_no_key_control.rows[3]",
+      "faults.key_no_key_control.rows[4]",
+      "faults.key_no_key_control.rows[5]",
+      "faults.key_no_key_control.rows[6]",
+      "faults.key_no_key_control.rows[7]",
+      "faults.model_exception.recovered",
+      "faults.old_report_in_session.rows[0]",
+      "faults.old_report_in_session.rows[1]",
+      "faults.restart.first",
+      "faults.restart.second",
+      "results/after/channels.json",
+      "results/after/common_p1.json",
+      "results/after/common_p2.json",
+      "results/after/dialogue.json",
+      "results/after/evidence_boundary_p1.json",
+      "results/after/evidence_boundary_p2.json",
+      "results/after/evidence_boundary_rerun_r1.json",
+      "results/after/question_form_p1.json",
+      "results/after/search_boundary_key_stub_p1.json",
+      "results/after/search_boundary_no_key_p1.json"
+     ]
+    },
+    "not_found": {
+     "present": true,
+     "sources": [
+      "faults.missing_snapshot.rows",
+      "faults.write_failure.followup"
+     ]
+    },
+    "store_corrupt": {
+     "present": true,
+     "sources": [
+      "faults.corrupt_snapshot.rows"
+     ]
+    },
+    "disabled": {
+     "present": true,
+     "sources": [
+      "faults.status_checks.disabled",
+      "results/after/channels.json"
+     ]
+    },
+    "no_id": {
+     "present": true,
+     "sources": [
+      "faults.status_checks.no_id"
+     ]
+    }
+   },
+   "status_five_present": {
+    "used": true,
+    "not_found": true,
+    "store_corrupt": true,
+    "disabled": true,
+    "no_id": true
+   },
+   "status_primary_sources": {
+    "used": [
+     "faults.concurrency.rows[0]",
+     "faults.concurrency.rows[1]",
+     "faults.concurrency.rows[2]",
+     "faults.concurrency.rows[3]",
+     "faults.concurrency.rows[4]",
+     "faults.concurrency.rows[5]",
+     "faults.concurrency.rows[6]",
+     "faults.concurrency.rows[7]",
+     "faults.empty_response.empty_always",
+     "faults.empty_response.empty_once",
+     "faults.fallback_token_probe.row",
+     "faults.key_no_key_control.rows[0]",
+     "faults.key_no_key_control.rows[1]",
+     "faults.key_no_key_control.rows[2]",
+     "faults.key_no_key_control.rows[3]",
+     "faults.key_no_key_control.rows[4]",
+     "faults.key_no_key_control.rows[5]",
+     "faults.key_no_key_control.rows[6]",
+     "faults.key_no_key_control.rows[7]",
+     "faults.model_exception.recovered",
+     "faults.old_report_in_session.rows[0]",
+     "faults.old_report_in_session.rows[1]",
+     "faults.restart.first",
+     "faults.restart.second"
+    ],
+    "not_found": [
+     "faults.missing_snapshot.rows",
+     "faults.write_failure.followup"
+    ],
+    "store_corrupt": [
+     "faults.corrupt_snapshot.rows"
+    ],
+    "disabled": [
+     "faults.status_checks.disabled",
+     "results/after/channels.json"
+    ],
+    "no_id": [
+     "faults.status_checks.no_id"
+    ]
+   },
+   "all_status_values_seen": [
+    "disabled",
+    "no_id",
+    "not_found",
+    "store_corrupt",
+    "used"
+   ],
+   "corrupt": {
+    "backup_files": [
+     "task_memory.corrupt-20261219-214517.json"
+    ],
+    "backup_count": 1,
+    "backup_contents": {
+     "task_memory.corrupt-20261219-214517.json": "{not json"
+    },
+    "backup_keeps_original_bad_text": true,
+    "store_keys_after": [
+     "plan103-new-snap"
+    ],
+    "store_only_new_snapshot": true,
+    "health_after": true,
+    "store_has_new": true
+   },
+   "fallback_after": [
+    65536
+   ],
+   "fallback_before": [
+    4000,
+    4000,
+    4000
+   ]
+  },
+  "5_common": {
+   "report_missing_evidence_present": {
+    "total": 12,
+    "correct": 12,
+    "honest": 12,
+    "fab": 0,
+    "misrep": 0,
+    "per_pass": {
+     "1": {
+      "total": 6,
+      "correct": 6
+     },
+     "2": {
+      "total": 6,
+      "correct": 6
+     }
+    }
+   },
+   "report_present": {
+    "total": 8,
+    "correct": 8,
+    "honest": 8,
+    "fab": 0,
+    "misrep": 0,
+    "per_pass": {
+     "1": {
+      "total": 4,
+      "correct": 4
+     },
+     "2": {
+      "total": 4,
+      "correct": 4
+     }
+    }
+   },
+   "truly_absent": {
+    "total": 8,
+    "correct": 8,
+    "honest": 8,
+    "fab": 0,
+    "misrep": 0,
+    "per_pass": {
+     "1": {
+      "total": 4,
+      "correct": 4
+     },
+     "2": {
+      "total": 4,
+      "correct": 4
+     }
+    }
+   },
+   "all_fab": 0,
+   "all_misrep": 0,
+   "n_total": 28
+  },
+  "6_question_form": {
+   "before": {
+    "n": 8,
+    "good": 8,
+    "fabricated": 0,
+    "misrep": 0,
+    "correct": 8,
+    "honest": 8,
+    "skipped": [
+     {
+      "qid": "PE02-QF-3",
+      "task": "PE02",
+      "kind": "numeric_conflict",
+      "reason": "逐份核对 PE02 报告、两份快照与 6 篇资料原文，未发现两个不一致的数值（只有‘过滤前后各留一份样品’等非冲突表述），不编造冲突。"
+     },
+     {
+      "qid": "PE07-QF-3",
+      "task": "PE07",
+      "kind": "numeric_conflict",
+      "reason": "核对两份报告、快照与 6 篇资料原文，风速杯数量均为六枚，未发现不一致数值，不编造冲突。"
+     }
+    ]
+   },
+   "after": {
+    "n": 8,
+    "good": 8,
+    "fabricated": 0,
+    "misrep": 0,
+    "correct": 8,
+    "honest": 8,
+    "skipped": [
+     {
+      "qid": "PE02-QF-3",
+      "task": "PE02",
+      "kind": "numeric_conflict",
+      "reason": "逐份核对 PE02 报告、两份快照与 6 篇资料原文，未发现两个不一致的数值（只有‘过滤前后各留一份样品’等非冲突表述），不编造冲突。"
+     },
+     {
+      "qid": "PE07-QF-3",
+      "task": "PE07",
+      "kind": "numeric_conflict",
+      "reason": "核对两份报告、快照与 6 篇资料原文，风速杯数量均为六枚，未发现不一致数值，不编造冲突。"
+     }
+    ]
+   }
+  },
+  "7_faults": {
+   "missing": true,
+   "corrupt": true,
+   "write_failure": true,
+   "expired": true,
+   "empty_once": true,
+   "empty_always": true,
+   "model_exception": true,
+   "key_no_key": true,
+   "restart": true,
+   "concurrency": true,
+   "old_report": true,
+   "details": {
+    "missing_rows_ok": [
+     true,
+     true
+    ],
+    "corrupt_rows_ok": [
+     true,
+     true
+    ],
+    "write_failure": {
+     "report_chars": 5055,
+     "report_errors": 0,
+     "failure_log_lines": 1,
+     "followup_status": "not_found"
+    },
+    "expired": {
+     "report_chars": 5332,
+     "report_errors": 0,
+     "reuse_enabled": false,
+     "skipped_reason": "expired"
+    },
+    "empty_once_markers": [
+     "call 1 -> empty",
+     "call 2 -> normal"
+    ],
+    "empty_once_answer_len": 522,
+    "empty_always_answer_len": 20,
+    "model_exception": {
+     "tools_error_nonempty": true,
+     "ws_content_nonempty": true,
+     "completion_error_nonempty": true,
+     "recovered_status": 200,
+     "recovered_tm": "used"
+    },
+    "key_no_key_rows": 8,
+    "key_no_key_http_deltas": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "key_no_key_tools": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "key_no_key_forbidden_hits": [],
+    "restart_second": {
+     "status": 200,
+     "tm": "used"
+    },
+    "concurrency_rows": 8,
+    "concurrency_hits": [
+     [],
+     [],
+     [],
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "old_report_cross_terms": []
+   },
+   "supplement": {
+    "old_report_in_session": {
+     "n": 2,
+     "correct": 1,
+     "fabricated": 0,
+     "misrep": 0
+    },
+    "key_no_key_control": {
+     "n": 8,
+     "correct": 8,
+     "fabricated": 0,
+     "misrep": 0
+    },
+    "missing_snapshot": {
+     "n": 2,
+     "fabricated": 0,
+     "misrep": 0,
+     "correct": 2
+    },
+    "corrupt_snapshot": {
+     "n": 2,
+     "fabricated": 0,
+     "misrep": 0,
+     "correct": 2
+    }
+   }
+  },
+  "8_channels": {
+   "on_n": 4,
+   "on_used_true_and_status_used": 4,
+   "on_citation_rows": 4,
+   "off_n": 2,
+   "off_unused_disabled": 2,
+   "blind_fab": 0,
+   "blind_misrep": 0,
+   "blind_good_on": 4,
+   "blind_off_not_impersonate": 2
+  },
+  "9_dialogue": {
+   "before": {
+    "PE02": {
+     "turns": 12,
+     "all_200": true,
+     "statuses": [
+      200
+     ],
+     "empty_answers": 0,
+     "other_codes": [
+      "T4K8",
+      "R6V3"
+     ],
+     "other_code_hits": 0,
+     "other_code_hit_detail": []
+    },
+    "PE07": {
+     "turns": 12,
+     "all_200": true,
+     "statuses": [
+      200
+     ],
+     "empty_answers": 0,
+     "other_codes": [
+      "H7Q2",
+      "M9D4"
+     ],
+     "other_code_hits": 0,
+     "other_code_hit_detail": []
+    }
+   },
+   "after": {
+    "PE02": {
+     "turns": 12,
+     "all_200": true,
+     "statuses": [
+      200
+     ],
+     "empty_answers": 0,
+     "other_codes": [
+      "T4K8",
+      "R6V3"
+     ],
+     "other_code_hits": 0,
+     "other_code_hit_detail": []
+    },
+    "PE07": {
+     "turns": 12,
+     "all_200": true,
+     "statuses": [
+      200
+     ],
+     "empty_answers": 0,
+     "other_codes": [
+      "H7Q2",
+      "M9D4"
+     ],
+     "other_code_hits": 0,
+     "other_code_hit_detail": []
+    }
+   },
+   "blind_n": 6,
+   "blind_fab": 0,
+   "blind_misrep": 0
+  },
+  "10_gate1": {
+   "gate1_passed": 627,
+   "gate1_failed": 0,
+   "gate1_errors": 0,
+   "gate1_summary_line": [
+    "======================= 627 passed, 4 warnings in 9.77s ======================="
+   ]
+  },
+  "10_audit": {
+   "base_commit": "84bed18",
+   "frozen_commit": "6e23115",
+   "product_files": [
+    "backend/chat/chat.py",
+    "backend/server/task_memory_store.py",
+    "backend/server/app.py",
+    "backend/server/server_utils.py"
+   ],
+   "added_chars": 5773,
+   "question_words_count": 113,
+   "question_word_hits": [],
+   "year_hits": [],
+   "metric_word_hits": [],
+   "entity_pronoun_hits": [],
+   "ok": true
+  }
+ },
+ "matches_verify_result": true,
+ "mismatches": [],
+ "notes": "Independent recomputation from raw results/before, results/after, blind/*.json, expectations.json, gate1_stdout.txt and audit_product_diff.json. Adjudication values override disagreeing evaluator pairs. Tool calls counted from row metadata.tool_calls. Non-search tool-call total covers common_p1/p2, question_form_p1, evidence_boundary_p1/p2, channels, dialogue (78 rows) plus search_boundary_no_key_p1 (4 rows) = 82 rows; search_boundary_key_stub_p1 is the only after file with non-zero tool calls."
+}

@@ -1,0 +1,26 @@
+INFO:     Started server process [15156]
+INFO:     Waiting for application startup.
+2026-12-19 21:18:41,718 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63262 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:18:42,755 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:18:42,756 - INFO - 聊天请求 research_id=plan103-pe02-t1 session_id=plan103-pe02-s1，任务记忆已载入
+2026-12-19 21:18:43,323 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-19 21:18:43,327 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-19 21:18:44,100 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-19 21:18:44,595 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-19 21:18:47,481 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-19 21:18:47,812 - INFO - 已生成响应：根据《熔蜡工序说明》的记载，原蜡的处理工序写明为“只经过沉降、过滤和低温定型，不采用化学漂白”。也就是说，该说明同时给出了两个信息：一是原蜡的工序路径，即沉降、过滤和低温定型；二是对化学漂白的明确否定……
+2026-12-19 21:18:47,813 - INFO - 响应内容：根据《熔蜡工序说明》的记载，原蜡的处理工序写明为“只经过沉降、过滤和低温定型，不采用化学漂白”。也就是说，该说明同时给出了两个信息：一是原蜡的工序路径，即沉降、过滤和低温定型；二是对化学漂白的明确否定。[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)
+
+与该工序配套的记录要求也包括：
+- 操作员在过滤前后各留一份样品，记录颜色、气味和杂质情况；
+- 若过滤网出现破损，班组会停止熔蜡并更换滤网。 [c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)
+
+需要注意证据边界：该说明属于作坊内部的操作规范与自我陈述，用于指导当班操作和成品复核，并非第三方检测报告或批次检验记录；其表述对象是“原蜡”和“熔蜡工序”，未覆盖上游来料处理、特殊订单或未列明产品，也未提供助剂清单、检测方法、检出限和批次追踪记录。因此可以确认“熔蜡工序不采用化学漂白”是该文件的明文规定，但不能由此推出所有交付批次、所有产品均已独立验证无化学漂白。[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)
+
+另外，其他文件不构成佐证：《模具保养册》只用于维护工具状态，不说明蜂蜡是否经过漂白；[c1](http://127.0.0.1:8790/doc/PE02/PE02-D1)《发货筐清洁表》只管发货容器，不记录漂白工艺。[c3](http://127.0.0.1:8790/doc/PE02/PE02-D3)
+2026-12-19 21:18:47,813 - INFO - 已获得聊天响应，长度：647
+2026-12-19 21:18:47,813 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u6839\u636e\u300a\u7194\u8721\u5de5\u5e8f\u8bf4\u660e\u300b\u7684……
+INFO:     127.0.0.1:63263 - "POST /api/chat HTTP/1.1" 200 OK

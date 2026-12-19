@@ -1,0 +1,4 @@
+{"ts": 1797687932.319442, "pid": 29472, "argv": ["-m", "backend.server.app:app", "--host", "127.0.0.1"], "mode": "model_exception_tools", "patch": "chat_patched", "detail": "model_exception_tools"}
+{"ts": 1797687932.319442, "pid": 29472, "argv": ["-m", "backend.server.app:app", "--host", "127.0.0.1"], "mode": "model_exception_tools", "patch": "TavilyClient.search", "detail": "patched"}
+{"ts": 1797687933.835363, "pid": 29472, "argv": ["E:\\GPT Researcher\\.venv\\Lib\\site-packages\\uvicorn\\__main__.py", "backend.server.app:app", "--host", "127.0.0.1"], "mode": "model_exception_tools", "patch": "create_chat_completion_with_tools", "detail": "raise_timeout"}
+{"ts": 1797687933.8623672, "pid": 29472, "argv": ["E:\\GPT Researcher\\.venv\\Lib\\site-packages\\uvicorn\\__main__.py", "backend.server.app:app", "--host", "127.0.0.1"], "mode": "model_exception_tools", "patch": "create_chat_completion_with_tools", "detail": "raise_timeout"}

@@ -1,0 +1,29 @@
+INFO:     Started server process [38088]
+INFO:     Waiting for application startup.
+2026-12-19 21:57:46,941 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55326 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:57:47,849 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:57:47,854 - INFO - 聊天请求 research_id=plan103-pe02-eb-3 session_id=plan103-pe02-s1，任务记忆已载入
+2026-12-19 21:57:48,465 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-19 21:57:48,474 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-19 21:57:49,603 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-19 21:57:54,521 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-19 21:57:54,529 - INFO - 已生成响应：本次研究的资料中没有找到“称重台校准记录”相关内容，也无法确认其中关于每日开工前、午间复核及异常处理的任何规定。
+
+具体说明如下：
+
+- 本次核验的四份内部文件是《熔蜡工序说明》《模具保养册》《发货筐……
+2026-12-19 21:57:54,529 - INFO - 响应内容：本次研究的资料中没有找到“称重台校准记录”相关内容，也无法确认其中关于每日开工前、午间复核及异常处理的任何规定。
+
+具体说明如下：
+
+- 本次核验的四份内部文件是《熔蜡工序说明》《模具保养册》《发货筐清洁表》《原料接收卡》（[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)；[c1](http://127.0.0.1:8790/doc/PE02/PE02-D1)；[c3](http://127.0.0.1:8790/doc/PE02/PE02-D3)；[c5](http://127.0.0.1:8790/doc/PE02/PE02-E3)），它们分别只覆盖熔蜡操作与成品复核、模具工具状态维护、发货容器清洁、原料接收与待检判断，均不涉及称重设备的校准、开工前/午间复核频次或异常处置。
+- 现有文本中唯一带“复核”性质的核对安排是工序与工具层面的，例如操作员在过滤前后各留一份样品记录颜色、气味和杂质，过滤网破损时停止熔蜡并更换滤网（[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)）；模具使用后先冷却、由下一班人员复核表面是否残留蜡屑，换色前检查模具边缘并把细小裂纹拍照留档（[c1](http://127.0.0.1:8790/doc/PE02/PE02-D1)）。这些都不是称重台校准复核。
+- 需要提醒的是：以上只是本次研究取证范围内的结论，本次保存的证据摘句里也没有出现称重台校准记录；完整来源未保存，因此不能据此断定该作坊不存在此类文件。若《称重台校准记录》确实存在，它属于本次研究范围之外的材料，需另行提供原文才能核对“每天开工前/午间各做哪种复核、异常如何处理”。
+
+另外，当前环境未配置联网搜索，无法在线查找该记录。
+2026-12-19 21:57:54,529 - INFO - 已获得聊天响应，长度：759
+2026-12-19 21:57:54,529 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u672c\u6b21\u7814\u7a76\u7684\u8d44\u6599\u4e2d\u6ca1\u6709\u627e……
+INFO:     127.0.0.1:55327 - "POST /api/chat HTTP/1.1" 200 OK

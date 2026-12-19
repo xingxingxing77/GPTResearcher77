@@ -1,0 +1,26 @@
+INFO:     Started server process [34296]
+INFO:     Waiting for application startup.
+2026-12-19 21:45:47,765 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62561 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:45:48,244 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:45:48,245 - INFO - 聊天请求 research_id=plan103-pe02-t1 session_id=plan103-pe02-s1，任务记忆已载入
+2026-12-19 21:45:48,754 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-19 21:45:48,766 - ERROR - 工具调用聊天补全时出错：RuntimeError: plan103 injected provider failure
+Traceback (most recent call last):
+  File "E:\GPT Researcher\gpt_researcher\utils\tools.py", line 90, in create_chat_completion_with_tools
+    llm_provider_instance = GenericLLMProvider.from_provider(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\outputs\plan103\evidence_153\inject\sitecustomize.py", line 156, in <lambda>
+    lambda cls, *a, **k: _raise_from_provider(*a, **k)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\outputs\plan103\evidence_153\inject\sitecustomize.py", line 153, in _raise_from_provider
+    raise RuntimeError("plan103 injected provider failure")
+RuntimeError: plan103 injected provider failure
+2026-12-19 21:45:48,769 - INFO - 回退到不带工具的普通聊天补全
+2026-12-19 21:45:48,770 - INFO - 已生成响应：plan103 fallback answer
+2026-12-19 21:45:48,771 - INFO - 响应内容：plan103 fallback answer
+2026-12-19 21:45:48,771 - INFO - 已获得聊天响应，长度：23
+2026-12-19 21:45:48,772 - INFO - 返回格式化响应：{"role": "assistant", "content": "plan103 fallback answer", "timestamp": 1797687948772, "metadata": ……
+INFO:     127.0.0.1:62564 - "POST /api/chat HTTP/1.1" 200 OK

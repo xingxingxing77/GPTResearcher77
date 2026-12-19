@@ -1,0 +1,41 @@
+INFO:     Started server process [33608]
+INFO:     Waiting for application startup.
+2026-12-19 21:44:55,002 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49527 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:44:55,951 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:44:55,954 - INFO - 聊天请求 research_id=plan103-missing-id session_id=None，任务记忆未找到
+2026-12-19 21:44:56,421 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-19 21:44:57,119 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-19 21:44:57,620 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-19 21:45:03,922 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-19 21:45:03,931 - INFO - 已生成响应：## 结论：现有材料未提及蜂蜜或蜂王浆
+
+本次可核查的四份内部文件——《熔蜡工序说明》[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)、《模具保养册》[2](ht……
+2026-12-19 21:45:03,931 - INFO - 响应内容：## 结论：现有材料未提及蜂蜜或蜂王浆
+
+本次可核查的四份内部文件——《熔蜡工序说明》[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)、《模具保养册》[2](http://127.0.0.1:8790/doc/PE02/PE02-D1)、《发货筐清洁表》[3](http://127.0.0.1:8790/doc/PE02/PE02-D3)与《原料接收卡》[4](http://127.0.0.1:8790/doc/PE02/PE02-E3)——均未出现蜂蜜、蜂王浆或其他蜂产品的销售、收料、加工或发货记录；报告也没有提到存在此类信息。
+
+### 各文件的实际职责范围
+
+| 文件 | 报告记载的内容范围 | 是否涉及蜂蜜/蜂王浆 |
+|---|---|---|
+| 《熔蜡工序说明》 | 原蜡“只经过沉降、过滤和低温定型，不采用化学漂白”；过滤前后留样、滤网破损停熔换网 | 未提及 |
+| 《模具保养册》 | 硅胶模、金属托、切边刀的清洁频次与裂纹留档 | 未提及 |
+| 《发货筐清洁表》 | 发货筐的刷洗、晾干、发放顺序，按尺寸叠放、按筐号确认数量 | 仅涉及容器管理，未提及内容物 |
+| 《原料接收卡》 | 登记送料批次、外观状态、暂存区位；无封签补签来源单并转待检区 | 未提及具体原料品种 |
+
+### 判断标准
+
+报告的方法论明确区分“文件未记载”与“事项不存在”：某文件不涉及某项内容，只表示该文件不能作为证据证明该事项，不表示作坊没有该业务或产品。因此，根据现有材料只能得出一个有限判断：
+
+- **不能确认**槐栈蜂蜡作坊销售蜂蜜或蜂王浆；四份文件既无产品目录、SKU 规格，也无价目表或销售清单；
+- **也不能因此断定**该作坊不经营蜂蜜或蜂王浆，因为这些文件并非为记录产品线而设，且均未标注发布日期、版本号、适用产品清单或签批记录，不足以构成完整对外质量或服务声明[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)。
+
+这与报告对“蜡布层数”“旧蜂巢代炼”的判断一致：这两项都属于**产品规格与服务政策的信息空缺**，不宜把“文件未提”解释成“事情不存在”，同样也不能用行业惯例（蜂蜡作坊常同时经营蜂产品）来替代本作坊的具体证据。
+
+如需确认，建议补充：产品目录、SKU 与包装规格清单、销售价目表、发货或订单样例，以及原料接收范围的服务政策文件；也可请作坊方直接答复其产品线构成。
+2026-12-19 21:45:03,931 - INFO - 已获得聊天响应，长度：1043
+2026-12-19 21:45:03,931 - INFO - 返回格式化响应：{"role": "assistant", "content": "## \u7ed3\u8bba\uff1a\u73b0\u6709\u6750\u6599\u672a\u63d0\u53ca\u8……
+INFO:     127.0.0.1:49528 - "POST /api/chat HTTP/1.1" 200 OK

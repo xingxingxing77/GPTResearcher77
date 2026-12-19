@@ -1,0 +1,24 @@
+{
+ "checked_at": "2026-12-19T20:48:02",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-19"
+ },
+ "model_gateway": {
+  "ok": true,
+  "status_code": 200,
+  "model_listed": true
+ },
+ "dossier_server": {
+  "ok": true,
+  "url": "http://127.0.0.1:8791/healthz",
+  "start_sec": 0.5
+ },
+ "backend": {
+  "ok": true,
+  "url": "http://127.0.0.1:8101/healthz",
+  "start_sec": 3.6
+ },
+ "all_ok": true
+}

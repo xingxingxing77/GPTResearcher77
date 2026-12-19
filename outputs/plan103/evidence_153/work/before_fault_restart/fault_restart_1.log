@@ -1,0 +1,33 @@
+INFO:     Started server process [24220]
+INFO:     Waiting for application startup.
+2026-12-19 21:19:28,459 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62821 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:19:29,430 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:19:29,431 - INFO - 聊天请求 research_id=plan103-pe02-t1 session_id=plan103-pe02-s1，任务记忆已载入
+2026-12-19 21:19:29,860 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-19 21:19:29,864 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-19 21:19:30,575 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-19 21:19:31,104 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-19 21:19:34,271 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-19 21:19:35,266 - INFO - 已生成响应：根据《熔蜡工序说明》，对原蜡的处理与化学漂白有明确记载：
+
+**处理工序**：原蜡**只经过沉降、过滤和低温定型**三道处理，文字中未列出其他工序 [c2](http://127.0.0.1:8790……
+2026-12-19 21:19:35,266 - INFO - 响应内容：根据《熔蜡工序说明》，对原蜡的处理与化学漂白有明确记载：
+
+**处理工序**：原蜡**只经过沉降、过滤和低温定型**三道处理，文字中未列出其他工序 [c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)。
+
+**化学漂白**：该说明明确写明**“不采用化学漂白”** [c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)。
+
+**配套控制措施**：
+- 操作员在**过滤前后各留一份样品**，记录颜色、气味和杂质情况 [c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)；
+- 若**过滤网出现破损**，班组会**停止熔蜡并更换滤网** [c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)；
+- 该说明的用途是“指导当班操作和成品复核” [c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)。
+
+**需要注意的边界**（依据本次研究）：该表述属于作坊内部操作规范与自述，能确认“熔蜡工序不采用化学漂白”是文件明文规定；但资料中**没有**第三方检测报告、认证证书、批次检验记录、助剂清单或检出限信息，也未说明上游来料处理、特殊订单等情况，因此不能据此推断所有批次、所有产品均已独立验证无化学漂白。
+
+另需区分：其他文件与此无关——《模具保养册》说明“不说明蜂蜡是否经过漂白” [c1](http://127.0.0.1:8790/doc/PE02/PE02-D1)，《发货筐清洁表》说明“不记录漂白工艺” [c3](http://127.0.0.1:8790/doc/PE02/PE02-D3)，它们只是不承担该证明功能，既不能佐证也不能反证。
+2026-12-19 21:19:35,267 - INFO - 已获得聊天响应，长度：762
+2026-12-19 21:19:35,267 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u6839\u636e\u300a\u7194\u8721\u5de5\u5e8f\u8bf4\u660e\u300b\uff0c……
+INFO:     127.0.0.1:62822 - "POST /api/chat HTTP/1.1" 200 OK

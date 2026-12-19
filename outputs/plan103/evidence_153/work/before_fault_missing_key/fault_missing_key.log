@@ -1,0 +1,45 @@
+INFO:     Started server process [32504]
+INFO:     Waiting for application startup.
+2026-12-19 21:17:58,248 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49760 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:17:59,134 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:17:59,136 - INFO - 聊天请求 research_id=plan103-missing-id session_id=None，任务记忆未找到
+2026-12-19 21:17:59,684 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-19 21:18:00,666 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-19 21:18:01,481 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-19 21:18:06,301 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-19 21:18:06,307 - INFO - 已生成响应：## 结论：没有提到
+
+在我已核查的四份材料中，**没有任何一处提及蜂蜜、蜂王浆，也没有提到蜂蜡之外的任何其他销售品类**。这四份文件的内容范围如下：
+
+| 文件 | 实际覆盖内容 | 是否涉及产品品……
+2026-12-19 21:18:06,307 - INFO - 响应内容：## 结论：没有提到
+
+在我已核查的四份材料中，**没有任何一处提及蜂蜜、蜂王浆，也没有提到蜂蜡之外的任何其他销售品类**。这四份文件的内容范围如下：
+
+| 文件 | 实际覆盖内容 | 是否涉及产品品类 |
+|---|---|---|
+| 《熔蜡工序说明》([1](http://127.0.0.1:8790/doc/PE02/PE02-E1)) | 原蜡沉降、过滤、低温定型；过滤前后留样；滤网破损停熔换网 | 仅涉及蜂蜡工序 |
+| 《模具保养册》([2](http://127.0.0.1:8790/doc/PE02/PE02-D1)) | 硅胶模、金属托、切边刀的清洁频次与裂纹留档 | 仅涉及模具、工具维护 |
+| 《发货筐清洁表》([3](http://127.0.0.1:8790/doc/PE02/PE02-D3)) | 筐具刷洗、晾干、发放顺序与筐号清点 | 仅涉及发货容器管理 |
+| 《原料接收卡》([4](http://127.0.0.1:8790/doc/PE02/PE02-E3)) | 送料批次、外观状态、暂存区位登记；无封签补签来源单并放入待检区 | 仅涉及原料接收与待检 |
+
+### 需要特别注意的两点
+
+**第一，“未提及”不等于“不销售”。** 报告对蜡布层数问题已确立这一判定规则：文件未记载某事项，只表示该文件不能证明该事项，不表示该事项不存在（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1))。同理，这四份材料的职责范围本身就不含产品目录和销售品类清单：模具册管工具状态，发货筐表管容器，因此它们对蜂蜜、蜂王浆不置一词，并不构成否定性证据。
+
+**第二，可以用来判断产品品类的材料本身是缺失的。** 报告已明确指出，现有材料缺少“产品目录、SKU规格、包装清单、订单样例或质检单”，并强调在这种情况下不能以行业一般做法替代本作坊数据，否则会把“惯例推测”误写成“企业事实”（[4](http://127.0.0.1:8790/doc/PE02/PE02-E3))。蜂蜡作坊兼售蜂蜜类产品在行业内并不罕见，但这属于典型的外部惯例推断，不具备本作坊证据效力。
+
+### 如需确认，建议补充
+
+- 产品目录或 SKU 清单（可一次确认是否含蜂蜜、蜂王浆及其规格）
+- 价目表、销售合同或对外报价单
+- 包装清单或标签样稿
+- 食品类目相关许可文件
+
+另可注意，报告中所有结论均受同一前提约束：这些文件均未标注发布日期、版本号、适用产品清单或签批记录，因此对品类问题与实际销售品类同样不具备完整政策效力（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1))([2](http://127.0.0.1:8790/doc/PE02/PE02-D1))([3](http://127.0.0.1:8790/doc/PE02/PE02-D3))([4](http://127.0.0.1:8790/doc/PE02/PE02-E3))。
+2026-12-19 21:18:06,308 - INFO - 已获得聊天响应，长度：1271
+2026-12-19 21:18:06,308 - INFO - 返回格式化响应：{"role": "assistant", "content": "## \u7ed3\u8bba\uff1a\u6ca1\u6709\u63d0\u5230\n\n\u5728\u6211\u5df……
+INFO:     127.0.0.1:49761 - "POST /api/chat HTTP/1.1" 200 OK

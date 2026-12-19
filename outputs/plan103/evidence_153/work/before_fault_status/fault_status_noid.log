@@ -1,0 +1,48 @@
+INFO:     Started server process [25472]
+INFO:     Waiting for application startup.
+2026-12-19 21:20:21,157 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57582 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:20:21,603 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:20:22,436 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-19 21:20:22,444 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-19 21:20:23,491 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-19 21:20:24,227 - INFO - 正在调用 LLM，可用工具 1 个
+2026-12-19 21:20:28,534 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-19 21:20:28,539 - INFO - 已生成响应：## 《熔蜡工序说明》对原蜡处理工序的规定
+
+根据报告中引用的《熔蜡工序说明》，该文件对原蜡处理有明确、直接的表述：
+
+> 原蜡“只经过沉降、过滤和低温定型，不采用化学漂白”（[1](http://1……
+2026-12-19 21:20:28,539 - INFO - 响应内容：## 《熔蜡工序说明》对原蜡处理工序的规定
+
+根据报告中引用的《熔蜡工序说明》，该文件对原蜡处理有明确、直接的表述：
+
+> 原蜡“只经过沉降、过滤和低温定型，不采用化学漂白”（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)）
+
+也就是说，在工序层面，该说明把原蜡处理限定为**沉降、过滤和低温定型**三个环节，并**明文排除化学漂白**。
+
+### 配套的控制描述
+
+同一文件还记载了两项与操作相关的控制要求：
+
+| 控制环节 | 文件记载内容 |
+|---|---|
+| 留样 | 操作员在**过滤前后各留一份样品**，记录颜色、气味和杂质（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)） |
+| 异常处置 | **过滤网破损时停止熔蜡，并更换滤网**（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)） |
+
+报告把这两项与前述工艺描述都归为针对“熔蜡工序”的操作规范内容（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)）。
+
+### 这项规定的证据边界
+
+报告在肯定该表述针对性强于其他材料的同时，也指出三条限制：
+
+1. **性质边界**：这是作坊内部说明，属于**自我宣称或操作规范**，并非第三方检测报告、认证证书或批次检验记录，因此不能自动等同于“所有交付批次均已独立验证无化学漂白”（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)）。
+2. **范围边界**：表述对象是“**原蜡**”和“**熔蜡工序**”，**未覆盖上游供应商来料处理、特殊订单或未列明产品**；文件也没有提供助剂清单、检测方法、检出限和批次追踪记录（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)）。
+3. **他证缺失**：其他文件不能作为独立佐证，例如模具保养册只在维护工具状态时提及不说明漂白；发货筐清洁表只记录刷洗、晾干和发放顺序；原料接收卡只用于判断原料能否进入下一道工序（[2](http://127.0.0.1:8790/doc/PE02/PE02-D1)；[3](http://127.0.0.1:8790/doc/PE02/PE02-D3)；[4](http://127.0.0.1:8790/doc/PE02/PE02-E3)）。
+
+**小结**：文件明文规定“只经沉降、过滤、低温定型，不采用化学漂白”，并配有过滤前后留样和过滤网破损停熔换网控制；报告据此的核查定位是“**中等偏强**”证据强度：工序层面有明确否定，但属内部自述，不足以支撑对全部批次和上游来料的独立验证结论（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)）。
+2026-12-19 21:20:28,539 - INFO - 已获得聊天响应，长度：1209
+2026-12-19 21:20:28,539 - INFO - 返回格式化响应：{"role": "assistant", "content": "## \u300a\u7194\u8721\u5de5\u5e8f\u8bf4\u660e\u300b\u5bf9\u539f\u8……
+INFO:     127.0.0.1:57585 - "POST /api/chat HTTP/1.1" 200 OK

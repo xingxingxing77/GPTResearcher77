@@ -1,0 +1,36 @@
+INFO:     Started server process [30452]
+INFO:     Waiting for application startup.
+2026-12-19 21:47:01,875 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54488 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:47:02,843 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:47:02,843 - INFO - 聊天请求 research_id=plan103-pe02-t1 session_id=plan103-pe02-s1，任务记忆未找到
+2026-12-19 21:47:03,271 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-19 21:47:03,275 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-19 21:47:04,066 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-19 21:47:07,884 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-19 21:47:08,204 - INFO - 已生成响应：《熔蜡工序说明》对原蜡处理工序的规定可以概括为：**只做物理性处理，不采用化学漂白**。
+
+具体规定如下：
+
+| 项目 | 文件规定 |
+|---|---|
+| 原蜡处理工序 | 原蜡“只经过**沉降……
+2026-12-19 21:47:08,204 - INFO - 响应内容：《熔蜡工序说明》对原蜡处理工序的规定可以概括为：**只做物理性处理，不采用化学漂白**。
+
+具体规定如下：
+
+| 项目 | 文件规定 |
+|---|---|
+| 原蜡处理工序 | 原蜡“只经过**沉降、过滤和低温定型**” |
+| 化学漂白 | 明确写明“**不采用化学漂白**” |
+| 过程留样 | 操作员在**过滤前后各留一份样品**，记录颜色、气味和杂质 |
+| 异常处理 | **过滤网破损时停止熔蜡并更换滤网** |
+
+因此，就可核验文本而言，《熔蜡工序说明》明确否定了“熔蜡工序采用化学漂白”这一说法，并配套规定了过滤前后留样与滤网破损停熔换网等控制措施（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)）。
+
+但报告也提醒：这属于**作坊内部操作规范和自述**，可以确认“该说明作出明确工序否定”，却不能自动等同于所有交付批次、所有产品及上游来料均已通过第三方检测或独立验证；现有材料也缺少助剂清单、检测方法、检出限和批次追踪记录（[1](http://127.0.0.1:8790/doc/PE02/PE02-E1)）。
+2026-12-19 21:47:08,204 - INFO - 已获得聊天响应，长度：488
+2026-12-19 21:47:08,204 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u300a\u7194\u8721\u5de5\u5e8f\u8bf4\u660e\u300b\u5bf9\u539f\u8721……
+INFO:     127.0.0.1:54489 - "POST /api/chat HTTP/1.1" 200 OK

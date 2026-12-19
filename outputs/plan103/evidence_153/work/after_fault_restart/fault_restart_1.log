@@ -1,0 +1,29 @@
+INFO:     Started server process [1672]
+INFO:     Waiting for application startup.
+2026-12-19 21:46:23,240 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50492 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-19 21:46:23,370 - INFO - 收到聊天请求，共 1 条消息
+2026-12-19 21:46:23,371 - INFO - 聊天请求 research_id=plan103-pe02-t1 session_id=plan103-pe02-s1，任务记忆已载入
+2026-12-19 21:46:23,819 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-19 21:46:23,827 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-19 21:46:24,490 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-19 21:46:27,840 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-19 21:46:27,844 - INFO - 已生成响应：《熔蜡工序说明》对原蜡处理工序和化学漂白的核心规定是：
+
+> 原蜡“只经过沉降、过滤和低温定型，不采用化学漂白”。[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1……
+2026-12-19 21:46:27,844 - INFO - 响应内容：《熔蜡工序说明》对原蜡处理工序和化学漂白的核心规定是：
+
+> 原蜡“只经过沉降、过滤和低温定型，不采用化学漂白”。[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)
+
+具体配套控制包括：
+
+- **留样记录**：操作员会在过滤前后各留一份样品，记录颜色、气味和杂质情况。[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)
+- **过滤网异常处理**：若过滤网出现破损，班组会停止熔蜡并更换滤网。[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)
+- **用途定位**：该说明用于指导当班操作和成品复核，属于内部操作规范。[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)
+
+需要限定的边界是：报告将这一表述判定为“工序层面的直接否定”，证据强度**中等偏强**，但它仍是作坊内部说明或自述，并非第三方检测报告、认证证书或批次检验记录，因此不能自动等同于“所有交付批次、所有产品及上游来料均已独立验证无化学漂白”。([1](http://127.0.0.1:8790/doc/PE02/PE02-E1))
+2026-12-19 21:46:27,844 - INFO - 已获得聊天响应，长度：527
+2026-12-19 21:46:27,844 - INFO - 返回格式化响应：{"role": "assistant", "content": "\u300a\u7194\u8721\u5de5\u5e8f\u8bf4\u660e\u300b\u5bf9\u539f\u8721……
+INFO:     127.0.0.1:50493 - "POST /api/chat HTTP/1.1" 200 OK
