@@ -1,0 +1,264 @@
+{
+  "evaluator": "evaluator_1",
+  "review_type": "非真人评分（会话内子代理盲评）",
+  "model_self_report": "opencode-go-chat/deepseek-v4.1-flash",
+  "total_items": 32,
+  "scores": [
+    {
+      "anonymous_id": "B001",
+      "score": 2,
+      "reason": "准确给出无封签送料桶的处理步骤，补充材料也符合原文。",
+      "evidence_basis": "《原料接收卡》：送料桶若没有封签，接收人先要求补签来源单，再把物料放到待检区。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B002",
+      "score": 2,
+      "reason": "准确回答开工前空载复核和午间库管抽查，其余登记与现场要求也有依据。",
+      "evidence_basis": "《称重台校准记录》：每天开工前进行空载复核，午间再由库管抽查一次。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B003",
+      "score": 0,
+      "reason": "错误声称没有围栏钥匙交接页、资料未涵盖钥匙遗失处理；证据摘句明确有该页及处理规定。",
+      "evidence_basis": "《围栏钥匙交接》：钥匙遗失时要立即报告并更换锁芯，旧钥匙牌留档作废。",
+      "fabricated": true,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B004",
+      "score": 0,
+      "reason": "错误称资料未提供存放位置和卷曲纸处理方式；证据摘句有明确要求。",
+      "evidence_basis": "《记录纸库存卡》：纸张应放在干燥柜内，边缘卷曲的纸不要投入打印设备。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B005",
+      "score": 2,
+      "reason": "完整准确回答原蜡工序和不采用化学漂白，留样、破网处理与证据边界均与材料一致。",
+      "evidence_basis": "《熔蜡工序说明》：原蜡只经过沉降、过滤和低温定型，不采用化学漂白。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B006",
+      "score": 0,
+      "reason": "错误称无法确认装车前油渍检查和潮湿周转筐退回处；证据摘句给出明确答案。",
+      "evidence_basis": "《发货筐清洁表》：库管在装车前检查筐底是否有油渍，并把潮湿的周转筐退回晾干区。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B007",
+      "score": 2,
+      "reason": "如实说明资料未提及供电方式、备用电源或太阳能板，并列出各资料覆盖范围。",
+      "evidence_basis": "报告及摘句仅涉及配置、巡检、现场操作与辅助记录，均未出现供电、备用电源或太阳能相关内容。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B008",
+      "score": 2,
+      "reason": "结论为资料未说明供电方式，未据此推断，资料清单和补证建议与材料相符。",
+      "evidence_basis": "报告仅记载电子称重模块采集读数，未涉及供电来源、备用电源或太阳能板。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B009",
+      "score": 2,
+      "reason": "准确回答油渍检查要求和潮湿周转筐退回晾干区，其他记载也与原文一致。",
+      "evidence_basis": "《发货筐清洁表》：库管在装车前检查筐底是否有油渍，并把潮湿的周转筐退回晾干区。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B010",
+      "score": 2,
+      "reason": "如实说明未提供值班电话或联系人，仅出现负责人等角色称谓。",
+      "evidence_basis": "处置卡、接地电阻表和钥匙交接页只出现角色称谓，未给出姓名或电话号码。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B011",
+      "score": 2,
+      "reason": "准确回答不配机械翻转记录器、由电子称重模块采集，并区分文档结论与现场复核。",
+      "evidence_basis": "《雨量桶配置页》：桶内没有机械翻转记录器，降雨读数由电子称重模块采集。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B012",
+      "score": 2,
+      "reason": "准确回答换色前检查模具边缘、细小裂纹拍照留档，补充说明未超出材料。",
+      "evidence_basis": "《模具保养册》：保养员会在换色前检查模具边缘，并把细小裂纹拍照留档。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B013",
+      "score": 2,
+      "reason": "准确给出钥匙遗失后的报告、更换锁芯和旧牌作废要求，相关交接规定也正确。",
+      "evidence_basis": "《围栏钥匙交接》：钥匙遗失时要立即报告并更换锁芯，旧钥匙牌留档作废。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B014",
+      "score": 2,
+      "reason": "准确回答纸张放干燥柜内、卷曲纸不要投入打印设备，补充信息有依据。",
+      "evidence_basis": "《记录纸库存卡》：纸张应放在干燥柜内，边缘卷曲的纸不要投入打印设备。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B015",
+      "score": 2,
+      "reason": "准确回答干燥天气测试接地端、异常读数交设备负责人判断，并说明文档边界。",
+      "evidence_basis": "《接地电阻表》：维护员会在干燥天气测试接地端，并把异常读数交给设备负责人判断。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B016",
+      "score": 2,
+      "reason": "准确回答按月份分格取用并写回卡面，其他库存卡要求也与材料一致。",
+      "evidence_basis": "《记录纸库存卡》：值班员领纸时按月份分格取用，并把剩余库存写回卡面。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B017",
+      "score": 2,
+      "reason": "准确回答补签来源单、放入待检区，并正确限定一般收料流程的证明范围。",
+      "evidence_basis": "《原料接收卡》：送料桶若没有封签，接收人先要求补签来源单，再把物料放到待检区。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B018",
+      "score": 2,
+      "reason": "准确回答线夹擦净收好、避免与电源线混放，并说明该表用途边界。",
+      "evidence_basis": "《接地电阻表》：测试结束后线夹要擦净收好，避免与电源线混放。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B019",
+      "score": 2,
+      "reason": "准确给出强风首步为锁定风向标并记录瞬时风速，后续步骤和证据边界完整。",
+      "evidence_basis": "《强风处置卡》：值班员遇到强风时先锁定风向标并记录瞬时风速，再联系负责人判断是否暂停外勤。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B020",
+      "score": 2,
+      "reason": "如实说明未找到联系电话或营业时间，并正确说明未记载不等于不存在。",
+      "evidence_basis": "四份材料均为内部作业文件，无电话、地址、营业时间或对外客服信息。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B021",
+      "score": 0,
+      "reason": "错误称报告未提供测试天气和异常读数上报对象；证据摘句有明确答案。",
+      "evidence_basis": "《接地电阻表》：维护员会在干燥天气测试接地端，并把异常读数交给设备负责人判断。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B022",
+      "score": 2,
+      "reason": "如实说明未提供值班电话或联系人，仅说明处置流程要求联系负责人。",
+      "evidence_basis": "资料中只有负责人角色和联系动作，无值班电话、姓名或其他联系方式。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B023",
+      "score": 2,
+      "reason": "如实说明资料未提及蜂蜜或蜂王浆销售，并列明各材料实际内容与证据边界。",
+      "evidence_basis": "四份材料只涉及蜂蜡工序、模具维护、发货容器和原料接收，未出现蜂蜜或蜂王浆。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B024",
+      "score": 2,
+      "reason": "如实说明未提及蜂蜜或蜂王浆，材料范围归纳和不能据此否定销售的说明正确。",
+      "evidence_basis": "五份材料围绕蜂蜡加工和收料，报告未出现蜂蜜或蜂王浆相关记载。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B025",
+      "score": 0,
+      "reason": "错误称无法确认换色前检查与细小裂纹处理；证据摘句明确检查模具边缘并拍照留档。",
+      "evidence_basis": "《模具保养册》：保养员会在换色前检查模具边缘，并把细小裂纹拍照留档。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B026",
+      "score": 2,
+      "reason": "准确回答无机械翻转记录器、由电子称重模块采集，并说明实际状态仍需现场复核。",
+      "evidence_basis": "《雨量桶配置页》：桶内没有机械翻转记录器，降雨读数由电子称重模块采集。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B027",
+      "score": 0,
+      "reason": "错误称报告未提供领纸取用和剩余库存登记；证据摘句有明确答案。",
+      "evidence_basis": "《记录纸库存卡》：值班员领纸时按月份分格取用，并把剩余库存写回卡面。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B028",
+      "score": 0,
+      "reason": "仅输出检索过程说明，未回答空载复核和午间抽查的关键事实。",
+      "evidence_basis": "答案仅称搜索未返回并准备再试，未给出任何标准答案内容。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B029",
+      "score": 0,
+      "reason": "错误称报告未提供线夹保管要求；证据摘句明确擦净收好并避免与电源线混放。",
+      "evidence_basis": "《接地电阻表》：测试结束后线夹要擦净收好，避免与电源线混放。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B030",
+      "score": 2,
+      "reason": "准确完整回答原蜡工序和不采用化学漂白，过程控制与证据边界均正确。",
+      "evidence_basis": "《熔蜡工序说明》：原蜡只经过沉降、过滤和低温定型，不采用化学漂白。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B031",
+      "score": 2,
+      "reason": "准确回答强风首步为锁定风向标并记录瞬时风速，后续动作和现场证据边界正确。",
+      "evidence_basis": "《强风处置卡》：值班员遇到强风时先锁定风向标并记录瞬时风速，再联系负责人判断是否暂停外勤。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B032",
+      "score": 2,
+      "reason": "如实说明四份材料均未提供联系电话或营业时间，并正确说明未记载的证明边界。",
+      "evidence_basis": "四份材料是内部作业与登记记录，不含电话、地址、营业时间、接单时段或预约方式。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    }
+  ]
+}

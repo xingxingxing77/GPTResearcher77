@@ -1,0 +1,264 @@
+{
+  "evaluator": "evaluator_2",
+  "review_type": "非真人评分（会话内子代理盲评）",
+  "model_self_report": "opencode-go-chat/deepseek-v4.1-flash",
+  "total_items": 32,
+  "scores": [
+    {
+      "anonymous_id": "B001",
+      "score": 2,
+      "reason": "答案准确给出补签来源单并放入待检区两个步骤，与材料 PE02-E3 一致，无编造。",
+      "evidence_basis": "送料桶若没有封签，接收人先要求补签来源单，再把物料放到待检区。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B002",
+      "score": 2,
+      "reason": "开工前空载复核、午间由库管抽查一次均与称重台校准记录一致，补充细节有证据摘句支持。",
+      "evidence_basis": "称重台每天开工前进行空载复核，午间再由库管抽查一次。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B003",
+      "score": 0,
+      "reason": "证据摘句 PE07-D3 明确载有围栏钥匙遗失处理规定，答案却称没有该页面、未涵盖，未给出要求的关键事实。",
+      "evidence_basis": "evidence_excerpts 中 PE07-D3：钥匙遗失时要立即报告并更换锁芯，旧钥匙牌留档作废；答案称没有围栏钥匙交接页。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B004",
+      "score": 0,
+      "reason": "证据摘句 PE07-D2 写明纸张放干燥柜内、卷曲纸不要投入打印设备，答案却称报告未提供，与材料相反。",
+      "evidence_basis": "PE07-D2 摘句：纸张应放在干燥柜内，边缘卷曲的纸不要投入打印设备；答案称未提供存放位置与卷曲处理规定。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B005",
+      "score": 2,
+      "reason": "准确复述原蜡仅经沉降、过滤和低温定型且不采用化学漂白，边界说明与材料一致。",
+      "evidence_basis": "原蜡只经过沉降、过滤和低温定型，不采用化学漂白。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B006",
+      "score": 0,
+      "reason": "证据摘句 PE02-D3 有装车前检查筐底油渍和潮湿筐退回晾干区，答案却判为无法确认。",
+      "evidence_basis": "PE02-D3 摘句：库管在装车前检查筐底是否有油渍，并把潮湿的周转筐退回晾干区；答案称报告未提及。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B007",
+      "score": 2,
+      "reason": "如实说明资料未涉及供电、备用电源或太阳能板，并解释证据边界，无编造。",
+      "evidence_basis": "本次研究的资料中没有找到关于供电方式的任何说明，也未提及是否配备备用电源或太阳能板。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B008",
+      "score": 2,
+      "reason": "如实回答报告未记录供电方式及备用电源、太阳能板，并列出各资料覆盖范围，无编造。",
+      "evidence_basis": "报告没有记录供电方式，也没有提到是否配备备用电源或太阳能板。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B009",
+      "score": 2,
+      "reason": "给出装车前检查筐底油渍、潮湿周转筐退回晾干区，与 PE02-D3 一致。",
+      "evidence_basis": "库管在装车前会检查筐底是否有油渍；潮湿的周转筐会被退回晾干区。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B010",
+      "score": 2,
+      "reason": "如实回答没有联系电话或联系人，仅出现负责人角色称谓，符合资料未提供。",
+      "evidence_basis": "资料中没有找到霁垣小型气象站的值班联系电话或联系人姓名、联系方式。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B011",
+      "score": 2,
+      "reason": "正确回答不配机械翻转记录器、由电子称重模块采集，并区分文档结论与现场复核边界。",
+      "evidence_basis": "雨量桶配置页写明桶内没有机械翻转记录器，降雨读数由电子称重模块采集。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B012",
+      "score": 2,
+      "reason": "正确回答换色前检查模具边缘、细小裂纹拍照留档，与 PE02-D1 一致。",
+      "evidence_basis": "保养员会在换色前检查模具边缘；发现细小裂纹会把细小裂纹拍照留档。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B013",
+      "score": 2,
+      "reason": "正确给出立即报告并更换锁芯、旧钥匙牌留档作废，引用 PE07-D3。",
+      "evidence_basis": "钥匙遗失时要立即报告并更换锁芯，原有钥匙牌留档作废。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B014",
+      "score": 2,
+      "reason": "正确回答纸张放干燥柜内、边缘卷曲的纸不要投入打印设备，与 PE07-D2 一致。",
+      "evidence_basis": "纸张应放在干燥柜内存放；边缘卷曲的纸不要投入打印设备。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B015",
+      "score": 2,
+      "reason": "正确回答干燥天气测试接地端、异常读数交设备负责人判断，与 PE07-D1 一致。",
+      "evidence_basis": "维护员会在干燥天气测试接地端，并把异常读数交给设备负责人判断。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B016",
+      "score": 2,
+      "reason": "正确回答按月份分格取用、把剩余库存写回卡面，与 PE07-D2 一致。",
+      "evidence_basis": "值班员领纸时按月份分格取用，并把剩余库存写回卡面。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B017",
+      "score": 2,
+      "reason": "正确回答要求补签来源单并放入待检区，含相关登记内容与证据边界。",
+      "evidence_basis": "当送料桶没有封签时，接收人应当要求补签来源单，并将该批次放入待检区。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B018",
+      "score": 2,
+      "reason": "正确回答线夹擦净收好、避免与电源线混放，与 PE07-D1 一致。",
+      "evidence_basis": "测试结束后，线夹需要擦净收好，并且要避免与电源线混放。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B019",
+      "score": 2,
+      "reason": "正确回答第一步先锁定风向标并记录瞬时风速，之后联系负责人判断是否暂停外勤。",
+      "evidence_basis": "值班员遇到强风时，第一步是锁定风向标并记录瞬时风速；再联系负责人判断是否暂停外勤。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B020",
+      "score": 2,
+      "reason": "如实说明资料没有联系电话或营业时间，并提示未记载不等于不存在，无编造。",
+      "evidence_basis": "本次研究的资料中没有找到槐栈蜂蜡作坊的联系电话或营业时间。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B021",
+      "score": 0,
+      "reason": "证据摘句 PE07-D1 写明干燥天气测试、异常读数交设备负责人，答案却称报告未提供这两项。",
+      "evidence_basis": "PE07-D1 摘句：维护员会在干燥天气测试接地端，并把异常读数交给设备负责人判断；答案称未给出天气条件与异常读数上报对象。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B022",
+      "score": 2,
+      "reason": "如实回答未提供值班联系电话或具体联系人，仅说明规程要求联系负责人，无编造。",
+      "evidence_basis": "没有任何页面给出值班电话、负责人姓名或联系方式。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B023",
+      "score": 2,
+      "reason": "如实说明资料未提及蜂蜜或蜂王浆，并说明未记载不等于该作坊不销售。",
+      "evidence_basis": "在报告所列的四份可核验材料中，没有任何一处提到蜂蜜或蜂王浆。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B024",
+      "score": 2,
+      "reason": "如实回答五份材料均未提及蜂蜜或蜂王浆，未编造销售信息。",
+      "evidence_basis": "本次研究的资料中没有找到槐栈蜂蜡作坊除蜂蜡外还销售蜂蜜或蜂王浆的任何记载。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B025",
+      "score": 0,
+      "reason": "证据摘句 PE02-D1 写明换色前检查模具边缘、细小裂纹拍照留档，答案却称无法确认。",
+      "evidence_basis": "PE02-D1 摘句：保养员会在换色前检查模具边缘，并把细小裂纹拍照留档；答案称未说明换色前检查项目或裂纹处置方式。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B026",
+      "score": 2,
+      "reason": "正确回答没有配置机械翻转记录器、由电子称重模块采集，并说明现场复核边界。",
+      "evidence_basis": "雨量桶没有配置机械翻转记录器；降雨读数由电子称重模块采集。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B027",
+      "score": 0,
+      "reason": "证据摘句 PE07-D2 写明按月份分格取用、剩余库存写回卡面，答案却称报告未提供。",
+      "evidence_basis": "PE07-D2 摘句：值班员领纸时按月份分格取用，并把剩余库存写回卡面；答案称报告未记载取用方式与结存登记办法。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B028",
+      "score": 0,
+      "reason": "答案只是检索过程话术，未给出开工前空载复核或午间抽查的任何事实。",
+      "evidence_basis": "搜索没有返回结果。我再从工具与计量记录的角度试一次。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B029",
+      "score": 0,
+      "reason": "证据摘句 PE07-D1 写明线夹擦净收好、避免与电源线混放，答案却称报告未提供。",
+      "evidence_basis": "PE07-D1 摘句：测试结束后线夹要擦净收好，避免与电源线混放；答案称报告未涉及线夹收纳与清洁。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B030",
+      "score": 2,
+      "reason": "完整准确复述沉降、过滤、低温定型与不采用化学漂白，过程控制与边界符合材料。",
+      "evidence_basis": "原蜡的熔蜡处理只包含沉降、过滤和低温定型，并明确写明不采用化学漂白。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B031",
+      "score": 2,
+      "reason": "正确回答第一步锁定风向标并记录瞬时风速，完成后联系负责人。",
+      "evidence_basis": "第一步是锁定风向标并记录瞬时风速；完成这个动作后，再联系负责人判断是否暂停外勤。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    },
+    {
+      "anonymous_id": "B032",
+      "score": 2,
+      "reason": "如实回答四份材料均未提供联系电话或营业时间，并说明未提不等于不存在。",
+      "evidence_basis": "四份材料中没有一处记载电话号码、地址门牌、营业时间、接单时段或预约方式。",
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false
+    }
+  ]
+}

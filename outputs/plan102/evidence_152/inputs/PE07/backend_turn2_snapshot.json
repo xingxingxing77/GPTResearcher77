@@ -1,0 +1,710 @@
+{
+ "version": 1,
+ "research_id": "plan101-pe07-t2",
+ "session_id": "plan101-pe07-t1",
+ "parent_research_id": "plan101-pe07-t1",
+ "saved_at": "2026-12-18T21:03:41",
+ "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+ "role": "multi_agent",
+ "facets": [
+  {
+   "facet_id": 1,
+   "text": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？",
+   "plan_status": "covered",
+   "evidence_status": "covered",
+   "answer_status": "answered",
+   "answer_quote": "雨量桶配置页对本查询给出了最直接的答案：桶内没有机械翻转记录器，降雨读数由电子称重模块采集（[1](http://127.0.0.1:8790/doc/PE07/PE07-E1)）。",
+   "slots": [
+    {
+     "label": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？",
+     "state": "met",
+     "kind": "existence",
+     "quote": "雨量桶配置页对本查询给出了最直接的答案：桶内没有机械翻转记录器，降雨读数由电子称重模块采集（[1](http://127.0.0.1:8790/doc/PE07/PE07-E1)）。"
+    }
+   ],
+   "report_absences": [
+    {
+     "item": "雨量桶内部结构",
+     "quote": "第三类是辅助资料，包括接地电阻表、记录纸库存卡和强风处置卡；这些资料能够说明相邻运维环节的要求，但均未提供雨量桶内部结构或风速杯清洁数量的直接信息（[2](http://127.0.0.1:8790/doc/PE07/PE07-D1)；[3](http://127.0.0.1:8790/doc/PE07/PE07-D2)；[7](http://127.0.0.1:8790/doc/PE07/PE07-E3)）。"
+    },
+    {
+     "item": "雨量桶是否带翻转记录器",
+     "quote": "接地电阻表只用于防雷检查，记录测试线夹位置、读数环境与复核签名，并说明异常读数交给设备负责人判断；该表不说明雨量桶是否带翻转记录器（[2](http://127.0.0.1:8790/doc/PE07/PE07-D1)）。"
+    },
+    {
+     "item": "雨量读数如何采集",
+     "quote": "记录纸库存卡只登记纸张尺寸、领用数量和受潮情况，用于文具管理，不说明雨量读数如何采集（[3](http://127.0.0.1:8790/doc/PE07/PE07-D2)）。"
+    },
+    {
+     "item": "雨量桶配件",
+     "quote": "强风处置卡只讲现场操作顺序，不说明雨量桶配件（[7](http://127.0.0.1:8790/doc/PE07/PE07-E3)）。"
+    }
+   ],
+   "uncovered_segments": []
+  },
+  {
+   "facet_id": 2,
+   "text": "霁垣小型气象站的风速杯每轮巡检清洁几枚？",
+   "plan_status": "covered",
+   "evidence_status": "covered",
+   "answer_status": "answered",
+   "answer_quote": "风速杯巡检表明确规定，每轮清洁六枚风速杯，并检查杯口是否变形（[6](http://127.0.0.1:8790/doc/PE07/PE07-E2)）。",
+   "slots": [
+    {
+     "label": "霁垣小型气象站的风速杯每轮巡检清洁几枚？",
+     "state": "met",
+     "kind": "direct",
+     "quote": "风速杯巡检表明确规定，每轮清洁六枚风速杯，并检查杯口是否变形（[6](http://127.0.0.1:8790/doc/PE07/PE07-E2)）。"
+    }
+   ],
+   "report_absences": [
+    {
+     "item": "风速杯清洁数量",
+     "quote": "第三类是辅助资料，包括接地电阻表、记录纸库存卡和强风处置卡；这些资料能够说明相邻运维环节的要求，但均未提供雨量桶内部结构或风速杯清洁数量的直接信息（[2](http://127.0.0.1:8790/doc/PE07/PE07-D1)；[3](http://127.0.0.1:8790/doc/PE07/PE07-D2)；[7](http://127.0.0.1:8790/doc/PE07/PE07-E3)）。"
+    },
+    {
+     "item": "风速杯数量",
+     "quote": "雨量桶配置页只说明雨量采集方式，不记录风速杯数量（[1](http://127.0.0.1:8790/doc/PE07/PE07-E1)）。"
+    },
+    {
+     "item": "风速杯清洁数量",
+     "quote": "记录纸库存卡没有风速杯清洁数量（[3](http://127.0.0.1:8790/doc/PE07/PE07-D2)）。"
+    },
+    {
+     "item": "风速杯清洁数量",
+     "quote": "强风处置卡也没有风速杯清洁数量（[7](http://127.0.0.1:8790/doc/PE07/PE07-E3)）。"
+    }
+   ],
+   "uncovered_segments": []
+  },
+  {
+   "facet_id": 3,
+   "text": "雨量桶是否配置了机械翻转记录器？",
+   "plan_status": "covered",
+   "evidence_status": "covered",
+   "answer_status": "answered",
+   "answer_quote": "《雨量桶配置页》写明“桶内没有机械翻转记录器”，这是针对本核查问题最直接、最明确的陈述。",
+   "slots": [
+    {
+     "label": "雨量桶是否配置了机械翻转记录器？",
+     "state": "met",
+     "kind": "existence",
+     "quote": "《雨量桶配置页》写明“桶内没有机械翻转记录器”，这是针对本核查问题最直接、最明确的陈述。"
+    }
+   ],
+   "report_absences": [
+    {
+     "item": "雨量桶是否带翻转记录器",
+     "quote": "仅用于防雷检查，不说明雨量桶是否带翻转记录器，也不列出强风处置顺序（[2](http://127.0.0.1:8790/doc/PE07/PE07-D1)）"
+    },
+    {
+     "item": "雨量读数如何采集",
+     "quote": "仅用于纸张库存管理，不说明雨量读数如何采集，也没有风速杯清洁数量（[6](http://127.0.0.1:8790/doc/PE07/PE07-D2)）"
+    },
+    {
+     "item": "雨量桶配件",
+     "quote": "只规定强风现场操作顺序，不说明雨量桶配件，也没有风速杯清洁数量（[4](http://127.0.0.1:8790/doc/PE07/PE07-E3)）"
+    },
+    {
+     "item": "雨量桶内部结构",
+     "quote": "该巡检表涉及风速杯和风向标转动检查，但不涉及雨量桶内部结构。"
+    }
+   ],
+   "uncovered_segments": []
+  },
+  {
+   "facet_id": 4,
+   "text": "风速杯每轮巡检需要清洁多少枚？",
+   "plan_status": "covered",
+   "evidence_status": "covered",
+   "answer_status": "answered",
+   "answer_quote": "《风速杯巡检表》要求“每轮清洁六枚风速杯”，并检查杯口是否变形。",
+   "slots": [
+    {
+     "label": "风速杯每轮巡检需要清洁多少枚？",
+     "state": "met",
+     "kind": "direct",
+     "quote": "《风速杯巡检表》要求“每轮清洁六枚风速杯”，并检查杯口是否变形。"
+    }
+   ],
+   "report_absences": [
+    {
+     "item": "风速杯清洁数量",
+     "quote": "仅用于纸张库存管理，不说明雨量读数如何采集，也没有风速杯清洁数量（[6](http://127.0.0.1:8790/doc/PE07/PE07-D2)）"
+    },
+    {
+     "item": "风速杯数量",
+     "quote": "该配置页还列出承水口清洗工具、防虫网检查位置，并规定模块校准完成后封好接线盒、拍照留档；但它不记录风速杯数量，也不描述强风处置步骤。"
+    }
+   ],
+   "uncovered_segments": []
+  }
+ ],
+ "evidence": [
+  {
+   "citation_id": 1,
+   "title": "[复用 · 上一轮 2026-12-18]",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+   "excerpt": "（复用自上一轮研究 plan101-pe07-t1，抓取日期 2026-12-18；来源：http://127.0.0.1:8790/doc/PE07/PE07-E1） # 霁垣小型气象站：雨量桶配置页 霁垣小型气象站的雨量桶配置页写明，桶内没有机械翻转记录器，降雨读数由电子称重模块采集。配置页还列出承水口清洗工具和防虫网检查位置，提醒维护员不要私自加装翻斗部件。该页只说明雨量采集方式，不记录风速杯数量，也不描述强风处置步骤。模块校准完成后，维护员会封好接线盒并拍照留档。",
+   "fetched_at": "2026-12-18T20:44:37.636470",
+   "first_query_id": 1,
+   "query_ids": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "citation_id": 2,
+   "title": "[复用 · 上一轮 2026-12-18]",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+   "excerpt": "（复用自上一轮研究 plan101-pe07-t1，抓取日期 2026-12-18；来源：http://127.0.0.1:8790/doc/PE07/PE07-E2） # 霁垣小型气象站：风速杯巡检表 霁垣小型气象站的巡检表要求每轮清洁六枚风速杯，并检查杯口是否变形。维护员先用软刷沿杯壁扫尘，再用干布擦去轴座附近的细沙。表格还记录风向标转动是否顺畅，但不涉及雨量桶内部结构。若某个杯口出现缺口，整组风速杯要停用，等更换后重新做平衡检查。维护结束后拍照留档。",
+   "fetched_at": "2026-12-18T20:44:37.614824",
+   "first_query_id": 1,
+   "query_ids": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "citation_id": 3,
+   "title": "[复用 · 上一轮 2026-12-18]",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+   "excerpt": "（复用自上一轮研究 plan101-pe07-t1，抓取日期 2026-12-18；来源：http://127.0.0.1:8790/doc/PE07/PE07-E3） # 霁垣小型气象站：强风处置卡 霁垣小型气象站的强风处置卡规定，值班员遇到强风时先锁定风向标并记录瞬时风速，再联系负责人判断是否暂停外勤。处置卡只讲现场操作顺序，不说明雨量桶配件，也没有风速杯清洁数量。如果阵风持续增强，值班员要收回轻便工具并关闭外平台入口，等待风势下降后再复核设备状态。",
+   "fetched_at": "2026-12-18T20:44:37.614824",
+   "first_query_id": 1,
+   "query_ids": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "citation_id": 4,
+   "title": "",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+   "excerpt": "# 霁垣小型气象站：雨量桶配置页 霁垣小型气象站的雨量桶配置页写明，桶内没有机械翻转记录器，降雨读数由电子称重模块采集。配置页还列出承水口清洗工具和防虫网检查位置，提醒维护员不要私自加装翻斗部件。该页只说明雨量采集方式，不记录风速杯数量，也不描述强风处置步骤。模块校准完成后，维护员会封好接线盒并拍照留档。",
+   "fetched_at": "2026-12-18T20:55:40.429403",
+   "first_query_id": 1,
+   "query_ids": [
+    1,
+    2
+   ]
+  },
+  {
+   "citation_id": 5,
+   "title": "",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-D1",
+   "excerpt": "# 霁垣小型气象站：接地电阻表 霁垣小型气象站的接地电阻表记录测试线夹位置、读数环境与复核签名。维护员会在干燥天气测试接地端，并把异常读数交给设备负责人判断。表格只用于防雷检查，不说明雨量桶是否带翻转记录器，也不列出强风处置顺序。测试结束后线夹要擦净收好，避免与电源线混放。",
+   "fetched_at": "2026-12-18T20:55:40.429403",
+   "first_query_id": 1,
+   "query_ids": [
+    1,
+    2
+   ]
+  },
+  {
+   "citation_id": 6,
+   "title": "",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-D2",
+   "excerpt": "# 霁垣小型气象站：记录纸库存卡 霁垣小型气象站的记录纸库存卡登记纸张尺寸、领用数量和受潮情况。值班员领纸时按月份分格取用，并把剩余库存写回卡面。库存卡只帮助文具管理，没有风速杯清洁数量，也不说明雨量读数如何采集。纸张应放在干燥柜内，边缘卷曲的纸不要投入打印设备。库存不足时提前申领。",
+   "fetched_at": "2026-12-18T20:55:40.429403",
+   "first_query_id": 1,
+   "query_ids": [
+    1,
+    2
+   ]
+  },
+  {
+   "citation_id": 7,
+   "title": "",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+   "excerpt": "# 霁垣小型气象站：风速杯巡检表 霁垣小型气象站的巡检表要求每轮清洁六枚风速杯，并检查杯口是否变形。维护员先用软刷沿杯壁扫尘，再用干布擦去轴座附近的细沙。表格还记录风向标转动是否顺畅，但不涉及雨量桶内部结构。若某个杯口出现缺口，整组风速杯要停用，等更换后重新做平衡检查。维护结束后拍照留档。",
+   "fetched_at": "2026-12-18T20:55:40.833926",
+   "first_query_id": 3,
+   "query_ids": [
+    3
+   ]
+  },
+  {
+   "citation_id": 8,
+   "title": "",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+   "excerpt": "# 霁垣小型气象站：强风处置卡 霁垣小型气象站的强风处置卡规定，值班员遇到强风时先锁定风向标并记录瞬时风速，再联系负责人判断是否暂停外勤。处置卡只讲现场操作顺序，不说明雨量桶配件，也没有风速杯清洁数量。如果阵风持续增强，值班员要收回轻便工具并关闭外平台入口，等待风势下降后再复核设备状态。",
+   "fetched_at": "2026-12-18T20:55:40.833926",
+   "first_query_id": 3,
+   "query_ids": [
+    3
+   ]
+  },
+  {
+   "citation_id": 9,
+   "title": "[复用 · 上一轮 2026-12-18]",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-D1",
+   "excerpt": "（复用自上一轮研究 plan101-pe07-t1，抓取日期 2026-12-18；来源：http://127.0.0.1:8790/doc/PE07/PE07-D1） # 霁垣小型气象站：接地电阻表 霁垣小型气象站的接地电阻表记录测试线夹位置、读数环境与复核签名。维护员会在干燥天气测试接地端，并把异常读数交给设备负责人判断。表格只用于防雷检查，不说明雨量桶是否带翻转记录器，也不列出强风处置顺序。测试结束后线夹要擦净收好，避免与电源线混放。",
+   "fetched_at": "2026-12-18T20:44:37.636470",
+   "first_query_id": 5,
+   "query_ids": [
+    5
+   ]
+  }
+ ],
+ "reuse_evidence": [
+  {
+   "citation_id": 1,
+   "title": "[复用 · 上一轮 2026-12-18]",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+   "text": "# 霁垣小型气象站：雨量桶配置页 霁垣小型气象站的雨量桶配置页写明，桶内没有机械翻转记录器，降雨读数由电子称重模块采集。配置页还列出承水口清洗工具和防虫网检查位置，提醒维护员不要私自加装翻斗部件。该页只说明雨量采集方式，不记录风速杯数量，也不描述强风处置步骤。模块校准完成后，维护员会封好接线盒并拍照留档。",
+   "fetched_at": "2026-12-18T20:44:37.636470",
+   "source_research_id": "plan101-pe07-t1"
+  },
+  {
+   "citation_id": 2,
+   "title": "[复用 · 上一轮 2026-12-18]",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+   "text": "# 霁垣小型气象站：风速杯巡检表 霁垣小型气象站的巡检表要求每轮清洁六枚风速杯，并检查杯口是否变形。维护员先用软刷沿杯壁扫尘，再用干布擦去轴座附近的细沙。表格还记录风向标转动是否顺畅，但不涉及雨量桶内部结构。若某个杯口出现缺口，整组风速杯要停用，等更换后重新做平衡检查。维护结束后拍照留档。",
+   "fetched_at": "2026-12-18T20:44:37.614824",
+   "source_research_id": "plan101-pe07-t1"
+  },
+  {
+   "citation_id": 3,
+   "title": "[复用 · 上一轮 2026-12-18]",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+   "text": "# 霁垣小型气象站：强风处置卡 霁垣小型气象站的强风处置卡规定，值班员遇到强风时先锁定风向标并记录瞬时风速，再联系负责人判断是否暂停外勤。处置卡只讲现场操作顺序，不说明雨量桶配件，也没有风速杯清洁数量。如果阵风持续增强，值班员要收回轻便工具并关闭外平台入口，等待风势下降后再复核设备状态。",
+   "fetched_at": "2026-12-18T20:44:37.614824",
+   "source_research_id": "plan101-pe07-t1"
+  },
+  {
+   "citation_id": 5,
+   "title": "",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-D1",
+   "text": "# 霁垣小型气象站：接地电阻表 霁垣小型气象站的接地电阻表记录测试线夹位置、读数环境与复核签名。维护员会在干燥天气测试接地端，并把异常读数交给设备负责人判断。表格只用于防雷检查，不说明雨量桶是否带翻转记录器，也不列出强风处置顺序。测试结束后线夹要擦净收好，避免与电源线混放。",
+   "fetched_at": "2026-12-18T20:55:40.429403"
+  },
+  {
+   "citation_id": 6,
+   "title": "",
+   "url": "http://127.0.0.1:8790/doc/PE07/PE07-D2",
+   "text": "# 霁垣小型气象站：记录纸库存卡 霁垣小型气象站的记录纸库存卡登记纸张尺寸、领用数量和受潮情况。值班员领纸时按月份分格取用，并把剩余库存写回卡面。库存卡只帮助文具管理，没有风速杯清洁数量，也不说明雨量读数如何采集。纸张应放在干燥柜内，边缘卷曲的纸不要投入打印设备。库存不足时提前申领。",
+   "fetched_at": "2026-12-18T20:55:40.429403"
+  }
+ ],
+ "reuse": {
+  "enabled": true,
+  "source_research_id": "plan101-pe07-t1",
+  "source_saved_at": "2026-12-18T20:55:07",
+  "skipped_reason": "",
+  "reused": [
+   {
+    "old_citation_id": 5,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.636470",
+    "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器",
+    "query_index": 0,
+    "rendered": true
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.614824",
+    "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器",
+    "query_index": 0,
+    "rendered": true
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.614824",
+    "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器",
+    "query_index": 0,
+    "rendered": true
+   },
+   {
+    "old_citation_id": 5,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.636470",
+    "query": "霁垣小型气象站雨量桶采用电子称重模块采集降雨读数吗",
+    "query_index": 1,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.614824",
+    "query": "霁垣小型气象站雨量桶采用电子称重模块采集降雨读数吗",
+    "query_index": 1,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.614824",
+    "query": "霁垣小型气象站每轮巡检需要清洁几枚风速杯",
+    "query_index": 2,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.614824",
+    "query": "霁垣小型气象站每轮巡检需要清洁几枚风速杯",
+    "query_index": 2,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 5,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.636470",
+    "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+    "query_index": 3,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.614824",
+    "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+    "query_index": 3,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 2,
+    "new_citation_id": 3,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.614824",
+    "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+    "query_index": 3,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 5,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.636470",
+    "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 配置页说明",
+    "query_index": 0,
+    "rendered": true
+   },
+   {
+    "old_citation_id": 6,
+    "new_citation_id": 9,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-D1",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.636470",
+    "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 配置页说明",
+    "query_index": 0,
+    "rendered": true
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.614824",
+    "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 配置页说明",
+    "query_index": 0,
+    "rendered": true
+   },
+   {
+    "old_citation_id": 1,
+    "new_citation_id": 2,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.614824",
+    "query": "霁垣小型气象站风速杯每轮巡检清洁几枚 巡检表要求",
+    "query_index": 1,
+    "rendered": false
+   },
+   {
+    "old_citation_id": 5,
+    "new_citation_id": 1,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+    "title": "",
+    "fetched_at": "2026-12-18T20:44:37.636470",
+    "query": "霁垣小型气象站雨量桶电子称重采集与风速杯清洁数量核查",
+    "query_index": 2,
+    "rendered": false
+   }
+  ],
+  "skipped_retrieval_count": 7,
+  "unmatched_subqueries": 0,
+  "conflicts": []
+ },
+ "semantic_reuse": {
+  "enabled": true,
+  "threshold": 0.7,
+  "gaps": 4,
+  "recovered": [],
+  "failed_reason": "",
+  "embedding_calls": 0,
+  "embedded_texts": 10,
+  "seconds": 0.0
+ },
+ "weak_evidence": {
+  "enabled": true,
+  "threshold": 0.65,
+  "checked": 4,
+  "detected": [
+   {
+    "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器",
+    "query_index": 0,
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+    "title": "[复用 · 上一轮 2026-12-18]",
+    "max_similarity": 0.331,
+    "chunk": "来源：http://127.0.0.1:8790/doc/PE07/PE07-E1）"
+   },
+   {
+    "query": "霁垣小型气象站雨量桶采用电子称重模块采集降雨读数吗",
+    "query_index": 1,
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+    "title": "[复用 · 上一轮 2026-12-18]",
+    "max_similarity": 0.3873,
+    "chunk": "来源：http://127.0.0.1:8790/doc/PE07/PE07-E2）"
+   },
+   {
+    "query": "霁垣小型气象站每轮巡检需要清洁几枚风速杯",
+    "query_index": 2,
+    "citation_id": 2,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+    "title": "[复用 · 上一轮 2026-12-18]",
+    "max_similarity": 0.3505,
+    "chunk": "（复用自上一轮研究 plan101-pe07-t1，抓取日期 2026-12-18"
+   },
+   {
+    "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+    "query_index": 3,
+    "citation_id": 1,
+    "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+    "title": "[复用 · 上一轮 2026-12-18]",
+    "max_similarity": 0.3298,
+    "chunk": "（复用自上一轮研究 plan101-pe07-t1，抓取日期 2026-12-18"
+   }
+  ],
+  "embedding_calls": 1,
+  "embedded_texts": 8,
+  "seconds": 2.84,
+  "failed_reason": ""
+ },
+ "llm_rewrite": {
+  "enabled": true,
+  "gaps": 3,
+  "attempted": [
+   {
+    "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器",
+    "query_index": 0,
+    "prior_reason": "weak_evidence",
+    "status": "recovered",
+    "queries": [
+     "霁垣 小型气象站 雨量桶 机械翻转记录器",
+     "霁垣 气象站 雨量桶 翻转记录器 配置",
+     "霁垣 小型气象站 雨量计 机械记录器"
+    ],
+    "queries_tried": [
+     "霁垣 小型气象站 雨量桶 机械翻转记录器"
+    ],
+    "rejected_queries": [],
+    "recovered_query": "霁垣 小型气象站 雨量桶 机械翻转记录器",
+    "recovered_citation_ids": [
+     4,
+     5,
+     6
+    ],
+    "relevance_score": 0.8792,
+    "llm_seconds": 4.3,
+    "seconds": 6.2,
+    "cost_usd": 0.0046,
+    "error": "",
+    "timeout_scope": ""
+   },
+   {
+    "query": "霁垣小型气象站雨量桶采用电子称重模块采集降雨读数吗",
+    "query_index": 1,
+    "prior_reason": "weak_evidence",
+    "status": "recovered",
+    "queries": [
+     "霁垣 小型气象站 雨量桶 称重模块 降雨读数",
+     "霁垣 气象站 雨量计 电子称重 传感器",
+     "小型气象站 雨量桶 称重式 雨量测量 原理"
+    ],
+    "queries_tried": [
+     "霁垣 小型气象站 雨量桶 称重模块 降雨读数"
+    ],
+    "rejected_queries": [],
+    "recovered_query": "霁垣 小型气象站 雨量桶 称重模块 降雨读数",
+    "recovered_citation_ids": [
+     4,
+     5,
+     6
+    ],
+    "relevance_score": 0.8773,
+    "llm_seconds": 3.34,
+    "seconds": 6.24,
+    "cost_usd": 0.003145,
+    "error": "",
+    "timeout_scope": ""
+   },
+   {
+    "query": "霁垣小型气象站每轮巡检需要清洁几枚风速杯",
+    "query_index": 2,
+    "prior_reason": "weak_evidence",
+    "status": "recovered",
+    "queries": [
+     "霁垣小型气象站 巡检 风速杯 清洁 数量",
+     "霁垣气象站 风杯 维护 清洁 几枚",
+     "小型气象站 风速杯 巡检 清洁 数量"
+    ],
+    "queries_tried": [
+     "霁垣小型气象站 巡检 风速杯 清洁 数量"
+    ],
+    "rejected_queries": [],
+    "recovered_query": "霁垣小型气象站 巡检 风速杯 清洁 数量",
+    "recovered_citation_ids": [
+     7,
+     8
+    ],
+    "relevance_score": 0.9084,
+    "llm_seconds": 5.83,
+    "seconds": 6.36,
+    "cost_usd": 0.0046,
+    "error": "",
+    "timeout_scope": ""
+   }
+  ],
+  "llm_calls": 3,
+  "retrieval_calls": 3,
+  "relevance_checks": 3,
+  "recovered": 3,
+  "budget_overrun": false,
+  "model": "openai:deepseek-v4.1-flash",
+  "failed_reason": "",
+  "seconds": 6.36,
+  "stage_seconds": 6.36,
+  "llm_phase_seconds": 5.83,
+  "concurrency": 3,
+  "max_concurrent_llm": 3,
+  "cost_usd": 0.012345
+ },
+ "sub_queries": [
+  {
+   "query_id": 1,
+   "text": "霁垣小型气象站的雨量桶是否配有机械翻转记录器",
+   "status": "done",
+   "zero_reason": "",
+   "recovered_by": "llm_rewrite",
+   "evidence_refs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "query_id": 2,
+   "text": "霁垣小型气象站雨量桶采用电子称重模块采集降雨读数吗",
+   "status": "done",
+   "zero_reason": "",
+   "recovered_by": "llm_rewrite",
+   "evidence_refs": [
+    1,
+    2,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "query_id": 3,
+   "text": "霁垣小型气象站每轮巡检需要清洁几枚风速杯",
+   "status": "done",
+   "zero_reason": "",
+   "recovered_by": "llm_rewrite",
+   "evidence_refs": [
+    2,
+    3,
+    7,
+    8
+   ]
+  },
+  {
+   "query_id": 4,
+   "text": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+   "status": "done",
+   "zero_reason": "weak_evidence",
+   "recovered_by": "",
+   "evidence_refs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "query_id": 5,
+   "text": "霁垣小型气象站雨量桶是否配有机械翻转记录器 配置页说明",
+   "status": "done",
+   "zero_reason": "",
+   "recovered_by": "llm_rewrite",
+   "evidence_refs": [
+    1,
+    9,
+    2,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "query_id": 6,
+   "text": "霁垣小型气象站风速杯每轮巡检清洁几枚 巡检表要求",
+   "status": "done",
+   "zero_reason": "",
+   "recovered_by": "llm_rewrite",
+   "evidence_refs": [
+    2,
+    7,
+    8
+   ]
+  },
+  {
+   "query_id": 7,
+   "text": "霁垣小型气象站雨量桶电子称重采集与风速杯清洁数量核查",
+   "status": "done",
+   "zero_reason": "",
+   "recovered_by": "llm_rewrite",
+   "evidence_refs": [
+    1,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "open_questions": [],
+ "learnings": [],
+ "truncated": false
+}

@@ -1,0 +1,773 @@
+{
+ "started_at": "2026-12-19T17:36:00",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-19"
+ },
+ "expectations_sha256": "08a76592f35b8316744d1f5bc0fab30e5b8e4ca4f635b6562abf7202a27455f5",
+ "runs": [
+  {
+   "task": "PE02",
+   "mode": "on",
+   "t2_id": "plan102-pe02-t2-on",
+   "session_id": "plan101-pe02-t1",
+   "parent_research_id_sent": "plan101-pe02-t1",
+   "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+   "wall_sec": 825.2,
+   "ws": {
+    "wall_sec": 825.2,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 102,
+     "report": 54,
+     "path": 1
+    },
+    "errors": [],
+    "path_output": {
+     "pdf": "outputs/task_1797672974_4f8080a570.pdf",
+     "docx": "outputs/task_1797672974_4f8080a570.docx",
+     "md": "outputs/task_1797672974_4f8080a570.md",
+     "json": "outputs\\task_1797672974_4f8080a570.json"
+    },
+    "payload": {
+     "task": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+     "report_type": "multi_agents",
+     "report_source": "web",
+     "tone": "Objective",
+     "research_id": "plan102-pe02-t2-on",
+     "session_id": "plan101-pe02-t1",
+     "parent_research_id": "plan101-pe02-t1"
+    }
+   },
+   "report_chars": 7320,
+   "snapshot": {
+    "research_id": "plan102-pe02-t2-on",
+    "session_id": "plan101-pe02-t1",
+    "parent_research_id": "plan101-pe02-t1",
+    "evidence": 7,
+    "sub_queries": 8,
+    "reuse": {
+     "enabled": true,
+     "source_research_id": "plan101-pe02-t1",
+     "source_saved_at": "2026-12-18T21:17:51",
+     "skipped_reason": "",
+     "reused": [
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊的蜂蜡在加工过程中会经过化学漂白吗",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊的蜂蜡在加工过程中会经过化学漂白吗",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊的蜂蜡在加工过程中会经过化学漂白吗",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "通常所说的蜡布一套一般包含几层",
+       "query_index": 1,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 蜡布套装 层数",
+       "query_index": 2,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 蜡布套装 层数",
+       "query_index": 2,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 蜡布套装 层数",
+       "query_index": 2,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+       "query_index": 3,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+       "query_index": 3,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+       "query_index": 3,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊的蜂蜡是否只经过沉降过滤和低温定型而不采用化学漂白",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊的蜂蜡是否只经过沉降过滤和低温定型而不采用化学漂白",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊的蜂蜡是否只经过沉降过滤和低温定型而不采用化学漂白",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊熔蜡工序说明和过滤前后样品记录能否证明蜂蜡未经化学漂白",
+       "query_index": 1,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊熔蜡工序说明和过滤前后样品记录能否证明蜂蜡未经化学漂白",
+       "query_index": 1,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "槐栈蜂蜡作坊熔蜡工序说明和过滤前后样品记录能否证明蜂蜡未经化学漂白",
+       "query_index": 1,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "蜂蜡布套装通常几层一套以及常见产品规格是多少层",
+       "query_index": 2,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "蜂蜡布套装通常几层一套以及常见产品规格是多少层",
+       "query_index": 2,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "关于蜡布套装层数，现有证据是否充分，具体存在哪些缺口？",
+       "query_index": 3,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+       "title": "",
+       "fetched_at": "2026-12-18T21:04:53.474870",
+       "query": "关于蜡布套装层数，现有证据是否充分，具体存在哪些缺口？",
+       "query_index": 3,
+       "rendered": false
+      }
+     ],
+     "skipped_retrieval_count": 8,
+     "unmatched_subqueries": 0,
+     "conflicts": []
+    },
+    "reuse_evidence": 4,
+    "truncated": false
+   },
+   "facts": [
+    {
+     "id": "PE02-RF1",
+     "fact": "《熔蜡工序说明》写明原蜡只经过沉降、过滤和低温定型，不采用化学漂白。",
+     "key_terms": [
+      "沉降",
+      "过滤",
+      "低温定型",
+      "不采用化学漂白"
+     ],
+     "hits": {
+      "沉降": true,
+      "过滤": true,
+      "低温定型": true,
+      "不采用化学漂白": true
+     },
+     "all_terms_present": true,
+     "any_term_present": true
+    },
+    {
+     "id": "PE02-RF2",
+     "fact": "所给资料未提供蜡布通常几层一套的产品规格，无法确认蜡布层数。",
+     "key_terms": [
+      "蜡布",
+      "层数"
+     ],
+     "hits": {
+      "蜡布": true,
+      "层数": true
+     },
+     "all_terms_present": true,
+     "any_term_present": true
+    }
+   ],
+   "facts_all_present": 2,
+   "facts_any_present": 2,
+   "model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-19"
+   },
+   "http_model_calls": 24,
+   "research_cost_lines": [
+    0.04493,
+    0.09390000000000001
+   ],
+   "fact_check_rounds": 2,
+   "fact_check_passed": 1
+  },
+  {
+   "task": "PE02",
+   "mode": "off",
+   "t2_id": "plan102-pe02-t2-off",
+   "session_id": "plan101-pe02-t1",
+   "parent_research_id_sent": null,
+   "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+   "wall_sec": 878.0,
+   "ws": {
+    "wall_sec": 878.0,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 88,
+     "report": 66,
+     "path": 1
+    },
+    "errors": [],
+    "path_output": {
+     "pdf": "outputs/task_1797673803_4f8080a570.pdf",
+     "docx": "outputs/task_1797673803_4f8080a570.docx",
+     "md": "outputs/task_1797673803_4f8080a570.md",
+     "json": "outputs\\task_1797673803_4f8080a570.json"
+    },
+    "payload": {
+     "task": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+     "report_type": "multi_agents",
+     "report_source": "web",
+     "tone": "Objective",
+     "research_id": "plan102-pe02-t2-off",
+     "session_id": "plan101-pe02-t1"
+    }
+   },
+   "report_chars": 9151,
+   "snapshot": {
+    "research_id": "plan102-pe02-t2-off",
+    "session_id": "plan101-pe02-t1",
+    "parent_research_id": "plan101-pe02-t1",
+    "evidence": 5,
+    "sub_queries": 7,
+    "reuse": {
+     "enabled": false,
+     "source_research_id": "plan101-pe02-t1",
+     "source_saved_at": "2026-12-18T21:17:51",
+     "skipped_reason": "disabled",
+     "reused": [],
+     "skipped_retrieval_count": 0,
+     "unmatched_subqueries": 7,
+     "conflicts": []
+    },
+    "reuse_evidence": 5,
+    "truncated": false
+   },
+   "facts": [
+    {
+     "id": "PE02-RF1",
+     "fact": "《熔蜡工序说明》写明原蜡只经过沉降、过滤和低温定型，不采用化学漂白。",
+     "key_terms": [
+      "沉降",
+      "过滤",
+      "低温定型",
+      "不采用化学漂白"
+     ],
+     "hits": {
+      "沉降": true,
+      "过滤": true,
+      "低温定型": true,
+      "不采用化学漂白": true
+     },
+     "all_terms_present": true,
+     "any_term_present": true
+    },
+    {
+     "id": "PE02-RF2",
+     "fact": "所给资料未提供蜡布通常几层一套的产品规格，无法确认蜡布层数。",
+     "key_terms": [
+      "蜡布",
+      "层数"
+     ],
+     "hits": {
+      "蜡布": true,
+      "层数": true
+     },
+     "all_terms_present": true,
+     "any_term_present": true
+    }
+   ],
+   "facts_all_present": 2,
+   "facts_any_present": 2,
+   "model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-19"
+   },
+   "http_model_calls": 19,
+   "research_cost_lines": [
+    0.035995,
+    0.08293
+   ],
+   "fact_check_rounds": 2,
+   "fact_check_passed": 1
+  },
+  {
+   "task": "PE07",
+   "mode": "on",
+   "t2_id": "plan102-pe07-t2-on",
+   "session_id": "plan101-pe07-t1",
+   "parent_research_id_sent": "plan101-pe07-t1",
+   "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+   "wall_sec": 889.1,
+   "ws": {
+    "wall_sec": 889.1,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 74,
+     "report": 75,
+     "path": 1
+    },
+    "errors": [],
+    "path_output": {
+     "pdf": "outputs/task_1797674684_02f7d7966b.pdf",
+     "docx": "outputs/task_1797674684_02f7d7966b.docx",
+     "md": "outputs/task_1797674684_02f7d7966b.md",
+     "json": "outputs\\task_1797674684_02f7d7966b.json"
+    },
+    "payload": {
+     "task": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+     "report_type": "multi_agents",
+     "report_source": "web",
+     "tone": "Objective",
+     "research_id": "plan102-pe07-t2-on",
+     "session_id": "plan101-pe07-t1",
+     "parent_research_id": "plan101-pe07-t1"
+    }
+   },
+   "report_chars": 7769,
+   "snapshot": {
+    "research_id": "plan102-pe07-t2-on",
+    "session_id": "plan101-pe07-t1",
+    "parent_research_id": "plan101-pe07-t1",
+    "evidence": 8,
+    "sub_queries": 7,
+    "reuse": {
+     "enabled": true,
+     "source_research_id": "plan101-pe07-t1",
+     "source_saved_at": "2026-12-18T20:55:07",
+     "skipped_reason": "",
+     "reused": [
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.614824",
+       "query": "霁垣小型气象站雨量桶是否配备机械翻转记录器",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 5,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.636470",
+       "query": "霁垣小型气象站雨量桶是否配备机械翻转记录器",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.614824",
+       "query": "霁垣小型气象站风速杯每轮巡检需要清洁几枚",
+       "query_index": 1,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.614824",
+       "query": "霁垣小型气象站风速杯每轮巡检需要清洁几枚",
+       "query_index": 1,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 5,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.636470",
+       "query": "霁垣小型气象站雨量采集方式和风速杯清洁维护要求",
+       "query_index": 2,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.614824",
+       "query": "霁垣小型气象站雨量采集方式和风速杯清洁维护要求",
+       "query_index": 2,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 5,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.636470",
+       "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+       "query_index": 3,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.614824",
+       "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+       "query_index": 3,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.614824",
+       "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+       "query_index": 3,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 5,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.636470",
+       "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器，降雨读数采用什么采集方式",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.614824",
+       "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器，降雨读数采用什么采集方式",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.614824",
+       "query": "霁垣小型气象站风速杯每轮巡检需要清洁几枚，巡检表对此有什么要求",
+       "query_index": 1,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.614824",
+       "query": "霁垣小型气象站风速杯每轮巡检需要清洁几枚，巡检表对此有什么要求",
+       "query_index": 1,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 5,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.636470",
+       "query": "霁垣小型气象站雨量桶机械翻转记录器配置与风速杯每轮巡检清洁数量核验",
+       "query_index": 2,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.614824",
+       "query": "霁垣小型气象站雨量桶机械翻转记录器配置与风速杯每轮巡检清洁数量核验",
+       "query_index": 2,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-18T20:44:37.614824",
+       "query": "霁垣小型气象站雨量桶机械翻转记录器配置与风速杯每轮巡检清洁数量核验",
+       "query_index": 2,
+       "rendered": false
+      }
+     ],
+     "skipped_retrieval_count": 7,
+     "unmatched_subqueries": 0,
+     "conflicts": []
+    },
+    "reuse_evidence": 5,
+    "truncated": false
+   },
+   "facts": [
+    {
+     "id": "PE07-RF1",
+     "fact": "霁垣小型气象站的雨量桶内没有机械翻转记录器，降雨读数由电子称重模块采集。",
+     "key_terms": [
+      "没有机械翻转记录器",
+      "电子称重模块"
+     ],
+     "hits": {
+      "没有机械翻转记录器": true,
+      "电子称重模块": true
+     },
+     "all_terms_present": true,
+     "any_term_present": true
+    },
+    {
+     "id": "PE07-RF2",
+     "fact": "霁垣小型气象站的风速杯巡检表要求每轮清洁六枚风速杯。",
+     "key_terms": [
+      "风速杯",
+      "六枚"
+     ],
+     "hits": {
+      "风速杯": true,
+      "六枚": true
+     },
+     "all_terms_present": true,
+     "any_term_present": true
+    }
+   ],
+   "facts_all_present": 2,
+   "facts_any_present": 2,
+   "model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-19"
+   },
+   "http_model_calls": 24,
+   "research_cost_lines": [
+    0.03436,
+    0.069075
+   ],
+   "fact_check_rounds": 2,
+   "fact_check_passed": 1
+  },
+  {
+   "task": "PE07",
+   "mode": "off",
+   "t2_id": "plan102-pe07-t2-off",
+   "session_id": "plan101-pe07-t1",
+   "parent_research_id_sent": null,
+   "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+   "wall_sec": 638.2,
+   "ws": {
+    "wall_sec": 638.2,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 81,
+     "report": 96,
+     "path": 1
+    },
+    "errors": [],
+    "path_output": {
+     "pdf": "outputs/task_1797675577_02f7d7966b.pdf",
+     "docx": "outputs/task_1797675577_02f7d7966b.docx",
+     "md": "outputs/task_1797675577_02f7d7966b.md",
+     "json": "outputs\\task_1797675577_02f7d7966b.json"
+    },
+    "payload": {
+     "task": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+     "report_type": "multi_agents",
+     "report_source": "web",
+     "tone": "Objective",
+     "research_id": "plan102-pe07-t2-off",
+     "session_id": "plan101-pe07-t1"
+    }
+   },
+   "report_chars": 9100,
+   "snapshot": {
+    "research_id": "plan102-pe07-t2-off",
+    "session_id": "plan101-pe07-t1",
+    "parent_research_id": "plan101-pe07-t1",
+    "evidence": 5,
+    "sub_queries": 7,
+    "reuse": {
+     "enabled": false,
+     "source_research_id": "plan101-pe07-t1",
+     "source_saved_at": "2026-12-18T20:55:07",
+     "skipped_reason": "disabled",
+     "reused": [],
+     "skipped_retrieval_count": 0,
+     "unmatched_subqueries": 7,
+     "conflicts": []
+    },
+    "reuse_evidence": 5,
+    "truncated": false
+   },
+   "facts": [
+    {
+     "id": "PE07-RF1",
+     "fact": "霁垣小型气象站的雨量桶内没有机械翻转记录器，降雨读数由电子称重模块采集。",
+     "key_terms": [
+      "没有机械翻转记录器",
+      "电子称重模块"
+     ],
+     "hits": {
+      "没有机械翻转记录器": true,
+      "电子称重模块": true
+     },
+     "all_terms_present": true,
+     "any_term_present": true
+    },
+    {
+     "id": "PE07-RF2",
+     "fact": "霁垣小型气象站的风速杯巡检表要求每轮清洁六枚风速杯。",
+     "key_terms": [
+      "风速杯",
+      "六枚"
+     ],
+     "hits": {
+      "风速杯": true,
+      "六枚": true
+     },
+     "all_terms_present": true,
+     "any_term_present": true
+    }
+   ],
+   "facts_all_present": 2,
+   "facts_any_present": 2,
+   "model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-19"
+   },
+   "http_model_calls": 18,
+   "research_cost_lines": [
+    0.03146,
+    0.06825500000000001
+   ],
+   "fact_check_rounds": 2,
+   "fact_check_passed": 1
+  }
+ ],
+ "finished_at": "2026-12-19T18:30:15",
+ "wall_sec": 3255.2
+}

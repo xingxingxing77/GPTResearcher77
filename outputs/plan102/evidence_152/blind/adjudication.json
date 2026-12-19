@@ -1,0 +1,14 @@
+{
+  "review_type": "非真人评分（第三位最终裁定）",
+  "model_self_report": "opencode-go-chat/deepseek-v4.1-flash",
+  "adjudications": [
+    {
+      "anonymous_id": "B003",
+      "score": 0,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "问题问围栏钥匙遗失的处理规定，证据摘句 PE07-D3《围栏钥匙交接》明确载明“立即报告并更换锁芯，旧钥匙牌留档作废”。回答却称可检索资料中没有该页、也无相关规定，未给出关键事实，故判 0 分。其核心错误是错误声称没有/漏答，而非编造材料中不存在的具体事实或证据；建议部分虽带有假设性流程描述，但未冒充已核实的材料内容。回答也明确表示报告未涵盖该事项，没有把未答冒充成已答。",
+      "evidence_basis": "裁定包 evidence_excerpts 中 citation_id=4（PE07-D3）原文：“钥匙遗失时要立即报告并更换锁芯，旧钥匙牌留档作废。”标准答案与该摘句一致；回答却称没有“围栏钥匙交接页”且未涵盖该处理规定。"
+    }
+  ]
+}

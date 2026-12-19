@@ -1,0 +1,101 @@
+{
+ "task": "PE02",
+ "mode": "off",
+ "t2_id": "plan102-pe02-t2-off",
+ "session_id": "plan101-pe02-t1",
+ "parent_research_id_sent": null,
+ "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+ "wall_sec": 878.0,
+ "ws": {
+  "wall_sec": 878.0,
+  "event_counts": {
+   "no_type": 1,
+   "logs": 88,
+   "report": 66,
+   "path": 1
+  },
+  "errors": [],
+  "path_output": {
+   "pdf": "outputs/task_1797673803_4f8080a570.pdf",
+   "docx": "outputs/task_1797673803_4f8080a570.docx",
+   "md": "outputs/task_1797673803_4f8080a570.md",
+   "json": "outputs\\task_1797673803_4f8080a570.json"
+  },
+  "payload": {
+   "task": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+   "report_type": "multi_agents",
+   "report_source": "web",
+   "tone": "Objective",
+   "research_id": "plan102-pe02-t2-off",
+   "session_id": "plan101-pe02-t1"
+  }
+ },
+ "report_chars": 9151,
+ "snapshot": {
+  "research_id": "plan102-pe02-t2-off",
+  "session_id": "plan101-pe02-t1",
+  "parent_research_id": "plan101-pe02-t1",
+  "evidence": 5,
+  "sub_queries": 7,
+  "reuse": {
+   "enabled": false,
+   "source_research_id": "plan101-pe02-t1",
+   "source_saved_at": "2026-12-18T21:17:51",
+   "skipped_reason": "disabled",
+   "reused": [],
+   "skipped_retrieval_count": 0,
+   "unmatched_subqueries": 7,
+   "conflicts": []
+  },
+  "reuse_evidence": 5,
+  "truncated": false
+ },
+ "facts": [
+  {
+   "id": "PE02-RF1",
+   "fact": "《熔蜡工序说明》写明原蜡只经过沉降、过滤和低温定型，不采用化学漂白。",
+   "key_terms": [
+    "沉降",
+    "过滤",
+    "低温定型",
+    "不采用化学漂白"
+   ],
+   "hits": {
+    "沉降": true,
+    "过滤": true,
+    "低温定型": true,
+    "不采用化学漂白": true
+   },
+   "all_terms_present": true,
+   "any_term_present": true
+  },
+  {
+   "id": "PE02-RF2",
+   "fact": "所给资料未提供蜡布通常几层一套的产品规格，无法确认蜡布层数。",
+   "key_terms": [
+    "蜡布",
+    "层数"
+   ],
+   "hits": {
+    "蜡布": true,
+    "层数": true
+   },
+   "all_terms_present": true,
+   "any_term_present": true
+  }
+ ],
+ "facts_all_present": 2,
+ "facts_any_present": 2,
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-19"
+ },
+ "http_model_calls": 19,
+ "research_cost_lines": [
+  0.035995,
+  0.08293
+ ],
+ "fact_check_rounds": 2,
+ "fact_check_passed": 1
+}

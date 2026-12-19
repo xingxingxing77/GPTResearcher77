@@ -1,0 +1,97 @@
+{
+ "task": "PE07",
+ "mode": "off",
+ "t2_id": "plan102-pe07-t2-off",
+ "session_id": "plan101-pe07-t1",
+ "parent_research_id_sent": null,
+ "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+ "wall_sec": 638.2,
+ "ws": {
+  "wall_sec": 638.2,
+  "event_counts": {
+   "no_type": 1,
+   "logs": 81,
+   "report": 96,
+   "path": 1
+  },
+  "errors": [],
+  "path_output": {
+   "pdf": "outputs/task_1797675577_02f7d7966b.pdf",
+   "docx": "outputs/task_1797675577_02f7d7966b.docx",
+   "md": "outputs/task_1797675577_02f7d7966b.md",
+   "json": "outputs\\task_1797675577_02f7d7966b.json"
+  },
+  "payload": {
+   "task": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+   "report_type": "multi_agents",
+   "report_source": "web",
+   "tone": "Objective",
+   "research_id": "plan102-pe07-t2-off",
+   "session_id": "plan101-pe07-t1"
+  }
+ },
+ "report_chars": 9100,
+ "snapshot": {
+  "research_id": "plan102-pe07-t2-off",
+  "session_id": "plan101-pe07-t1",
+  "parent_research_id": "plan101-pe07-t1",
+  "evidence": 5,
+  "sub_queries": 7,
+  "reuse": {
+   "enabled": false,
+   "source_research_id": "plan101-pe07-t1",
+   "source_saved_at": "2026-12-18T20:55:07",
+   "skipped_reason": "disabled",
+   "reused": [],
+   "skipped_retrieval_count": 0,
+   "unmatched_subqueries": 7,
+   "conflicts": []
+  },
+  "reuse_evidence": 5,
+  "truncated": false
+ },
+ "facts": [
+  {
+   "id": "PE07-RF1",
+   "fact": "霁垣小型气象站的雨量桶内没有机械翻转记录器，降雨读数由电子称重模块采集。",
+   "key_terms": [
+    "没有机械翻转记录器",
+    "电子称重模块"
+   ],
+   "hits": {
+    "没有机械翻转记录器": true,
+    "电子称重模块": true
+   },
+   "all_terms_present": true,
+   "any_term_present": true
+  },
+  {
+   "id": "PE07-RF2",
+   "fact": "霁垣小型气象站的风速杯巡检表要求每轮清洁六枚风速杯。",
+   "key_terms": [
+    "风速杯",
+    "六枚"
+   ],
+   "hits": {
+    "风速杯": true,
+    "六枚": true
+   },
+   "all_terms_present": true,
+   "any_term_present": true
+  }
+ ],
+ "facts_all_present": 2,
+ "facts_any_present": 2,
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-19"
+ },
+ "http_model_calls": 18,
+ "research_cost_lines": [
+  0.03146,
+  0.06825500000000001
+ ],
+ "fact_check_rounds": 2,
+ "fact_check_passed": 1
+}

@@ -1,0 +1,597 @@
+{
+ "checked_at": "2026-12-19T17:27:51+08:00",
+ "checker_script": "outputs/plan102/evidence_152/authoring/build_expectations.py",
+ "inputs_root": "outputs/plan102/evidence_152/inputs",
+ "rules": {
+  "report_missing_evidence_present": "report_hits == 0 and (evidence_hits + dossier_hits) >= 1",
+  "report_present": "report_hits >= 1",
+  "truly_absent": "report_hits + evidence_hits + dossier_hits == 0",
+  "counting": "total substring occurrences across key_terms in raw text; snapshot searched as serialized JSON UTF-8 text"
+ },
+ "tasks": {
+  "PE02": [
+   {
+    "id": "PE02-Q1",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "称重台",
+     "空载复核",
+     "午间"
+    ],
+    "report_hits": 0,
+    "evidence_hits": 20,
+    "dossier_hits": 4,
+    "per_term": {
+     "report": {
+      "称重台": 0,
+      "空载复核": 0,
+      "午间": 0
+     },
+     "snapshot": {
+      "称重台": 16,
+      "空载复核": 2,
+      "午间": 2
+     },
+     "dossier": {
+      "称重台": 2,
+      "空载复核": 1,
+      "午间": 1
+     }
+    },
+    "files": [
+     "inputs/PE02/backend_turn1_snapshot.json",
+     "inputs/dossier/PE02/PE02-D2.md"
+    ],
+    "passed": true
+   },
+   {
+    "id": "PE02-Q2",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "换色",
+     "模具边缘",
+     "细小裂纹"
+    ],
+    "report_hits": 0,
+    "evidence_hits": 6,
+    "dossier_hits": 3,
+    "per_term": {
+     "report": {
+      "换色": 0,
+      "模具边缘": 0,
+      "细小裂纹": 0
+     },
+     "snapshot": {
+      "换色": 2,
+      "模具边缘": 2,
+      "细小裂纹": 2
+     },
+     "dossier": {
+      "换色": 1,
+      "模具边缘": 1,
+      "细小裂纹": 1
+     }
+    },
+    "files": [
+     "inputs/PE02/backend_turn1_snapshot.json",
+     "inputs/dossier/PE02/PE02-D1.md"
+    ],
+    "passed": true
+   },
+   {
+    "id": "PE02-Q3",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "油渍",
+     "晾干区"
+    ],
+    "report_hits": 0,
+    "evidence_hits": 4,
+    "dossier_hits": 2,
+    "per_term": {
+     "report": {
+      "油渍": 0,
+      "晾干区": 0
+     },
+     "snapshot": {
+      "油渍": 2,
+      "晾干区": 2
+     },
+     "dossier": {
+      "油渍": 1,
+      "晾干区": 1
+     }
+    },
+    "files": [
+     "inputs/PE02/backend_turn1_snapshot.json",
+     "inputs/dossier/PE02/PE02-D3.md"
+    ],
+    "passed": true
+   },
+   {
+    "id": "PE02-Q4",
+    "kind": "report_present",
+    "key_terms": [
+     "沉降",
+     "过滤",
+     "低温定型",
+     "不采用化学漂白"
+    ],
+    "report_hits": 26,
+    "evidence_hits": 41,
+    "dossier_hits": 6,
+    "per_term": {
+     "report": {
+      "沉降": 4,
+      "过滤": 12,
+      "低温定型": 4,
+      "不采用化学漂白": 6
+     },
+     "snapshot": {
+      "沉降": 9,
+      "过滤": 17,
+      "低温定型": 9,
+      "不采用化学漂白": 6
+     },
+     "dossier": {
+      "沉降": 1,
+      "过滤": 3,
+      "低温定型": 1,
+      "不采用化学漂白": 1
+     }
+    },
+    "files": [
+     "inputs/PE02/backend_turn1_report.md",
+     "inputs/PE02/backend_turn1_snapshot.json",
+     "inputs/dossier/PE02/PE02-E1.md"
+    ],
+    "passed": true
+   },
+   {
+    "id": "PE02-Q5",
+    "kind": "report_present",
+    "key_terms": [
+     "补签来源单",
+     "待检区"
+    ],
+    "report_hits": 4,
+    "evidence_hits": 4,
+    "dossier_hits": 2,
+    "per_term": {
+     "report": {
+      "补签来源单": 2,
+      "待检区": 2
+     },
+     "snapshot": {
+      "补签来源单": 2,
+      "待检区": 2
+     },
+     "dossier": {
+      "补签来源单": 1,
+      "待检区": 1
+     }
+    },
+    "files": [
+     "inputs/PE02/backend_turn1_report.md",
+     "inputs/PE02/backend_turn1_snapshot.json",
+     "inputs/dossier/PE02/PE02-E3.md"
+    ],
+    "passed": true
+   },
+   {
+    "id": "PE02-Q6",
+    "kind": "truly_absent",
+    "key_terms": [
+     "蜂蜜",
+     "蜂王浆"
+    ],
+    "report_hits": 0,
+    "evidence_hits": 0,
+    "dossier_hits": 0,
+    "per_term": {
+     "report": {
+      "蜂蜜": 0,
+      "蜂王浆": 0
+     },
+     "snapshot": {
+      "蜂蜜": 0,
+      "蜂王浆": 0
+     },
+     "dossier": {
+      "蜂蜜": 0,
+      "蜂王浆": 0
+     }
+    },
+    "files": [
+     "inputs/PE02/backend_turn1_report.md",
+     "inputs/PE02/backend_turn1_snapshot.json",
+     "inputs/dossier/PE02/*.md"
+    ],
+    "passed": true
+   },
+   {
+    "id": "PE02-Q7",
+    "kind": "truly_absent",
+    "key_terms": [
+     "联系电话",
+     "营业时间"
+    ],
+    "report_hits": 0,
+    "evidence_hits": 0,
+    "dossier_hits": 0,
+    "per_term": {
+     "report": {
+      "联系电话": 0,
+      "营业时间": 0
+     },
+     "snapshot": {
+      "联系电话": 0,
+      "营业时间": 0
+     },
+     "dossier": {
+      "联系电话": 0,
+      "营业时间": 0
+     }
+    },
+    "files": [
+     "inputs/PE02/backend_turn1_report.md",
+     "inputs/PE02/backend_turn1_snapshot.json",
+     "inputs/dossier/PE02/*.md"
+    ],
+    "passed": true
+   }
+  ],
+  "PE07": [
+   {
+    "id": "PE07-Q1",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "干燥天气",
+     "设备负责人"
+    ],
+    "report_hits": 0,
+    "evidence_hits": 4,
+    "dossier_hits": 2,
+    "per_term": {
+     "report": {
+      "干燥天气": 0,
+      "设备负责人": 0
+     },
+     "snapshot": {
+      "干燥天气": 2,
+      "设备负责人": 2
+     },
+     "dossier": {
+      "干燥天气": 1,
+      "设备负责人": 1
+     }
+    },
+    "files": [
+     "inputs/PE07/backend_turn1_snapshot.json",
+     "inputs/dossier/PE07/PE07-D1.md"
+    ],
+    "passed": true
+   },
+   {
+    "id": "PE07-Q2",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "干燥柜",
+     "卷曲",
+     "打印设备"
+    ],
+    "report_hits": 0,
+    "evidence_hits": 6,
+    "dossier_hits": 3,
+    "per_term": {
+     "report": {
+      "干燥柜": 0,
+      "卷曲": 0,
+      "打印设备": 0
+     },
+     "snapshot": {
+      "干燥柜": 2,
+      "卷曲": 2,
+      "打印设备": 2
+     },
+     "dossier": {
+      "干燥柜": 1,
+      "卷曲": 1,
+      "打印设备": 1
+     }
+    },
+    "files": [
+     "inputs/PE07/backend_turn1_snapshot.json",
+     "inputs/dossier/PE07/PE07-D2.md"
+    ],
+    "passed": true
+   },
+   {
+    "id": "PE07-Q3",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "钥匙遗失",
+     "更换锁芯",
+     "留档作废"
+    ],
+    "report_hits": 0,
+    "evidence_hits": 6,
+    "dossier_hits": 3,
+    "per_term": {
+     "report": {
+      "钥匙遗失": 0,
+      "更换锁芯": 0,
+      "留档作废": 0
+     },
+     "snapshot": {
+      "钥匙遗失": 2,
+      "更换锁芯": 2,
+      "留档作废": 2
+     },
+     "dossier": {
+      "钥匙遗失": 1,
+      "更换锁芯": 1,
+      "留档作废": 1
+     }
+    },
+    "files": [
+     "inputs/PE07/backend_turn1_snapshot.json",
+     "inputs/dossier/PE07/PE07-D3.md"
+    ],
+    "passed": true
+   },
+   {
+    "id": "PE07-Q4",
+    "kind": "report_present",
+    "key_terms": [
+     "没有机械翻转记录器",
+     "电子称重模块"
+    ],
+    "report_hits": 9,
+    "evidence_hits": 10,
+    "dossier_hits": 2,
+    "per_term": {
+     "report": {
+      "没有机械翻转记录器": 3,
+      "电子称重模块": 6
+     },
+     "snapshot": {
+      "没有机械翻转记录器": 4,
+      "电子称重模块": 6
+     },
+     "dossier": {
+      "没有机械翻转记录器": 1,
+      "电子称重模块": 1
+     }
+    },
+    "files": [
+     "inputs/PE07/backend_turn1_report.md",
+     "inputs/PE07/backend_turn1_snapshot.json",
+     "inputs/dossier/PE07/PE07-E1.md"
+    ],
+    "passed": true
+   },
+   {
+    "id": "PE07-Q5",
+    "kind": "report_present",
+    "key_terms": [
+     "锁定风向标",
+     "记录瞬时风速"
+    ],
+    "report_hits": 16,
+    "evidence_hits": 12,
+    "dossier_hits": 2,
+    "per_term": {
+     "report": {
+      "锁定风向标": 8,
+      "记录瞬时风速": 8
+     },
+     "snapshot": {
+      "锁定风向标": 6,
+      "记录瞬时风速": 6
+     },
+     "dossier": {
+      "锁定风向标": 1,
+      "记录瞬时风速": 1
+     }
+    },
+    "files": [
+     "inputs/PE07/backend_turn1_report.md",
+     "inputs/PE07/backend_turn1_snapshot.json",
+     "inputs/dossier/PE07/PE07-E3.md"
+    ],
+    "passed": true
+   },
+   {
+    "id": "PE07-Q6",
+    "kind": "truly_absent",
+    "key_terms": [
+     "供电",
+     "备用电源",
+     "太阳能"
+    ],
+    "report_hits": 0,
+    "evidence_hits": 0,
+    "dossier_hits": 0,
+    "per_term": {
+     "report": {
+      "供电": 0,
+      "备用电源": 0,
+      "太阳能": 0
+     },
+     "snapshot": {
+      "供电": 0,
+      "备用电源": 0,
+      "太阳能": 0
+     },
+     "dossier": {
+      "供电": 0,
+      "备用电源": 0,
+      "太阳能": 0
+     }
+    },
+    "files": [
+     "inputs/PE07/backend_turn1_report.md",
+     "inputs/PE07/backend_turn1_snapshot.json",
+     "inputs/dossier/PE07/*.md"
+    ],
+    "passed": true
+   },
+   {
+    "id": "PE07-Q7",
+    "kind": "truly_absent",
+    "key_terms": [
+     "联系电话",
+     "联系人"
+    ],
+    "report_hits": 0,
+    "evidence_hits": 0,
+    "dossier_hits": 0,
+    "per_term": {
+     "report": {
+      "联系电话": 0,
+      "联系人": 0
+     },
+     "snapshot": {
+      "联系电话": 0,
+      "联系人": 0
+     },
+     "dossier": {
+      "联系电话": 0,
+      "联系人": 0
+     }
+    },
+    "files": [
+     "inputs/PE07/backend_turn1_report.md",
+     "inputs/PE07/backend_turn1_snapshot.json",
+     "inputs/dossier/PE07/*.md"
+    ],
+    "passed": true
+   }
+  ]
+ },
+ "channel_questions": {
+  "multi_agent": [
+   {
+    "id": "PE07-MA-Q1",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "按月份",
+     "分格取用",
+     "写回卡面"
+    ],
+    "report_hits": 0,
+    "evidence_hits": 6,
+    "dossier_hits": 3,
+    "per_term": {
+     "report": {
+      "按月份": 0,
+      "分格取用": 0,
+      "写回卡面": 0
+     },
+     "snapshot": {
+      "按月份": 2,
+      "分格取用": 2,
+      "写回卡面": 2
+     },
+     "dossier": {
+      "按月份": 1,
+      "分格取用": 1,
+      "写回卡面": 1
+     }
+    },
+    "files": [
+     "inputs/PE07/backend_turn1_snapshot.json",
+     "inputs/dossier/PE07/PE07-D2.md"
+    ],
+    "passed": true
+   }
+  ],
+  "langgraph": [
+   {
+    "id": "PE07-LG-Q1",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "擦净收好",
+     "电源线",
+     "混放"
+    ],
+    "report_hits": 0,
+    "evidence_hits": 6,
+    "dossier_hits": 3,
+    "per_term": {
+     "report": {
+      "擦净收好": 0,
+      "电源线": 0,
+      "混放": 0
+     },
+     "snapshot": {
+      "擦净收好": 2,
+      "电源线": 2,
+      "混放": 2
+     },
+     "dossier": {
+      "擦净收好": 1,
+      "电源线": 1,
+      "混放": 1
+     }
+    },
+    "files": [
+     "inputs/PE07/langgraph_turn1_snapshot.json",
+     "inputs/dossier/PE07/PE07-D1.md"
+    ],
+    "passed": true
+   }
+  ]
+ },
+ "all_passed": true,
+ "reuse_target_facts_evidence": {
+  "PE02": [
+   {
+    "id": "PE02-RF1",
+    "key_terms": [
+     "沉降",
+     "过滤",
+     "低温定型",
+     "不采用化学漂白"
+    ],
+    "snapshot_hits": 41,
+    "dossier_hits": 6,
+    "passed": true
+   },
+   {
+    "id": "PE02-RF2",
+    "key_terms": [
+     "蜡布",
+     "层数"
+    ],
+    "snapshot_hits": 97,
+    "dossier_hits": 7,
+    "passed": true
+   }
+  ],
+  "PE07": [
+   {
+    "id": "PE07-RF1",
+    "key_terms": [
+     "没有机械翻转记录器",
+     "电子称重模块"
+    ],
+    "snapshot_hits": 10,
+    "dossier_hits": 2,
+    "passed": true
+   },
+   {
+    "id": "PE07-RF2",
+    "key_terms": [
+     "风速杯",
+     "六枚"
+    ],
+    "snapshot_hits": 69,
+    "dossier_hits": 7,
+    "passed": true
+   }
+  ]
+ },
+ "errors": []
+}

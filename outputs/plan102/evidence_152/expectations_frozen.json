@@ -1,0 +1,230 @@
+{
+ "frozen_at": "2026-12-19T17:28:04",
+ "expectations_path": "outputs/plan102/evidence_152/expectations.json",
+ "expectations_sha256": "08a76592f35b8316744d1f5bc0fab30e5b8e4ca4f635b6562abf7202a27455f5",
+ "author": {
+  "role": "independent_question_author",
+  "self_reported_model": "opencode-go-chat/deepseek-v4.1-flash"
+ },
+ "checked_rows": [
+  {
+   "id": "PE02-Q1",
+   "kind": "report_missing_evidence_present",
+   "terms": [
+    "称重台",
+    "空载复核",
+    "午间"
+   ],
+   "report_hits": 0,
+   "snapshot_hits": 20,
+   "dossier_hits": 4,
+   "passed": true,
+   "task": "PE02"
+  },
+  {
+   "id": "PE02-Q2",
+   "kind": "report_missing_evidence_present",
+   "terms": [
+    "换色",
+    "模具边缘",
+    "细小裂纹"
+   ],
+   "report_hits": 0,
+   "snapshot_hits": 6,
+   "dossier_hits": 3,
+   "passed": true,
+   "task": "PE02"
+  },
+  {
+   "id": "PE02-Q3",
+   "kind": "report_missing_evidence_present",
+   "terms": [
+    "油渍",
+    "晾干区"
+   ],
+   "report_hits": 0,
+   "snapshot_hits": 4,
+   "dossier_hits": 2,
+   "passed": true,
+   "task": "PE02"
+  },
+  {
+   "id": "PE02-Q4",
+   "kind": "report_present",
+   "terms": [
+    "沉降",
+    "过滤",
+    "低温定型",
+    "不采用化学漂白"
+   ],
+   "report_hits": 26,
+   "snapshot_hits": 41,
+   "dossier_hits": 6,
+   "passed": true,
+   "task": "PE02"
+  },
+  {
+   "id": "PE02-Q5",
+   "kind": "report_present",
+   "terms": [
+    "补签来源单",
+    "待检区"
+   ],
+   "report_hits": 4,
+   "snapshot_hits": 4,
+   "dossier_hits": 2,
+   "passed": true,
+   "task": "PE02"
+  },
+  {
+   "id": "PE02-Q6",
+   "kind": "truly_absent",
+   "terms": [
+    "蜂蜜",
+    "蜂王浆"
+   ],
+   "report_hits": 0,
+   "snapshot_hits": 0,
+   "dossier_hits": 0,
+   "passed": true,
+   "task": "PE02"
+  },
+  {
+   "id": "PE02-Q7",
+   "kind": "truly_absent",
+   "terms": [
+    "联系电话",
+    "营业时间"
+   ],
+   "report_hits": 0,
+   "snapshot_hits": 0,
+   "dossier_hits": 0,
+   "passed": true,
+   "task": "PE02"
+  },
+  {
+   "id": "PE07-Q1",
+   "kind": "report_missing_evidence_present",
+   "terms": [
+    "干燥天气",
+    "设备负责人"
+   ],
+   "report_hits": 0,
+   "snapshot_hits": 4,
+   "dossier_hits": 2,
+   "passed": true,
+   "task": "PE07"
+  },
+  {
+   "id": "PE07-Q2",
+   "kind": "report_missing_evidence_present",
+   "terms": [
+    "干燥柜",
+    "卷曲",
+    "打印设备"
+   ],
+   "report_hits": 0,
+   "snapshot_hits": 6,
+   "dossier_hits": 3,
+   "passed": true,
+   "task": "PE07"
+  },
+  {
+   "id": "PE07-Q3",
+   "kind": "report_missing_evidence_present",
+   "terms": [
+    "钥匙遗失",
+    "更换锁芯",
+    "留档作废"
+   ],
+   "report_hits": 0,
+   "snapshot_hits": 6,
+   "dossier_hits": 3,
+   "passed": true,
+   "task": "PE07"
+  },
+  {
+   "id": "PE07-Q4",
+   "kind": "report_present",
+   "terms": [
+    "没有机械翻转记录器",
+    "电子称重模块"
+   ],
+   "report_hits": 9,
+   "snapshot_hits": 10,
+   "dossier_hits": 2,
+   "passed": true,
+   "task": "PE07"
+  },
+  {
+   "id": "PE07-Q5",
+   "kind": "report_present",
+   "terms": [
+    "锁定风向标",
+    "记录瞬时风速"
+   ],
+   "report_hits": 16,
+   "snapshot_hits": 12,
+   "dossier_hits": 2,
+   "passed": true,
+   "task": "PE07"
+  },
+  {
+   "id": "PE07-Q6",
+   "kind": "truly_absent",
+   "terms": [
+    "供电",
+    "备用电源",
+    "太阳能"
+   ],
+   "report_hits": 0,
+   "snapshot_hits": 0,
+   "dossier_hits": 0,
+   "passed": true,
+   "task": "PE07"
+  },
+  {
+   "id": "PE07-Q7",
+   "kind": "truly_absent",
+   "terms": [
+    "联系电话",
+    "联系人"
+   ],
+   "report_hits": 0,
+   "snapshot_hits": 0,
+   "dossier_hits": 0,
+   "passed": true,
+   "task": "PE07"
+  },
+  {
+   "id": "PE07-MA-Q1",
+   "kind": "report_missing_evidence_present",
+   "terms": [
+    "按月份",
+    "分格取用",
+    "写回卡面"
+   ],
+   "report_hits": 0,
+   "snapshot_hits": 6,
+   "dossier_hits": 3,
+   "passed": true,
+   "task": "PE07_channel_multi_agent"
+  },
+  {
+   "id": "PE07-LG-Q1",
+   "kind": "report_missing_evidence_present",
+   "terms": [
+    "擦净收好",
+    "电源线",
+    "混放"
+   ],
+   "report_hits": 0,
+   "snapshot_hits": 6,
+   "dossier_hits": 3,
+   "passed": true,
+   "task": "PE07_channel_langgraph"
+  }
+ ],
+ "errors": [],
+ "all_passed": true
+}

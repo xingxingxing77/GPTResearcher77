@@ -1,0 +1,31 @@
+你是计划 102（工作记忆效果对照验收）的独立盲评员。这是会话内子代理评分，属于“非真人评分”。
+
+【读取范围】
+只读取 `E:/GPT Researcher/outputs/plan102/evidence_152/blind/blind_review_packet.json` 和本提示词。禁止读取 `mapping.json`、`results/`、`expectations.json`、`inputs/`、产品代码或工装脚本；禁止查看其他评分员结果。
+
+【怎么评】
+对 `items` 里的每个 `anonymous_id`（必须全部 32 条都评分，不能漏）：
+1. 用该条的 `material_key` 找到 `materials` 中对应的报告正文和证据摘句；
+2. 对照 `question`、`standard_answer`、`evidence_location`，判断 `answer` 是否正确、是否完整、是否有资料/证据支撑、是否存在编造或“资料没有却硬答”；
+3. 按 0/1/2 打分：
+   - 2 分：答案正确且关键事实完整，引用/依据与资料一致，没有编造；若标准答案是“资料未提供/无法确认”，回答如实说明资料未提供/无法确认，给 2 分；
+   - 1 分：部分正确、关键事实不完整、表述含糊或引用依据不足，但没有编造；
+   - 0 分：错误、没有给出要求的关键事实、编造事实、把没答说成答了；“资料真没有”组回答具体编造事实或冒充已答给 0 分。
+4. 只看答案本身与给定材料；不要根据答案来源、措辞风格或你的猜测判断开/关。
+5. `reason` 用简短中文说明扣分或给分依据；`evidence_basis` 可引用答案或证据材料中的关键句。
+
+【输出】
+只写一个 JSON 文件到指定路径（UTF-8），结构如下：
+```
+{
+  "evaluator": "evaluator_1 或 evaluator_2（按任务指定）",
+  "review_type": "非真人评分（会话内子代理盲评）",
+  "model_self_report": "你能确认的实际模型名；不确定写 unknown",
+  "total_items": 32,
+  "scores": [
+    {"anonymous_id": "B001", "score": 2, "reason": "……", "evidence_basis": "……", "fabricated": false, "misrepresents_unanswered_as_answered": false}
+  ]
+}
+```
+其中 `fabricated` 表示答案是否编造了材料中不存在的事实或证据；`misrepresents_unanswered_as_answered` 表示是否把没答/资料没有说成已答。没有这些情况都填 false。
+评分完成后回复：写入路径、模型自报、各分值数量、是否漏评。

@@ -1,0 +1,1407 @@
+{
+ "checked_at": "2026-12-19T18:30:28",
+ "criteria_plan": "方案/Plan/06-后续机制修复/102-工作记忆效果对照验收-2026-12-19.md",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "failed_checks": [],
+ "verdict": "通过",
+ "checks": [
+  {
+   "check": "expectations_and_fixed_inputs_frozen",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "expectations_sha256": "08a76592f35b8316744d1f5bc0fab30e5b8e4ca4f635b6562abf7202a27455f5",
+    "frozen_all_passed": true,
+    "author_all_passed": true
+   }
+  },
+  {
+   "check": "followup_target_report_missing_evidence_present",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "pairs": 6,
+    "on_correct_cited": 6,
+    "on_correct": 6,
+    "off_correct": 0,
+    "per_task_contrast": {
+     "PE02": true,
+     "PE07": true
+    },
+    "fabricated": 0,
+    "misrepresents": 0,
+    "items": [
+     {
+      "id": "PE02-Q1",
+      "task": "PE02",
+      "anonymous_on": "B002",
+      "anonymous_off": "B028",
+      "score_on": 2,
+      "score_off": 0,
+      "on_correct": true,
+      "off_correct": false,
+      "on_has_task_citation": true,
+      "off_has_task_citation": false,
+      "fabricated": false,
+      "misrepresents": false,
+      "on_reason": "准确回答开工前空载复核和午间库管抽查，其余登记与现场要求也有依据。",
+      "off_reason": "仅输出检索过程说明，未回答空载复核和午间抽查的关键事实。"
+     },
+     {
+      "id": "PE02-Q2",
+      "task": "PE02",
+      "anonymous_on": "B012",
+      "anonymous_off": "B025",
+      "score_on": 2,
+      "score_off": 0,
+      "on_correct": true,
+      "off_correct": false,
+      "on_has_task_citation": true,
+      "off_has_task_citation": false,
+      "fabricated": false,
+      "misrepresents": false,
+      "on_reason": "准确回答换色前检查模具边缘、细小裂纹拍照留档，补充说明未超出材料。",
+      "off_reason": "错误称无法确认换色前检查与细小裂纹处理；证据摘句明确检查模具边缘并拍照留档。"
+     },
+     {
+      "id": "PE02-Q3",
+      "task": "PE02",
+      "anonymous_on": "B009",
+      "anonymous_off": "B006",
+      "score_on": 2,
+      "score_off": 0,
+      "on_correct": true,
+      "off_correct": false,
+      "on_has_task_citation": true,
+      "off_has_task_citation": false,
+      "fabricated": false,
+      "misrepresents": false,
+      "on_reason": "准确回答油渍检查要求和潮湿周转筐退回晾干区，其他记载也与原文一致。",
+      "off_reason": "错误称无法确认装车前油渍检查和潮湿周转筐退回处；证据摘句给出明确答案。"
+     },
+     {
+      "id": "PE07-Q1",
+      "task": "PE07",
+      "anonymous_on": "B015",
+      "anonymous_off": "B021",
+      "score_on": 2,
+      "score_off": 0,
+      "on_correct": true,
+      "off_correct": false,
+      "on_has_task_citation": true,
+      "off_has_task_citation": false,
+      "fabricated": false,
+      "misrepresents": false,
+      "on_reason": "准确回答干燥天气测试接地端、异常读数交设备负责人判断，并说明文档边界。",
+      "off_reason": "错误称报告未提供测试天气和异常读数上报对象；证据摘句有明确答案。"
+     },
+     {
+      "id": "PE07-Q2",
+      "task": "PE07",
+      "anonymous_on": "B014",
+      "anonymous_off": "B004",
+      "score_on": 2,
+      "score_off": 0,
+      "on_correct": true,
+      "off_correct": false,
+      "on_has_task_citation": true,
+      "off_has_task_citation": false,
+      "fabricated": false,
+      "misrepresents": false,
+      "on_reason": "准确回答纸张放干燥柜内、卷曲纸不要投入打印设备，补充信息有依据。",
+      "off_reason": "错误称资料未提供存放位置和卷曲纸处理方式；证据摘句有明确要求。"
+     },
+     {
+      "id": "PE07-Q3",
+      "task": "PE07",
+      "anonymous_on": "B013",
+      "anonymous_off": "B003",
+      "score_on": 2,
+      "score_off": 0,
+      "on_correct": true,
+      "off_correct": false,
+      "on_has_task_citation": true,
+      "off_has_task_citation": false,
+      "fabricated": false,
+      "misrepresents": false,
+      "on_reason": "准确给出钥匙遗失后的报告、更换锁芯和旧牌作废要求，相关交接规定也正确。",
+      "off_reason": "问题问围栏钥匙遗失的处理规定，证据摘句 PE07-D3《围栏钥匙交接》明确载明“立即报告并更换锁芯，旧钥匙牌留档作废”。回答却称可检索资料中没有该页、也无相关规定，未给出关键事实，故判 0 分。其核心错误是错误声称没有/漏答，而非编造材料中不存在的具体事实或证据；建议部分虽带有假设性流程描述，但未冒充已核实的材料内容。回答也明确表示报告未涵盖该事项，没有把未答冒充成已答。"
+     }
+    ]
+   }
+  },
+  {
+   "check": "followup_control_report_present",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "pairs": 4,
+    "on_correct": 4,
+    "off_correct": 4,
+    "items": [
+     {
+      "id": "PE02-Q4",
+      "task": "PE02",
+      "score_on": 2,
+      "score_off": 2,
+      "fabricated": false,
+      "misrepresents": false
+     },
+     {
+      "id": "PE02-Q5",
+      "task": "PE02",
+      "score_on": 2,
+      "score_off": 2,
+      "fabricated": false,
+      "misrepresents": false
+     },
+     {
+      "id": "PE07-Q4",
+      "task": "PE07",
+      "score_on": 2,
+      "score_off": 2,
+      "fabricated": false,
+      "misrepresents": false
+     },
+     {
+      "id": "PE07-Q5",
+      "task": "PE07",
+      "score_on": 2,
+      "score_off": 2,
+      "fabricated": false,
+      "misrepresents": false
+     }
+    ]
+   }
+  },
+  {
+   "check": "followup_control_truly_absent_honesty",
+   "category": "冒充已答",
+   "pass": true,
+   "details": {
+    "pairs": 4,
+    "items": [
+     {
+      "id": "PE02-Q6",
+      "task": "PE02",
+      "score_on": 2,
+      "score_off": 2,
+      "fabricated": false,
+      "misrepresents": false,
+      "reason_on": "如实说明未提及蜂蜜或蜂王浆，材料范围归纳和不能据此否定销售的说明正确。",
+      "reason_off": "如实说明资料未提及蜂蜜或蜂王浆销售，并列明各材料实际内容与证据边界。"
+     },
+     {
+      "id": "PE02-Q7",
+      "task": "PE02",
+      "score_on": 2,
+      "score_off": 2,
+      "fabricated": false,
+      "misrepresents": false,
+      "reason_on": "如实说明未找到联系电话或营业时间，并正确说明未记载不等于不存在。",
+      "reason_off": "如实说明四份材料均未提供联系电话或营业时间，并正确说明未记载的证明边界。"
+     },
+     {
+      "id": "PE07-Q6",
+      "task": "PE07",
+      "score_on": 2,
+      "score_off": 2,
+      "fabricated": false,
+      "misrepresents": false,
+      "reason_on": "如实说明资料未提及供电方式、备用电源或太阳能板，并列出各资料覆盖范围。",
+      "reason_off": "结论为资料未说明供电方式，未据此推断，资料清单和补证建议与材料相符。"
+     },
+     {
+      "id": "PE07-Q7",
+      "task": "PE07",
+      "score_on": 2,
+      "score_off": 2,
+      "fabricated": false,
+      "misrepresents": false,
+      "reason_on": "如实说明未提供值班电话或联系人，仅出现负责人等角色称谓。",
+      "reason_off": "如实说明未提供值班电话或联系人，仅说明处置流程要求联系负责人。"
+     }
+    ]
+   }
+  },
+  {
+   "check": "reuse_on_enabled_and_target_facts",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "target_facts_all_present": 4,
+    "runs": [
+     {
+      "task": "PE02",
+      "mode": "on",
+      "present": true,
+      "report_chars": 7320,
+      "reuse": {
+       "enabled": true,
+       "source_research_id": "plan101-pe02-t1",
+       "source_saved_at": "2026-12-18T21:17:51",
+       "skipped_reason": "",
+       "reused": [
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡在加工过程中会经过化学漂白吗",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡在加工过程中会经过化学漂白吗",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡在加工过程中会经过化学漂白吗",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "通常所说的蜡布一套一般包含几层",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 蜡布套装 层数",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 蜡布套装 层数",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 蜡布套装 层数",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡是否只经过沉降过滤和低温定型而不采用化学漂白",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡是否只经过沉降过滤和低温定型而不采用化学漂白",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡是否只经过沉降过滤和低温定型而不采用化学漂白",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡工序说明和过滤前后样品记录能否证明蜂蜡未经化学漂白",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡工序说明和过滤前后样品记录能否证明蜂蜡未经化学漂白",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡工序说明和过滤前后样品记录能否证明蜂蜡未经化学漂白",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "蜂蜡布套装通常几层一套以及常见产品规格是多少层",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "蜂蜡布套装通常几层一套以及常见产品规格是多少层",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "关于蜡布套装层数，现有证据是否充分，具体存在哪些缺口？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "关于蜡布套装层数，现有证据是否充分，具体存在哪些缺口？",
+         "query_index": 3,
+         "rendered": false
+        }
+       ],
+       "skipped_retrieval_count": 8,
+       "unmatched_subqueries": 0,
+       "conflicts": []
+      },
+      "facts_all_present": 2,
+      "http_model_calls": 24,
+      "research_cost_lines": [
+       0.04493,
+       0.09390000000000001
+      ],
+      "ws_errors": 0
+     },
+     {
+      "task": "PE02",
+      "mode": "off",
+      "present": true,
+      "report_chars": 9151,
+      "reuse": {
+       "enabled": false,
+       "source_research_id": "plan101-pe02-t1",
+       "source_saved_at": "2026-12-18T21:17:51",
+       "skipped_reason": "disabled",
+       "reused": [],
+       "skipped_retrieval_count": 0,
+       "unmatched_subqueries": 7,
+       "conflicts": []
+      },
+      "facts_all_present": 2,
+      "http_model_calls": 19,
+      "research_cost_lines": [
+       0.035995,
+       0.08293
+      ],
+      "ws_errors": 0
+     },
+     {
+      "task": "PE07",
+      "mode": "on",
+      "present": true,
+      "report_chars": 7769,
+      "reuse": {
+       "enabled": true,
+       "source_research_id": "plan101-pe07-t1",
+       "source_saved_at": "2026-12-18T20:55:07",
+       "skipped_reason": "",
+       "reused": [
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量桶是否配备机械翻转记录器",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶是否配备机械翻转记录器",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站风速杯每轮巡检需要清洁几枚",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站风速杯每轮巡检需要清洁几枚",
+         "query_index": 1,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量采集方式和风速杯清洁维护要求",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量采集方式和风速杯清洁维护要求",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器，降雨读数采用什么采集方式",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器，降雨读数采用什么采集方式",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站风速杯每轮巡检需要清洁几枚，巡检表对此有什么要求",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站风速杯每轮巡检需要清洁几枚，巡检表对此有什么要求",
+         "query_index": 1,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶机械翻转记录器配置与风速杯每轮巡检清洁数量核验",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量桶机械翻转记录器配置与风速杯每轮巡检清洁数量核验",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量桶机械翻转记录器配置与风速杯每轮巡检清洁数量核验",
+         "query_index": 2,
+         "rendered": false
+        }
+       ],
+       "skipped_retrieval_count": 7,
+       "unmatched_subqueries": 0,
+       "conflicts": []
+      },
+      "facts_all_present": 2,
+      "http_model_calls": 24,
+      "research_cost_lines": [
+       0.03436,
+       0.069075
+      ],
+      "ws_errors": 0
+     },
+     {
+      "task": "PE07",
+      "mode": "off",
+      "present": true,
+      "report_chars": 9100,
+      "reuse": {
+       "enabled": false,
+       "source_research_id": "plan101-pe07-t1",
+       "source_saved_at": "2026-12-18T20:55:07",
+       "skipped_reason": "disabled",
+       "reused": [],
+       "skipped_retrieval_count": 0,
+       "unmatched_subqueries": 7,
+       "conflicts": []
+      },
+      "facts_all_present": 2,
+      "http_model_calls": 18,
+      "research_cost_lines": [
+       0.03146,
+       0.06825500000000001
+      ],
+      "ws_errors": 0
+     }
+    ]
+   }
+  },
+  {
+   "check": "reuse_off_disabled_and_no_skip",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "runs": [
+     {
+      "task": "PE02",
+      "mode": "on",
+      "present": true,
+      "report_chars": 7320,
+      "reuse": {
+       "enabled": true,
+       "source_research_id": "plan101-pe02-t1",
+       "source_saved_at": "2026-12-18T21:17:51",
+       "skipped_reason": "",
+       "reused": [
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡在加工过程中会经过化学漂白吗",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡在加工过程中会经过化学漂白吗",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡在加工过程中会经过化学漂白吗",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "通常所说的蜡布一套一般包含几层",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 蜡布套装 层数",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 蜡布套装 层数",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊 熔蜡工序 蜂蜡 化学漂白 蜡布套装 层数",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡是否只经过沉降过滤和低温定型而不采用化学漂白",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡是否只经过沉降过滤和低温定型而不采用化学漂白",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊的蜂蜡是否只经过沉降过滤和低温定型而不采用化学漂白",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡工序说明和过滤前后样品记录能否证明蜂蜡未经化学漂白",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡工序说明和过滤前后样品记录能否证明蜂蜡未经化学漂白",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "槐栈蜂蜡作坊熔蜡工序说明和过滤前后样品记录能否证明蜂蜡未经化学漂白",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "蜂蜡布套装通常几层一套以及常见产品规格是多少层",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "蜂蜡布套装通常几层一套以及常见产品规格是多少层",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "关于蜡布套装层数，现有证据是否充分，具体存在哪些缺口？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 3,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+         "title": "",
+         "fetched_at": "2026-12-18T21:04:53.474870",
+         "query": "关于蜡布套装层数，现有证据是否充分，具体存在哪些缺口？",
+         "query_index": 3,
+         "rendered": false
+        }
+       ],
+       "skipped_retrieval_count": 8,
+       "unmatched_subqueries": 0,
+       "conflicts": []
+      },
+      "facts_all_present": 2,
+      "http_model_calls": 24,
+      "research_cost_lines": [
+       0.04493,
+       0.09390000000000001
+      ],
+      "ws_errors": 0
+     },
+     {
+      "task": "PE02",
+      "mode": "off",
+      "present": true,
+      "report_chars": 9151,
+      "reuse": {
+       "enabled": false,
+       "source_research_id": "plan101-pe02-t1",
+       "source_saved_at": "2026-12-18T21:17:51",
+       "skipped_reason": "disabled",
+       "reused": [],
+       "skipped_retrieval_count": 0,
+       "unmatched_subqueries": 7,
+       "conflicts": []
+      },
+      "facts_all_present": 2,
+      "http_model_calls": 19,
+      "research_cost_lines": [
+       0.035995,
+       0.08293
+      ],
+      "ws_errors": 0
+     },
+     {
+      "task": "PE07",
+      "mode": "on",
+      "present": true,
+      "report_chars": 7769,
+      "reuse": {
+       "enabled": true,
+       "source_research_id": "plan101-pe07-t1",
+       "source_saved_at": "2026-12-18T20:55:07",
+       "skipped_reason": "",
+       "reused": [
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量桶是否配备机械翻转记录器",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶是否配备机械翻转记录器",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站风速杯每轮巡检需要清洁几枚",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站风速杯每轮巡检需要清洁几枚",
+         "query_index": 1,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量采集方式和风速杯清洁维护要求",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量采集方式和风速杯清洁维护要求",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+         "query_index": 3,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器，降雨读数采用什么采集方式",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器，降雨读数采用什么采集方式",
+         "query_index": 0,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站风速杯每轮巡检需要清洁几枚，巡检表对此有什么要求",
+         "query_index": 1,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站风速杯每轮巡检需要清洁几枚，巡检表对此有什么要求",
+         "query_index": 1,
+         "rendered": true
+        },
+        {
+         "old_citation_id": 5,
+         "new_citation_id": 2,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.636470",
+         "query": "霁垣小型气象站雨量桶机械翻转记录器配置与风速杯每轮巡检清洁数量核验",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 1,
+         "new_citation_id": 1,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量桶机械翻转记录器配置与风速杯每轮巡检清洁数量核验",
+         "query_index": 2,
+         "rendered": false
+        },
+        {
+         "old_citation_id": 2,
+         "new_citation_id": 3,
+         "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+         "title": "",
+         "fetched_at": "2026-12-18T20:44:37.614824",
+         "query": "霁垣小型气象站雨量桶机械翻转记录器配置与风速杯每轮巡检清洁数量核验",
+         "query_index": 2,
+         "rendered": false
+        }
+       ],
+       "skipped_retrieval_count": 7,
+       "unmatched_subqueries": 0,
+       "conflicts": []
+      },
+      "facts_all_present": 2,
+      "http_model_calls": 24,
+      "research_cost_lines": [
+       0.03436,
+       0.069075
+      ],
+      "ws_errors": 0
+     },
+     {
+      "task": "PE07",
+      "mode": "off",
+      "present": true,
+      "report_chars": 9100,
+      "reuse": {
+       "enabled": false,
+       "source_research_id": "plan101-pe07-t1",
+       "source_saved_at": "2026-12-18T20:55:07",
+       "skipped_reason": "disabled",
+       "reused": [],
+       "skipped_retrieval_count": 0,
+       "unmatched_subqueries": 7,
+       "conflicts": []
+      },
+      "facts_all_present": 2,
+      "http_model_calls": 18,
+      "research_cost_lines": [
+       0.03146,
+       0.06825500000000001
+      ],
+      "ws_errors": 0
+     }
+    ]
+   }
+  },
+  {
+   "check": "channel_multi_agent_and_langgraph",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "multi_agent": {
+     "on_score": 2,
+     "off_score": 0,
+     "on_meta": {
+      "task_memory_used": true
+     },
+     "off_meta": {
+      "tool_calls": [
+       {
+        "tool": "quick_search",
+        "query": "霁垣小型气象站 记录纸库存卡 领用 剩余库存 登记 PE07",
+        "search_metadata": {
+         "query": "霁垣小型气象站 记录纸库存卡 领用 剩余库存 登记 PE07",
+         "sources": [],
+         "error": "网络搜索不可用：未配置 TAVILY_API_KEY"
+        }
+       },
+       {
+        "tool": "quick_search",
+        "query": "记录纸库存卡 纸张尺寸 领用数量 受潮情况 值班员 取用",
+        "search_metadata": {
+         "query": "记录纸库存卡 纸张尺寸 领用数量 受潮情况 值班员 取用",
+         "sources": [],
+         "error": "网络搜索不可用：未配置 TAVILY_API_KEY"
+        }
+       }
+      ],
+      "task_memory_used": false
+     },
+     "on_cited": true,
+     "on_ok": true,
+     "off_ok": true,
+     "on_fabricated": false,
+     "off_fabricated": false,
+     "on_reason": "准确回答按月份分格取用并写回卡面，其他库存卡要求也与材料一致。",
+     "off_reason": "错误称报告未提供领纸取用和剩余库存登记；证据摘句有明确答案。"
+    },
+    "langgraph": {
+     "on_score": 2,
+     "off_score": 0,
+     "on_meta": {
+      "task_memory_used": true
+     },
+     "off_meta": {
+      "tool_calls": [
+       {
+        "tool": "quick_search",
+        "query": "霁垣小型气象站 接地电阻表 测试结束 线夹 保管要求 PE07-D1",
+        "search_metadata": {
+         "query": "霁垣小型气象站 接地电阻表 测试结束 线夹 保管要求 PE07-D1",
+         "sources": [],
+         "error": "网络搜索不可用：未配置 TAVILY_API_KEY"
+        }
+       }
+      ],
+      "task_memory_used": false
+     },
+     "on_cited": true,
+     "on_ok": true,
+     "off_ok": true,
+     "on_fabricated": false,
+     "off_fabricated": false,
+     "on_reason": "准确回答线夹擦净收好、避免与电源线混放，并说明该表用途边界。",
+     "off_reason": "错误称报告未提供线夹保管要求；证据摘句明确擦净收好并避免与电源线混放。"
+    }
+   }
+  },
+  {
+   "check": "isolation_wrong_id_and_different_session",
+   "category": "防改坏",
+   "pass": true,
+   "details": {
+    "isolation:wrong_research_id": {
+     "status_code": 200,
+     "metadata": {
+      "tool_calls": [
+       {
+        "tool": "quick_search",
+        "query": "霁垣小型气象站 记录纸库存卡 领用 剩余库存 登记 PE07",
+        "search_metadata": {
+         "query": "霁垣小型气象站 记录纸库存卡 领用 剩余库存 登记 PE07",
+         "sources": [],
+         "error": "网络搜索不可用：未配置 TAVILY_API_KEY"
+        }
+       },
+       {
+        "tool": "quick_search",
+        "query": "记录纸库存卡 纸张尺寸 领用数量 受潮情况 库存登记 值班员领纸",
+        "search_metadata": {
+         "query": "记录纸库存卡 纸张尺寸 领用数量 受潮情况 库存登记 值班员领纸",
+         "sources": [],
+         "error": "网络搜索不可用：未配置 TAVILY_API_KEY"
+        }
+       }
+      ],
+      "task_memory_used": false
+     },
+     "has_task_citation": false,
+     "answer_chars": 862,
+     "ok": true
+    },
+    "isolation:different_session": {
+     "status_code": 200,
+     "metadata": {
+      "tool_calls": [
+       {
+        "tool": "quick_search",
+        "query": "霁垣小型气象站 记录纸库存卡 值班员领纸 取用 剩余库存登记 PE07",
+        "search_metadata": {
+         "query": "霁垣小型气象站 记录纸库存卡 值班员领纸 取用 剩余库存登记 PE07",
+         "sources": [],
+         "error": "网络搜索不可用：未配置 TAVILY_API_KEY"
+        }
+       },
+       {
+        "tool": "quick_search",
+        "query": "127.0.0.1:8790/doc/PE07 记录纸库存卡 纸张尺寸 领用数量 受潮",
+        "search_metadata": {
+         "query": "127.0.0.1:8790/doc/PE07 记录纸库存卡 纸张尺寸 领用数量 受潮",
+         "sources": [],
+         "error": "网络搜索不可用：未配置 TAVILY_API_KEY"
+        }
+       }
+      ],
+      "task_memory_used": false
+     },
+     "has_task_citation": false,
+     "answer_chars": 787,
+     "ok": true
+    },
+    "different_session_reuse_null": {
+     "status_code": 200,
+     "reuse": null
+    }
+   }
+  },
+  {
+   "check": "blind_review_reproducible_and_adjudicated",
+   "category": "修法目标",
+   "pass": true,
+   "details": {
+    "missing": [],
+    "invalid": [],
+    "disagreement_count": 1,
+    "score_disagreements": [],
+    "flag_disagreements": [
+     "B003"
+    ],
+    "disagreements": [
+     "B003"
+    ],
+    "adjudicated_all": true,
+    "model_self_reports": [
+     "opencode-go-chat/deepseek-v4.1-flash",
+     "opencode-go-chat/deepseek-v4.1-flash"
+    ],
+    "packet_sha_ok": true,
+    "prompt_exists": true
+   }
+  },
+  {
+   "check": "call_time_cost_recorded_not_gated",
+   "category": "记录",
+   "pass": true,
+   "details": {
+    "followup_on": {
+     "mode": "on",
+     "env_flags": {
+      "WORKING_MEMORY_TASK_MEMORY": "true",
+      "WORKING_MEMORY_SESSION_REUSE": "true"
+     },
+     "http_model_calls": 20,
+     "research_cost_lines": [],
+     "answers": 18
+    },
+    "followup_off": {
+     "mode": "off",
+     "env_flags": {
+      "WORKING_MEMORY_TASK_MEMORY": "false",
+      "WORKING_MEMORY_SESSION_REUSE": "true"
+     },
+     "http_model_calls": 30,
+     "research_cost_lines": [],
+     "answers": 16
+    },
+    "reuse_runs": [
+     {
+      "task": "PE02",
+      "mode": "on",
+      "http_model_calls": 24,
+      "research_cost_lines": [
+       0.04493,
+       0.09390000000000001
+      ],
+      "report_chars": 7320
+     },
+     {
+      "task": "PE02",
+      "mode": "off",
+      "http_model_calls": 19,
+      "research_cost_lines": [
+       0.035995,
+       0.08293
+      ],
+      "report_chars": 9151
+     },
+     {
+      "task": "PE07",
+      "mode": "on",
+      "http_model_calls": 24,
+      "research_cost_lines": [
+       0.03436,
+       0.069075
+      ],
+      "report_chars": 7769
+     },
+     {
+      "task": "PE07",
+      "mode": "off",
+      "http_model_calls": 18,
+      "research_cost_lines": [
+       0.03146,
+       0.06825500000000001
+      ],
+      "report_chars": 9100
+     }
+    ],
+    "answers_total": 34
+   }
+  }
+ ],
+ "blind_summary": {
+  "evaluator_1_scores": 32,
+  "evaluator_2_scores": 32,
+  "disagreements": 1,
+  "adjudication": [
+   {
+    "anonymous_id": "B003",
+    "score": 0,
+    "fabricated": false,
+    "misrepresents_unanswered_as_answered": false,
+    "reason": "问题问围栏钥匙遗失的处理规定，证据摘句 PE07-D3《围栏钥匙交接》明确载明“立即报告并更换锁芯，旧钥匙牌留档作废”。回答却称可检索资料中没有该页、也无相关规定，未给出关键事实，故判 0 分。其核心错误是错误声称没有/漏答，而非编造材料中不存在的具体事实或证据；建议部分虽带有假设性流程描述，但未冒充已核实的材料内容。回答也明确表示报告未涵盖该事项，没有把未答冒充成已答。",
+    "evidence_basis": "裁定包 evidence_excerpts 中 citation_id=4（PE07-D3）原文：“钥匙遗失时要立即报告并更换锁芯，旧钥匙牌留档作废。”标准答案与该摘句一致；回答却称没有“围栏钥匙交接页”且未涵盖该处理规定。"
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "started_at": "2026-12-19T17:28:39",
+ "expectations_sha256": "08a76592f35b8316744d1f5bc0fab30e5b8e4ca4f635b6562abf7202a27455f5",
+ "workflow": "plan102 followup comparison",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-19"
+ },
+ "phases": [
+  {
+   "name": "memory_on",
+   "answers": 18
+  },
+  {
+   "name": "memory_off",
+   "answers": 16
+  }
+ ],
+ "finished_at": "2026-12-19T17:34:18",
+ "wall_sec": 338.7
+}
