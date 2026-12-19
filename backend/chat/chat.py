@@ -386,6 +386,20 @@ class ChatAgentWithMemory:
                 llm_provider=self.config.smart_llm_provider,
                 llm_kwargs=self.config.llm_kwargs,
             )
+            if not (response or "").strip():
+                # 思考模型可能空正文；有界重试一次普通补全。
+                logger.warning("普通补全返回空响应，重试一次")
+                try:
+                    response = await create_chat_completion(
+                        model=self.config.smart_llm_model,
+                        messages=messages,
+                        temperature=0.4,
+                        max_tokens=token_limit,
+                        llm_provider=self.config.smart_llm_provider,
+                        llm_kwargs=self.config.llm_kwargs,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("空响应重试失败：%s", exc)
             return response, []
 
         # 使用工具函数创建搜索工具

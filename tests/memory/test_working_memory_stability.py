@@ -330,3 +330,35 @@ def test_api_chat_reports_task_memory_status(monkeypatch) -> None:
         assert meta["task_memory_status"] == "store_corrupt"
 
     asyncio.run(run())
+
+
+def test_no_search_key_retries_empty_response_once(monkeypatch) -> None:
+    chat = _chat_mod()
+
+    class _Config:
+        smart_llm_model = "fake-model"
+        smart_llm_provider = "openai"
+        llm_kwargs = {}
+        smart_token_limit = 65536
+
+    agent = chat.ChatAgentWithMemory.__new__(chat.ChatAgentWithMemory)
+    agent.config = _Config()
+    agent.search_metadata = None
+    agent.tavily_client = None
+    calls = {"n": 0}
+
+    async def _plain(**kwargs):
+        calls["n"] += 1
+        return "" if calls["n"] == 1 else "second answer"
+
+    monkeypatch.setattr(chat, "create_chat_completion", _plain)
+
+    async def run() -> None:
+        response, metadata = await agent.process_chat_completion(
+            [{"role": "user", "content": "question"}]
+        )
+        assert response == "second answer"
+        assert metadata == []
+        assert calls["n"] == 2
+
+    asyncio.run(run())
