@@ -1,0 +1,31 @@
+{
+ "evidence_dir": "outputs/plan101/evidence_151",
+ "note": "计划 101 按用户 2026-12-19 裁定重算验收结论（调用次数/费用只记录，65536 输出额度为正常修复）",
+ "files": [
+  {
+   "path": "p151_manifest.py",
+   "bytes": 1132,
+   "sha256": "51455037ff43cb4cd5696f33bff15fddff1e083e93602fedcce6a24038441318"
+  },
+  {
+   "path": "p151_verify_under_user_ruling.py",
+   "bytes": 3520,
+   "sha256": "a461c52f7792e062c0704d41d4f17592f9f0e7ec64c6fd89272bc16fb98ac4ff"
+  },
+  {
+   "path": "ruling_notes.md",
+   "bytes": 1255,
+   "sha256": "0db72594d1c299871b7816d29e685a0edfd6684c04b02884bec52e03965cde2a"
+  },
+  {
+   "path": "verify_result.json",
+   "bytes": 23774,
+   "sha256": "b122d71b0f1b9bbd9418f53c1ac00fa40af62a79bbd7edb0838f8e44fc8791ca"
+  },
+  {
+   "path": "verify_stdout.txt",
+   "bytes": 213,
+   "sha256": "14a2b7be312090de8f92e2a98ed140e5559374635f3acefaac418796e63d1be4"
+  }
+ ]
+}

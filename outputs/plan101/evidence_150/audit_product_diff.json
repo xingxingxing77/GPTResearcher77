@@ -1,0 +1,3280 @@
+{
+ "range": "73ef49d..HEAD",
+ "volumes": {
+  "outputs/wm_eval/frozen": 45,
+  "outputs/wm_eval_long/frozen": 6,
+  "outputs/wm_eval_long/frozen_holdout": 6,
+  "outputs/wm_eval_shapes/frozen": 15,
+  "outputs/wm_eval_shapes_v2/frozen": 26,
+  "outputs/wm_eval_domains/frozen": 40,
+  "outputs/wm_eval_domains/holdout": 8,
+  "outputs/wm_eval_shapes_v3/frozen": 52
+ },
+ "product": {
+  "added_lines": 681,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 14,
+    "literal": "FACT_CHECK_RULES = \"\"\"1. 只依据草稿中已经出现的内容判断，不引入草稿外的知识、不假设未提供资料；",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 15,
+    "literal": "2. location 只能写 introduction、conclusion 或 section:<章节数据里实际存在的章节标题>，不得编造标题；",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 16,
+    "literal": "3. severity 只取 critical / minor / noise：只有事实错误、前后矛盾、引用编号或来源错配、无依据断言才标 critical，措辞风格或素材本身的资料缺口说明不算 critical；",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 17,
+    "literal": "4. 上一轮已提出的问题若仍存在，请保留同一 location 和 claim 表述；已解决不要重复提，不要换同义措辞重复同一问题。\"\"\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 19,
+    "literal": "STRUCTURED_SAMPLE = \"\"\"{",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 20,
+    "literal": "\"issues\": [",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 21,
+    "literal": "{",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 22,
+    "literal": "\"location\": \"section:<章节标题> 或 introduction 或 conclusion\",",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 23,
+    "literal": "\"claim\": \"指出的具体事实问题\",",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 24,
+    "literal": "\"evidence\": \"草稿中对应的依据或矛盾点\",",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 25,
+    "literal": "\"severity\": \"critical | minor | noise\",",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 26,
+    "literal": "\"fix_instruction\": \"希望写作如何修改\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 27,
+    "literal": "}",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 28,
+    "literal": "],",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 29,
+    "literal": "\"summary\": \"本次核查的一句话摘要\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 30,
+    "literal": "}\"\"\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 55,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 55,
+    "literal": "None",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 67,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 67,
+    "literal": "system",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 68,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 68,
+    "literal": "你是一名严谨的事实核查智能体。你的目标是审阅研究报告草稿，识别潜在的事实错误、幻觉或前后不一致，并按结构化清单输出可定位、可修订的问题。",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 71,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 71,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 72,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 73,
+    "literal": "f\"请核查以下报告草稿的事实准确性：\\n\\n{draft}\\n\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 74,
+    "literal": "f\"上一轮问题清单（用于保持问题指认一致）：\\n{previous_text}\\n\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 75,
+    "literal": "f\"核查规则（必须全部遵守）：\\n{FACT_CHECK_RULES}\\n\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 76,
+    "literal": "\"只返回一个 JSON 对象，不要输出解释或 markdown 代码块：\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 77,
+    "literal": "f\"{STRUCTURED_SAMPLE}\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 78,
+    "literal": "'没有问题时返回 {\"issues\": [], \"summary\": \"草稿事实无误\"}。'",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 88,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 93,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 97,
+    "literal": "logs",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 99,
+    "literal": "FACT_CHECKER",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 105,
+    "literal": "fact_checking",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 105,
+    "literal": "草稿已通过事实核查。",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 108,
+    "literal": "fact_checking",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 108,
+    "literal": "事实核查发现问题：{review}……",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 110,
+    "literal": "fact_check_mode",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 110,
+    "literal": "legacy",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 110,
+    "literal": "fact_check_notes",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 112,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 113,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 122,
+    "literal": "fact_check_mode",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 122,
+    "literal": "legacy_fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 123,
+    "literal": "fact_check_notes",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 124,
+    "literal": "fact_check_summary",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 124,
+    "literal": "structured_parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 125,
+    "literal": "fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 126,
+    "literal": "previous_fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 127,
+    "literal": "unresolved_fact_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 128,
+    "literal": "unresolved_fact_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 132,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 133,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 138,
+    "literal": "fact_checking",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 138,
+    "literal": "正在核查汇总草稿中的事实……",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 145,
+    "literal": "fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 153,
+    "literal": "fact_checking",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 153,
+    "literal": "事实核查结构化解析失败，回退旧文本逻辑。",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 155,
+    "literal": "fact_check_notes",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 157,
+    "literal": "fact_checking",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 158,
+    "literal": "事实核查发现问题：{out['fact_check_notes']}……",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 161,
+    "literal": "fact_checking",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 161,
+    "literal": "草稿已通过事实核查。",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 167,
+    "literal": "unresolved_fact_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 171,
+    "literal": "fact_check_mode",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 171,
+    "literal": "structured",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 172,
+    "literal": "fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 173,
+    "literal": "previous_fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 174,
+    "literal": "unresolved_fact_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 175,
+    "literal": "fact_check_summary",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 176,
+    "literal": "fact_check_notes",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 179,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 180,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 183,
+    "literal": "fact_checking",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 183,
+    "literal": "事实核查发现问题：{notes}……",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 186,
+    "literal": "fact_checking",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_checker.py",
+    "line": 186,
+    "literal": "草稿已通过事实核查。",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_review.py",
+    "line": 15,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_review.py",
+    "line": 29,
+    "literal": "fact_check_mode",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_review.py",
+    "line": 29,
+    "literal": "structured",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_review.py",
+    "line": 32,
+    "literal": "fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_review.py",
+    "line": 37,
+    "literal": "accept",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_review.py",
+    "line": 40,
+    "literal": "previous_fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_review.py",
+    "line": 41,
+    "literal": "unresolved_fact_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_review.py",
+    "line": 44,
+    "literal": "accept",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_review.py",
+    "line": 46,
+    "literal": "structured",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_review.py",
+    "line": 49,
+    "literal": "fact_check_notes",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_review.py",
+    "line": 50,
+    "literal": "accept",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/fact_review.py",
+    "line": 52,
+    "literal": "legacy",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 16,
+    "literal": "critical",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 17,
+    "literal": "minor",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 18,
+    "literal": "noise",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 21,
+    "literal": "MULTI_AGENTS_STRUCTURED_FACT_CHECK",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 22,
+    "literal": "MULTI_AGENTS_FACT_SECTION_REVISIONS",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 24,
+    "literal": "false",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 24,
+    "literal": "no",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 24,
+    "literal": "off",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 24,
+    "literal": "disable",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 24,
+    "literal": "disabled",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 47,
+    "literal": "critical",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 47,
+    "literal": "high",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 47,
+    "literal": "blocker",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 47,
+    "literal": "severe",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 47,
+    "literal": "high_severity",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 49,
+    "literal": "minor",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 49,
+    "literal": "low",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 49,
+    "literal": "medium",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 49,
+    "literal": "warning",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 51,
+    "literal": "noise",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 51,
+    "literal": "info",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 51,
+    "literal": "none",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 51,
+    "literal": "ignore",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 59,
+    "literal": "intro",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 59,
+    "literal": "introduction",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 59,
+    "literal": "引言",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 60,
+    "literal": "introduction",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 61,
+    "literal": "conclusion",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 61,
+    "literal": "结论",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 62,
+    "literal": "conclusion",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 63,
+    "literal": "section:",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 65,
+    "literal": "section:{title}",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 65,
+    "literal": "section:<unknown>",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 66,
+    "literal": "章节:",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 68,
+    "literal": "section:{title}",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 68,
+    "literal": "section:<unknown>",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 69,
+    "literal": "section:<unknown>",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 83,
+    "literal": ", str(issue.get(",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 83,
+    "literal": ") or ",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 84,
+    "literal": "{location}|{normalize_claim(issue.get('claim'))}",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 88,
+    "literal": "severity",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 138,
+    "literal": "issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 140,
+    "literal": "problems",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 141,
+    "literal": "summary",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 158,
+    "literal": "claim",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 158,
+    "literal": "issue",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 158,
+    "literal": "message",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 160,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 160,
+    "literal": "loc",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 164,
+    "literal": "section:<unknown>",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 166,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 167,
+    "literal": "claim",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 168,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 168,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 168,
+    "literal": "basis",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 169,
+    "literal": "severity",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 169,
+    "literal": "severity",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 170,
+    "literal": "fix_instruction",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 171,
+    "literal": "fix_instruction",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 172,
+    "literal": "fix",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 173,
+    "literal": "suggestion",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 177,
+    "literal": "key",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 192,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 193,
+    "literal": "claim",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 194,
+    "literal": "severity",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 195,
+    "literal": "fix_instruction",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 196,
+    "literal": "{index}. [{severity}] {location}: {claim}",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/fact_issues.py",
+    "line": 198,
+    "literal": "；建议：{instruction}",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/utils/llms.py",
+    "line": 16,
+    "literal": "smart_token_limit",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 23,
+    "literal": "section_revisions_json = \"\"\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 24,
+    "literal": "{",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 25,
+    "literal": "\"table_of_contents\": \"目录\",",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 26,
+    "literal": "\"introduction\": \"修订后的引言\",",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 27,
+    "literal": "\"conclusion\": \"修订后的结论\",",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 28,
+    "literal": "\"sources\": [\"- 标题, 年份, 作者 [source url](source)\"],",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 29,
+    "literal": "\"section_revisions\": {\"<章节标题>\": \"<该章节修订后的完整正文>\"}",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 30,
+    "literal": "}",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 35,
+    "literal": ", str(value or ",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 76,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 77,
+    "literal": "section:",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 86,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 86,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 86,
+    "literal": "invalid_patch",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 90,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 90,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 90,
+    "literal": "unknown_section",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 94,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 94,
+    "literal": "section",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 94,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 94,
+    "literal": "not_targeted",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 105,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 106,
+    "literal": "section",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 107,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 107,
+    "literal": "length_change",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 108,
+    "literal": "old_chars",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 109,
+    "literal": "new_chars",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 113,
+    "literal": "资料未提供",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 113,
+    "literal": "资料未提供",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 115,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 115,
+    "literal": "section",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 115,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 115,
+    "literal": "not_provided_text",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 119,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 119,
+    "literal": "section",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 119,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 119,
+    "literal": "no_change",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 124,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 124,
+    "literal": "section:{key}",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 125,
+    "literal": "section",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 126,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 127,
+    "literal": "old_chars",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 128,
+    "literal": "new_chars",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 154,
+    "literal": "fact_check_mode",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 154,
+    "literal": "structured",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 156,
+    "literal": "fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 166,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 170,
+    "literal": "table_of_contents",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 170,
+    "literal": "table_of_contents",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 171,
+    "literal": "introduction",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 171,
+    "literal": "introduction",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 172,
+    "literal": "conclusion",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 172,
+    "literal": "conclusion",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 173,
+    "literal": "sources",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 173,
+    "literal": "sources",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 178,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 178,
+    "literal": "你是一名研究报告撰写者。你的唯一目标是根据研究数据与事实核查问题清单修订报告草稿，并只对可定位的问题做最小必要修改。",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 182,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 183,
+    "literal": "f\"今天的日期是 {datetime.now().strftime('%Y年%m月%d日')}。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 184,
+    "literal": "f\"查询或主题：{research_state.get('title')}\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 185,
+    "literal": "f\"研究数据：{research_state.get('research_data')}\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 186,
+    "literal": "f\"当前报告布局：{stdlib_json.dumps(current, ensure_ascii=False)}\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 187,
+    "literal": "f\"事实核查问题清单：{stdlib_json.dumps(issues, ensure_ascii=False)}\\n\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 188,
+    "literal": "\"修订要求：\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 189,
+    "literal": "\"1. 只修改问题清单点名 location 的内容；未被点名的章节和段落必须原样保留，不得改写；\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 190,
+    "literal": "\"2. section_revisions 是 JSON 对象，键为需要修改的章节标题（与章节数据中的标题一致），值为该章节修订后的完整正文；不需要改的章节不要出现在 section_revisions；\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 191,
+    "literal": "\"3. 被点名 introduction/conclusion 的问题通过返回新的 introduction/conclusion 修订；未被点名则保持原文；\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 192,
+    "literal": "\"4. 不得把正文替换成“资料未提供”来回避问题；保留原有引用来源的含义与链接。\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 193,
+    "literal": "f\"{f'你必须遵循以下写作要求：{guidelines}' if follow_guidelines else ''}\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 194,
+    "literal": "\"你必须只返回以下格式的 JSON（不要带 json markdown 代码块）：\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 195,
+    "literal": "f\"{section_revisions_json}\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 201,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 202,
+    "literal": "research_data",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 203,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 211,
+    "literal": "follow_guidelines",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 212,
+    "literal": "guidelines",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 213,
+    "literal": "fact_check_notes",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 221,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 221,
+    "literal": "system",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 222,
+    "literal": "\"content\": \"你是一名研究报告撰写者。你的唯一目标是根据研究发现和信息，\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 223,
+    "literal": "\"撰写结构良好、内容优质的研究报告。\\n \",",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 226,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 226,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 227,
+    "literal": "\"content\": f\"今天的日期是 {datetime.now().strftime('%Y年%m月%d日')}。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 228,
+    "literal": "f\"查询或主题：{query}\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 229,
+    "literal": "f\"研究数据：{str(data)}\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 230,
+    "literal": "f\"{fact_notes_str}\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 231,
+    "literal": "f\"你的任务是根据提供的研究数据，为研究报告撰写一份深入、优质、详细的\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 232,
+    "literal": "f\"引言和结论。\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 233,
+    "literal": "f\"结果中不要包含标题。\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 234,
+    "literal": "f\"你必须在引言和结论中包含所有相关来源，并使用 markdown 超链接——\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 235,
+    "literal": "f\"例如：'这是一段示例文本。([url website](url))'\\n\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 236,
+    "literal": "f\"{f'你必须遵循以下写作要求：{guidelines}' if follow_guidelines else ''}\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 237,
+    "literal": "f\"你必须只返回以下格式的 JSON（不要带 json markdown 代码块）：\\n\"",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 238,
+    "literal": "f\"{sample_json}\\n\\n\",",
+    "kind": "字符串正文"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 293,
+    "literal": "section_revisions",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 295,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 295,
+    "literal": "verbose",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 310,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 310,
+    "literal": "follow_guidelines",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 327,
+    "literal": "headers",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 330,
+    "literal": "research_data",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 335,
+    "literal": "introduction",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 336,
+    "literal": "introduction",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 340,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 340,
+    "literal": "introduction",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 341,
+    "literal": "old_chars",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 342,
+    "literal": "new_chars",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 345,
+    "literal": "conclusion",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 346,
+    "literal": "conclusion",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 350,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 350,
+    "literal": "conclusion",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 351,
+    "literal": "old_chars",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 352,
+    "literal": "new_chars",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 356,
+    "literal": "research_data",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 357,
+    "literal": "section_revision_applied",
+    "kind": "字符串"
+   },
+   {
+    "file": "multi_agents/agents/writer.py",
+    "line": 358,
+    "literal": "section_revision_dropped",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "tests": {
+  "added_lines": 327,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "string_literals": [
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 23,
+    "literal": "section:章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 23,
+    "literal": "正文数值与素材冲突",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 25,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 26,
+    "literal": "claim",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 27,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 27,
+    "literal": "草稿与素材不一致",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 28,
+    "literal": "severity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 28,
+    "literal": "critical",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 29,
+    "literal": "fix_instruction",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 29,
+    "literal": "按素材改正",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 35,
+    "literal": "task",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 35,
+    "literal": "model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 35,
+    "literal": "test-model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 35,
+    "literal": "verbose",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 35,
+    "literal": "follow_guidelines",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 36,
+    "literal": "title",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 36,
+    "literal": "测试报告",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 37,
+    "literal": "introduction",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 37,
+    "literal": "旧引言",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 38,
+    "literal": "conclusion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 38,
+    "literal": "旧结论",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 39,
+    "literal": "table_of_contents",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 39,
+    "literal": "旧目录",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 40,
+    "literal": "sources",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 40,
+    "literal": "- 来源",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 41,
+    "literal": "research_data",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 42,
+    "literal": "章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 42,
+    "literal": "原始正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 43,
+    "literal": "章节B",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 43,
+    "literal": "另一段正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 51,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 51,
+    "literal": " section: 章节A ",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 51,
+    "literal": "claim",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 51,
+    "literal": "数值 120 与 90 冲突。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 52,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 52,
+    "literal": "section:章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 52,
+    "literal": "claim",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 52,
+    "literal": "数值 200 与 80 冲突！",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 55,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 55,
+    "literal": "section:章节B",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 55,
+    "literal": "claim",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 55,
+    "literal": "数值 120 与 90 冲突。",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 62,
+    "literal": "issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 64,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 64,
+    "literal": "section:章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 65,
+    "literal": "claim",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 65,
+    "literal": "数值错误",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 66,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 66,
+    "literal": "素材",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 67,
+    "literal": "severity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 67,
+    "literal": "critical",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 68,
+    "literal": "fix_instruction",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 68,
+    "literal": "改回",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 71,
+    "literal": "summary",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 71,
+    "literal": "有一个关键问题",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 77,
+    "literal": "有一个关键问题",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 79,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 79,
+    "literal": "section:章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 80,
+    "literal": "severity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 80,
+    "literal": "critical",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 81,
+    "literal": "key",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 83,
+    "literal": "这不是 JSON",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 88,
+    "literal": "None",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 97,
+    "literal": "prompt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 99,
+    "literal": "issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 99,
+    "literal": "summary",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 99,
+    "literal": "关键矛盾",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 103,
+    "literal": "call_model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 105,
+    "literal": "fact_check_mode",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 105,
+    "literal": "structured",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 106,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 107,
+    "literal": "fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 107,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 107,
+    "literal": "section:章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 108,
+    "literal": "section:章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 108,
+    "literal": "fact_check_notes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 109,
+    "literal": "fact_check_summary",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 109,
+    "literal": "关键矛盾",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 110,
+    "literal": "issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 110,
+    "literal": "prompt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 111,
+    "literal": "severity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 111,
+    "literal": "prompt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 112,
+    "literal": "上一轮问题清单",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 112,
+    "literal": "prompt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 117,
+    "literal": "- 旧文本核查意见",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 119,
+    "literal": "call_model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 121,
+    "literal": "fact_check_mode",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 121,
+    "literal": "legacy_fallback",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 122,
+    "literal": "fact_check_summary",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 122,
+    "literal": "structured_parse_failed",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 123,
+    "literal": "fact_check_notes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 123,
+    "literal": "- 旧文本核查意见",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 124,
+    "literal": "fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 125,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 131,
+    "literal": "issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 131,
+    "literal": "章节A数值 120 错误",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 131,
+    "literal": "summary",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 135,
+    "literal": "call_model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 140,
+    "literal": "fact_check_notes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 141,
+    "literal": "unresolved_fact_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 142,
+    "literal": "fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 142,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 142,
+    "literal": "section:章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 143,
+    "literal": "accept",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 148,
+    "literal": "章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 148,
+    "literal": "原始正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 149,
+    "literal": "章节B",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 149,
+    "literal": "另一段正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 153,
+    "literal": "章节 A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 153,
+    "literal": "修订后的正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 154,
+    "literal": "章节B",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 154,
+    "literal": "越界修改后的内容",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 155,
+    "literal": "不存在的章节",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 155,
+    "literal": "随便写的内容",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 158,
+    "literal": "章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 158,
+    "literal": "原始正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 159,
+    "literal": "章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 159,
+    "literal": "修订后的正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 160,
+    "literal": "章节B",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 160,
+    "literal": "章节B",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 161,
+    "literal": "section",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 161,
+    "literal": "章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 162,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 163,
+    "literal": "not_targeted",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 164,
+    "literal": "unknown_section",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 167,
+    "literal": "章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 167,
+    "literal": "太短",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 169,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 169,
+    "literal": "length_change",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 171,
+    "literal": "章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 171,
+    "literal": "原有正文内容比较长一些用于测试长度变化不超过一半的替换",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 172,
+    "literal": "章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 173,
+    "literal": "资料未提供",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 173,
+    "literal": "说明",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 175,
+    "literal": "章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 177,
+    "literal": "reason",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 177,
+    "literal": "not_provided_text",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 184,
+    "literal": "prompt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 186,
+    "literal": "table_of_contents",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 186,
+    "literal": "新目录",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 187,
+    "literal": "introduction",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 187,
+    "literal": "新引言",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 188,
+    "literal": "conclusion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 188,
+    "literal": "新结论",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 189,
+    "literal": "sources",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 189,
+    "literal": "- 新来源",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 190,
+    "literal": "section_revisions",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 190,
+    "literal": "章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 190,
+    "literal": "修订后的正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 193,
+    "literal": "call_model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 195,
+    "literal": "structured",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 197,
+    "literal": "问题文本",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 200,
+    "literal": "introduction",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 200,
+    "literal": "新引言",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 201,
+    "literal": "conclusion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 201,
+    "literal": "新结论",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 202,
+    "literal": "research_data",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 202,
+    "literal": "章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 202,
+    "literal": "修订后的正文",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 203,
+    "literal": "research_data",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 203,
+    "literal": "章节B",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 203,
+    "literal": "research_data",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 203,
+    "literal": "章节B",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 204,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 204,
+    "literal": "section_revision_applied",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 205,
+    "literal": "introduction",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 206,
+    "literal": "conclusion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 207,
+    "literal": "section:章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 209,
+    "literal": "section_revisions",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 209,
+    "literal": "prompt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 210,
+    "literal": "修订要求",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 210,
+    "literal": "prompt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 217,
+    "literal": "prompt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 219,
+    "literal": "table_of_contents",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 219,
+    "literal": "目录",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 220,
+    "literal": "introduction",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 220,
+    "literal": "引言",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 221,
+    "literal": "conclusion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 221,
+    "literal": "结论",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 222,
+    "literal": "sources",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 222,
+    "literal": "- 来源",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 225,
+    "literal": "call_model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 227,
+    "literal": "section_revisions",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 227,
+    "literal": "prompt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 228,
+    "literal": "旧文本",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 228,
+    "literal": "prompt",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 229,
+    "literal": "research_data",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 234,
+    "literal": "fact_check_mode",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 234,
+    "literal": "structured",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 235,
+    "literal": "fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 236,
+    "literal": "previous_fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 237,
+    "literal": "unresolved_fact_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 238,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 240,
+    "literal": "revise",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 243,
+    "literal": "previous_fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 244,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 244,
+    "literal": "section:章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 244,
+    "literal": "claim",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 244,
+    "literal": "不同措辞 999",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 244,
+    "literal": "severity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 244,
+    "literal": "critical",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 248,
+    "literal": "revise",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 251,
+    "literal": "previous_fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 252,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 252,
+    "literal": "section:章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 252,
+    "literal": "claim",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 252,
+    "literal": "正文数值与素材冲突！",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 252,
+    "literal": "severity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 252,
+    "literal": "critical",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 255,
+    "literal": "accept",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 258,
+    "literal": "fact_check_issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 259,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 259,
+    "literal": "section:章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 259,
+    "literal": "claim",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 259,
+    "literal": "风格问题",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 259,
+    "literal": "severity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 259,
+    "literal": "minor",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 262,
+    "literal": "accept",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 264,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 271,
+    "literal": "issues",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 273,
+    "literal": "location",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 273,
+    "literal": "section:章节A",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 274,
+    "literal": "claim",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 274,
+    "literal": "措辞可以更精炼",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 275,
+    "literal": "evidence",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 275,
+    "literal": "风格",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 276,
+    "literal": "severity",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 276,
+    "literal": "minor",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 277,
+    "literal": "fix_instruction",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 277,
+    "literal": "润色",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 280,
+    "literal": "summary",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 280,
+    "literal": "只有次要问题",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 285,
+    "literal": "call_model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 287,
+    "literal": "fact_check_notes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 288,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 289,
+    "literal": "fact_check_mode",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 289,
+    "literal": "structured",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 289,
+    "literal": "accept",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 299,
+    "literal": "ok",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 303,
+    "literal": "openai",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 306,
+    "literal": "Config",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 307,
+    "literal": "create_chat_completion",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 309,
+    "literal": "role",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 309,
+    "literal": "user",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 309,
+    "literal": "content",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 309,
+    "literal": "test-model",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 311,
+    "literal": "ok",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 312,
+    "literal": "max_tokens",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 316,
+    "literal": "MULTI_AGENTS_STRUCTURED_FACT_CHECK",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 317,
+    "literal": "MULTI_AGENTS_FACT_SECTION_REVISIONS",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 320,
+    "literal": "MULTI_AGENTS_STRUCTURED_FACT_CHECK",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 320,
+    "literal": "false",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 321,
+    "literal": "MULTI_AGENTS_FACT_SECTION_REVISIONS",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/memory/test_multi_agent_fact_loop.py",
+    "line": 321,
+    "literal": "false",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/test_multi_agents_fact_revisions.py",
+    "line": 12,
+    "literal": "fact_check_notes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/test_multi_agents_fact_revisions.py",
+    "line": 12,
+    "literal": "fix X",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/test_multi_agents_fact_revisions.py",
+    "line": 12,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/test_multi_agents_fact_revisions.py",
+    "line": 20,
+    "literal": "fact_check_notes",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/test_multi_agents_fact_revisions.py",
+    "line": 20,
+    "literal": "still bad",
+    "kind": "字符串"
+   },
+   {
+    "file": "tests/test_multi_agents_fact_revisions.py",
+    "line": 20,
+    "literal": "fact_check_revision_count",
+    "kind": "字符串"
+   }
+  ],
+  "hit_counts": {
+   "实体": 0,
+   "年份（代码或提示词正文，违规）": 0,
+   "年份（注释或文档字符串，需解释）": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ },
+ "frontend": {
+  "added_lines": 0,
+  "entity_hits": [],
+  "year_hits": [],
+  "metric_hits": [],
+  "pronoun_hits": [],
+  "hit_counts": {
+   "实体": 0,
+   "年份": 0,
+   "指标词": 0,
+   "指代词": 0
+  }
+ }
+}

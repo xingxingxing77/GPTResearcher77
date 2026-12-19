@@ -1,0 +1,25 @@
+{
+ "task": {
+  "query": "请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检清洁几枚，以及强风时值班员第一步做什么。",
+  "max_sections": 1,
+  "max_plan_revisions": null,
+  "max_fact_check_revisions": 3,
+  "publish_formats": {
+   "markdown": true,
+   "pdf": true,
+   "docx": true
+  },
+  "include_human_feedback": false,
+  "follow_guidelines": false,
+  "model": "deepseek-v4.1-flash",
+  "guidelines": [
+   "The report MUST be written in APA format",
+   "Each sub section MUST include supporting sources using hyperlinks. If none exist, erase the sub section or rewrite it to be a part of the previous section",
+   "The report MUST be written in spanish"
+  ],
+  "verbose": true,
+  "source": "web",
+  "research_id": "plan101-pe07-lg-t1",
+  "session_id": "plan101-pe07-lg-session"
+ }
+}

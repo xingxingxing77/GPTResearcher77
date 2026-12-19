@@ -1,0 +1,28 @@
+{
+ "written_before_run": "2026-12-18",
+ "plan": "101-多智能体事实核查循环收敛修复",
+ "default_task": "PE07",
+ "max_fact_check_revisions": 3,
+ "tasks": {
+  "PE02": {
+   "task_id": "PE02",
+   "turn1_query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+   "turn2_query": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？",
+   "followup_evidence_question": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+   "ordinary_chat_question": "这篇报告提到蜂蜡会经过化学漂白吗？",
+   "multi_agents": {
+    "max_sections": 1
+   }
+  },
+  "PE07": {
+   "task_id": "PE07",
+   "turn1_query": "请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检清洁几枚，以及强风时值班员第一步做什么。",
+   "turn2_query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+   "followup_evidence_question": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？",
+   "ordinary_chat_question": "这篇报告提到霁垣小型气象站的雨量桶配了什么记录器吗？",
+   "multi_agents": {
+    "max_sections": 1
+   }
+  }
+ }
+}

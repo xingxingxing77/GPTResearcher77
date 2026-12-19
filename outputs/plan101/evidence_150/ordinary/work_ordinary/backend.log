@@ -1,0 +1,133 @@
+INFO:     Started server process [40140]
+INFO:     Waiting for application startup.
+2026-12-18 21:56:32,380 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8100 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60158 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60161 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-18 21:56:33,451 - INFO - 收到 WebSocket 消息：start {"task": "请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风……
+2026-12-18 21:56:33,451 - INFO - 正在处理 start 命令
+2026-12-18 21:56:33,896 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-18 21:56:34,740 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-18 21:56:54,525 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-18 21:56:54,530 - WARNING - 使用 json_repair 解析智能体 JSON 失败：AttributeError: 'str' object has no attribute 'get'
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan101\gpt_researcher\actions\agent_creator.py", line 57, in choose_agent
+    agent_dict = json.loads(response)
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan101\gpt_researcher\actions\agent_creator.py", line 79, in handle_json_error
+    if agent_dict.get("server") and agent_dict.get("agent_role_prompt"):
+       ^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+2026-12-18 21:56:54,535 - INFO - LLM 响应中未找到有效 JSON，回退到默认智能体。
+2026-12-18 21:56:54,535 - research - INFO - 开始研究查询：请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检清洁几枚，以及强风时值班员第一步做什么。
+2026-12-18 21:56:54,535 - research - INFO - 启用的检索器：['CustomRetriever']
+INFO:     [21:56:54] 🔍 正在启动研究任务：“请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检清洁几枚，以及强风时值班员第一步做什么。”……
+INFO:     [21:56:54] 默认智能体
+2026-12-18 21:56:54,540 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-18 21:56:54,540 - research - INFO - 开始网络搜索，查询：请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检清洁几枚，以及强风时值班员第一步做什么。
+INFO:     [21:56:54] 🌐 正在浏览网络，以进一步了解任务：请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检清洁几枚，以及强风时值班员第一步做什么。……
+2026-12-18 21:56:54,554 - research - INFO - 已获得初始搜索结果：3 条
+INFO:     [21:56:54] 🤔 正在规划研究策略与子任务……
+2026-12-18 21:56:59,231 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-18 21:56:59,231 - research - INFO - 研究大纲已规划：['霁垣小型气象站雨量桶是否配有机械翻转记录器', '霁垣小型气象站风速杯每轮巡检清洁几枚', '霁垣小型气象站强风时值班员第一步做什么']
+2026-12-18 21:56:59,231 - research - INFO - 已生成子查询：['霁垣小型气象站雨量桶是否配有机械翻转记录器', '霁垣小型气象站风速杯每轮巡检清洁几枚', '霁垣小型气象站强风时值班员第一步做什么']
+2026-12-18 21:57:03,883 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-18 21:57:03,885 - research - INFO - 计划覆盖检查耗时 4.7s：方面 3，补充 0
+INFO:     [21:57:03] 🗂️ 我将基于以下查询开展研究：['霁垣小型气象站雨量桶是否配有机械翻转记录器', '霁垣小型气象站风速杯每轮巡检清洁几枚', '霁垣小型气象站强风时值班员第一步做什么', '请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检清洁几枚，以及强风时值班员第一步做什么。']……
+INFO:     [21:57:03] 
+🔍 正在研究：“霁垣小型气象站雨量桶是否配有机械翻转记录器”……
+INFO:     [21:57:03] 
+🔍 正在研究：“霁垣小型气象站风速杯每轮巡检清洁几枚”……
+INFO:     [21:57:03] 
+🔍 正在研究：“霁垣小型气象站强风时值班员第一步做什么”……
+INFO:     [21:57:03] 
+🔍 正在研究：“请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检清洁几枚，以及强风时值班员第一步做什么。”……
+INFO:     [21:57:03] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [21:57:03] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [21:57:03] 📄 已抓取 0 个页面的内容
+INFO:     [21:57:03] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [21:57:03] 🌐 抓取完成
+2026-12-18 21:57:03,904 - research - INFO - 抓取数据大小：3
+2026-12-18 21:57:03,904 - research - INFO - “霁垣小型气象站雨量桶是否配有机械翻转记录器”的合并上下文：591 字符
+INFO:     [21:57:03] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [21:57:03] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [21:57:03] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [21:57:03] 📄 已抓取 0 个页面的内容
+INFO:     [21:57:03] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [21:57:03] 🌐 抓取完成
+2026-12-18 21:57:03,914 - research - INFO - 抓取数据大小：3
+2026-12-18 21:57:03,914 - research - INFO - “霁垣小型气象站风速杯每轮巡检清洁几枚”的合并上下文：389 字符
+INFO:     [21:57:03] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [21:57:03] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [21:57:03] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [21:57:03] 📄 已抓取 0 个页面的内容
+INFO:     [21:57:03] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [21:57:03] 🌐 抓取完成
+2026-12-18 21:57:03,920 - research - INFO - 抓取数据大小：3
+2026-12-18 21:57:03,924 - research - INFO - “请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检清洁几枚，以及强风时值班员第一步做什么。”的合并上下文：598 字符
+INFO:     [21:57:03] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+INFO:     [21:57:03] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [21:57:03] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [21:57:03] 📄 已抓取 0 个页面的内容
+INFO:     [21:57:03] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [21:57:03] 🌐 抓取完成
+2026-12-18 21:57:03,934 - research - INFO - 抓取数据大小：3
+2026-12-18 21:57:03,934 - research - INFO - “霁垣小型气象站强风时值班员第一步做什么”的合并上下文：190 字符
+INFO:     [21:57:03] 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-18 21:57:06,937 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-18 21:57:06,949 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-18 21:57:06,949 - research - INFO - 合并后的上下文大小：1577
+INFO:     [21:57:06] 研究步骤已完成。
+💸 研究总费用：$0.034775
+2026-12-18 21:57:06,951 - research - INFO - 研究完成。上下文大小：1577
+INFO:     [21:57:06] ✍️ 正在为《请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检清洁几枚，以及强风时值班员第一步做什么。》撰写报告……
+2026-12-18 21:57:08,681 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-18 21:58:07,213 - INFO - ping
+2026-12-18 21:59:11,190 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-18 21:59:56,567 - INFO - ping
+2026-12-18 22:00:27,454 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-18 22:00:27,482 - research - INFO - 答案覆盖检查耗时 14.6s：方面 3，已答 3，未答 0，未能核对 0，slot 非法 0；事实 3，已答 3，未答 0，未确认 0，无事实方面 0；报告明说事项 8
+INFO:     [22:00:27] 📝 已完成《请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检清洁几枚，以及强风时值班员第一步做什么。》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797602193_15209a3c1d.pdf
+报告已写入 outputs/task_1797602193_15209a3c1d.docx
+2026-12-18 22:00:28,592 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\.worktrees\plan101\backend\server\server_utils.py", line 458, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')
