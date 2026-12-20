@@ -4,7 +4,7 @@ rootdir: E:\GPT Researcher
 configfile: pyproject.toml
 plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
-collected 638 items
+collected 639 items
 
 tests\memory\test_coverage_guard.py ......                               [  0%]
 tests\memory\test_deep_research_memory.py .....                          [  1%]
@@ -18,7 +18,7 @@ tests\memory\test_memory_integration.py ................                 [ 16%]
 tests\memory\test_memory_judge_passes.py ...                             [ 16%]
 tests\memory\test_memory_selector.py ...........                         [ 18%]
 tests\memory\test_memory_timeouts.py ...                                 [ 19%]
-tests\memory\test_multi_agent_fact_loop.py ............                  [ 21%]
+tests\memory\test_multi_agent_fact_loop.py ............                  [ 20%]
 tests\memory\test_pair_judge.py ..                                       [ 21%]
 tests\memory\test_partial_fallback_single.py ....                        [ 21%]
 tests\memory\test_plan67_scorer.py .....................                 [ 25%]
@@ -30,7 +30,7 @@ tests\memory\test_plan70_tooling.py ......................               [ 43%]
 tests\memory\test_qdrant_store.py ....................                   [ 46%]
 tests\memory\test_retrieval_error_signal.py .....                        [ 47%]
 tests\memory\test_score_notation.py ......                               [ 48%]
-tests\memory\test_short_term_memory.py ...........                       [ 50%]
+tests\memory\test_short_term_memory.py ............                      [ 50%]
 tests\memory\test_subq_gaps.py .....                                     [ 50%]
 tests\memory\test_working_memory_answer_coverage.py .................... [ 53%]
 ........................................................................ [ 65%]
@@ -60,11 +60,11 @@ tests/memory/test_episodic_manager.py::test_recall_rerank_scores_decide_order
   E:\GPT Researcher\gpt_researcher\memory\qdrant_store.py:125: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.
     self._client.create_payload_index(
 
-tests/memory/test_working_memory_declaration_gate.py::test_gate_switch_off_keeps_listing_with_pruned_text
-tests/memory/test_working_memory_multi_agent_task_memory.py::test_editor_parallel_research_collects_snapshots_and_keeps_empty_update
-tests/memory/test_working_memory_plan_coverage.py::test_declaration_count_only_with_plan_fallback
+tests/memory/test_working_memory_answer_coverage.py::test_missing_slots_field_only_unknowns_that_facet
+tests/memory/test_working_memory_answer_coverage.py::test_absence_rule_is_shape_agnostic[\u5f00\u653e\u5f0f]
+tests/memory/test_working_memory_answer_coverage.py::test_missing_facet_does_not_print_report_absences
   E:\GPT Researcher\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:295: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
     show_warning(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 638 passed, 5 warnings in 8.62s =======================
+======================= 639 passed, 5 warnings in 9.52s =======================
