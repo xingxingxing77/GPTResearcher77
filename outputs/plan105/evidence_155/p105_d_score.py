@@ -266,11 +266,13 @@ def main() -> int:
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=("new", "baseline"), default="new")
+    parser.add_argument("--passes", default="1,2")
     args = parser.parse_args()
+    requested = [int(x) for x in str(args.passes).split(",") if str(x).strip()]
     if args.mode == "new":
         sessions_pack = load(HERE / "sessions.json")
         sessions = sessions_pack["sessions"]
-        passes = [1, 2]
+        passes = [p for p in requested if p in (1, 2)]
         paths = {p: HERE / "results" / f"pass{p}" / "answers.json" for p in passes}
         out_path = HERE / "score_result.json"
         frozen_path = HERE / "sessions_frozen.json"
@@ -281,6 +283,8 @@ def main() -> int:
         paths = {1: HERE / "results" / "baseline_pass1" / "answers.json"}
         out_path = HERE / "baseline_score.json"
         frozen_path = HERE.parents[1] / "plan104" / "evidence_154" / "sessions_frozen.json"
+    if not passes:
+        raise SystemExit("no passes selected")
     per_pass = {str(p): score_answers(paths[p], sessions) for p in passes}
 
     combined = {
@@ -352,6 +356,8 @@ def main() -> int:
     result = {
         "plan": "105",
         "mode": args.mode,
+        "passes_used": passes,
+        "acceptance_note": "2026-12-20 用户指示：新卷验收取第一遍作为结果，不跑第二遍。",
         "scored_at": datetime.now().isoformat(timespec="seconds"),
         "sessions_sha_check": load(frozen_path).get("sha256") if frozen_path.is_file() else None,
         "passes": per_pass,

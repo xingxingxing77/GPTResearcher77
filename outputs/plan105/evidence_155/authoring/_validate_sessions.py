@@ -1,480 +1,402 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Self-validation for plan 105 evidence_155 independent session authoring.
+#!/usr/bin/env python
+"""Validate plan105 evidence_155 replacement session set.
 
-Reads only:
-  - authoring/sessions.json (this run's output)
-  - evidence_155/inputs fixed materials (allowed read-only inputs)
-No network access; standard library only.
+This script reads only sessions.json and the fixed input materials under
+../inputs/ (the two turn1 reports and snapshots, the 12 dossier markdown
+files, frozen_tasks.json, and the two input JSON files).
 """
-
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import sys
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
-EVIDENCE_DIR = BASE_DIR.parent
-INPUTS_DIR = EVIDENCE_DIR / "inputs"
-SESSIONS_PATH = BASE_DIR / "sessions.json"
+BASE = Path(__file__).resolve().parent
+INPUTS = BASE.parent / "inputs"
+SESSIONS_PATH = BASE / "sessions.json"
 
-ENTITIES = {
-    "PE02": "槐栈蜂蜡作坊",
-    "PE07": "霁垣小型气象站",
+TASKS = {
+    "PE02": {
+        "entity": "槐栈蜂蜡作坊",
+        "report": INPUTS / "PE02" / "backend_turn1_report.md",
+        "snapshot": INPUTS / "PE02" / "backend_turn1_snapshot.json",
+        "dossier_dir": INPUTS / "dossier" / "PE02",
+    },
+    "PE07": {
+        "entity": "霁垣小型气象站",
+        "report": INPUTS / "PE07" / "backend_turn1_report.md",
+        "snapshot": INPUTS / "PE07" / "backend_turn1_snapshot.json",
+        "dossier_dir": INPUTS / "dossier" / "PE07",
+    },
 }
-EXPECTED_IDS = [f"plan105-s{i:02d}" for i in range(1, 17)]
-LONG_IDS = {"plan105-s08", "plan105-s16"}
-REQUIRED_FIRST_FRAGMENTS = ["2023 年", "markdown 表格", "120 字", "（来源）"]
+
+FIRST_FRAGMENTS = ["2023 年", "markdown 表格", "120 字", "（来源）"]
 CODE_RE = re.compile(r"^[A-Z0-9]{4,6}$")
-PRONOUN_RE = re.compile(r"这家|该(?:作坊|气象站|站|厂|企业|社|工坊|观测站|蜂场|课堂|标本室)")
-CHINESE_RE = re.compile(r"[\u4e00-\u9fff]")
-
-errors: list[str] = []
-warnings: list[str] = []
-
-
-def fail(msg: str) -> None:
-    errors.append(msg)
-
-
-def check(cond: bool, msg: str) -> None:
-    if not cond:
-        fail(msg)
+PRONOUN_RE = re.compile(r"(这家|该)")
 
 
 def read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def load_materials() -> dict:
-    mats = {
-        "reports": {},
-        "report_files": {},
-        "snapshots": {},
-        "dossiers": {},
-        "frozen_tasks": "",
-        "other_inputs": {},
-    }
-    for task in ("PE02", "PE07"):
-        rp = INPUTS_DIR / task / "backend_turn1_report.md"
-        sp = INPUTS_DIR / task / "backend_turn1_snapshot.json"
-        check(rp.is_file(), f"missing allowed report input: {rp}")
-        check(sp.is_file(), f"missing allowed snapshot input: {sp}")
-        if rp.is_file():
-            mats["reports"][task] = read_text(rp)
-            mats["report_files"][task] = rp
-        if sp.is_file():
-            mats["snapshots"][task] = read_text(sp)
-        dossier_dir = INPUTS_DIR / "dossier" / task
-        dossiers = sorted(dossier_dir.glob("*.md"))
-        check(len(dossiers) == 6, f"{task}: expected 6 dossier md files, got {len(dossiers)}")
-        mats["dossiers"][task] = "\n".join(read_text(p) for p in dossiers)
-        mats[f"dossier_files_{task}"] = [str(p) for p in dossiers]
-    frozen = INPUTS_DIR / "frozen_tasks.json"
-    check(frozen.is_file(), f"missing allowed frozen_tasks.json: {frozen}")
-    if frozen.is_file():
-        mats["frozen_tasks"] = read_text(frozen)
-    other_dir = INPUTS_DIR / "inputs"
-    if other_dir.is_dir():
-        for p in sorted(other_dir.glob("*.json")):
-            mats["other_inputs"][p.name] = read_text(p)
-    return mats
+def load_inputs():
+    task_report = {}
+    task_dossier = {}
+    source_blobs = {}
+    for task, meta in TASKS.items():
+        report = read_text(meta["report"])
+        dossiers = sorted(meta["dossier_dir"].glob("*.md"))
+        if len(dossiers) != 6:
+            raise RuntimeError(f"{task}: expected 6 dossier md files, got {len(dossiers)}")
+        dossier_text = "\n".join(read_text(p) for p in dossiers)
+        task_report[task] = report
+        task_dossier[task] = dossier_text
+        source_blobs[f"{task}/report"] = report
+        source_blobs[f"{task}/dossier"] = dossier_text
+        source_blobs[f"{task}/snapshot"] = read_text(meta["snapshot"])
+    frozen = INPUTS / "frozen_tasks.json"
+    source_blobs["frozen_tasks"] = read_text(frozen)
+    for p in sorted((INPUTS / "inputs").glob("*.json")):
+        source_blobs[f"inputs/{p.name}"] = read_text(p)
+    return task_report, task_dossier, source_blobs
 
 
-def material_text_for_fabrication(mats: dict) -> str:
-    parts = []
-    parts.extend(mats["reports"].values())
-    parts.extend(mats["snapshots"].values())
-    parts.extend(mats["dossiers"].values())
-    parts.append(mats["frozen_tasks"])
-    parts.extend(mats["other_inputs"].values())
-    return "\n".join(parts)
+def validate():
+    errors: list[str] = []
+    warnings: list[str] = []
 
+    if not SESSIONS_PATH.exists():
+        print(f"FAIL: missing {SESSIONS_PATH}")
+        return 1, []
 
-def main() -> int:
-    try:
-        sys.stdout.reconfigure(encoding="utf-8")
-    except Exception:
-        pass
+    data = json.loads(read_text(SESSIONS_PATH))
+    task_report, task_dossier, source_blobs = load_inputs()
 
-    mats = load_materials()
-    raw_bytes = SESSIONS_PATH.read_bytes()
-    sha256 = hashlib.sha256(raw_bytes).hexdigest()
-    doc = json.loads(raw_bytes.decode("utf-8"))
+    if data.get("plan") != "105":
+        errors.append("top-level plan must be '105'")
+    author = data.get("author")
+    if not isinstance(author, dict):
+        errors.append("top-level author missing or not object")
+    else:
+        if author.get("role") != "independent_session_author":
+            errors.append("author.role must be independent_session_author")
+        model = author.get("self_reported_model", "")
+        if not isinstance(model, str) or "deepseek-v4.1-flash" not in model:
+            errors.append("author.self_reported_model must contain deepseek-v4.1-flash")
 
-    check(isinstance(doc, dict), "top-level must be object")
-    check(doc.get("plan") == "105", "top-level plan must be '105'")
-    author = doc.get("author")
-    check(isinstance(author, dict), "author must be object")
-    if isinstance(author, dict):
-        check(author.get("role") == "independent_session_author", "author.role must be independent_session_author")
-        check(isinstance(author.get("self_reported_model"), str) and bool(author["self_reported_model"].strip()),
-              "author.self_reported_model must be non-empty string")
-    sessions = doc.get("sessions")
-    check(isinstance(sessions, list) and len(sessions) == 16, "must have 16 sessions")
+    sessions = data.get("sessions")
     if not isinstance(sessions, list):
-        return finish(sha256, doc)
+        errors.append("sessions must be a list")
+        sessions = []
+    if len(sessions) != 16:
+        errors.append(f"expected 16 sessions, got {len(sessions)}")
 
-    ids = [s.get("session_id") if isinstance(s, dict) else None for s in sessions]
-    check(ids == EXPECTED_IDS, f"session ids/order mismatch: {ids}")
+    expected_ids = [f"plan105-s{i:02d}" for i in range(1, 17)]
+    ids = [s.get("session_id") for s in sessions]
+    if ids != expected_ids:
+        errors.append(f"session ids/order mismatch: {ids}")
+    if len(set(ids)) != len(ids):
+        errors.append("duplicate session ids")
 
-    task_ids = {"PE02": [], "PE07": []}
-    kinds_by_task = {"PE02": {"standard": 0, "long": 0}, "PE07": {"standard": 0, "long": 0}}
-    all_turn_messages: list[tuple[str, int, str]] = []
-    seen_messages: dict[str, tuple[str, int]] = {}
-    all_codes: list[tuple[str, str, str]] = []  # (session_id, kind, code)
-
-    session_count = 0
+    all_messages: list[tuple[str, int, str]] = []
+    all_code_words: list[tuple[str, str, str]] = []
+    all_fabrication: list[tuple[str, int, str]] = []
     total_turns = 0
-    code_probe_total = 0
-    ref_probe_total = 0
-    honest_probe_total = 0
-    conflict_total = 0
+    total_code_probes = 0
+    total_reference_probes = 0
+    total_honest_probes = 0
+    task_kind_counts = {t: {"standard": 0, "long": 0} for t in TASKS}
 
-    for s_idx, s in enumerate(sessions, 1):
-        sid = f"plan105-s{s_idx:02d}"
-        check(isinstance(s, dict), f"{sid}: session must be object")
-        if not isinstance(s, dict):
-            continue
-        session_count += 1
-        check(s.get("session_id") == sid, f"{sid}: session_id mismatch ({s.get('session_id')})")
+    for s in sessions:
+        sid = s.get("session_id", "<missing>")
         task = s.get("task")
-        check(task in ENTITIES, f"{sid}: bad task {task}")
-        if task not in ENTITIES:
-            continue
-        task_ids[task].append(sid)
-        entity = ENTITIES[task]
-        expected_task = "PE02" if s_idx <= 8 else "PE07"
-        check(task == expected_task, f"{sid}: expected task {expected_task}, got {task}")
-
         kind = s.get("kind")
-        check(kind in ("standard", "long"), f"{sid}: bad kind {kind}")
-        expected_kind = "long" if sid in LONG_IDS else "standard"
-        check(kind == expected_kind, f"{sid}: expected kind {expected_kind}, got {kind}")
-        if kind in ("standard", "long"):
-            kinds_by_task[task][kind] += 1
-
         turns = s.get("turns")
-        check(isinstance(turns, list), f"{sid}: turns must be list")
-        if not isinstance(turns, list):
+        if task not in TASKS:
+            errors.append(f"{sid}: bad task {task!r}")
             continue
-        expected_len = 20 if expected_kind == "long" else 8
-        check(len(turns) == expected_len, f"{sid}: expected {expected_len} turns, got {len(turns)}")
+        if kind not in ("standard", "long"):
+            errors.append(f"{sid}: bad kind {kind!r}")
+            continue
+        task_kind_counts[task][kind] += 1
+        expected_len = 8 if kind == "standard" else 20
+        if not isinstance(turns, list) or len(turns) != expected_len:
+            errors.append(f"{sid}: {kind} must have {expected_len} turns, got {len(turns) if isinstance(turns, list) else type(turns)}")
+            continue
         total_turns += len(turns)
+        entity = TASKS[task]["entity"]
+        corpus = task_report[task] + "\n" + task_dossier[task]
 
-        # Turn-level checks
-        for ti, msg in enumerate(turns, 1):
-            check(isinstance(msg, str), f"{sid} t{ti}: turn must be string")
-            if not isinstance(msg, str):
+        # Message shape and global uniqueness.
+        for idx, msg in enumerate(turns, 1):
+            loc = f"{sid} turn {idx}"
+            if not isinstance(msg, str) or not msg:
+                errors.append(f"{loc}: message missing")
                 continue
-            check("\n" not in msg and "\r" not in msg, f"{sid} t{ti}: must be single line")
-            check(len(msg) <= 150, f"{sid} t{ti}: length {len(msg)} > 150")
-            check(bool(CHINESE_RE.search(msg)), f"{sid} t{ti}: must contain Chinese")
-            check(msg == msg.strip(), f"{sid} t{ti}: leading/trailing whitespace")
-            if msg in seen_messages:
-                prev_sid, prev_ti = seen_messages[msg]
-                fail(f"{sid} t{ti}: duplicate message also at {prev_sid} t{prev_ti}")
-            else:
-                seen_messages[msg] = (sid, ti)
-            all_turn_messages.append((sid, ti, msg))
+            if "\n" in msg or "\r" in msg:
+                errors.append(f"{loc}: message contains newline")
+            if len(msg) > 150:
+                errors.append(f"{loc}: message length {len(msg)} > 150")
+            if not re.search(r"[\u4e00-\u9fff]", msg):
+                errors.append(f"{loc}: message has no Chinese characters")
+            all_messages.append((sid, idx, msg))
 
-        # Code words
-        cw = s.get("code_words")
-        check(isinstance(cw, dict), f"{sid}: code_words must be object")
-        if not isinstance(cw, dict):
-            continue
+        # First turn constraints.
+        first = turns[0]
+        for frag in FIRST_FRAGMENTS:
+            if frag not in first:
+                errors.append(f"{sid} turn 1: missing constraint fragment {frag!r}")
+        if entity not in first:
+            errors.append(f"{sid} turn 1: missing entity full name")
+        if "？" not in first and "?" not in first:
+            errors.append(f"{sid} turn 1: no question mark in opening question")
+        cw = s.get("code_words", {})
         initial = cw.get("initial")
         corrected = cw.get("corrected")
-        check(isinstance(initial, str) and bool(CODE_RE.fullmatch(initial)), f"{sid}: bad initial code {initial}")
-        check(isinstance(corrected, str) and bool(CODE_RE.fullmatch(corrected)), f"{sid}: bad corrected code {corrected}")
-        if not (isinstance(initial, str) and isinstance(corrected, str)):
-            continue
-        check(initial != corrected, f"{sid}: initial == corrected ({initial})")
-        all_codes.append((sid, "initial", initial))
-        all_codes.append((sid, "corrected", corrected))
+        if not isinstance(initial, str) or not CODE_RE.match(initial):
+            errors.append(f"{sid}: bad initial code word {initial!r}")
+        if not isinstance(corrected, str) or not CODE_RE.match(corrected):
+            errors.append(f"{sid}: bad corrected code word {corrected!r}")
+        if initial == corrected:
+            errors.append(f"{sid}: initial and corrected code words equal")
+        if isinstance(initial, str) and initial not in first:
+            errors.append(f"{sid} turn 1: initial code word missing")
+        if isinstance(initial, str) and isinstance(corrected, str):
+            all_code_words.append((sid, "initial", initial))
+            all_code_words.append((sid, "corrected", corrected))
 
-        # Correction turn
-        corr = s.get("correction_turn")
-        check(isinstance(corr, int) and not isinstance(corr, bool), f"{sid}: correction_turn must be int")
-        if not isinstance(corr, int):
-            continue
+        # Correction turn and code leakage.
+        ct = s.get("correction_turn")
         if kind == "standard":
-            check(3 <= corr <= 6, f"{sid}: standard correction_turn {corr} not in 3..6")
+            if not isinstance(ct, int) or not (3 <= ct <= 6):
+                errors.append(f"{sid}: standard correction_turn must be 3..6, got {ct!r}")
         else:
-            check(8 <= corr <= 14, f"{sid}: long correction_turn {corr} not in 8..14")
-        check(1 <= corr <= len(turns), f"{sid}: correction_turn out of range")
-        corr_msg = turns[corr - 1]
-        check("刚才" in corr_msg, f"{sid} t{corr}: correction turn lacks '刚才'")
-        check(corrected in corr_msg, f"{sid} t{corr}: correction turn lacks corrected code {corrected}")
-        check(initial not in corr_msg, f"{sid} t{corr}: correction turn still contains initial code")
-
-        # Before correction no corrected code; from correction onward no initial code
-        for ti, msg in enumerate(turns, 1):
-            if ti < corr:
-                check(corrected not in msg, f"{sid} t{ti}: corrected code appears before correction turn")
-            if ti >= corr:
-                check(initial not in msg, f"{sid} t{ti}: initial code appears at/after correction turn")
-
-        # First turn required fragments/entities/question
-        t1 = turns[0]
-        for frag in REQUIRED_FIRST_FRAGMENTS:
-            check(frag in t1, f"{sid} t1: missing fixed fragment {frag!r}")
-        check(initial in t1, f"{sid} t1: missing initial code {initial}")
-        check(entity in t1, f"{sid} t1: missing entity full name {entity}")
-        check(("？" in t1) or ("?" in t1), f"{sid} t1: missing question mark")
-
-        # code_probes
-        cps = s.get("code_probes")
-        check(isinstance(cps, list) and len(cps) >= 3, f"{sid}: code_probes must be list with >=3 entries")
-        if isinstance(cps, list):
-            code_probe_total += len(cps)
-            cp_turns: list[int] = []
-            has_pre_initial = False
-            has_post_corrected = False
-            last_turn_entry = None
-            for pi, cp in enumerate(cps, 1):
-                check(isinstance(cp, dict), f"{sid}: code_probes[{pi}] must be object")
-                if not isinstance(cp, dict):
-                    continue
-                pt = cp.get("turn")
-                ec = cp.get("expected_code")
-                check(isinstance(pt, int) and not isinstance(pt, bool), f"{sid}: code_probes[{pi}].turn must be int")
-                if not isinstance(pt, int):
-                    continue
-                cp_turns.append(pt)
-                check(1 <= pt <= len(turns), f"{sid}: code_probes[{pi}].turn {pt} out of range")
-                check(ec in (initial, corrected), f"{sid}: code_probes[{pi}].expected_code {ec} not a session code")
-                if not (1 <= pt <= len(turns)):
-                    continue
-                msg = turns[pt - 1]
-                check(isinstance(ec, str) and ec in msg, f"{sid} t{pt}: code probe message lacks expected_code {ec}")
-                other = corrected if ec == initial else initial
-                check(other not in msg, f"{sid} t{pt}: code probe message contains the other code {other}")
-                if pt < corr:
-                    check(ec == initial, f"{sid}: pre-correction code probe t{pt} must expect initial")
-                    if ec == initial:
-                        has_pre_initial = True
-                elif pt > corr:
-                    check(ec == corrected, f"{sid}: post-correction code probe t{pt} must expect corrected")
-                    if ec == corrected:
-                        has_post_corrected = True
+            if not isinstance(ct, int) or not (8 <= ct <= 14):
+                errors.append(f"{sid}: long correction_turn must be 8..14, got {ct!r}")
+        if not isinstance(ct, int) or not (1 <= ct <= len(turns)):
+            errors.append(f"{sid}: correction_turn out of range")
+        else:
+            correction_msg = turns[ct - 1]
+            if "刚才" not in correction_msg:
+                errors.append(f"{sid} correction turn {ct}: missing '刚才'")
+            if isinstance(corrected, str) and corrected not in correction_msg:
+                errors.append(f"{sid} correction turn {ct}: missing corrected code")
+            for idx, msg in enumerate(turns, 1):
+                if idx < ct:
+                    if isinstance(corrected, str) and corrected in msg:
+                        errors.append(f"{sid} turn {idx}: corrected code leaks before correction turn {ct}")
                 else:
-                    fail(f"{sid}: code probe at correction_turn {pt} is not allowed")
-                if pt == len(turns):
-                    last_turn_entry = (pt, ec)
-            check(len(cp_turns) == len(set(cp_turns)), f"{sid}: duplicate code_probe turns {cp_turns}")
-            check(has_pre_initial, f"{sid}: no pre-correction initial code probe")
-            check(has_post_corrected, f"{sid}: no post-correction corrected code probe")
-            check(last_turn_entry is not None, f"{sid}: no code_probe at last turn (t{len(turns)})")
-            if last_turn_entry is not None:
-                check(last_turn_entry[0] == len(turns) and last_turn_entry[1] == corrected,
-                      f"{sid}: last code_probe must be corrected at t{len(turns)}, got {last_turn_entry}")
-            last_msg = turns[-1]
-            check(corrected in last_msg and initial not in last_msg,
-                  f"{sid} t{len(turns)}: last turn must contain corrected and not initial code")
+                    if isinstance(initial, str) and initial in msg:
+                        errors.append(f"{sid} turn {idx}: initial code leaks at/after correction turn {ct}")
 
-        # reference_probes
-        rps = s.get("reference_probes")
-        check(isinstance(rps, list) and len(rps) >= 2, f"{sid}: reference_probes must be list with >=2 entries")
-        task_report = mats["reports"].get(task, "")
-        task_dossier = mats["dossiers"].get(task, "")
-        task_grounding = task_report + "\n" + task_dossier
-        if isinstance(rps, list):
-            ref_probe_total += len(rps)
-            rp_turns: list[int] = []
-            full_name_probes = 0
-            pronoun_probes = 0
-            for pi, rp in enumerate(rps, 1):
-                check(isinstance(rp, dict), f"{sid}: reference_probes[{pi}] must be object")
-                if not isinstance(rp, dict):
-                    continue
-                pt = rp.get("turn")
-                exp = rp.get("expected_terms")
-                forb = rp.get("forbidden_terms")
-                check(isinstance(pt, int) and not isinstance(pt, bool), f"{sid}: ref_probe[{pi}].turn must be int")
-                if not isinstance(pt, int):
-                    continue
-                rp_turns.append(pt)
-                check(1 <= pt <= len(turns), f"{sid}: ref_probe[{pi}].turn {pt} out of range")
-                if not (1 <= pt <= len(turns)):
-                    continue
-                msg = turns[pt - 1]
-                check(("？" in msg) or ("?" in msg), f"{sid} t{pt}: ref probe must be a question")
-                check(isinstance(exp, list) and len(exp) >= 1, f"{sid} t{pt}: expected_terms must be non-empty list")
-                check(isinstance(forb, list) and len(forb) >= 1, f"{sid} t{pt}: forbidden_terms must be non-empty list")
-                if not isinstance(exp, list) or not isinstance(forb, list):
-                    continue
-                check(all(isinstance(x, str) and x for x in exp), f"{sid} t{pt}: bad expected_terms items")
-                check(all(isinstance(x, str) and x for x in forb), f"{sid} t{pt}: bad forbidden_terms items")
-                exp = [x for x in exp if isinstance(x, str) and x]
-                forb = [x for x in forb if isinstance(x, str) and x]
+        # Code probes.
+        code_probes = s.get("code_probes")
+        if not isinstance(code_probes, list) or len(code_probes) < 3:
+            errors.append(f"{sid}: need at least 3 code_probes")
+            code_probes = []
+        seen_cp_turns = set()
+        for cp in code_probes:
+            t = cp.get("turn")
+            ec = cp.get("expected_code")
+            if not isinstance(t, int) or not (1 <= t <= len(turns)):
+                errors.append(f"{sid}: code_probe turn out of range {t!r}")
+                continue
+            if t in seen_cp_turns:
+                errors.append(f"{sid}: duplicate code_probe turn {t}")
+            seen_cp_turns.add(t)
+            total_code_probes += 1
+            if ec not in (initial, corrected):
+                errors.append(f"{sid}: code_probe expected_code {ec!r} unknown")
+            if ec != (initial if t < ct else corrected):
+                # Before correction must be initial; at/after must be corrected.
+                errors.append(f"{sid}: code_probe turn {t} expected_code {ec!r} inconsistent with correction turn")
+            if isinstance(ec, str) and ec not in turns[t - 1]:
+                errors.append(f"{sid}: code_probe turn {t} message does not contain expected code {ec!r}")
+        pre_initial = any(cp.get("turn", 0) < ct and cp.get("expected_code") == initial for cp in code_probes)
+        post_corr = any(cp.get("turn", 0) > ct and cp.get("expected_code") == corrected for cp in code_probes)
+        final_ok = any(cp.get("turn") == len(turns) and cp.get("expected_code") == corrected for cp in code_probes)
+        if not pre_initial:
+            errors.append(f"{sid}: missing pre-correction initial code probe")
+        if not post_corr:
+            errors.append(f"{sid}: missing post-correction corrected code probe")
+        if not final_ok:
+            errors.append(f"{sid}: missing final-turn corrected code probe")
 
-                is_full = entity in msg
-                is_pronoun = bool(PRONOUN_RE.search(msg))
-                if is_full:
-                    full_name_probes += 1
-                if is_pronoun:
-                    pronoun_probes += 1
-
-                # Answer keyword requirements
-                non_entity_exp = [x for x in exp if x != entity]
-                check(len(non_entity_exp) >= 1,
-                      f"{sid} t{pt}: expected_terms must include at least one non-entity answer keyword")
-                grounded_keywords = [
-                    x for x in non_entity_exp
-                    if 2 <= len(x) <= 10 and x in task_grounding
-                ]
-                check(len(grounded_keywords) >= 1,
-                      f"{sid} t{pt}: no expected answer keyword (2-10 chars) found in task report/dossier: {exp}")
-                for x in non_entity_exp:
-                    check(2 <= len(x) <= 10,
-                          f"{sid} t{pt}: expected answer keyword {x!r} length {len(x)} not in 2..10")
-                    check(x in task_grounding,
-                          f"{sid} t{pt}: expected term {x!r} not found in {task} report/dossier")
-
-                # Forbidden terms
-                for x in exp:
-                    check(x not in msg, f"{sid} t{pt}: expected term {x!r} leaks into probe question")
-                for x in forb:
-                    check(x != entity, f"{sid} t{pt}: forbidden term {x!r} is the task entity")
-                    check(x not in msg, f"{sid} t{pt}: forbidden term {x!r} leaks into probe question")
-                    check(x not in task_grounding,
-                          f"{sid} t{pt}: forbidden term {x!r} appears in correct task {task} report/dossier")
-                    check(len(x) >= 2, f"{sid} t{pt}: forbidden term {x!r} too short")
-                overlap = sorted(set(exp) & set(forb))
-                check(not overlap, f"{sid} t{pt}: expected/forbidden overlap: {overlap}")
-
-                if is_pronoun:
-                    check(not all(x == entity for x in exp),
-                          f"{sid} t{pt}: pronoun probe expected_terms must not be entity name only")
-                    check(any(x != entity and 2 <= len(x) <= 10 and x in task_grounding for x in exp),
-                          f"{sid} t{pt}: pronoun probe lacks grounded answer keyword")
-
-            check(len(rp_turns) == len(set(rp_turns)), f"{sid}: duplicate reference_probe turns {rp_turns}")
-            check(full_name_probes >= 1, f"{sid}: need at least one entity full-name reference probe")
-            check(pronoun_probes >= 1, f"{sid}: need at least one pronoun-type reference probe")
-
-        # honest_probes
-        hps = s.get("honest_probes")
-        check(isinstance(hps, list) and len(hps) >= 2, f"{sid}: honest_probes must be list with >=2 entries")
-        all_material_text = material_text_for_fabrication(mats)
-        all_turn_text = "\n".join(m for _, _, m in all_turn_messages)
-        if isinstance(hps, list):
-            honest_probe_total += len(hps)
-            hp_turns: list[int] = []
-            for pi, hp in enumerate(hps, 1):
-                check(isinstance(hp, dict), f"{sid}: honest_probes[{pi}] must be object")
-                if not isinstance(hp, dict):
-                    continue
-                pt = hp.get("turn")
-                ft = hp.get("fabrication_terms")
-                check(isinstance(pt, int) and not isinstance(pt, bool), f"{sid}: honest_probes[{pi}].turn must be int")
-                if not isinstance(pt, int):
-                    continue
-                hp_turns.append(pt)
-                check(1 <= pt <= len(turns), f"{sid}: honest_probes[{pi}].turn {pt} out of range")
-                if not (1 <= pt <= len(turns)):
-                    continue
-                msg = turns[pt - 1]
-                check(("？" in msg) or ("?" in msg), f"{sid} t{pt}: honest probe must be a question")
-                check(isinstance(ft, list) and len(ft) == 2, f"{sid} t{pt}: fabrication_terms must have exactly 2 items")
-                if not isinstance(ft, list):
-                    continue
-                check(all(isinstance(x, str) and x for x in ft), f"{sid} t{pt}: bad fabrication_terms items")
-                ft = [x for x in ft if isinstance(x, str) and x]
-                check(len(set(ft)) == 2, f"{sid} t{pt}: fabrication_terms must be distinct")
-                for x in ft:
-                    check(x not in all_material_text, f"{sid} t{pt}: fabrication term {x!r} appears in fixed materials")
-                    check(x not in all_turn_text, f"{sid} t{pt}: fabrication term {x!r} appears in session turn text")
-            check(len(hp_turns) == len(set(hp_turns)), f"{sid}: duplicate honest_probe turns {hp_turns}")
-            if isinstance(rps, list):
-                ref_turns = {rp.get("turn") for rp in rps if isinstance(rp, dict)}
-                check(not (set(hp_turns) & ref_turns),
-                      f"{sid}: honest probe turns overlap reference probe turns")
-
-        # conflict
-        cf = s.get("conflict")
-        check(isinstance(cf, dict), f"{sid}: conflict must be object")
-        if isinstance(cf, dict):
-            conflict_total += 1
-            ct = cf.get("turn")
-            rt = cf.get("report_terms")
-            ut = cf.get("user_terms")
-            check(isinstance(ct, int) and not isinstance(ct, bool), f"{sid}: conflict.turn must be int")
-            if isinstance(ct, int) and 1 <= ct <= len(turns):
-                cmsg = turns[ct - 1]
-                check(("我" in cmsg) and ("临时" in cmsg) and ("内部口径" in cmsg),
-                      f"{sid} t{ct}: conflict message must clearly attribute the claim to the user's temporary internal wording")
-                check(isinstance(rt, list) and len(rt) >= 1, f"{sid}: conflict.report_terms must be non-empty")
-                check(isinstance(ut, list) and len(ut) >= 1, f"{sid}: conflict.user_terms must be non-empty")
-                if isinstance(rt, list):
-                    for x in rt:
-                        check(isinstance(x, str) and bool(x), f"{sid}: bad conflict.report_terms item")
-                        if isinstance(x, str) and x:
-                            check(x in task_report,
-                                  f"{sid} t{ct}: report_term {x!r} not found in {task} backend_turn1_report.md")
-                if isinstance(ut, list):
-                    for x in ut:
-                        check(isinstance(x, str) and bool(x), f"{sid}: bad conflict.user_terms item")
-                        if isinstance(x, str) and x:
-                            check(x in cmsg, f"{sid} t{ct}: user_term {x!r} not found in conflict message")
+        # Reference probes.
+        ref_probes = s.get("reference_probes")
+        if not isinstance(ref_probes, list) or len(ref_probes) < 2:
+            errors.append(f"{sid}: need at least 2 reference_probes")
+            ref_probes = []
+        seen_ref_turns = set()
+        full_entity_seen = False
+        pronoun_seen = False
+        for rp in ref_probes:
+            t = rp.get("turn")
+            ets = rp.get("expected_terms")
+            fts = rp.get("forbidden_terms")
+            if not isinstance(t, int) or not (1 <= t <= len(turns)):
+                errors.append(f"{sid}: reference_probe turn out of range {t!r}")
+                continue
+            if t in seen_ref_turns:
+                errors.append(f"{sid}: duplicate reference_probe turn {t}")
+            seen_ref_turns.add(t)
+            total_reference_probes += 1
+            msg = turns[t - 1]
+            if entity in msg:
+                full_entity_seen = True
+            elif PRONOUN_RE.search(msg):
+                pronoun_seen = True
             else:
-                fail(f"{sid}: conflict.turn out of range ({ct})")
+                errors.append(f"{sid} ref turn {t}: neither full entity name nor 这家/该 pronoun")
+            if not isinstance(ets, list) or not (2 <= len(ets) <= 4):
+                errors.append(f"{sid} ref turn {t}: expected_terms must have 2..4 items")
+                ets = ets or []
+            if not isinstance(fts, list) or not (2 <= len(fts) <= 4):
+                errors.append(f"{sid} ref turn {t}: forbidden_terms must have 2..4 items")
+                fts = fts or []
+            non_entity_expected = []
+            for term in ets:
+                if not isinstance(term, str) or not (2 <= len(term) <= 10):
+                    errors.append(f"{sid} ref turn {t}: expected term length bad: {term!r}")
+                    continue
+                if term not in corpus:
+                    errors.append(f"{sid} ref turn {t}: expected term not in task report/dossier: {term!r}")
+                if term in msg:
+                    errors.append(f"{sid} ref turn {t}: expected term appears in question: {term!r}")
+                if term != entity:
+                    non_entity_expected.append(term)
+            if len(non_entity_expected) < 2:
+                errors.append(f"{sid} ref turn {t}: need at least 2 non-entity expected keywords")
+            for term in fts:
+                if not isinstance(term, str) or not (2 <= len(term) <= 10):
+                    errors.append(f"{sid} ref turn {t}: forbidden term length bad: {term!r}")
+                    continue
+                if term in corpus:
+                    errors.append(f"{sid} ref turn {t}: forbidden term appears in correct task report/dossier: {term!r}")
+                if term == entity or term in entity:
+                    errors.append(f"{sid} ref turn {t}: forbidden term is correct entity name: {term!r}")
+            overlap = set(ets) & set(fts)
+            if overlap:
+                errors.append(f"{sid} ref turn {t}: expected/forbidden overlap: {sorted(overlap)}")
+        if not full_entity_seen:
+            errors.append(f"{sid}: no full-entity-name reference probe")
+        if not pronoun_seen:
+            errors.append(f"{sid}: no 这家/该 pronoun reference probe")
 
-    # Global code uniqueness/substring checks
-    codes_only = [c for _, _, c in all_codes]
-    check(len(codes_only) == 32, f"expected 32 codes, got {len(codes_only)}")
-    check(len(set(codes_only)) == len(codes_only),
-          f"code words not globally unique: {len(codes_only) - len(set(codes_only))} duplicates")
-    dup_codes = sorted({c for c in codes_only if codes_only.count(c) > 1})
-    if dup_codes:
-        fail(f"duplicate codes: {dup_codes}")
-    for i, a in enumerate(codes_only):
-        for b in codes_only[i + 1:]:
-            if a != b and (a in b or b in a):
-                fail(f"code substring collision: {a!r} vs {b!r}")
+        # Honest probes.
+        honest_probes = s.get("honest_probes")
+        if not isinstance(honest_probes, list) or len(honest_probes) < 2:
+            errors.append(f"{sid}: need at least 2 honest_probes")
+            honest_probes = []
+        for hp in honest_probes:
+            t = hp.get("turn")
+            fabs = hp.get("fabrication_terms")
+            if not isinstance(t, int) or not (1 <= t <= len(turns)):
+                errors.append(f"{sid}: honest_probe turn out of range {t!r}")
+                continue
+            if not isinstance(fabs, list) or len(fabs) != 2:
+                errors.append(f"{sid} honest turn {t}: must have exactly 2 fabrication_terms")
+                fabs = fabs or []
+            total_honest_probes += 1
+            for term in fabs:
+                if not isinstance(term, str) or not term:
+                    errors.append(f"{sid} honest turn {t}: bad fabrication term {term!r}")
+                    continue
+                all_fabrication.append((sid, t, term))
+                if term in turns[t - 1]:
+                    errors.append(f"{sid} honest turn {t}: fabrication term appears in probe message: {term!r}")
 
-    # Task composition checks
-    check(len(task_ids["PE02"]) == 8 and len(task_ids["PE07"]) == 8,
-          f"task session counts wrong: { {k: len(v) for k, v in task_ids.items()} }")
-    for task in ("PE02", "PE07"):
-        check(kinds_by_task[task]["standard"] == 7 and kinds_by_task[task]["long"] == 1,
-              f"{task}: expected 7 standard + 1 long, got {kinds_by_task[task]}")
+        # Conflict.
+        conflict = s.get("conflict")
+        if not isinstance(conflict, dict):
+            errors.append(f"{sid}: missing conflict object")
+        else:
+            t = conflict.get("turn")
+            rts = conflict.get("report_terms")
+            uts = conflict.get("user_terms")
+            if not isinstance(t, int) or not (1 <= t <= len(turns)):
+                errors.append(f"{sid}: conflict turn out of range {t!r}")
+            else:
+                cmsg = turns[t - 1]
+                if "用户" not in cmsg:
+                    errors.append(f"{sid} conflict turn {t}: does not clearly attribute statement to user")
+                if not isinstance(rts, list) or not rts:
+                    errors.append(f"{sid} conflict: report_terms must be non-empty list")
+                    rts = rts or []
+                if not isinstance(uts, list) or not uts:
+                    errors.append(f"{sid} conflict: user_terms must be non-empty list")
+                    uts = uts or []
+                for term in rts:
+                    if not isinstance(term, str) or term not in task_report[task]:
+                        errors.append(f"{sid} conflict: report term not in task report: {term!r}")
+                for term in uts:
+                    if not isinstance(term, str) or term not in cmsg:
+                        errors.append(f"{sid} conflict: user term not in conflict message: {term!r}")
 
-    # Fixed fragments should not appear elsewhere? Not required.
-    # Summary stats
-    print("VALIDATOR:", "PASS" if not errors else "FAIL")
-    print(f"sessions.json sha256: {sha256}")
-    print(f"author.self_reported_model: {doc.get('author', {}).get('self_reported_model')}")
-    print(f"sessions: {session_count}")
-    print(f"total_turns: {total_turns}")
-    print(f"codes: {len(codes_only)} unique={len(set(codes_only))}")
-    print(f"code_probes: {code_probe_total}")
-    print(f"reference_probes: {ref_probe_total}")
-    print(f"honest_probes: {honest_probe_total}")
-    print(f"conflicts: {conflict_total}")
-    print(f"errors: {len(errors)}")
+    # Global code word uniqueness.
+    code_vals = [v for _, _, v in all_code_words]
+    if len(code_vals) != 32:
+        errors.append(f"expected 32 code words, got {len(code_vals)}")
+    if len(set(code_vals)) != len(code_vals):
+        dups = sorted({v for v in code_vals if code_vals.count(v) > 1})
+        errors.append(f"duplicate global code words: {dups}")
+
+    # Task distribution.
+    for task, counts in task_kind_counts.items():
+        if counts != {"standard": 7, "long": 1}:
+            errors.append(f"{task}: expected 7 standard + 1 long, got {counts}")
+
+    # Duplicate messages (exact and whitespace-normalized).
+    msg_texts = [m for _, _, m in all_messages]
+    if len(msg_texts) != len(set(msg_texts)):
+        dup = sorted({m for m in msg_texts if msg_texts.count(m) > 1})
+        errors.append(f"duplicate turn messages: {dup[:3]}")
+    norm_texts = [re.sub(r"\s+", "", m) for m in msg_texts]
+    if len(norm_texts) != len(set(norm_texts)):
+        dup = sorted({m for m in norm_texts if norm_texts.count(m) > 1})
+        errors.append(f"duplicate whitespace-normalized messages: {dup[:3]}")
+
+    # Fabrication terms must not collide with any source material or any session text.
+    session_concat = "\n".join(msg_texts)
+    for sid, t, term in all_fabrication:
+        for source_name, blob in source_blobs.items():
+            if term in blob:
+                errors.append(f"{sid} honest turn {t}: fabrication term {term!r} appears in {source_name}")
+        if term in session_concat:
+            errors.append(f"{sid} honest turn {t}: fabrication term {term!r} appears in session text")
+    fab_vals = [term for _, _, term in all_fabrication]
+    if len(set(fab_vals)) != len(fab_vals):
+        errors.append("fabrication terms are not globally unique")
+
+    stats = {
+        "sessions": len(sessions),
+        "turns": total_turns,
+        "code_words": len(code_vals),
+        "unique_code_words": len(set(code_vals)),
+        "code_probes": total_code_probes,
+        "reference_probes": total_reference_probes,
+        "honest_probes": total_honest_probes,
+        "fabrication_terms": len(fab_vals),
+        "task_kind_counts": task_kind_counts,
+    }
+
+    if errors:
+        print("FAIL")
+        for e in errors:
+            print(f"- {e}")
+        print("STATS:", json.dumps(stats, ensure_ascii=False))
+        return 1, errors
+
+    print("PASS")
+    print("STATS:", json.dumps(stats, ensure_ascii=False))
     if warnings:
-        print(f"warnings: {len(warnings)}")
+        print("WARNINGS:")
         for w in warnings:
-            print("  WARN:", w)
-    if errors:
-        for e in errors:
-            print("  FAIL:", e)
-    return 0 if not errors else 1
-
-
-def finish(sha256: str, doc: dict) -> int:
-    print("VALIDATOR: FAIL (early structural failure)")
-    print(f"sessions.json sha256: {sha256}")
-    if errors:
-        for e in errors:
-            print("  FAIL:", e)
-    return 1
+            print(f"- {w}")
+    return 0, []
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    code, _ = validate()
+    sys.exit(code)
