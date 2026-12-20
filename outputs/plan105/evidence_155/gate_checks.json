@@ -1,21 +1,21 @@
 {
- "checked_at": "2026-12-20T21:35:26",
+ "checked_at": "2026-12-21T00:33:51",
  "pytest": {
   "ok": true,
   "exit_code": 0,
-  "summary": "======================= 639 passed, 5 warnings in 9.52s =======================",
+  "summary": "======================= 642 passed, 5 warnings in 8.53s =======================",
   "log": "logs/pytest_tests_memory.log"
  },
  "short_term_tests": {
   "ok": true,
   "exit_code": 0,
-  "summary": "======================== 12 passed, 1 warning in 1.61s ========================",
+  "summary": "======================== 15 passed, 1 warning in 1.34s ========================",
   "log": "logs/pytest_short_term_memory.log"
  },
  "no_id_compat": {
   "ok": true,
   "exit_code": 0,
-  "summary": "======================== 1 passed, 1 warning in 1.63s =========================",
+  "summary": "======================== 1 passed, 1 warning in 1.25s =========================",
   "log": "logs/pytest_no_id_compat.log"
  },
  "compileall": {
