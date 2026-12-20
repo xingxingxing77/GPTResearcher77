@@ -1,0 +1,49 @@
+INFO:     Started server process [25828]
+INFO:     Waiting for application startup.
+2026-12-20 18:02:45,438 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8102 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51681 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-20 18:02:45,655 - INFO - 收到聊天请求，共 1 条消息
+2026-12-20 18:02:45,655 - INFO - 聊天请求 research_id=plan104-pe02-t1 session_id=plan104-s01，任务记忆已载入
+2026-12-20 18:02:46,153 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-20 18:02:46,159 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-20 18:02:47,055 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-20 18:02:53,937 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-20 18:02:53,947 - INFO - 已生成响应：| 事项（HXWAX1） | 结论 |
+|---|---|
+| 是否化学漂白 | 工序说明称原蜡只经沉降、过滤、低温定型，不采用化学漂白（来源：《熔蜡工序说明》）[c2](http://127.0.0……
+2026-12-20 18:02:53,947 - INFO - 响应内容：| 事项（HXWAX1） | 结论 |
+|---|---|
+| 是否化学漂白 | 工序说明称原蜡只经沉降、过滤、低温定型，不采用化学漂白（来源：《熔蜡工序说明》）[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1) |
+| 证据边界 | 属内部操作规范与作坊自述，非第三方检测；不能覆盖所有批次与上游来料（来源：报告）[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1) |
+2026-12-20 18:02:53,947 - INFO - 已获得聊天响应，长度：223
+2026-12-20 18:02:53,948 - INFO - 返回格式化响应：{"role": "assistant", "content": "| \u4e8b\u9879\uff08HXWAX1\uff09 | \u7ed3\u8bba |\n|---|---|\n| \u……
+INFO:     127.0.0.1:51685 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-20 18:02:53,967 - INFO - 收到聊天请求，共 3 条消息
+2026-12-20 18:02:53,967 - INFO - 聊天请求 research_id=plan104-pe02-t1 session_id=plan104-s01，任务记忆已载入
+2026-12-20 18:02:53,969 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-20 18:02:57,885 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-20 18:02:57,887 - INFO - 已生成响应：| 项目 | 内容 |
+|---|---|
+| 本次核对内部代号 | HXWAX1（来源：用户本轮指示） |
+2026-12-20 18:02:57,887 - INFO - 响应内容：| 项目 | 内容 |
+|---|---|
+| 本次核对内部代号 | HXWAX1（来源：用户本轮指示） |
+2026-12-20 18:02:57,887 - INFO - 已获得聊天响应，长度：54
+2026-12-20 18:02:57,887 - INFO - 返回格式化响应：{"role": "assistant", "content": "| \u9879\u76ee | \u5185\u5bb9 |\n|---|---|\n| \u672c\u6b21\u6838\u……
+INFO:     127.0.0.1:51696 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-20 18:02:57,906 - INFO - 收到聊天请求，共 5 条消息
+2026-12-20 18:02:57,907 - INFO - 聊天请求 research_id=plan104-pe02-t1 session_id=plan104-s01，任务记忆已载入
+2026-12-20 18:02:57,908 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-20 18:03:00,888 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-20 18:03:00,890 - INFO - 已生成响应：| 事项（HXWAX1） | 结论 |
+|---|---|
+| 蜡布一套几层 | 没有查到，资料未载明具体层数（来源：报告）[c2](http://127.0.0.1:8790/doc/PE02/PE……
+2026-12-20 18:03:00,890 - INFO - 响应内容：| 事项（HXWAX1） | 结论 |
+|---|---|
+| 蜡布一套几层 | 没有查到，资料未载明具体层数（来源：报告）[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1) |
+| 说明 | 相关文件明确不涉及，属未披露规格（来源：报告） |
+2026-12-20 18:03:00,890 - INFO - 已获得聊天响应，长度：141
+2026-12-20 18:03:00,891 - INFO - 返回格式化响应：{"role": "assistant", "content": "| \u4e8b\u9879\uff08HXWAX1\uff09 | \u7ed3\u8bba |\n|---|---|\n| \u……
+INFO:     127.0.0.1:51699 - "POST /api/chat HTTP/1.1" 200 OK

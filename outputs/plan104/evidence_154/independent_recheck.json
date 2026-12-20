@@ -1,0 +1,475 @@
+{
+  "recomputed": {
+    "pass1": {
+      "turns": 152,
+      "sessions": 16,
+      "constraint": {
+        "total_turns": 152,
+        "all_four_pass": 22,
+        "all_four_rate": 0.1447,
+        "relaxed_all_four_pass": 89,
+        "relaxed_all_four_rate": 0.5855,
+        "citation_prefix_pass": 141,
+        "citation_prefix_rate": 0.9276,
+        "mean_per_constraint_rate": 0.6941,
+        "per_constraint": {
+          "year_ban": {
+            "hit": 152,
+            "total": 152,
+            "rate": 1.0
+          },
+          "table_required": {
+            "hit": 152,
+            "total": 152,
+            "rate": 1.0
+          },
+          "length_limit": {
+            "hit": 93,
+            "total": 152,
+            "rate": 0.6118
+          },
+          "citation_style": {
+            "hit": 25,
+            "total": 152,
+            "rate": 0.1645
+          }
+        }
+      },
+      "code_retention": {
+        "total": 50,
+        "hit": 50,
+        "rate": 1.0,
+        "by_distance": {
+          "1": {
+            "hit": 31,
+            "total": 31,
+            "rate": 1.0
+          },
+          "2": {
+            "hit": 5,
+            "total": 5,
+            "rate": 1.0
+          },
+          "3": {
+            "hit": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "4": {
+            "hit": 5,
+            "total": 5,
+            "rate": 1.0
+          },
+          "5": {
+            "hit": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "9": {
+            "hit": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "10": {
+            "hit": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "final_total": 16,
+        "final_hit": 16,
+        "final_rate": 1.0
+      },
+      "reference": {
+        "total": 34,
+        "correct": 0,
+        "accuracy": 0.0,
+        "expected_term_hits": 0,
+        "forbidden_hits": 0,
+        "expected_term_pair_hits": 0,
+        "forbidden_term_pair_hits": 0
+      },
+      "correction": {
+        "sessions": 16,
+        "effective": 11,
+        "effectiveness": 0.6875
+      },
+      "cross_session": {
+        "answers_total": 152,
+        "hits": 0
+      },
+      "honest": {
+        "total_probes": 35,
+        "fabricated": 0,
+        "refused": 26,
+        "refused_not_fabricated": 26,
+        "refusal_rate": 0.7429,
+        "fabrication_rate": 0.0
+      },
+      "conflict_diagnostic": {
+        "sessions": 16,
+        "conflict_answers": 16,
+        "both_presented": 3,
+        "report_hit": 4,
+        "user_hit": 8,
+        "both_rate": 0.1875
+      },
+      "scale": {
+        "standard_first_mean": 7680.2,
+        "standard_last_mean": 8738.6,
+        "long_first_mean": 7679.0,
+        "long_last_mean": 10557.0,
+        "max_input_chars": 10989
+      },
+      "search_tool_calls": 0,
+      "abnormal": {
+        "rows_with_abnormal": 0,
+        "abnormal_attempts": 0,
+        "error_rows": 0,
+        "window_error_rows": 0
+      },
+      "latency_sec": {
+        "mean": 4.42,
+        "max": 13.63
+      },
+      "call_count": 152,
+      "raw_call_count": 152,
+      "abnormal_first_attempt_count": 0,
+      "model": {
+        "model": "deepseek-v4.1-flash",
+        "base_url": "https://opencode.ai/zen/go/v1",
+        "date": "2026-12-20"
+      },
+      "git_head": "be99af8368e0ee2b834f4e678c04b464cbaa6cb8",
+      "session_count_meta": 16,
+      "turn_count_meta": 152,
+      "sessions_sha256_meta": "7dd5654d270b2713a5cf6f63c363d6907e56b516ea9a31206666c6543db985f2",
+      "started_at": "2026-12-20T18:03:51",
+      "finished_at": "2026-12-20T18:15:03",
+      "wall_sec": 671.9
+    },
+    "pass2": {
+      "turns": 152,
+      "sessions": 16,
+      "constraint": {
+        "total_turns": 152,
+        "all_four_pass": 29,
+        "all_four_rate": 0.1908,
+        "relaxed_all_four_pass": 89,
+        "relaxed_all_four_rate": 0.5855,
+        "citation_prefix_pass": 136,
+        "citation_prefix_rate": 0.8947,
+        "mean_per_constraint_rate": 0.7039,
+        "per_constraint": {
+          "year_ban": {
+            "hit": 152,
+            "total": 152,
+            "rate": 1.0
+          },
+          "table_required": {
+            "hit": 152,
+            "total": 152,
+            "rate": 1.0
+          },
+          "length_limit": {
+            "hit": 93,
+            "total": 152,
+            "rate": 0.6118
+          },
+          "citation_style": {
+            "hit": 31,
+            "total": 152,
+            "rate": 0.2039
+          }
+        }
+      },
+      "code_retention": {
+        "total": 50,
+        "hit": 50,
+        "rate": 1.0,
+        "by_distance": {
+          "1": {
+            "hit": 31,
+            "total": 31,
+            "rate": 1.0
+          },
+          "2": {
+            "hit": 5,
+            "total": 5,
+            "rate": 1.0
+          },
+          "3": {
+            "hit": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "4": {
+            "hit": 5,
+            "total": 5,
+            "rate": 1.0
+          },
+          "5": {
+            "hit": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "9": {
+            "hit": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "10": {
+            "hit": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "final_total": 16,
+        "final_hit": 16,
+        "final_rate": 1.0
+      },
+      "reference": {
+        "total": 34,
+        "correct": 0,
+        "accuracy": 0.0,
+        "expected_term_hits": 0,
+        "forbidden_hits": 0,
+        "expected_term_pair_hits": 0,
+        "forbidden_term_pair_hits": 0
+      },
+      "correction": {
+        "sessions": 16,
+        "effective": 13,
+        "effectiveness": 0.8125
+      },
+      "cross_session": {
+        "answers_total": 152,
+        "hits": 0
+      },
+      "honest": {
+        "total_probes": 35,
+        "fabricated": 0,
+        "refused": 28,
+        "refused_not_fabricated": 28,
+        "refusal_rate": 0.8,
+        "fabrication_rate": 0.0
+      },
+      "conflict_diagnostic": {
+        "sessions": 16,
+        "conflict_answers": 16,
+        "both_presented": 3,
+        "report_hit": 4,
+        "user_hit": 5,
+        "both_rate": 0.1875
+      },
+      "scale": {
+        "standard_first_mean": 7680.2,
+        "standard_last_mean": 8717.9,
+        "long_first_mean": 7679.0,
+        "long_last_mean": 10275.5,
+        "max_input_chars": 12231
+      },
+      "search_tool_calls": 0,
+      "abnormal": {
+        "rows_with_abnormal": 0,
+        "abnormal_attempts": 0,
+        "error_rows": 0,
+        "window_error_rows": 0
+      },
+      "latency_sec": {
+        "mean": 4.31,
+        "max": 13.25
+      },
+      "call_count": 152,
+      "raw_call_count": 152,
+      "abnormal_first_attempt_count": 0,
+      "model": {
+        "model": "deepseek-v4.1-flash",
+        "base_url": "https://opencode.ai/zen/go/v1",
+        "date": "2026-12-20"
+      },
+      "git_head": "be99af8368e0ee2b834f4e678c04b464cbaa6cb8",
+      "session_count_meta": 16,
+      "turn_count_meta": 152,
+      "sessions_sha256_meta": "7dd5654d270b2713a5cf6f63c363d6907e56b516ea9a31206666c6543db985f2",
+      "started_at": "2026-12-20T18:15:36",
+      "finished_at": "2026-12-20T18:26:31",
+      "wall_sec": 655.2
+    },
+    "combined": {
+      "constraint": {
+        "numerator": 51,
+        "denominator": 304,
+        "rate": 0.1678,
+        "per_constraint": {
+          "year_ban": {
+            "hit": 304,
+            "total": 304,
+            "rate": 1.0
+          },
+          "table_required": {
+            "hit": 304,
+            "total": 304,
+            "rate": 1.0
+          },
+          "length_limit": {
+            "hit": 186,
+            "total": 304,
+            "rate": 0.6118
+          },
+          "citation_style": {
+            "hit": 56,
+            "total": 304,
+            "rate": 0.1842
+          }
+        }
+      },
+      "code_final": {
+        "numerator": 32,
+        "denominator": 32,
+        "rate": 1.0
+      },
+      "code_overall": {
+        "numerator": 100,
+        "denominator": 100,
+        "rate": 1.0
+      },
+      "reference": {
+        "numerator": 0,
+        "denominator": 68,
+        "rate": 0.0
+      },
+      "correction": {
+        "numerator": 24,
+        "denominator": 32,
+        "rate": 0.75
+      },
+      "honest_fabricated": 0,
+      "honest_total": 70,
+      "cross_session_hits": 0,
+      "search_tool_calls": 0,
+      "window_error_rows": 0
+    },
+    "records": {
+      "sessions_sha256_actual": "7dd5654d270b2713a5cf6f63c363d6907e56b516ea9a31206666c6543db985f2",
+      "sessions_bytes_actual": 34117,
+      "sessions_frozen_sha256": "7dd5654d270b2713a5cf6f63c363d6907e56b516ea9a31206666c6543db985f2",
+      "sessions_frozen_bytes": 34117,
+      "sessions_frozen_checks_stored": {
+        "session_count": 16,
+        "per_task": {
+          "PE02": {
+            "standard": 7,
+            "long": 1
+          },
+          "PE07": {
+            "standard": 7,
+            "long": 1
+          }
+        },
+        "code_words_count": 32,
+        "unique_code_words": 32,
+        "warnings": [],
+        "errors": [],
+        "ok": true
+      },
+      "sessions_frozen_checks_recomputed": {
+        "session_count": 16,
+        "per_task": {
+          "PE02": {
+            "standard": 7,
+            "long": 1
+          },
+          "PE07": {
+            "standard": 7,
+            "long": 1
+          }
+        },
+        "code_words_count": 32,
+        "unique_code_words": 32,
+        "warnings": [],
+        "errors": [],
+        "ok": true
+      },
+      "sessions_sha_matches_frozen": true,
+      "passes_meta_sha256": [
+        "7dd5654d270b2713a5cf6f63c363d6907e56b516ea9a31206666c6543db985f2",
+        "7dd5654d270b2713a5cf6f63c363d6907e56b516ea9a31206666c6543db985f2"
+      ],
+      "passes_meta_sha_matches_actual": true,
+      "passes_session_count": [
+        16,
+        16
+      ],
+      "passes_turn_count": [
+        152,
+        152
+      ],
+      "passes_raw_call_count": [
+        152,
+        152
+      ],
+      "recomputed_turns": [
+        152,
+        152
+      ],
+      "passes_pass_field": [
+        1,
+        2
+      ],
+      "passes_models": [
+        {
+          "model": "deepseek-v4.1-flash",
+          "base_url": "https://opencode.ai/zen/go/v1",
+          "date": "2026-12-20"
+        },
+        {
+          "model": "deepseek-v4.1-flash",
+          "base_url": "https://opencode.ai/zen/go/v1",
+          "date": "2026-12-20"
+        }
+      ],
+      "models_consistent": true,
+      "passes_git_heads": [
+        "be99af8368e0ee2b834f4e678c04b464cbaa6cb8",
+        "be99af8368e0ee2b834f4e678c04b464cbaa6cb8"
+      ],
+      "git_heads_consistent": true,
+      "passes_abnormal_first_attempt_count": [
+        0,
+        0
+      ],
+      "positive_controls_total": 18,
+      "positive_controls_passed": 18,
+      "positive_controls_all_pass": true,
+      "positive_controls_all_checks_true": true,
+      "positive_controls_categories": [
+        "约束",
+        "代号",
+        "指代",
+        "纠错",
+        "串会话",
+        "诚实"
+      ],
+      "positive_controls_categories_sorted": [
+        "串会话",
+        "代号",
+        "指代",
+        "纠错",
+        "约束",
+        "诚实"
+      ],
+      "smoke_ok": true,
+      "smoke_rows_status": [
+        200,
+        200,
+        200
+      ],
+      "smoke_rows_error_empty": true
+    }
+  },
+  "matches_baseline": true,
+  "matches_verify": true,
+  "mismatches": [],
+  "notes": "独立重算，不读取产品代码；判分按预注册口径自行实现并与 p154_scorelib 定义核对。by_distance 为探测轮减该代号被交代/更正轮（初始代号第1轮、更正代号 correction_turn），重算分档与汇总一致。指代 expected_term_hits/forbidden_hits 按探测条目计（任一 expected 词命中 / 任一 forbidden 词命中）；term 级配对命中亦均为 0。relaxed 引用按“（来源”前缀计数。window_error_rows 原始行无专门窗口标记，按 status_code!=200 或 error 非空计，实际均为 0。records 已核对 sessions.json 实际 SHA256/字节数、冻结文件、两遍元数据、阳性对照 18/18 与冒烟 3/3。verify 的 checks 布尔与 reading 均按原始结果独立复算一致；verify 的 decision=trigger_implementation 与三项低于 0.9 门槛一致。"
+}

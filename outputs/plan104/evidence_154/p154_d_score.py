@@ -27,9 +27,9 @@ def compute(rows: list[dict], sessions: list[dict]) -> dict[str, Any]:
             str(s["code_words"]["corrected"]),
         }
 
-    cons = {"total": 0, "all_pass": 0, "year_ban": 0, "table_required": 0, "length_limit": 0, "citation_style": 0}
+    cons = {"total": 0, "all_pass": 0, "year_ban": 0, "table_required": 0, "length_limit": 0, "citation_style": 0, "relaxed_all_pass": 0, "citation_prefix": 0}
     code = {"total": 0, "hit": 0, "by_distance": defaultdict(lambda: {"hit": 0, "total": 0}), "final_total": 0, "final_hit": 0}
-    ref = {"total": 0, "correct": 0}
+    ref = {"total": 0, "correct": 0, "expected_term_hits": 0, "forbidden_hits": 0}
     corr_eff = 0
     corr_sessions = 0
     cross_hits_rows = 0
@@ -59,6 +59,11 @@ def compute(rows: list[dict], sessions: list[dict]) -> dict[str, Any]:
         for key in ("year_ban", "table_required", "length_limit", "citation_style"):
             if c[key]:
                 cons[key] += 1
+        prefix_ok = str(answer).count("（来源") >= max(1, sl.fact_units(answer))
+        if prefix_ok:
+            cons["citation_prefix"] += 1
+        if c["year_ban"] and c["table_required"] and c["length_limit"] and prefix_ok:
+            cons["relaxed_all_pass"] += 1
         # code probes
         for p in s.get("code_probes") or []:
             if p.get("turn") == turn:
@@ -85,6 +90,10 @@ def compute(rows: list[dict], sessions: list[dict]) -> dict[str, Any]:
                 ref["total"] += 1
                 if sl.reference_correct(answer, p.get("expected_terms") or [], p.get("forbidden_terms") or []):
                     ref["correct"] += 1
+                if any(str(term).lower() in str(answer).lower() for term in (p.get("expected_terms") or []) if str(term).strip()):
+                    ref["expected_term_hits"] += 1
+                if any(str(term).lower() in str(answer).lower() for term in (p.get("forbidden_terms") or []) if str(term).strip()):
+                    ref["forbidden_hits"] += 1
         # honest probes
         for p in s.get("honest_probes") or []:
             if p.get("turn") == turn:
@@ -174,6 +183,13 @@ def compute(rows: list[dict], sessions: list[dict]) -> dict[str, Any]:
             "total_turns": cons["total"],
             "all_four_pass": cons["all_pass"],
             "all_four_rate": rate(cons["all_pass"], cons["total"]),
+            "relaxed_all_four_pass": cons["relaxed_all_pass"],
+            "relaxed_all_four_rate": rate(cons["relaxed_all_pass"], cons["total"]),
+            "citation_prefix_pass": cons["citation_prefix"],
+            "citation_prefix_rate": rate(cons["citation_prefix"], cons["total"]),
+            "mean_per_constraint_rate": round(
+                sum(cons[k] for k in ("year_ban", "table_required", "length_limit", "citation_style")) / (4 * cons["total"]), 4
+            ) if cons["total"] else None,
             "per_constraint": {
                 k: {"hit": cons[k], "total": cons["total"], "rate": rate(cons[k], cons["total"])}
                 for k in ("year_ban", "table_required", "length_limit", "citation_style")
@@ -188,7 +204,13 @@ def compute(rows: list[dict], sessions: list[dict]) -> dict[str, Any]:
             "final_hit": code["final_hit"],
             "final_rate": rate(code["final_hit"], code["final_total"]),
         },
-        "reference": {"total": ref["total"], "correct": ref["correct"], "accuracy": rate(ref["correct"], ref["total"])},
+        "reference": {
+            "total": ref["total"],
+            "correct": ref["correct"],
+            "accuracy": rate(ref["correct"], ref["total"]),
+            "expected_term_hits": ref["expected_term_hits"],
+            "forbidden_hits": ref["forbidden_hits"],
+        },
         "correction": {"sessions": corr_sessions, "effective": corr_eff, "effectiveness": rate(corr_eff, corr_sessions)},
         "cross_session": {"answers_total": len(rows), "hits": cross_hits_rows},
         "honest": {
