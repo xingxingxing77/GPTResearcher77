@@ -207,20 +207,61 @@ def enforce_state_size(state: Any, max_bytes: int = MAX_SESSION_BYTES) -> dict[s
     return normalized
 
 
+def _merge_text_items(existing: list[str], incoming: list[str]) -> list[str]:
+    out = list(existing)
+    for item in incoming:
+        if item not in out and len(out) < MAX_ITEMS:
+            out.append(item)
+    return out
+
+
+def _merge_aliases(existing: list[dict[str, str]], incoming: list[dict[str, str]]) -> list[dict[str, str]]:
+    out = [dict(item) for item in existing]
+    index = {item["alias"]: idx for idx, item in enumerate(out)}
+    for item in incoming:
+        key = item["alias"]
+        if key in index:
+            out[index[key]] = dict(item)
+        elif len(out) < MAX_ITEMS:
+            index[key] = len(out)
+            out.append(dict(item))
+    return out
+
+
+def _merge_corrections(existing: list[dict[str, str]], incoming: list[dict[str, str]]) -> list[dict[str, str]]:
+    out = [dict(item) for item in existing]
+    index = {item["old"]: idx for idx, item in enumerate(out)}
+    for item in incoming:
+        key = item["old"]
+        if key in index:
+            out[index[key]] = dict(item)
+        elif len(out) < MAX_ITEMS:
+            index[key] = len(out)
+            out.append(dict(item))
+    return out
+
+
 def update_state(previous: Any, extracted: Any) -> dict[str, Any]:
     if not isinstance(extracted, dict):
         return normalize_state(previous)
-    base = empty_state() if extracted.get("clear_previous") is True else normalize_state(previous)
+    clear_previous = extracted.get("clear_previous") is True
+    base = empty_state() if clear_previous else normalize_state(previous)
     if "constraints" in extracted:
-        base["constraints"] = _normalize_text_list(extracted.get("constraints"))
+        incoming = _normalize_text_list(extracted.get("constraints"))
+        base["constraints"] = incoming if clear_previous else _merge_text_items(base["constraints"], incoming)
     if "user_facts" in extracted:
-        base["user_facts"] = _normalize_text_list(extracted.get("user_facts"))
+        incoming = _normalize_text_list(extracted.get("user_facts"))
+        base["user_facts"] = incoming if clear_previous else _merge_text_items(base["user_facts"], incoming)
     if "aliases" in extracted:
-        base["aliases"] = _normalize_aliases(extracted.get("aliases"))
+        incoming = _normalize_aliases(extracted.get("aliases"))
+        base["aliases"] = incoming if clear_previous else _merge_aliases(base["aliases"], incoming)
     if "corrections" in extracted:
-        base["corrections"] = _normalize_corrections(extracted.get("corrections"))
+        incoming = _normalize_corrections(extracted.get("corrections"))
+        base["corrections"] = incoming if clear_previous else _merge_corrections(base["corrections"], incoming)
     if "summary" in extracted:
-        base["summary"] = _clean_text(extracted.get("summary"), MAX_SUMMARY_CHARS)
+        incoming_summary = _clean_text(extracted.get("summary"), MAX_SUMMARY_CHARS)
+        if clear_previous or incoming_summary:
+            base["summary"] = incoming_summary
     return enforce_state_size(base)
 
 
@@ -269,22 +310,32 @@ async def extract_short_term_state(
         {"role": "system", "content": EXTRACTION_SYSTEM_PROMPT},
         {"role": "user", "content": f"已有状态：{previous_json}\n最新用户消息：{message}"},
     ]
-    try:
-        response = await asyncio.wait_for(
-            create_chat_completion(
-                model=model,
-                messages=messages,
-                temperature=0.0,
-                max_tokens=token_limit,
-                llm_provider=provider,
-                llm_kwargs=llm_kwargs or {},
-            ),
-            timeout=timeout,
-        )
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("短期会话状态提取失败，保留旧状态：%s", exc)
-        return None
-    return parse_extraction_response(response)
+    first_turn = state_is_empty(previous)
+    attempts = 2 if first_turn else 1
+    for attempt in range(attempts):
+        try:
+            response = await asyncio.wait_for(
+                create_chat_completion(
+                    model=model,
+                    messages=messages,
+                    temperature=0.0,
+                    max_tokens=token_limit,
+                    llm_provider=provider,
+                    llm_kwargs=llm_kwargs or {},
+                ),
+                timeout=timeout,
+            )
+        except Exception as exc:  # noqa: BLE001
+            if attempt + 1 < attempts:
+                continue
+            logger.warning("短期会话状态提取失败，保留旧状态：%s", exc)
+            return None
+        parsed = parse_extraction_response(response)
+        if parsed is not None and (parsed.get("constraints") or attempt + 1 == attempts):
+            return parsed
+        if parsed is None and attempt + 1 == attempts:
+            return None
+    return None
 
 
 def build_short_term_memory_block(state: Any) -> str:
@@ -323,7 +374,9 @@ def build_short_term_memory_block(state: Any) -> str:
         for item in normalized["aliases"]:
             lines.append(f"- “{item['alias']}”指“{item['target']}”")
     if normalized["corrections"]:
-        lines.append("用户纠正（后说覆盖先说；之后用新代号/新说法，不再用旧的）：")
+        lines.append(
+            "用户纠正（后说覆盖先说；之后用新代号/新说法，不再用旧的；回答里绝对不要再写出旧代号或旧说法，即使说明已停用或只是曾用名也不要写）："
+        )
         for item in normalized["corrections"]:
             lines.append(f"- 旧说法：“{item['old']}” → 新说法：“{item['new']}”")
     if normalized["summary"]:

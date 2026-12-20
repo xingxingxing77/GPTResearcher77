@@ -56,6 +56,7 @@ def test_block_contains_sections_labels_and_conflict_rule() -> None:
     assert "小甲" in block and "项目甲" in block
     assert "旧叫法" in block and "新叫法" in block
     assert "之后用新代号/新说法，不再用旧的" in block
+    assert "即使说明已停用" in block
     assert "两者并陈，不悄悄覆盖" in block
 
 
@@ -116,6 +117,40 @@ def test_store_ttl_lru_and_size_caps() -> None:
     now["value"] += 1801
     assert store.get("k1") is None
     assert store.get("k3") is None
+
+
+def test_update_state_preserves_previous_items_when_extraction_omits_or_empties() -> None:
+    stm = _stm_mod()
+    previous = _state()
+    emptied = {
+        "constraints": [],
+        "user_facts": [],
+        "aliases": [],
+        "corrections": [],
+        "summary": "",
+    }
+    assert stm.update_state(previous, emptied) == stm.normalize_state(previous)
+
+    partial = {"constraints": ["回答不超过三条"], "summary": "新摘要"}
+    updated = stm.update_state(previous, partial)
+    assert updated["constraints"] == ["回答不超过三条"]
+    assert updated["user_facts"] == previous["user_facts"]
+    assert updated["aliases"] == previous["aliases"]
+    assert updated["corrections"] == previous["corrections"]
+    assert updated["summary"] == "新摘要"
+
+
+def test_update_state_clear_previous_still_replaces_all() -> None:
+    stm = _stm_mod()
+    updated = stm.update_state(
+        _state(),
+        {"clear_previous": True, "constraints": ["只答一句"], "summary": "重开"},
+    )
+    assert updated["constraints"] == ["只答一句"]
+    assert updated["user_facts"] == []
+    assert updated["aliases"] == []
+    assert updated["corrections"] == []
+    assert updated["summary"] == "重开"
 
 
 def test_parse_extraction_and_clear_previous() -> None:
@@ -182,6 +217,34 @@ def test_extract_state_uses_one_bounded_call_and_keeps_old_on_error(monkeypatch)
         is None
     )
     assert len(calls) == 1
+
+
+def test_extract_first_turn_retries_once_when_constraints_missing(monkeypatch) -> None:
+    stm = _stm_mod()
+    calls = []
+    responses = [
+        '{"constraints":[],"user_facts":[],"aliases":[],"corrections":[],"summary":"首轮摘要","clear_previous":false}',
+        '{"constraints":["每条事实写（依据）"],"user_facts":[],"aliases":[],"corrections":[],"summary":"首轮摘要","clear_previous":false}',
+    ]
+
+    async def _fake(**kwargs):
+        calls.append(kwargs)
+        return responses[len(calls) - 1]
+
+    monkeypatch.setattr(stm, "create_chat_completion", _fake)
+    out = asyncio.run(
+        stm.extract_short_term_state(
+            None,
+            "首轮固定要求",
+            model="fake-model",
+            provider="openai",
+            llm_kwargs={},
+            token_limit=65536,
+            timeout=5,
+        )
+    )
+    assert len(calls) == 2
+    assert out is not None and out["constraints"] == ["每条事实写（依据）"]
 
 
 def test_prompt_is_identical_without_state_and_appends_block_with_state() -> None:
