@@ -40,11 +40,8 @@ def get_llm(llm_provider: str, **kwargs):
 
 
 """
-所有 LLM 调用的统一入口：按 llm_provider 选择提供商，以流式或一次性方式取回文本，
-成功时通过 cost_callback 回传本次调用的成本。
-失败或返回空串会自动重试（流式且有 websocket 时只试 1 次，否则最多 10 次），
-重试耗尽后抛 RuntimeError，而不是返回空字符串。
-它并不只走 OpenAI 接口，OpenAI 只是众多 provider 之一。
+旧版统一入口（兼容封装）：函数名与参数不变，内部按旧默认值调 ModelGateway.text()。
+成功时返回正文；失败时抛 RuntimeError（与改动前一致）。
 """
 async def create_chat_completion(
         messages: list[dict[str, str]],
@@ -59,27 +56,8 @@ async def create_chat_completion(
         reasoning_effort: str | None = ReasoningEfforts.Medium.value,
         **kwargs
 ) -> str:
-    """调用指定 LLM 提供商完成一次聊天补全，并回传本次成本。
-    Args:
-        messages (list[dict[str, str]]): 发给聊天补全的消息。
-        model (str, optional): 使用的模型，默认为 None。
-        temperature (float, optional): 温度参数，默认为 0.4。
-        max_tokens (int, optional): 最大 token 数，默认为 4000。
-        llm_provider (str, optional): 使用的 LLM 提供商。
-        stream (bool): 是否流式返回，默认为 False。
-        webocket (WebSocket): 当前请求使用的 WebSocket，
-        llm_kwargs (dict[str, Any], optional): 其他 LLM 关键字参数，默认为 None。
-        cost_callback: 用于更新成本的回调函数。
-        reasoning_effort (str, optional): OpenAI 推理模型的推理强度，默认为 'low'。
-        **kwargs: 其他关键字参数。
-    Returns:
-        str: 聊天补全返回的响应。
-    """
-    # 校验输入
     if model is None:
         raise ValueError("model 不能为 None")
-    # 对荒谬取值（例如环境变量写错）做兜底校验。每个模型实际的
-    # 输出上限由上游提供商强制执行。
     if max_tokens is not None and max_tokens > 200_000:
         raise ValueError(
             f"max_tokens={max_tokens} 超过当前任何可用模型的最大输出上限"
@@ -87,122 +65,28 @@ async def create_chat_completion(
             "请检查 FAST_TOKEN_LIMIT / SMART_TOKEN_LIMIT / "
             "STRATEGIC_TOKEN_LIMIT 环境变量是否拼写有误。"
         )
+    from ..tools.model_gateway import ModelGateway, ModelTier
 
-    # 从支持的提供商中获取实例
-    provider_kwargs = {'model': model}
-
-    if llm_kwargs:
-        provider_kwargs.update(llm_kwargs)
-
-    if model in SUPPORT_REASONING_EFFORT_MODELS:
-        provider_kwargs['reasoning_effort'] = reasoning_effort
-
-    if model not in NO_SUPPORT_TEMPERATURE_MODELS:
-        provider_kwargs['temperature'] = temperature
-    else:
-        # 这些模型强制使用默认温度，但输出上限依然生效
-        # （langchain-openai 会把 max_tokens 映射为 API 的
-        # max_completion_tokens）。注意对于推理模型，该上限
-        # 也包含推理 token，因此预算需要额外留余量。
-        provider_kwargs['temperature'] = None
-    # 思考型 GLM：思考与回答共享输出额度，任何调用点传小额度都会被思考吃光导致
-    # 正文为空（finish_reason=length，2026-11-15 端到端冒烟诊断实证）。按用户指令
-    # "max_tokens 放开，不要进行限制"，对 glm-5.x 统一抬底到 65536（ARK 端点实测
-    # 接受 65536、拒绝 200000）。
-    if str(model).lower().startswith(("glm-5", "glm5")):
-        max_tokens = max(int(max_tokens or 0), 65536)
-    provider_kwargs['max_tokens'] = max_tokens
-
-    if llm_provider == "openai":
-        base_url = os.environ.get("OPENAI_BASE_URL", None)
-        if base_url:
-            provider_kwargs['openai_api_base'] = base_url
-
-    provider = get_llm(llm_provider, **provider_kwargs)
-    response = ""
-    # 创建响应
-    max_attempts = 1 if (stream and websocket is not None) else 10
-    last_exception: Exception | None = None
-    events = get_event_bus()
-    started = time.monotonic()
-    cost_usd = 0.0
-    events.emit(
-        EventKind.MODEL_CALL,
-        "model",
-        data={"model": model, "stream": bool(stream)},
+    gateway = ModelGateway(None, events=None, cost_callback=None)
+    outcome = await gateway.text(
+        ModelTier.SMART,
+        messages,
+        purpose="legacy",
+        max_tokens=max_tokens,
+        temperature=temperature,
+        stream=stream,
+        websocket=websocket,
+        reasoning_effort=reasoning_effort,
+        model=model,
+        llm_provider=llm_provider,
+        llm_kwargs=llm_kwargs,
+        cost_callback=cost_callback,
+        **kwargs,
     )
-    async with events.span("model", model=model, stream=bool(stream)):
-        for attempt in range(1, max_attempts + 1):
-            try:
-                response = await provider.get_chat_response(
-                    messages, stream, websocket, **kwargs
-                )
-            except Exception as exc:
-                last_exception = exc
-                logging.getLogger(__name__).warning(
-                    f"LLM 请求失败（第 {attempt}/{max_attempts} 次尝试）：{exc}"
-                )
-                if attempt < max_attempts:
-                    await asyncio.sleep(min(2 ** (attempt - 1), 8))
-                    continue
-                break
-
-            if not response or not response.strip():
-                last_exception = RuntimeError("LLM 提供商返回了空响应")
-                # 空响应诊断：打出模型、提示词规模与响应元数据，便于定位思考型模型
-                # 的输出上限/内容审核/上下文超限等问题（2026-11-15 端到端冒烟引入）
-                meta = getattr(provider, "last_response_metadata", None)
-                logging.getLogger(__name__).warning(
-                    "LLM 返回空响应（第 %d/%d 次尝试）：model=%s prompt_chars=%s metadata=%s",
-                    attempt,
-                    max_attempts,
-                    model,
-                    sum(len(str(m.get("content", ""))) for m in messages),
-                    str(meta)[:300],
-                )
-                if attempt < max_attempts:
-                    await asyncio.sleep(min(2 ** (attempt - 1), 8))
-                    continue
-                break
-
-            if cost_callback:
-                llm_costs = calculate_llm_cost(
-                    llm_provider=llm_provider,
-                    model=model,
-                    input_content=str(messages),
-                    output_content=response,
-                    response_metadata=provider.last_response_metadata,
-                    usage_metadata=provider.last_usage_metadata,
-                    request_options=provider_kwargs,
-                )
-                cost_usd = float(llm_costs or 0.0)
-                cost_callback(llm_costs)
-
-            events.emit(
-                EventKind.MODEL_RESULT,
-                "model",
-                data={
-                    "seconds": round(time.monotonic() - started, 4),
-                    "ok": True,
-                    "cost_usd": cost_usd,
-                    "attempts": attempt,
-                },
-            )
-            return response
-
-        events.emit(
-            EventKind.MODEL_RESULT,
-            "model",
-            data={
-                "seconds": round(time.monotonic() - started, 4),
-                "ok": False,
-                "cost_usd": cost_usd,
-                "attempts": max_attempts,
-                "error": type(last_exception).__name__ if last_exception else "RuntimeError",
-            },
-        )
-        logging.error(f"未能从 {llm_provider} API 获取响应")
-        raise RuntimeError(f"未能从 {llm_provider} API 获取响应") from last_exception
+    if outcome.ok:
+        return outcome.text
+    logging.error(f"未能从 {llm_provider} API 获取响应")
+    raise RuntimeError(f"未能从 {llm_provider} API 获取响应")
 
 
 """

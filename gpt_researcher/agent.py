@@ -24,6 +24,7 @@ from .config import Config
 from .context import ContextDeps, ResearchContext
 from .events import EventBus, WebSocketSink, get_event_bus, has_task_bus
 from .tools.executor import RunContext, ToolExecutor
+from .tools.model_gateway import ModelGateway
 from .llm_provider import GenericLLMProvider
 from .memory import Memory
 from .memory.episodic import EpisodicMemoryManager, summarize_run
@@ -225,6 +226,8 @@ class GPTResearcher:
         # 计划 107：运行上下文与工具执行器（在检索器与事件总线就绪后建）
         self.run_ctx = RunContext.from_researcher(self)
         self.tool_executor = ToolExecutor(self.events)
+        # 计划 108：模型调用统一入口（events=None 让它按当前任务总线发事件）
+        self.gateway = ModelGateway(self.cfg, events=None, cost_callback=self.add_costs)
 
         self.episodic_memory = None
         if getattr(self.cfg, "memory_enabled", False):
