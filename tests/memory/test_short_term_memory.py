@@ -203,7 +203,7 @@ def test_prompt_is_identical_without_state_and_appends_block_with_state() -> Non
     assert "回答不超过三条" in with_state
 
 
-def test_chat_agent_first_turn_no_injection_then_second_turn_injects(monkeypatch) -> None:
+def test_chat_agent_injects_extracted_state_on_first_turn_and_updates_later(monkeypatch) -> None:
     chat = _chat_mod()
     stm = _stm_mod()
     stm.reset_short_term_store()
@@ -258,12 +258,51 @@ def test_chat_agent_first_turn_no_injection_then_second_turn_injects(monkeypatch
 
     asyncio.run(run())
     assert len(captured_prompts) == 2
-    assert "【本会话短期记忆】" not in captured_prompts[0]  # 首轮状态缺失：提示词与旧版一致
+    assert "【本会话短期记忆】" in captured_prompts[0]
+    assert "回答不超过三条" in captured_prompts[0]
+    assert "用户口述，不是证据" in captured_prompts[0]
     assert "【本会话短期记忆】" in captured_prompts[1]
     assert "回答不超过三条" in captured_prompts[1]
     assert "新约束" in captured_prompts[1]
-    assert "用户口述，不是证据" in captured_prompts[1]
     assert seen_questions == ["首轮要求：回答不超过三条", "再加一条新约束"]
+    stm.reset_short_term_store()
+
+
+def test_chat_agent_first_turn_extraction_failure_falls_back_to_history(monkeypatch) -> None:
+    chat = _chat_mod()
+    stm = _stm_mod()
+    stm.reset_short_term_store()
+    monkeypatch.setenv("WORKING_MEMORY_SHORT_TERM", "true")
+    captured = []
+
+    async def _none(previous_state, latest_message, **kwargs):
+        return None
+
+    monkeypatch.setattr(stm, "extract_short_term_state", _none)
+
+    class _Config:
+        smart_llm_model = "fake-model"
+        smart_llm_provider = "openai"
+        llm_kwargs = {}
+        smart_token_limit = 65536
+
+    agent = chat.ChatAgentWithMemory.__new__(chat.ChatAgentWithMemory)
+    agent.report = "报告正文"
+    agent.config = _Config()
+    agent.task_memory = None
+    agent.tavily_client = None
+    agent.search_metadata = None
+    agent.conversation_id = "conv-first-fail"
+
+    async def _fake_process(messages):
+        captured.append(messages[0]["content"])
+        return "回答", []
+
+    agent.process_chat_completion = _fake_process
+    answer, _ = asyncio.run(agent.chat([{"role": "user", "content": "首轮"}]))
+    assert answer == "回答"
+    assert "【本会话短期记忆】" not in captured[0]
+    assert stm.get_short_term_store().get("conv-first-fail") is None
     stm.reset_short_term_store()
 
 

@@ -457,8 +457,8 @@ async def prepare_short_term_state(
 ) -> tuple[dict[str, Any] | None, str]:
     """提取并保存本轮状态；返回本轮应注入的状态与状态标签。
 
-    状态缺失（首轮或过期）时本轮不注入，返回 None，让提示词与旧行为一致；
-    新状态仍会保存给下一轮使用。已有状态时本轮注入更新后的状态。
+    提取成功且状态非空时本轮注入（首轮/过期后也从当前消息重建并注入）；
+    提取失败且没有旧状态时返回 None，让提示词退回完整历史。
     """
     if not is_short_term_enabled():
         return None, "disabled"
@@ -479,8 +479,6 @@ async def prepare_short_term_state(
     new_state = update_state(existing, extracted)
     if state_is_empty(new_state):
         store.clear(conversation_id)
-        return (None if existing is None else new_state), ("created" if existing is None else "cleared")
+        return None, ("cleared" if existing is not None else "missing")
     store.save(conversation_id, new_state)
-    if existing is None:
-        return None, "created"
-    return new_state, "used"
+    return new_state, ("used" if existing is not None else "created")
