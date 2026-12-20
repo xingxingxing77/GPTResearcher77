@@ -77,9 +77,10 @@ def test_block_emphasizes_bracketed_literals_and_character_count() -> None:
         )
     )
     assert "逐字标注" in block
-    assert "（依据）" in block
+    assert block.count("（依据）") >= 3
     assert "字符数" in block
     assert "标点" in block and "表格符号" in block
+    assert "最后检查" in block
 
 
 def test_store_ttl_lru_and_size_caps() -> None:

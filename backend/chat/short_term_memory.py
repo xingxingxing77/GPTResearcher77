@@ -291,6 +291,8 @@ def build_short_term_memory_block(state: Any) -> str:
     normalized = normalize_state(state)
     if state_is_empty(normalized):
         return ""
+    literal_tokens = _literal_tokens(normalized["constraints"])
+    has_char_limit = _has_character_limit(normalized["constraints"])
     lines = [
         "",
         "【本会话短期记忆】",
@@ -299,14 +301,13 @@ def build_short_term_memory_block(state: Any) -> str:
     if normalized["constraints"]:
         lines.append("用户固定要求（每次回答都必须遵守）：")
         lines.extend(f"- {item}" for item in normalized["constraints"])
-        literal_tokens = _literal_tokens(normalized["constraints"])
         if literal_tokens:
             lines.append(
                 "固定要求中的字面标注必须逐字标注、原样出现："
                 + "、".join(literal_tokens)
                 + "。每个需要标注的位置都只写该字面文字本身，不要在括号里加冒号、具体来源、文件名、人名或解释，也不要更换括号。"
             )
-        if _has_character_limit(normalized["constraints"]):
+        if has_char_limit:
             lines.append(
                 "字数上限按回答全文的字符数计算（包括标点、空格、换行和 markdown 表格符号）；必须删减到不超过上限再输出。"
             )
@@ -333,6 +334,16 @@ def build_short_term_memory_block(state: Any) -> str:
     lines.append(
         "再次核对：固定要求中的字面文字和括号内容必须逐字出现；要求固定标注时，只写该标注本身，不要把括号里的文字替换为具体来源，不要加冒号、补充说明或改成其他写法。"
     )
+    if literal_tokens:
+        lines.append(
+            "最后检查：每个需要标注的位置都必须逐字写 "
+            + "、".join(literal_tokens)
+            + "，只写这些字本身，不加冒号、来源名称或解释，也不改变括号。"
+        )
+    if has_char_limit:
+        lines.append(
+            "最后检查：先按回答全文的字符数（含标点、空格、换行和表格符号）删减到字数上限以内，再输出。"
+        )
     lines.append(
         "注意：若用户口述与报告或任务记忆不一致，两者并陈，不悄悄覆盖；用户口述，不是证据。"
     )
