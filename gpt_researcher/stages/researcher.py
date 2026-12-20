@@ -18,6 +18,16 @@ import json_repair
 from ..actions.query_processing import get_search_results, plan_research_outline
 from ..context.model import FacetStatus, Origin, Purpose
 from ..events import EventKind, get_event_bus_for
+from ..tools.adapters.memory import MemoryRecallTool, MemoryWriteTool
+from ..tools.adapters.search import SearchTool
+from ..tools.contract import ToolCall
+from ..tools.executor import RunContext, ToolExecutor
+from ..tools.registry import (
+    RetrieverSpec,
+    is_mcp_retriever,
+    retriever_caps,
+    retriever_name,
+)
 from ..context.selectors import DEFAULT_WEB_MAX_RESULTS, format_context_items
 from ..context.semantic_reuse import (
     SEMANTIC_REUSE_EVIDENCE_CHARS,
@@ -423,6 +433,29 @@ class ResearchConductor:
     def _span_parent(self) -> str:
         return getattr(self.researcher, "parent_query", "") or ""
 
+    def _tool_context(self, query_domains: list | None = None) -> RunContext:
+        ctx = RunContext.from_researcher(self.researcher)
+        if query_domains is not None:
+            ctx.query_domains = list(query_domains)
+        return ctx
+
+    def _tool_executor(self) -> ToolExecutor:
+        return getattr(self.researcher, "tool_executor", None) or ToolExecutor(
+            self._events()
+        )
+
+    async def _run_memory_tool(self, tool, args: dict):
+        result = await self._tool_executor().run(
+            tool,
+            ToolCall(tool=tool.name, args=args),
+            self._tool_context(),
+        )
+        if result.status.value == "not_configured":
+            return result
+        if result.status.value == "failed":
+            raise RuntimeError(result.error or f"{tool.name} 失败")
+        return result
+
     async def _recall_memory(self) -> None:
         """顶层研究开始时召回一次情景记忆，并入账为 Origin.MEMORY。"""
         self._run_id = uuid4().hex
@@ -433,13 +466,18 @@ class ResearchConductor:
             return
         try:
             async with self._events().span("memory.recall", parent=self._span_parent()):
-                result = await manager.recall(self.researcher.query)
+                outcome = await self._run_memory_tool(
+                    MemoryRecallTool(), {"query": self.researcher.query}
+                )
+            if outcome.status.value == "not_configured":
+                return
+            result = outcome.raw
+            documents = list(outcome.items or [])
         except Exception as exc:
             self.logger.warning("情景记忆召回失败（已忽略）：%s", exc)
             self._trace_memory_error("recall.manager", exc)
             return
         self._memory_gaps = list(getattr(result, "gaps", []) or [])
-        documents = list(result.documents)
         if not documents:
             return
         added = self.researcher.research_context.observe(
@@ -506,7 +544,7 @@ class ResearchConductor:
         )
         try:
             async with self._events().span("memory.write", parent=self._span_parent()):
-                await manager.write_run(snapshot)
+                await self._run_memory_tool(MemoryWriteTool(), {"snapshot": snapshot})
         except Exception as exc:
             self.logger.warning("情景记忆写入失败（已忽略）：%s", exc)
             self._trace_memory_error(
@@ -652,7 +690,7 @@ class ResearchConductor:
             verbose_only=False,
         )
 
-        retriever_names = [r.__name__ for r in self.researcher.retrievers]
+        retriever_names = [retriever_name(r) for r in self.researcher.retrievers]
         # 去掉重复日志——该信息将统一在 conduct_research 中记录一次
 
         # 生成大纲，同时传入原始查询，预热搜索结果，角色提示词，配置
@@ -681,7 +719,7 @@ class ResearchConductor:
         self.logger.info(f"开始研究查询：{self.researcher.query}")
         
         # 在研究开始时记录当前启用的检索器
-        retriever_names = [r.__name__ for r in self.researcher.retrievers]
+        retriever_names = [retriever_name(r) for r in self.researcher.retrievers]
         self.logger.info(f"启用的检索器：{retriever_names}")
         
         # 注意：这里刻意不清空 visited_urls。它可能由父研究者共享
@@ -701,7 +739,7 @@ class ResearchConductor:
         # 本方法经其调用，进入时必然已就绪——不再重复 choose_agent 分支（M5 清理）
 
         # 检查是否配置了 MCP 检索器
-        has_mcp_retriever = any("mcpretriever" in r.__name__.lower() for r in self.researcher.retrievers)
+        has_mcp_retriever = any(is_mcp_retriever(r) for r in self.researcher.retrievers)
         if has_mcp_retriever:
             self.logger.info("已配置 MCP 检索器，将用于标准研究流程")
 
@@ -2072,7 +2110,8 @@ class ResearchConductor:
             if "mcpretriever" not in r.__name__.lower()
         ]
         retriever_error_signal = bool(non_mcp_retrievers) and all(
-            getattr(r, "error_signal", False) for r in non_mcp_retrievers
+            retriever_caps(r).reports_outcome or bool(getattr(r, "error_signal", False))
+            for r in non_mcp_retrievers
         )
 
         try:
@@ -2232,65 +2271,62 @@ class ResearchConductor:
 
     # 遍历所有检索器，把搜索结果分流成"已预取内容的 URL"和"待抓取的 URL"两类，最终返回去重、打乱后的待抓取 URL 列表和预取内容列表。
     async def _search_relevant_source_urls(self, query, query_domains: list | None = None):
-
-        # 待抓取的 URL 列表
+        """遍历非 MCP 检索器，经工具执行器执行搜索并分流全文与待抓取链接。"""
         new_search_urls = []
-        # 已预取完整内容的列表
         prefetched_content = []
         if query_domains is None:
             query_domains = []
 
-        # 遍历当前设置的检索器
-        # 这样在检索器被临时修改时该方法仍可用
-        for retriever_class in self.researcher.retrievers:
+        ctx = self._tool_context(query_domains)
+        executor = self._tool_executor()
+        jobs = []
+        for retriever_cls in self.researcher.retrievers:
             # 跳过 MCP 检索器，因为它们不提供可供抓取的 URL
-            if "mcpretriever" in retriever_class.__name__.lower():
+            if is_mcp_retriever(retriever_cls):
                 continue
-
-            try:
-                # 用子查询实例化检索器
-                retriever = retriever_class(query, query_domains=query_domains)
-
-                # 使用当前检索器执行搜索
-                search_results = await asyncio.to_thread(
-                    retriever.search, max_results=self.researcher.cfg.max_search_results_per_query
+            spec = RetrieverSpec(
+                name=retriever_name(retriever_cls),
+                import_path=retriever_cls.__module__,
+                class_name=retriever_cls.__name__,
+                caps=retriever_caps(retriever_cls),
+            )
+            jobs.append(
+                (
+                    SearchTool(spec),
+                    ToolCall(
+                        tool=f"search.{spec.name}",
+                        args={
+                            "query": query,
+                            "query_domains": list(query_domains),
+                            "max_results": self.researcher.cfg.max_search_results_per_query,
+                        },
+                        purpose=str(query)[:80],
+                    ),
+                    retriever_cls,
                 )
-                retrieval_error = getattr(retriever, "last_error", None)
-                if retrieval_error:
-                    bucket = _RETRIEVAL_ERRORS.get()
-                    if bucket is not None:
-                        bucket.append(retrieval_error)
-
-                if not search_results:
-                    continue
-
-                # 区分已带内容的结果与需要抓取的结果
-                for result in search_results:
-                    url = result.get("href") or result.get("url")
-                    raw_content = result.get("raw_content")
-                    if url and raw_content and len(raw_content) > 100:
-                        # 只有 raw_content 才说明检索器已获取完整页面。
-                        # 对多数网页检索器而言 body 只是摘要级文本，仍需要抓取。
-                        prefetched_content.append({
-                            "url": url,
-                            "raw_content": raw_content,
-                        })
-                        self.researcher.add_research_sources([{"url": url}])
-                    elif url:
-                        new_search_urls.append(url)
-            except Exception as e:
-                self.logger.error(f"使用 {retriever_class.__name__} 搜索时出错：{e}")
-                bucket = _RETRIEVAL_ERRORS.get()
+            )
+        for tool, call, retriever_cls in jobs:
+            result = await executor.run(tool, call, ctx)
+            bucket = _RETRIEVAL_ERRORS.get()
+            if result.status.value == "failed":
+                self.logger.error(
+                    f"使用 {retriever_cls.__name__} 搜索时出错：{result.error}"
+                )
                 if bucket is not None:
                     bucket.append(
                         {
-                            "type": type(e).__name__,
-                            "message": str(e)[:200],
-                            "status": getattr(
-                                getattr(e, "response", None), "status_code", None
-                            ),
+                            "type": result.error_type or "Exception",
+                            "message": str(result.error)[:200],
+                            "status": result.http_status,
                         }
                     )
+                continue
+            meta = result.meta or {}
+            retrieval_error = meta.get("last_error")
+            if retrieval_error and bucket is not None:
+                bucket.append(retrieval_error)
+            prefetched_content.extend(meta.get("prefetched") or [])
+            new_search_urls.extend(meta.get("urls") or [])
 
         # 获取去重后的 URL
         new_search_urls = await self._get_new_urls(new_search_urls)

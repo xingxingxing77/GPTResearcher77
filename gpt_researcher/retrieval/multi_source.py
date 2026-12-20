@@ -15,6 +15,10 @@ import logging
 from typing import Any
 
 from ..events import get_event_bus_for
+from ..tools.adapters.search import SearchTool
+from ..tools.contract import ToolCall
+from ..tools.executor import RunContext, ToolExecutor
+from ..tools.registry import RetrieverSpec, is_mcp_retriever, retriever_caps, retriever_name
 
 logger = logging.getLogger("research")
 
@@ -39,8 +43,8 @@ class MultiSourceOrchestrator:
     @staticmethod
     def split_retrievers(retrievers: list) -> tuple[list, list]:
         """把检索器分为 (MCP 检索器, 非 MCP 检索器)。"""
-        mcp = [r for r in retrievers if "mcpretriever" in r.__name__.lower()]
-        non_mcp = [r for r in retrievers if "mcpretriever" not in r.__name__.lower()]
+        mcp = [r for r in retrievers if is_mcp_retriever(r)]
+        non_mcp = [r for r in retrievers if not is_mcp_retriever(r)]
         return mcp, non_mcp
 
     def tavily_mcp_redundant(self, mcp_retrievers: list, non_mcp_retrievers: list) -> bool:
@@ -202,34 +206,44 @@ class MultiSourceOrchestrator:
         return all_mcp_context
 
     async def _run_retriever(self, retriever, query: str) -> list:
-        """两阶段执行单个 MCP 检索器（原 _execute_mcp_research，逐字迁移）。"""
-        retriever_name = retriever.__name__
+        """两阶段执行单个 MCP 检索器（经搜索工具适配器在线程里执行）。"""
+        retriever_label = retriever.__name__
         events = get_event_bus_for(self.researcher)
 
-        self.logger.info(f"正在使用 {retriever_name} 执行 MCP 研究，查询：{query}")
+        self.logger.info(f"正在使用 {retriever_label} 执行 MCP 研究，查询：{query}")
 
         try:
-            # 传入 researcher 实例（包含 cfg 与 mcp_configs）
-            retriever_instance = retriever(
-                query=query,
-                headers=self.researcher.headers,
-                query_domains=self.researcher.query_domains,
-                websocket=self.researcher.websocket,
-                researcher=self.researcher,
-            )
-
             events.progress(
                 "mcp_retrieval_stage1",
                 f"🧠 阶段 1：正在为以下查询挑选最合适的 MCP 工具：{query}",
             )
-
-            results = retriever_instance.search(
-                max_results=self.researcher.cfg.max_search_results_per_query
+            spec = RetrieverSpec(
+                name=retriever_name(retriever),
+                import_path=retriever.__module__,
+                class_name=retriever.__name__,
+                caps=retriever_caps(retriever),
             )
+            ctx = RunContext.from_researcher(self.researcher)
+            ctx.query_domains = list(self.researcher.query_domains or [])
+            executor = getattr(self.researcher, "tool_executor", None) or ToolExecutor(events)
+            outcome = await executor.run(
+                SearchTool(spec),
+                ToolCall(
+                    tool=f"search.{spec.name}",
+                    args={
+                        "query": query,
+                        "query_domains": list(self.researcher.query_domains or []),
+                        "max_results": self.researcher.cfg.max_search_results_per_query,
+                    },
+                    purpose=str(query)[:80],
+                ),
+                ctx,
+            )
+            results = outcome.raw if outcome.raw is not None else []
 
             if results:
                 result_count = len(results)
-                self.logger.info(f"MCP 研究完成：从 {retriever_name} 获得 {result_count} 条结果")
+                self.logger.info(f"MCP 研究完成：从 {retriever_label} 获得 {result_count} 条结果")
 
                 events.progress(
                     "mcp_research_complete",
@@ -238,7 +252,7 @@ class MultiSourceOrchestrator:
 
                 return results
 
-            self.logger.info(f"{retriever_name} 的 MCP 研究未返回结果")
+            self.logger.info(f"{retriever_label} 的 MCP 研究未返回结果")
             events.progress(
                 "mcp_no_results",
                 f"ℹ️ 未通过 MCP 找到与以下查询相关的信息：{query}",
@@ -246,7 +260,7 @@ class MultiSourceOrchestrator:
             return []
 
         except Exception as e:
-            self.logger.error(f"使用 {retriever_name} 进行 MCP 研究时出错：{str(e)}")
+            self.logger.error(f"使用 {retriever_label} 进行 MCP 研究时出错：{str(e)}")
             events.progress(
                 "mcp_research_error",
                 f"⚠️ MCP 研究出错：{str(e)}，将继续使用其他来源",

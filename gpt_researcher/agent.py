@@ -23,6 +23,7 @@ from .actions import (
 from .config import Config
 from .context import ContextDeps, ResearchContext
 from .events import EventBus, WebSocketSink, get_event_bus, has_task_bus
+from .tools.executor import RunContext, ToolExecutor
 from .llm_provider import GenericLLMProvider
 from .memory import Memory
 from .memory.episodic import EpisodicMemoryManager, summarize_run
@@ -220,6 +221,10 @@ class GPTResearcher:
         )
         if context:
             self.research_context.set_result(context)
+
+        # 计划 107：运行上下文与工具执行器（在检索器与事件总线就绪后建）
+        self.run_ctx = RunContext.from_researcher(self)
+        self.tool_executor = ToolExecutor(self.events)
 
         self.episodic_memory = None
         if getattr(self.cfg, "memory_enabled", False):

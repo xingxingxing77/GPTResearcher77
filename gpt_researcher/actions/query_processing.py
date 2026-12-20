@@ -62,12 +62,42 @@ async def get_search_results(
     """
     import asyncio
 
-    # 判断是否为 MCP 检索器，并传入 researcher 实例
-    if "mcpretriever" in retriever.__name__.lower():
+    from ..tools.adapters.search import SearchTool
+    from ..tools.contract import ToolCall
+    from ..tools.executor import RunContext, ToolExecutor
+    from ..tools.registry import RetrieverSpec, retriever_caps, retriever_name
+
+    if researcher is not None:
+        spec = RetrieverSpec(
+            name=retriever_name(retriever),
+            import_path=retriever.__module__,
+            class_name=retriever.__name__,
+            caps=retriever_caps(retriever),
+        )
+        ctx = RunContext.from_researcher(researcher)
+        if query_domains is not None:
+            ctx.query_domains = list(query_domains)
+        if max_results is not None:
+            ctx.max_search_results_per_query = int(max_results)
+        executor = getattr(researcher, "tool_executor", None) or ToolExecutor(
+            getattr(researcher, "events", None)
+        )
+        result = await executor.run(
+            SearchTool(spec),
+            ToolCall(
+                tool=f"search.{spec.name}",
+                args={"query": query, "query_domains": list(query_domains or []), "max_results": max_results},
+            ),
+            ctx,
+        )
+        return result.raw if result.raw is not None else []
+
+    # 没有研究者（外部使用者）：保留旧行为
+    if retriever_caps(retriever).needs_run_context:
         search_retriever = retriever(
-            query, 
+            query,
             query_domains=query_domains,
-            researcher=researcher  # 为 MCP 检索器传入 researcher 实例
+            researcher=researcher,
         )
     else:
         search_retriever = retriever(query, query_domains=query_domains)
