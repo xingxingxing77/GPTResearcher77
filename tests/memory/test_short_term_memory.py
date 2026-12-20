@@ -66,6 +66,22 @@ def test_empty_state_builds_no_block() -> None:
     assert stm.build_short_term_memory_block({"constraints": [], "user_facts": [], "aliases": [], "corrections": [], "summary": ""}) == ""
 
 
+def test_block_emphasizes_bracketed_literals_and_character_count() -> None:
+    stm = _stm_mod()
+    block = stm.build_short_term_memory_block(
+        _state(
+            constraints=[
+                "每条结论后写（依据）",
+                "全文不超过 120 字",
+            ]
+        )
+    )
+    assert "逐字标注" in block
+    assert "（依据）" in block
+    assert "字符数" in block
+    assert "标点" in block and "表格符号" in block
+
+
 def test_store_ttl_lru_and_size_caps() -> None:
     stm = _stm_mod()
     now = {"value": 1000.0}

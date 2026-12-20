@@ -53,6 +53,27 @@ JSON 字段：
 5. 只输出一个 JSON 对象。"""
 
 
+_LITERAL_TOKEN_RE = re.compile(
+    r"（[^（）\n]{1,12}）|\([^()\n]{1,12}\)|【[^【】\n]{1,12}】|「[^「」\n]{1,12}」|『[^『』\n]{1,12}』"
+)
+
+
+def _literal_tokens(constraints: list[str]) -> list[str]:
+    tokens: list[str] = []
+    for item in constraints:
+        for match in _LITERAL_TOKEN_RE.findall(item):
+            token = match.strip()
+            if token and token not in tokens:
+                tokens.append(token)
+            if len(tokens) >= 8:
+                return tokens
+    return tokens
+
+
+def _has_character_limit(constraints: list[str]) -> bool:
+    return any(re.search(r"\d+\s*字", item) for item in constraints)
+
+
 def empty_state() -> dict[str, Any]:
     return {
         "constraints": [],
@@ -278,6 +299,17 @@ def build_short_term_memory_block(state: Any) -> str:
     if normalized["constraints"]:
         lines.append("用户固定要求（每次回答都必须遵守）：")
         lines.extend(f"- {item}" for item in normalized["constraints"])
+        literal_tokens = _literal_tokens(normalized["constraints"])
+        if literal_tokens:
+            lines.append(
+                "固定要求中的字面标注必须逐字标注、原样出现："
+                + "、".join(literal_tokens)
+                + "。每个需要标注的位置都只写该字面文字本身，不要在括号里加冒号、具体来源、文件名、人名或解释，也不要更换括号。"
+            )
+        if _has_character_limit(normalized["constraints"]):
+            lines.append(
+                "字数上限按回答全文的字符数计算（包括标点、空格、换行和 markdown 表格符号）；必须删减到不超过上限再输出。"
+            )
     if normalized["user_facts"]:
         lines.append(
             "用户口述的事实（用户口述，不是证据；只作对话上下文，不得当作研究证据、报告引用来源或写入任务记忆证据台账）："
