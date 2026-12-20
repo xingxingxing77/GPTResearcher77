@@ -1,0 +1,124 @@
+"""计划 107 任务 3：运行上下文、执行器与预算记录。"""
+
+from __future__ import annotations
+
+import asyncio
+
+import pytest
+
+from gpt_researcher.events import EventBus, EventKind
+from gpt_researcher.tools.contract import Caps, ToolCall, ToolKind, ToolResult, ToolStatus
+from gpt_researcher.tools.executor import BudgetRecorder, RunContext, ToolExecutor
+
+
+class ListSink:
+    name = "list"
+
+    def __init__(self, seen):
+        self.seen = seen
+
+    def emit(self, event):
+        self.seen.append(event)
+
+    def flush(self):
+        pass
+
+
+def make_ctx(bus):
+    from types import SimpleNamespace
+
+    return RunContext(
+        cfg=SimpleNamespace(),
+        ledger=SimpleNamespace(),
+        events=bus,
+        visited_urls=set(),
+        headers={},
+        query_domains=[],
+    )
+
+
+class _Ok:
+    name = "x"
+    kind = ToolKind.SEARCH
+    caps = Caps()
+
+    def __init__(self):
+        self.calls = 0
+
+    async def run(self, call, ctx):
+        self.calls += 1
+        return ToolResult(status=ToolStatus.OK, raw=["a"])
+
+
+class _Boom:
+    name = "boom"
+    kind = ToolKind.SEARCH
+    caps = Caps()
+
+    async def run(self, call, ctx):
+        raise ValueError("nope")
+
+
+@pytest.mark.asyncio
+async def test_executor_turns_exceptions_into_failed_result():
+    bus = EventBus()
+    seen = []
+    bus.attach(ListSink(seen))
+    result = await ToolExecutor(bus).run(_Boom(), ToolCall(tool="boom"), ctx=make_ctx(bus))
+    assert result.status is ToolStatus.FAILED and result.error_type == "ValueError"
+    assert seen[-1].kind is EventKind.TOOL_RESULT
+    assert seen[-1].data["status"] == "failed"
+
+
+@pytest.mark.asyncio
+async def test_executor_emits_call_and_result_events():
+    bus = EventBus()
+    seen = []
+    bus.attach(ListSink(seen))
+    await ToolExecutor(bus).run(_Ok(), ToolCall(tool="x"), ctx=make_ctx(bus))
+    assert [e.kind for e in seen] == [EventKind.TOOL_CALL, EventKind.TOOL_RESULT]
+    assert seen[1].data["status"] == "ok" and seen[1].data["tool"] == "x"
+
+
+@pytest.mark.asyncio
+async def test_run_many_preserves_input_order():
+    bus = EventBus()
+    a, b = _Ok(), _Ok()
+    out = await ToolExecutor(bus).run_many(
+        [(a, ToolCall(tool="a")), (b, ToolCall(tool="b"))], ctx=make_ctx(bus)
+    )
+    assert [r.status for r in out] == [ToolStatus.OK, ToolStatus.OK] and a.calls == b.calls == 1
+
+
+def test_budget_recorder_counts_without_limit():
+    rec = BudgetRecorder()
+    for _ in range(100):
+        rec.record("search", "search.tavily", 0.1, "ok")
+    assert rec.snapshot()["search"]["search.tavily"] == {"calls": 100, "seconds": 10.0, "ok": 100}
+
+
+@pytest.mark.asyncio
+async def test_executor_measures_seconds_and_keeps_result():
+    bus = EventBus()
+
+    class Slow:
+        name = "slow"
+        kind = ToolKind.SEARCH
+        caps = Caps()
+
+        async def run(self, call, ctx):
+            await asyncio.sleep(0.01)
+            return ToolResult(status=ToolStatus.EMPTY)
+
+    result = await ToolExecutor(bus).run(Slow(), ToolCall(tool="slow"), ctx=make_ctx(bus))
+    assert result.status is ToolStatus.EMPTY and result.seconds >= 0.01
+
+
+@pytest.mark.asyncio
+async def test_executor_uses_ctx_events_when_bus_is_none():
+    bus = EventBus()
+    seen = []
+    bus.attach(ListSink(seen))
+    ctx = make_ctx(bus)
+    await ToolExecutor(None).run(_Ok(), ToolCall(tool="x"), ctx=ctx)
+    assert [e.kind for e in seen] == [EventKind.TOOL_CALL, EventKind.TOOL_RESULT]

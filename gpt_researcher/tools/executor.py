@@ -1,0 +1,130 @@
+"""计划 107：运行上下文、工具执行器与预算记录（只记录，不设上限）。"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+from typing import Any, Sequence
+
+from ..events import EventBus, EventKind, get_event_bus
+from .contract import Tool, ToolCall, ToolResult, ToolStatus
+
+
+class BudgetRecorder:
+    """按“种类 → 工具名”累计调用次数、耗时与成功次数；只记录，不限制。"""
+
+    def __init__(self) -> None:
+        self._data: dict[str, dict[str, dict[str, Any]]] = {}
+
+    def record(self, kind: str, name: str, seconds: float, status: str) -> None:
+        bucket = self._data.setdefault(str(kind), {}).setdefault(
+            str(name), {"calls": 0, "seconds": 0.0, "ok": 0}
+        )
+        bucket["calls"] += 1
+        bucket["seconds"] = round(bucket["seconds"] + float(seconds or 0.0), 4)
+        if str(status) == ToolStatus.OK.value:
+            bucket["ok"] += 1
+
+    def snapshot(self) -> dict[str, dict[str, dict[str, Any]]]:
+        return {
+            kind: {name: dict(rec) for name, rec in tools.items()}
+            for kind, tools in self._data.items()
+        }
+
+
+@dataclass
+class RunContext:
+    cfg: Any = None
+    ledger: Any = None
+    events: EventBus | None = None
+    visited_urls: set[str] = field(default_factory=set)
+    headers: dict[str, str] = field(default_factory=dict)
+    query_domains: list[str] = field(default_factory=list)
+    websocket: Any = None
+    mcp_configs: list[dict] = field(default_factory=list)
+    max_search_results_per_query: int = 5
+    owner: Any = None          # 过渡字段：拥有它的研究者实例，仅 needs_run_context 的工具可用
+    budget: BudgetRecorder = field(default_factory=BudgetRecorder)
+
+    @classmethod
+    def from_researcher(cls, researcher) -> "RunContext":
+        cfg = getattr(researcher, "cfg", None)
+        return cls(
+            cfg=cfg,
+            ledger=getattr(researcher, "research_context", None),
+            events=getattr(researcher, "events", None),
+            visited_urls=getattr(researcher, "visited_urls", set()),
+            headers=dict(getattr(researcher, "headers", {}) or {}),
+            query_domains=list(getattr(researcher, "query_domains", []) or []),
+            websocket=getattr(researcher, "websocket", None),
+            mcp_configs=list(getattr(researcher, "mcp_configs", []) or []),
+            max_search_results_per_query=int(
+                getattr(cfg, "max_search_results_per_query", 5) or 5
+            ),
+            owner=researcher,
+        )
+
+
+class ToolExecutor:
+    """所有工具调用的统一出口：发 tool.call / tool.result 事件，永不抛出。"""
+
+    def __init__(self, events: EventBus | None = None) -> None:
+        self.events = events
+
+    def _bus(self, ctx: RunContext) -> EventBus:
+        return self.events or ctx.events or get_event_bus()
+
+    async def run(self, tool: Tool, call: ToolCall, ctx: RunContext) -> ToolResult:
+        bus = self._bus(ctx)
+        name = call.tool or getattr(tool, "name", "")
+        call.tool = name
+        bus.emit(
+            EventKind.TOOL_CALL,
+            name,
+            data={"tool": name, "kind": getattr(tool.kind, "value", str(tool.kind)), "args": dict(call.args or {})},
+        )
+        started = time.monotonic()
+        try:
+            result = await tool.run(call, ctx)
+            if not isinstance(result, ToolResult):
+                result = ToolResult(status=ToolStatus.OK, raw=result)
+        except Exception as exc:  # noqa: BLE001 —— 执行器永不抛出
+            result = ToolResult(
+                status=ToolStatus.FAILED,
+                error=str(exc),
+                error_type=type(exc).__name__,
+                http_status=_http_status(exc),
+            )
+        result.seconds = round(time.monotonic() - started, 4)
+        ctx.budget.record(
+            getattr(tool.kind, "value", str(tool.kind)),
+            name,
+            result.seconds,
+            result.status.value,
+        )
+        bus.emit(
+            EventKind.TOOL_RESULT,
+            name,
+            data={
+                "tool": name,
+                "status": result.status.value,
+                "seconds": result.seconds,
+                "error_type": result.error_type,
+            },
+        )
+        return result
+
+    async def run_many(
+        self, jobs: Sequence[tuple[Tool, ToolCall]], ctx: RunContext
+    ) -> list[ToolResult]:
+        """依次执行，返回顺序与输入一致。"""
+        out: list[ToolResult] = []
+        for tool, call in jobs:
+            out.append(await self.run(tool, call, ctx))
+        return out
+
+
+def _http_status(exc: Exception) -> int | None:
+    response = getattr(exc, "response", None)
+    status = getattr(response, "status_code", None)
+    return status if isinstance(status, int) else None
