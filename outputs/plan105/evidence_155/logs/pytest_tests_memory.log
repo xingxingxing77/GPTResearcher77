@@ -4,12 +4,12 @@ rootdir: E:\GPT Researcher
 configfile: pyproject.toml
 plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
-collected 637 items
+collected 638 items
 
 tests\memory\test_coverage_guard.py ......                               [  0%]
 tests\memory\test_deep_research_memory.py .....                          [  1%]
 tests\memory\test_episodic_manager.py .............................      [  6%]
-tests\memory\test_episodic_store.py ...........                          [  8%]
+tests\memory\test_episodic_store.py ...........                          [  7%]
 tests\memory\test_gate_llm_quota.py ......                               [  8%]
 tests\memory\test_gate_single_mode.py ....                               [  9%]
 tests\memory\test_memory_gates.py ...............                        [ 11%]
@@ -25,12 +25,12 @@ tests\memory\test_plan67_scorer.py .....................                 [ 25%]
 tests\memory\test_plan69_acceptance.py ....................              [ 28%]
 tests\memory\test_plan69_scorer.py ................................      [ 33%]
 tests\memory\test_plan69_tooling.py ......................               [ 36%]
-tests\memory\test_plan70_scorer.py ....................                  [ 40%]
+tests\memory\test_plan70_scorer.py ....................                  [ 39%]
 tests\memory\test_plan70_tooling.py ......................               [ 43%]
 tests\memory\test_qdrant_store.py ....................                   [ 46%]
 tests\memory\test_retrieval_error_signal.py .....                        [ 47%]
 tests\memory\test_score_notation.py ......                               [ 48%]
-tests\memory\test_short_term_memory.py ..........                        [ 49%]
+tests\memory\test_short_term_memory.py ...........                       [ 50%]
 tests\memory\test_subq_gaps.py .....                                     [ 50%]
 tests\memory\test_working_memory_answer_coverage.py .................... [ 53%]
 ........................................................................ [ 65%]
@@ -40,7 +40,7 @@ tests\memory\test_working_memory_multi_agent_task_memory.py ............ [ 78%]
 .......                                                                  [ 79%]
 tests\memory\test_working_memory_plan_coverage.py ...................... [ 82%]
 .                                                                        [ 83%]
-tests\memory\test_working_memory_query_variants.py ......                [ 83%]
+tests\memory\test_working_memory_query_variants.py ......                [ 84%]
 tests\memory\test_working_memory_retry.py ....                           [ 84%]
 tests\memory\test_working_memory_semantic_reuse.py ............          [ 86%]
 tests\memory\test_working_memory_session_reuse.py ...................... [ 89%]
@@ -60,11 +60,11 @@ tests/memory/test_episodic_manager.py::test_recall_rerank_scores_decide_order
   E:\GPT Researcher\gpt_researcher\memory\qdrant_store.py:125: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.
     self._client.create_payload_index(
 
-tests/memory/test_short_term_memory.py::test_api_chat_and_websocket_pass_optional_conversation_id
-tests/memory/test_subq_gaps.py::test_cplus_mode_decomposes_for_gate
-tests/memory/test_working_memory_answer_coverage.py::test_parse_failure_and_count_mismatch_only_summary
+tests/memory/test_qdrant_store.py::test_roundtrip_keeps_record_fields
+tests/memory/test_qdrant_store.py::test_status_filters_candidates
+tests/memory/test_qdrant_store.py::test_invalid_vectors_are_rejected[kwargs2]
   E:\GPT Researcher\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:295: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
     show_warning(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-====================== 637 passed, 5 warnings in 12.09s =======================
+====================== 638 passed, 5 warnings in 15.42s =======================

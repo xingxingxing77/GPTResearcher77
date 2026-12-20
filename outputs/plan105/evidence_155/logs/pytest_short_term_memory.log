@@ -4,9 +4,9 @@ rootdir: E:\GPT Researcher
 configfile: pyproject.toml
 plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
-collected 10 items
+collected 11 items
 
-tests\memory\test_short_term_memory.py ..........                        [100%]
+tests\memory\test_short_term_memory.py ...........                       [100%]
 
 ============================== warnings summary ===============================
 tests/memory/test_short_term_memory.py::test_block_contains_sections_labels_and_conflict_rule
@@ -14,4 +14,4 @@ tests/memory/test_short_term_memory.py::test_block_contains_sections_labels_and_
     from langchain_community.document_loaders import PyMuPDFLoader
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 10 passed, 1 warning in 2.05s ========================
+======================== 11 passed, 1 warning in 2.47s ========================
