@@ -61,18 +61,24 @@ _CAPS_BY_CLASS: dict[type, Caps] = {}
 
 def retriever_class(spec: RetrieverSpec | str) -> type | None:
     """惰性导入并缓存检索器类；名称未知返回 None。"""
-    name = spec.name if isinstance(spec, RetrieverSpec) else str(spec or "")
-    if name in _CLASS_CACHE:
-        return _CLASS_CACHE[name]
-    item = SEARCH_RETRIEVERS.get(name)
-    if item is None:
-        return None
+    if isinstance(spec, RetrieverSpec):
+        name = spec.name
+        item = spec
+        cache_key = f"{spec.import_path}:{spec.class_name}"
+    else:
+        name = str(spec or "")
+        item = SEARCH_RETRIEVERS.get(name)
+        if item is None:
+            return None
+        cache_key = name
+    if cache_key in _CLASS_CACHE:
+        return _CLASS_CACHE[cache_key]
     try:
         module = importlib.import_module(item.import_path)
         cls = getattr(module, item.class_name)
     except Exception:  # noqa: BLE001 —— 导入失败（缺依赖等）按未知处理
         cls = None
-    _CLASS_CACHE[name] = cls
+    _CLASS_CACHE[cache_key] = cls
     if cls is not None:
         _CAPS_BY_CLASS[cls] = item.caps
     return cls
