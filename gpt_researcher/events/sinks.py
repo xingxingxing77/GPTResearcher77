@@ -14,7 +14,6 @@ from .types import Event, EventKind
 
 logger = logging.getLogger(__name__)
 
-_FRONTEND_KINDS = (EventKind.PROGRESS, EventKind.WARNING, EventKind.ERROR, EventKind.IMAGES)
 _NEW_KINDS = (
     EventKind.STEP_START,
     EventKind.STEP_END,
@@ -34,20 +33,20 @@ def frontend_payload(event: Event) -> dict[str, Any] | None:
             "type": "logs",
             "content": event.step,
             "output": event.message,
-            "metadata": event.data or None,
+            "metadata": event.data,
         }
     if event.kind == EventKind.WARNING:
         return {
             "type": "logs",
             "content": event.step,
             "output": event.message,
-            "metadata": event.data or None,
+            "metadata": event.data,
         }
     if event.kind == EventKind.ERROR:
         return {"type": "logs", "content": "error", "output": event.message}
     if event.kind == EventKind.IMAGES:
         return {
-            "type": "images",
+            "type": event.frontend_type or "images",
             "content": event.step,
             "output": event.message,
             "metadata": event.data,
@@ -58,17 +57,24 @@ def frontend_payload(event: Event) -> dict[str, Any] | None:
 class LoggingSink:
     name = "logging"
 
-    def __init__(self, logger: logging.Logger) -> None:
+    def __init__(self, logger: logging.Logger, *, verbose: bool = True) -> None:
         self.logger = logger
+        self.verbose = bool(verbose)
 
     def emit(self, event: Event) -> None:
         if event.kind == EventKind.PROGRESS:
+            if event.verbose_only and not self.verbose:
+                return
             self.logger.info(event.message)
         elif event.kind == EventKind.WARNING:
             self.logger.warning(event.message)
         elif event.kind == EventKind.ERROR:
             self.logger.error(event.message)
-        elif event.kind == EventKind.STEP_END and event.data.get("ok") is False:
+        elif (
+            event.kind == EventKind.STEP_END
+            and isinstance(event.data, dict)
+            and event.data.get("ok") is False
+        ):
             self.logger.warning(
                 "%s 失败：%s", event.step, event.data.get("error", "")
             )
@@ -91,8 +97,17 @@ class TaskJsonLogSink:
         if event.kind == EventKind.LEGACY:
             self.handler.log_event(event.legacy_type, event.data)
             return
+        if event.kind == EventKind.ERROR:
+            if not self.progress_as_event:
+                return
+            payload = frontend_payload(event)
+            if payload is not None:
+                self.handler.record(payload)
+            return
         if event.kind in (EventKind.PROGRESS, EventKind.WARNING, EventKind.IMAGES):
-            if not self.progress_as_event or not self.verbose:
+            if not self.progress_as_event:
+                return
+            if event.verbose_only and not self.verbose:
                 return
             payload = frontend_payload(event)
             if payload is not None:
@@ -158,7 +173,7 @@ class WebSocketSink:
     def emit(self, event: Event) -> None:
         if not event.to_frontend:
             return
-        if event.kind in (EventKind.PROGRESS, EventKind.WARNING) and event.verbose_only and not self.verbose:
+        if event.kind != EventKind.ERROR and event.verbose_only and not self.verbose:
             return
         payload = frontend_payload(event)
         if payload is None:
@@ -223,10 +238,11 @@ class TimelineSink:
         elif event.kind == EventKind.MODEL_RESULT:
             data = event.data if isinstance(event.data, dict) else {}
             seconds = float(data.get("seconds") or 0.0)
+            key = str(data.get("purpose") or event.step)
             rec = self._model.setdefault(
-                event.step,
+                key,
                 {
-                    "step": event.step,
+                    "step": key,
                     "calls": 0,
                     "total_seconds": 0.0,
                     "failures": 0,

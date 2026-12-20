@@ -21,18 +21,21 @@ class MCPStreamer:
     - 流式输出中的错误处理
     """
 
-    def __init__(self, websocket=None):
+    def __init__(self, websocket=None, events=None):
         """
         初始化 MCP 流式输出器。
         
         Args:
             websocket: 用于流式输出的 WebSocket
+            events: 所属研究者的事件总线（可选）
         """
         self.websocket = websocket
+        self.events = events
 
     async def stream_log(self, message: str, data: Any = None):
         """把日志消息交给事件总线（没有任务总线时落到进程总线）。"""
-        get_event_bus().emit(
+        logger.info(message)
+        (self.events or get_event_bus()).emit(
             EventKind.PROGRESS,
             "mcp_retriever",
             message,

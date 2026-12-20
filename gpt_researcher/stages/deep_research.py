@@ -463,6 +463,7 @@ class DeepResearchSkill:
                         report_type=ReportType.ResearchReport.value,
                         report_source=ReportSource.Web.value,
                         tone=self.tone,
+                        parent_query=getattr(self.researcher, "query", ""),
                         websocket=self.websocket,
                         config_path=self.config_path,
                         headers=self.headers,

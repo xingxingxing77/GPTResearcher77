@@ -32,6 +32,7 @@ class Event:
     message: str = ""
     data: Any = field(default_factory=dict)
     legacy_type: str = ""
+    frontend_type: str = ""         # IMAGES 消息的前端 type（旧调用有 images / generated_images 两种）
     verbose_only: bool = True
     to_frontend: bool = True
     mono: float = field(default_factory=time.monotonic)

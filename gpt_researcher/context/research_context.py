@@ -168,6 +168,7 @@ class ContextDeps:
     cost_callback: Callable[[float], None] | None = None
     # 检索 trace 汇（契约 C26）：签名 (event_name, payload dict)
     trace_sink: Callable[[str, dict], None] | None = None
+    events: Any = None
 
 
 class ResearchContext:
@@ -214,6 +215,7 @@ class ResearchContext:
                 cost_callback=deps.cost_callback,
                 verbose=deps.verbose,
                 websocket=deps.websocket,
+                events=deps.events,
             )
 
     def _llm_call(self, **kwargs: Any) -> Any:
@@ -1446,7 +1448,7 @@ class ResearchContext:
         deps = self._deps
         if deps is None:
             return []
-        get_event_bus().progress(
+        (deps.events or get_event_bus()).progress(
             "fetching_relevant_written_content",
             f"🔎 正在根据查询获取相关已写内容：{query}……",
         )

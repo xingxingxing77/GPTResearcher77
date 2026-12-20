@@ -22,7 +22,7 @@ from .actions import (
 )
 from .config import Config
 from .context import ContextDeps, ResearchContext
-from .events import EventBus, get_event_bus
+from .events import EventBus, WebSocketSink, get_event_bus, has_task_bus
 from .llm_provider import GenericLLMProvider
 from .memory import Memory
 from .memory.episodic import EpisodicMemoryManager, summarize_run
@@ -170,7 +170,9 @@ class GPTResearcher:
         self.subtopics = subtopics or []
         self.visited_urls = visited_urls or set()
         self.verbose = verbose
-        self.events: EventBus = get_event_bus()
+        self._local_event_bus: EventBus | None = None
+        self._local_ws_sink = None
+        self.events: EventBus = self._resolve_events(websocket, verbose)
         self.headers = headers or {}
         self.research_costs = 0.0
         # 记忆判定的 token 记账（gate/摘要回调传的是 token 数，与美元计价的
@@ -207,6 +209,7 @@ class GPTResearcher:
                 role=role,
                 websocket=websocket,
                 verbose=verbose,
+                events=self.events,
                 cost_callback=self.add_costs,
                 trace_sink=(
                     (lambda name, data: _json_handler.log_event(name, data))
@@ -454,6 +457,30 @@ class GPTResearcher:
         # 保存 mcp_configs，供 MCP 检索器使用
         self.mcp_configs = mcp_configs
 
+    def _resolve_events(self, websocket, verbose: bool) -> EventBus:
+        """有任务总线时共用任务总线；没有时：传了 websocket 就建研究者自己的总线，
+        没传 websocket 用进程总线（只挂日志订阅者）。"""
+        if has_task_bus():
+            return get_event_bus()
+        if websocket is None:
+            return get_event_bus()
+        # 直接传 websocket 的外部调用者（含旧的 CustomLogsHandler 用法）：
+        # 建研究者自己的总线，把消息发到该连接，保持旧行为。
+        from .events import LoggingSink, new_event_bus
+
+        bus = new_event_bus()
+        self._local_ws_sink = WebSocketSink(websocket.send_json, verbose=verbose)
+        bus.attach(self._local_ws_sink)
+        bus.attach(LoggingSink(logging.getLogger("scraper"), verbose=verbose))
+        self._local_event_bus = bus
+        return bus
+
+    async def _drain_local_events(self) -> None:
+        sink = getattr(self, "_local_ws_sink", None)
+        if sink is not None:
+            await sink.drain()
+            sink.flush()
+
     async def _log_event(self, event_type: str, **kwargs):
         """用于处理日志事件的辅助方法"""
         if self.log_handler:
@@ -540,6 +567,7 @@ class GPTResearcher:
                 "images_count": len(self.available_images)
             })
         
+        await self._drain_local_events()
         return self.context
 
     async def _handle_deep_research(self, on_progress=None):
@@ -631,6 +659,7 @@ class GPTResearcher:
             "report_length": len(report),
             "images_embedded": len(self.available_images) if has_available_images else 0,
         })
+        await self._drain_local_events()
         return report
 
     async def write_report_conclusion(self, report_body: str) -> str:

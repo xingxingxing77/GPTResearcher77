@@ -533,7 +533,8 @@ class ImageGenerator:
                 "inline_images",
                 json.dumps([{"url": img["url"], "alt": img["alt_text"]} for img in generated_images]),
                 data=generated_images,
-                verbose_only=False,
+                verbose_only=True,
+                frontend_type="generated_images",
             )
 
         return report, generated_images
@@ -704,7 +705,8 @@ class ImageGenerator:
                 "inline_images",
                 json.dumps([{"url": img["url"], "alt": img["alt_text"]} for img in generated_images]),
                 data=generated_images,
-                verbose_only=False,
+                verbose_only=True,
+                frontend_type="generated_images",
             )
 
         return modified_report, generated_images

@@ -273,10 +273,11 @@ async def main(args):
     try:
         await _run_cli(args, query_domains)
     finally:
-        from gpt_researcher.utils.logging_config import get_json_handler
+        from gpt_researcher.utils.logging_config import flush_process_bus, get_json_handler
         handler = get_json_handler()
         if handler is not None:
             handler.flush()
+        flush_process_bus()
 
 
 async def _run_cli(args, query_domains):

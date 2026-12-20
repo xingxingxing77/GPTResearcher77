@@ -74,7 +74,7 @@ class MCPRetriever:
         self.client_manager = MCPClientManager(self.mcp_configs)
         self.tool_selector = MCPToolSelector(self.cfg, self.researcher)
         self.mcp_researcher = MCPResearchSkill(self.cfg, self.researcher)
-        self.streamer = MCPStreamer(self.websocket)
+        self.streamer = MCPStreamer(self.websocket, events=getattr(self.researcher, "events", None))
         
         # 初始化缓存
         self._all_tools_cache = None

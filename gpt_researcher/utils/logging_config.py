@@ -127,13 +127,31 @@ def setup_research_logging():
     research_logger.json_handler = json_handler
 
     # 进程级总线（未绑定任务总线时 get_event_bus() 返回它）：只挂日志文件与日志对象
-    from ..events import LoggingSink, TaskJsonLogSink, new_event_bus, set_process_bus
+    from ..events import LoggingSink, TaskJsonLogSink, TimelineSink, new_event_bus, set_process_bus
     bus = new_event_bus(task_id="process")
     bus.attach(TaskJsonLogSink(json_handler, progress_as_event=False))
     bus.attach(LoggingSink(research_logger))
+    timeline = TimelineSink(task_id="process")
+    bus.attach(timeline)
     set_process_bus(bus)
+    research_logger.timeline_sink = timeline
 
     return str(log_file), str(json_file), research_logger, json_handler
+
+
+def flush_process_bus() -> None:
+    """命令行收尾：写时间线并刷新进程级总线。"""
+    from ..events import get_event_bus
+
+    research_logger = logging.getLogger("research")
+    timeline = getattr(research_logger, "timeline_sink", None)
+    if timeline is not None:
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        try:
+            timeline.write(str(Path("logs") / f"research_{timestamp}_timeline.json"))
+        except Exception:
+            pass
+    get_event_bus().flush()
 
 def get_research_logger():
     return logging.getLogger('research')

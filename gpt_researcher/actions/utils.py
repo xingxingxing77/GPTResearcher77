@@ -21,8 +21,15 @@ async def stream_output(
     """
     if has_task_bus():
         bus = get_event_bus()
-        if type == "images":
-            bus.emit(EventKind.IMAGES, content, output, data=metadata, verbose_only=False)
+        if type in ("images", "generated_images"):
+            bus.emit(
+                EventKind.IMAGES,
+                content,
+                output,
+                data=metadata,
+                verbose_only=False,
+                frontend_type=type,
+            )
         elif content == "error":
             bus.emit(EventKind.ERROR, "error", output, data=metadata)
         elif content == "warning":

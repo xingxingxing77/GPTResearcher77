@@ -193,7 +193,8 @@ def test_task_json_log_sink_verbose_false_skips_progress():
     sink = TaskJsonLogSink(handler, progress_as_event=True, verbose=False)
     sink.emit(Event(EventKind.PROGRESS, "starting_research", "hi"))
     sink.emit(Event(EventKind.ERROR, "error", "bad"))
-    assert handler.records == []
+    # 进度类在详细模式关闭时不落盘；错误消息照落（旧 CustomLogsHandler 行为）
+    assert handler.records == [{"type": "logs", "content": "error", "output": "bad"}]
     assert handler.legacy == []
 
 

@@ -523,13 +523,37 @@ _VOLATILE_KEYS = {
 }
 
 
+_NEW_EVENT_KINDS = {
+    "step.start",
+    "step.end",
+    "model.call",
+    "model.result",
+    "tool.call",
+    "tool.result",
+    "gap.detected",
+    "gap.action",
+}
+
+
 def normalize_snapshot(value: Any) -> Any:
-    """剔除比对前不该影响结果的字段：时间戳、耗时、随机标识符。"""
+    """剔除比对前不该影响结果的字段：时间戳、耗时、随机标识符、新增种类的事件。"""
     if isinstance(value, dict):
         out: dict[str, Any] = {}
         for key, item in value.items():
             name = str(key)
             if name in _VOLATILE_KEYS or name.endswith("_seconds"):
+                continue
+            if name == "events" and isinstance(item, list):
+                out[name] = normalize_snapshot(
+                    [
+                        e
+                        for e in item
+                        if not (
+                            isinstance(e, dict)
+                            and str(e.get("type", "")) in _NEW_EVENT_KINDS
+                        )
+                    ]
+                )
                 continue
             out[name] = normalize_snapshot(item)
         return out

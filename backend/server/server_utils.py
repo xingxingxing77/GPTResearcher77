@@ -71,6 +71,7 @@ class CustomLogsHandler:
         }
         self._dirty = False
         self._last_write = 0.0
+        self._pending_drain = None
         os.makedirs("outputs", exist_ok=True)
         self._write()
         # 第一条事件立即落盘（兼容旧行为），之后在窗口内合并
@@ -100,6 +101,13 @@ class CustomLogsHandler:
     """
     async def send_json(self, data: Dict[str, Any]) -> None:
         """把流式事件写入 JSON 日志文件，并在有真实连接时转发给前端。"""
+        # 报告正文分块直发时，先把事件总线队列里待发的进度发完，保证顺序与旧行为一致。
+        pending = getattr(self, "_pending_drain", None)
+        if pending is not None and data.get("type") == "report":
+            try:
+                await pending()
+            except Exception:  # noqa: BLE001
+                pass
         if self.websocket:
             await self.websocket.send_json(data)
         self.record(data)

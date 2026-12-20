@@ -48,6 +48,7 @@ class EventBus:
         legacy_type: str = "",
         verbose_only: bool = True,
         to_frontend: bool = True,
+        frontend_type: str = "",
     ) -> Event:
         if not isinstance(kind, EventKind):
             try:
@@ -55,7 +56,7 @@ class EventBus:
             except ValueError:
                 pass
         if data is None:
-            payload: Any = {}
+            payload: Any = None
         elif isinstance(data, dict):
             payload = dict(data)
         else:
@@ -67,6 +68,7 @@ class EventBus:
             message=str(message or ""),
             data=payload,
             legacy_type=str(legacy_type or ""),
+            frontend_type=str(frontend_type or ""),
             verbose_only=bool(verbose_only),
             to_frontend=bool(to_frontend),
         )

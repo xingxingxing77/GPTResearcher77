@@ -159,12 +159,22 @@ async def run_agent(task, report_type, report_source, source_urls, document_urls
     timeline = TimelineSink(task_id=bus.task_id)
     ws_sink = None
     bus.attach(TaskJsonLogSink(logs_handler, progress_as_event=True, verbose=verbose))
-    bus.attach(LoggingSink(logger))
+    bus.attach(LoggingSink(logger, verbose=verbose))
     bus.attach(timeline)
     if websocket is not None:
-        ws_sink = WebSocketSink(websocket.send_json, verbose=verbose)
-        bus.attach(ws_sink)
+        # 旧调用方可能把 CustomLogsHandler 当 websocket 传进来：它自己会转发和落盘，
+        # 再挂 WebSocketSink 会重复发两遍、重复记两遍。
+        if isinstance(websocket, CustomLogsHandler):
+            raw = websocket.websocket
+            if raw is not None:
+                ws_sink = WebSocketSink(raw.send_json, verbose=verbose)
+                bus.attach(ws_sink)
+        else:
+            ws_sink = WebSocketSink(websocket.send_json, verbose=verbose)
+            bus.attach(ws_sink)
     bus_token = bind_event_bus(bus)
+    if ws_sink is not None and hasattr(logs_handler, "_pending_drain"):
+        logs_handler._pending_drain = ws_sink.drain
     try:
         return await _dispatch_agent(
             task=task,
@@ -190,16 +200,23 @@ async def run_agent(task, report_type, report_source, source_urls, document_urls
             parent_research_id=parent_research_id,
         )
     finally:
-        if ws_sink is not None:
-            await ws_sink.drain()
-        timeline_path = timeline_path_for(logs_handler.log_file)
         try:
-            timeline.write(timeline_path)
-        except Exception as exc:  # noqa: BLE001 —— 写时间线失败不影响报告
-            logger.warning("写时间线失败（已忽略）：%s", exc)
-        bus.flush()
-        reset_event_bus(bus_token)
-        reset_task_json_handler(trace_token)
+            if ws_sink is not None:
+                try:
+                    await ws_sink.drain()
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("等待前端消息发完失败（已忽略）：%s", exc)
+            log_file = getattr(logs_handler, "log_file", None)
+            try:
+                timeline.write(timeline_path_for(log_file))
+            except Exception as exc:  # noqa: BLE001 —— 写时间线失败不影响报告
+                logger.warning("写时间线失败（已忽略）：%s", exc)
+            bus.flush()
+        finally:
+            if hasattr(logs_handler, "_pending_drain"):
+                logs_handler._pending_drain = None
+            reset_event_bus(bus_token)
+            reset_task_json_handler(trace_token)
 
 
 def timeline_path_for(log_file: str | None) -> str:

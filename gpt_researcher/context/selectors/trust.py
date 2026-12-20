@@ -34,6 +34,7 @@ class TrustSelector:
         cost_callback: Callable[[float], None] | None = None,
         verbose: bool = False,
         websocket: Any = None,
+        events: Any = None,
     ) -> None:
         self.llm_call = llm_call
         self.prompt_family = prompt_family
@@ -42,6 +43,7 @@ class TrustSelector:
         self.cost_callback = cost_callback
         self.verbose = verbose
         self.websocket = websocket
+        self.events = events
 
     async def curate(self, query: str, source_data: Any, max_results: int = 10) -> Any:
         """LLM 重排来源；失败退回原始 source_data（fail-open，契约 C14）。
@@ -54,7 +56,7 @@ class TrustSelector:
         Returns:
             LLM 解析出的来源列表（预期含 Title/Content/Source 键）；失败时为原 source_data。
         """
-        events = get_event_bus()
+        events = self.events or get_event_bus()
         events.progress(
             "research_plan",
             "⚖️ 正在按可信度与相关性评估并筛选来源……",
