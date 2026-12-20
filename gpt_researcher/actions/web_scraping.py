@@ -2,7 +2,9 @@ from typing import Any
 from colorama import Fore, Style
 
 from gpt_researcher.utils.workers import WorkerPool
+from ..events import EventKind, get_event_bus
 from ..scraper import Scraper
+from ..scraper.scraper import ScraperDependencyMissing
 from ..config.config import Config
 from ..utils.logger import get_formatted_logger
 
@@ -37,6 +39,13 @@ async def scrape_urls(
         for item in scraped_data:
             if 'image_urls' in item:
                 images.extend(item['image_urls'])
+    except ScraperDependencyMissing as e:
+        logger.error("scrape_urls 出错：%s", e)
+        get_event_bus().emit(
+            EventKind.WARNING,
+            "scraper_dependency_missing",
+            str(e),
+        )
     except Exception as e:
         logger.error("scrape_urls 出错：%s", e)
     finally:

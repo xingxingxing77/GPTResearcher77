@@ -59,6 +59,7 @@ class BaseConfig(TypedDict):
     LANGUAGE: str
     AGENT_ROLE: Union[str, None]
     SCRAPER: str
+    SCRAPER_AUTO_INSTALL: bool
     MAX_SCRAPER_WORKERS: int
     SCRAPER_RATE_LIMIT_DELAY: float
     MAX_SUBTOPICS: int

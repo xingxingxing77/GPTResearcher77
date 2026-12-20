@@ -113,6 +113,7 @@ DEFAULT_CONFIG: BaseConfig = {
     "MAX_ITERATIONS": 3,
     "AGENT_ROLE": None,
     "SCRAPER": "bs",
+    "SCRAPER_AUTO_INSTALL": False,
     "MAX_SCRAPER_WORKERS": 15,
     "SCRAPER_RATE_LIMIT_DELAY": 0.0,  # 抓取请求之间的最小间隔秒数（0 = 不限流，适用于 API 限流场景）
     "MAX_SUBTOPICS": 3,

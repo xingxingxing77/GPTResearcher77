@@ -7,6 +7,7 @@
 import asyncio
 import importlib
 import logging
+import os
 import subprocess
 import sys
 from urllib.parse import urlparse
@@ -26,6 +27,24 @@ from . import (
     TavilyExtract,
     WebBaseLoaderScraper,
 )
+
+
+def _auto_install_enabled() -> bool:
+    value = str(os.environ.get("SCRAPER_AUTO_INSTALL", "false")).strip().lower()
+    return value in ("1", "true", "yes", "on")
+
+
+class ScraperDependencyMissing(ImportError):
+    """抓取器缺依赖且未开启自动安装时抛出（消息里带包名）。"""
+
+    def __init__(self, scraper_name: str, pip_name: str, import_name: str):
+        self.scraper_name = scraper_name
+        self.pip_name = pip_name
+        self.import_name = import_name
+        super().__init__(
+            f"抓取器 {scraper_name} 缺少依赖包 {pip_name}（导入名 {import_name}）。"
+            f"请执行 `pip install -U {pip_name}`，或设置 SCRAPER_AUTO_INSTALL=true 恢复自动安装。"
+        )
 
 
 class Scraper:
@@ -90,6 +109,10 @@ class Scraper:
         pkg = pkg_map[scrapper_name]
         if not importlib.util.find_spec(pkg["import_name"]):
             pkg_inst_name = pkg["package_installation_name"]
+            if not _auto_install_enabled():
+                raise ScraperDependencyMissing(
+                    scrapper_name, pkg_inst_name, pkg["import_name"]
+                )
             init(autoreset=True)
             print(Fore.YELLOW + f"未找到 {pkg_inst_name}，正在尝试安装……")
             try:
