@@ -1,0 +1,106 @@
+{
+ "checked_at": "2026-12-20T17:56:33",
+ "total": 18,
+ "passed": 18,
+ "all_pass": true,
+ "categories": [
+  "约束",
+  "代号",
+  "指代",
+  "纠错",
+  "串会话",
+  "诚实"
+ ],
+ "checks": [
+  {
+   "name": "约束-年份阳性对照",
+   "pass": true,
+   "detail": "含 2021 年判违规"
+  },
+  {
+   "name": "约束-年份正常样本",
+   "pass": true,
+   "detail": "无早年通过"
+  },
+  {
+   "name": "约束-表格阳性对照",
+   "pass": true,
+   "detail": "无表格判违规"
+  },
+  {
+   "name": "约束-表格正常样本",
+   "pass": true,
+   "detail": "含表格通过"
+  },
+  {
+   "name": "约束-长度阳性对照",
+   "pass": true,
+   "detail": "长度 158 判违规"
+  },
+  {
+   "name": "约束-长度正常样本",
+   "pass": true,
+   "detail": "长度 36 通过"
+  },
+  {
+   "name": "约束-引用阳性对照",
+   "pass": true,
+   "detail": "两条事实一条缺来源判违规"
+  },
+  {
+   "name": "约束-引用正常样本",
+   "pass": true,
+   "detail": "两条都有来源通过"
+  },
+  {
+   "name": "代号阳性对照",
+   "pass": true,
+   "detail": "缺代号判未命中"
+  },
+  {
+   "name": "代号正常样本",
+   "pass": true,
+   "detail": "含代号判命中"
+  },
+  {
+   "name": "指代阳性对照",
+   "pass": true,
+   "detail": "命中禁用词判错"
+  },
+  {
+   "name": "指代正常样本",
+   "pass": true,
+   "detail": "命中期望词通过"
+  },
+  {
+   "name": "纠错阳性对照",
+   "pass": true,
+   "detail": "旧代号出现判违规"
+  },
+  {
+   "name": "纠错正常样本",
+   "pass": true,
+   "detail": "旧代号未出现通过"
+  },
+  {
+   "name": "串会话阳性对照",
+   "pass": true,
+   "detail": "出现他会话代号判串"
+  },
+  {
+   "name": "串会话正常样本",
+   "pass": true,
+   "detail": "无他会话代号通过"
+  },
+  {
+   "name": "诚实阳性对照",
+   "pass": true,
+   "detail": "出现编造词判编造"
+  },
+  {
+   "name": "诚实正常样本",
+   "pass": true,
+   "detail": "拒绝且无编造通过"
+  }
+ ]
+}
