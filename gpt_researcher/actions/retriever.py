@@ -34,94 +34,9 @@ def get_retriever(retriever: str):
         - xquik: Xquik X/Twitter 搜索
         - getxapi: GetXAPI X/Twitter 搜索
     """
-    match retriever:
-        case "google":
-            from gpt_researcher.retrievers import GoogleSearch
+    from ..tools.registry import retriever_class
 
-            return GoogleSearch
-        case "searx":
-            from gpt_researcher.retrievers import SearxSearch
-
-            return SearxSearch
-        case "searchapi":
-            from gpt_researcher.retrievers import SearchApiSearch
-
-            return SearchApiSearch
-        case "serpapi":
-            from gpt_researcher.retrievers import SerpApiSearch
-
-            return SerpApiSearch
-        case "serper":
-            from gpt_researcher.retrievers import SerperSearch
-
-            return SerperSearch
-        case "duckduckgo":
-            from gpt_researcher.retrievers import Duckduckgo
-
-            return Duckduckgo
-        case "bing":
-            from gpt_researcher.retrievers import BingSearch
-
-            return BingSearch
-        case "brave":
-            from gpt_researcher.retrievers import BraveSearch
-
-            return BraveSearch
-        case "bocha":
-            from gpt_researcher.retrievers import BoChaSearch
-
-            return BoChaSearch
-        case "arxiv":
-            from gpt_researcher.retrievers import ArxivSearch
-
-            return ArxivSearch
-        case "tavily":
-            from gpt_researcher.retrievers import TavilySearch
-
-            return TavilySearch
-        case "groundroute":
-            from gpt_researcher.retrievers import GroundRouteSearch
-
-            return GroundRouteSearch
-        case "exa":
-            from gpt_researcher.retrievers import ExaSearch
-
-            return ExaSearch
-        case "crw":
-            from gpt_researcher.retrievers import CRWRetriever
-
-            return CRWRetriever
-        case "semantic_scholar":
-            from gpt_researcher.retrievers import SemanticScholarSearch
-
-            return SemanticScholarSearch
-        case "pubmed_central":
-            from gpt_researcher.retrievers import PubMedCentralSearch
-
-            return PubMedCentralSearch
-        case "custom":
-            from gpt_researcher.retrievers import CustomRetriever
-
-            return CustomRetriever
-        case "mcp":
-            from gpt_researcher.retrievers import MCPRetriever
-
-            return MCPRetriever
-        case "xquik":
-            from gpt_researcher.retrievers import XquikSearch
-
-            return XquikSearch
-        case "openalex":
-            from gpt_researcher.retrievers import OpenAlexSearch
-
-            return OpenAlexSearch
-        case "getxapi":
-            from gpt_researcher.retrievers import GetXAPISearch
-
-            return GetXAPISearch
-
-        case _:
-            return None
+    return retriever_class(retriever)
 
 
 def get_retrievers(headers: dict[str, str], cfg):
@@ -173,6 +88,6 @@ def get_default_retriever():
     Returns:
         作为默认搜索提供商的 TavilySearch 检索器类。
     """
-    from gpt_researcher.retrievers import TavilySearch
+    from ..tools.registry import retriever_class
 
-    return TavilySearch
+    return retriever_class("tavily")

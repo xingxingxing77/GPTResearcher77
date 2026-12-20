@@ -27,50 +27,20 @@ def check_pkg(pkg: str) -> None:
             f"`pip install -U {pkg_kebab}` 安装"
         )
 
-# 可用的回退检索器
-VALID_RETRIEVERS = [
-    "tavily",
-    "groundroute",
-    "custom",
-    "duckduckgo",
-    "searchapi",
-    "serper",
-    "serpapi",
-    "google",
-    "searx",
-    "bing",
-    "brave",
-    "arxiv",
-    "semantic_scholar",
-    "pubmed_central",
-    "exa",
-    "crw",
-    "getxapi",
-    "mcp",
-    "xquik",
-    "openalex",
-    "mock"
-]
+def _registry_names() -> list[str]:
+    from ..tools.registry import search_retriever_names
+
+    return search_retriever_names()
+
+
+# 可用的回退检索器（从注册表取，保持原来的名称列表语义）
+VALID_RETRIEVERS = _registry_names()
+
 
 def get_all_retriever_names():
-    """
-    获取所有可用的检索器名称
-    :return: 所有可用检索器名称的列表
-    :rtype: list
-    """
+    """获取所有可用的检索器名称（从注册表取）。"""
     try:
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        
-        # 获取当前目录下的所有条目
-        all_items = os.listdir(current_dir)
-        
-        # 只保留目录，排除 __pycache__
-        retrievers = [
-            item for item in all_items 
-            if os.path.isdir(os.path.join(current_dir, item)) and not item.startswith('__')
-        ]
-        
-        return retrievers
+        return _registry_names()
     except Exception as e:
         logger.error(f"获取检索器列表时出错：{e}")
         return VALID_RETRIEVERS
