@@ -10,36 +10,6 @@ import sys
 
 logger = logging.getLogger(__name__)
 
-async def stream_output(log_type, step, content, websocket=None, with_data=False, data=None):
-    """
-    将输出流式发送给客户端。
-    
-    Args:
-        log_type (str): 日志类型
-        step (str): 正在执行的步骤
-        content (str): 要流式发送的内容
-        websocket: 目标 websocket
-        with_data (bool): 是否附带 data 字段
-        data: 额外附带的数据
-    """
-    if websocket:
-        try:
-            if with_data:
-                await websocket.send_json({
-                    "type": log_type,
-                    "step": step,
-                    "content": content,
-                    "data": data
-                })
-            else:
-                await websocket.send_json({
-                    "type": log_type,
-                    "step": step,
-                    "content": content
-                })
-        except Exception as e:
-            logger.error(f"流式输出时出错：{e}")
-
 def check_pkg(pkg: str) -> None:
     """
     检查依赖包是否已安装，未安装则报错。

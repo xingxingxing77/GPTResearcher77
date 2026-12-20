@@ -44,7 +44,7 @@ class EventBus:
         step: str,
         message: str = "",
         *,
-        data: dict[str, Any] | None = None,
+        data: Any = None,
         legacy_type: str = "",
         verbose_only: bool = True,
         to_frontend: bool = True,
@@ -54,11 +54,18 @@ class EventBus:
                 kind = EventKind(kind)
             except ValueError:
                 pass
+        if data is None:
+            payload: Any = {}
+        elif isinstance(data, dict):
+            payload = dict(data)
+        else:
+            # 旧 stream_output 的 metadata 可能是列表或字符串，前端原样收下。
+            payload = data
         event = Event(
             kind=kind,
             step=str(step or ""),
             message=str(message or ""),
-            data=dict(data or {}),
+            data=payload,
             legacy_type=str(legacy_type or ""),
             verbose_only=bool(verbose_only),
             to_frontend=bool(to_frontend),
@@ -96,7 +103,7 @@ class EventBus:
                 data={**base, "seconds": round(time.monotonic() - started, 4), "ok": True},
             )
 
-    def progress(self, step: str, message: str, data: dict[str, Any] | None = None) -> None:
+    def progress(self, step: str, message: str, data: Any = None) -> None:
         self.emit(EventKind.PROGRESS, step, message, data=data)
 
     def flush(self) -> None:
@@ -133,6 +140,12 @@ def get_event_bus() -> EventBus:
     if bus is not None:
         return bus
     return _PROCESS_BUS
+
+
+def get_event_bus_for(owner: Any = None) -> EventBus:
+    """取 owner.events；没有就取当前任务总线（兼容测试里的轻量替身）。"""
+    bus = getattr(owner, "events", None)
+    return bus if isinstance(bus, EventBus) else get_event_bus()
 
 
 def has_task_bus() -> bool:

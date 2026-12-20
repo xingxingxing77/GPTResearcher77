@@ -30,7 +30,7 @@ class Event:
     kind: EventKind
     step: str
     message: str = ""
-    data: dict[str, Any] = field(default_factory=dict)
+    data: Any = field(default_factory=dict)
     legacy_type: str = ""
     verbose_only: bool = True
     to_frontend: bool = True

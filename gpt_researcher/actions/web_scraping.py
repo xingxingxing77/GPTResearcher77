@@ -38,7 +38,7 @@ async def scrape_urls(
             if 'image_urls' in item:
                 images.extend(item['image_urls'])
     except Exception as e:
-        print(f"{Fore.RED}scrape_urls 出错：{e}{Style.RESET_ALL}")
+        logger.error("scrape_urls 出错：%s", e)
     finally:
         # 关闭 requests.Session，释放其底层连接池（以及保持活连接的 socket）
         if scraper is not None and getattr(scraper, "session", None) is not None:

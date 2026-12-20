@@ -3,9 +3,10 @@ MCP 流式输出工具模块
 
 负责 MCP 操作的 websocket 流式输出与日志记录。
 """
-import asyncio
 import logging
 from typing import Any, Optional
+
+from ..events import EventKind, get_event_bus
 
 logger = logging.getLogger(__name__)
 
@@ -30,38 +31,18 @@ class MCPStreamer:
         self.websocket = websocket
 
     async def stream_log(self, message: str, data: Any = None):
-        """若有 websocket，则将日志消息流式发送出去。"""
-        logger.info(message)
-        
-        if self.websocket:
-            try:
-                from ..actions.utils import stream_output
-                await stream_output(
-                    type="logs", 
-                    content="mcp_retriever", 
-                    output=message, 
-                    websocket=self.websocket,
-                    metadata=data
-                )
-            except Exception as e:
-                logger.error(f"流式输出日志时出错：{e}")
-                
+        """把日志消息交给事件总线（没有任务总线时落到进程总线）。"""
+        get_event_bus().emit(
+            EventKind.PROGRESS,
+            "mcp_retriever",
+            message,
+            data=data,
+            verbose_only=False,
+        )
+
     def stream_log_sync(self, message: str, data: Any = None):
-        """stream_log 的同步版本，供同步上下文使用。"""
+        """stream_log 的同步版本：只写日志对象，不再创建不等待的任务。"""
         logger.info(message)
-        
-        if self.websocket:
-            try:
-                try:
-                    loop = asyncio.get_event_loop()
-                    if loop.is_running():
-                        asyncio.create_task(self.stream_log(message, data))
-                    else:
-                        loop.run_until_complete(self.stream_log(message, data))
-                except RuntimeError:
-                    logger.debug("无法流式输出日志：没有运行中的事件循环")
-            except Exception as e:
-                logger.error(f"同步流式输出日志时出错：{e}")
 
     async def stream_stage_start(self, stage: str, description: str):
         """流式输出某个研究阶段的开始。"""

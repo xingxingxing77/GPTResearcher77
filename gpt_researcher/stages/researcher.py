@@ -16,8 +16,8 @@ from uuid import uuid4
 import json_repair
 
 from ..actions.query_processing import get_search_results, plan_research_outline
-from ..actions.utils import stream_output
 from ..context.model import FacetStatus, Origin, Purpose
+from ..events import EventKind, get_event_bus_for
 from ..context.selectors import DEFAULT_WEB_MAX_RESULTS, format_context_items
 from ..context.semantic_reuse import (
     SEMANTIC_REUSE_EVIDENCE_CHARS,
@@ -417,6 +417,12 @@ class ResearchConductor:
             return False
         return not getattr(self.researcher, "parent_query", "")
 
+    def _events(self):
+        return get_event_bus_for(self.researcher)
+
+    def _span_parent(self) -> str:
+        return getattr(self.researcher, "parent_query", "") or ""
+
     async def _recall_memory(self) -> None:
         """顶层研究开始时召回一次情景记忆，并入账为 Origin.MEMORY。"""
         self._run_id = uuid4().hex
@@ -426,7 +432,8 @@ class ResearchConductor:
         if manager is None or not self._is_top_level():
             return
         try:
-            result = await manager.recall(self.researcher.query)
+            async with self._events().span("memory.recall", parent=self._span_parent()):
+                result = await manager.recall(self.researcher.query)
         except Exception as exc:
             self.logger.warning("情景记忆召回失败（已忽略）：%s", exc)
             self._trace_memory_error("recall.manager", exc)
@@ -498,7 +505,8 @@ class ResearchConductor:
             report_source=self.researcher.report_source,
         )
         try:
-            await manager.write_run(snapshot)
+            async with self._events().span("memory.write", parent=self._span_parent()):
+                await manager.write_run(snapshot)
         except Exception as exc:
             self.logger.warning("情景记忆写入失败（已忽略）：%s", exc)
             self._trace_memory_error(
@@ -545,18 +553,22 @@ class ResearchConductor:
         )
         started = time.monotonic()
         try:
-            response = await asyncio.wait_for(
-                create_chat_completion(
-                    messages=[{"role": "user", "content": prompt}],
-                    model=cfg.fast_llm_model,
-                    llm_provider=cfg.fast_llm_provider,
-                    temperature=0.2,
-                    max_tokens=_PLAN_COVERAGE_MAX_TOKENS,
-                    llm_kwargs=cfg.llm_kwargs,
-                    cost_callback=self.researcher.add_costs,
-                ),
-                timeout=_PLAN_COVERAGE_TIMEOUT_S,
-            )
+            async with get_event_bus_for(self.researcher).span(
+                "plan.coverage",
+                parent=getattr(self.researcher, "parent_query", "") or "",
+            ):
+                response = await asyncio.wait_for(
+                    create_chat_completion(
+                        messages=[{"role": "user", "content": prompt}],
+                        model=cfg.fast_llm_model,
+                        llm_provider=cfg.fast_llm_provider,
+                        temperature=0.2,
+                        max_tokens=_PLAN_COVERAGE_MAX_TOKENS,
+                        llm_kwargs=cfg.llm_kwargs,
+                        cost_callback=self.researcher.add_costs,
+                    ),
+                    timeout=_PLAN_COVERAGE_TIMEOUT_S,
+                )
         except Exception as exc:
             elapsed = round(time.monotonic() - started, 1)
             self.logger.warning(
@@ -615,46 +627,49 @@ class ResearchConductor:
         Returns:
             查询列表
         """
-        await stream_output(
-            "logs",
+        events = self._events()
+        events.emit(
+            EventKind.PROGRESS,
             "planning_research",
             f"🌐 正在浏览网络，以进一步了解任务：{query}……",
-            self.researcher.websocket,
+            verbose_only=False,
         )
 
-        search_results = await get_search_results(
-            query,
-            self.researcher.retrievers[0],
-            query_domains,
-            researcher=self.researcher,
-            max_results=self.researcher.cfg.max_search_results_per_query,
-        )
+        async with events.span("plan.warmup_search", parent=self._span_parent()):
+            search_results = await get_search_results(
+                query,
+                self.researcher.retrievers[0],
+                query_domains,
+                researcher=self.researcher,
+                max_results=self.researcher.cfg.max_search_results_per_query,
+            )
         self.logger.info(f"已获得初始搜索结果：{len(search_results)} 条")
 
-        await stream_output(
-            "logs",
+        events.emit(
+            EventKind.PROGRESS,
             "planning_research",
             "🤔 正在规划研究策略与子任务……",
-            self.researcher.websocket,
+            verbose_only=False,
         )
 
         retriever_names = [r.__name__ for r in self.researcher.retrievers]
         # 去掉重复日志——该信息将统一在 conduct_research 中记录一次
 
         # 生成大纲，同时传入原始查询，预热搜索结果，角色提示词，配置
-        outline = await plan_research_outline(
-            query=query,
-            search_results=search_results,
-            agent_role_prompt=self.researcher.role,
-            cfg=self.researcher.cfg,
-            parent_query=self.researcher.parent_query,
-            report_type=self.researcher.report_type,
-            # 调用花费记账
-            cost_callback=self.researcher.add_costs,
-            # 检索器类名列表
-            retriever_names=retriever_names,  # Pass retriever names for MCP optimization
-            **self.researcher.kwargs
-        )
+        async with events.span("plan.sub_queries", parent=self._span_parent()):
+            outline = await plan_research_outline(
+                query=query,
+                search_results=search_results,
+                agent_role_prompt=self.researcher.role,
+                cfg=self.researcher.cfg,
+                parent_query=self.researcher.parent_query,
+                report_type=self.researcher.report_type,
+                # 调用花费记账
+                cost_callback=self.researcher.add_costs,
+                # 检索器类名列表
+                retriever_names=retriever_names,  # Pass retriever names for MCP optimization
+                **self.researcher.kwargs
+            )
         self.logger.info(f"研究大纲已规划：{outline}")
         return outline
 
@@ -675,19 +690,12 @@ class ResearchConductor:
         research_data = []
         await self._recall_memory()
 
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "starting_research",
-                f"🔍 正在启动研究任务：“{self.researcher.query}”……",
-                self.researcher.websocket,
-            )
-            await stream_output(
-                "logs",
-                "agent_generated",
-                self.researcher.agent,
-                self.researcher.websocket
-            )
+        events = self._events()
+        events.progress(
+            "starting_research",
+            f"🔍 正在启动研究任务：“{self.researcher.query}”……",
+        )
+        events.progress("agent_generated", self.researcher.agent)
 
         # 智能体/角色选择只由 GPTResearcher.conduct_research 负责（含 _log_event 埋点），
         # 本方法经其调用，进入时必然已就绪——不再重复 choose_agent 分支（M5 清理）
@@ -701,12 +709,10 @@ class ResearchConductor:
         if self.researcher.source_urls:
             self.logger.info("使用提供的来源 URL")
             research_data = await self._get_context_by_urls(self.researcher.source_urls)
-            if research_data and len(research_data) == 0 and self.researcher.verbose:
-                await stream_output(
-                    "logs",
+            if research_data and len(research_data) == 0:
+                events.progress(
                     "answering_from_memory",
                     "🧐 未能从提供的来源中找到相关上下文……",
-                    self.researcher.websocket,
                 )
             if self.researcher.complement_source_urls:
                 self.logger.info("正在补充网络搜索")
@@ -789,16 +795,13 @@ class ResearchConductor:
             )
         await self._write_episodic_memory(memory_free)
 
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "research_step_finalized",
-                f"研究步骤已完成。\n💸 研究总费用：${self.researcher.get_costs()}",
-                self.researcher.websocket,
-            )
-            if self.json_handler:
-                self.json_handler.update_content("costs", self.researcher.get_costs())
-                self.json_handler.update_content("context", self.researcher.context)
+        events.progress(
+            "research_step_finalized",
+            f"研究步骤已完成。\n💸 研究总费用：${self.researcher.get_costs()}",
+        )
+        if self.researcher.verbose and self.json_handler:
+            self.json_handler.update_content("costs", self.researcher.get_costs())
+            self.json_handler.update_content("context", self.researcher.context)
 
         self.logger.info(f"研究完成。上下文大小：{len(str(self.researcher.context))}")
         return self.researcher.context
@@ -850,15 +853,11 @@ class ResearchConductor:
             for sub_query in sub_queries:
                 self.researcher.research_context.record_sub_query(sub_query)
 
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "subqueries",
-                f"🗂️ 我将基于以下查询开展研究：{sub_queries}……",
-                self.researcher.websocket,
-                True,
-                sub_queries,
-            )
+        self._events().progress(
+            "subqueries",
+            f"🗂️ 我将基于以下查询开展研究：{sub_queries}……",
+            data=sub_queries,
+        )
 
         # 使用 asyncio.gather 异步处理各子查询
         context = await asyncio.gather(
@@ -884,7 +883,8 @@ class ResearchConductor:
             query_domains = []
 
         # MCP 缓存填充已剥离到多源编排器（加锁，并发轮次只填充一次）
-        await self.researcher.multi_source.ensure_cache(query)
+        async with self._events().span("mcp.warmup", parent=self._span_parent()):
+            await self.researcher.multi_source.ensure_cache(query)
 
         # 生成子查询（包含原始查询）
         sub_queries = await self.plan_research(query, query_domains)
@@ -922,15 +922,11 @@ class ResearchConductor:
             for sub_query in sub_queries:
                 self.researcher.research_context.record_sub_query(sub_query)
 
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "subqueries",
-                f"🗂️ 我将基于以下查询开展研究：{sub_queries}……",
-                self.researcher.websocket,
-                True,
-                sub_queries,
-            )
+        self._events().progress(
+            "subqueries",
+            f"🗂️ 我将基于以下查询开展研究：{sub_queries}……",
+            data=sub_queries,
+        )
 
         # 使用 asyncio.gather 异步处理各子查询（plan/94：先按会话复用上一轮证据）
         try:
@@ -944,58 +940,64 @@ class ResearchConductor:
                 getattr(self.researcher.cfg, "working_memory_ledger", False)
             )
             if ledger_enabled and retry_enabled:
-                states = {
-                    q.text: q
-                    for q in self.researcher.research_context.state.sub_queries
-                }
-                retries = _plan_retry_sub_queries(sub_queries, states, max_retries=3)
-                for index, sub_query in retries:
-                    retry_context = await self._process_sub_query(
-                        sub_query, scraped_data, query_domains
-                    )
-                    if retry_context:
-                        context[index] = retry_context
-                if retries:
-                    self.logger.info(f"工作记忆补查：{len(retries)} 个子查询")
+                async with self._events().span(
+                    "recovery.retry", parent=self._span_parent()
+                ):
+                    states = {
+                        q.text: q
+                        for q in self.researcher.research_context.state.sub_queries
+                    }
+                    retries = _plan_retry_sub_queries(sub_queries, states, max_retries=3)
+                    for index, sub_query in retries:
+                        retry_context = await self._process_sub_query(
+                            sub_query, scraped_data, query_domains
+                        )
+                        if retry_context:
+                            context[index] = retry_context
+                    if retries:
+                        self.logger.info(f"工作记忆补查：{len(retries)} 个子查询")
             variants_enabled = bool(
                 getattr(self.researcher.cfg, "working_memory_query_variants", True)
             )
             if ledger_enabled and variants_enabled:
-                states = {
-                    q.text: q
-                    for q in self.researcher.research_context.state.sub_queries
-                }
-                core_query = self.researcher.research_context.state.core_query
-                variant_retries = _plan_variant_retries(
-                    sub_queries, states, core_query, max_gaps=3
-                )
-                for index, sub_query, variants in variant_retries:
-                    for variant in variants:
-                        current = {
-                            q.text: q
-                            for q in self.researcher.research_context.state.sub_queries
-                        }.get(sub_query)
-                        if (
-                            current is None
-                            or current.zero_reason != "no_evidence"
-                            or current.attempts >= 3
-                        ):
-                            break
-                        current.variant_queries.append(variant)
-                        retry_context = await self._process_sub_query(
-                            sub_query,
-                            scraped_data,
-                            query_domains,
-                            state_text=sub_query,
-                            search_query=variant,
-                        )
-                        if retry_context:
-                            context[index] = retry_context
-                            break
-                if variant_retries:
-                    self.logger.info(
-                        f"工作记忆查询变体补查：{len(variant_retries)} 个缺口"
+                async with self._events().span(
+                    "recovery.variants", parent=self._span_parent()
+                ):
+                    states = {
+                        q.text: q
+                        for q in self.researcher.research_context.state.sub_queries
+                    }
+                    core_query = self.researcher.research_context.state.core_query
+                    variant_retries = _plan_variant_retries(
+                        sub_queries, states, core_query, max_gaps=3
                     )
+                    for index, sub_query, variants in variant_retries:
+                        for variant in variants:
+                            current = {
+                                q.text: q
+                                for q in self.researcher.research_context.state.sub_queries
+                            }.get(sub_query)
+                            if (
+                                current is None
+                                or current.zero_reason != "no_evidence"
+                                or current.attempts >= 3
+                            ):
+                                break
+                            current.variant_queries.append(variant)
+                            retry_context = await self._process_sub_query(
+                                sub_query,
+                                scraped_data,
+                                query_domains,
+                                state_text=sub_query,
+                                search_query=variant,
+                            )
+                            if retry_context:
+                                context[index] = retry_context
+                                break
+                    if variant_retries:
+                        self.logger.info(
+                            f"工作记忆查询变体补查：{len(variant_retries)} 个缺口"
+                        )
             if ledger_enabled:
                 context = await self._apply_gap_recovery(
                     sub_queries, context, scraped_data, query_domains
@@ -1030,6 +1032,16 @@ class ResearchConductor:
         return context
 
     async def _apply_weak_evidence_detection(
+        self,
+        sub_queries: list[str],
+        context: list[str],
+    ) -> list[str]:
+        async with self._events().span(
+            "recovery.weak_evidence", parent=self._span_parent()
+        ):
+            return await self._apply_weak_evidence_detection_impl(sub_queries, context)
+
+    async def _apply_weak_evidence_detection_impl(
         self,
         sub_queries: list[str],
         context: list[str],
@@ -1165,6 +1177,16 @@ class ResearchConductor:
         return context
 
     async def _apply_semantic_gap_reuse(
+        self,
+        sub_queries: list[str],
+        context: list[str],
+    ) -> list[str]:
+        async with self._events().span(
+            "recovery.semantic_reuse", parent=self._span_parent()
+        ):
+            return await self._apply_semantic_gap_reuse_impl(sub_queries, context)
+
+    async def _apply_semantic_gap_reuse_impl(
         self,
         sub_queries: list[str],
         context: list[str],
@@ -1391,6 +1413,20 @@ class ResearchConductor:
         return new_ids
 
     async def _apply_bounded_llm_rewrite(
+        self,
+        sub_queries: list[str],
+        context: list[str],
+        scraped_data: list | None = None,
+        query_domains: list | None = None,
+    ) -> list[str]:
+        async with self._events().span(
+            "recovery.llm_rewrite", parent=self._span_parent()
+        ):
+            return await self._apply_bounded_llm_rewrite_impl(
+                sub_queries, context, scraped_data, query_domains
+            )
+
+    async def _apply_bounded_llm_rewrite_impl(
         self,
         sub_queries: list[str],
         context: list[str],
@@ -1693,6 +1729,20 @@ class ResearchConductor:
         query_domains: list | None,
         ledger_enabled: bool,
     ) -> list[str]:
+        async with self._events().span(
+            "research.sub_queries", parent=self._span_parent()
+        ):
+            return await self._collect_sub_query_contexts_impl(
+                sub_queries, scraped_data, query_domains, ledger_enabled
+            )
+
+    async def _collect_sub_query_contexts_impl(
+        self,
+        sub_queries: list[str],
+        scraped_data: list | None,
+        query_domains: list | None,
+        ledger_enabled: bool,
+    ) -> list[str]:
         """plan/94：逐子查询收集上下文；有上一轮会话证据时先匹配、能覆盖就跳过检索。"""
         reuse_state = getattr(self.researcher, "session_reuse", None)
         if not isinstance(reuse_state, dict):
@@ -1971,6 +2021,23 @@ class ResearchConductor:
         state_text: str | None = None,
         search_query: str | None = None,
     ):
+        async with self._events().span(
+            "research.sub_query",
+            sub_query=str(sub_query)[:80],
+            parent=self._span_parent(),
+        ):
+            return await self._process_sub_query_impl(
+                sub_query, scraped_data, query_domains, state_text, search_query
+            )
+
+    async def _process_sub_query_impl(
+        self,
+        sub_query: str,
+        scraped_data: list | None = None,
+        query_domains: list | None = None,
+        state_text: str | None = None,
+        search_query: str | None = None,
+    ):
         """接收一个子查询，据此抓取 URL 并汇总上下文。
 
         plan/64：state_text 用于状态归属（变体补查仍挂回原子查询），
@@ -1984,13 +2051,10 @@ class ResearchConductor:
                 "scraped_data_size": len(scraped_data)
             })
         
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "running_subquery_research",
-                f"\n🔍 正在研究：“{sub_query}”……",
-                self.researcher.websocket,
-            )
+        self._events().progress(
+            "running_subquery_research",
+            f"\n🔍 正在研究：“{sub_query}”……",
+        )
 
         # plan/61 P0：工作记忆状态机 + 证据台账（默认关闭，只记账不改答案）
         ledger_enabled = bool(
@@ -2022,13 +2086,10 @@ class ResearchConductor:
                 self.logger.warning(
                     "跳过 LLM MCP 的 Tavily 路径，因为 TavilySearch 已配置为直接检索器；如需保留 MCP，请设置不含 tavily 的 RETRIEVER，或使用非 Tavily 的 MCP 服务器。"
                 )
-                if self.researcher.verbose:
-                    await stream_output(
-                        "logs",
-                        "mcp_tavily_deduped",
-                        "⚠️ 跳过 Tavily MCP（与直接使用 Tavily 检索器重复），以避免重复的 API 费用",
-                        self.researcher.websocket,
-                    )
+                self._events().progress(
+                    "mcp_tavily_deduped",
+                    "⚠️ 跳过 Tavily MCP（与直接使用 Tavily 检索器重复），以避免重复的 API 费用",
+                )
                 mcp_retrievers = []
 
             # MCP 条目（结构化 dict）与抓取数据一起入账，统一走选择链装配（契约 C25）
@@ -2056,24 +2117,18 @@ class ResearchConductor:
                 context_length = len(str(combined_context))
                 self.logger.info(f"“{sub_query}”的合并上下文：{context_length} 字符")
 
-                if self.researcher.verbose:
-                    mcp_count = len(mcp_context)
-                    web_available = bool(scraped_data)
-                    await stream_output(
-                        "logs",
-                        "context_combined",
-                        f"📚 已合并研究上下文：{mcp_count} 个 MCP 来源，{'包含网页内容' if web_available else '无网页内容'}",
-                        self.researcher.websocket,
-                    )
+                mcp_count = len(mcp_context)
+                web_available = bool(scraped_data)
+                self._events().progress(
+                    "context_combined",
+                    f"📚 已合并研究上下文：{mcp_count} 个 MCP 来源，{'包含网页内容' if web_available else '无网页内容'}",
+                )
             else:
                 self.logger.warning(f"子查询未找到合并上下文：{sub_query}")
-                if self.researcher.verbose:
-                    await stream_output(
-                        "logs",
-                        "subquery_context_not_found",
-                        f"🤷 未找到与“{sub_query}”相关的内容……",
-                        self.researcher.websocket,
-                    )
+                self._events().progress(
+                    "subquery_context_not_found",
+                    f"🤷 未找到与“{sub_query}”相关的内容……",
+                )
 
             if combined_context and self.json_handler:
                 self.json_handler.log_event("content_found", {
@@ -2107,13 +2162,10 @@ class ResearchConductor:
                         _summarize_retrieval_error(e2) for e2 in errors
                     ],
                 )
-            if self.researcher.verbose:
-                await stream_output(
-                    "logs",
-                    "subquery_error",
-                    f"❌ 处理“{sub_query}”时出错：{str(e)}",
-                    self.researcher.websocket,
-                )
+            self._events().progress(
+                "subquery_error",
+                f"❌ 处理“{sub_query}”时出错：{str(e)}",
+            )
             return ""
             
         except Exception as e:
@@ -2128,13 +2180,10 @@ class ResearchConductor:
                         _summarize_retrieval_error(e2) for e2 in errors
                     ],
                 )
-            if self.researcher.verbose:
-                await stream_output(
-                    "logs",
-                    "subquery_error",
-                    f"❌ 处理“{sub_query}”时出错：{str(e)}",
-                    self.researcher.websocket,
-                )
+            self._events().progress(
+                "subquery_error",
+                f"❌ 处理“{sub_query}”时出错：{str(e)}",
+            )
             return ""
         finally:
             if error_token is not None:
@@ -2149,13 +2198,10 @@ class ResearchConductor:
         Returns:
             str: 从搜索中得到的上下文
         """
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "running_subquery_with_vectorstore_research",
-                f"\n🔍 正在研究：“{sub_query}”……",
-                self.researcher.websocket,
-            )
+        self._events().progress(
+            "running_subquery_with_vectorstore_research",
+            f"\n🔍 正在研究：“{sub_query}”……",
+        )
 
         assembly = await self.researcher.research_context.recall_from_vectorstore(
             sub_query, vector_store=self.researcher.vector_store, filter=filter
@@ -2175,15 +2221,11 @@ class ResearchConductor:
             if url not in self.researcher.visited_urls:
                 self.researcher.visited_urls.add(url)
                 new_urls.append(url)
-                if self.researcher.verbose:
-                    await stream_output(
-                        "logs",
-                        "added_source_url",
-                        f"✅ 已将来源 URL 加入研究：{url}\n",
-                        self.researcher.websocket,
-                        True,
-                        url,
-                    )
+                self._events().progress(
+                    "added_source_url",
+                    f"✅ 已将来源 URL 加入研究：{url}\n",
+                    data=url,
+                )
 
         return new_urls
 
@@ -2273,14 +2315,11 @@ class ResearchConductor:
 
         new_search_urls, prefetched_content = await self._search_relevant_source_urls(sub_query, query_domains)
 
-        # 若开启详细模式，则记录研究过程
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "researching",
-                f"🤔 正在多个来源中检索相关信息……\n",
-                self.researcher.websocket,
-            )
+        # 记录研究过程
+        self._events().progress(
+            "researching",
+            "🤔 正在多个来源中检索相关信息……\n",
+        )
 
         # 抓取需要拉取的 URL（跳过检索器已提供的内容）
         scraped_content = await self.researcher.scraper_manager.browse_urls(new_search_urls)

@@ -22,6 +22,7 @@ from .actions import (
 )
 from .config import Config
 from .context import ContextDeps, ResearchContext
+from .events import EventBus, get_event_bus
 from .llm_provider import GenericLLMProvider
 from .memory import Memory
 from .memory.episodic import EpisodicMemoryManager, summarize_run
@@ -169,6 +170,7 @@ class GPTResearcher:
         self.subtopics = subtopics or []
         self.visited_urls = visited_urls or set()
         self.verbose = verbose
+        self.events: EventBus = get_event_bus()
         self.headers = headers or {}
         self.research_costs = 0.0
         # 记忆判定的 token 记账（gate/摘要回调传的是 token 数，与美元计价的
@@ -463,11 +465,6 @@ class GPTResearcher:
                 elif event_type == "research":
                     await self.log_handler.on_research_step(kwargs.get('step', ''), kwargs.get('details', {}))
 
-                # 额外直接写一份日志作为后备
-                import logging
-                research_logger = logging.getLogger('research')
-                research_logger.info(f"{event_type}: {json.dumps(kwargs, default=str)}")
-
             except Exception as e:
                 import logging
                 logging.getLogger('research').error(f"_log_event 出错：{e}", exc_info=True)
@@ -500,16 +497,17 @@ class GPTResearcher:
             await self._log_event("action", action="choose_agent")
             # 过滤掉 encoding 参数，因为 LLM 接口不支持该参数
             # filtered_kwargs = {k: v for k, v in self.kwargs.items() if k != 'encoding'}
-            self.agent, self.role = await choose_agent(
-                query=self.query,
-                cfg=self.cfg,
-                parent_query=self.parent_query,
-                cost_callback=self.add_costs,
-                headers=self.headers,
-                prompt_family=self.prompt_family,
-                **self.kwargs,
-                # **filtered_kwargs
-            )
+            async with self.events.span("agent.selection", parent=self.parent_query or ""):
+                self.agent, self.role = await choose_agent(
+                    query=self.query,
+                    cfg=self.cfg,
+                    parent_query=self.parent_query,
+                    cost_callback=self.add_costs,
+                    headers=self.headers,
+                    prompt_family=self.prompt_family,
+                    **self.kwargs,
+                    # **filtered_kwargs
+                )
             await self._log_event("action", action="agent_selected", details={
                 "agent": self.agent,
                 "role": self.role
@@ -532,11 +530,12 @@ class GPTResearcher:
             await self._log_event("research", step="planning_images")
             # 将上下文列表转为字符串以便分析
             context_str = "\n\n".join(self.context) if isinstance(self.context, list) else str(self.context)
-            self.available_images = await self.image_generator.plan_and_generate_images(
-                context=context_str,
-                query=self.query,
-                research_id=self._generate_research_id(),
-            )
+            async with self.events.span("images.plan", parent=self.parent_query or ""):
+                self.available_images = await self.image_generator.plan_and_generate_images(
+                    context=context_str,
+                    query=self.query,
+                    research_id=self._generate_research_id(),
+                )
             await self._log_event("research", step="images_pre_generated", details={
                 "images_count": len(self.available_images)
             })

@@ -14,7 +14,7 @@ import asyncio
 import logging
 from typing import Any
 
-from ..actions.utils import stream_output
+from ..events import get_event_bus_for
 
 logger = logging.getLogger("research")
 
@@ -88,29 +88,21 @@ class MultiSourceOrchestrator:
         """批量检索前填充 MCP 缓存（加锁，使并发研究轮次只填充一次）。"""
         mcp_retrievers, _ = self.split_retrievers(self.researcher.retrievers)
         mcp_strategy = self.get_strategy()
+        events = get_event_bus_for(self.researcher)
 
         async with self._mcp_cache_lock:
             if mcp_retrievers and self._mcp_results_cache is None:
                 if mcp_strategy == "disabled":
                     # MCP 已禁用——完全跳过 MCP 研究
                     self.logger.info("MCP 已按策略禁用，跳过 MCP 研究")
-                    if self.researcher.verbose:
-                        await stream_output(
-                            "logs",
-                            "mcp_disabled",
-                            "⚡ 已根据配置禁用 MCP 研究",
-                            self.researcher.websocket,
-                        )
+                    events.progress("mcp_disabled", "⚡ 已根据配置禁用 MCP 研究")
                 elif mcp_strategy == "fast":
                     # 快速：用原始查询执行一次 MCP
                     self.logger.info("MCP 快速策略：使用原始查询运行一次")
-                    if self.researcher.verbose:
-                        await stream_output(
-                            "logs",
-                            "mcp_optimization",
-                            "🚀 MCP 快速模式：仅对主查询运行一次（性能优先）",
-                            self.researcher.websocket,
-                        )
+                    events.progress(
+                        "mcp_optimization",
+                        "🚀 MCP 快速模式：仅对主查询运行一次（性能优先）",
+                    )
 
                     mcp_context = await self.run_for_queries([query], mcp_retrievers)
                     self._mcp_results_cache = mcp_context
@@ -118,13 +110,10 @@ class MultiSourceOrchestrator:
                 elif mcp_strategy == "deep":
                     # 深度：对所有查询都执行 MCP（原有行为）——交给逐查询执行
                     self.logger.info("MCP 深度策略：将对所有查询运行")
-                    if self.researcher.verbose:
-                        await stream_output(
-                            "logs",
-                            "mcp_comprehensive",
-                            "🔍 MCP 深度模式：将为每个子查询分别运行（全面模式）",
-                            self.researcher.websocket,
-                        )
+                    events.progress(
+                        "mcp_comprehensive",
+                        "🔍 MCP 深度模式：将为每个子查询分别运行（全面模式）",
+                    )
                     # 不缓存——让每个子查询单独执行 MCP
                 else:
                     # 未知策略——默认按快速模式处理
@@ -138,41 +127,33 @@ class MultiSourceOrchestrator:
         if not mcp_retrievers:
             return []
         mcp_strategy = self.get_strategy()
+        events = get_event_bus_for(self.researcher)
 
         if mcp_strategy == "disabled":
             self.logger.info(f"子查询已禁用 MCP：{sub_query}")
             return []
         if mcp_strategy == "fast" and self._mcp_results_cache is not None:
             mcp_context = self._mcp_results_cache.copy()
-            if self.researcher.verbose:
-                await stream_output(
-                    "logs",
-                    "mcp_cache_reuse",
-                    f"♻️ 正在复用 {len(mcp_context)} 个来源的缓存 MCP 结果：{sub_query}",
-                    self.researcher.websocket,
-                )
+            events.progress(
+                "mcp_cache_reuse",
+                f"♻️ 正在复用 {len(mcp_context)} 个来源的缓存 MCP 结果：{sub_query}",
+            )
             self.logger.info(f"已为子查询复用 {len(mcp_context)} 条缓存 MCP 结果：{sub_query}")
             return mcp_context
         if mcp_strategy == "deep":
             self.logger.info(f"正在对以下内容运行 MCP 深度研究：{sub_query}")
-            if self.researcher.verbose:
-                await stream_output(
-                    "logs",
-                    "mcp_comprehensive_run",
-                    f"🔍 正在对以下内容运行 MCP 深度研究：{sub_query}",
-                    self.researcher.websocket,
-                )
+            events.progress(
+                "mcp_comprehensive_run",
+                f"🔍 正在对以下内容运行 MCP 深度研究：{sub_query}",
+            )
             return await self.run_for_queries([sub_query], mcp_retrievers)
 
         # 回退：无缓存且非深度模式时，为该查询执行 MCP
         self.logger.warning("MCP 缓存不可用，回退为按子查询执行")
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "mcp_fallback",
-                f"🔌 MCP 缓存不可用，正在对以下内容运行 MCP 研究：{sub_query}",
-                self.researcher.websocket,
-            )
+        events.progress(
+            "mcp_fallback",
+            f"🔌 MCP 缓存不可用，正在对以下内容运行 MCP 研究：{sub_query}",
+        )
         return await self.run_for_queries([sub_query], mcp_retrievers)
 
     # ------------------------------------------------------------- 执行与归一
@@ -180,6 +161,7 @@ class MultiSourceOrchestrator:
     async def run_for_queries(self, queries: list, mcp_retrievers: list) -> list[dict]:
         """对一组查询执行 MCP 研究，返回归一化的结构化条目（契约 C25）。"""
         all_mcp_context: list[dict] = []
+        events = get_event_bus_for(self.researcher)
 
         for i, query in enumerate(queries, 1):
             self.logger.info(f"正在执行 MCP 研究，查询 {i}/{len(queries)}：{query}")
@@ -206,28 +188,23 @@ class MultiSourceOrchestrator:
 
                         self.logger.info(f"已为查询添加 {len(mcp_results)} 条 MCP 结果：{query}")
 
-                        if self.researcher.verbose:
-                            await stream_output(
-                                "logs",
-                                "mcp_results_cached",
-                                f"✅ 已缓存第 {i}/{len(queries)} 个查询的 {len(mcp_results)} 条 MCP 结果",
-                                self.researcher.websocket,
-                            )
+                        events.progress(
+                            "mcp_results_cached",
+                            f"✅ 已缓存第 {i}/{len(queries)} 个查询的 {len(mcp_results)} 条 MCP 结果",
+                        )
                 except Exception as e:
                     self.logger.error(f"查询“{query}”的 MCP 研究出错：{e}")
-                    if self.researcher.verbose:
-                        await stream_output(
-                            "logs",
-                            "mcp_cache_error",
-                            f"⚠️ 查询 {i} 的 MCP 研究出错，将继续使用其他来源",
-                            self.researcher.websocket,
-                        )
+                    events.progress(
+                        "mcp_cache_error",
+                        f"⚠️ 查询 {i} 的 MCP 研究出错，将继续使用其他来源",
+                    )
 
         return all_mcp_context
 
     async def _run_retriever(self, retriever, query: str) -> list:
         """两阶段执行单个 MCP 检索器（原 _execute_mcp_research，逐字迁移）。"""
         retriever_name = retriever.__name__
+        events = get_event_bus_for(self.researcher)
 
         self.logger.info(f"正在使用 {retriever_name} 执行 MCP 研究，查询：{query}")
 
@@ -241,13 +218,10 @@ class MultiSourceOrchestrator:
                 researcher=self.researcher,
             )
 
-            if self.researcher.verbose:
-                await stream_output(
-                    "logs",
-                    "mcp_retrieval_stage1",
-                    f"🧠 阶段 1：正在为以下查询挑选最合适的 MCP 工具：{query}",
-                    self.researcher.websocket,
-                )
+            events.progress(
+                "mcp_retrieval_stage1",
+                f"🧠 阶段 1：正在为以下查询挑选最合适的 MCP 工具：{query}",
+            )
 
             results = retriever_instance.search(
                 max_results=self.researcher.cfg.max_search_results_per_query
@@ -257,35 +231,26 @@ class MultiSourceOrchestrator:
                 result_count = len(results)
                 self.logger.info(f"MCP 研究完成：从 {retriever_name} 获得 {result_count} 条结果")
 
-                if self.researcher.verbose:
-                    await stream_output(
-                        "logs",
-                        "mcp_research_complete",
-                        f"🎯 MCP 研究已完成：获得 {result_count} 条有效结果",
-                        self.researcher.websocket,
-                    )
+                events.progress(
+                    "mcp_research_complete",
+                    f"🎯 MCP 研究已完成：获得 {result_count} 条有效结果",
+                )
 
                 return results
 
             self.logger.info(f"{retriever_name} 的 MCP 研究未返回结果")
-            if self.researcher.verbose:
-                await stream_output(
-                    "logs",
-                    "mcp_no_results",
-                    f"ℹ️ 未通过 MCP 找到与以下查询相关的信息：{query}",
-                    self.researcher.websocket,
-                )
+            events.progress(
+                "mcp_no_results",
+                f"ℹ️ 未通过 MCP 找到与以下查询相关的信息：{query}",
+            )
             return []
 
         except Exception as e:
             self.logger.error(f"使用 {retriever_name} 进行 MCP 研究时出错：{str(e)}")
-            if self.researcher.verbose:
-                await stream_output(
-                    "logs",
-                    "mcp_research_error",
-                    f"⚠️ MCP 研究出错：{str(e)}，将继续使用其他来源",
-                    self.researcher.websocket,
-                )
+            events.progress(
+                "mcp_research_error",
+                f"⚠️ MCP 研究出错：{str(e)}，将继续使用其他来源",
+            )
             return []
 
     @property

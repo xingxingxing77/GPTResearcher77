@@ -39,6 +39,7 @@ from .selectors.dedupe import DedupeSelector
 from .selectors.relevance import DEFAULT_WEB_MAX_RESULTS, RelevanceSelector
 from .selectors.trust import TrustSelector
 from .session_reuse import SESSION_REUSE_MAX_EVIDENCE, SESSION_REUSE_TEXT_CHARS
+from ..events import get_event_bus
 
 logger = logging.getLogger("research")
 
@@ -1441,18 +1442,14 @@ class ResearchContext:
         max_results: int = 10,
     ) -> list[str]:
         from .compression import WrittenContentCompressor
-        from ..actions.utils import stream_output
 
         deps = self._deps
         if deps is None:
             return []
-        if deps.verbose:
-            await stream_output(
-                "logs",
-                "fetching_relevant_written_content",
-                f"🔎 正在根据查询获取相关已写内容：{query}……",
-                deps.websocket,
-            )
+        get_event_bus().progress(
+            "fetching_relevant_written_content",
+            f"🔎 正在根据查询获取相关已写内容：{query}……",
+        )
         compressor = WrittenContentCompressor(
             documents=written_contents,
             embeddings=deps.memory.get_embeddings(),

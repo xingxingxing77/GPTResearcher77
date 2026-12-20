@@ -5,8 +5,8 @@
 
 from gpt_researcher.utils.workers import WorkerPool
 
-from ..actions.utils import stream_output
 from ..actions.web_scraping import scrape_urls
+from ..events import get_event_bus_for
 from ..scraper.utils import get_image_hash
 
 
@@ -42,13 +42,8 @@ class BrowserManager:
         Returns:
             list[dict]: 抓取内容结果列表。
         """
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "scraping_urls",
-                f"🌐 正在抓取 {len(urls)} 个 URL 的内容……",
-                self.researcher.websocket,
-            )
+        events = get_event_bus_for(self.researcher)
+        events.progress("scraping_urls", f"🌐 正在抓取 {len(urls)} 个 URL 的内容……")
 
         scraped_content, images = await scrape_urls(
             urls, self.researcher.cfg, self.worker_pool
@@ -57,27 +52,16 @@ class BrowserManager:
         new_images = self.select_top_images(images, k=4)  # 选出前 4 张图片
         self.researcher.add_research_images(new_images)
 
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "scraping_content",
-                f"📄 已抓取 {len(scraped_content)} 个页面的内容",
-                self.researcher.websocket,
-            )
-            await stream_output(
-                "logs",
-                "scraping_images",
-                f"🖼️ 从 {len(images)} 张图片中筛选出 {len(new_images)} 张新图片",
-                self.researcher.websocket,
-                True,
-                new_images,
-            )
-            await stream_output(
-                "logs",
-                "scraping_complete",
-                f"🌐 抓取完成",
-                self.researcher.websocket,
-            )
+        events.progress(
+            "scraping_content",
+            f"📄 已抓取 {len(scraped_content)} 个页面的内容",
+        )
+        events.progress(
+            "scraping_images",
+            f"🖼️ 从 {len(images)} 张图片中筛选出 {len(new_images)} 张新图片",
+            data=new_images,
+        )
+        events.progress("scraping_complete", "🌐 抓取完成")
 
         return scraped_content
 

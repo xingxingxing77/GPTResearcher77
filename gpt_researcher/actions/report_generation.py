@@ -371,7 +371,7 @@ async def generate_report(
                 **kwargs
             )
         except Exception as e:
-            print(f"生成报告时出错：{e}")
+            logger.error("生成报告时出错：%s", e)
 
     if report and report_type != "subtopic_report":
         # 子主题报告会拼进 detailed 报告，避免每个子主题各带一份 References

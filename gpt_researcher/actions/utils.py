@@ -1,16 +1,11 @@
 from typing import Dict, Any, Callable
 from ..utils.logger import get_formatted_logger
+from ..events import EventKind, get_event_bus, has_task_bus
 
 logger = get_formatted_logger()
 
 
-
-
-
-
-
-
-# 推送日志，向前端流式输出
+# 推送日志，向前端流式输出（兼容封装；任务级总线已绑定时统一走事件总线）
 async def stream_output(
     type, content, output, websocket=None, output_log=True, metadata=None
 ):
@@ -24,6 +19,18 @@ async def stream_output(
     Returns:
         None
     """
+    if has_task_bus():
+        bus = get_event_bus()
+        if type == "images":
+            bus.emit(EventKind.IMAGES, content, output, data=metadata, verbose_only=False)
+        elif content == "error":
+            bus.emit(EventKind.ERROR, "error", output, data=metadata)
+        elif content == "warning":
+            bus.emit(EventKind.WARNING, "warning", output, data=metadata)
+        else:
+            bus.progress(content, output, data=metadata)
+        return
+
     if (not websocket or output_log) and type != "images":
         try:
             logger.info(f"{output}")

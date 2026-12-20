@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import logging
 import os
+import time
 from typing import Any
 import asyncio
 
@@ -18,6 +19,7 @@ from gpt_researcher.llm_provider.generic.base import (
     ReasoningEfforts,
 )
 
+from ..events import EventKind, get_event_bus
 from ..prompts import PromptFamily
 from .costs import calculate_llm_cost
 from .validators import Subtopics
@@ -121,55 +123,86 @@ async def create_chat_completion(
     # 创建响应
     max_attempts = 1 if (stream and websocket is not None) else 10
     last_exception: Exception | None = None
-    for attempt in range(1, max_attempts + 1):
-        try:
-            response = await provider.get_chat_response(
-                messages, stream, websocket, **kwargs
-            )
-        except Exception as exc:
-            last_exception = exc
-            logging.getLogger(__name__).warning(
-                f"LLM 请求失败（第 {attempt}/{max_attempts} 次尝试）：{exc}"
-            )
-            if attempt < max_attempts:
-                await asyncio.sleep(min(2 ** (attempt - 1), 8))
-                continue
-            break
+    events = get_event_bus()
+    started = time.monotonic()
+    cost_usd = 0.0
+    events.emit(
+        EventKind.MODEL_CALL,
+        "model",
+        data={"model": model, "stream": bool(stream)},
+    )
+    async with events.span("model", model=model, stream=bool(stream)):
+        for attempt in range(1, max_attempts + 1):
+            try:
+                response = await provider.get_chat_response(
+                    messages, stream, websocket, **kwargs
+                )
+            except Exception as exc:
+                last_exception = exc
+                logging.getLogger(__name__).warning(
+                    f"LLM 请求失败（第 {attempt}/{max_attempts} 次尝试）：{exc}"
+                )
+                if attempt < max_attempts:
+                    await asyncio.sleep(min(2 ** (attempt - 1), 8))
+                    continue
+                break
 
-        if not response or not response.strip():
-            last_exception = RuntimeError("LLM 提供商返回了空响应")
-            # 空响应诊断：打出模型、提示词规模与响应元数据，便于定位思考型模型
-            # 的输出上限/内容审核/上下文超限等问题（2026-11-15 端到端冒烟引入）
-            meta = getattr(provider, "last_response_metadata", None)
-            logging.getLogger(__name__).warning(
-                "LLM 返回空响应（第 %d/%d 次尝试）：model=%s prompt_chars=%s metadata=%s",
-                attempt,
-                max_attempts,
-                model,
-                sum(len(str(m.get("content", ""))) for m in messages),
-                str(meta)[:300],
+            if not response or not response.strip():
+                last_exception = RuntimeError("LLM 提供商返回了空响应")
+                # 空响应诊断：打出模型、提示词规模与响应元数据，便于定位思考型模型
+                # 的输出上限/内容审核/上下文超限等问题（2026-11-15 端到端冒烟引入）
+                meta = getattr(provider, "last_response_metadata", None)
+                logging.getLogger(__name__).warning(
+                    "LLM 返回空响应（第 %d/%d 次尝试）：model=%s prompt_chars=%s metadata=%s",
+                    attempt,
+                    max_attempts,
+                    model,
+                    sum(len(str(m.get("content", ""))) for m in messages),
+                    str(meta)[:300],
+                )
+                if attempt < max_attempts:
+                    await asyncio.sleep(min(2 ** (attempt - 1), 8))
+                    continue
+                break
+
+            if cost_callback:
+                llm_costs = calculate_llm_cost(
+                    llm_provider=llm_provider,
+                    model=model,
+                    input_content=str(messages),
+                    output_content=response,
+                    response_metadata=provider.last_response_metadata,
+                    usage_metadata=provider.last_usage_metadata,
+                    request_options=provider_kwargs,
+                )
+                cost_usd = float(llm_costs or 0.0)
+                cost_callback(llm_costs)
+
+            events.emit(
+                EventKind.MODEL_RESULT,
+                "model",
+                data={
+                    "seconds": round(time.monotonic() - started, 4),
+                    "ok": True,
+                    "cost_usd": cost_usd,
+                    "attempts": attempt,
+                },
             )
-            if attempt < max_attempts:
-                await asyncio.sleep(min(2 ** (attempt - 1), 8))
-                continue
-            break
+            return response
 
-        if cost_callback:
-            llm_costs = calculate_llm_cost(
-                llm_provider=llm_provider,
-                model=model,
-                input_content=str(messages),
-                output_content=response,
-                response_metadata=provider.last_response_metadata,
-                usage_metadata=provider.last_usage_metadata,
-                request_options=provider_kwargs,
-            )
-            cost_callback(llm_costs)
-
-        return response
-
-    logging.error(f"未能从 {llm_provider} API 获取响应")
-    raise RuntimeError(f"未能从 {llm_provider} API 获取响应") from last_exception
+        events.emit(
+            EventKind.MODEL_RESULT,
+            "model",
+            data={
+                "seconds": round(time.monotonic() - started, 4),
+                "ok": False,
+                "cost_usd": cost_usd,
+                "attempts": max_attempts,
+                "error": type(last_exception).__name__ if last_exception else "RuntimeError",
+            },
+        )
+        logging.error(f"未能从 {llm_provider} API 获取响应")
+        raise RuntimeError(f"未能从 {llm_provider} API 获取响应") from last_exception
 
 
 """

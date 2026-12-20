@@ -12,6 +12,7 @@ from ..context.packer import Budget, Packable, pack
 from ..utils.llm import create_chat_completion
 from ..utils.enum import ReportType, ReportSource, Tone
 from ..actions.query_processing import get_search_results
+from ..events import get_event_bus_for
 
 logger = logging.getLogger(__name__)
 
@@ -420,7 +421,11 @@ class DeepResearchSkill:
         返回值只剩本层的 context 与 sources。
         """
         ledger = self.researcher.research_context
-        print(f"\n📊 深度研究：depth={depth}, breadth={breadth}, query={query[:100]}...", flush=True)
+        events = get_event_bus_for(self.researcher)
+        events.progress(
+            "deep_research",
+            f"\n📊 深度研究：depth={depth}, breadth={breadth}, query={query[:100]}...",
+        )
 
         progress = ResearchProgress(depth, breadth)
 
@@ -428,9 +433,12 @@ class DeepResearchSkill:
             on_progress(progress)
 
         # 生成搜索查询
-        print(f"🔎 正在生成 {breadth} 条搜索查询……", flush=True)
+        events.progress("deep_research", f"🔎 正在生成 {breadth} 条搜索查询……")
         serp_queries = await self.generate_search_queries(query, num_queries=breadth)
-        print(f"✅ 已生成 {len(serp_queries)} 条查询：{[q['query'] for q in serp_queries]}", flush=True)
+        events.progress(
+            "deep_research",
+            f"✅ 已生成 {len(serp_queries)} 条查询：{[q['query'] for q in serp_queries]}",
+        )
         progress.total_queries = len(serp_queries)
         if not serp_queries:
             logger.warning("深度研究未生成任何搜索查询，停止继续下探。")
@@ -499,7 +507,7 @@ class DeepResearchSkill:
                     import traceback
                     error_details = traceback.format_exc()
                     logger.error(f"处理查询“{serp_query['query']}”时出错：{str(e)}")
-                    print(f"\n❌ 深度研究出错：{str(e)}\n{error_details}", flush=True)
+                    logger.error("深度研究出错：%s\n%s", str(e), error_details)
                     return None
 
         # 按上限并发处理查询
@@ -520,9 +528,9 @@ class DeepResearchSkill:
                 "深度研究在 depth=%s 未获得成功的查询结果，停止继续下探。",
                 depth,
             )
-            print(
+            events.progress(
+                "deep_research",
                 f"\n深度研究：depth={depth} 未获得成功结果，停止以避免无限运行。",
-                flush=True,
             )
             return {'context': [], 'sources': []}
 
@@ -596,7 +604,10 @@ class DeepResearchSkill:
     """
     async def run(self, on_progress=None) -> str:
         """执行深度研究并返回汇总上下文（不生成报告正文）。"""
-        print(f"\n🔍 深度研究：开始，breadth={self.breadth}，depth={self.depth}，concurrency={self.concurrency_limit}", flush=True)
+        get_event_bus_for(self.researcher).progress(
+            "deep_research",
+            f"\n🔍 深度研究：开始，breadth={self.breadth}，depth={self.depth}，concurrency={self.concurrency_limit}",
+        )
         start_time = time.time()
 
         conductor = self.researcher.research_conductor

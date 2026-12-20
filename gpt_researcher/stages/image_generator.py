@@ -10,7 +10,7 @@ import logging
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-from ..actions.utils import stream_output
+from ..events import EventKind, get_event_bus_for
 from ..llm_provider.image import ImageGeneratorProvider, ModelsLabImageGeneratorProvider
 from ..utils.llm import create_chat_completion
 
@@ -95,29 +95,23 @@ class ImageGenerator:
         if not self.is_enabled():
             logger.info("图片生成未启用，跳过预生成")
             return []
-        
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "image_planning",
-                "🎨 正在分析研究上下文，寻找可视化机会……",
-                self.researcher.websocket,
-            )
-        
+
+        events = get_event_bus_for(self.researcher)
+        events.progress(
+            "image_planning", "🎨 正在分析研究上下文，寻找可视化机会……"
+        )
+
         # 步骤 1：用 LLM 识别最适合配图的切入角度
         image_concepts = await self._plan_image_concepts(context, query)
         
         if not image_concepts:
             logger.info("未发现适合可视化的机会")
             return []
-        
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "image_concepts_identified",
-                f"🖼️ 已识别 {len(image_concepts)} 个可视化概念，正在生成图片……",
-                self.researcher.websocket,
-            )
+
+        events.progress(
+            "image_concepts_identified",
+            f"🖼️ 已识别 {len(image_concepts)} 个可视化概念，正在生成图片……",
+        )
         
         # 步骤 2：并行生成所有图片
         image_style = getattr(self.cfg, 'image_generation_style', 'dark')
@@ -125,14 +119,11 @@ class ImageGenerator:
         async def generate_single_image(concept: Dict[str, Any], index: int) -> Optional[Dict[str, Any]]:
             """基于一个概念生成单张图片。"""
             try:
-                if self.researcher.verbose:
-                    await stream_output(
-                        "logs",
-                        "image_generating",
-                        f"🖼️ 正在生成图片 {index + 1}/{len(image_concepts)}：{concept['title'][:50]}……",
-                        self.researcher.websocket,
-                    )
-                
+                events.progress(
+                    "image_generating",
+                    f"🖼️ 正在生成图片 {index + 1}/{len(image_concepts)}：{concept['title'][:50]}……",
+                )
+
                 images = await self.image_provider.generate_image(
                     prompt=concept['prompt'],
                     context=concept.get('context', ''),
@@ -159,22 +150,14 @@ class ImageGenerator:
         generated_images = [img for img in results if img is not None]
         self.generated_images = generated_images
         
-        if self.researcher.verbose:
-            if generated_images:
-                await stream_output(
-                    "logs",
-                    "images_ready",
-                    f"✅ {len(generated_images)} 张图片已准备好嵌入报告",
-                    self.researcher.websocket,
-                )
-            else:
-                await stream_output(
-                    "logs",
-                    "images_failed",
-                    "⚠️ 未能生成任何图片",
-                    self.researcher.websocket,
-                )
-        
+        if generated_images:
+            events.progress(
+                "images_ready",
+                f"✅ {len(generated_images)} 张图片已准备好嵌入报告",
+            )
+        else:
+            events.progress("images_failed", "⚠️ 未能生成任何图片")
+
         return generated_images
 
     async def _plan_image_concepts(
@@ -482,48 +465,33 @@ class ImageGenerator:
         if not self.is_enabled():
             logger.info("图片生成未启用，跳过")
             return report, []
-        
+
+        events = get_event_bus_for(self.researcher)
         # 通知即将开始图片生成
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "image_generation_start",
-                "🎨 正在分析报告，寻找图片生成机会……",
-                self.researcher.websocket,
-            )
-        
+        events.progress(
+            "image_generation_start", "🎨 正在分析报告，寻找图片生成机会……"
+        )
+
         # 分析报告中的配图机会
         suggestions = await self.analyze_report_for_images(report, query)
         
         if not suggestions:
             logger.info("未识别出适合生成图片的章节")
-            if self.researcher.verbose:
-                await stream_output(
-                    "logs",
-                    "image_generation_skip",
-                    "📝 未发现适合配图的章节",
-                    self.researcher.websocket,
-                )
+            events.progress("image_generation_skip", "📝 未发现适合配图的章节")
             return report, []
-        
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "image_generation_analyzing",
-                f"🔍 发现 {len(suggestions)} 个适合配图的章节",
-                self.researcher.websocket,
-            )
-        
+
+        events.progress(
+            "image_generation_analyzing",
+            f"🔍 发现 {len(suggestions)} 个适合配图的章节",
+        )
+
         # 为每条建议生成图片
         generated_images = []
         for i, suggestion in enumerate(suggestions):
-            if self.researcher.verbose:
-                await stream_output(
-                    "logs",
-                    "image_generating",
-                    f"🖼️ 正在生成图片 {i+1}/{len(suggestions)}：{suggestion['section_header'][:50]}……",
-                    self.researcher.websocket,
-                )
+            events.progress(
+                "image_generating",
+                f"🖼️ 正在生成图片 {i+1}/{len(suggestions)}：{suggestion['section_header'][:50]}……",
+            )
             
             try:
                 images = await self.image_provider.generate_image(
@@ -538,46 +506,36 @@ class ImageGenerator:
                     image_info["section_header"] = suggestion["section_header"]
                     generated_images.append(image_info)
                     
-                    if self.researcher.verbose:
-                        await stream_output(
-                            "logs",
-                            "image_generated",
-                            f"✅ 已为“{suggestion['section_header'][:50]}”生成图片",
-                            self.researcher.websocket,
-                        )
+                    events.progress(
+                        "image_generated",
+                        f"✅ 已为“{suggestion['section_header'][:50]}”生成图片",
+                    )
             except Exception as e:
                 logger.error(f"为章节“{suggestion['section_header']}”生成图片失败：{e}")
-                if self.researcher.verbose:
-                    await stream_output(
-                        "logs",
-                        "image_generation_error",
-                        f"⚠️ 生成图片失败：{str(e)[:100]}",
-                        self.researcher.websocket,
-                    )
-        
+                events.progress(
+                    "image_generation_error",
+                    f"⚠️ 生成图片失败：{str(e)[:100]}",
+                )
+
         # 将图片嵌入报告
         if generated_images:
             report = self._embed_images_in_report(report, generated_images, suggestions)
             self.generated_images = generated_images
-            
-            if self.researcher.verbose:
-                await stream_output(
-                    "logs",
-                    "image_generation_complete",
-                    f"🎉 已成功生成并嵌入 {len(generated_images)} 张图片",
-                    self.researcher.websocket,
-                )
-                
-                # 通过 WebSocket 发送生成的图片
-                await stream_output(
-                    "generated_images",
-                    "inline_images",
-                    json.dumps([{"url": img["url"], "alt": img["alt_text"]} for img in generated_images]),
-                    self.researcher.websocket,
-                    True,
-                    generated_images,
-                )
-        
+
+            events.progress(
+                "image_generation_complete",
+                f"🎉 已成功生成并嵌入 {len(generated_images)} 张图片",
+            )
+
+            # 通过 WebSocket 发送生成的图片
+            events.emit(
+                EventKind.IMAGES,
+                "inline_images",
+                json.dumps([{"url": img["url"], "alt": img["alt_text"]} for img in generated_images]),
+                data=generated_images,
+                verbose_only=False,
+            )
+
         return report, generated_images
     
     def _embed_images_in_report(
@@ -666,28 +624,23 @@ class ImageGenerator:
         # 限制为 max_images 个
         placeholders = placeholders[:self.max_images]
         
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "image_placeholders_found",
-                f"🎨 发现 {len(placeholders)} 个待处理的图片占位符",
-                self.researcher.websocket,
-            )
-        
+        events = get_event_bus_for(self.researcher)
+        events.progress(
+            "image_placeholders_found",
+            f"🎨 发现 {len(placeholders)} 个待处理的图片占位符",
+        )
+
         generated_images = []
         replacements = []  # List of (original_text, replacement_text) tuples
         
         for i, match in enumerate(placeholders):
             image_description = match.group(1).strip()
             original_text = match.group(0)
-            
-            if self.researcher.verbose:
-                await stream_output(
-                    "logs",
-                    "image_generating",
-                    f"🖼️ 正在生成图片 {i+1}/{len(placeholders)}：{image_description[:60]}……",
-                    self.researcher.websocket,
-                )
+
+            events.progress(
+                "image_generating",
+                f"🖼️ 正在生成图片 {i+1}/{len(placeholders)}：{image_description[:60]}……",
+            )
             
             try:
                 # 从配置获取图片风格（默认 "dark"，匹配应用主题）
@@ -713,13 +666,10 @@ class ImageGenerator:
                     markdown_image = f"\n\n![{image_info['alt_text']}]({image_info['url']})\n\n"
                     replacements.append((original_text, markdown_image))
                     
-                    if self.researcher.verbose:
-                        await stream_output(
-                            "logs",
-                            "image_generated",
-                            f"✅ 已生成：{image_description[:40]}……",
-                            self.researcher.websocket,
-                        )
+                    events.progress(
+                        "image_generated",
+                        f"✅ 已生成：{image_description[:40]}……",
+                    )
                 else:
                     # 若图片生成失败则移除占位符
                     replacements.append((original_text, ""))
@@ -729,15 +679,12 @@ class ImageGenerator:
                 logger.error(f"为“{image_description[:50]}”生成图片失败：{e}")
                 # 移除失败的占位符
                 replacements.append((original_text, ""))
-                
-                if self.researcher.verbose:
-                    await stream_output(
-                        "logs",
-                        "image_generation_error",
-                        f"⚠️ 生成失败：{str(e)[:80]}",
-                        self.researcher.websocket,
-                    )
-        
+
+                events.progress(
+                    "image_generation_error",
+                    f"⚠️ 生成失败：{str(e)[:80]}",
+                )
+
         # 应用所有替换
         modified_report = report
         for original, replacement in replacements:
@@ -745,22 +692,19 @@ class ImageGenerator:
         
         self.generated_images = generated_images
         
-        if generated_images and self.researcher.verbose:
-            await stream_output(
-                "logs",
+        if generated_images:
+            events.progress(
                 "image_generation_complete",
                 f"🎉 已成功生成 {len(generated_images)} 张内嵌图片",
-                self.researcher.websocket,
             )
-            
+
             # 通过 WebSocket 发送生成的图片
-            await stream_output(
-                "generated_images",
+            events.emit(
+                EventKind.IMAGES,
                 "inline_images",
                 json.dumps([{"url": img["url"], "alt": img["alt_text"]} for img in generated_images]),
-                self.researcher.websocket,
-                True,
-                generated_images,
+                data=generated_images,
+                verbose_only=False,
             )
-        
+
         return modified_report, generated_images

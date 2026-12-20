@@ -12,7 +12,7 @@ import json
 import logging
 from typing import Any, Callable
 
-from ...actions.utils import stream_output
+from ...events import get_event_bus
 
 logger = logging.getLogger("research")
 
@@ -54,13 +54,11 @@ class TrustSelector:
         Returns:
             LLM 解析出的来源列表（预期含 Title/Content/Source 键）；失败时为原 source_data。
         """
-        if self.verbose:
-            await stream_output(
-                "logs",
-                "research_plan",
-                "⚖️ 正在按可信度与相关性评估并筛选来源……",
-                self.websocket,
-            )
+        events = get_event_bus()
+        events.progress(
+            "research_plan",
+            "⚖️ 正在按可信度与相关性评估并筛选来源……",
+        )
 
         response = ""
         try:
@@ -85,23 +83,17 @@ class TrustSelector:
             curated_sources = json.loads(response)
             logger.info("来源筛选完成：%d 条入选", len(curated_sources) if isinstance(curated_sources, list) else 0)
 
-            if self.verbose:
-                await stream_output(
-                    "logs",
-                    "research_plan",
-                    f"🏅 已校验并排序出前 {len(curated_sources)} 个最可靠的来源",
-                    self.websocket,
-                )
+            events.progress(
+                "research_plan",
+                f"🏅 已校验并排序出前 {len(curated_sources)} 个最可靠的来源",
+            )
 
             return curated_sources
 
         except Exception as exc:
             logger.warning("来源筛选失败，退回原始来源（fail-open）：%s", exc)
-            if self.verbose:
-                await stream_output(
-                    "logs",
-                    "research_plan",
-                    f"🚫 来源校验失败：{str(exc)}",
-                    self.websocket,
-                )
+            events.progress(
+                "research_plan",
+                f"🚫 来源校验失败：{str(exc)}",
+            )
             return source_data

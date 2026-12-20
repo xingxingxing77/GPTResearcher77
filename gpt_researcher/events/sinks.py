@@ -99,9 +99,10 @@ class TaskJsonLogSink:
                 self.handler.record(payload)
             return
         if event.kind in _NEW_KINDS:
+            extra = event.data if isinstance(event.data, dict) else {"value": event.data}
             self.handler.log_event(
                 event.kind.value,
-                {**event.data, "step": event.step, "message": event.message},
+                {**extra, "step": event.step, "message": event.message},
             )
 
     def flush(self) -> None:
@@ -210,7 +211,7 @@ class TimelineSink:
     def emit(self, event: Event) -> None:
         self._touch(event)
         if event.kind == EventKind.STEP_END:
-            data = event.data or {}
+            data = event.data if isinstance(event.data, dict) else {}
             seconds = float(data.get("seconds") or 0.0)
             rec = self._steps.setdefault(
                 event.step,
@@ -220,7 +221,7 @@ class TimelineSink:
             rec["total_seconds"] = round(rec["total_seconds"] + seconds, 4)
             rec["max_seconds"] = max(rec["max_seconds"], seconds)
         elif event.kind == EventKind.MODEL_RESULT:
-            data = event.data or {}
+            data = event.data if isinstance(event.data, dict) else {}
             seconds = float(data.get("seconds") or 0.0)
             rec = self._model.setdefault(
                 event.step,
@@ -238,7 +239,7 @@ class TimelineSink:
                 rec["failures"] += 1
             rec["cost_usd"] = round(rec["cost_usd"] + float(data.get("cost_usd") or 0.0), 6)
         elif event.kind == EventKind.TOOL_RESULT:
-            data = event.data or {}
+            data = event.data if isinstance(event.data, dict) else {}
             name = str(data.get("tool") or event.step or "")
             seconds = float(data.get("seconds") or 0.0)
             rec = self._tools.setdefault(

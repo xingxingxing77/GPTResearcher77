@@ -16,12 +16,12 @@ import json_repair
 from ..actions import (
     generate_draft_section_titles,
     generate_report,
-    stream_output,
     write_conclusion,
     write_report_introduction,
 )
 from ..context.research_context import DECLARATION_HEADING
 from ..context import research_context as research_context_mod
+from ..events import EventKind, get_event_bus_for
 from ..utils.llm import construct_subtopics, create_chat_completion
 
 logger = logging.getLogger("research")
@@ -816,15 +816,15 @@ class ReportGenerator:
         available_images = available_images or []
         
         # 在写报告之前先发送已选图片
+        events = get_event_bus_for(self.researcher)
         research_images = self.researcher.get_research_images()
         if research_images:
-            await stream_output(
-                "images",
+            events.emit(
+                EventKind.IMAGES,
                 "selected_images",
                 json.dumps(research_images),
-                self.researcher.websocket,
-                True,
-                research_images
+                data=research_images,
+                verbose_only=False,
             )
 
         context = ext_context or self.researcher.context
@@ -837,21 +837,16 @@ class ReportGenerator:
             return _no_source_refusal(self.researcher.query)
         
         # 记录图片可用情况
-        if available_images and self.researcher.verbose:
-            await stream_output(
-                "logs",
+        if available_images:
+            events.progress(
                 "images_available",
                 f"🖼️ 有 {len(available_images)} 张预生成图片可嵌入报告",
-                self.researcher.websocket,
             )
-        
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "writing_report",
-                f"✍️ 正在为《{self.researcher.query}》撰写报告……",
-                self.researcher.websocket,
-            )
+
+        events.progress(
+            "writing_report",
+            f"✍️ 正在为《{self.researcher.query}》撰写报告……",
+        )
 
         report_params = self.research_params.copy()
         if not report_params["agent_role_prompt"]:
@@ -873,7 +868,10 @@ class ReportGenerator:
         else:
             report_params["cost_callback"] = self.researcher.add_costs
 
-        report = await generate_report(**report_params, **self.researcher.kwargs)
+        async with events.span(
+            "report.write", parent=getattr(self.researcher, "parent_query", "") or ""
+        ):
+            report = await generate_report(**report_params, **self.researcher.kwargs)
 
         # plan/69：报告正文生成后、追加声明前，做一次"答了没有"核对（一次快速模型调用）。
         # 结果只进账本，由下面的声明小节如实列出没回答的方面；检查失败不拒绝交付报告。
@@ -896,13 +894,10 @@ class ReportGenerator:
         except Exception:
             pass
 
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "report_written",
-                f"📝 已完成《{self.researcher.query}》的报告撰写",
-                self.researcher.websocket,
-            )
+        events.progress(
+            "report_written",
+            f"📝 已完成《{self.researcher.query}》的报告撰写",
+        )
 
         return report
 
@@ -925,6 +920,13 @@ class ReportGenerator:
         return llm_call
 
     async def _build_coverage_declaration(self) -> str:
+        async with get_event_bus_for(self.researcher).span(
+            "report.declaration",
+            parent=getattr(self.researcher, "parent_query", "") or "",
+        ):
+            return await self._build_coverage_declaration_impl()
+
+    async def _build_coverage_declaration_impl(self) -> str:
         """plan/70 修法一：印声明之前把关，按形态返回声明小节文本。
 
         - `_DECLARATION_LIST_FACETS=False`（产品默认）：只印数量，不调模型；
@@ -975,6 +977,13 @@ class ReportGenerator:
         return ctx.coverage_declaration(entries=printed, count_only=False)
 
     async def _check_answer_coverage(self, report: str) -> None:
+        async with get_event_bus_for(self.researcher).span(
+            "report.answer_coverage",
+            parent=getattr(self.researcher, "parent_query", "") or "",
+        ):
+            await self._check_answer_coverage_impl(report)
+
+    async def _check_answer_coverage_impl(self, report: str) -> None:
         """plan/69：拿着方面清单逐个核对报告正文答了没有；结果只进账本，不改正文。
 
         账本四态：off（开关关闭或没有方面）/ skipped（报告为空或是固定拒答文案）/
@@ -1087,13 +1096,11 @@ class ReportGenerator:
         Returns:
             str: 生成的结论。
         """
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "writing_conclusion",
-                f"✍️ 正在为《{self.researcher.query}》撰写结论……",
-                self.researcher.websocket,
-            )
+        events = get_event_bus_for(self.researcher)
+        events.progress(
+            "writing_conclusion",
+            f"✍️ 正在为《{self.researcher.query}》撰写结论……",
+        )
 
         conclusion = await write_conclusion(
             query=self.researcher.query,
@@ -1106,25 +1113,20 @@ class ReportGenerator:
             **self.researcher.kwargs
         )
 
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "conclusion_written",
-                f"📝 已完成《{self.researcher.query}》的结论撰写",
-                self.researcher.websocket,
-            )
+        events.progress(
+            "conclusion_written",
+            f"📝 已完成《{self.researcher.query}》的结论撰写",
+        )
 
         return conclusion
 
     async def write_introduction(self):
         """撰写报告的引言部分。"""
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "writing_introduction",
-                f"✍️ 正在为《{self.researcher.query}》撰写引言……",
-                self.researcher.websocket,
-            )
+        events = get_event_bus_for(self.researcher)
+        events.progress(
+            "writing_introduction",
+            f"✍️ 正在为《{self.researcher.query}》撰写引言……",
+        )
 
         introduction = await write_report_introduction(
             query=self.researcher.query,
@@ -1137,25 +1139,20 @@ class ReportGenerator:
             **self.researcher.kwargs
         )
 
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "introduction_written",
-                f"📝 已完成《{self.researcher.query}》的引言撰写",
-                self.researcher.websocket,
-            )
+        events.progress(
+            "introduction_written",
+            f"📝 已完成《{self.researcher.query}》的引言撰写",
+        )
 
         return introduction
 
     async def get_subtopics(self):
         """获取研究的子主题。"""
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "generating_subtopics",
-                f"🌳 正在为《{self.researcher.query}》生成子主题……",
-                self.researcher.websocket,
-            )
+        events = get_event_bus_for(self.researcher)
+        events.progress(
+            "generating_subtopics",
+            f"🌳 正在为《{self.researcher.query}》生成子主题……",
+        )
 
         subtopics = await construct_subtopics(
             task=self.researcher.query,
@@ -1166,25 +1163,20 @@ class ReportGenerator:
             **self.researcher.kwargs
         )
 
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "subtopics_generated",
-                f"📊 已完成《{self.researcher.query}》的子主题生成",
-                self.researcher.websocket,
-            )
+        events.progress(
+            "subtopics_generated",
+            f"📊 已完成《{self.researcher.query}》的子主题生成",
+        )
 
         return subtopics
 
     async def get_draft_section_titles(self, current_subtopic: str):
         """为报告生成草稿章节标题。"""
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "generating_draft_sections",
-                f"📑 正在为《{self.researcher.query}》生成草稿章节标题……",
-                self.researcher.websocket,
-            )
+        events = get_event_bus_for(self.researcher)
+        events.progress(
+            "generating_draft_sections",
+            f"📑 正在为《{self.researcher.query}》生成草稿章节标题……",
+        )
 
         draft_section_titles = await generate_draft_section_titles(
             query=self.researcher.query,
@@ -1198,12 +1190,9 @@ class ReportGenerator:
             **self.researcher.kwargs
         )
 
-        if self.researcher.verbose:
-            await stream_output(
-                "logs",
-                "draft_sections_generated",
-                f"🗂️ 已完成《{self.researcher.query}》的草稿章节标题生成",
-                self.researcher.websocket,
-            )
+        events.progress(
+            "draft_sections_generated",
+            f"🗂️ 已完成《{self.researcher.query}》的草稿章节标题生成",
+        )
 
         return draft_section_titles

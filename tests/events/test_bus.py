@@ -48,7 +48,7 @@ async def test_span_emits_start_end_with_duration():
     seen = []
     bus.attach(ListSink(seen))
     async with bus.span("research.sub_query", index=0):
-        await asyncio.sleep(0.01)
+        await asyncio.sleep(0.02)
     kinds = [e.kind for e in seen]
     assert kinds == [EventKind.STEP_START, EventKind.STEP_END]
     assert seen[0].step == "research.sub_query" and seen[0].data["index"] == 0

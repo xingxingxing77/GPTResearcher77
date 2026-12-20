@@ -40,6 +40,12 @@ from golden_harness import (  # noqa: E402
     reset_loop_fakes,
     websocket_snapshot,
 )
+from gpt_researcher.events import (  # noqa: E402
+    WebSocketSink,
+    bind_event_bus,
+    new_event_bus,
+    reset_event_bus,
+)
 from gpt_researcher.utils.logging_config import (  # noqa: E402
     JSONResearchHandler,
     reset_task_json_handler,
@@ -111,6 +117,10 @@ async def _run_scenario(monkeypatch, tmp_path, scenario: str) -> dict:
     session_reuse = _configure_scenario(scenario)
     ws = FakeWebSocket()
     handler = JSONResearchHandler(str(tmp_path / f"{scenario}.json"))
+    bus = new_event_bus(task_id=scenario)
+    sink = WebSocketSink(ws.send_json, verbose=True)
+    bus.attach(sink)
+    bus_token = bind_event_bus(bus)
     token = set_task_json_handler(handler)
     try:
         researcher = build_web_researcher(
@@ -125,6 +135,7 @@ async def _run_scenario(monkeypatch, tmp_path, scenario: str) -> dict:
             researcher.episodic_memory = FakeEpisodicMemoryManager(make_memory_documents())
         context = await researcher.conduct_research()
         report = await researcher.write_report()
+        await sink.drain()
         if scenario == "memory_on":
             assert len(researcher.episodic_memory.writes) == 1
             assert researcher.episodic_memory.queries == ["上下文管理重构的验收方法有哪些？"]
@@ -136,6 +147,8 @@ async def _run_scenario(monkeypatch, tmp_path, scenario: str) -> dict:
             "log": normalize_snapshot(json_log_snapshot(handler)),
         }
     finally:
+        sink.flush()
+        reset_event_bus(bus_token)
         reset_task_json_handler(token)
 
 
