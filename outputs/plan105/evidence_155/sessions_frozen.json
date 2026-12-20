@@ -1,0 +1,25 @@
+{
+ "sha256": "d69357367507171141491f5ed4b2e124ac7acc0625d4bb084ea5e3c39fb74141",
+ "bytes": 37795,
+ "frozen_at": "2026-12-20T20:01:39",
+ "source": "authoring/sessions.json",
+ "freeze_script": "p105_b_freeze_sessions.py",
+ "checks": {
+  "session_count": 16,
+  "per_task": {
+   "PE02": {
+    "standard": 7,
+    "long": 1
+   },
+   "PE07": {
+    "standard": 7,
+    "long": 1
+   }
+  },
+  "code_words_count": 32,
+  "unique_code_words": 32,
+  "warnings": [],
+  "errors": [],
+  "ok": true
+ }
+}
