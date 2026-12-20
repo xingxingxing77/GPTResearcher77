@@ -1,0 +1,47 @@
+{
+ "checked_at": "2026-12-21T02:33:25",
+ "commit": "2cbfb97c17675a7448fc291e7129cde69bbf63ce",
+ "code_commits": [
+  "ae141c9",
+  "b517caa",
+  "8cf66b6",
+  "f8ff74e",
+  "25e96ba"
+ ],
+ "directed_neighbor_tests": {
+  "summary": "122 passed, 1 failed",
+  "failed": "tests/backend/test_write_md_to_pdf_filename.py::test_empty_filename_does_not_write_dot_pdf",
+  "note": "缺 libgobject 的既有环境问题，计划 106 基线同失败"
+ },
+ "memory_tests": {
+  "summary": "642 passed"
+ },
+ "full_tests": {
+  "summary": "980 passed, 4 failed, 1 skipped",
+  "failed": [
+   "tests/backend/test_write_md_to_pdf_filename.py::test_empty_filename_does_not_write_dot_pdf (既有：缺 libgobject)",
+   "tests/test_serper_returns_list.py::test_search_returns_list_when_response_none (既有：requests 被测试夹具 stub 后 langchain_core 导入失败)",
+   "tests/test_serper_returns_list.py::test_search_returns_list_when_body_unparseable (同上)",
+   "tests/test_serper_returns_list.py::test_search_returns_list_when_json_null (同上)"
+  ],
+  "baseline_at_5c64a99": "949 passed, 5 failed, 1 skipped（失败：PDF 文件名 1、serper 3、memory/test_plan69_tooling 的 v3 冻结卷校验 1；后者因工作区缺少 outputs/wm_eval_shapes_v3 冻结卷，在本次全量中已通过）"
+ },
+ "parity": {
+  "loop_golden": "6 passed",
+  "context_golden": "5 passed"
+ },
+ "shape_audit": {
+  "hits": 1,
+  "hit": "gpt_researcher/utils/llm.py 注释里的日期 2026-11-15（原行移动，非新增内容）",
+  "conclusion": "无实体/年份/指标规则"
+ },
+ "outlet_inventory": {
+  "stream_output_calls_outside_compat": 0,
+  "print_in_stages_actions_retrieval_context": 0
+ },
+ "gate2_fixed_set": {
+  "status": "环境不可用，未取得有效读数",
+  "detail": "ARK 判定端点返回 400 InvalidSubscription（订阅过期）；23 题全部按判定失败放行空交付；改动前同样调用同一端点，属未改步骤的环境问题，记为已知问题"
+ },
+ "services": "重排器 8081 与 Ollama 11434 由本轮启动，验收结束后已停"
+}

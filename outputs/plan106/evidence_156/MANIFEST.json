@@ -1,6 +1,61 @@
 {
- "prepared_at": "2026-12-21T01:45:41",
+ "prepared_at": "2026-12-21T03:28:55",
  "files": [
+  {
+   "path": "acceptance/acceptance_summary.json",
+   "bytes": 2102,
+   "sha256": "6ab2d4da1c3316ecc589b091853ca5281581f6aaf203fe9b1ecb0e43fe382808"
+  },
+  {
+   "path": "acceptance/gate2_fixed_set.log",
+   "bytes": 39307,
+   "sha256": "6dca4e958d8c02be0969e4e85d9436546c7199d1a57aa4ee06d8ab6312e76c9d"
+  },
+  {
+   "path": "acceptance/ollama.err.log",
+   "bytes": 44212,
+   "sha256": "ae8868f512e0cb558432f82b0d1fa59a9c30589183c6ffa3a8bc27de9258f1c7"
+  },
+  {
+   "path": "acceptance/ollama.log",
+   "bytes": 4088,
+   "sha256": "1cab9ee8a7ee45bd1e07703d61306c8f2566509ab3054a3f25062bb9c8fc9acd"
+  },
+  {
+   "path": "acceptance/p106_gate2_fixed_set.py",
+   "bytes": 8200,
+   "sha256": "d08aa5940dbc611983fa5a542527f4797f7f821f30658ac91601a521d3f1ebe4"
+  },
+  {
+   "path": "acceptance/pytest_after_review_fix.log",
+   "bytes": 6875,
+   "sha256": "b370080d56709b7f5b502c358900fe1eac374925e1e75f281d1f22a73299f25c"
+  },
+  {
+   "path": "acceptance/pytest_directed_neighbor.log",
+   "bytes": 8672,
+   "sha256": "aba739040ba580110d16386f7f5c32689acb7b0f889e18f0a4ac2e9ac532a48c"
+  },
+  {
+   "path": "acceptance/pytest_full.log",
+   "bytes": 23882,
+   "sha256": "f715332f8dd74b0d60871c9d5e480c92025ff6a463861f39b572dfa3596a1211"
+  },
+  {
+   "path": "acceptance/pytest_full_after_review_fix.log",
+   "bytes": 23791,
+   "sha256": "44cbe70699619a571bcd5aee1a2db627c3d469a2e7ef4ab81ae66f67696f38ff"
+  },
+  {
+   "path": "acceptance/pytest_memory.log",
+   "bytes": 5361,
+   "sha256": "e6e67f81252a797a76a6e3219a47270011812edfb79d9bde98c42d05efd66dc7"
+  },
+  {
+   "path": "acceptance/reranker.log",
+   "bytes": 6631,
+   "sha256": "2cdcefc2b7494d94571d0550f4a3c1036fde5e3b3914cea188e2da8c9f2fe1f5"
+  },
   {
    "path": "discarded_first_attempt/first_attempt_multi_agents_report.md",
    "bytes": 15668,

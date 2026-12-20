@@ -1,0 +1,409 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\GPT Researcher
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 984 items / 1 skipped
+
+tests\backend\test_custom_logs_handler.py ....                           [  0%]
+tests\backend\test_write_md_to_pdf_filename.py F.                        [  0%]
+tests\context\selectors\test_selectors.py ..........                     [  1%]
+tests\context\test_compat.py ....                                        [  2%]
+tests\context\test_generate_report_rendering.py ....                     [  2%]
+tests\context\test_golden_parity.py .....                                [  2%]
+tests\context\test_injection.py .....................                    [  5%]
+tests\context\test_loop_parity.py ......                                 [  5%]
+tests\context\test_packer.py ............                                [  6%]
+tests\context\test_renderer.py ..................                        [  8%]
+tests\context\test_research_context.py .............                     [ 10%]
+tests\context\test_trace.py ....                                         [ 10%]
+tests\events\test_bus.py ......                                          [ 11%]
+tests\events\test_sinks.py ...........                                   [ 12%]
+tests\memory\test_coverage_guard.py ......                               [ 12%]
+tests\memory\test_deep_research_memory.py .....                          [ 13%]
+tests\memory\test_episodic_manager.py .............................      [ 16%]
+tests\memory\test_episodic_store.py ...........                          [ 17%]
+tests\memory\test_gate_llm_quota.py ......                               [ 17%]
+tests\memory\test_gate_single_mode.py ....                               [ 18%]
+tests\memory\test_memory_gates.py ...............                        [ 19%]
+tests\memory\test_memory_hybrid.py .............                         [ 21%]
+tests\memory\test_memory_integration.py ................                 [ 22%]
+tests\memory\test_memory_judge_passes.py ...                             [ 23%]
+tests\memory\test_memory_selector.py ...........                         [ 24%]
+tests\memory\test_memory_timeouts.py ...                                 [ 24%]
+tests\memory\test_multi_agent_fact_loop.py ............                  [ 25%]
+tests\memory\test_pair_judge.py ..                                       [ 26%]
+tests\memory\test_partial_fallback_single.py ....                        [ 26%]
+tests\memory\test_plan67_scorer.py .....................                 [ 28%]
+tests\memory\test_plan69_acceptance.py ....................              [ 30%]
+tests\memory\test_plan69_scorer.py ................................      [ 33%]
+tests\memory\test_plan69_tooling.py ......................               [ 36%]
+tests\memory\test_plan70_scorer.py ....................                  [ 38%]
+tests\memory\test_plan70_tooling.py ......................               [ 40%]
+tests\memory\test_qdrant_store.py ....................                   [ 42%]
+tests\memory\test_retrieval_error_signal.py .....                        [ 42%]
+tests\memory\test_score_notation.py ......                               [ 43%]
+tests\memory\test_short_term_memory.py ...............                   [ 45%]
+tests\memory\test_subq_gaps.py .....                                     [ 45%]
+tests\memory\test_working_memory_answer_coverage.py .................... [ 47%]
+........................................................................ [ 54%]
+..........................................................               [ 60%]
+tests\memory\test_working_memory_declaration_gate.py ..............      [ 62%]
+tests\memory\test_working_memory_multi_agent_task_memory.py ............ [ 63%]
+.......                                                                  [ 64%]
+tests\memory\test_working_memory_plan_coverage.py ...................... [ 66%]
+.                                                                        [ 66%]
+tests\memory\test_working_memory_query_variants.py ......                [ 67%]
+tests\memory\test_working_memory_retry.py ....                           [ 67%]
+tests\memory\test_working_memory_semantic_reuse.py ............          [ 68%]
+tests\memory\test_working_memory_session_reuse.py ...................... [ 70%]
+..                                                                       [ 71%]
+tests\memory\test_working_memory_stability.py .............              [ 72%]
+tests\memory\test_working_memory_state.py .....                          [ 72%]
+tests\memory\test_working_memory_task_memory.py ...................      [ 74%]
+tests\memory\test_working_memory_weak_evidence.py ....................   [ 76%]
+tests\memory\test_year_gate_multi_fact.py .....                          [ 77%]
+tests\stages\test_deep_research_empty_results.py .                       [ 77%]
+tests\stages\test_tavily_mcp_dedupe.py ..                                [ 77%]
+tests\test_add_references_order.py ..                                    [ 77%]
+tests\test_agent_discovery.py ...                                        [ 78%]
+tests\test_arxiv_scraper.py ..                                           [ 78%]
+tests\test_azure_document_loader.py ..                                   [ 78%]
+tests\test_bing_retriever_malformed.py ..                                [ 78%]
+tests\test_bocha_error_handling.py ...                                   [ 79%]
+tests\test_brave_retriever.py ..                                         [ 79%]
+tests\test_browser_pdf_detection.py .......                              [ 80%]
+tests\test_construct_subtopics_error_log.py .                            [ 80%]
+tests\test_context_compressor_source_url.py ..                           [ 80%]
+tests\test_convert_env_value_optional.py .......                         [ 81%]
+tests\test_costs.py .......                                              [ 81%]
+tests\test_crw_retriever.py ......                                       [ 82%]
+tests\test_crw_retriever_malformed.py .                                  [ 82%]
+tests\test_custom_retriever_guard.py ....                                [ 82%]
+tests\test_deep_research_parsing.py .......................              [ 85%]
+tests\test_detailed_report_references.py ......                          [ 85%]
+tests\test_duckduckgo_normalize.py ..                                    [ 86%]
+tests\test_exa_null_attrs.py ...                                         [ 86%]
+tests\test_extract_json_with_regex.py ....                               [ 86%]
+tests\test_get_retrievers_whitespace.py ....                             [ 87%]
+tests\test_google_malformed.py ..                                        [ 87%]
+tests\test_google_search_url_encoding.py ...                             [ 87%]
+tests\test_groundroute_malformed_results.py ..                           [ 87%]
+tests\test_llm_max_tokens.py ..                                          [ 88%]
+tests\test_llm_usage_tracking.py .                                       [ 88%]
+tests\test_localization_zh.py .....                                      [ 88%]
+tests\test_logging.py ..                                                 [ 88%]
+tests\test_logs.py .                                                     [ 89%]
+tests\test_mcp_client_config.py ...                                      [ 89%]
+tests\test_multi_agents_draft_revisions.py ....                          [ 89%]
+tests\test_multi_agents_fact_revisions.py ...                            [ 90%]
+tests\test_multi_agents_feedback_history.py ....                         [ 90%]
+tests\test_multi_agents_partial_replan.py ...                            [ 90%]
+tests\test_multi_agents_plan_revisions.py ......                         [ 91%]
+tests\test_multi_agents_workflow_smoke.py .                              [ 91%]
+tests\test_nebius_provider.py .....                                      [ 91%]
+tests\test_none_accept_sentinels.py ......                               [ 92%]
+tests\test_online_document_extension.py ...                              [ 92%]
+tests\test_openalex_malformed_results.py ..                              [ 93%]
+tests\test_parse_dimension.py ......                                     [ 93%]
+tests\test_pubmed_central_returns_list.py ..                             [ 93%]
+tests\test_pymupdf_tempfile_cleanup.py .                                 [ 94%]
+tests\test_quick_search.py .....                                         [ 94%]
+tests\test_quick_search_summary_context.py .                             [ 94%]
+tests\test_report_type_enum.py ..                                        [ 94%]
+tests\test_research_conductor_retrieval.py ..                            [ 95%]
+tests\test_scraper_extract_title.py .....                                [ 95%]
+tests\test_scraper_get_scraper.py ......                                 [ 96%]
+tests\test_searchapi_retriever_none.py ...                               [ 96%]
+tests\test_searx_malformed_results.py ..                                 [ 96%]
+tests\test_semantic_scholar_retriever.py ...                             [ 96%]
+tests\test_semantic_scholar_sort.py ....                                 [ 97%]
+tests\test_serpapi_retriever_malformed.py ..                             [ 97%]
+tests\test_serper_retriever.py ..                                        [ 97%]
+tests\test_serper_returns_list.py FFF                                    [ 98%]
+tests\test_stream_messages_zh.py ..                                      [ 98%]
+tests\test_sub_query_normalization.py ........                           [ 99%]
+tests\test_tavily_malformed.py .                                         [ 99%]
+tests\test_trace_task_isolation.py ..                                    [ 99%]
+tests\test_websocket_manager.py ...                                      [ 99%]
+tests\test_xquik_null_fields.py ...                                      [100%]
+
+================================== FAILURES ===================================
+_________________ test_empty_filename_does_not_write_dot_pdf __________________
+
+tmp_path = WindowsPath('C:/Users/LUBIYUE/AppData/Local/Temp/pytest-of-LUBIYUE/pytest-2669/test_empty_filename_does_not_w0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023C3A4F09D0>
+
+    @pytest.mark.asyncio
+    async def test_empty_filename_does_not_write_dot_pdf(tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+    
+        def fake_md2pdf(file_path, raw=None, css=None, base_url=None):
+            Path(file_path).parent.mkdir(parents=True, exist_ok=True)
+            Path(file_path).write_text("pdf-bytes", encoding="utf-8")
+    
+        with patch.dict("sys.modules", {}):
+>           with patch("md2pdf.core.md2pdf", create=True, side_effect=fake_md2pdf):
+
+E:\GPT Researcher\tests\backend\test_write_md_to_pdf_filename.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:690: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:940: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+E:\GPT Researcher\.venv\Lib\site-packages\md2pdf\__init__.py:3: in <module>
+    from .core import md2pdf  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+E:\GPT Researcher\.venv\Lib\site-packages\md2pdf\core.py:10: in <module>
+    from weasyprint import CSS, HTML
+E:\GPT Researcher\.venv\Lib\site-packages\weasyprint\__init__.py:376: in <module>
+    from .css import preprocess_stylesheet  # noqa: I001, E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\GPT Researcher\.venv\Lib\site-packages\weasyprint\css\__init__.py:30: in <module>
+    from ..text.fonts import FontConfiguration
+E:\GPT Researcher\.venv\Lib\site-packages\weasyprint\text\fonts.py:17: in <module>
+    from .constants import (  # isort:skip
+E:\GPT Researcher\.venv\Lib\site-packages\weasyprint\text\constants.py:5: in <module>
+    from .ffi import pango
+E:\GPT Researcher\.venv\Lib\site-packages\weasyprint\text\ffi.py:503: in <module>
+    gobject = _dlopen(
+E:\GPT Researcher\.venv\Lib\site-packages\weasyprint\text\ffi.py:490: in _dlopen
+    return ffi.dlopen(names[0], flags)  # pragma: no cover
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\GPT Researcher\.venv\Lib\site-packages\cffi\api.py:143: in dlopen
+    lib, function_cache = _make_ffi_library(self, name, flags)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\GPT Researcher\.venv\Lib\site-packages\cffi\api.py:827: in _make_ffi_library
+    backendlib = _load_backend_lib(backend, libname, flags)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+backend = <module '_cffi_backend' from 'E:\\GPT Researcher\\.venv\\Lib\\site-packages\\_cffi_backend.cp311-win_amd64.pyd'>
+name = 'libgobject-2.0-0', flags = 4096
+
+    def _load_backend_lib(backend, name, flags):
+        import os
+        if not isinstance(name, basestring):
+            if sys.platform != "win32" or name is not None:
+                return backend.load_library(name, flags)
+            name = "c"    # Windows: load_library(None) fails, but this works
+                          # on Python 2 (backward compatibility hack only)
+        first_error = None
+        if '.' in name or '/' in name or os.sep in name:
+            try:
+                return backend.load_library(name, flags)
+            except OSError as e:
+                first_error = e
+        import ctypes.util
+        path = ctypes.util.find_library(name)
+        if path is None:
+            if name == "c" and sys.platform == "win32" and sys.version_info >= (3,):
+                raise OSError("dlopen(None) cannot work on Windows for Python 3 "
+                              "(see http://bugs.python.org/issue23606)")
+            msg = ("ctypes.util.find_library() did not manage "
+                   "to locate a library called %r" % (name,))
+            if first_error is not None:
+                msg = "%s.  Additionally, %s" % (first_error, msg)
+>           raise OSError(msg)
+E           OSError: cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+
+E:\GPT Researcher\.venv\Lib\site-packages\cffi\api.py:822: OSError
+---------------------------- Captured stdout call -----------------------------
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+_________________ test_search_returns_list_when_response_none _________________
+
+    def test_search_returns_list_when_response_none():
+        from unittest.mock import patch
+    
+        s = _make()
+>       with patch(
+            "gpt_researcher.retrievers.serper.serper.requests.request",
+            return_value=None,
+        ):
+
+E:\GPT Researcher\tests\test_serper_returns_list.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000023C3C652910>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <module 'requests'> does not have the attribute 'request'
+
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1419: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  gpt_researcher.retrievers.mcp:__init__.py:24 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+_______________ test_search_returns_list_when_body_unparseable ________________
+
+    def test_search_returns_list_when_body_unparseable():
+        from unittest.mock import patch
+    
+        s = _make()
+    
+        class _Resp:
+            text = "<<not json>>"
+    
+>       with patch(
+            "gpt_researcher.retrievers.serper.serper.requests.request",
+            return_value=_Resp(),
+        ):
+
+E:\GPT Researcher\tests\test_serper_returns_list.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000023C3D7552D0>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <module 'requests'> does not have the attribute 'request'
+
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1419: AttributeError
+___________________ test_search_returns_list_when_json_null ___________________
+
+    def test_search_returns_list_when_json_null():
+        from unittest.mock import patch
+    
+        s = _make()
+    
+        class _Resp:
+            text = "null"
+    
+>       with patch(
+            "gpt_researcher.retrievers.serper.serper.requests.request",
+            return_value=_Resp(),
+        ):
+
+E:\GPT Researcher\tests\test_serper_returns_list.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000023C3D6B68D0>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <module 'requests'> does not have the attribute 'request'
+
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1419: AttributeError
+============================== warnings summary ===============================
+gpt_researcher\scraper\pymupdf\pymupdf.py:5
+  E:\GPT Researcher\gpt_researcher\scraper\pymupdf\pymupdf.py:5: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.document_loaders import PyMuPDFLoader
+
+tests/context/test_golden_parity.py::test_golden_web_slow_path
+tests/context/test_golden_parity.py::test_golden_web_fast_path
+tests/context/test_golden_parity.py::test_golden_curated
+tests/memory/test_memory_integration.py::test_agent_disabled_does_not_create_db
+tests/memory/test_score_notation.py::test_rollback_empty_table_restores_old_behavior
+tests/memory/test_short_term_memory.py::test_api_chat_and_websocket_pass_optional_conversation_id
+tests/memory/test_working_memory_answer_coverage.py::test_partial_missing_lists_only_missing_in_order
+  E:\GPT Researcher\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:295: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
+    show_warning(
+
+tests/memory/test_episodic_manager.py::test_recall_rerank_scores_decide_order
+  E:\GPT Researcher\gpt_researcher\memory\qdrant_store.py:125: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.
+    self._client.create_payload_index(
+
+tests/test_stream_messages_zh.py::test_stream_output_fixed_messages_are_chinese
+  <unknown>:4: DeprecationWarning: invalid escape sequence '\ '
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/backend/test_write_md_to_pdf_filename.py::test_empty_filename_does_not_write_dot_pdf
+FAILED tests/test_serper_returns_list.py::test_search_returns_list_when_response_none
+FAILED tests/test_serper_returns_list.py::test_search_returns_list_when_body_unparseable
+FAILED tests/test_serper_returns_list.py::test_search_returns_list_when_json_null
+=========== 4 failed, 980 passed, 1 skipped, 10 warnings in 30.96s ============
