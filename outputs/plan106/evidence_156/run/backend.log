@@ -1,0 +1,147 @@
+INFO:     Started server process [17184]
+INFO:     Waiting for application startup.
+2026-12-21 01:37:46,716 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8100 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57711 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57717 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-21 01:37:46,767 - INFO - 收到 WebSocket 消息：start {"task": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布……
+2026-12-21 01:37:46,767 - INFO - 正在处理 start 命令
+2026-12-21 01:37:47,551 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-21 01:37:48,811 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-21 01:38:08,913 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 01:38:08,920 - WARNING - 使用 json_repair 解析智能体 JSON 失败：AttributeError: 'str' object has no attribute 'get'
+Traceback (most recent call last):
+  File "E:\GPT Researcher\gpt_researcher\actions\agent_creator.py", line 57, in choose_agent
+    agent_dict = json.loads(response)
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\GPT Researcher\gpt_researcher\actions\agent_creator.py", line 79, in handle_json_error
+    if agent_dict.get("server") and agent_dict.get("agent_role_prompt"):
+       ^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+2026-12-21 01:38:08,921 - INFO - LLM 响应中未找到有效 JSON，回退到默认智能体。
+2026-12-21 01:38:08,922 - research - INFO - 开始研究查询：我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。
+2026-12-21 01:38:08,923 - research - INFO - 启用的检索器：['CustomRetriever']
+2026-12-21 01:38:08,923 - INFO - 🔍 正在启动研究任务：“我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”……
+2026-12-21 01:38:08,925 - INFO - 默认智能体
+2026-12-21 01:38:08,925 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-21 01:38:08,925 - research - INFO - 开始网络搜索，查询：我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。
+2026-12-21 01:38:08,925 - INFO - 🌐 正在浏览网络，以进一步了解任务：我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。……
+2026-12-21 01:38:08,936 - research - INFO - 已获得初始搜索结果：3 条
+2026-12-21 01:38:08,937 - INFO - 🤔 正在规划研究策略与子任务……
+2026-12-21 01:38:12,638 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 01:38:12,640 - research - INFO - 研究大纲已规划：['槐栈蜂蜡作坊蜂蜡加工是否采用化学漂白', '槐栈蜂蜡作坊蜡布通常几层一套', '槐栈蜂蜡作坊旧蜂巢能否免费代炼']
+2026-12-21 01:38:12,640 - research - INFO - 已生成子查询：['槐栈蜂蜡作坊蜂蜡加工是否采用化学漂白', '槐栈蜂蜡作坊蜡布通常几层一套', '槐栈蜂蜡作坊旧蜂巢能否免费代炼']
+2026-12-21 01:38:20,705 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 01:38:20,707 - research - INFO - 计划覆盖检查耗时 8.1s：方面 3，补充 0
+2026-12-21 01:38:20,707 - INFO - 🗂️ 我将基于以下查询开展研究：['槐栈蜂蜡作坊蜂蜡加工是否采用化学漂白', '槐栈蜂蜡作坊蜡布通常几层一套', '槐栈蜂蜡作坊旧蜂巢能否免费代炼', '我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。']……
+2026-12-21 01:38:20,707 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊蜂蜡加工是否采用化学漂白”……
+2026-12-21 01:38:20,707 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊蜡布通常几层一套”……
+2026-12-21 01:38:20,708 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊旧蜂巢能否免费代炼”……
+2026-12-21 01:38:20,710 - INFO - 
+🔍 正在研究：“我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”……
+2026-12-21 01:38:20,713 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 01:38:20,713 - INFO - 🌐 正在抓取 0 个 URL 的内容……
+2026-12-21 01:38:20,713 - INFO - 📄 已抓取 0 个页面的内容
+2026-12-21 01:38:20,713 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-21 01:38:20,713 - INFO - 🌐 抓取完成
+2026-12-21 01:38:20,713 - research - INFO - 抓取数据大小：3
+2026-12-21 01:38:20,713 - research - INFO - “槐栈蜂蜡作坊蜡布通常几层一套”的合并上下文：590 字符
+2026-12-21 01:38:20,713 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 01:38:20,715 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 01:38:20,715 - INFO - 🌐 正在抓取 0 个 URL 的内容……
+2026-12-21 01:38:20,715 - INFO - 📄 已抓取 0 个页面的内容
+2026-12-21 01:38:20,715 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-21 01:38:20,715 - INFO - 🌐 抓取完成
+2026-12-21 01:38:20,715 - research - INFO - 抓取数据大小：3
+2026-12-21 01:38:20,715 - research - INFO - “槐栈蜂蜡作坊蜂蜡加工是否采用化学漂白”的合并上下文：189 字符
+2026-12-21 01:38:20,716 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 01:38:20,716 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 01:38:20,716 - INFO - 🌐 正在抓取 0 个 URL 的内容……
+2026-12-21 01:38:20,716 - INFO - 📄 已抓取 0 个页面的内容
+2026-12-21 01:38:20,716 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-21 01:38:20,716 - INFO - 🌐 抓取完成
+2026-12-21 01:38:20,716 - research - INFO - 抓取数据大小：3
+2026-12-21 01:38:20,716 - research - INFO - “槐栈蜂蜡作坊旧蜂巢能否免费代炼”的合并上下文：186 字符
+2026-12-21 01:38:20,716 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 01:38:20,716 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 01:38:20,716 - INFO - 🌐 正在抓取 0 个 URL 的内容……
+2026-12-21 01:38:20,716 - INFO - 📄 已抓取 0 个页面的内容
+2026-12-21 01:38:20,717 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-21 01:38:20,717 - INFO - 🌐 抓取完成
+2026-12-21 01:38:20,717 - research - INFO - 抓取数据大小：3
+2026-12-21 01:38:20,717 - research - INFO - “我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”的合并上下文：582 字符
+2026-12-21 01:38:20,717 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 01:38:23,570 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 01:38:28,035 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 01:38:28,037 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊旧蜂巢能否免费代炼”……
+2026-12-21 01:38:28,050 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 01:38:28,050 - INFO - 🌐 正在抓取 0 个 URL 的内容……
+2026-12-21 01:38:28,050 - INFO - 📄 已抓取 0 个页面的内容
+2026-12-21 01:38:28,050 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-21 01:38:28,050 - INFO - 🌐 抓取完成
+2026-12-21 01:38:28,050 - research - INFO - 抓取数据大小：3
+2026-12-21 01:38:28,050 - research - INFO - “槐栈蜂蜡作坊旧蜂巢能否免费代炼”的合并上下文：580 字符
+2026-12-21 01:38:28,050 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 01:38:28,052 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-21 01:38:28,052 - research - INFO - 合并后的上下文大小：1944
+2026-12-21 01:38:28,052 - INFO - 研究步骤已完成。
+💸 研究总费用：$0.038585
+2026-12-21 01:38:28,055 - research - INFO - 研究完成。上下文大小：1944
+2026-12-21 01:38:28,055 - INFO - ✍️ 正在为《我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。》撰写报告……
+2026-12-21 01:38:30,012 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 01:39:28,264 - INFO - ping
+2026-12-21 01:42:00,127 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 01:42:07,500 - INFO - ping
+2026-12-21 01:43:07,505 - INFO - ping
+2026-12-21 01:44:07,522 - INFO - ping
+2026-12-21 01:44:27,358 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 01:44:27,415 - research - INFO - 答案覆盖检查耗时 52.6s：方面 3，已答 3，未答 0，未能核对 0，slot 非法 0；事实 3，已答 3，未答 0，未确认 0，无事实方面 0；报告明说事项 22
+2026-12-21 01:44:27,417 - INFO - 📝 已完成《我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797788266_27018cd8ea.pdf
+报告已写入 outputs/task_1797788266_27018cd8ea.docx
+2026-12-21 01:44:28,316 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\backend\server\server_utils.py", line 486, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')

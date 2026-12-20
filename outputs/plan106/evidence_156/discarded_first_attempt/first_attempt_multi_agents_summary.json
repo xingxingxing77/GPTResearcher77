@@ -1,0 +1,34 @@
+{
+ "started_at": "2026-12-21T01:25:11",
+ "task": "PE02",
+ "research_id": "plan106-pe02-timeline",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-21"
+ },
+ "commit": "5e09a9681567fd9e2f9fa10237fd146a5a405cab",
+ "ws": {
+  "wall_sec": 683.0,
+  "event_counts": {
+   "no_type": 1,
+   "logs": 95,
+   "report": 71,
+   "path": 1
+  },
+  "errors": [],
+  "path_output": {
+   "pdf": "outputs/task_1797787524_27018cd8ea.pdf",
+   "docx": "outputs/task_1797787524_27018cd8ea.docx",
+   "md": "outputs/task_1797787524_27018cd8ea.md",
+   "json": "outputs\\task_1797787524_27018cd8ea.json"
+  }
+ },
+ "timeline_source": "outputs/task_1797787524_27018cd8ea_timeline.json",
+ "log_candidates": [
+  "outputs/task_1797787524_27018cd8ea_timeline.json"
+ ],
+ "report_chars": 7423,
+ "finished_at": "2026-12-21T01:36:47",
+ "wall_sec": 695.9
+}

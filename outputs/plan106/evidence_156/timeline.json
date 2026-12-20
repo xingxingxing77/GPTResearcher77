@@ -1,0 +1,114 @@
+{
+  "task_id": "plan106-pe02-timeline",
+  "started_at": "2026-12-21T01:37:46.770268",
+  "ended_at": "2026-12-21T01:44:27.417085",
+  "total_seconds": 399.75,
+  "steps": [
+    {
+      "step": "model",
+      "calls": 7,
+      "total_seconds": 394.812,
+      "max_seconds": 159.25
+    },
+    {
+      "step": "agent.selection",
+      "calls": 1,
+      "total_seconds": 21.25,
+      "max_seconds": 21.25
+    },
+    {
+      "step": "mcp.warmup",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "plan.warmup_search",
+      "calls": 1,
+      "total_seconds": 0.016,
+      "max_seconds": 0.016
+    },
+    {
+      "step": "plan.sub_queries",
+      "calls": 1,
+      "total_seconds": 3.703,
+      "max_seconds": 3.703
+    },
+    {
+      "step": "plan.coverage",
+      "calls": 1,
+      "total_seconds": 8.062,
+      "max_seconds": 8.062
+    },
+    {
+      "step": "research.sub_query",
+      "calls": 5,
+      "total_seconds": 0.048,
+      "max_seconds": 0.016
+    },
+    {
+      "step": "research.sub_queries",
+      "calls": 1,
+      "total_seconds": 0.016,
+      "max_seconds": 0.016
+    },
+    {
+      "step": "recovery.retry",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.variants",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.weak_evidence",
+      "calls": 1,
+      "total_seconds": 2.859,
+      "max_seconds": 2.859
+    },
+    {
+      "step": "recovery.semantic_reuse",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.llm_rewrite",
+      "calls": 1,
+      "total_seconds": 4.469,
+      "max_seconds": 4.469
+    },
+    {
+      "step": "report.write",
+      "calls": 1,
+      "total_seconds": 159.437,
+      "max_seconds": 159.437
+    },
+    {
+      "step": "report.answer_coverage",
+      "calls": 1,
+      "total_seconds": 199.922,
+      "max_seconds": 199.922
+    },
+    {
+      "step": "report.declaration",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    }
+  ],
+  "model": [
+    {
+      "step": "model",
+      "calls": 7,
+      "total_seconds": 394.796,
+      "failures": 0,
+      "cost_usd": 0.54541
+    }
+  ],
+  "tools": []
+}
