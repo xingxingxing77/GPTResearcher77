@@ -9,6 +9,7 @@ from .bus import (
     has_task_bus,
     new_event_bus,
     reset_event_bus,
+    set_process_bus,
 )
 from .sinks import LoggingSink, TaskJsonLogSink, TimelineSink, WebSocketSink
 from .types import Event, EventKind
@@ -28,4 +29,5 @@ __all__ = [
     "has_task_bus",
     "new_event_bus",
     "reset_event_bus",
+    "set_process_bus",
 ]

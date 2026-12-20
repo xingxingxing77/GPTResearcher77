@@ -384,24 +384,30 @@ async def write_report(research_request: ResearchRequest, research_id: str = Non
         parent_research_id=getattr(research_request, "parent_research_id", None),
         exclude_research_id=research_id,
     )
-    report_information = await run_agent(
-        task=research_request.task,
-        report_type=research_request.report_type,
-        report_source=research_request.report_source,
-        source_urls=[],
-        document_urls=[],
-        tone=Tone[research_request.tone],
-        websocket=None,
-        stream_output=None,
-        headers=research_request.headers,
-        query_domains=[],
-        config_path="",
-        return_researcher=True,
-        session_reuse=session_ctx.get("reuse_payload"),
-        research_id=research_id,
-        session_id=session_ctx.get("session_id"),
-        parent_research_id=session_ctx.get("parent_research_id"),
-    )
+    from server.server_utils import CustomLogsHandler
+    logs_handler = CustomLogsHandler(None, research_request.task)
+    try:
+        report_information = await run_agent(
+            task=research_request.task,
+            report_type=research_request.report_type,
+            report_source=research_request.report_source,
+            source_urls=[],
+            document_urls=[],
+            tone=Tone[research_request.tone],
+            websocket=None,
+            stream_output=None,
+            headers=research_request.headers,
+            query_domains=[],
+            config_path="",
+            return_researcher=True,
+            session_reuse=session_ctx.get("reuse_payload"),
+            research_id=research_id,
+            session_id=session_ctx.get("session_id"),
+            parent_research_id=session_ctx.get("parent_research_id"),
+            logs_handler=logs_handler,
+        )
+    finally:
+        logs_handler.flush()
 
     if isinstance(report_information, tuple):
         report, researcher = report_information

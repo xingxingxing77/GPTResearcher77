@@ -89,3 +89,6 @@ async def test_run_agent_binds_and_resets_task_handler(tmp_path, monkeypatch):
     assert events[-1]["type"] == "context.observe"
     assert events[-1]["data"] == {"wired": True}
     assert get_task_json_handler() is not handler
+    # 任务级总线在 run_agent 内绑定、结束后解绑
+    from gpt_researcher.events import has_task_bus
+    assert has_task_bus() is False

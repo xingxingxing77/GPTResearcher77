@@ -127,6 +127,13 @@ def new_event_bus(*, task_id: str = "") -> EventBus:
     return EventBus(task_id=task_id)
 
 
+def set_process_bus(bus: EventBus) -> EventBus:
+    """替换进程级总线（setup_research_logging 用）；返回新的进程级总线。"""
+    global _PROCESS_BUS
+    _PROCESS_BUS = bus
+    return _PROCESS_BUS
+
+
 def bind_event_bus(bus: EventBus):
     return _CURRENT_BUS.set(bus)
 

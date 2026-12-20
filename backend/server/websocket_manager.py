@@ -13,6 +13,15 @@ from backend.report_type import BasicReport, DetailedReport
 
 from gpt_researcher.utils.enum import ReportType, Tone
 from gpt_researcher.utils.logging_config import reset_task_json_handler, set_task_json_handler
+from gpt_researcher.events import (
+    LoggingSink,
+    TaskJsonLogSink,
+    TimelineSink,
+    WebSocketSink,
+    bind_event_bus,
+    new_event_bus,
+    reset_event_bus,
+)
 from gpt_researcher.actions import stream_output  # Import stream_output
 from .multi_agent_runner import run_multi_agent_task
 from .server_utils import CustomLogsHandler
@@ -141,11 +150,21 @@ WebSocket 与 `/report/` 两条主入口的总调度器：根据 report_type 选
 最后返回报告文本；普通报告在 return_researcher=True 时还会附带底层 researcher 实例。
 注意它不是只跑 GPTResearcher：multi_agents 分支取的是图执行结果里的 report 字符串。
 """
-async def run_agent(task, report_type, report_source, source_urls, document_urls, tone: Tone, websocket, stream_output=stream_output, headers=None, query_domains=[], config_path="", return_researcher=False, mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None, logs_handler=None, session_reuse=None, research_id=None, session_id=None, parent_research_id=None):
+async def run_agent(task, report_type, report_source, source_urls, document_urls, tone: Tone, websocket, stream_output=stream_output, headers=None, query_domains=[], config_path="", return_researcher=False, mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None, logs_handler=None, session_reuse=None, research_id=None, session_id=None, parent_research_id=None, verbose=True):
     """按 report_type 调度三条报告链路，返回报告文本（普通报告可附带 researcher 实例）。"""
     # 每个任务绑定自己的 JSON 汇，并发时不写混；未传入时新建
     logs_handler = logs_handler or CustomLogsHandler(websocket, task)
     trace_token = set_task_json_handler(logs_handler)
+    bus = new_event_bus(task_id=str(research_id or task or ""))
+    timeline = TimelineSink(task_id=bus.task_id)
+    ws_sink = None
+    bus.attach(TaskJsonLogSink(logs_handler, progress_as_event=True, verbose=verbose))
+    bus.attach(LoggingSink(logger))
+    bus.attach(timeline)
+    if websocket is not None:
+        ws_sink = WebSocketSink(websocket.send_json, verbose=verbose)
+        bus.attach(ws_sink)
+    bus_token = bind_event_bus(bus)
     try:
         return await _dispatch_agent(
             task=task,
@@ -171,7 +190,25 @@ async def run_agent(task, report_type, report_source, source_urls, document_urls
             parent_research_id=parent_research_id,
         )
     finally:
+        if ws_sink is not None:
+            await ws_sink.drain()
+        timeline_path = timeline_path_for(logs_handler.log_file)
+        try:
+            timeline.write(timeline_path)
+        except Exception as exc:  # noqa: BLE001 —— 写时间线失败不影响报告
+            logger.warning("写时间线失败（已忽略）：%s", exc)
+        bus.flush()
+        reset_event_bus(bus_token)
         reset_task_json_handler(trace_token)
+
+
+def timeline_path_for(log_file: str | None) -> str:
+    """时间线文件与任务日志文件同目录：<日志文件名去掉 .json>_timeline.json。"""
+    if log_file:
+        base = log_file[:-5] if log_file.endswith(".json") else log_file
+        return f"{base}_timeline.json"
+    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    return os.path.join("logs", f"research_{timestamp}_timeline.json")
 
 
 async def _dispatch_agent(task, report_type, report_source, source_urls, document_urls, tone: Tone, websocket, logs_handler, stream_output=stream_output, headers=None, query_domains=[], config_path="", return_researcher=False, mcp_enabled=False, mcp_strategy="fast", mcp_configs=[], max_search_results=None, session_reuse=None, research_id=None, session_id=None, parent_research_id=None):

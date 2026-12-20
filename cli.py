@@ -270,7 +270,16 @@ async def main(args):
     """
     setup_research_logging()
     query_domains = args.query_domains.split(",") if args.query_domains else []
+    try:
+        await _run_cli(args, query_domains)
+    finally:
+        from gpt_researcher.utils.logging_config import get_json_handler
+        handler = get_json_handler()
+        if handler is not None:
+            handler.flush()
 
+
+async def _run_cli(args, query_domains):
     researcher: GPTResearcher | None = None
 
     if args.report_type == 'detailed_report':

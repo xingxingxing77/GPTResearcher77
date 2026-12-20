@@ -44,28 +44,53 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
+_LOG_WRITE_INTERVAL_S = 0.5
+
+
 class CustomLogsHandler:
-    """自定义处理器，用于捕获研究过程中的流式日志"""
+    """自定义处理器，用于捕获研究过程中的流式日志。
+
+    日志状态常驻内存，写盘按 0.5 秒节流；flush() 强制写出完整文件。
+    """
     def __init__(self, websocket, task: str):
         self.logs = []
         self.websocket = websocket
         sanitized_filename = sanitize_filename(f"task_{int(time.time())}_{task}")
         self.log_file = os.path.join("outputs", f"{sanitized_filename}.json")
         self.timestamp = datetime.now().isoformat()
-        # 使用元数据初始化日志文件
+        self._data = {
+            "timestamp": self.timestamp,
+            "events": [],
+            "content": {
+                "query": "",
+                "sources": [],
+                "context": [],
+                "report": "",
+                "costs": 0.0
+            }
+        }
+        self._dirty = False
+        self._last_write = 0.0
         os.makedirs("outputs", exist_ok=True)
+        self._write()
+        # 第一条事件立即落盘（兼容旧行为），之后在窗口内合并
+        self._last_write = 0.0
+
+    def _write(self) -> None:
         with open(self.log_file, 'w') as f:
-            json.dump({
-                "timestamp": self.timestamp,
-                "events": [],
-                "content": {
-                    "query": "",
-                    "sources": [],
-                    "context": [],
-                    "report": "",
-                    "costs": 0.0
-                }
-            }, f, indent=2)
+            json.dump(self._data, f, indent=2)
+        self._dirty = False
+        self._last_write = time.monotonic()
+
+    def _maybe_write(self) -> None:
+        if not self._dirty:
+            return
+        if time.monotonic() - self._last_write >= _LOG_WRITE_INTERVAL_S:
+            self._write()
+
+    def flush(self) -> None:
+        if self._dirty:
+            self._write()
 
     """
     这是一个鸭子类型 WebSocket：下游代码只认 `.send_json()`，而它同时承担
@@ -75,48 +100,38 @@ class CustomLogsHandler:
     """
     async def send_json(self, data: Dict[str, Any]) -> None:
         """把流式事件写入 JSON 日志文件，并在有真实连接时转发给前端。"""
-        # 发送到 websocket 以实时展示
         if self.websocket:
             await self.websocket.send_json(data)
-            
-        # 读取当前日志文件
-        with open(self.log_file, 'r') as f:
-            log_data = json.load(f)
-            
-        # 根据数据类型更新对应部分
+        self.record(data)
+
+    def record(self, data: Dict[str, Any]) -> None:
+        """只落盘、不转发（供事件总线订阅者调用）。"""
         if data.get('type') == 'logs':
-            log_data['events'].append({
+            self._data['events'].append({
                 "timestamp": datetime.now().isoformat(),
                 "type": "event",
                 "data": data
             })
         else:
-            # 其他类型的数据更新到 content 部分
-            log_data['content'].update(data)
-            
-        # 保存更新后的日志文件
-        with open(self.log_file, 'w') as f:
-            json.dump(log_data, f, indent=2)
+            self._data['content'].update(data)
+        self._dirty = True
+        self._maybe_write()
 
     def log_event(self, event_type: str, data: Dict[str, Any]) -> None:
         """把结构化 trace 事件写入本任务 JSON（同步，供任务级 ContextVar 使用）。"""
-        with open(self.log_file, 'r') as f:
-            log_data = json.load(f)
-        log_data['events'].append({
+        self._data['events'].append({
             "timestamp": datetime.now().isoformat(),
             "type": event_type,
             "data": data
         })
-        with open(self.log_file, 'w') as f:
-            json.dump(log_data, f, indent=2)
+        self._dirty = True
+        self._maybe_write()
 
     def update_content(self, key: str, value: Any) -> None:
-        """更新本任务 JSON 的 content 区（同步）。"""
-        with open(self.log_file, 'r') as f:
-            log_data = json.load(f)
-        log_data['content'][key] = value
-        with open(self.log_file, 'w') as f:
-            json.dump(log_data, f, indent=2)
+        """更新本任务 JSON 的 content 区（同步，立即写盘）。"""
+        self._data['content'][key] = value
+        self._dirty = True
+        self._write()
 
 
 class Researcher:
@@ -186,72 +201,75 @@ async def handle_start_command(websocket, data: str, manager):
 
     # 创建带 websocket 与 task 的日志处理器
     logs_handler = CustomLogsHandler(websocket, task)
-    # 用查询初始化日志内容
-    await logs_handler.send_json({
-        "query": task,
-        "sources": [],
-        "context": [],
-        "report": ""
-    })
+    try:
+        # 用查询初始化日志内容
+        await logs_handler.send_json({
+            "query": task,
+            "sources": [],
+            "context": [],
+            "report": ""
+        })
 
-    sanitized_filename = sanitize_filename(f"task_{int(time.time())}_{task}")
-    memory_id = str(json_data.get("research_id") or sanitized_filename)
-    session_ctx = await resolve_and_build_reuse(
-        session_id=json_data.get("session_id"),
-        parent_research_id=json_data.get("parent_research_id"),
-        exclude_research_id=memory_id,
-    )
+        sanitized_filename = sanitize_filename(f"task_{int(time.time())}_{task}")
+        memory_id = str(json_data.get("research_id") or sanitized_filename)
+        session_ctx = await resolve_and_build_reuse(
+            session_id=json_data.get("session_id"),
+            parent_research_id=json_data.get("parent_research_id"),
+            exclude_research_id=memory_id,
+        )
 
-    result = await manager.start_streaming(
-        task,
-        report_type,
-        report_source,
-        source_urls,
-        document_urls,
-        tone,
-        websocket,
-        headers,
-        query_domains,
-        mcp_enabled,
-        mcp_strategy,
-        mcp_configs,
-        max_search_results,
-        logs_handler=logs_handler,
-        return_researcher=True,
-        session_reuse=session_ctx.get("reuse_payload"),
-        research_id=memory_id,
-        session_id=session_ctx.get("session_id"),
-        parent_research_id=session_ctx.get("parent_research_id"),
-    )
-    if isinstance(result, tuple):
-        report, researcher = result
-    else:
-        report, researcher = result, None
-    if isinstance(researcher, dict):
-        try:
-            await save_task_memory_snapshot(
-                researcher,
-                memory_id,
-                session_id=session_ctx.get("session_id"),
-                parent_research_id=session_ctx.get("parent_research_id"),
-            )
-        except Exception as exc:
-            logger.warning("保存多智能体任务记忆快照 %s 失败（不影响报告）：%s", memory_id, exc)
-    elif researcher is not None:
-        try:
-            await save_task_memory_from_researcher(
-                researcher,
-                memory_id,
-                session_id=session_ctx.get("session_id"),
-                parent_research_id=session_ctx.get("parent_research_id"),
-            )
-        except Exception as exc:
-            logger.warning("保存任务记忆快照 %s 失败（不影响报告）：%s", memory_id, exc)
-    report = str(report)
-    file_paths = await generate_report_files(report, sanitized_filename)
-    # 将 JSON 日志路径加入 file_paths
-    file_paths["json"] = os.path.relpath(logs_handler.log_file)
-    await send_file_paths(websocket, file_paths)
+        result = await manager.start_streaming(
+            task,
+            report_type,
+            report_source,
+            source_urls,
+            document_urls,
+            tone,
+            websocket,
+            headers,
+            query_domains,
+            mcp_enabled,
+            mcp_strategy,
+            mcp_configs,
+            max_search_results,
+            logs_handler=logs_handler,
+            return_researcher=True,
+            session_reuse=session_ctx.get("reuse_payload"),
+            research_id=memory_id,
+            session_id=session_ctx.get("session_id"),
+            parent_research_id=session_ctx.get("parent_research_id"),
+        )
+        if isinstance(result, tuple):
+            report, researcher = result
+        else:
+            report, researcher = result, None
+        if isinstance(researcher, dict):
+            try:
+                await save_task_memory_snapshot(
+                    researcher,
+                    memory_id,
+                    session_id=session_ctx.get("session_id"),
+                    parent_research_id=session_ctx.get("parent_research_id"),
+                )
+            except Exception as exc:
+                logger.warning("保存多智能体任务记忆快照 %s 失败（不影响报告）：%s", memory_id, exc)
+        elif researcher is not None:
+            try:
+                await save_task_memory_from_researcher(
+                    researcher,
+                    memory_id,
+                    session_id=session_ctx.get("session_id"),
+                    parent_research_id=session_ctx.get("parent_research_id"),
+                )
+            except Exception as exc:
+                logger.warning("保存任务记忆快照 %s 失败（不影响报告）：%s", memory_id, exc)
+        report = str(report)
+        file_paths = await generate_report_files(report, sanitized_filename)
+        # 将 JSON 日志路径加入 file_paths
+        file_paths["json"] = os.path.relpath(logs_handler.log_file)
+        await send_file_paths(websocket, file_paths)
+    finally:
+        logs_handler.flush()
 
 
 async def handle_human_feedback(data: str):
