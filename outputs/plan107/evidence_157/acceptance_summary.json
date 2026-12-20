@@ -1,0 +1,21 @@
+{
+ "checked_at": "2026-12-21T03:38:57",
+ "code_commits": [
+  "064c4ab",
+  "7140199",
+  "d3d5777",
+  "61f8453",
+  "243c039",
+  "1811cc2"
+ ],
+ "directed_memory": "tests/tools+tests/events+tests/context+tests/memory 811 passed",
+ "full": "1039 passed, 4 failed (既有环境/工装：PDF 文件名缺 libgobject、serper 3 条 requests stub), 1 skipped",
+ "registry": {
+  "count": 21,
+  "includes_bocha": true
+ },
+ "mcpretriever_checks": 0,
+ "shape_audit_hits": 0,
+ "scraper_auto_install": "默认 false 抛 ScraperDependencyMissing；true 恢复自动安装；单测 4 条通过",
+ "gate2_fixed_set": "同计划 106：ARK 判定端点 400 InvalidSubscription，环境不可用，未取得有效读数"
+}
