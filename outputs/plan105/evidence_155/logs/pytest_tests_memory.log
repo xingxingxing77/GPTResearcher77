@@ -60,11 +60,11 @@ tests/memory/test_episodic_manager.py::test_recall_rerank_scores_decide_order
   E:\GPT Researcher\gpt_researcher\memory\qdrant_store.py:125: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.
     self._client.create_payload_index(
 
-tests/memory/test_qdrant_store.py::test_roundtrip_keeps_record_fields
-tests/memory/test_qdrant_store.py::test_status_filters_candidates
-tests/memory/test_qdrant_store.py::test_invalid_vectors_are_rejected[kwargs2]
+tests/memory/test_working_memory_declaration_gate.py::test_gate_switch_off_keeps_listing_with_pruned_text
+tests/memory/test_working_memory_multi_agent_task_memory.py::test_editor_parallel_research_collects_snapshots_and_keeps_empty_update
+tests/memory/test_working_memory_plan_coverage.py::test_declaration_count_only_with_plan_fallback
   E:\GPT Researcher\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:295: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
     show_warning(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-====================== 638 passed, 5 warnings in 15.42s =======================
+======================= 638 passed, 5 warnings in 8.62s =======================
