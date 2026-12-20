@@ -1,0 +1,155 @@
+"""计划 106：循环对拍（loop_golden）——改动前的基线录制与常态比对。
+
+六个场景（见方案/智能体循环与工具调用层重构/03-执行约定 第 5.3 节）：
+retrieval_error / no_evidence / weak_evidence / llm_rewrite / session_reuse / memory_on。
+
+录制（在改动前的提交上，只写 tests/fixtures/loop_golden/）：
+    GPT_RECORD_GOLDEN=1 python -m pytest tests/context/test_loop_parity.py -q
+比对：
+    python -m pytest tests/context/test_loop_parity.py -q
+"""
+
+from __future__ import annotations
+
+import random
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from golden_harness import (  # noqa: E402
+    FakeEmbeddings,
+    FakeEpisodicMemoryManager,
+    FakeRetriever,
+    FakeWebSocket,
+    LOOP_FIXTURE_DIR,
+    LoopFakeRetriever,
+    RANDOM_SEED,
+    SUB_QUERIES,
+    build_web_researcher,
+    context_snapshot,
+    install_fake_llm,
+    json_log_snapshot,
+    ledger_snapshot,
+    make_memory_documents,
+    normalize_snapshot,
+    record_or_compare,
+    report_snapshot,
+    reset_loop_fakes,
+    websocket_snapshot,
+)
+from gpt_researcher.utils.logging_config import (  # noqa: E402
+    JSONResearchHandler,
+    reset_task_json_handler,
+    set_task_json_handler,
+)
+
+SCENARIOS = (
+    "retrieval_error",
+    "no_evidence",
+    "weak_evidence",
+    "llm_rewrite",
+    "session_reuse",
+    "memory_on",
+)
+
+_REUSE_PAYLOAD = {
+    "enabled": True,
+    "source_research_id": "prev-run",
+    "source_saved_at": "2999-01-01T00:00:00",
+    "evidence": [
+        {
+            "citation_id": 1,
+            "url": "https://docs.example.com/reused-1",
+            "title": "复用证据：对拍夹具设计与契约测试实践",
+            "text": "上一轮整理的资料：对拍夹具设计与契约测试实践的具体做法。",
+            "fetched_at": "2999-01-01T00:00:00",
+        }
+    ],
+    "sub_queries": [
+        {"text": SUB_QUERIES[0], "evidence_refs": [1]},
+        {"text": SUB_QUERIES[1], "evidence_refs": [1]},
+    ],
+}
+
+
+def _configure_scenario(scenario: str) -> dict | None:
+    """按场景设置假检索器 / 假嵌入；返回要传给研究者的 session_reuse。"""
+    if scenario == "retrieval_error":
+        FakeRetriever.outcome_for_query = {SUB_QUERIES[0]: ["failed", "ok"]}
+    elif scenario == "no_evidence":
+        FakeRetriever.outcome_for_query = {SUB_QUERIES[0]: "empty"}
+        FakeEmbeddings.overrides = {SUB_QUERIES[0]: [0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+    elif scenario == "weak_evidence":
+        FakeEmbeddings.overrides = {SUB_QUERIES[0]: [0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+    elif scenario == "llm_rewrite":
+        FakeRetriever.outcome_for_query = {SUB_QUERIES[0]: "empty"}
+        FakeRetriever.results_per_query["改写查询甲"] = [
+            {"href": "https://docs.example.com/golden-1", "title": "对拍夹具设计指南"}
+        ]
+        FakeEmbeddings.overrides = {
+            SUB_QUERIES[0]: [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "https://docs.example.com/golden-1": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        }
+    elif scenario == "session_reuse":
+        FakeEmbeddings.overrides = {
+            SUB_QUERIES[0]: [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "https://docs.example.com/reused-1": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        }
+        return _REUSE_PAYLOAD
+    return None
+
+
+async def _run_scenario(monkeypatch, tmp_path, scenario: str) -> dict:
+    monkeypatch.setenv("MEMORY_ENABLED", "false")
+    monkeypatch.setenv("TAVILY_API_KEY", "")
+    random.seed(RANDOM_SEED)
+    reset_loop_fakes()
+    install_fake_llm(monkeypatch)
+    session_reuse = _configure_scenario(scenario)
+    ws = FakeWebSocket()
+    handler = JSONResearchHandler(str(tmp_path / f"{scenario}.json"))
+    token = set_task_json_handler(handler)
+    try:
+        researcher = build_web_researcher(
+            monkeypatch,
+            short_content=False,
+            websocket=ws,
+            verbose=True,
+            session_reuse=session_reuse,
+        )
+        researcher.retrievers = [LoopFakeRetriever]
+        if scenario == "memory_on":
+            researcher.episodic_memory = FakeEpisodicMemoryManager(make_memory_documents())
+        context = await researcher.conduct_research()
+        report = await researcher.write_report()
+        if scenario == "memory_on":
+            assert len(researcher.episodic_memory.writes) == 1
+            assert researcher.episodic_memory.queries == ["上下文管理重构的验收方法有哪些？"]
+        return {
+            "context": normalize_snapshot(context_snapshot(researcher)),
+            "ledger": normalize_snapshot(ledger_snapshot(researcher)),
+            "report": normalize_snapshot(report_snapshot(report)),
+            "websocket": normalize_snapshot(websocket_snapshot(ws)),
+            "log": normalize_snapshot(json_log_snapshot(handler)),
+        }
+    finally:
+        reset_task_json_handler(token)
+
+
+def _check_or_record(scenario: str, snapshots: dict) -> None:
+    for part in ("context", "ledger", "report", "websocket", "log"):
+        record_or_compare(
+            f"{scenario}.{part}",
+            snapshots[part],
+            fixtures_dir=LOOP_FIXTURE_DIR,
+        )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("scenario", SCENARIOS)
+async def test_loop_parity(monkeypatch, tmp_path, scenario):
+    snapshots = await _run_scenario(monkeypatch, tmp_path, scenario)
+    _check_or_record(scenario, snapshots)

@@ -17,7 +17,9 @@ import json
 import math
 import os
 import random
+from dataclasses import asdict, is_dataclass
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -112,11 +114,16 @@ class FakeEmbeddings(_LangChainEmbeddings):
     """确定性假嵌入：偶数哈希 → 基向量 e1（与查询同向，必过阈值），奇数 → e2（必被过滤）。
 
     继承 LangChain Embeddings 基类以满足 EmbeddingsFilter 的 pydantic 实例校验。
+    loop 场景可用类属性 overrides 按文本片段指定向量（默认空，不影响旧对拍）。
     """
 
     _DIM = 8
+    overrides: dict[str, list[float]] = {}
 
     def _vec(self, text: str) -> list[float]:
+        for key, vec in type(self).overrides.items():
+            if key and key in text:
+                return list(vec)
         digest = hashlib.md5(text.encode("utf-8")).digest()
         base = digest[0] % 2  # 0 → 与查询同向；1 → 正交
         v = [0.0] * self._DIM
@@ -146,17 +153,44 @@ class FakeMemory:
 
 
 class FakeRetriever:
-    """确定性检索器：按查询返回固定结果（仅 href/title，强制走 browse_urls 抓取分支）。"""
+    """确定性检索器：按查询返回固定结果（仅 href/title，强制走 browse_urls 抓取分支）。
+
+    loop 场景可设置 outcome_for_query：值为 ok / empty / failed，或按调用次序的列表；
+    failed 时设置 last_error（并带 error_signal=True，模拟能报失败的自定义检索器）。
+    """
 
     results_per_query: dict[str, list[dict[str, str]]] = RETRIEVER_RESULTS_PER_QUERY
     scraped: dict[str, dict[str, str]] = SCRAPED_CONTENT_PER_URL
+    outcome_for_query: dict[str, Any] = {}
+    calls_per_query: dict[str, int] = {}
+    error_signal = False
 
     def __init__(self, query: str, query_domains: list[str] | None = None, **kwargs: Any) -> None:
         self.query = query
         self.query_domains = query_domains or []
+        self.last_error: dict[str, Any] | None = None
 
     def search(self, max_results: int | None = None) -> list[dict[str, str]]:
-        return list(self.results_per_query.get(self.query, []))
+        cls = type(self)
+        count = cls.calls_per_query.get(self.query, 0) + 1
+        cls.calls_per_query[self.query] = count
+        outcome = cls.outcome_for_query.get(self.query, "ok")
+        if isinstance(outcome, (list, tuple)):
+            outcome = outcome[min(count - 1, len(outcome) - 1)] if outcome else "ok"
+        if outcome == "failed":
+            self.last_error = {"type": "RuntimeError", "message": "模拟检索失败", "status": 500}
+            return []
+        self.last_error = None
+        if outcome == "empty":
+            return []
+        return [dict(item) for item in cls.results_per_query.get(self.query, [])]
+
+
+
+class LoopFakeRetriever(FakeRetriever):
+    """loop 场景用：声明能报失败信号（error_signal=True），不改变旧对拍里 FakeRetriever 的行为。"""
+
+    error_signal = True
 
 
 class FakeVectorStore:
@@ -179,7 +213,14 @@ VECTORSTORE_DOCS = [
 ]
 
 
-def build_web_researcher(monkeypatch: pytest.MonkeyPatch, *, short_content: bool = False):
+def build_web_researcher(
+    monkeypatch: pytest.MonkeyPatch,
+    *,
+    short_content: bool = False,
+    websocket: Any = None,
+    verbose: bool = False,
+    session_reuse: dict | None = None,
+):
     """构造走完整 web 研究路径的 GPTResearcher，所有外部交互均为确定性假实现。"""
     from gpt_researcher import GPTResearcher
 
@@ -201,8 +242,9 @@ def build_web_researcher(monkeypatch: pytest.MonkeyPatch, *, short_content: bool
         report_source="web",
         agent="研究员",
         role="上下文重构评审员",
-        websocket=None,
-        verbose=False,
+        websocket=websocket,
+        verbose=verbose,
+        session_reuse=session_reuse,
     )
     researcher.retrievers = [FakeRetriever]
     monkeypatch.setattr(researcher.scraper_manager, "browse_urls", fake_browse_urls)
@@ -234,17 +276,263 @@ def build_vectorstore_researcher(monkeypatch: pytest.MonkeyPatch):
     return researcher
 
 
-def record_or_compare(name: str, value: Any, *, mode: str = "parity") -> None:
-    """录制或比对 golden。mode="doc" 的夹具仅作旧行为存档（见计划 §0/M2）。"""
-    FIXTURE_DIR.mkdir(parents=True, exist_ok=True)
-    path = FIXTURE_DIR / f"{name}.json"
+def record_or_compare(
+    name: str,
+    value: Any,
+    *,
+    mode: str = "parity",
+    fixtures_dir: Path = FIXTURE_DIR,
+) -> None:
+    """录制或比对 golden。mode="doc" 的夹具仅作旧行为存档（见计划 §0/M2）。
+
+    loop 场景传 fixtures_dir=LOOP_FIXTURE_DIR，避免覆盖已有 context_golden。
+    """
+    fixtures_dir.mkdir(parents=True, exist_ok=True)
+    path = fixtures_dir / f"{name}.json"
     payload = json.dumps(value, ensure_ascii=False, indent=2, sort_keys=False)
     if os.environ.get("GPT_RECORD_GOLDEN") == "1":
         path.write_text(payload + "\n", encoding="utf-8")
-        pytest.skip(f"已录制 golden：{name}")
+        if fixtures_dir == FIXTURE_DIR:
+            pytest.skip(f"已录制 golden：{name}")
+        return
     if mode == "doc":
         pytest.skip(f"存档型 golden（{name}）不参与常态比对")
     if not path.exists():
         pytest.fail(f"缺少 golden 夹具：{path}（请用 GPT_RECORD_GOLDEN=1 录制）")
     expected = path.read_text(encoding="utf-8")
     assert payload + "\n" == expected, f"golden 不一致：{name}"
+
+
+# ============================================================================
+# 计划 106：循环对拍（loop_golden）用的夹具与快照
+# ============================================================================
+
+LOOP_FIXTURE_DIR = Path(__file__).resolve().parent.parent / "fixtures" / "loop_golden"
+
+# 假模型返回的固定方面与固定报告（与真实考卷无关，只用于让流程走通、可逐字节比对）
+LOOP_FACETS = ["对拍夹具设计", "契约测试实践"]
+LOOP_REPORT_QUOTE = "对拍夹具设计与契约测试实践都已在固定报告正文中说明。"
+LOOP_REPORT_TEXT = LOOP_REPORT_QUOTE + "\n\n补充说明：无。"
+LOOP_REWRITE_RESPONSE = '["改写查询甲"]'
+
+
+class FakeWebSocket:
+    """捕获前端消息的假套接字。"""
+
+    def __init__(self) -> None:
+        self.payloads: list[dict] = []
+
+    async def send_json(self, payload: dict) -> None:
+        self.payloads.append(payload)
+
+
+class FakeEpisodicMemoryManager:
+    """情景记忆管理器替身：recall 返回固定文档，write_run 记录入参。"""
+
+    def __init__(self, documents: list[Any] | None = None, gaps: list[str] | None = None) -> None:
+        self.documents = list(documents or [])
+        self.gaps = list(gaps or [])
+        self.writes: list[Any] = []
+        self.queries: list[str] = []
+
+    async def recall(self, query: str):
+        self.queries.append(query)
+        return SimpleNamespace(documents=list(self.documents), gaps=list(self.gaps))
+
+    async def write_run(self, snapshot: Any) -> None:
+        self.writes.append(snapshot)
+
+
+def _extract_facets_from_prompt(text: str) -> list[str]:
+    """从答案覆盖 / 资料缺口提示词里取出方面清单。"""
+    marker = "方面清单（编号从 0 开始）："
+    if marker not in text:
+        return []
+    tail = text.split(marker, 1)[1]
+    for stop in ("\n报告正文：", "\n补充清单"):
+        if stop in tail:
+            tail = tail.split(stop, 1)[0]
+            break
+    facets: list[str] = []
+    for line in tail.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if len(line) > 2 and line[0].isdigit() and line[1:3] == ". ":
+            facets.append(line[3:].strip())
+    return facets
+
+
+async def fake_get_chat_response(self, messages, stream, websocket=None, **kwargs):
+    """替换 GenericLLMProvider.get_chat_response：按提示词开头返回固定文本。
+
+    所有模型调用（规划覆盖、写报告、答案覆盖、资料缺口、信息位补齐、改写、选角色、
+    子查询生成）都经过这里，不访问网络、不依赖密钥。
+    """
+    text = "\n".join(str(m.get("content", "")) for m in (messages or []))
+    if "你是研究计划的覆盖检查器" in text:
+        return json.dumps(
+            {
+                "facets": [{"text": text_item, "keywords": []} for text_item in LOOP_FACETS],
+                "coverage": [
+                    {"facet_index": i, "covered_by": [i + 1]} for i in range(len(LOOP_FACETS))
+                ],
+                "supplements": [],
+            },
+            ensure_ascii=False,
+        )
+    if "你是研究报告的答案覆盖检查器" in text:
+        facets = _extract_facets_from_prompt(text)
+        answers = [
+            {
+                "facet_index": i,
+                "slots": [
+                    {
+                        "slot": facet,
+                        "state": "met",
+                        "quote": LOOP_REPORT_QUOTE,
+                        "kind": "direct",
+                        "confirmation_required": False,
+                        "confirmation_quote": "",
+                    }
+                ],
+            }
+            for i, facet in enumerate(facets)
+        ]
+        return json.dumps({"answers": answers}, ensure_ascii=False)
+    if "你是研究报告的信息位补齐员" in text:
+        return json.dumps({"answers": []}, ensure_ascii=False)
+    if "你是研究报告的“资料缺口”抽取员" in text:
+        facets = _extract_facets_from_prompt(text)
+        return json.dumps(
+            {"items": [{"facet_index": i, "report_absences": []} for i in range(len(facets))]},
+            ensure_ascii=False,
+        )
+    if "请把下面这个问题改写成" in text:
+        return LOOP_REWRITE_RESPONSE
+    if "本任务涉及研究给定主题" in text or ("task:" in text and "agent_role_prompt" in text):
+        return json.dumps(
+            {"server": "研究员", "agent_role_prompt": "固定角色提示词。"},
+            ensure_ascii=False,
+        )
+    if "为以下任务撰写" in text:
+        return json.dumps(SUB_QUERIES, ensure_ascii=False)
+    return LOOP_REPORT_TEXT
+
+
+def install_fake_llm(monkeypatch: pytest.MonkeyPatch) -> None:
+    """把模型提供商层换成确定性假实现（所有模型调用都经过 get_chat_response）。"""
+    from gpt_researcher.llm_provider.generic.base import GenericLLMProvider
+
+    monkeypatch.setattr(GenericLLMProvider, "get_chat_response", fake_get_chat_response)
+
+    def _from_provider(cls, provider, chat_log=None, verbose=True, **kwargs):
+        return cls(llm=None, chat_log=None, verbose=False)
+
+    monkeypatch.setattr(GenericLLMProvider, "from_provider", classmethod(_from_provider))
+
+
+def reset_loop_fakes() -> None:
+    """每个 loop 场景开始前把假实现的类级状态清干净。"""
+    FakeEmbeddings.overrides = {}
+    FakeRetriever.results_per_query = {
+        key: [dict(item) for item in value] for key, value in RETRIEVER_RESULTS_PER_QUERY.items()
+    }
+    FakeRetriever.outcome_for_query = {}
+    FakeRetriever.calls_per_query = {}
+    FakeRetriever.scraped = SCRAPED_CONTENT_PER_URL
+
+
+def make_memory_documents() -> list[Any]:
+    from gpt_researcher.context.model import Origin, SourceDocument
+
+    return [
+        SourceDocument(
+            url="https://memory.example.test/m1",
+            title="记忆来源一：对拍夹具设计",
+            content="长期记忆：对拍夹具设计要用固定输入逐字节对拍；契约测试实践按契约核对。",
+            origin=Origin.MEMORY,
+        ),
+        SourceDocument(
+            url="https://memory.example.test/m2",
+            title="记忆来源二：历史研究",
+            content="长期记忆：上一次研究留下的结论摘要，供本次参考。",
+            origin=Origin.MEMORY,
+        ),
+    ]
+
+
+def context_snapshot(researcher) -> Any:
+    return researcher.context
+
+
+def report_snapshot(report: Any) -> str:
+    return str(report or "")
+
+
+def websocket_snapshot(fake_websocket: FakeWebSocket) -> list[dict]:
+    return list(fake_websocket.payloads)
+
+
+def json_log_snapshot(handler: Any) -> dict:
+    return dict(getattr(handler, "research_data", {}) or {})
+
+
+def _plain(obj: Any) -> Any:
+    if is_dataclass(obj) and not isinstance(obj, type):
+        return asdict(obj)
+    if isinstance(obj, dict):
+        return {str(k): _plain(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_plain(v) for v in obj]
+    if hasattr(obj, "__dict__"):
+        return {str(k): _plain(v) for k, v in vars(obj).items() if not str(k).startswith("_")}
+    return obj
+
+
+def ledger_snapshot(researcher) -> dict:
+    rc = researcher.research_context
+    state = rc.state
+    data: dict[str, Any] = {
+        "task_memory": rc.export_task_memory(),
+        "sub_queries": [_plain(q) for q in state.sub_queries],
+        "facets": [_plain(f) for f in state.facets],
+        "reuse_meta": _plain(rc.reuse_meta),
+        "semantic_reuse_meta": _plain(rc.semantic_reuse_meta),
+        "weak_evidence_meta": _plain(rc.weak_evidence_meta),
+        "llm_rewrite_meta": _plain(rc.llm_rewrite_meta),
+        "plan_coverage": rc.plan_coverage,
+        "answer_coverage": rc.answer_coverage,
+    }
+    manager = getattr(researcher, "episodic_memory", None)
+    writes = getattr(manager, "writes", None)
+    if writes is not None:
+        data["memory_writes"] = [_plain(w) for w in writes]
+    return data
+
+
+_VOLATILE_KEYS = {
+    "timestamp",
+    "ts",
+    "mono",
+    "saved_at",
+    "fetched_at",
+    "run_id",
+    "research_id",
+    "seconds",
+}
+
+
+def normalize_snapshot(value: Any) -> Any:
+    """剔除比对前不该影响结果的字段：时间戳、耗时、随机标识符。"""
+    if isinstance(value, dict):
+        out: dict[str, Any] = {}
+        for key, item in value.items():
+            name = str(key)
+            if name in _VOLATILE_KEYS or name.endswith("_seconds"):
+                continue
+            out[name] = normalize_snapshot(item)
+        return out
+    if isinstance(value, (list, tuple)):
+        return [normalize_snapshot(item) for item in value]
+    return value
