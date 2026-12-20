@@ -272,6 +272,7 @@ async def handle_chat_command(websocket, data: str):
         messages = chat_data.get("messages", [])
         research_id = chat_data.get("research_id")
         session_id = chat_data.get("session_id")
+        conversation_id = chat_data.get("conversation_id")
         
         # 若只提供了 message，则转换为 messages 格式
         if message and not messages:
@@ -309,6 +310,7 @@ async def handle_chat_command(websocket, data: str):
             headers=None,
             task_memory=task_memory,
         )
+        chat_agent.conversation_id = conversation_id
         
         # 处理聊天
         response_content, tool_calls_metadata = await chat_agent.chat(messages, websocket)
@@ -318,6 +320,9 @@ async def handle_chat_command(websocket, data: str):
             metadata["tool_calls"] = tool_calls_metadata
         metadata["task_memory_used"] = task_memory_used
         metadata["task_memory_status"] = task_memory_status
+        short_term_status = getattr(chat_agent, "short_term_memory_status", None)
+        if short_term_status:
+            metadata["short_term_memory_status"] = short_term_status
 
         # 通过 WebSocket 回传响应
         await websocket.send_json({

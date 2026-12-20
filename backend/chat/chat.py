@@ -15,6 +15,12 @@ from gpt_researcher.utils.tools import create_chat_completion_with_tools, create
 from tavily import TavilyClient
 from datetime import datetime
 
+from .short_term_memory import (
+    build_short_term_memory_block,
+    is_short_term_enabled,
+    prepare_short_term_state,
+)
+
 # 配置日志
 # 获取 logger 实例
 logger = logging.getLogger(__name__)
@@ -239,8 +245,9 @@ def build_chat_system_prompt(
     task_memory: Dict[str, Any] | None = None,
     now: datetime | None = None,
     search_available: bool = True,
+    short_term_state: Dict[str, Any] | None = None,
 ) -> str:
-    """构建聊天系统提示词；没有任务记忆时与改造前逐字一致。"""
+    """构建聊天系统提示词；没有任务记忆/短期状态时与改造前逐字一致。"""
     current_time = now or datetime.now()
     system_prompt = f"""
             你是 GPT Researcher，一个由 xingxingxing 维护的自主研究智能体，项目地址：https://github.com/xingxingxing77/GPTResearcher77。
@@ -260,10 +267,12 @@ def build_chat_system_prompt(
             报告：{report}
 
             """
-    if not task_memory:
-        return system_prompt
-    rules = TASK_MEMORY_RULES if search_available else TASK_MEMORY_RULES + TASK_MEMORY_NO_SEARCH_NOTE
-    return system_prompt + build_task_memory_block(task_memory, question) + rules
+    if task_memory:
+        rules = TASK_MEMORY_RULES if search_available else TASK_MEMORY_RULES + TASK_MEMORY_NO_SEARCH_NOTE
+        system_prompt = system_prompt + build_task_memory_block(task_memory, question) + rules
+    if short_term_state:
+        system_prompt += build_short_term_memory_block(short_term_state)
+    return system_prompt
 
 
 class ChatAgentWithMemory:
@@ -274,12 +283,16 @@ class ChatAgentWithMemory:
         headers=None,
         vector_store=None,
         task_memory: Dict[str, Any] | None = None,
+        conversation_id: str | None = None,
     ):
         self.report = report
         self.headers = headers
         self.config = Config(config_path)
         self.vector_store = vector_store
         self.task_memory = task_memory if isinstance(task_memory, dict) else None
+        self.conversation_id = conversation_id
+        self.short_term_state: Dict[str, Any] | None = None
+        self.short_term_memory_status: str | None = None
         self.retriever = None
         self.search_metadata = None
         
@@ -467,12 +480,32 @@ class ChatAgentWithMemory:
                     last_user_question = str(msg.get("content") or "")
                     break
 
-            # 用报告上下文（以及传入的任务记忆）填充系统提示词
+            short_term_state = getattr(self, "short_term_state", None)
+            conversation_id = getattr(self, "conversation_id", None)
+            if isinstance(conversation_id, str):
+                conversation_id = conversation_id.strip()
+            if conversation_id:
+                try:
+                    short_term_state, short_term_status = await prepare_short_term_state(
+                        str(conversation_id), last_user_question, self.config
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("短期会话状态处理失败，继续回答：%s", exc)
+                    short_term_status = "error"
+                    short_term_state = getattr(self, "short_term_state", None)
+            else:
+                short_term_status = "no_id" if is_short_term_enabled() else "disabled"
+                short_term_state = None
+            self.short_term_state = short_term_state
+            self.short_term_memory_status = short_term_status
+
+            # 用报告上下文（以及传入的任务记忆、短期会话状态）填充系统提示词
             system_prompt = build_chat_system_prompt(
                 self.report,
                 question=last_user_question,
                 task_memory=self.task_memory,
                 search_available=getattr(self, "tavily_client", None) is not None,
+                short_term_state=short_term_state,
             )
             
             # 将消息历史整理为 OpenAI 输入格式

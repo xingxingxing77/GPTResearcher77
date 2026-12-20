@@ -10,6 +10,7 @@ import { buildBackendUrl, resolveBackendHost } from '../helpers/backendUrl';
 import findDifferences from '../helpers/findDifferences';
 import { Data, ChatBoxSettings, QuestionData, ChatMessage, ChatData, ResearchSessionContext } from '../types/data';
 import { consumePendingContinueRequest, resolveRunSessionContext } from '../helpers/researchSession';
+import { getConversationId } from '../helpers/conversationId';
 import {
   createLanggraphResearchId,
   fetchLanggraphReusePayload,
@@ -210,6 +211,7 @@ export default function Home() {
       // 停止时必须能真正中断在途追问，否则响应回来还会覆盖已停止的内容
       const controller = new AbortController();
       chatAbortRef.current = controller;
+      const conversationId = getConversationId(currentResearchId);
       const response = await fetch(chatUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -217,6 +219,7 @@ export default function Home() {
           report: answer || "",
           messages: formattedMessages,
           ...(currentResearchId ? { research_id: currentResearchId } : {}),
+          ...(conversationId ? { conversation_id: conversationId } : {}),
         }),
         signal: controller.signal,
       });

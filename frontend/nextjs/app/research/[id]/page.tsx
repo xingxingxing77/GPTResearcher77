@@ -8,6 +8,7 @@ import { buildBackendUrl, resolveBackendHost } from "@/helpers/backendUrl";
 import { DEFAULT_CHAT_BOX_SETTINGS, normalizeChatBoxSettings } from "@/config/researchOptions";
 import { ChatBoxSettings, Data, ChatData, ChatMessage, QuestionData } from "@/types/data";
 import { buildContinueRequest, stageContinueRequest } from "@/helpers/researchSession";
+import { getConversationId } from "@/helpers/conversationId";
 import ContinueResearchButton from "@/components/research/ContinueResearchButton";
 import { toast } from "react-hot-toast";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -401,6 +402,7 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
       }));
       
       // Call the chat API
+      const conversationId = getConversationId(currentResearchId);
       const response = await fetch(resolveApiUrl('/api/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -408,6 +410,7 @@ export default function ResearchPage({ params }: { params: { id: string } }) {
           report: answer,
           messages: formattedMessages,
           research_id: currentResearchId,
+          ...(conversationId ? { conversation_id: conversationId } : {}),
         }),
       });
       

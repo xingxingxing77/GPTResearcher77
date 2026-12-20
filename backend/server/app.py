@@ -79,6 +79,7 @@ class ChatRequest(BaseModel):
     messages: List[Dict[str, Any]]
     research_id: str | None = None
     session_id: str | None = None
+    conversation_id: str | None = None
 
 
 class TaskMemorySnapshotRequest(BaseModel):
@@ -532,6 +533,7 @@ async def chat(chat_request: ChatRequest):
             headers=None,
             task_memory=task_memory,
         )
+        chat_agent.conversation_id = chat_request.conversation_id
 
         # 处理聊天并获取带元数据的响应
         response_content, tool_calls_metadata = await chat_agent.chat(chat_request.messages, None)
@@ -546,6 +548,9 @@ async def chat(chat_request: ChatRequest):
             metadata["tool_calls"] = tool_calls_metadata
         metadata["task_memory_used"] = task_memory_used
         metadata["task_memory_status"] = task_memory_status
+        short_term_status = getattr(chat_agent, "short_term_memory_status", None)
+        if short_term_status:
+            metadata["short_term_memory_status"] = short_term_status
 
         # 将响应格式化为带 role、content、timestamp 与 metadata 的 ChatMessage 对象
         response_message = {
