@@ -221,9 +221,17 @@ async def run_scenario(monkeypatch, tmp_path, scenario: str, *, outcomes: bool =
         stream_output=fake_stream_output,
     )
     result = await chief.run_research_task(task_id=f"ma-{scenario}")
+    messages = [
+        {
+            "type": payload.get("type"),
+            "content": payload.get("content"),
+            "output": payload.get("output"),
+        }
+        for payload in ws.payloads
+    ]
     return {
         "result": {key: result.get(key) for key in TASK_FIELDS},
-        "messages": list(ws.payloads),
+        "messages": messages,
     }
 
 
