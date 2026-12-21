@@ -56,7 +56,7 @@ def test_caps_mark_special_cases():
     assert retriever_caps(CustomRetriever).returns_full_content is True
     assert retriever_caps(PubMedCentralSearch).returns_full_content is True
     assert retriever_caps(CustomRetriever).reports_outcome is True
-    assert retriever_caps(TavilySearch).reports_outcome is False
+    assert retriever_caps(TavilySearch).reports_outcome is True
     assert retriever_caps("tavily").returns_full_content is False
 
 

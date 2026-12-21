@@ -8,9 +8,10 @@ from typing import Any
 
 from .contract import Caps
 
-_MCP_CAPS = Caps(needs_run_context=True, rate_class="mcp")
-_FULL_CONTENT_CAPS = Caps(returns_full_content=True)
+_MCP_CAPS = Caps(needs_run_context=True, rate_class="mcp", reports_outcome=True)
+_FULL_CONTENT_CAPS = Caps(returns_full_content=True, reports_outcome=True)
 _CUSTOM_CAPS = Caps(returns_full_content=True, reports_outcome=True)
+_DEFAULT_CAPS = Caps(reports_outcome=True)
 
 
 @dataclass(frozen=True)
@@ -21,7 +22,7 @@ class RetrieverSpec:
     caps: Caps = Caps()
 
 
-def _spec(name: str, module: str, class_name: str, caps: Caps = Caps()) -> RetrieverSpec:
+def _spec(name: str, module: str, class_name: str, caps: Caps = _DEFAULT_CAPS) -> RetrieverSpec:
     return RetrieverSpec(
         name=name,
         import_path=f"gpt_researcher.retrievers.{module}",

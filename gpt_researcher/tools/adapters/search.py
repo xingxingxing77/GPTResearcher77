@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import socket
 
 import requests
@@ -49,6 +50,15 @@ def classify(error: BaseException) -> tuple[ToolStatus, int | None]:
     if isinstance(error, timeout_types):
         return ToolStatus.TIMEOUT, None
     return ToolStatus.FAILED, status
+
+
+def outcome_signal_mode(cfg=None) -> str:
+    """结局信号开关：默认 outcome；环境变量 SEARCH_OUTCOME_SIGNAL=legacy 回滚。"""
+    env_value = os.getenv("SEARCH_OUTCOME_SIGNAL")
+    if env_value:
+        return env_value.strip().lower()
+    value = getattr(cfg, "search_outcome_signal", "outcome") if cfg is not None else "outcome"
+    return str(value or "outcome").strip().lower()
 
 
 class ErrorSignalMixin:
@@ -130,10 +140,27 @@ class SearchTool:
             kwargs = {}
             if max_results is not None:
                 kwargs["max_results"] = max_results
-            return retriever.search(**kwargs), getattr(retriever, "last_error", None)
+            hits = retriever.search(**kwargs)
+            return (
+                hits,
+                getattr(retriever, "last_error", None),
+                getattr(retriever, "last_outcome", None),
+            )
 
         try:
-            hits, last_error = await asyncio.to_thread(_search)
+            hits, last_error, last_outcome = await asyncio.to_thread(_search)
+        except RetrieverNotConfigured as exc:
+            return ToolResult(
+                status=ToolStatus.NOT_CONFIGURED,
+                error=str(exc),
+                error_type="RetrieverNotConfigured",
+                meta={
+                    "urls": [],
+                    "prefetched": [],
+                    "last_error": None,
+                    "config_hint": exc.hint,
+                },
+            )
         except Exception as exc:  # noqa: BLE001 —— 适配器自身把异常转成失败结果
             return ToolResult(
                 status=ToolStatus.FAILED,
@@ -142,9 +169,10 @@ class SearchTool:
                 http_status=getattr(getattr(exc, "response", None), "status_code", None),
             )
 
+        hits_list = list(hits or [])
         urls: list[str] = []
         prefetched: list[dict] = []
-        for hit in hits or []:
+        for hit in hits_list:
             if not isinstance(hit, dict):
                 continue
             url = hit.get("href") or hit.get("url")
@@ -155,5 +183,19 @@ class SearchTool:
             elif url:
                 urls.append(url)
         meta = {"urls": urls, "prefetched": prefetched, "last_error": last_error}
-        status = ToolStatus.OK if (hits or []) else ToolStatus.EMPTY
-        return ToolResult(status=status, raw=list(hits or []), meta=meta)
+        if outcome_signal_mode(ctx.cfg) == "legacy":
+            status = ToolStatus.OK if hits_list else ToolStatus.EMPTY
+        else:
+            status = _resolve_status(last_outcome, hits_list)
+        return ToolResult(status=status, raw=hits_list, meta=meta)
+
+
+def _resolve_status(last_outcome, hits: list) -> ToolStatus:
+    if isinstance(last_outcome, ToolStatus):
+        return last_outcome
+    if isinstance(last_outcome, str):
+        try:
+            return ToolStatus(last_outcome)
+        except ValueError:
+            pass
+    return ToolStatus.OK if hits else ToolStatus.EMPTY

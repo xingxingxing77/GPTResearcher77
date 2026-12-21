@@ -33,7 +33,7 @@ class Caps:
     returns_full_content: bool = False  # 结果自带全文，不需要再抓取
     supports_domain_filter: bool = True
     rate_class: str = "default"         # 限流类别：search / fetch / mcp / memory / model
-    reports_outcome: bool = False       # 能否报出失败信号（本计划只有 custom 为 True）
+    reports_outcome: bool = False       # 能否报出结局状态（plan110 起全部搜索检索器为 True）
 
 
 @dataclass
