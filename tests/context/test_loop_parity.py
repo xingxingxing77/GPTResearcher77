@@ -170,6 +170,12 @@ async def _run_scenario(monkeypatch, tmp_path, scenario: str) -> dict:
         sink.flush()
         reset_event_bus(bus_token)
         reset_task_json_handler(token)
+        import golden_harness as _gh
+
+        _gh.LOOP_ACTIVE_SCENARIO = ""
+        _gh.LOOP_ANSWER_CHECK_CALLS.clear()
+        _gh.FakeEmbeddings.overrides = {}
+        _gh.FakeRetriever.outcome_for_query = {}
 
 
 _DOC_SCENARIOS = {

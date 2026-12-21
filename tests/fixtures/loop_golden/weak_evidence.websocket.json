@@ -54,6 +54,24 @@
   {
     "type": "logs",
     "content": "added_source_url",
+    "output": "✅ 已将来源 URL 加入研究：https://docs.example.com/golden-4\n",
+    "metadata": "https://docs.example.com/golden-4"
+  },
+  {
+    "type": "logs",
+    "content": "researching",
+    "output": "🤔 正在多个来源中检索相关信息……\n",
+    "metadata": null
+  },
+  {
+    "type": "logs",
+    "content": "context_combined",
+    "output": "📚 已合并研究上下文：0 个 MCP 来源，包含网页内容",
+    "metadata": null
+  },
+  {
+    "type": "logs",
+    "content": "added_source_url",
     "output": "✅ 已将来源 URL 加入研究：https://docs.example.com/golden-1\n",
     "metadata": "https://docs.example.com/golden-1"
   },
@@ -95,24 +113,6 @@
   },
   {
     "type": "logs",
-    "content": "added_source_url",
-    "output": "✅ 已将来源 URL 加入研究：https://docs.example.com/golden-4\n",
-    "metadata": "https://docs.example.com/golden-4"
-  },
-  {
-    "type": "logs",
-    "content": "researching",
-    "output": "🤔 正在多个来源中检索相关信息……\n",
-    "metadata": null
-  },
-  {
-    "type": "logs",
-    "content": "context_combined",
-    "output": "📚 已合并研究上下文：0 个 MCP 来源，包含网页内容",
-    "metadata": null
-  },
-  {
-    "type": "logs",
     "content": "running_subquery_research",
     "output": "\n🔍 正在研究：“子查询A：对拍夹具设计”……",
     "metadata": null
@@ -132,7 +132,7 @@
   {
     "type": "logs",
     "content": "research_step_finalized",
-    "output": "研究步骤已完成。\n💸 研究总费用：$0.00515",
+    "output": "研究步骤已完成。\n💸 研究总费用：$0.0060550000000000005",
     "metadata": null
   },
   {

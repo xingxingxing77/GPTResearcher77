@@ -5,6 +5,9 @@
     "parent_research_id": "",
     "query": "上下文管理重构的验收方法有哪些？",
     "role": "上下文重构评审员",
+    "plan_source": "merged",
+    "plan_source_reason": "",
+    "answer_gap_closure": null,
     "facets": [
       {
         "facet_id": 1,
@@ -46,22 +49,22 @@
     "evidence": [
       {
         "citation_id": 1,
-        "title": "契约测试实践",
-        "url": "https://docs.example.com/golden-3",
-        "excerpt": "正文来源 https://docs.example.com/golden-3。第0000段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0001段：Context assembly must be replayable, auditable and reversible at every step.第0002段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0003段：Context assembly must be replayable, auditable and reversible at every step.第0004段：上…",
-        "first_query_id": 2,
-        "query_ids": [
-          2
-        ]
-      },
-      {
-        "citation_id": 2,
         "title": "总览：上下文重构",
         "url": "https://docs.example.com/golden-4",
         "excerpt": "正文来源 https://docs.example.com/golden-4。第0000段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0001段：Context assembly must be replayable, auditable and reversible at every step.第0002段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0003段：Context assembly must be replayable, auditable and reversible at every step.第0004段：上…",
         "first_query_id": 3,
         "query_ids": [
           3
+        ]
+      },
+      {
+        "citation_id": 2,
+        "title": "契约测试实践",
+        "url": "https://docs.example.com/golden-3",
+        "excerpt": "正文来源 https://docs.example.com/golden-3。第0000段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0001段：Context assembly must be replayable, auditable and reversible at every step.第0002段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0003段：Context assembly must be replayable, auditable and reversible at every step.第0004段：上…",
+        "first_query_id": 2,
+        "query_ids": [
+          2
         ]
       },
       {
@@ -78,15 +81,15 @@
     "reuse_evidence": [
       {
         "citation_id": 1,
-        "title": "契约测试实践",
-        "url": "https://docs.example.com/golden-3",
-        "text": "正文来源 https://docs.example.com/golden-3。第0000段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0001段：Context assembly must be replayable, auditable and reversible at every step.第0002段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0003段：Context assembly must be replayable, auditable and reversible at every step.第0004段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0005段：Context assembly must be replayable, auditable and reversible at every step.第0006段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0007段：Context assembly must be replayable, auditable and reversible at every step.第0008段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0009段：Context assembly must be replayable, auditable and reversible at every step.第0010段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0011段：Context assembly must be replayable, auditable and reversible at every step.第0012段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0013段：Context assembly must be replayable, auditable and reversible at every step.第0014段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0015段：Context assembly must be replayable, auditable and reversible at every step.第0016段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0017段：Context assembly must be replayable, auditable and reversible at every step.第0018段：上下文装配的每一步都必须可回放、可对账…"
-      },
-      {
-        "citation_id": 2,
         "title": "总览：上下文重构",
         "url": "https://docs.example.com/golden-4",
         "text": "正文来源 https://docs.example.com/golden-4。第0000段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0001段：Context assembly must be replayable, auditable and reversible at every step.第0002段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0003段：Context assembly must be replayable, auditable and reversible at every step.第0004段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0005段：Context assembly must be replayable, auditable and reversible at every step.第0006段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0007段：Context assembly must be replayable, auditable and reversible at every step.第0008段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0009段：Context assembly must be replayable, auditable and reversible at every step.第0010段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0011段：Context assembly must be replayable, auditable and reversible at every step.第0012段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0013段：Context assembly must be replayable, auditable and reversible at every step.第0014段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0015段：Context assembly must be replayable, auditable and reversible at every step.第0016段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0017段：Context assembly must be replayable, auditable and reversible at every step.第0018段：上下文装配的每一步都必须可回放、可对账…"
+      },
+      {
+        "citation_id": 2,
+        "title": "契约测试实践",
+        "url": "https://docs.example.com/golden-3",
+        "text": "正文来源 https://docs.example.com/golden-3。第0000段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0001段：Context assembly must be replayable, auditable and reversible at every step.第0002段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0003段：Context assembly must be replayable, auditable and reversible at every step.第0004段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0005段：Context assembly must be replayable, auditable and reversible at every step.第0006段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0007段：Context assembly must be replayable, auditable and reversible at every step.第0008段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0009段：Context assembly must be replayable, auditable and reversible at every step.第0010段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0011段：Context assembly must be replayable, auditable and reversible at every step.第0012段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0013段：Context assembly must be replayable, auditable and reversible at every step.第0014段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0015段：Context assembly must be replayable, auditable and reversible at every step.第0016段：上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。第0017段：Context assembly must be replayable, auditable and reversible at every step.第0018段：上下文装配的每一步都必须可回放、可对账…"
       },
       {
         "citation_id": 3,
@@ -169,7 +172,7 @@
         "zero_reason": "",
         "recovered_by": "",
         "evidence_refs": [
-          1
+          2
         ]
       },
       {
@@ -179,7 +182,7 @@
         "zero_reason": "",
         "recovered_by": "",
         "evidence_refs": [
-          2
+          1
         ]
       }
     ],
@@ -209,7 +212,7 @@
       "text": "子查询B：契约测试实践",
       "status": "done",
       "evidence_refs": [
-        1
+        2
       ],
       "attempts": 1,
       "fail_reason": "",
@@ -223,7 +226,7 @@
       "text": "上下文管理重构的验收方法有哪些？",
       "status": "done",
       "evidence_refs": [
-        2
+        1
       ],
       "attempts": 1,
       "fail_reason": "",
@@ -279,7 +282,7 @@
       "status": "covered",
       "supplement_queries": [],
       "evidence_refs": [
-        1
+        2
       ],
       "evidence_status": "covered",
       "variant_attempted": false,
