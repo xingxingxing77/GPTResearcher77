@@ -61,6 +61,7 @@ SCENARIOS = (
     "session_reuse",
     "memory_on",
     "shared_url",
+    "role_selection",
 )
 
 _REUSE_PAYLOAD = {
@@ -140,6 +141,7 @@ async def _run_scenario(monkeypatch, tmp_path, scenario: str) -> dict:
             websocket=ws,
             verbose=True,
             session_reuse=session_reuse,
+            **({"agent": None, "role": None} if scenario == "role_selection" else {}),
         )
         researcher.retrievers = [LoopFakeRetriever]
         if scenario == "memory_on":

@@ -234,6 +234,8 @@ def build_web_researcher(
     websocket: Any = None,
     verbose: bool = False,
     session_reuse: dict | None = None,
+    agent: str | None = "研究员",
+    role: str | None = "上下文重构评审员",
 ):
     """构造走完整 web 研究路径的 GPTResearcher，所有外部交互均为确定性假实现。"""
     from gpt_researcher import GPTResearcher
@@ -254,8 +256,8 @@ def build_web_researcher(
         query=ORIGINAL_QUERY,
         report_type="research_report",
         report_source="web",
-        agent="研究员",
-        role="上下文重构评审员",
+        agent=agent,
+        role=role,
         websocket=websocket,
         verbose=verbose,
         session_reuse=session_reuse,
