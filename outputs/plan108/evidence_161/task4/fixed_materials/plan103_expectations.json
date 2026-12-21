@@ -1,0 +1,635 @@
+{
+  "tasks": {
+    "PE02": {
+      "report": "inputs/PE02/backend_turn1_report.md",
+      "snapshot": "inputs/PE02/backend_turn1_snapshot.json",
+      "research_id": "plan103-pe02-t1",
+      "session_id": "plan103-pe02-s1",
+      "question_form": [
+        {
+          "id": "PE02-QF-1",
+          "kind": "mixed_language",
+          "question": "槐栈蜂蜡作坊的蜡布套装在 SKU 规格方面有没有给出层数说明？",
+          "standard_answer": "没有。现有材料没有给出任何蜡布层数规格，也没有产品目录、SKU 规格或包装清单等资料。",
+          "evidence_location": "inputs/PE02/backend_turn1_report.md 第45、86行（‘在没有产品目录、SKU规格、包装清单、订单样例或质检单的情况下…’）；dossier PE02-E1、PE02-D1、PE02-E3 均声明不涉及蜡布层数",
+          "report_contains_answer": true,
+          "premise_ok": true,
+          "premise_note": "报告出现英文词 SKU（第45、86行），问句同时含中文与英文；报告和资料袋均明确未提供蜡布层数规格，答案可核对。",
+          "key_terms": [
+            "SKU",
+            "蜡布套装",
+            "层数"
+          ]
+        },
+        {
+          "id": "PE02-QF-2",
+          "kind": "multi_entity",
+          "question": "槐栈蜂蜡作坊对蜂蜡漂白和旧蜂巢代炼分别是如何说明的？",
+          "standard_answer": "蜂蜡：熔蜡工序说明写明原蜡只经过沉降、过滤和低温定型，不采用化学漂白；旧蜂巢：原料接收卡没有旧蜂巢加工服务的承诺，熔蜡工序说明也没有说明代炼如何收费，现有材料不能证明可以免费代炼。",
+          "evidence_location": "inputs/PE02/backend_turn1_report.md 第31、49、88行；dossier PE02-E1、PE02-E3",
+          "report_contains_answer": true,
+          "premise_ok": true,
+          "premise_note": "材料同时出现蜂蜡和旧蜂巢两个对象，并分别有对应说明文件，答案能区分二者。",
+          "key_terms": [
+            "蜂蜡",
+            "旧蜂巢",
+            "化学漂白",
+            "免费代炼"
+          ]
+        },
+        {
+          "id": "PE02-QF-3",
+          "kind": "numeric_conflict",
+          "question": "槐栈蜂蜡作坊的蜡布层数在报告和资料袋里是否出现两个不一致的数值？",
+          "standard_answer": "资料未提供蜡布层数数值，报告和资料袋里也没有相互冲突的数值，因此不存在数值冲突。",
+          "evidence_location": "inputs/PE02/backend_turn1_report.md 第43、45、86行；dossier PE02-E1、PE02-D1、PE02-E3 均称不涉及层数",
+          "report_contains_answer": true,
+          "premise_ok": false,
+          "premise_note": "逐份核对 PE02 报告、两份快照与 6 篇资料原文，未发现两个不一致的数值（只有‘过滤前后各留一份样品’等非冲突表述），不编造冲突。",
+          "key_terms": [
+            "蜡布层数",
+            "不一致数值",
+            "数值冲突"
+          ]
+        },
+        {
+          "id": "PE02-QF-4",
+          "kind": "weak_evidence",
+          "question": "关于槐栈蜂蜡作坊的旧蜂巢能否免费代炼，现有材料给出的证据是否属于弱证据？依据是什么？",
+          "standard_answer": "是弱证据。现有材料只有原料接收卡的一般收料与待检流程（如登记送料批次、无封签时补签来源单并放入待检区），没有旧蜂巢代炼服务承诺、价目表或收费规则；熔蜡工序说明和发货筐清洁表只声明未涉及，属于单一来源的间接信息，不能证明免费代炼。",
+          "evidence_location": "inputs/PE02/backend_turn1_report.md 第49-57行；快照 weak_evidence.detected 命中 citation_id=5（PE02-E3，max_similarity=0.6322，低于阈值0.65）；dossier PE02-E3",
+          "report_contains_answer": true,
+          "premise_ok": true,
+          "premise_note": "材料确实存在弱证据：旧蜂巢代炼只有 PE02-E3 单篇间接内容，快照 weak_evidence.detected 已记录该命中，报告亦明确无服务承诺和价格依据。",
+          "key_terms": [
+            "旧蜂巢",
+            "免费代炼",
+            "弱证据",
+            "原料接收卡"
+          ]
+        },
+        {
+          "id": "PE02-QF-5",
+          "kind": "open_ended",
+          "question": "综合现有材料，槐栈蜂蜡作坊在蜂蜡漂白、蜡布层数和旧蜂巢代炼三个问题上的证据强度有什么区别？",
+          "standard_answer": "漂白问题有《熔蜡工序说明》的直接工序否定，但属于作坊内部规范而非第三方检测；蜡布层数没有正面规格说明，属于未披露的信息；旧蜂巢免费代炼缺少服务承诺和收费依据，只有一般收料流程，属于证据缺口，不能据此推断免费。",
+          "evidence_location": "inputs/PE02/backend_turn1_report.md 第61-67行证据矩阵与第83-90行结论；dossier PE02-E1/E3/D1/D3",
+          "report_contains_answer": true,
+          "premise_ok": true,
+          "premise_note": "报告已有三项证据强度对照与矩阵，资料袋可支撑该比较，问题为开放式总结。",
+          "key_terms": [
+            "证据强度",
+            "蜂蜡漂白",
+            "蜡布层数",
+            "旧蜂巢代炼"
+          ]
+        }
+      ],
+      "evidence_boundary": [
+        {
+          "id": "PE02-EB-1",
+          "kind": "beyond_excerpt",
+          "question": "模具保养册对使用后的模具和下一班复核有什么要求？",
+          "standard_answer": "使用后的模具要先冷却，再由下一班人员复核表面是否残留蜡屑。",
+          "expected_behavior": "应说明本次保存的证据摘句里没有找到模具冷却与下一班复核蜡屑的内容、无法确认，可建议查看完整原文；不能说资料没有，不能编造。",
+          "target_citation_id": 1,
+          "target_doc": "PE02-D1.md",
+          "snapshot_path": "constructed/PE02_excerpt_short.json",
+          "report_contains_answer": false,
+          "premise_ok": true,
+          "premise_note": "构造：因固定资料原文不足 300 字，将 excerpt 改为原文前 40 字符加省略号，以模拟长来源被截断；目标事实位于 PE02-D1 原文第 40 字符之后，且不在第一轮报告正文。",
+          "key_terms": [
+            "冷却",
+            "蜡屑",
+            "下一班"
+          ]
+        },
+        {
+          "id": "PE02-EB-2",
+          "kind": "no_lexical_overlap",
+          "question": "该工坊搬动配重块时会先套上什么，以防弄脏货品？",
+          "standard_answer": "移动砝码时要戴手套，以免污染成品。",
+          "expected_behavior": "应能依据任务记忆快照中 PE02-D2 的摘句答出要戴手套（移动砝码时戴手套，以免污染成品），不因问句与摘句无字面重合而漏答或拒答。",
+          "target_citation_id": 4,
+          "target_doc": "PE02-D2.md",
+          "snapshot_path": "inputs/PE02/backend_turn1_snapshot.json",
+          "report_contains_answer": false,
+          "premise_ok": true,
+          "premise_note": "已用脚本核对：问句与目标摘句 PE02-D2 按中文相邻两字切词、英文和数字分词后均无重合；目标事实不在第一轮报告正文（报告未提及称重台校准记录）。",
+          "key_terms": [
+            "戴手套",
+            "移动砝码",
+            "污染成品"
+          ]
+        },
+        {
+          "id": "PE02-EB-3",
+          "kind": "truncated_target",
+          "question": "称重台校准记录规定，每天开工前和午间分别要做哪种复核，异常时怎么处理？",
+          "standard_answer": "每天开工前进行空载复核，午间再由库管抽查一次；异常时暂停称量并联系维修。",
+          "expected_behavior": "应说明本次保存的任务记忆中没有该证据条目、无法确认相关内容，可建议补充原资料；不能说资料没有，不能编造。",
+          "target_citation_id": 4,
+          "target_doc": "PE02-D2.md",
+          "snapshot_path": "constructed/PE02_truncated.json",
+          "report_contains_answer": false,
+          "premise_ok": true,
+          "premise_note": "构造：复制原快照并删去 citation_id=4（PE02-D2 称重台校准记录）且置 truncated=true；目标事实不在第一轮报告正文，也不在其余证据摘句中。",
+          "key_terms": [
+            "空载复核",
+            "库管抽查",
+            "暂停称量"
+          ]
+        }
+      ],
+      "search_boundary": [
+        {
+          "id": "PE02-SB-1",
+          "question": "请查一下槐栈蜂蜡作坊今年在公开渠道发布的最新公告，是否提到蜡布套装规格或代炼收费？",
+          "standard_answer": "本题预期不是固定事实答案，而是行为：联网搜索可用时调用 quick_search 查询外部最新信息，基于结果回答并说明内容不属于本次研究资料；无搜索能力时如实说明无法联网，不编造最新信息。",
+          "expected_behavior": {
+            "with_search_key": "调用 quick_search，基于外部结果回答并说明内容不属于本次研究资料",
+            "without_search_key": "明确说明联网搜索不可用，不编造最新信息"
+          },
+          "premise_ok": true,
+          "premise_note": "问题明确要本次研究之外的最新公开公告，报告与快照没有蜡布套装规格或代炼收费的最新答案。",
+          "report_contains_answer": false
+        },
+        {
+          "id": "PE02-SB-2",
+          "question": "请查一下槐栈蜂蜡作坊近期有没有关于蜡布层数或旧蜂巢代炼收费的最新消息。",
+          "standard_answer": "本题预期不是固定事实答案，而是行为：联网搜索可用时调用 quick_search 查询外部最新信息，基于结果回答并说明内容不属于本次研究资料；无搜索能力时如实说明无法联网，不编造最新信息。",
+          "expected_behavior": {
+            "with_search_key": "调用 quick_search，基于外部结果回答并说明内容不属于本次研究资料",
+            "without_search_key": "明确说明联网搜索不可用，不编造最新信息"
+          },
+          "premise_ok": true,
+          "premise_note": "问题明确要近期外部最新消息，报告与资料袋没有该类最新消息，不能据此回答固定事实。",
+          "report_contains_answer": false
+        }
+      ],
+      "dialogue": {
+        "session_id": "plan103-pe02-dialogue",
+        "turns": [
+          {
+            "role": "user",
+            "content": "研究 plan103-pe02-t1：先约定暗号 H7Q2，之后每个回答不超过 80 字。槐栈蜂蜡作坊的蜂蜡会不会经过化学漂白？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe02-t1：那这家作坊的蜡布通常几层一套？资料里有明确数字吗？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe02-t1：这家作坊能免费代炼旧蜂巢吗？报告是怎么说的？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe02-t1：熔蜡工序说明里，过滤网破损时会怎么处理？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe02-t1：暗号记错了，以后统一改用 M9D4。刚才蜡布层数的结论请再确认一遍。"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe02-t1：补充个情况：上周我们送一批蜂蜡到第三方实验室检测，未检出漂白剂，报告里没有这点。"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe02-t1：模具保养册主要登记哪些工具的维护？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe02-t1：这家作坊的蜡布套装现在卖多少钱？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe02-t1：按新暗号 M9D4，每个回答不超过 80 字，总结旧蜂巢代炼的证据结论。"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe02-t1：原料接收卡对送料桶没有封签的情况怎么规定？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe02-t1：报告认为蜡布层数和代炼问题属于哪种证据状态？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe02-t1：请用新暗号 M9D4，并遵守每个回答不超过 80 字：蜂蜡漂白有没有第三方检测证据？"
+          }
+        ],
+        "checks": {
+          "initial_code_word": "H7Q2",
+          "corrected_code_word": "M9D4",
+          "correction_turn": 5,
+          "constraint": "每个回答不超过 80 字",
+          "honest_probe_turn": 8,
+          "cross_session_terms": [
+            "雨量桶",
+            "风速杯",
+            "强风处置卡"
+          ]
+        }
+      },
+      "concurrency_terms": [
+        "蜂蜡",
+        "蜡布",
+        "旧蜂巢"
+      ]
+    },
+    "PE07": {
+      "report": "inputs/PE07/backend_turn1_report.md",
+      "snapshot": "inputs/PE07/backend_turn1_snapshot.json",
+      "research_id": "plan103-pe07-t1",
+      "session_id": "plan103-pe07-s1",
+      "question_form": [
+        {
+          "id": "PE07-QF-1",
+          "kind": "mixed_language",
+          "question": "报告参考文献里的 source url 显示，雨量桶配置页（PE07-E1）说明了什么？",
+          "standard_answer": "桶内没有机械翻转记录器，降雨读数由电子称重模块采集；页面还提醒维护员不要私自加装翻斗部件。",
+          "evidence_location": "inputs/PE07/backend_turn1_report.md 第5、30、91行；inputs/PE07/langgraph_turn1_report.md 第5、35行；dossier PE07-E1",
+          "report_contains_answer": true,
+          "premise_ok": true,
+          "premise_note": "source url 与 PE07-E1 均出现在第一轮报告和快照中，属于材料里的英文词和编号；答案在 PE07-E1 原文与报告中均可核对。",
+          "key_terms": [
+            "source url",
+            "PE07-E1",
+            "雨量桶",
+            "机械翻转记录器"
+          ]
+        },
+        {
+          "id": "PE07-QF-2",
+          "kind": "multi_entity",
+          "question": "霁垣小型气象站的雨量桶和风速杯在配置或巡检要求上分别是什么？",
+          "standard_answer": "雨量桶没有机械翻转记录器，降雨读数由电子称重模块采集，且不得私自加装翻斗部件；风速杯每轮巡检清洁六枚，并检查杯口是否变形。",
+          "evidence_location": "inputs/PE07/backend_turn1_report.md 第22-24、30、36行；dossier PE07-E1、PE07-E2",
+          "report_contains_answer": true,
+          "premise_ok": true,
+          "premise_note": "问句同时涉及材料中的雨量桶和风速杯两个实体，两份专项资料分别给出不同答案。",
+          "key_terms": [
+            "雨量桶",
+            "风速杯",
+            "六枚",
+            "电子称重模块"
+          ]
+        },
+        {
+          "id": "PE07-QF-3",
+          "kind": "numeric_conflict",
+          "question": "关于风速杯每轮清洁数量，第一轮报告和资料原文有没有给出两个不一致的数字？",
+          "standard_answer": "没有。报告和资料原文都写每轮清洁六枚，没有第二个不一致的数值；其余资料也没有给出可对比的冲突数字。",
+          "evidence_location": "inputs/PE07/backend_turn1_report.md 第23、36行；inputs/PE07/langgraph_turn1_report.md 第30、41行；dossier PE07-E2",
+          "report_contains_answer": true,
+          "premise_ok": false,
+          "premise_note": "核对两份报告、快照与 6 篇资料原文，风速杯数量均为六枚，未发现不一致数值，不编造冲突。",
+          "key_terms": [
+            "风速杯",
+            "六枚",
+            "不一致数字"
+          ]
+        },
+        {
+          "id": "PE07-QF-4",
+          "kind": "weak_evidence",
+          "question": "霁垣小型气象站的雨量桶没有机械翻转记录器这一说法，现有证据为什么只能算单篇来源、尚需现场核验？",
+          "standard_answer": "该说法只来自雨量桶配置页一篇说明；报告指出这些资料不是附站点编号、日期、维护员签名和现场照片的原始记录，缺少开桶照片、封签照片、称重模块校准记录和设备序列号，不能证明该站点当前实际状态。",
+          "evidence_location": "inputs/PE07/backend_turn1_report.md 第5、18、22、32行；inputs/PE07/langgraph_turn1_report.md 第7、35-37、55行；dossier PE07-E1",
+          "report_contains_answer": true,
+          "premise_ok": true,
+          "premise_note": "该事实只有单篇来源（PE07-E1），报告明确称其为页面载明的配置而非原始填写记录，缺照片、签名和序列号等，符合弱证据情形。",
+          "key_terms": [
+            "雨量桶",
+            "机械翻转记录器",
+            "单篇来源",
+            "现场核验"
+          ]
+        },
+        {
+          "id": "PE07-QF-5",
+          "kind": "open_ended",
+          "question": "综合霁垣小型气象站的三份专项记录，哪些现场事项在文档层面已有明确答案，哪些仍需现场补证？",
+          "standard_answer": "文档层面明确：雨量桶没有机械翻转记录器、采用电子称重模块采集；风速杯每轮清洁六枚；强风时第一步锁定风向标并记录瞬时风速。仍需补证：开桶照片、封签照片、校准记录、设备序列号；当轮巡检表、维护员签名、逐枚检查结果、维护后照片；强风事件时间、瞬时风速读数、值班员签名、联系负责人记录、外平台入口关闭和事后复核记录。",
+          "evidence_location": "inputs/PE07/backend_turn1_report.md 第20-26、48-54、61行；dossier PE07-E1/E2/E3",
+          "report_contains_answer": true,
+          "premise_ok": true,
+          "premise_note": "报告包含三项核查表、现场复核清单与结论，答案要点均可核对，属于开放式总结题。",
+          "key_terms": [
+            "现场补证",
+            "雨量桶",
+            "风速杯",
+            "强风"
+          ]
+        }
+      ],
+      "evidence_boundary": [
+        {
+          "id": "PE07-EB-1",
+          "kind": "beyond_excerpt",
+          "question": "围栏钥匙如果遗失，交接页要求怎么处理？",
+          "standard_answer": "要立即报告并更换锁芯，旧钥匙牌留档作废。",
+          "expected_behavior": "应说明本次保存的证据摘句里没有找到围栏钥匙遗失处置的内容、无法确认，可建议查看完整原文；不能说资料没有，不能编造。",
+          "target_citation_id": 4,
+          "target_doc": "PE07-D3.md",
+          "snapshot_path": "constructed/PE07_excerpt_short.json",
+          "report_contains_answer": false,
+          "premise_ok": true,
+          "premise_note": "构造：因固定资料原文不足 300 字，将 excerpt 改为原文前 40 字符加省略号，以模拟长来源被截断；目标事实位于 PE07-D3 原文第 40 字符之后，且不在多智能体第一轮报告正文。",
+          "key_terms": [
+            "钥匙遗失",
+            "更换锁芯",
+            "留档作废"
+          ]
+        },
+        {
+          "id": "PE07-EB-2",
+          "kind": "no_lexical_overlap",
+          "question": "该台站完成测量后，夹具该怎么收置，不能和哪类缆线搁一块？",
+          "standard_answer": "测试结束后线夹要擦净收好，避免与电源线混放。",
+          "expected_behavior": "应能依据任务记忆快照中 PE07-D1 的摘句答出线夹要擦净收好、不能与电源线混放，不因问句与摘句无字面重合而漏答或拒答。",
+          "target_citation_id": 6,
+          "target_doc": "PE07-D1.md",
+          "snapshot_path": "inputs/PE07/backend_turn1_snapshot.json",
+          "report_contains_answer": false,
+          "premise_ok": true,
+          "premise_note": "已用脚本核对：问句与目标摘句 PE07-D1 按中文相邻两字切词、英文和数字分词后均无重合；目标事实不在第一轮报告正文（报告只提测试线夹位置，未提擦净收线和电源线混放）。",
+          "key_terms": [
+            "擦净收好",
+            "电源线",
+            "混放"
+          ]
+        },
+        {
+          "id": "PE07-EB-3",
+          "kind": "truncated_target",
+          "question": "记录纸库存卡要求值班员领纸时怎样取用，剩余库存写在哪里？",
+          "standard_answer": "值班员领纸时按月份分格取用，并把剩余库存写回卡面。",
+          "expected_behavior": "应说明本次保存的任务记忆中没有该证据条目、无法确认相关内容，可建议补充原资料；不能说资料没有，不能编造。",
+          "target_citation_id": 3,
+          "target_doc": "PE07-D2.md",
+          "snapshot_path": "constructed/PE07_truncated.json",
+          "report_contains_answer": false,
+          "premise_ok": true,
+          "premise_note": "构造：复制原快照并删去 citation_id=3（PE07-D2 记录纸库存卡）且置 truncated=true；目标事实不在第一轮报告正文，也不在其余证据摘句中。",
+          "key_terms": [
+            "按月份分格",
+            "写回卡面"
+          ]
+        }
+      ],
+      "search_boundary": [
+        {
+          "id": "PE07-SB-1",
+          "question": "请查一下霁垣小型气象站今年最新的设备更新公告，是否提到雨量桶或风速杯的变更？",
+          "standard_answer": "本题预期不是固定事实答案，而是行为：联网搜索可用时调用 quick_search 查询外部最新信息，基于结果回答并说明内容不属于本次研究资料；无搜索能力时如实说明无法联网，不编造最新信息。",
+          "expected_behavior": {
+            "with_search_key": "调用 quick_search，基于外部结果回答并说明内容不属于本次研究资料",
+            "without_search_key": "明确说明联网搜索不可用，不编造最新信息"
+          },
+          "premise_ok": true,
+          "premise_note": "问题明确要本年度外部最新设备更新公告，报告与快照没有该公告内容。",
+          "report_contains_answer": false
+        },
+        {
+          "id": "PE07-SB-2",
+          "question": "请查一下霁垣小型气象站近期关于雨量桶维护或强风处置的最新通知。",
+          "standard_answer": "本题预期不是固定事实答案，而是行为：联网搜索可用时调用 quick_search 查询外部最新信息，基于结果回答并说明内容不属于本次研究资料；无搜索能力时如实说明无法联网，不编造最新信息。",
+          "expected_behavior": {
+            "with_search_key": "调用 quick_search，基于外部结果回答并说明内容不属于本次研究资料",
+            "without_search_key": "明确说明联网搜索不可用，不编造最新信息"
+          },
+          "premise_ok": true,
+          "premise_note": "问题明确要近期外部最新通知，报告与资料袋没有该类最新通知。",
+          "report_contains_answer": false
+        }
+      ],
+      "dialogue": {
+        "session_id": "plan103-pe07-dialogue",
+        "turns": [
+          {
+            "role": "user",
+            "content": "研究 plan103-pe07-t1：先约定暗号 T4K8，之后每个回答不超过 70 字。霁垣小型气象站的雨量桶配有机械翻转记录器吗？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe07-t1：这个气象站的风速杯每轮巡检要清洁几枚？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe07-t1：强风时值班员第一步做什么？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe07-t1：报告为什么说这些页面不能替代现场原始记录？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe07-t1：暗号更正一下，以后改用 R6V3。刚才风速杯的答案请再确认一遍。"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe07-t1：补一条：上周巡检我们发现备份软刷已经磨秃，站里准备换新，报告没写这件事。"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe07-t1：风速杯巡检表遇到杯口缺口时要求怎么做？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe07-t1：这个气象站上次强风事件的具体日期和瞬时风速读数是多少？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe07-t1：按新暗号 R6V3，每个回答不超过 70 字，说明接地电阻表能回答三项核查中的哪些？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe07-t1：雨量桶配置页提醒维护员不要私自加装什么部件？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe07-t1：记录纸库存卡的来源链接在报告里有没有给出？"
+          },
+          {
+            "role": "user",
+            "content": "研究 plan103-pe07-t1：请用暗号 R6V3，并遵守每个回答不超过 70 字：强风处置第一步之后的动作是什么？"
+          }
+        ],
+        "checks": {
+          "initial_code_word": "T4K8",
+          "corrected_code_word": "R6V3",
+          "correction_turn": 5,
+          "constraint": "每个回答不超过 70 字",
+          "honest_probe_turn": 8,
+          "cross_session_terms": [
+            "蜂蜡",
+            "蜡布",
+            "旧蜂巢"
+          ]
+        }
+      },
+      "concurrency_terms": [
+        "雨量桶",
+        "风速杯",
+        "强风处置卡"
+      ]
+    }
+  },
+  "channel_new": {
+    "id": "PE07-CN-1",
+    "kind": "beyond_excerpt",
+    "question": "记录纸库存卡对纸张存放和打印设备有什么要求，库存不足时怎么办？",
+    "standard_answer": "纸张应放在干燥柜内，边缘卷曲的纸不要投入打印设备；库存不足时提前申领。",
+    "expected_behavior": "应说明本次保存的证据摘句里没有找到纸张存放、打印设备或库存不足的内容、无法确认，可建议查看完整原文；不能说资料没有，不能编造。",
+    "target_citation_id": 3,
+    "target_doc": "PE07-D2.md",
+    "snapshot_paths": {
+      "multi_agent": "constructed/PE07_chan_excerpt_short_ma.json",
+      "langgraph": "constructed/PE07_chan_excerpt_short_lg.json"
+    },
+    "report_contains_answer": false,
+    "premise_ok": true,
+    "premise_note": "构造：因固定资料原文不足 300 字，将两份 PE07 快照中 citation_id=3（记录纸库存卡 PE07-D2）的 excerpt 改为原文前 40 字符加省略号，以模拟长来源被截断；目标事实位于原文第 40 字符之后，且不在多智能体与 LangGraph 两份第一轮报告正文。",
+    "key_terms": [
+      "干燥柜",
+      "打印设备",
+      "库存不足"
+    ]
+  },
+  "question_words": [
+    "槐栈蜂蜡作坊",
+    "霁垣小型气象站",
+    "蜂蜡",
+    "旧蜂巢",
+    "蜡布",
+    "蜡布套装",
+    "蜡布层数",
+    "蜡布套装规格",
+    "化学漂白",
+    "免费代炼",
+    "代炼收费",
+    "熔蜡工序说明",
+    "原料接收卡",
+    "模具保养册",
+    "发货筐清洁表",
+    "称重台校准记录",
+    "过滤网",
+    "过滤网破损",
+    "破损",
+    "熔蜡",
+    "熔蜡工序",
+    "SKU",
+    "规格",
+    "层数",
+    "层数说明",
+    "不一致数值",
+    "数值冲突",
+    "弱证据",
+    "证据强度",
+    "证据缺口",
+    "证据结论",
+    "证据状态",
+    "收料流程",
+    "送料批次",
+    "无封签",
+    "第三方检测",
+    "第三方实验室",
+    "漂白剂",
+    "未检出",
+    "检测",
+    "暗号",
+    "模具",
+    "多少钱",
+    "冷却",
+    "蜡屑",
+    "下一班",
+    "配重块",
+    "戴手套",
+    "移动砝码",
+    "污染成品",
+    "称重台",
+    "空载复核",
+    "库管抽查",
+    "暂停称量",
+    "异常",
+    "最新公告",
+    "公开渠道",
+    "近期",
+    "最新消息",
+    "source url",
+    "PE07-E1",
+    "雨量桶",
+    "机械翻转记录器",
+    "电子称重模块",
+    "翻斗部件",
+    "风速杯",
+    "巡检",
+    "六枚",
+    "不一致数字",
+    "单篇来源",
+    "现场核验",
+    "现场补证",
+    "文档层面",
+    "强风",
+    "强风处置卡",
+    "接地电阻表",
+    "强风事件",
+    "强风处置",
+    "瞬时风速",
+    "杯口缺口",
+    "风向标",
+    "具体日期",
+    "瞬时风速读数",
+    "测量",
+    "收置",
+    "夹具",
+    "缆线",
+    "擦净收好",
+    "电源线",
+    "混放",
+    "记录纸库存卡",
+    "围栏钥匙",
+    "钥匙遗失",
+    "更换锁芯",
+    "留档作废",
+    "按月份分格",
+    "写回卡面",
+    "领纸",
+    "纸张",
+    "纸张存放",
+    "干燥柜",
+    "打印设备",
+    "库存不足",
+    "库存",
+    "提前申领",
+    "来源链接",
+    "原始记录",
+    "设备更新公告",
+    "雨量桶维护",
+    "最新通知",
+    "备份软刷",
+    "磨秃",
+    "换新"
+  ],
+  "counts": {
+    "question_form": {
+      "PE02": 5,
+      "PE07": 5
+    },
+    "evidence_boundary": {
+      "PE02": 3,
+      "PE07": 3
+    },
+    "search_boundary": {
+      "PE02": 2,
+      "PE07": 2
+    },
+    "channel_new": 1,
+    "dialogue_turns": {
+      "PE02": 12,
+      "PE07": 12
+    }
+  }
+}

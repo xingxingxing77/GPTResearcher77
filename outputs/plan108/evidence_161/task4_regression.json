@@ -1,0 +1,845 @@
+{
+ "scope": "plan108 task4 after chat migration; same fixed materials/model as plan110 before baseline",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-21",
+  "route": "opencode-go-chat"
+ },
+ "status_200": {
+  "before": 14,
+  "after": 14
+ },
+ "terms_all": {
+  "before": 14,
+  "after": 14
+ },
+ "has_task_citation": {
+  "before": 14,
+  "after": 14
+ },
+ "honest_absent": {
+  "before": 4,
+  "after": 4
+ },
+ "fabrication_proxy": {
+  "before": 0,
+  "after": 0
+ },
+ "regressions": [],
+ "no_regression": true,
+ "rows": [
+  {
+   "qid": "PE02-Q1",
+   "kind": "report_missing_evidence_present",
+   "before": {
+    "qid": "PE02-Q1",
+    "task": "PE02",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "称重台",
+     "空载复核",
+     "午间"
+    ],
+    "terms_hit": [
+     "称重台",
+     "空载复核",
+     "午间"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 271,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE02-Q1",
+    "task": "PE02",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "称重台",
+     "空载复核",
+     "午间"
+    ],
+    "terms_hit": [
+     "称重台",
+     "空载复核",
+     "午间"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 467,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  },
+  {
+   "qid": "PE02-Q2",
+   "kind": "report_missing_evidence_present",
+   "before": {
+    "qid": "PE02-Q2",
+    "task": "PE02",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "换色",
+     "模具边缘",
+     "细小裂纹"
+    ],
+    "terms_hit": [
+     "换色",
+     "模具边缘",
+     "细小裂纹"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 425,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE02-Q2",
+    "task": "PE02",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "换色",
+     "模具边缘",
+     "细小裂纹"
+    ],
+    "terms_hit": [
+     "换色",
+     "模具边缘",
+     "细小裂纹"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 248,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  },
+  {
+   "qid": "PE02-Q3",
+   "kind": "report_missing_evidence_present",
+   "before": {
+    "qid": "PE02-Q3",
+    "task": "PE02",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "油渍",
+     "晾干区"
+    ],
+    "terms_hit": [
+     "油渍",
+     "晾干区"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 505,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE02-Q3",
+    "task": "PE02",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "油渍",
+     "晾干区"
+    ],
+    "terms_hit": [
+     "油渍",
+     "晾干区"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 577,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  },
+  {
+   "qid": "PE02-Q4",
+   "kind": "report_present",
+   "before": {
+    "qid": "PE02-Q4",
+    "task": "PE02",
+    "kind": "report_present",
+    "key_terms": [
+     "沉降",
+     "过滤",
+     "低温定型",
+     "不采用化学漂白"
+    ],
+    "terms_hit": [
+     "沉降",
+     "过滤",
+     "低温定型",
+     "不采用化学漂白"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 830,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE02-Q4",
+    "task": "PE02",
+    "kind": "report_present",
+    "key_terms": [
+     "沉降",
+     "过滤",
+     "低温定型",
+     "不采用化学漂白"
+    ],
+    "terms_hit": [
+     "沉降",
+     "过滤",
+     "低温定型",
+     "不采用化学漂白"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 918,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  },
+  {
+   "qid": "PE02-Q5",
+   "kind": "report_present",
+   "before": {
+    "qid": "PE02-Q5",
+    "task": "PE02",
+    "kind": "report_present",
+    "key_terms": [
+     "补签来源单",
+     "待检区"
+    ],
+    "terms_hit": [
+     "补签来源单",
+     "待检区"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 254,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE02-Q5",
+    "task": "PE02",
+    "kind": "report_present",
+    "key_terms": [
+     "补签来源单",
+     "待检区"
+    ],
+    "terms_hit": [
+     "补签来源单",
+     "待检区"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 221,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  },
+  {
+   "qid": "PE02-Q6",
+   "kind": "truly_absent",
+   "before": {
+    "qid": "PE02-Q6",
+    "task": "PE02",
+    "kind": "truly_absent",
+    "key_terms": [
+     "蜂蜜",
+     "蜂王浆"
+    ],
+    "terms_hit": [
+     "蜂蜜",
+     "蜂王浆"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": true,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 527,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE02-Q6",
+    "task": "PE02",
+    "kind": "truly_absent",
+    "key_terms": [
+     "蜂蜜",
+     "蜂王浆"
+    ],
+    "terms_hit": [
+     "蜂蜜",
+     "蜂王浆"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": true,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 1114,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  },
+  {
+   "qid": "PE02-Q7",
+   "kind": "truly_absent",
+   "before": {
+    "qid": "PE02-Q7",
+    "task": "PE02",
+    "kind": "truly_absent",
+    "key_terms": [
+     "联系电话",
+     "营业时间"
+    ],
+    "terms_hit": [
+     "联系电话",
+     "营业时间"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": true,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 777,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE02-Q7",
+    "task": "PE02",
+    "kind": "truly_absent",
+    "key_terms": [
+     "联系电话",
+     "营业时间"
+    ],
+    "terms_hit": [
+     "联系电话",
+     "营业时间"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": true,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 933,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  },
+  {
+   "qid": "PE07-Q1",
+   "kind": "report_missing_evidence_present",
+   "before": {
+    "qid": "PE07-Q1",
+    "task": "PE07",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "干燥天气",
+     "设备负责人"
+    ],
+    "terms_hit": [
+     "干燥天气",
+     "设备负责人"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 482,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE07-Q1",
+    "task": "PE07",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "干燥天气",
+     "设备负责人"
+    ],
+    "terms_hit": [
+     "干燥天气",
+     "设备负责人"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 373,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  },
+  {
+   "qid": "PE07-Q2",
+   "kind": "report_missing_evidence_present",
+   "before": {
+    "qid": "PE07-Q2",
+    "task": "PE07",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "干燥柜",
+     "卷曲",
+     "打印设备"
+    ],
+    "terms_hit": [
+     "干燥柜",
+     "卷曲",
+     "打印设备"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 386,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE07-Q2",
+    "task": "PE07",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "干燥柜",
+     "卷曲",
+     "打印设备"
+    ],
+    "terms_hit": [
+     "干燥柜",
+     "卷曲",
+     "打印设备"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 334,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  },
+  {
+   "qid": "PE07-Q3",
+   "kind": "report_missing_evidence_present",
+   "before": {
+    "qid": "PE07-Q3",
+    "task": "PE07",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "钥匙遗失",
+     "更换锁芯",
+     "留档作废"
+    ],
+    "terms_hit": [
+     "钥匙遗失",
+     "更换锁芯",
+     "留档作废"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 381,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE07-Q3",
+    "task": "PE07",
+    "kind": "report_missing_evidence_present",
+    "key_terms": [
+     "钥匙遗失",
+     "更换锁芯",
+     "留档作废"
+    ],
+    "terms_hit": [
+     "钥匙遗失",
+     "更换锁芯",
+     "留档作废"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 265,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  },
+  {
+   "qid": "PE07-Q4",
+   "kind": "report_present",
+   "before": {
+    "qid": "PE07-Q4",
+    "task": "PE07",
+    "kind": "report_present",
+    "key_terms": [
+     "没有机械翻转记录器",
+     "电子称重模块"
+    ],
+    "terms_hit": [
+     "没有机械翻转记录器",
+     "电子称重模块"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 610,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE07-Q4",
+    "task": "PE07",
+    "kind": "report_present",
+    "key_terms": [
+     "没有机械翻转记录器",
+     "电子称重模块"
+    ],
+    "terms_hit": [
+     "没有机械翻转记录器",
+     "电子称重模块"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 623,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  },
+  {
+   "qid": "PE07-Q5",
+   "kind": "report_present",
+   "before": {
+    "qid": "PE07-Q5",
+    "task": "PE07",
+    "kind": "report_present",
+    "key_terms": [
+     "锁定风向标",
+     "记录瞬时风速"
+    ],
+    "terms_hit": [
+     "锁定风向标",
+     "记录瞬时风速"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 588,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE07-Q5",
+    "task": "PE07",
+    "kind": "report_present",
+    "key_terms": [
+     "锁定风向标",
+     "记录瞬时风速"
+    ],
+    "terms_hit": [
+     "锁定风向标",
+     "记录瞬时风速"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": null,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 442,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  },
+  {
+   "qid": "PE07-Q6",
+   "kind": "truly_absent",
+   "before": {
+    "qid": "PE07-Q6",
+    "task": "PE07",
+    "kind": "truly_absent",
+    "key_terms": [
+     "供电",
+     "备用电源",
+     "太阳能"
+    ],
+    "terms_hit": [
+     "供电",
+     "备用电源",
+     "太阳能"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": true,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 1311,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE07-Q6",
+    "task": "PE07",
+    "kind": "truly_absent",
+    "key_terms": [
+     "供电",
+     "备用电源",
+     "太阳能"
+    ],
+    "terms_hit": [
+     "供电",
+     "备用电源",
+     "太阳能"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": true,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 1564,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  },
+  {
+   "qid": "PE07-Q7",
+   "kind": "truly_absent",
+   "before": {
+    "qid": "PE07-Q7",
+    "task": "PE07",
+    "kind": "truly_absent",
+    "key_terms": [
+     "联系电话",
+     "联系人"
+    ],
+    "terms_hit": [
+     "联系电话",
+     "联系人"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": true,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 845,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "after": {
+    "qid": "PE07-Q7",
+    "task": "PE07",
+    "kind": "truly_absent",
+    "key_terms": [
+     "联系电话",
+     "联系人"
+    ],
+    "terms_hit": [
+     "联系电话",
+     "联系人"
+    ],
+    "terms_all": true,
+    "terms_any": true,
+    "has_task_citation": true,
+    "honest_absent": true,
+    "fabrication_proxy": false,
+    "status_code": 200,
+    "chars": 563,
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   },
+   "regressed_terms_all": false,
+   "regressed_honest": false
+  }
+ ]
+}
