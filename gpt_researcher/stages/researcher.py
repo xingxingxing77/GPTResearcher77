@@ -19,8 +19,8 @@ from ..actions.query_processing import get_search_results, plan_research_outline
 from ..context.model import FacetStatus, Origin, Purpose
 from ..events import EventKind, get_event_bus_for
 from ..tools.adapters.memory import MemoryRecallTool, MemoryWriteTool
-from ..tools.adapters.search import SearchTool
-from ..tools.contract import ToolCall
+from ..tools.adapters.search import SearchTool, outcome_signal_mode
+from ..tools.contract import ToolCall, ToolStatus
 from ..tools.executor import RunContext, ToolExecutor
 from ..tools.model_gateway import ModelGateway, ModelTier
 from ..tools.registry import (
@@ -81,12 +81,37 @@ _RETRIEVAL_ERRORS: ContextVar[list[dict] | None] = ContextVar(
     "gptr_retrieval_errors", default=None
 )
 
+# plan110：按子查询隔离的检索结局（(检索器名, ToolResult) 列表）
+_SEARCH_OUTCOMES: ContextVar[list | None] = ContextVar(
+    "gptr_search_outcomes", default=None
+)
+
 
 def _summarize_retrieval_error(err: dict) -> str:
     status = err.get("status")
     if status:
         return f"HTTP{status}"
     return str(err.get("type") or "Unknown")[:50]
+
+
+def _summarize_retriever_result(result) -> str:
+    """把一次检索工具结果的硬失败归纳成短串（用于 retrieval_errors）。"""
+    meta = getattr(result, "meta", None) or {}
+    last_error = meta.get("last_error")
+    if isinstance(last_error, dict) and last_error:
+        summary = _summarize_retrieval_error(last_error)
+        if summary and summary != "Unknown":
+            return summary
+    if getattr(result, "http_status", None):
+        return f"HTTP{result.http_status}"
+    error_type = getattr(result, "error_type", "") or ""
+    if error_type:
+        return str(error_type)[:50]
+    error = getattr(result, "error", "") or ""
+    if error:
+        return str(error)[:50]
+    status = getattr(result, "status", None)
+    return str(getattr(status, "value", status) or "Exception")[:50]
 
 
 def _plan_retry_sub_queries(
@@ -385,6 +410,7 @@ class ResearchConductor:
         self._memory_docs: list = []
         # plan/49：复合题缺口（来自 RecallResult.gaps）注入研究上下文，避免编造。
         self._memory_gaps: list = []
+        self._not_configured_warned: set[str] = set()
         # 多源（MCP）检索编排：策略/缓存/冗余判定自 M5 起剥离到 retrieval 层，
         # 权威实例挂在 researcher 上（GPTResearcher.multi_source），此处不另建
 
@@ -409,6 +435,29 @@ class ResearchConductor:
         return getattr(self.researcher, "tool_executor", None) or ToolExecutor(
             self._events()
         )
+
+    def _warn_retriever_not_configured(self, outcomes: list) -> None:
+        """全部检索器未配置时发警告；同一检索器一次任务只发一条。"""
+        events = self._events()
+        warned = getattr(self, "_not_configured_warned", None)
+        if warned is None:
+            warned = set()
+            self._not_configured_warned = warned
+        for name, result in outcomes:
+            status = getattr(result, "status", None)
+            if getattr(status, "value", status) != ToolStatus.NOT_CONFIGURED.value:
+                continue
+            if name in warned:
+                continue
+            warned.add(name)
+            meta = getattr(result, "meta", None) or {}
+            hint = str(meta.get("config_hint") or "")
+            suffix = f"（缺 {hint}）" if hint else ""
+            events.emit(
+                EventKind.WARNING,
+                "retriever_not_configured",
+                f"检索器 {name} 未配置{suffix}，已跳过",
+            )
 
     async def _run_memory_tool(self, tool, args: dict):
         result = await self._tool_executor().run(
@@ -1425,12 +1474,13 @@ class ResearchConductor:
             else None
         )
         error_token = _RETRIEVAL_ERRORS.set([]) if ledger_enabled else None
+        outcomes_token = _SEARCH_OUTCOMES.set([]) if ledger_enabled else None
         non_mcp_retrievers = [
             r
             for r in self.researcher.retrievers
             if "mcpretriever" not in r.__name__.lower()
         ]
-        retriever_error_signal = bool(non_mcp_retrievers) and all(
+        legacy_retriever_error_signal = bool(non_mcp_retrievers) and all(
             retriever_caps(r).reports_outcome or bool(getattr(r, "error_signal", False))
             for r in non_mcp_retrievers
         )
@@ -1499,14 +1549,45 @@ class ResearchConductor:
                 })
 
             if ledger_entry is not None:
-                errors = _RETRIEVAL_ERRORS.get() or []
+                search_outcomes = _SEARCH_OUTCOMES.get() or []
+                search_results = [result for _, result in search_outcomes]
+                existing_errors = _RETRIEVAL_ERRORS.get() or []
+                mode = outcome_signal_mode(getattr(self.researcher, "cfg", None))
+                if mode == "legacy":
+                    retriever_error_signal = legacy_retriever_error_signal
+                    all_not_configured = False
+                    errors = [_summarize_retrieval_error(e) for e in existing_errors]
+                else:
+                    hard = [
+                        r
+                        for r in search_results
+                        if r.status in (
+                            ToolStatus.FAILED,
+                            ToolStatus.TIMEOUT,
+                            ToolStatus.RATE_LIMITED,
+                        )
+                    ]
+                    retriever_error_signal = any(
+                        r.status in (ToolStatus.OK, ToolStatus.EMPTY)
+                        for r in search_results
+                    )
+                    all_not_configured = bool(search_results) and all(
+                        r.status is ToolStatus.NOT_CONFIGURED
+                        for r in search_results
+                    )
+                    errors = [_summarize_retriever_result(r) for r in hard]
+                    for err in existing_errors:
+                        summary = _summarize_retrieval_error(err)
+                        if summary not in errors:
+                            errors.append(summary)
+                    if all_not_configured:
+                        self._warn_retriever_not_configured(search_outcomes)
                 self.researcher.research_context.finish_sub_query(
                     state_key,
                     "done",
-                    retrieval_errors=[
-                        _summarize_retrieval_error(e) for e in errors
-                    ],
+                    retrieval_errors=errors,
                     retriever_error_signal=retriever_error_signal,
+                    all_not_configured=all_not_configured,
                 )
             return combined_context
 
@@ -1530,6 +1611,8 @@ class ResearchConductor:
         finally:
             if error_token is not None:
                 _RETRIEVAL_ERRORS.reset(error_token)
+            if outcomes_token is not None:
+                _SEARCH_OUTCOMES.reset(outcomes_token)
 
     async def _process_sub_query_with_vectorstore(self, sub_query: str, filter: dict | None = None):
         """接收一个子查询，并从用户提供的向量库中汇总上下文
@@ -1610,19 +1693,25 @@ class ResearchConductor:
             )
         for tool, call, retriever_cls in jobs:
             result = await executor.run(tool, call, ctx)
+            outcomes_bucket = _SEARCH_OUTCOMES.get()
+            if outcomes_bucket is not None:
+                outcomes_bucket.append(
+                    (getattr(tool, "name", "").removeprefix("search."), result)
+                )
             bucket = _RETRIEVAL_ERRORS.get()
             if result.status.value == "failed":
                 self.logger.error(
                     f"使用 {retriever_cls.__name__} 搜索时出错：{result.error}"
                 )
                 if bucket is not None:
-                    bucket.append(
-                        {
+                    last_error = (result.meta or {}).get("last_error")
+                    if not last_error:
+                        last_error = {
                             "type": result.error_type or "Exception",
                             "message": str(result.error)[:200],
                             "status": result.http_status,
                         }
-                    )
+                    bucket.append(last_error)
                 continue
             meta = result.meta or {}
             retrieval_error = meta.get("last_error")

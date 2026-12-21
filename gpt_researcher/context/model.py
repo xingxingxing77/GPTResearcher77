@@ -96,8 +96,9 @@ class SubQueryStatus:
     # 检索失败信号摘要（如 HTTP500 / Timeout）；由 conductor 从检索器透传
     retrieval_errors: list[str] = field(default_factory=list)
     # done 且有证据但相关性过低时的原因标记（plan/97）：weak_evidence；
-    # 其余 done 且无证据时的原因标记：retrieval_error / no_evidence / unknown /
-    # processing_error（P1 补查只允许 retrieval_error 触发）。
+    # 其余 done 且无证据时的原因标记：retrieval_error / no_evidence /
+    # not_configured / unknown / processing_error（P1 补查只允许
+    # retrieval_error 触发；plan110 新增 not_configured：全部检索器未配置）。
     zero_reason: str = ""
     # plan/65 r2：P1.5 变体检索时实际用过的查询（审计是否删坏内容词）
     variant_queries: list[str] = field(default_factory=list)

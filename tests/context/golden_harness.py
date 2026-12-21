@@ -169,6 +169,7 @@ class FakeRetriever:
         self.query = query
         self.query_domains = query_domains or []
         self.last_error: dict[str, Any] | None = None
+        self.last_outcome: str | None = None
 
     def search(self, max_results: int | None = None) -> list[dict[str, str]]:
         cls = type(self)
@@ -179,11 +180,21 @@ class FakeRetriever:
             outcome = outcome[min(count - 1, len(outcome) - 1)] if outcome else "ok"
         if outcome == "failed":
             self.last_error = {"type": "RuntimeError", "message": "模拟检索失败", "status": 500}
+            self.last_outcome = "failed"
             return []
         self.last_error = None
         if outcome == "empty":
+            self.last_outcome = "empty"
             return []
-        return [dict(item) for item in cls.results_per_query.get(self.query, [])]
+        hits = [dict(item) for item in cls.results_per_query.get(self.query, [])]
+        # 旧 context_golden 的 FakeRetriever 不声明结局信号；对夹具外查询显式给
+        # not_configured，保持旧 golden（不触发补查）。loop 场景的 LoopFakeRetriever
+        # error_signal=True，按“确实没有”给 empty。
+        if hits:
+            self.last_outcome = "ok"
+        else:
+            self.last_outcome = "empty" if cls.error_signal else "not_configured"
+        return hits
 
 
 

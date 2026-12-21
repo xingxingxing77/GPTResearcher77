@@ -1260,12 +1260,14 @@ class ResearchContext:
         fail_reason: str = "",
         retrieval_errors: list[str] | None = None,
         retriever_error_signal: bool = False,
+        all_not_configured: bool = False,
     ) -> SubQueryStatus | None:
-        """置 done/failed，并判定无证据原因（plan/62）。
+        """置 done/failed，并判定无证据原因（plan/62、plan110）。
 
         - retrieval_error：有检索失败信号（HTTP500/超时等）
-        - no_evidence：无信号且所有检索器都声明能透出错误
-        - unknown：无信号但检索器不保证能透出错误
+        - no_evidence：无信号且至少一次调用拿到确定结局
+        - not_configured：全部检索器都未配置（plan110）
+        - unknown：无信号且检索器不保证能透出结局
         - processing_error：子查询处理异常
         """
         if status not in ("done", "failed"):
@@ -1283,6 +1285,8 @@ class ResearchContext:
             entry.zero_reason = "retrieval_error"
         elif retriever_error_signal:
             entry.zero_reason = "no_evidence"
+        elif all_not_configured:
+            entry.zero_reason = "not_configured"
         else:
             entry.zero_reason = entry.zero_reason or "unknown"
         return entry
