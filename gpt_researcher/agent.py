@@ -24,7 +24,7 @@ from .config import Config
 from .context import ContextDeps, ResearchContext
 from .events import EventBus, WebSocketSink, get_event_bus, has_task_bus
 from .tools.executor import RunContext, ToolExecutor
-from .tools.model_gateway import ModelGateway
+from .tools.model_gateway import ModelGateway, ModelTier
 from .llm_provider import GenericLLMProvider
 from .memory import Memory
 from .memory.episodic import EpisodicMemoryManager, summarize_run
@@ -39,7 +39,6 @@ from .stages.image_generator import ImageGenerator
 from .stages.researcher import ResearchConductor
 from .stages.writer import ReportGenerator
 from .utils.enum import ReportSource, ReportType, Tone
-from .utils.llm import create_chat_completion
 from .utils.logging_config import get_task_json_handler
 from .vector_store import VectorStoreWrapper
 
@@ -736,16 +735,18 @@ class GPTResearcher:
 
         prompt = self.prompt_family.generate_quick_summary_prompt(query, context)
 
-        summary = await create_chat_completion(
+        outcome = await self.gateway.text(
+            ModelTier.SMART,
+            [{"role": "user", "content": prompt}],
+            purpose="search.quick_summary",
             model=self.cfg.smart_llm_model,
-            messages=[{"role": "user", "content": prompt}],
             llm_provider=self.cfg.smart_llm_provider,
             max_tokens=self.cfg.smart_token_limit,
             llm_kwargs=self.cfg.llm_kwargs,
-            cost_callback=self.add_costs
         )
-
-        return summary
+        if not outcome.ok:
+            raise RuntimeError(f"未能从 {self.cfg.smart_llm_provider} API 获取响应")
+        return outcome.text
 
     async def _search_all_retrievers(
         self, query: str, query_domains: list[str] = None

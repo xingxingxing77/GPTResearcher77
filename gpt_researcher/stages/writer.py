@@ -22,7 +22,8 @@ from ..actions import (
 from ..context.research_context import DECLARATION_HEADING
 from ..context import research_context as research_context_mod
 from ..events import EventKind, get_event_bus_for
-from ..utils.llm import construct_subtopics, create_chat_completion
+from ..tools.model_gateway import ModelGateway, ModelTier
+from ..utils.llm import construct_subtopics
 
 logger = logging.getLogger("research")
 
@@ -528,7 +529,9 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
     prompt = _build_answer_coverage_prompt(query, facets, report_body)
     started = time.monotonic()
     try:
-        raw = await asyncio.wait_for(llm_call(prompt), timeout=_ANSWER_COVERAGE_TIMEOUT_S)
+        raw = await asyncio.wait_for(
+            llm_call(prompt, "report.answer_coverage"), timeout=_ANSWER_COVERAGE_TIMEOUT_S
+        )
     except Exception as exc:  # noqa: BLE001 —— 分诊需要留下错误名
         return None, {
             "source": "fallback",
@@ -568,7 +571,10 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
             [(facets[index], residuals[index]) for index in retry_indexes], report_body
         )
         try:
-            retry_raw = await asyncio.wait_for(llm_call(retry_prompt), timeout=_ANSWER_COVERAGE_TIMEOUT_S)
+            retry_raw = await asyncio.wait_for(
+                llm_call(retry_prompt, "report.answer_slots_retry"),
+                timeout=_ANSWER_COVERAGE_TIMEOUT_S,
+            )
             retry_rows, retry_reason = _parse_answer_coverage(retry_raw, len(retry_indexes))
             if retry_rows is None:
                 retry_info["error"] = retry_reason
@@ -631,7 +637,10 @@ async def check_answer_coverage_llm(query: str, facet_texts: list[str], report_b
     absence_source, absence_error = "llm", ""
     try:
         absence_raw = await asyncio.wait_for(
-            llm_call(_build_report_absence_prompt(query, facets, report_body)),
+            llm_call(
+                _build_report_absence_prompt(query, facets, report_body),
+                "report.report_absences",
+            ),
             timeout=_ANSWER_COVERAGE_TIMEOUT_S,
         )
     except Exception as exc:  # noqa: BLE001
@@ -737,7 +746,7 @@ async def confirm_declaration_items(query: str, items_text_list: list[str], llm_
     """plan/70 修法一第 2 步：逐条确认条目是不是用户原始问题问到的事。
 
     模块级函数：产品写报告流程与重放脚本都调它，保证是同一份逻辑。
-    llm_call 是 async (prompt: str) -> str。等待上限 _DECLARATION_GATE_TIMEOUT_S；
+    llm_call 是 async (prompt: str, purpose: str) -> str。等待上限 _DECLARATION_GATE_TIMEOUT_S；
     超时、出错、空文本、解析失败、条数或编号对不上 → 返回 (None, meta) 整次作废。
     返回 (按条目顺序的 bool 列表, meta{source, seconds, error})；
     source 取值：llm / fallback（skipped 只在没有任何条目时由调用方处理）。
@@ -748,7 +757,10 @@ async def confirm_declaration_items(query: str, items_text_list: list[str], llm_
     prompt = _build_declaration_gate_prompt(query, items)
     started = time.monotonic()
     try:
-        raw = await asyncio.wait_for(llm_call(prompt), timeout=_DECLARATION_GATE_TIMEOUT_S)
+        raw = await asyncio.wait_for(
+            llm_call(prompt, "report.declaration_gate"),
+            timeout=_DECLARATION_GATE_TIMEOUT_S,
+        )
     except Exception as exc:  # noqa: BLE001 —— 分诊需要留下错误名
         return None, {
             "source": "fallback",
@@ -904,18 +916,31 @@ class ReportGenerator:
     def _declaration_llm_call(self):
         """声明门用的模型入口（与答案核对同一后端与参数；成本回调照挂）。"""
         cfg = self.researcher.cfg
+        gateway = getattr(self.researcher, "gateway", None)
+        use_bound_callback = isinstance(gateway, ModelGateway)
+        if not use_bound_callback:
+            gateway = ModelGateway(cfg, events=None)
+        cost_callback = (
+            None if use_bound_callback else getattr(self.researcher, "add_costs", None)
+        )
 
-        async def llm_call(prompt: str) -> str:
-            response = await create_chat_completion(
-                messages=[{"role": "user", "content": prompt}],
+        async def llm_call(
+            prompt: str, purpose: str = "report.declaration_gate"
+        ) -> str:
+            outcome = await gateway.text(
+                ModelTier.FAST,
+                [{"role": "user", "content": prompt}],
+                purpose=purpose,
                 model=cfg.fast_llm_model,
                 llm_provider=cfg.fast_llm_provider,
                 temperature=0.2,
                 max_tokens=_ANSWER_COVERAGE_MAX_TOKENS,
                 llm_kwargs=getattr(cfg, "llm_kwargs", None),
-                cost_callback=self.researcher.add_costs,
+                cost_callback=cost_callback,
             )
-            return str(response or "")
+            if not outcome.ok:
+                raise RuntimeError(outcome.error_type or outcome.reason or "llm_error")
+            return str(outcome.text or "")
 
         return llm_call
 
@@ -1012,17 +1037,31 @@ class ReportGenerator:
             ctx.record_answer_coverage_meta(source="skipped", measured=False, seconds=0.0, error="")
             return
 
-        async def llm_call(prompt: str) -> str:
-            response = await create_chat_completion(
-                messages=[{"role": "user", "content": prompt}],
+        gateway = getattr(self.researcher, "gateway", None)
+        use_bound_callback = isinstance(gateway, ModelGateway)
+        if not use_bound_callback:
+            gateway = ModelGateway(cfg, events=None)
+        cost_callback = (
+            None if use_bound_callback else getattr(self.researcher, "add_costs", None)
+        )
+
+        async def llm_call(
+            prompt: str, purpose: str = "report.answer_coverage"
+        ) -> str:
+            outcome = await gateway.text(
+                ModelTier.FAST,
+                [{"role": "user", "content": prompt}],
+                purpose=purpose,
                 model=cfg.fast_llm_model,
                 llm_provider=cfg.fast_llm_provider,
                 temperature=0.2,
                 max_tokens=_ANSWER_COVERAGE_MAX_TOKENS,
                 llm_kwargs=getattr(cfg, "llm_kwargs", None),
-                cost_callback=self.researcher.add_costs,
+                cost_callback=cost_callback,
             )
-            return str(response or "")
+            if not outcome.ok:
+                raise RuntimeError(outcome.error_type or outcome.reason or "llm_error")
+            return str(outcome.text or "")
 
         statuses, meta = await check_answer_coverage_llm(
             query, [f.text for f in facets], body, llm_call

@@ -10,7 +10,7 @@ import re
 import json_repair
 
 from ..prompts import PromptFamily
-from ..utils.llm import create_chat_completion
+from ..tools.model_gateway import ModelGateway, ModelTier
 
 logger = logging.getLogger(__name__)
 
@@ -40,19 +40,24 @@ async def choose_agent(
     query = f"{parent_query} - {query}" if parent_query else f"{query}"
     response = None  # 初始化 response，确保其已定义
 
+    gateway = ModelGateway(cfg, events=None)
     try:
-        response = await create_chat_completion(
-            model=cfg.smart_llm_model,
-            messages=[
+        outcome = await gateway.text(
+            ModelTier.SMART,
+            [
                 {"role": "system", "content": f"{prompt_family.auto_agent_instructions()}"},
                 {"role": "user", "content": f"task: {query}"},
             ],
+            purpose="agent.select_role",
+            model=cfg.smart_llm_model,
             temperature=0.15,
+            max_tokens=4000,
             llm_provider=cfg.smart_llm_provider,
             llm_kwargs=cfg.llm_kwargs,
             cost_callback=cost_callback,
             **kwargs
         )
+        response = outcome.text if outcome.ok else None
 
         agent_dict = json.loads(response)
         return agent_dict["server"], agent_dict["agent_role_prompt"]

@@ -22,6 +22,7 @@ from gpt_researcher.context.model import FacetStatus
 from gpt_researcher.context.research_context import DECLARATION_HEADING, ResearchContext
 from gpt_researcher.stages import writer as writer_mod
 from gpt_researcher.stages.writer import ReportGenerator
+from gpt_researcher.tools.model_gateway import ModelOutcome
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "outputs" / "memory_eval_v4" / "scripts"))
@@ -131,17 +132,21 @@ def _write(monkeypatch, researcher, gate_reply, body: str = BODY) -> tuple[str, 
     async def _fake_generate(**kwargs):
         return body
 
-    async def _fake_llm(**kwargs):
-        prompt = kwargs["messages"][0]["content"]
-        if prompt.startswith(writer_mod._DECLARATION_GATE_PROMPT):
-            gate_calls.append(kwargs)
-            if isinstance(gate_reply, Exception):
-                raise gate_reply
-            return gate_reply
-        return "不该走到答案核对调用"
+    class _FakeGateway:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def text(self, tier, messages, **kwargs):
+            prompt = messages[0]["content"]
+            if prompt.startswith(writer_mod._DECLARATION_GATE_PROMPT):
+                gate_calls.append({**kwargs, "messages": messages})
+                if isinstance(gate_reply, Exception):
+                    raise gate_reply
+                return ModelOutcome(ok=True, text=gate_reply)
+            return ModelOutcome(ok=True, text="不该走到答案核对调用")
 
     monkeypatch.setattr(writer_mod, "generate_report", _fake_generate)
-    monkeypatch.setattr(writer_mod, "create_chat_completion", _fake_llm)
+    monkeypatch.setattr(writer_mod, "ModelGateway", _FakeGateway)
 
     async def _run() -> str:
         return await ReportGenerator(researcher).write_report()
@@ -355,7 +360,7 @@ def test_default_count_only_no_section_when_nothing_to_declare(monkeypatch) -> N
 def test_confirm_prompt_and_parse_roundtrip() -> None:
     captured: dict = {}
 
-    async def llm_call(prompt: str) -> str:
+    async def llm_call(prompt: str, purpose: str = "") -> str:
         captured["prompt"] = prompt
         return _gate_reply([True, False])
 
@@ -372,7 +377,7 @@ def test_confirm_prompt_and_parse_roundtrip() -> None:
 
 
 def test_confirm_empty_items_skips_call() -> None:
-    async def llm_call(prompt: str) -> str:  # pragma: no cover - 不应被调用
+    async def llm_call(prompt: str, purpose: str = "") -> str:  # pragma: no cover - 不应被调用
         raise AssertionError("没有条目时不得调模型")
 
     verdicts, meta = asyncio.run(writer_mod.confirm_declaration_items("q", [], llm_call))
@@ -380,13 +385,13 @@ def test_confirm_empty_items_skips_call() -> None:
 
 
 def test_confirm_failures_return_none() -> None:
-    async def bad_json(prompt: str) -> str:
+    async def bad_json(prompt: str, purpose: str = "") -> str:
         return "不是 JSON"
 
-    async def wrong_count(prompt: str) -> str:
+    async def wrong_count(prompt: str, purpose: str = "") -> str:
         return _gate_reply([True])
 
-    async def boom(prompt: str) -> str:
+    async def boom(prompt: str, purpose: str = "") -> str:
         raise RuntimeError("连接断了")
 
     for fn, error in ((bad_json, "parse_failed"), (wrong_count, "count_mismatch"),

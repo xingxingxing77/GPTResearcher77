@@ -124,6 +124,7 @@ class ModelGateway:
         llm_provider: str | None = None,
         llm_kwargs: dict[str, Any] | None = None,
         cost_callback: Callable[[float], None] | None = None,
+        attempt: int | None = None,
         **kwargs,
     ) -> ModelOutcome:
         tier = tier if isinstance(tier, ModelTier) else ModelTier(str(tier))
@@ -170,17 +171,16 @@ class ModelGateway:
 
         bus = self._bus()
         started = time.monotonic()
-        bus.emit(
-            EventKind.MODEL_CALL,
-            purpose,
-            data={
-                "tier": tier.value,
-                "purpose": purpose,
-                "model": chosen_model,
-                "stream": bool(stream),
-                "prompt_chars": sum(len(str(m.get("content", ""))) for m in messages),
-            },
-        )
+        call_data: dict[str, Any] = {
+            "tier": tier.value,
+            "purpose": purpose,
+            "model": chosen_model,
+            "stream": bool(stream),
+            "prompt_chars": sum(len(str(m.get("content", ""))) for m in messages),
+        }
+        if attempt is not None:
+            call_data["attempt"] = attempt
+        bus.emit(EventKind.MODEL_CALL, purpose, data=call_data)
         attempts_allowed = (
             int(max_attempts)
             if max_attempts is not None
@@ -285,21 +285,20 @@ class ModelGateway:
                 provider=str(chosen_provider or ""),
             )
         outcome.seconds = outcome.seconds or round(time.monotonic() - started, 4)
-        bus.emit(
-            EventKind.MODEL_RESULT,
-            purpose,
-            data={
-                "purpose": purpose,
-                "seconds": outcome.seconds,
-                "ok": outcome.ok,
-                "reason": outcome.reason,
-                "attempts": outcome.attempts,
-                "cost_usd": outcome.cost_usd,
-                "prompt_tokens": outcome.prompt_tokens,
-                "completion_tokens": outcome.completion_tokens,
-                "error_type": outcome.error_type,
-            },
-        )
+        result_data: dict[str, Any] = {
+            "purpose": purpose,
+            "seconds": outcome.seconds,
+            "ok": outcome.ok,
+            "reason": outcome.reason,
+            "attempts": outcome.attempts,
+            "cost_usd": outcome.cost_usd,
+            "prompt_tokens": outcome.prompt_tokens,
+            "completion_tokens": outcome.completion_tokens,
+            "error_type": outcome.error_type,
+        }
+        if attempt is not None:
+            result_data["attempt"] = attempt
+        bus.emit(EventKind.MODEL_RESULT, purpose, data=result_data)
         return outcome
 
     async def json(

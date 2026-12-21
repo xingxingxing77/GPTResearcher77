@@ -7,9 +7,9 @@ import os
 class TestQuickSearch(unittest.TestCase):
 
     @patch('gpt_researcher.agent.get_search_results', new_callable=AsyncMock)
-    @patch('gpt_researcher.agent.create_chat_completion', new_callable=AsyncMock)
+    @patch('gpt_researcher.tools.model_gateway.get_llm')
     @patch('langchain_openai.OpenAIEmbeddings')
-    def test_quick_search_no_summary(self, mock_embeddings, mock_create_chat, mock_search):
+    def test_quick_search_no_summary(self, mock_embeddings, mock_get_llm, mock_search):
         # 配置 mock
         mock_search.return_value = [{'title': 'Test Result', 'content': 'Content', 'url': 'http://test.com'}]
 
@@ -22,15 +22,15 @@ class TestQuickSearch(unittest.TestCase):
         # 验证
         self.assertEqual(len(results), 1)
         self.assertEqual(results[0]['title'], 'Test Result')
-        mock_create_chat.assert_not_called()
+        mock_get_llm.assert_not_called()
 
     @patch('gpt_researcher.agent.get_search_results', new_callable=AsyncMock)
-    @patch('gpt_researcher.agent.create_chat_completion', new_callable=AsyncMock)
+    @patch('gpt_researcher.tools.model_gateway.get_llm')
     @patch('langchain_openai.OpenAIEmbeddings')
-    def test_quick_search_with_summary(self, mock_embeddings, mock_create_chat, mock_search):
+    def test_quick_search_with_summary(self, mock_embeddings, mock_get_llm, mock_search):
         # 配置 mock
         mock_search.return_value = [{'title': 'Test Result', 'content': 'Content', 'url': 'http://test.com'}]
-        mock_create_chat.return_value = "This is a summary."
+        mock_get_llm.return_value.get_chat_response = AsyncMock(return_value="This is a summary.")
 
         # 初始化研究者
         researcher = GPTResearcher(query="test query")
@@ -40,7 +40,7 @@ class TestQuickSearch(unittest.TestCase):
 
         # 验证
         self.assertEqual(summary, "This is a summary.")
-        mock_create_chat.assert_called_once()
+        mock_get_llm.return_value.get_chat_response.assert_awaited_once()
 
     @patch('gpt_researcher.agent.get_search_results', new_callable=AsyncMock)
     @patch('langchain_openai.OpenAIEmbeddings')

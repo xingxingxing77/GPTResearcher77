@@ -56,15 +56,18 @@ async def test_golden_vectorstore(monkeypatch):
 @pytest.mark.asyncio
 async def test_golden_curated(monkeypatch):
     """web 路径 + cfg.curate_sources=True（LLM 重排）→ context 字符串（契约 C16）。"""
+    from gpt_researcher.llm_provider.generic.base import GenericLLMProvider
 
-    async def fake_curate_llm(*args, **kwargs):
+    async def fake_curate_response(self, messages, stream, websocket=None, **kwargs):
         from golden_harness import CURATED_LLM_RESPONSE
 
         return CURATED_LLM_RESPONSE
 
-    monkeypatch.setattr(
-        "gpt_researcher.utils.llm.create_chat_completion", fake_curate_llm
-    )
+    def _from_provider(cls, provider, chat_log=None, verbose=True, **kwargs):
+        return cls(llm=None, chat_log=None, verbose=False)
+
+    monkeypatch.setattr(GenericLLMProvider, "get_chat_response", fake_curate_response)
+    monkeypatch.setattr(GenericLLMProvider, "from_provider", classmethod(_from_provider))
     random.seed(RANDOM_SEED)
     researcher = build_web_researcher(monkeypatch, short_content=False)
     researcher.cfg.curate_sources = True

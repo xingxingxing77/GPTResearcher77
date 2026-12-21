@@ -33,7 +33,7 @@ def _normalize_sub_queries(parsed: Any, fallback_query: str) -> List[str]:
     if not queries and fallback_query.strip():
         return [fallback_query.strip()]
     return queries
-from ..utils.llm import create_chat_completion
+from ..tools.model_gateway import ModelGateway, ModelTier
 from ..prompts import PromptFamily
 from ..config import Config
 import logging
@@ -143,37 +143,54 @@ async def generate_sub_queries(
         context=context,
     )
 
-    try:
-        response = await create_chat_completion(
+    gateway = ModelGateway(cfg, events=None)
+    outcome = await gateway.text(
+        ModelTier.STRATEGIC,
+        [{"role": "user", "content": gen_queries_prompt}],
+        purpose="plan.sub_queries",
+        attempt=1,
+        model=cfg.strategic_llm_model,
+        llm_provider=cfg.strategic_llm_provider,
+        max_tokens=None,
+        llm_kwargs=cfg.llm_kwargs,
+        reasoning_effort=ReasoningEfforts.Medium.value,
+        cost_callback=cost_callback,
+        **kwargs
+    )
+    if outcome.ok:
+        response = outcome.text
+    else:
+        logger.warning(
+            f"战略 LLM 出错：{outcome.error_type or outcome.reason}。"
+            f"正使用 max_tokens={cfg.strategic_token_limit} 重试。"
+        )
+        logger.warning(f"参见 https://github.com/xingxingxing77/GPTResearcher77/issues/1022")
+        outcome = await gateway.text(
+            ModelTier.STRATEGIC,
+            [{"role": "user", "content": gen_queries_prompt}],
+            purpose="plan.sub_queries",
+            attempt=2,
             model=cfg.strategic_llm_model,
-            messages=[{"role": "user", "content": gen_queries_prompt}],
+            max_tokens=cfg.strategic_token_limit,
             llm_provider=cfg.strategic_llm_provider,
-            max_tokens=None,
             llm_kwargs=cfg.llm_kwargs,
-            reasoning_effort=ReasoningEfforts.Medium.value,
             cost_callback=cost_callback,
             **kwargs
         )
-    except Exception as e:
-        logger.warning(f"战略 LLM 出错：{e}。正使用 max_tokens={cfg.strategic_token_limit} 重试。")
-        logger.warning(f"参见 https://github.com/xingxingxing77/GPTResearcher77/issues/1022")
-        try:
-            response = await create_chat_completion(
-                model=cfg.strategic_llm_model,
-                messages=[{"role": "user", "content": gen_queries_prompt}],
-                max_tokens=cfg.strategic_token_limit,
-                llm_provider=cfg.strategic_llm_provider,
-                llm_kwargs=cfg.llm_kwargs,
-                cost_callback=cost_callback,
-                **kwargs
-            )
+        if outcome.ok:
+            response = outcome.text
             logger.warning(f"使用 max_tokens={cfg.strategic_token_limit} 重试成功。")
-        except Exception as e:
+        else:
             logger.warning(f"使用 max_tokens={cfg.strategic_token_limit} 重试失败。")
-            logger.warning(f"战略 LLM 出错：{e}。回退到 smart LLM。")
-            response = await create_chat_completion(
+            logger.warning(
+                f"战略 LLM 出错：{outcome.error_type or outcome.reason}。回退到 smart LLM。"
+            )
+            outcome = await gateway.text(
+                ModelTier.SMART,
+                [{"role": "user", "content": gen_queries_prompt}],
+                purpose="plan.sub_queries",
+                attempt=3,
                 model=cfg.smart_llm_model,
-                messages=[{"role": "user", "content": gen_queries_prompt}],
                 temperature=cfg.temperature,
                 max_tokens=cfg.smart_token_limit,
                 llm_provider=cfg.smart_llm_provider,
@@ -181,6 +198,11 @@ async def generate_sub_queries(
                 cost_callback=cost_callback,
                 **kwargs
             )
+            if not outcome.ok:
+                raise RuntimeError(
+                    f"未能从 {cfg.smart_llm_provider} API 获取响应"
+                )
+            response = outcome.text
 
     return _normalize_sub_queries(json_repair.loads(response), query)
 

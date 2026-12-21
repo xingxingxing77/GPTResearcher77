@@ -20,6 +20,7 @@ from gpt_researcher.context.model import FacetStatus
 from gpt_researcher.context.research_context import ResearchContext
 from gpt_researcher.stages import writer as writer_mod
 from gpt_researcher.stages.writer import ReportGenerator
+from gpt_researcher.tools.model_gateway import ModelOutcome
 
 HEADING = "## 未覆盖/未完成方面"
 SUMMARY_LINE = "- 答案覆盖检查未完成（超时或解析失败），报告是否回答了其余方面未经逐项核对"
@@ -195,18 +196,22 @@ def _write(monkeypatch, researcher, body: str, llm_reply, timeout: bool = False)
     async def _fake_generate(**kwargs):
         return body
 
-    async def _fake_llm(**kwargs):
-        messages = kwargs.get("messages") or []
-        prompt = str(messages[0].get("content") or "") if messages else ""
-        if prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT):
-            captured["llm"] = kwargs
-        if isinstance(llm_reply, Exception):
-            raise llm_reply
-        if isinstance(llm_reply, dict):
-            if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
-                return llm_reply.get("absence", "")
-            return llm_reply.get("main", "")
-        return llm_reply
+    class _FakeGateway:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def text(self, tier, messages, **kwargs):
+            call = {**kwargs, "messages": messages}
+            prompt = str(messages[0].get("content") or "") if messages else ""
+            if prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT):
+                captured["llm"] = call
+            if isinstance(llm_reply, Exception):
+                raise llm_reply
+            if isinstance(llm_reply, dict):
+                if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
+                    return ModelOutcome(ok=True, text=llm_reply.get("absence", ""))
+                return ModelOutcome(ok=True, text=llm_reply.get("main", ""))
+            return ModelOutcome(ok=True, text=llm_reply)
 
     async def _timeout(coro, timeout=None):
         captured["timeout"] = timeout
@@ -214,7 +219,7 @@ def _write(monkeypatch, researcher, body: str, llm_reply, timeout: bool = False)
         raise asyncio.TimeoutError()
 
     monkeypatch.setattr(writer_mod, "generate_report", _fake_generate)
-    monkeypatch.setattr(writer_mod, "create_chat_completion", _fake_llm)
+    monkeypatch.setattr(writer_mod, "ModelGateway", _FakeGateway)
     if timeout:
         monkeypatch.setattr(asyncio, "wait_for", _timeout)
 
@@ -663,7 +668,7 @@ def test_quote_in_report_raw_mode_when_normalization_off(monkeypatch) -> None:
 
 
 def _coverage_run(facet: str, body: str, slots: list[dict]):
-    async def llm_call(prompt: str) -> str:
+    async def llm_call(prompt: str, purpose: str = "") -> str:
         if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
             return _items_reply([])
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
@@ -678,7 +683,7 @@ def _coverage_run_sequence(facet: str, body: str, first: list[dict], retry_reply
     """第一次核对给 first，补齐请求给 retry_reply；返回 (statuses, meta, prompts)。"""
     prompts: list[str] = []
 
-    async def llm_call(prompt: str) -> str:
+    async def llm_call(prompt: str, purpose: str = "") -> str:
         prompts.append(prompt)
         if prompt.startswith(writer_mod._ANSWER_SLOT_RETRY_PROMPT):
             return retry_reply
@@ -882,7 +887,7 @@ def test_retry_bad_item_is_dropped_without_discarding_the_facet() -> None:
 
 
 def test_retry_timeout_keeps_partial_and_does_not_raise() -> None:
-    async def llm_call(prompt: str) -> str:
+    async def llm_call(prompt: str, purpose: str = "") -> str:
         if prompt.startswith(writer_mod._ANSWER_SLOT_RETRY_PROMPT):
             raise asyncio.TimeoutError()
         if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
@@ -1143,7 +1148,7 @@ def test_parse_rejects_bad_top_level_shapes_and_indexes() -> None:
 
 
 def test_missing_slots_field_only_unknowns_that_facet() -> None:
-    async def llm_call(prompt: str) -> str:
+    async def llm_call(prompt: str, purpose: str = "") -> str:
         if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
             return _items_reply([], [])
         return _reply([
@@ -1306,7 +1311,7 @@ def test_prompt_does_not_have_lax_multipart_rule() -> None:
 
 
 def test_check_answer_coverage_llm_keeps_raw_quotes_and_statuses() -> None:
-    async def llm_call(prompt: str) -> str:
+    async def llm_call(prompt: str, purpose: str = "") -> str:
         if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
             return _items_reply([], [], [])
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
@@ -1329,13 +1334,13 @@ def test_check_answer_coverage_llm_keeps_raw_quotes_and_statuses() -> None:
 
 
 def test_check_answer_coverage_llm_failure_paths() -> None:
-    async def bad_json(prompt: str) -> str:
+    async def bad_json(prompt: str, purpose: str = "") -> str:
         return "不是 JSON"
 
-    async def empty(prompt: str) -> str:
+    async def empty(prompt: str, purpose: str = "") -> str:
         return ""
 
-    async def boom(prompt: str) -> str:
+    async def boom(prompt: str, purpose: str = "") -> str:
         raise RuntimeError("连接断了")
 
     for fn, error in ((bad_json, "parse_failed"), (empty, "empty_response"), (boom, "RuntimeError")):
@@ -1788,7 +1793,7 @@ def _facet_with_absences(index: int, slots: list[dict], absences: list[dict]) ->
 
 
 def _run_coverage_with_absences(facet: str, body: str, row: dict):
-    async def llm_call(prompt: str) -> str:
+    async def llm_call(prompt: str, purpose: str = "") -> str:
         if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
             return _items_reply(row.get("report_absences") or [])
         assert prompt.startswith(writer_mod._ANSWER_COVERAGE_PROMPT)
@@ -1926,7 +1931,7 @@ def test_report_absence_rule_is_shape_agnostic(monkeypatch, list_facets, name) -
 
 
 def test_absence_extractor_timeout_keeps_main_result() -> None:
-    async def llm_call(prompt: str) -> str:
+    async def llm_call(prompt: str, purpose: str = "") -> str:
         if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
             raise asyncio.TimeoutError()
         return _reply([_facet_slots(0, _slot("原料来源", "met", "已披露原料来源。"))])
@@ -1941,7 +1946,7 @@ def test_absence_extractor_timeout_keeps_main_result() -> None:
 
 
 def test_absence_extractor_invalid_json_keeps_main_result() -> None:
-    async def llm_call(prompt: str) -> str:
+    async def llm_call(prompt: str, purpose: str = "") -> str:
         if prompt.startswith(writer_mod._REPORT_ABSENCE_PROMPT):
             return "不是 JSON"
         return _reply([_facet_slots(0, _slot("原料来源", "met", "已披露原料来源。"))])

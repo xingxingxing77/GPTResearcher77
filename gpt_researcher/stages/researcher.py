@@ -22,6 +22,7 @@ from ..tools.adapters.memory import MemoryRecallTool, MemoryWriteTool
 from ..tools.adapters.search import SearchTool
 from ..tools.contract import ToolCall
 from ..tools.executor import RunContext, ToolExecutor
+from ..tools.model_gateway import ModelGateway, ModelTier
 from ..tools.registry import (
     RetrieverSpec,
     is_mcp_retriever,
@@ -61,7 +62,6 @@ from ..document import DocumentLoader, LangChainDocumentLoader, OnlineDocumentLo
 from ..memory.episodic import RunSnapshot
 from ..retrieval.multi_source import MultiSourceOrchestrator
 from ..utils.enum import ReportSource, ReportType
-from ..utils.llm import create_chat_completion
 from ..utils.logging_config import get_task_json_handler
 
 # plan/62：按 asyncio 子任务隔离的检索错误桶（None = 未开启工作记忆）
@@ -590,20 +590,27 @@ class ResearchConductor:
             )
         )
         started = time.monotonic()
+        gateway = getattr(self.researcher, "gateway", None)
+        cost_callback = None
+        if not isinstance(gateway, ModelGateway):
+            gateway = ModelGateway(cfg, events=None)
+            cost_callback = getattr(self.researcher, "add_costs", None)
         try:
             async with get_event_bus_for(self.researcher).span(
                 "plan.coverage",
                 parent=getattr(self.researcher, "parent_query", "") or "",
             ):
-                response = await asyncio.wait_for(
-                    create_chat_completion(
-                        messages=[{"role": "user", "content": prompt}],
+                outcome = await asyncio.wait_for(
+                    gateway.text(
+                        ModelTier.FAST,
+                        [{"role": "user", "content": prompt}],
+                        purpose="plan.coverage",
                         model=cfg.fast_llm_model,
                         llm_provider=cfg.fast_llm_provider,
                         temperature=0.2,
                         max_tokens=_PLAN_COVERAGE_MAX_TOKENS,
                         llm_kwargs=cfg.llm_kwargs,
-                        cost_callback=self.researcher.add_costs,
+                        cost_callback=cost_callback,
                     ),
                     timeout=_PLAN_COVERAGE_TIMEOUT_S,
                 )
@@ -625,6 +632,26 @@ class ResearchConductor:
                 "dropped_facets": 0,
             }
             return facets, supplements, meta
+        if not outcome.ok:
+            elapsed = round(time.monotonic() - started, 1)
+            error_type = outcome.error_type or "RuntimeError"
+            self.logger.warning(
+                f"计划覆盖检查失败（{elapsed}s），降级规则方面并兜底补充："
+                f"{error_type}: {outcome.reason}"
+            )
+            facets = _fallback_facets(query)
+            supplements = []
+            reasons = _backfill_supplements(facets, planned_sub_queries, supplements)
+            meta = {
+                "source": "fallback",
+                "measured": False,
+                "seconds": elapsed,
+                "error": error_type,
+                "backfill_reasons": ["check_failed"] + reasons,
+                "dropped_facets": 0,
+            }
+            return facets, supplements, meta
+        response = outcome.text
         parsed = _parse_plan_coverage(response, planned_sub_queries)
         elapsed = round(time.monotonic() - started, 1)
         if parsed is None:
@@ -1477,6 +1504,7 @@ class ResearchConductor:
         enabled = bool(getattr(cfg, "working_memory_llm_rewrite", True))
         provider = str(getattr(cfg, "fast_llm_provider", "") or "")
         model = str(getattr(cfg, "fast_llm_model", "") or "")
+        gateway = ModelGateway(cfg, events=None)
         meta: dict = {
             "enabled": enabled,
             "gaps": 0,
@@ -1588,14 +1616,16 @@ class ResearchConductor:
                     active["now"] += 1
                     active["max"] = max(active["max"], active["now"])
                     try:
-                        response = await asyncio.wait_for(
-                            create_chat_completion(
-                                messages=[
+                        outcome = await asyncio.wait_for(
+                            gateway.text(
+                                ModelTier.FAST,
+                                [
                                     {
                                         "role": "user",
                                         "content": f"{LLM_REWRITE_PROMPT}\n\n问题：{sub_query}",
                                     }
                                 ],
+                                purpose="recovery.llm_rewrite",
                                 model=model or None,
                                 llm_provider=provider or None,
                                 temperature=0.2,
@@ -1607,7 +1637,11 @@ class ResearchConductor:
                         )
                     finally:
                         active["now"] -= 1
-                return response
+                if not outcome.ok:
+                    attempt["status"] = "llm_error"
+                    attempt["error"] = outcome.error_type or "llm_error"
+                    return None
+                return outcome.text
             except asyncio.TimeoutError:
                 attempt["status"] = "llm_timeout"
                 attempt["error"] = "TimeoutError"

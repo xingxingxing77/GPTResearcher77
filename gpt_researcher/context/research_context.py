@@ -218,11 +218,24 @@ class ResearchContext:
                 events=deps.events,
             )
 
-    def _llm_call(self, **kwargs: Any) -> Any:
-        """trust 用的 LLM 入口：默认走 utils.llm.create_chat_completion。"""
-        from ..utils.llm import create_chat_completion
+    async def _llm_call(self, **kwargs: Any) -> Any:
+        """trust 用的 LLM 入口：走 ModelGateway（用途标签 context.trust_curate）。"""
+        from ..tools.model_gateway import ModelGateway, ModelTier
 
-        return create_chat_completion(**kwargs)
+        cfg = getattr(self._deps, "cfg", None) if self._deps is not None else None
+        gateway = ModelGateway(cfg, events=None)
+        messages = kwargs.pop("messages", None) or []
+        outcome = await gateway.text(
+            ModelTier.SMART,
+            messages,
+            purpose="context.trust_curate",
+            **kwargs,
+        )
+        if outcome.ok:
+            return outcome.text
+        raise RuntimeError(
+            f"未能从 {kwargs.get('llm_provider')} API 获取响应"
+        )
 
     # ------------------------------------------------------------------ 写回
 

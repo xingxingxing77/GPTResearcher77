@@ -27,11 +27,15 @@ class _Cfg:
 async def test_generate_report_prompt_contains_isolation_and_declaration(monkeypatch):
     captured = {}
 
-    async def fake_llm(*args, **kwargs):
-        captured["messages"] = kwargs.get("messages")
-        return "# 报告\n\n引用 [1]"
+    class _Provider:
+        async def get_chat_response(self, messages, stream, websocket=None, **kwargs):
+            captured["messages"] = messages
+            return "# 报告\n\n引用 [1]"
 
-    monkeypatch.setattr("gpt_researcher.actions.report_generation.create_chat_completion", fake_llm)
+    monkeypatch.setattr(
+        "gpt_researcher.tools.model_gateway.get_llm",
+        lambda provider, **kwargs: _Provider(),
+    )
 
     context_text = (
         "来源：https://src.example/\n标题：来源一\n内容：研究材料正文\n"
@@ -66,13 +70,21 @@ async def test_generate_report_fallback_retry_keeps_declaration(monkeypatch):
     """首次调用失败后的重试分支同样携带声明。"""
     calls = []
 
-    async def flaky_llm(*args, **kwargs):
-        calls.append(kwargs.get("messages"))
-        if len(calls) == 1:
-            raise RuntimeError("首次失败")
-        return "# 报告"
+    async def _no_sleep(*args, **kwargs):
+        return None
 
-    monkeypatch.setattr("gpt_researcher.actions.report_generation.create_chat_completion", flaky_llm)
+    class _FlakyProvider:
+        async def get_chat_response(self, messages, stream, websocket=None, **kwargs):
+            calls.append(messages)
+            if len(calls) == 1:
+                raise RuntimeError("首次失败")
+            return "# 报告"
+
+    monkeypatch.setattr(
+        "gpt_researcher.tools.model_gateway.get_llm",
+        lambda provider, **kwargs: _FlakyProvider(),
+    )
+    monkeypatch.setattr("gpt_researcher.tools.model_gateway._sleep", _no_sleep)
 
     await generate_report(
         query="q",
@@ -105,10 +117,14 @@ async def test_generate_report_emits_render_metrics_to_task_handler(monkeypatch)
 
     handler = _Handler()
 
-    async def fake_llm(*args, **kwargs):
-        return "# 报告\n\n引用 [1]"
+    class _Provider:
+        async def get_chat_response(self, messages, stream, websocket=None, **kwargs):
+            return "# 报告\n\n引用 [1]"
 
-    monkeypatch.setattr("gpt_researcher.actions.report_generation.create_chat_completion", fake_llm)
+    monkeypatch.setattr(
+        "gpt_researcher.tools.model_gateway.get_llm",
+        lambda provider, **kwargs: _Provider(),
+    )
     token = set_task_json_handler(handler)
     try:
         await generate_report(
@@ -135,10 +151,14 @@ async def test_generate_report_emits_render_metrics_to_task_handler(monkeypatch)
 
 @pytest.mark.asyncio
 async def test_generate_report_appends_numbered_references(monkeypatch):
-    async def fake_llm(*args, **kwargs):
-        return "# 报告\n\n正文引用 [1]。\n"
+    class _Provider:
+        async def get_chat_response(self, messages, stream, websocket=None, **kwargs):
+            return "# 报告\n\n正文引用 [1]。\n"
 
-    monkeypatch.setattr("gpt_researcher.actions.report_generation.create_chat_completion", fake_llm)
+    monkeypatch.setattr(
+        "gpt_researcher.tools.model_gateway.get_llm",
+        lambda provider, **kwargs: _Provider(),
+    )
 
     report = await generate_report(
         query="测试查询",

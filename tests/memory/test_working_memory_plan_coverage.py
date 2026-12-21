@@ -428,19 +428,21 @@ def test_plan68_timeout_is_shape_independent(monkeypatch) -> None:
         coro.close()
         raise asyncio.TimeoutError()
 
-    def _fake_llm(**kwargs):
-        captured["max_tokens"] = kwargs.get("max_tokens")
-        captured["prompt"] = kwargs["messages"][0]["content"]
+    class _FakeGateway:
+        def __init__(self, *args, **kwargs):
+            pass
 
-        async def _coro():
-            return "{}"
+        def text(self, tier, messages, **kwargs):
+            captured["max_tokens"] = kwargs.get("max_tokens")
+            captured["prompt"] = messages[0]["content"]
 
-        return _coro()
+            async def _coro():
+                return None
+
+            return _coro()
 
     monkeypatch.setattr(asyncio, "wait_for", _capture_wait_for)
-    monkeypatch.setattr(
-        researcher_mod, "create_chat_completion", _fake_llm
-    )
+    monkeypatch.setattr(researcher_mod, "ModelGateway", _FakeGateway)
 
     for shape, query in _SHAPE_FIXTURES.items():
         captured.clear()
@@ -472,17 +474,21 @@ def test_plan81_prompt_is_shape_independent(monkeypatch) -> None:
         coro.close()
         raise asyncio.TimeoutError()
 
-    def _fake_llm(**kwargs):
-        prompt = kwargs["messages"][0]["content"]
-        prompts[prompt.split("原始任务：", 1)[1].split("\n", 1)[0]] = prompt
+    class _FakeGateway:
+        def __init__(self, *args, **kwargs):
+            pass
 
-        async def _coro():
-            return "{}"
+        def text(self, tier, messages, **kwargs):
+            prompt = messages[0]["content"]
+            prompts[prompt.split("原始任务：", 1)[1].split("\n", 1)[0]] = prompt
 
-        return _coro()
+            async def _coro():
+                return None
+
+            return _coro()
 
     monkeypatch.setattr(asyncio, "wait_for", _raise_timeout)
-    monkeypatch.setattr(researcher_mod, "create_chat_completion", _fake_llm)
+    monkeypatch.setattr(researcher_mod, "ModelGateway", _FakeGateway)
 
     for query in _SHAPE_FIXTURES.values():
         asyncio.run(

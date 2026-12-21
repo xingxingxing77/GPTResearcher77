@@ -24,7 +24,33 @@ from gpt_researcher.context.weak_evidence import (
     source_chunks,
 )
 from gpt_researcher.stages.researcher import ResearchConductor
+from gpt_researcher.tools.model_gateway import ModelOutcome
 import gpt_researcher.stages.researcher as researcher_module
+
+
+class _FakeGateway:
+    """把旧的假模型函数适配成网关替身（保留入参，异常转成失败结局）。"""
+
+    def __init__(self, fake_llm):
+        self._fake_llm = fake_llm
+
+    async def text(self, tier, messages, **kwargs):
+        call = {**kwargs, "messages": messages}
+        try:
+            text = await self._fake_llm(**call)
+        except AssertionError:
+            raise
+        except Exception as exc:  # noqa: BLE001 —— 模拟网关的失败结局
+            return ModelOutcome(ok=False, reason="error", error_type=type(exc).__name__)
+        return ModelOutcome(ok=True, text=text)
+
+
+def _install_fake_llm(monkeypatch, fake_llm) -> None:
+    monkeypatch.setattr(
+        researcher_module,
+        "ModelGateway",
+        lambda *args, **kwargs: _FakeGateway(fake_llm),
+    )
 
 
 def _doc(url: str, title: str, content: str) -> SourceDocument:
@@ -354,7 +380,7 @@ def test_bounded_rewrite_recovers_gap_once_and_records_fields(monkeypatch) -> No
             return "rewrite context body"
         raise AssertionError("成功拿到证据后不应继续尝试下一条改写查询")
 
-    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    _install_fake_llm(monkeypatch, fake_llm)
     conductor._process_sub_query = fake_process
     results = asyncio.run(
         conductor._apply_bounded_llm_rewrite(["rewrite question"], [""], None, [])
@@ -414,7 +440,7 @@ def test_bounded_rewrite_timeout_error_parse_failure_keep_gap(monkeypatch) -> No
                 raise RuntimeError("llm down")
             return "not json"
 
-        monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+        _install_fake_llm(monkeypatch, fake_llm)
         if mode == "timeout":
             monkeypatch.setattr(researcher_module, "LLM_REWRITE_TIMEOUT_S", 0.01)
         else:
@@ -453,7 +479,7 @@ def test_bounded_rewrite_rejects_weak_new_evidence(monkeypatch) -> None:
         rc.link_evidence(entry.query_id, added)
         return "unrelated context"
 
-    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    _install_fake_llm(monkeypatch, fake_llm)
     conductor._process_sub_query = fake_process
     results = asyncio.run(
         conductor._apply_bounded_llm_rewrite(["rewrite question"], [""], None, [])
@@ -492,7 +518,7 @@ def test_bounded_rewrite_no_new_evidence_keeps_prior_weak_gap(monkeypatch) -> No
     ):
         return ""
 
-    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    _install_fake_llm(monkeypatch, fake_llm)
     conductor._process_sub_query = fake_process
     results = asyncio.run(
         conductor._apply_bounded_llm_rewrite(["alias gap question"], ["weak ctx"], None, [])
@@ -522,7 +548,7 @@ def test_bounded_rewrite_caps_three_gaps_per_task(monkeypatch) -> None:
     async def fake_llm(**kwargs):
         return "[]"
 
-    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    _install_fake_llm(monkeypatch, fake_llm)
     asyncio.run(
         conductor._apply_bounded_llm_rewrite(queries, [""] * len(queries), None, [])
     )
@@ -555,7 +581,7 @@ def test_bounded_rewrite_parallel_calls_up_to_three_gaps(monkeypatch) -> None:
         finally:
             active["now"] -= 1
 
-    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    _install_fake_llm(monkeypatch, fake_llm)
     started = time.monotonic()
     results = asyncio.run(
         conductor._apply_bounded_llm_rewrite(queries, [""] * len(queries), None, [])
@@ -621,7 +647,7 @@ def test_bounded_rewrite_total_timeout_keeps_fast_gaps_and_drops_pending(
             return "fast rewrite context"
         raise AssertionError("超时或解析失败的缺口不应触发检索")
 
-    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    _install_fake_llm(monkeypatch, fake_llm)
     monkeypatch.setattr(researcher_module, "LLM_REWRITE_TOTAL_TIMEOUT_S", 0.08)
     monkeypatch.setattr(researcher_module, "LLM_REWRITE_TIMEOUT_S", 10.0)
     conductor._process_sub_query = fake_process
@@ -668,7 +694,7 @@ def test_bounded_rewrite_total_timeout_abandons_all_pending(monkeypatch) -> None
         await asyncio.sleep(0.3)
         return '["late query"]'
 
-    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    _install_fake_llm(monkeypatch, fake_llm)
     monkeypatch.setattr(researcher_module, "LLM_REWRITE_TOTAL_TIMEOUT_S", 0.05)
     monkeypatch.setattr(researcher_module, "LLM_REWRITE_TIMEOUT_S", 10.0)
     started = time.monotonic()
@@ -728,7 +754,7 @@ def test_bounded_rewrite_per_gap_timeout_and_error_isolated(monkeypatch) -> None
             return "recovered context"
         raise AssertionError("超时或失败的缺口不应触发检索")
 
-    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    _install_fake_llm(monkeypatch, fake_llm)
     monkeypatch.setattr(researcher_module, "LLM_REWRITE_TIMEOUT_S", 0.03)
     monkeypatch.setattr(researcher_module, "LLM_REWRITE_TOTAL_TIMEOUT_S", 10.0)
     conductor._process_sub_query = fake_process
@@ -776,7 +802,7 @@ def test_bounded_rewrite_budget_caps_gaps_calls_and_queries(monkeypatch) -> None
     ):
         return ""
 
-    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    _install_fake_llm(monkeypatch, fake_llm)
     conductor._process_sub_query = fake_process
     results = asyncio.run(
         conductor._apply_bounded_llm_rewrite(
@@ -808,7 +834,7 @@ def test_bounded_rewrite_switch_off(monkeypatch) -> None:
     async def fail_if_called(**kwargs):
         raise AssertionError("关闭开关时不应调用模型")
 
-    monkeypatch.setattr(researcher_module, "create_chat_completion", fail_if_called)
+    _install_fake_llm(monkeypatch, fail_if_called)
     results = asyncio.run(
         conductor._apply_bounded_llm_rewrite(["rewrite question"], [""], None, [])
     )
@@ -845,7 +871,7 @@ def test_gap_recovery_runs_detection_then_semantic_then_rewrite(monkeypatch) -> 
     async def fake_llm(**kwargs):
         return "[]"
 
-    monkeypatch.setattr(researcher_module, "create_chat_completion", fake_llm)
+    _install_fake_llm(monkeypatch, fake_llm)
     results = asyncio.run(
         conductor._apply_gap_recovery(
             ["q_strong", "q_weak", "unmatched gap"],

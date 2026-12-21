@@ -7,7 +7,7 @@ from ..context.renderer import (
     append_numbered_references,
     render_evidence,
 )
-from ..utils.llm import create_chat_completion
+from ..tools.model_gateway import ModelGateway, ModelTier
 from ..utils.logger import get_formatted_logger
 from ..utils.logging_config import get_task_json_handler
 from ..prompts import PromptFamily, get_prompt_by_report_type
@@ -79,9 +79,10 @@ async def write_report_introduction(
     try:
         # M4：引言与正文共用 plain/tagged 渲染模式与预算
         rendered_text, _ = _prepare_report_context(context, config, purpose="introduction")
-        introduction = await create_chat_completion(
-            model=config.smart_llm_model,
-            messages=[
+        gateway = ModelGateway(config, events=None)
+        outcome = await gateway.text(
+            ModelTier.SMART,
+            [
                 {"role": "system", "content": f"{agent_role_prompt}"},
                 {"role": "user", "content": prompt_family.generate_report_introduction(
                     question=query,
@@ -89,6 +90,8 @@ async def write_report_introduction(
                     language=config.language
                 )},
             ],
+            purpose="report.introduction",
+            model=config.smart_llm_model,
             temperature=0.25,
             llm_provider=config.smart_llm_provider,
             stream=True,
@@ -98,7 +101,12 @@ async def write_report_introduction(
             cost_callback=cost_callback,
             **kwargs
         )
-        return introduction
+        if not outcome.ok:
+            logger.error(
+                f"生成报告引言时出错：{outcome.error_type or outcome.reason}"
+            )
+            return ""
+        return outcome.text
     except Exception as e:
         logger.error(f"生成报告引言时出错：{e}")
     return ""
@@ -130,9 +138,10 @@ async def write_conclusion(
         str: 生成的结论。
     """
     try:
-        conclusion = await create_chat_completion(
-            model=config.smart_llm_model,
-            messages=[
+        gateway = ModelGateway(config, events=None)
+        outcome = await gateway.text(
+            ModelTier.SMART,
+            [
                 {"role": "system", "content": f"{agent_role_prompt}"},
                 {
                     "role": "user",
@@ -141,6 +150,8 @@ async def write_conclusion(
                                                                         language=config.language),
                 },
             ],
+            purpose="report.conclusion",
+            model=config.smart_llm_model,
             temperature=0.25,
             llm_provider=config.smart_llm_provider,
             stream=True,
@@ -150,7 +161,10 @@ async def write_conclusion(
             cost_callback=cost_callback,
             **kwargs
         )
-        return conclusion
+        if not outcome.ok:
+            logger.error(f"撰写结论时出错：{outcome.error_type or outcome.reason}")
+            return ""
+        return outcome.text
     except Exception as e:
         logger.error(f"撰写结论时出错：{e}")
     return ""
@@ -180,12 +194,15 @@ async def summarize_url(
         str: 摘要后的内容。
     """
     try:
-        summary = await create_chat_completion(
-            model=config.smart_llm_model,
-            messages=[
+        gateway = ModelGateway(config, events=None)
+        outcome = await gateway.text(
+            ModelTier.SMART,
+            [
                 {"role": "system", "content": f"{role}"},
                 {"role": "user", "content": f"Summarize the following content from {url}:\n\n{content}"},
             ],
+            purpose="report.summarize_url",
+            model=config.smart_llm_model,
             temperature=0.25,
             llm_provider=config.smart_llm_provider,
             stream=True,
@@ -195,7 +212,10 @@ async def summarize_url(
             cost_callback=cost_callback,
             **kwargs
         )
-        return summary
+        if not outcome.ok:
+            logger.error(f"总结 URL 时出错：{outcome.error_type or outcome.reason}")
+            return ""
+        return outcome.text
     except Exception as e:
         logger.error(f"总结 URL 时出错：{e}")
     return ""
@@ -234,13 +254,16 @@ async def generate_draft_section_titles(
         List[str]: 生成的章节标题列表。
     """
     try:
-        section_titles = await create_chat_completion(
-            model=config.smart_llm_model,
-            messages=[
+        gateway = ModelGateway(config, events=None)
+        outcome = await gateway.text(
+            ModelTier.SMART,
+            [
                 {"role": "system", "content": f"{role}"},
                 {"role": "user", "content": prompt_family.generate_draft_titles_prompt(
                     current_subtopic, query, context)},
             ],
+            purpose="report.section_titles",
+            model=config.smart_llm_model,
             temperature=0.25,
             llm_provider=config.smart_llm_provider,
             stream=True,
@@ -250,7 +273,12 @@ async def generate_draft_section_titles(
             cost_callback=cost_callback,
             **kwargs
         )
-        return section_titles.split("\n")
+        if not outcome.ok:
+            logger.error(
+                f"生成草稿章节标题时出错：{outcome.error_type or outcome.reason}"
+            )
+            return []
+        return outcome.text.split("\n")
     except Exception as e:
         logger.error(f"生成草稿章节标题时出错：{e}")
     return []
@@ -338,13 +366,34 @@ async def generate_report(
 {images_info}
 
 请把每张图片单独放在相关章节标题或段落之后的一行。在所有能增加内容价值的地方使用可用图片。"""
-    try:
-        report = await create_chat_completion(
-            model=cfg.smart_llm_model,
-            messages=[
-                {"role": "system", "content": system_prefix},
-                {"role": "user", "content": content},
+    gateway = ModelGateway(cfg, events=None)
+    outcome = await gateway.text(
+        ModelTier.SMART,
+        [
+            {"role": "system", "content": system_prefix},
+            {"role": "user", "content": content},
+        ],
+        purpose="report.write",
+        model=cfg.smart_llm_model,
+        temperature=0.35,
+        llm_provider=cfg.smart_llm_provider,
+        stream=True,
+        websocket=websocket,
+        max_tokens=cfg.smart_token_limit,
+        llm_kwargs=cfg.llm_kwargs,
+        cost_callback=cost_callback,
+        **kwargs
+    )
+    if outcome.ok:
+        report = outcome.text
+    else:
+        outcome = await gateway.text(
+            ModelTier.SMART,
+            [
+                {"role": "user", "content": f"{system_prefix}\n\n{content}"},
             ],
+            purpose="report.write",
+            model=cfg.smart_llm_model,
             temperature=0.35,
             llm_provider=cfg.smart_llm_provider,
             stream=True,
@@ -354,24 +403,10 @@ async def generate_report(
             cost_callback=cost_callback,
             **kwargs
         )
-    except Exception:
-        try:
-            report = await create_chat_completion(
-                model=cfg.smart_llm_model,
-                messages=[
-                    {"role": "user", "content": f"{system_prefix}\n\n{content}"},
-                ],
-                temperature=0.35,
-                llm_provider=cfg.smart_llm_provider,
-                stream=True,
-                websocket=websocket,
-                max_tokens=cfg.smart_token_limit,
-                llm_kwargs=cfg.llm_kwargs,
-                cost_callback=cost_callback,
-                **kwargs
-            )
-        except Exception as e:
-            logger.error("生成报告时出错：%s", e)
+        if outcome.ok:
+            report = outcome.text
+        else:
+            logger.error("生成报告时出错：%s", outcome.error_type or outcome.reason)
 
     if report and report_type != "subtopic_report":
         # 子主题报告会拼进 detailed 报告，避免每个子主题各带一份 References
