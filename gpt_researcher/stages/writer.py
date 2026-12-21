@@ -910,10 +910,28 @@ class ReportGenerator:
         if getattr(self.researcher.cfg, "answer_gap_closure", False) and (
             self.researcher.report_type != "subtopic_report"
         ):
+            def _ctx_text(value):
+                if isinstance(value, list):
+                    return " ".join(str(item) for item in value)
+                return str(value or "")
+
+            closure_context_before = _ctx_text(self.researcher.context)
+
             async def _regenerate(instruction: str) -> str:
                 params = report_params.copy()
                 params["websocket"] = None
-                params["context"] = self.researcher.context
+                if ext_context:
+                    current = _ctx_text(self.researcher.context)
+                    pieces = (
+                        current[len(closure_context_before):].strip()
+                        if current.startswith(closure_context_before)
+                        else ""
+                    )
+                    params["context"] = (
+                        f"{ext_context} {pieces}".strip() if pieces else ext_context
+                    )
+                else:
+                    params["context"] = self.researcher.context
                 previous = str(params.get("extra_system_instruction") or "")
                 params["extra_system_instruction"] = (
                     f"{previous}\n\n{instruction}" if previous else instruction

@@ -357,6 +357,37 @@ async def test_writer_sends_report_complete_and_regenerate_disables_websocket(mo
 
 
 @pytest.mark.asyncio
+async def test_writer_closure_preserves_external_context(monkeypatch):
+    ctx = _first_state()
+    researcher = _FakeResearcher(ctx)
+    researcher.get_research_images = lambda: []
+    researcher.add_costs = lambda *a, **k: None
+    calls = []
+
+    async def fake_generate(**kwargs):
+        calls.append(kwargs)
+        return "第一稿报告" if len(calls) == 1 else "第二稿报告"
+
+    check_calls = {"n": 0}
+
+    async def fake_check(report):
+        check_calls["n"] += 1
+        if check_calls["n"] == 1:
+            _set_second_answers(ctx, ["answered", "missing"])
+        else:
+            _set_second_answers(ctx, ["answered", "answered"])
+        ctx.record_answer_coverage_meta(source="llm", measured=True, seconds=0.1, error="")
+
+    monkeypatch.setattr(writer_mod, "generate_report", fake_generate)
+    reporter = writer_mod.ReportGenerator(researcher)
+    monkeypatch.setattr(reporter, "_check_answer_coverage", fake_check)
+    result = await reporter.write_report(ext_context="外部上下文")
+    assert result == "第二稿报告"
+    assert calls[0]["context"] == "外部上下文"
+    assert calls[1]["context"] == "外部上下文"
+
+
+@pytest.mark.asyncio
 async def test_writer_skips_closure_for_subtopic_report(monkeypatch):
     ctx = _first_state()
     researcher = _FakeResearcher(ctx, report_type="subtopic_report")

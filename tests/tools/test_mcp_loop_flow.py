@@ -153,6 +153,24 @@ async def test_close_client_uses_async_exit():
     assert client.exited and manager._client is None
 
 
+@pytest.mark.asyncio
+async def test_close_client_tolerates_removed_async_exit(caplog):
+    class Client:
+        called = False
+
+        def __aexit__(self, *args):
+            self.called = True
+            raise NotImplementedError("Context manager support has been removed.")
+
+    client = Client()
+    manager = MCPClientManager([])
+    manager._client = client
+    with caplog.at_level("ERROR"):
+        await manager.close_client()
+    assert client.called and manager._client is None
+    assert "清理 MCP 客户端时出错" not in caplog.text
+
+
 def test_normalize_tool_payload_handles_shapes():
     assert normalize_tool_payload("t", "纯文本") == [
         {"title": "Result from t", "href": "mcp://t", "body": "纯文本"}

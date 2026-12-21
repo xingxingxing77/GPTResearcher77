@@ -220,3 +220,40 @@ def test_orchestrator_catches_writing_failed(monkeypatch):
     assert "已完成 3 个章节的研究" in result["report"]
     assert "costs" in result
     assert any(m.get("content") == "error" for m in ws.payloads)
+
+
+def test_orchestrator_reuses_existing_task_bus(monkeypatch):
+    monkeypatch.chdir(__import__("tempfile").mkdtemp())
+    bus = EventBus(task_id="existing")
+    sink = _Sink()
+    bus.attach(sink)
+    token = bind_event_bus(bus)
+
+    class _Chain:
+        async def ainvoke(self, state, config=None):
+            from gpt_researcher.events import get_event_bus
+
+            get_event_bus().progress("probe", "图内进度", data={"agent": "EDITOR"})
+            return {"report": "完成"}
+
+    class _Team:
+        def compile(self):
+            return _Chain()
+
+    monkeypatch.setattr(
+        orchestrator_mod.ChiefEditorAgent,
+        "init_research_team",
+        lambda self: _Team(),
+    )
+    try:
+        chief = orchestrator_mod.ChiefEditorAgent(
+            _task(), websocket=None, stream_output=None
+        )
+        result = asyncio.run(chief.run_research_task(task_id="reuse"))
+        from gpt_researcher.events import get_event_bus
+
+        assert get_event_bus() is bus
+    finally:
+        reset_event_bus(token)
+    assert result["report"] == "完成"
+    assert any(e.step == "probe" and e.message == "图内进度" for e in sink.events)

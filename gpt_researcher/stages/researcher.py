@@ -212,6 +212,7 @@ facet_index 从 0 开始；covered_by 是子查询编号（从 1 开始）。"""
 )
 
 _PLAN_MERGED_PROMPT = """你是研究规划员。给定原始任务，请一次完成三件事。
+原始任务：__QUERY__
 __REFERENCE_SECTION__
 
 1. 拆方面。
@@ -234,7 +235,9 @@ facet_index 从 0 开始；covered_by 是子查询编号（从 1 开始）；cov
 """
 
 
-def build_plan_merged_prompt(max_queries: int, today: str, search_results) -> str:
+def build_plan_merged_prompt(
+    max_queries: int, today: str, search_results, query: str = ""
+) -> str:
     """按计划 115 第 8.2 节拼合并规划提示词。"""
     reference_section = ""
     reference_usage = ""
@@ -248,7 +251,8 @@ def build_plan_merged_prompt(max_queries: int, today: str, search_results) -> st
             "参考信息里提到的时事、最新进展或具体细节，可以用来把查询写得更具体。"
         )
     return (
-        _PLAN_MERGED_PROMPT.replace("__REFERENCE_SECTION__", reference_section)
+        _PLAN_MERGED_PROMPT.replace("__QUERY__", str(query or ""))
+        .replace("__REFERENCE_SECTION__", reference_section)
         .replace("__FACET_RULES__", _FACET_RULES)
         .replace("__MAX_QUERIES__", str(max_queries))
         .replace("__TODAY__", str(today))
@@ -892,9 +896,11 @@ class ResearchConductor:
         cfg = self.researcher.cfg
         today = datetime.now(timezone.utc).strftime("%Y年%m月%d日")
         prompt = build_plan_merged_prompt(
-            max_queries=max_queries, today=today, search_results=search_results
+            max_queries=max_queries,
+            today=today,
+            search_results=search_results,
+            query=query,
         )
-        prompt = f"{prompt}\n\n原始任务：{query}"
         started = time.monotonic()
         gateway = getattr(self.researcher, "gateway", None)
         cost_callback = None
@@ -1306,7 +1312,6 @@ class ResearchConductor:
                 self.logger.info(f"已生成子查询：{sub_queries}")
                 await _await_mcp()
                 if ledger_enabled and plan_coverage_enabled:
-                    rc.record_plan_source("two_step", "")
                     facets, supplements, cov_meta = await self._check_plan_coverage(
                         query, sub_queries
                     )
@@ -2070,8 +2075,10 @@ class ResearchConductor:
                     retriever_cls,
                 )
             )
-        for tool, call, retriever_cls in jobs:
-            result = await executor.run(tool, call, ctx)
+        results = await executor.run_many(
+            [(tool, call) for tool, call, _ in jobs], ctx
+        )
+        for (tool, call, retriever_cls), result in zip(jobs, results):
             outcomes_bucket = _SEARCH_OUTCOMES.get()
             if outcomes_bucket is not None:
                 outcomes_bucket.append(

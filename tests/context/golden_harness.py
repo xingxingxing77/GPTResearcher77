@@ -399,6 +399,18 @@ async def fake_get_chat_response(self, messages, stream, websocket=None, **kwarg
             },
             ensure_ascii=False,
         )
+    if "你是研究规划员" in text:
+        return json.dumps(
+            {
+                "facets": [{"text": item, "keywords": []} for item in LOOP_FACETS],
+                "sub_queries": list(SUB_QUERIES),
+                "coverage": [
+                    {"facet_index": i, "covered_by": [i + 1]}
+                    for i in range(len(LOOP_FACETS))
+                ],
+            },
+            ensure_ascii=False,
+        )
     if "你是研究报告的答案覆盖检查器" in text:
         facets = _extract_facets_from_prompt(text)
         call_no = LOOP_ANSWER_CHECK_CALLS.get(LOOP_ACTIVE_SCENARIO, 0) + 1

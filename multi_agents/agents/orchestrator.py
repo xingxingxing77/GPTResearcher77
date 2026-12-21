@@ -10,6 +10,7 @@ from gpt_researcher.events import (
     WebSocketSink,
     bind_event_bus,
     get_event_bus,
+    has_task_bus,
     new_event_bus,
     reset_event_bus,
 )
@@ -171,17 +172,22 @@ class ChiefEditorAgent:
         research_team = self.init_research_team()
         chain = research_team.compile()
 
-        bus = new_event_bus(task_id=str(task_id or self.task_id))
+        reused_bus = get_event_bus() if has_task_bus() else None
+        own_bus = reused_bus is None
+        if own_bus:
+            bus = new_event_bus(task_id=str(task_id or self.task_id))
+        else:
+            bus = reused_bus
         timeline = TimelineSink(task_id=str(task_id or self.task_id))
         bus.attach(timeline)
         ws_sink = None
-        if self.websocket is not None:
+        if own_bus and self.websocket is not None:
             ws_sink = WebSocketSink(
                 self.websocket.send_json,
                 verbose=bool(self.task.get("verbose")),
             )
             bus.attach(ws_sink)
-        token = bind_event_bus(bus)
+        token = bind_event_bus(bus) if own_bus else None
         try:
             await self._log_research_start()
             config = {
@@ -210,8 +216,11 @@ class ChiefEditorAgent:
         finally:
             if ws_sink is not None:
                 await ws_sink.drain()
-            bus.flush()
-            reset_event_bus(token)
+            if own_bus:
+                bus.flush()
+                reset_event_bus(token)
+            else:
+                bus.detach(timeline)
         timeline.write(os.path.join(self.output_dir, "timeline.json"))
         result["costs"] = timeline.cost_summary()
         return result

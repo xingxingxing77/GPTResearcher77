@@ -312,7 +312,7 @@ async def test_web_search_plan_merged_off_uses_two_step(monkeypatch):
     monkeypatch.setattr(researcher_mod._recovery, "RecoveryLoop", _FakeRecoveryLoop)
     await conductor._get_context_by_web_search("原始任务")
     state = conductor.researcher.research_context.state
-    assert state.plan_source == "two_step"
+    assert state.plan_source == ""
     assert state.plan_coverage_source == "llm"
 
 

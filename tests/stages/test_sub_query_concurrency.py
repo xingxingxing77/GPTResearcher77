@@ -60,3 +60,59 @@ def test_run_context_reads_max_sub_query_concurrency_from_cfg():
     assert RunContext.from_researcher(SimpleNamespace(cfg=SimpleNamespace(max_sub_query_concurrency=3))).max_sub_query_concurrency == 3
     assert RunContext.from_researcher(SimpleNamespace(cfg=SimpleNamespace(max_sub_query_concurrency=0))).max_sub_query_concurrency == 0
     assert RunContext.from_researcher(SimpleNamespace(cfg=SimpleNamespace())).max_sub_query_concurrency == 8
+
+
+@pytest.mark.asyncio
+async def test_single_sub_query_runs_multiple_retrievers_concurrently(monkeypatch):
+    import threading
+    import time
+    from types import SimpleNamespace
+
+    from gpt_researcher.tools.adapters import search as search_mod
+
+    lock = threading.Lock()
+    stats = {"now": 0, "max": 0}
+
+    class SlowRetriever:
+        delay = 0.1
+        calls = 0
+
+        def __init__(self, query, query_domains=None, **kwargs):
+            self.query = query
+
+        def search(self, max_results=None):
+            with lock:
+                stats["now"] += 1
+                stats["max"] = max(stats["max"], stats["now"])
+            time.sleep(self.delay)
+            with lock:
+                stats["now"] -= 1
+            return [{"href": f"https://example.test/{type(self).__name__}"}]
+
+    classes = {}
+    for name in ("SlowA", "SlowB", "SlowC"):
+        classes[name] = type(name, (SlowRetriever,), {"__module__": __name__})
+    monkeypatch.setattr(search_mod, "retriever_class", lambda spec: classes.get(spec.class_name))
+
+    researcher = SimpleNamespace(
+        cfg=SimpleNamespace(max_search_results_per_query=5),
+        retrievers=[classes["SlowA"], classes["SlowB"], classes["SlowC"]],
+        events=EventBus(),
+        research_context=None,
+        visited_urls=set(),
+        headers={},
+        query_domains=[],
+        websocket=None,
+        mcp_configs=[],
+        tool_executor=None,
+    )
+    conductor = ResearchConductor(researcher)
+    urls, prefetched, surfaced = await conductor._search_relevant_source_urls("查询")
+    assert stats["max"] == 3
+    assert prefetched == []
+    assert set(urls) == {
+        "https://example.test/SlowA",
+        "https://example.test/SlowB",
+        "https://example.test/SlowC",
+    }
+    assert set(surfaced) == set(urls)

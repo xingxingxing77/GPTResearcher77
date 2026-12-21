@@ -139,6 +139,22 @@ async def test_tools_failure_returns_not_ok(fake_llm):
 
 
 @pytest.mark.asyncio
+async def test_tools_uses_tier_default_max_tokens(fake_llm, monkeypatch):
+    seen = []
+
+    def fake_get_llm(provider, **kwargs):
+        seen.append(kwargs)
+        return fake_llm
+
+    monkeypatch.setattr(model_gateway, "get_llm", fake_get_llm)
+    from langchain_core.messages import AIMessage
+
+    fake_llm.tool_response = AIMessage(content="ok", tool_calls=[])
+    out = await ModelGateway(make_cfg()).tools("strategic", [], tools=[], purpose="p")
+    assert out.ok and seen[0]["max_tokens"] == 3000
+
+
+@pytest.mark.asyncio
 async def test_text_success_calls_cost_callback_and_emits_events(fake_llm, bus):
     fake_llm.responses = ["正文"]
     costs = []

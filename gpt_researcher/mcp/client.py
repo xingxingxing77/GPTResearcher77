@@ -4,6 +4,7 @@ MCP 客户端管理模块
 负责 MCP 客户端的创建、配置转换与连接管理。
 """
 import asyncio
+import inspect
 import logging
 from typing import List, Dict, Any, Optional
 
@@ -142,13 +143,17 @@ class MCPClientManager:
         async with self._client_lock:
             if self._client is not None:
                 try:
-                    # langchain-mcp-adapters 的 MultiServerMCPClient 支持异步上下文管理器，
-                    # 用它的异步退出方法释放子进程/连接等资源。
+                    # langchain-mcp-adapters 0.3.1 的 __aexit__ 已移除，会抛 NotImplementedError；
+                    # 该版本工具调用按次临时开会话，不持有长连接，释放引用即可。
                     aexit = getattr(self._client, "__aexit__", None)
                     if callable(aexit):
-                        await aexit(None, None, None)
+                        result = aexit(None, None, None)
+                        if inspect.isawaitable(result):
+                            await result
                     else:
                         logger.debug("释放 MCP 客户端引用")
+                except NotImplementedError:
+                    logger.debug("当前 MCP 客户端不支持上下文退出，释放引用即可")
                 except Exception as e:
                     logger.error(f"清理 MCP 客户端时出错：{e}")
                 finally:

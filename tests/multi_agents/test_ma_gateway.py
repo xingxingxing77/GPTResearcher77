@@ -50,7 +50,9 @@ async def test_singleton_gateway_events_go_to_current_task_bus(monkeypatch):
     try:
         bus1 = EventBus(task_id="t1")
         sink1 = _Sink()
+        timeline1 = TimelineSink(task_id="t1")
         bus1.attach(sink1)
+        bus1.attach(timeline1)
         tok1 = bind_event_bus(bus1)
         try:
             out1 = await llms.call_model(
@@ -61,6 +63,11 @@ async def test_singleton_gateway_events_go_to_current_task_bus(monkeypatch):
         finally:
             reset_event_bus(tok1)
         assert isinstance(out1, ModelOutcome) and out1.ok
+        assert out1.cost_usd == 0.5
+        assert timeline1.cost_summary() == {
+            "total_usd": 0.5,
+            "by_step": {"ma.test": 0.5},
+        }
         kinds1 = [e.kind for e in sink1.events]
         assert EventKind.MODEL_CALL in kinds1 and EventKind.MODEL_RESULT in kinds1
         assert all(e.step == "ma.test" for e in sink1.events)

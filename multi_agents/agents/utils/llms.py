@@ -18,7 +18,9 @@ def _gateway() -> ModelGateway:
     """进程内只建一次；events=None 让每次调用按当前任务总线发事件。"""
     global _GATEWAY
     if _GATEWAY is None:
-        _GATEWAY = ModelGateway(Config(), events=None)
+        _GATEWAY = ModelGateway(
+            Config(), events=None, cost_callback=lambda cost: None
+        )
     return _GATEWAY
 
 

@@ -25,7 +25,14 @@ def emit_progress(step: str, message: str, agent: str, *, to_frontend: bool = Tr
     bus = get_event_bus()
     data = {"agent": agent}
     if to_frontend:
-        bus.progress(step, message, data=data)
+        bus.emit(
+            EventKind.PROGRESS,
+            step,
+            message,
+            data=data,
+            to_frontend=True,
+            verbose_only=False,
+        )
     else:
         bus.emit(
             EventKind.PROGRESS,
@@ -33,4 +40,5 @@ def emit_progress(step: str, message: str, agent: str, *, to_frontend: bool = Tr
             message,
             data=data,
             to_frontend=False,
+            verbose_only=False,
         )

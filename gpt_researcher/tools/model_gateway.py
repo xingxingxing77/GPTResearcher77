@@ -373,7 +373,7 @@ class ModelGateway:
         tools: Any,
         purpose: str,
         tool_choice: Any | None = None,
-        max_tokens: int | None = None,
+        max_tokens: Any = _TIER_DEFAULT,
         temperature: float | None = None,
         step: str = "",
         timeout: float | None = None,
@@ -387,7 +387,9 @@ class ModelGateway:
     ) -> ModelOutcome:
         """带工具的模型调用：返回正文与工具调用列表；永不抛异常，计费与事件同 text()。"""
         tier = tier if isinstance(tier, ModelTier) else ModelTier(str(tier))
-        cfg_model, cfg_provider, _cfg_limit = _tier_config(self.cfg, tier)
+        cfg_model, cfg_provider, cfg_limit = _tier_config(self.cfg, tier)
+        if max_tokens is _TIER_DEFAULT:
+            max_tokens = cfg_limit
         chosen_model = model or cfg_model
         chosen_provider = llm_provider if llm_provider is not None else cfg_provider
         if llm_kwargs is None:
