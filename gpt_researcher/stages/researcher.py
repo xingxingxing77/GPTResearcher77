@@ -64,6 +64,7 @@ from ..retrieval.multi_source import MultiSourceOrchestrator
 from ..utils.enum import ReportSource, ReportType
 from ..utils.logging_config import get_task_json_handler
 from . import recovery as _recovery
+from .fetch_coordinator import fetch_sharing_enabled
 from .recovery import WorkingMemorySettings
 
 
@@ -442,6 +443,13 @@ class ResearchConductor:
         return getattr(self.researcher, "tool_executor", None) or ToolExecutor(
             self._events()
         )
+
+    def _fetch_coordinator(self):
+        run_ctx = getattr(self.researcher, "run_ctx", None)
+        coordinator = getattr(run_ctx, "fetch", None)
+        if coordinator is not None:
+            return coordinator
+        return getattr(self.researcher, "fetch_coordinator", None)
 
     def _warn_retriever_not_configured(self, outcomes: list) -> None:
         """全部检索器未配置时发警告；同一检索器一次任务只发一条。"""
@@ -1515,9 +1523,19 @@ class ResearchConductor:
                 scraped_data = await self._scrape_data_by_urls(query_for_search, query_domains)
                 self.logger.info(f"抓取数据大小：{len(scraped_data)}")
 
-            scoped = self.researcher.research_context.observe_scoped(
-                list(scraped_data or []) + list(mcp_context)
-            )
+            raw_sources = list(scraped_data or []) + list(mcp_context)
+            scoped = self.researcher.research_context.observe_scoped(raw_sources)
+            if (
+                fetch_sharing_enabled(getattr(self.researcher, "cfg", None))
+                and len(scoped) < len(raw_sources)
+            ):
+                # 同一批里既有新来源又有别的子查询抓过的共同链接时，整批入账只回新增；
+                # 逐条再取一次，把已有账本对象也纳入本子查询的装配与证据。
+                scoped = []
+                for source in raw_sources:
+                    for doc in self.researcher.research_context.observe_scoped([source]):
+                        if doc not in scoped:
+                            scoped.append(doc)
             if ledger_entry is not None:
                 self.researcher.research_context.link_evidence(
                     ledger_entry.query_id, scoped
@@ -1726,11 +1744,16 @@ class ResearchConductor:
             prefetched_content.extend(meta.get("prefetched") or [])
             new_search_urls.extend(meta.get("urls") or [])
 
-        # 获取去重后的 URL
-        new_search_urls = await self._get_new_urls(new_search_urls)
-        random.shuffle(new_search_urls)
+        # 获取去重后的 URL；共享开关打开时另记下本子查询搜到的全部链接
+        raw_urls = list(new_search_urls)
+        owned_urls = await self._get_new_urls(raw_urls)
+        if fetch_sharing_enabled(getattr(self.researcher, "cfg", None)):
+            surfaced_urls = list(dict.fromkeys(raw_urls))
+        else:
+            surfaced_urls = list(owned_urls)
+        random.shuffle(owned_urls)
 
-        return new_search_urls, prefetched_content
+        return owned_urls, prefetched_content, surfaced_urls
 
     async def _scrape_data_by_urls(self, sub_query, query_domains: list | None = None):
         """
@@ -1747,7 +1770,11 @@ class ResearchConductor:
         if query_domains is None:
             query_domains = []
 
-        new_search_urls, prefetched_content = await self._search_relevant_source_urls(sub_query, query_domains)
+        (
+            new_search_urls,
+            prefetched_content,
+            surfaced_urls,
+        ) = await self._search_relevant_source_urls(sub_query, query_domains)
 
         # 记录研究过程
         self._events().progress(
@@ -1756,7 +1783,26 @@ class ResearchConductor:
         )
 
         # 抓取需要拉取的 URL（跳过检索器已提供的内容）
-        scraped_content = await self.researcher.scraper_manager.browse_urls(new_search_urls)
+        if fetch_sharing_enabled(getattr(self.researcher, "cfg", None)):
+            coordinator = self._fetch_coordinator()
+            urls_to_fetch = list(new_search_urls)
+            for url in surfaced_urls:
+                if url not in urls_to_fetch:
+                    urls_to_fetch.append(url)
+            if coordinator is not None and urls_to_fetch:
+                scraped_content = []
+                for url in urls_to_fetch:
+                    item = await coordinator.fetch(url)
+                    if item is not None:
+                        scraped_content.append(item)
+            else:
+                scraped_content = await self.researcher.scraper_manager.browse_urls(
+                    urls_to_fetch
+                )
+        else:
+            scraped_content = await self.researcher.scraper_manager.browse_urls(
+                new_search_urls
+            )
 
         # 合并已提供全文的检索器内容
         scraped_content.extend(prefetched_content)

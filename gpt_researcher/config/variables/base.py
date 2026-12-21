@@ -5,6 +5,7 @@ from typing_extensions import TypedDict
 class BaseConfig(TypedDict):
     RETRIEVER: str
     SEARCH_OUTCOME_SIGNAL: str
+    FETCH_SHARING: str
     EMBEDDING: str
     SIMILARITY_THRESHOLD: float
     MAX_CONTEXT_TOKENS: int

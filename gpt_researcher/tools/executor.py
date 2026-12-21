@@ -49,10 +49,15 @@ class RunContext:
     owner: Any = None          # 过渡字段：拥有它的研究者实例，仅 needs_run_context 的工具可用
     budget: BudgetRecorder = field(default_factory=BudgetRecorder)
     wm: "WorkingMemorySettings | None" = None
+    fetch: Any = None  # 计划 111：抓取协调器（同一链接一次研究只抓一次）
 
     @classmethod
     def from_researcher(cls, researcher) -> "RunContext":
         cfg = getattr(researcher, "cfg", None)
+        run_ctx = getattr(researcher, "run_ctx", None)
+        fetch = getattr(run_ctx, "fetch", None) or getattr(
+            researcher, "fetch_coordinator", None
+        )
         return cls(
             cfg=cfg,
             ledger=getattr(researcher, "research_context", None),
@@ -66,6 +71,7 @@ class RunContext:
                 getattr(cfg, "max_search_results_per_query", 5) or 5
             ),
             owner=researcher,
+            fetch=fetch,
         )
 
 

@@ -163,11 +163,20 @@ async def _run_scenario(monkeypatch, tmp_path, scenario: str) -> dict:
         reset_task_json_handler(token)
 
 
+_DOC_SCENARIOS = {
+    # 计划 111 改了共用链接的行为；这里录的是改动前“谁先搜到归谁”的档案，
+    # 只作旧行为存档（改动后行为由 tests/stages/test_shared_fetch_flow.py 验证）。
+    "shared_url",
+}
+
+
 def _check_or_record(scenario: str, snapshots: dict) -> None:
+    mode = "doc" if scenario in _DOC_SCENARIOS else "parity"
     for part in ("context", "ledger", "report", "websocket", "log"):
         record_or_compare(
             f"{scenario}.{part}",
             snapshots[part],
+            mode=mode,
             fixtures_dir=LOOP_FIXTURE_DIR,
         )
 

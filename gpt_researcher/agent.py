@@ -35,6 +35,7 @@ from .prompts import get_prompt_family
 from .retrieval.multi_source import MultiSourceOrchestrator
 from .stages.browser import BrowserManager
 from .stages.deep_research import DeepResearchSkill
+from .stages.fetch_coordinator import FetchCoordinator, fetch_sharing_enabled
 from .stages.image_generator import ImageGenerator
 from .stages.recovery import WorkingMemorySettings
 from .stages.researcher import ResearchConductor
@@ -324,6 +325,13 @@ class GPTResearcher:
         self.research_conductor: ResearchConductor = ResearchConductor(self)
         self.report_generator: ReportGenerator = ReportGenerator(self)
         self.scraper_manager: BrowserManager = BrowserManager(self)
+        # 计划 111：一次研究内同一链接只抓一次，所有搜到它的子查询共用结果
+        self.fetch_coordinator = FetchCoordinator(
+            self._browse_urls,
+            events=self.events,
+            enabled=fetch_sharing_enabled(self.cfg),
+        )
+        self.run_ctx.fetch = self.fetch_coordinator
         # 多源（MCP）检索编排：权威持有者是 researcher，conductor 复用同一实例
         self.multi_source: MultiSourceOrchestrator = MultiSourceOrchestrator(self)
         self.deep_researcher: Optional[DeepResearchSkill] = None
@@ -864,6 +872,10 @@ class GPTResearcher:
             sources: 要添加的来源字典列表。
         """
         self.research_sources.extend(sources)
+
+    async def _browse_urls(self, urls: list[str]) -> list[dict]:
+        """抓取协调器用的抓取入口：按调用时取当前 scraper_manager.browse_urls。"""
+        return await self.scraper_manager.browse_urls(urls)
 
     def add_references(self, report_markdown: str, visited_urls: set) -> str:
         """为 markdown 报告添加参考文献章节。

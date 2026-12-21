@@ -57,25 +57,31 @@ class ResearchConductorRetrievalTests(unittest.IsolatedAsyncioTestCase):
         researcher = self.make_researcher(FakeSnippetRetriever)
         conductor = ResearchConductor(researcher)
 
-        urls, prefetched = await conductor._search_relevant_source_urls("rust async runtimes")
+        urls, prefetched, surfaced = await conductor._search_relevant_source_urls(
+            "rust async runtimes"
+        )
 
         self.assertCountEqual(
             urls,
             ["https://example.com/one", "https://example.com/two"],
         )
         self.assertEqual(prefetched, [])
+        self.assertCountEqual(surfaced, urls)
 
     async def test_raw_content_results_stay_prefetched(self):
         researcher = self.make_researcher(FakeFullContentRetriever)
         conductor = ResearchConductor(researcher)
 
-        urls, prefetched = await conductor._search_relevant_source_urls("pubmed article")
+        urls, prefetched, surfaced = await conductor._search_relevant_source_urls(
+            "pubmed article"
+        )
 
         self.assertEqual(urls, [])
         self.assertEqual(
             prefetched,
             [{"url": "https://example.com/full", "raw_content": "C" * 500}],
         )
+        self.assertEqual(surfaced, [])
 
 
 if __name__ == "__main__":

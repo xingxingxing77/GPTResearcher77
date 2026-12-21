@@ -4,6 +4,8 @@ DEFAULT_CONFIG: BaseConfig = {
     "RETRIEVER": "tavily",
     # plan110：检索器结局状态接入账本；回滚用环境变量 SEARCH_OUTCOME_SIGNAL=legacy。
     "SEARCH_OUTCOME_SIGNAL": "outcome",
+    # plan111：抓取结果给所有搜到它的子查询共用；回滚用环境变量 FETCH_SHARING=off。
+    "FETCH_SHARING": "on",
     "EMBEDDING": "openai:text-embedding-3-small",
     "SIMILARITY_THRESHOLD": 0.42,
     # 上下文输入预算（token）：安全护栏而非主动质量约束（plan/11 决策 D1），
