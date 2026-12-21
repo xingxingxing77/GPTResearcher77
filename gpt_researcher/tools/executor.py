@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Any, Sequence
 
 from ..events import EventBus, EventKind, get_event_bus
@@ -13,6 +13,34 @@ from .contract import Tool, ToolCall, ToolResult, ToolStatus
 
 if TYPE_CHECKING:
     from ..stages.recovery import WorkingMemorySettings
+
+
+@dataclass
+class SearchCache:
+    """一次研究内的搜索缓存：只有预热搜索写入，后续同键查询直接复用结果。"""
+
+    entries: dict[tuple, ToolResult] = field(default_factory=dict)
+
+    def key(self, tool_name: str, args: dict) -> tuple:
+        args = args or {}
+        return (
+            tool_name,
+            args.get("query"),
+            tuple(args.get("query_domains") or []),
+            args.get("max_results"),
+        )
+
+    def get(self, key: tuple) -> ToolResult | None:
+        result = self.entries.get(key)
+        if result is None:
+            return None
+        raw = list(result.raw) if isinstance(result.raw, list) else result.raw
+        items = list(result.items or [])
+        meta = dict(result.meta or {})
+        return replace(result, cached=True, raw=raw, items=items, meta=meta)
+
+    def put(self, key: tuple, result: ToolResult) -> None:
+        self.entries[key] = result
 
 
 class BudgetRecorder:
@@ -54,6 +82,7 @@ class RunContext:
     wm: "WorkingMemorySettings | None" = None
     fetch: Any = None  # 计划 111：抓取协调器（同一链接一次研究只抓一次）
     rendered_chunks: set[tuple[int | None, str]] = field(default_factory=set)
+    search_cache: SearchCache = field(default_factory=SearchCache)
 
     @classmethod
     def from_researcher(cls, researcher) -> "RunContext":
@@ -62,6 +91,9 @@ class RunContext:
         fetch = getattr(run_ctx, "fetch", None) or getattr(
             researcher, "fetch_coordinator", None
         )
+        search_cache = getattr(run_ctx, "search_cache", None)
+        if not isinstance(search_cache, SearchCache):
+            search_cache = SearchCache()
         concurrency = getattr(cfg, "max_sub_query_concurrency", 8)
         if concurrency is None:
             concurrency = 8
@@ -80,6 +112,7 @@ class RunContext:
             max_sub_query_concurrency=int(concurrency),
             owner=researcher,
             fetch=fetch,
+            search_cache=search_cache,
         )
 
 
@@ -128,6 +161,7 @@ class ToolExecutor:
                 "status": result.status.value,
                 "seconds": result.seconds,
                 "error_type": result.error_type,
+                "cached": bool(result.cached),
             },
         )
         return result

@@ -124,16 +124,31 @@ class SearchTool:
             )
         return cls(query, query_domains=query_domains)
 
-    async def run(self, call: ToolCall, ctx) -> ToolResult:
+    async def run(self, call: ToolCall, ctx, *, store_in_cache: bool = False) -> ToolResult:
         args = call.args or {}
         query = str(args.get("query") or "")
         max_results = args.get("max_results", ctx.max_search_results_per_query)
+        cache = getattr(ctx, "search_cache", None)
+        cache_key = None
+        if cache is not None and hasattr(cache, "key"):
+            cache_key = cache.key(self.name, args)
+            cached = cache.get(cache_key)
+            if cached is not None:
+                return cached
+
+        def _finish(result: ToolResult) -> ToolResult:
+            if store_in_cache and cache is not None and cache_key is not None:
+                cache.put(cache_key, result)
+            return result
+
         cls = retriever_class(self.spec)
         if cls is None:
-            return ToolResult(
-                status=ToolStatus.FAILED,
-                error=f"检索器不可用：{self.spec.name}",
-                error_type="ImportError",
+            return _finish(
+                ToolResult(
+                    status=ToolStatus.FAILED,
+                    error=f"检索器不可用：{self.spec.name}",
+                    error_type="ImportError",
+                )
             )
 
         def _search():
@@ -151,23 +166,27 @@ class SearchTool:
         try:
             hits, last_error, last_outcome = await asyncio.to_thread(_search)
         except RetrieverNotConfigured as exc:
-            return ToolResult(
-                status=ToolStatus.NOT_CONFIGURED,
-                error=str(exc),
-                error_type="RetrieverNotConfigured",
-                meta={
-                    "urls": [],
-                    "prefetched": [],
-                    "last_error": None,
-                    "config_hint": exc.hint,
-                },
+            return _finish(
+                ToolResult(
+                    status=ToolStatus.NOT_CONFIGURED,
+                    error=str(exc),
+                    error_type="RetrieverNotConfigured",
+                    meta={
+                        "urls": [],
+                        "prefetched": [],
+                        "last_error": None,
+                        "config_hint": exc.hint,
+                    },
+                )
             )
         except Exception as exc:  # noqa: BLE001 —— 适配器自身把异常转成失败结果
-            return ToolResult(
-                status=ToolStatus.FAILED,
-                error=str(exc),
-                error_type=type(exc).__name__,
-                http_status=getattr(getattr(exc, "response", None), "status_code", None),
+            return _finish(
+                ToolResult(
+                    status=ToolStatus.FAILED,
+                    error=str(exc),
+                    error_type=type(exc).__name__,
+                    http_status=getattr(getattr(exc, "response", None), "status_code", None),
+                )
             )
 
         hits_list = list(hits or [])
@@ -188,7 +207,7 @@ class SearchTool:
             status = ToolStatus.OK if hits_list else ToolStatus.EMPTY
         else:
             status = _resolve_status(last_outcome, hits_list)
-        return ToolResult(status=status, raw=hits_list, meta=meta)
+        return _finish(ToolResult(status=status, raw=hits_list, meta=meta))
 
 
 def _resolve_status(last_outcome, hits: list) -> ToolStatus:
