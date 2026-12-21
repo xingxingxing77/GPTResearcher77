@@ -334,7 +334,8 @@ class WeakEvidenceStage:
         self.conductor = conductor
 
     def enabled(self, settings: WorkingMemorySettings) -> bool:
-        return bool(settings.weak_evidence)
+        # 开关关闭时仍进 run 记一条 disabled 账本（与旧流程一致）。
+        return True
 
     async def run(self, rcx: RecoveryContext) -> None:
         researcher_module = _legacy_researcher()
@@ -488,7 +489,8 @@ class SemanticReuseStage:
         self.conductor = conductor
 
     def enabled(self, settings: WorkingMemorySettings) -> bool:
-        return bool(settings.semantic)
+        # 开关关闭时仍进 run 记一条 disabled 账本（与旧流程一致）。
+        return True
 
     async def run(self, rcx: RecoveryContext) -> None:
         researcher_module = _legacy_researcher()
@@ -737,7 +739,8 @@ class LlmRewriteStage:
         self.conductor = conductor
 
     def enabled(self, settings: WorkingMemorySettings) -> bool:
-        return bool(settings.llm_rewrite)
+        # 开关关闭时仍进 run 记一条 disabled 账本（与旧流程一致）。
+        return True
 
     async def run(self, rcx: RecoveryContext) -> None:
         researcher_module = _legacy_researcher()

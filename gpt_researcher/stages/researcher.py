@@ -961,70 +961,19 @@ class ResearchConductor:
             context = await self._collect_sub_query_contexts(
                 sub_queries, scraped_data, query_domains, ledger_enabled
             )
-            settings = _wm_settings(self.researcher)
-            retry_enabled = settings.retry
-            ledger_enabled = settings.ledger
-            if ledger_enabled and retry_enabled:
-                async with self._events().span(
-                    "recovery.retry", parent=self._span_parent()
-                ):
-                    states = {
-                        q.text: q
-                        for q in self.researcher.research_context.state.sub_queries
-                    }
-                    retries = _plan_retry_sub_queries(sub_queries, states, max_retries=3)
-                    for index, sub_query in retries:
-                        retry_context = await self._process_sub_query(
-                            sub_query, scraped_data, query_domains
-                        )
-                        if retry_context:
-                            context[index] = retry_context
-                    if retries:
-                        self.logger.info(f"工作记忆补查：{len(retries)} 个子查询")
-            variants_enabled = settings.query_variants
-            if ledger_enabled and variants_enabled:
-                async with self._events().span(
-                    "recovery.variants", parent=self._span_parent()
-                ):
-                    states = {
-                        q.text: q
-                        for q in self.researcher.research_context.state.sub_queries
-                    }
-                    core_query = self.researcher.research_context.state.core_query
-                    variant_retries = _plan_variant_retries(
-                        sub_queries, states, core_query, max_gaps=3
-                    )
-                    for index, sub_query, variants in variant_retries:
-                        for variant in variants:
-                            current = {
-                                q.text: q
-                                for q in self.researcher.research_context.state.sub_queries
-                            }.get(sub_query)
-                            if (
-                                current is None
-                                or current.zero_reason != "no_evidence"
-                                or current.attempts >= 3
-                            ):
-                                break
-                            current.variant_queries.append(variant)
-                            retry_context = await self._process_sub_query(
-                                sub_query,
-                                scraped_data,
-                                query_domains,
-                                state_text=sub_query,
-                                search_query=variant,
-                            )
-                            if retry_context:
-                                context[index] = retry_context
-                                break
-                    if variant_retries:
-                        self.logger.info(
-                            f"工作记忆查询变体补查：{len(variant_retries)} 个缺口"
-                        )
-            if ledger_enabled:
-                context = await self._apply_gap_recovery(
-                    sub_queries, context, scraped_data, query_domains
-                )
+            rcx = _recovery.RecoveryContext(
+                sub_queries=sub_queries,
+                scraped_data=scraped_data,
+                query_domains=query_domains,
+                context=context,
+                settings=settings,
+                core_query=self.researcher.research_context.state.core_query,
+            )
+            if settings.ledger:
+                await _recovery.RecoveryLoop(
+                    self, _recovery.default_stages(self)
+                ).run(rcx)
+            context = rcx.context
             if ledger_enabled and plan_coverage_enabled:
                 self.researcher.research_context.derive_facet_evidence()
             self.logger.info(f"已从 {len(context)} 个子查询收集上下文")
@@ -1561,24 +1510,6 @@ class ResearchConductor:
                 )
             return combined_context
 
-        except Exception as e:
-            self.logger.error(f"处理子查询 {sub_query} 时出错：{e}", exc_info=True)
-            if ledger_entry is not None:
-                errors = _RETRIEVAL_ERRORS.get() or []
-                self.researcher.research_context.finish_sub_query(
-                    state_key,
-                    "failed",
-                    fail_reason=str(e),
-                    retrieval_errors=[
-                        _summarize_retrieval_error(e2) for e2 in errors
-                    ],
-                )
-            self._events().progress(
-                "subquery_error",
-                f"❌ 处理“{sub_query}”时出错：{str(e)}",
-            )
-            return ""
-            
         except Exception as e:
             self.logger.error(f"处理子查询 {sub_query} 时出错：{e}", exc_info=True)
             if ledger_entry is not None:
