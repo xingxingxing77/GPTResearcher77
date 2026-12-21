@@ -6,6 +6,7 @@
 
 import asyncio
 import hashlib
+import json
 import logging
 import os
 import random
@@ -181,12 +182,17 @@ def _plan_variant_retries(
     )
 
 
-_PLAN_COVERAGE_PROMPT = """你是研究计划的覆盖检查器。给定原始任务和已生成的子查询，请：
-1. 只把原始任务拆成最小必需方面，每个方面写成一句可回答的问题。方面只能来自原始任务的文字和它的直接展开；子查询只用于第 2 步的覆盖判断，不得作为方面内容的来源。方面里不得出现原始任务没有提到的具体事物（具体的项目、产品、业务、事件、地点、机构、数字或专有名称）。每个方面只问一件事；原始任务里有并列的多件事，就拆成多条方面。
+_FACET_RULES = """只把原始任务拆成最小必需方面，每个方面写成一句可回答的问题。方面只能来自原始任务的文字和它的直接展开；子查询只用于第 2 步的覆盖判断，不得作为方面内容的来源。方面里不得出现原始任务没有提到的具体事物（具体的项目、产品、业务、事件、地点、机构、数字或专有名称）。每个方面只问一件事；原始任务里有并列的多件事，就拆成多条方面。
    【规则 A，具体信息各自成条】原始任务里的每个具体信息需求（数量、时间、名称、来源、名单、条件）必须各自成为一条方面；原始任务同时要求比较、评估、建议或流程时，另加一条专门问这项比较或评估的方面，不得把具体信息合并进去或替换掉。
    【规则 B，问资料状态的问法要展开】原始任务问的是某项信息有没有被资料说清楚或公开（问的是资料的状态，不是事实本身）时，保留这条问法，另拆一条问它指向的具体信息是什么、有哪些；原始任务问的是某件事本身是否成立时，不额外拆。
    【规则 C，不新增具体事物；它高于规则 B】按规则 B 另拆的那条，只能沿用原始任务里已经出现的说法，不得引入新事物；原始任务已经直接写明某项具体信息时，不再为它另拆“具体是什么”。
-   每个方面必须自包含：读者不看原任务也能知道在问谁/什么；不要强行套某类模板；
+   每个方面必须自包含：读者不看原任务也能知道在问谁/什么；不要强行套某类模板"""
+
+_PLAN_COVERAGE_PROMPT = (
+    """你是研究计划的覆盖检查器。给定原始任务和已生成的子查询，请：
+1. """
+    + _FACET_RULES
+    + """；
 2. 判断每条子查询覆盖了哪些方面；
 3. 对没有被子查询覆盖的方面，给出最多 2 条补充子查询；不要重复已有子查询；
    每个未覆盖方面都必须落到某条补充子查询上，不要留空。
@@ -198,6 +204,52 @@ _PLAN_COVERAGE_PROMPT = """你是研究计划的覆盖检查器。给定原始�
   "supplements": [{"facet_indexes": [2], "query": "..."}]
 }
 facet_index 从 0 开始；covered_by 是子查询编号（从 1 开始）。"""
+)
+
+_PLAN_MERGED_PROMPT = """你是研究规划员。给定原始任务，请一次完成三件事。
+__REFERENCE_SECTION__
+
+1. 拆方面。
+__FACET_RULES__
+
+2. 写搜索查询：为原始任务撰写 __MAX_QUERIES__ 条搜索查询。
+每条查询都必须是自然语言短语。不要使用 site:、filetype:、inurl:、intitle:、OR、AND、NOT 等搜索运算符语法——这些运算符并非所有搜索后端都支持，在很多后端上会返回空结果。
+如需使用当前日期，请假设今天是 __TODAY__。
+查询要覆盖上面拆出的全部方面。__REFERENCE_USAGE__
+
+3. 判断每条查询覆盖了哪些方面。没有被任何查询覆盖的方面不需要补写查询。
+
+只输出 JSON，不要解释：
+{
+  "facets": [{"text": "<方面问题原文>", "keywords": ["<关键词>"]}],
+  "sub_queries": ["<查询 1>", "<查询 2>", "<查询 3>"],
+  "coverage": [{"facet_index": 0, "covered_by": [1, 2]}]
+}
+facet_index 从 0 开始；covered_by 是子查询编号（从 1 开始）；coverage 的条数必须等于方面数。
+"""
+
+
+def build_plan_merged_prompt(max_queries: int, today: str, search_results) -> str:
+    """按计划 115 第 8.2 节拼合并规划提示词。"""
+    reference_section = ""
+    reference_usage = ""
+    if search_results:
+        rendered = json.dumps(search_results, ensure_ascii=False)
+        reference_section = (
+            "参考信息（来自一次初步搜索，只用于把查询写得更具体）：\n"
+            f"{rendered}\n"
+        )
+        reference_usage = (
+            "参考信息里提到的时事、最新进展或具体细节，可以用来把查询写得更具体。"
+        )
+    return (
+        _PLAN_MERGED_PROMPT.replace("__REFERENCE_SECTION__", reference_section)
+        .replace("__FACET_RULES__", _FACET_RULES)
+        .replace("__MAX_QUERIES__", str(max_queries))
+        .replace("__TODAY__", str(today))
+        .replace("__REFERENCE_USAGE__", reference_usage)
+    )
+
 
 _FACET_MAX_CHARS = 120
 _FACET_MAX_COUNT = 12
