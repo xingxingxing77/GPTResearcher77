@@ -2,7 +2,29 @@ import asyncio
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
+from typing import Awaitable, Callable, Sequence, TypeVar
 from .rate_limiter import get_global_rate_limiter
+
+T = TypeVar("T")
+
+
+async def gather_limited(
+    coro_factories: Sequence[Callable[[], Awaitable[T]]],
+    limit: int,
+) -> list[T]:
+    """带并发上限地同时执行任务，返回顺序与输入一致。
+
+    limit <= 0 表示不限制并发；任一任务抛异常时原样抛出（与 asyncio.gather 默认行为一致）。
+    """
+    if limit is None or int(limit) <= 0:
+        return list(await asyncio.gather(*[factory() for factory in coro_factories]))
+    semaphore = asyncio.Semaphore(int(limit))
+
+    async def run_one(factory: Callable[[], Awaitable[T]]) -> T:
+        async with semaphore:
+            return await factory()
+
+    return list(await asyncio.gather(*[run_one(factory) for factory in coro_factories]))
 
 
 class WorkerPool:
