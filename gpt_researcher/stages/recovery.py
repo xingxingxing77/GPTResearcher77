@@ -26,11 +26,13 @@ from ..context.weak_evidence import (
     LLM_REWRITE_MAX_GAPS,
     LLM_REWRITE_MAX_QUERIES,
     LLM_REWRITE_MAX_TOKENS,
+    LLM_REWRITE_PROMPT,
     LLM_REWRITE_TIMEOUT_S,
     LLM_REWRITE_TOTAL_TIMEOUT_S,
     WEAK_EVIDENCE_MAX_SIMILARITY,
     WEAK_EVIDENCE_TIMEOUT_S,
     max_chunk_similarity,
+    parse_rewrite_queries,
     source_chunks,
 )
 
@@ -652,8 +654,82 @@ class SemanticReuseStage:
         rcx.context = context
 
 
+async def rewrite_evidence_relevance(
+    conductor, query: str, citation_ids: list[int]
+) -> tuple[bool | None, float]:
+    """plan/97：改写结果与原缺口的相关度检查；嵌入失败返回 None（按原流程放行）。"""
+    researcher_module = _legacy_researcher()
+    WEAK_EVIDENCE_TIMEOUT_S = researcher_module.WEAK_EVIDENCE_TIMEOUT_S
+    WEAK_EVIDENCE_MAX_SIMILARITY = researcher_module.WEAK_EVIDENCE_MAX_SIMILARITY
+    rc = conductor.researcher.research_context
+    sources_by_id = {
+        doc.citation_id: doc
+        for doc in rc.sources
+        if getattr(doc, "citation_id", None) is not None
+    }
+    chunk_groups: list[list[str]] = []
+    chunk_texts: list[str] = []
+    for citation_id in citation_ids:
+        source = sources_by_id.get(citation_id)
+        if source is None:
+            continue
+        chunks = source_chunks(source)
+        if not chunks:
+            continue
+        chunk_groups.append(chunks)
+        chunk_texts.extend(chunks)
+    if not chunk_groups:
+        return None, 0.0
+    texts = [query, *chunk_texts]
+    try:
+        vectors = await asyncio.wait_for(
+            rc.embed_texts_cached(texts), timeout=WEAK_EVIDENCE_TIMEOUT_S
+        )
+    except Exception:
+        return None, 0.0
+    query_vector = vectors[0]
+    rest = vectors[1:]
+    cursor = 0
+    best = 0.0
+    for chunks in chunk_groups:
+        count = len(chunks)
+        score, _ = max_chunk_similarity(
+            query_vector, chunks, rest[cursor : cursor + count]
+        )
+        cursor += count
+        if score > best:
+            best = score
+    return best >= WEAK_EVIDENCE_MAX_SIMILARITY, round(best, 4)
+
+
+def rollback_rewrite_evidence(conductor, entry, before_refs: set[int]) -> list[int]:
+    """plan/97：改写结果仍为弱证据时，撤销本次新挂上的证据引用。"""
+    rc = conductor.researcher.research_context
+    new_ids = [cid for cid in entry.evidence_refs if cid not in before_refs]
+    if not new_ids:
+        return []
+    entry.evidence_refs = [cid for cid in entry.evidence_refs if cid in before_refs]
+    for citation_id in new_ids:
+        ref = next(
+            (item for item in rc.state.evidence if item.citation_id == citation_id),
+            None,
+        )
+        if ref is None:
+            continue
+        ref.query_ids = [
+            query_id for query_id in ref.query_ids if query_id != entry.query_id
+        ]
+        if not ref.query_ids:
+            rc.state.evidence = [
+                item
+                for item in rc.state.evidence
+                if item.citation_id != citation_id
+            ]
+    return new_ids
+
+
 class LlmRewriteStage:
-    """模型改写（占位，任务 6 迁入实现）。"""
+    """模型改写：语义复用后仍缺的缺口，每缺口 1 次、每任务最多 3 个并行、总时限 10 秒。"""
 
     name = "recovery.llm_rewrite"
 
@@ -663,8 +739,324 @@ class LlmRewriteStage:
     def enabled(self, settings: WorkingMemorySettings) -> bool:
         return bool(settings.llm_rewrite)
 
-    async def run(self, rcx: RecoveryContext) -> None:  # pragma: no cover
-        raise NotImplementedError
+    async def run(self, rcx: RecoveryContext) -> None:
+        researcher_module = _legacy_researcher()
+        LLM_REWRITE_MAX_GAPS = researcher_module.LLM_REWRITE_MAX_GAPS
+        LLM_REWRITE_MAX_CONCURRENCY = (
+            researcher_module.LLM_REWRITE_MAX_CONCURRENCY
+        )
+        LLM_REWRITE_MAX_QUERIES = researcher_module.LLM_REWRITE_MAX_QUERIES
+        LLM_REWRITE_MAX_TOKENS = researcher_module.LLM_REWRITE_MAX_TOKENS
+        LLM_REWRITE_PROMPT = researcher_module.LLM_REWRITE_PROMPT
+        LLM_REWRITE_TIMEOUT_S = researcher_module.LLM_REWRITE_TIMEOUT_S
+        LLM_REWRITE_TOTAL_TIMEOUT_S = (
+            researcher_module.LLM_REWRITE_TOTAL_TIMEOUT_S
+        )
+        ModelGateway = researcher_module.ModelGateway
+        ModelTier = researcher_module.ModelTier
+        """plan/97/98：语义复用后仍缺的缺口，每缺口 1 次、每任务最多 3 个并行、总时限 10 秒的有界改写。"""
+        conductor = self.conductor
+        rc = conductor.researcher.research_context
+        cfg = getattr(conductor.researcher, "cfg", None)
+        settings = rcx.settings
+        context = rcx.context
+        sub_queries = rcx.sub_queries
+        scraped_data = rcx.scraped_data
+        query_domains = rcx.query_domains
+        enabled = bool(settings.llm_rewrite)
+        provider = str(getattr(cfg, "fast_llm_provider", "") or "")
+        model = str(getattr(cfg, "fast_llm_model", "") or "")
+        gateway = ModelGateway(cfg, events=None)
+        meta: dict = {
+            "enabled": enabled,
+            "gaps": 0,
+            "attempted": [],
+            "llm_calls": 0,
+            "retrieval_calls": 0,
+            "relevance_checks": 0,
+            "recovered": 0,
+            "budget_overrun": False,
+            "model": f"{provider}:{model}" if (provider or model) else "",
+            "failed_reason": "",
+            "seconds": 0.0,
+            "stage_seconds": 0.0,
+            "llm_phase_seconds": 0.0,
+            "concurrency": 0,
+            "max_concurrent_llm": 0,
+            "cost_usd": 0.0,
+        }
+        if not enabled:
+            meta["failed_reason"] = "disabled"
+            rc.set_llm_rewrite_meta(meta)
+            rcx.context = context
+            return
+
+        states = {q.text: q for q in rc.state.sub_queries}
+        gap_items: list[tuple[int, str, object, str]] = []
+        seen: set[str] = set()
+        for index, sub_query in enumerate(sub_queries):
+            entry = states.get(sub_query)
+            if entry is None or sub_query in seen:
+                continue
+            seen.add(sub_query)
+            if entry.zero_reason not in ("no_evidence", "weak_evidence"):
+                continue
+            gap_items.append((index, sub_query, entry, entry.zero_reason))
+        meta["gaps"] = min(len(gap_items), LLM_REWRITE_MAX_GAPS)
+        if not gap_items:
+            rc.set_llm_rewrite_meta(meta)
+            rcx.context = context
+            return
+        gap_items = gap_items[:LLM_REWRITE_MAX_GAPS]
+
+        max_tokens = int(
+            getattr(cfg, "fast_token_limit", LLM_REWRITE_MAX_TOKENS)
+            or LLM_REWRITE_MAX_TOKENS
+        )
+        started_all = time.monotonic()
+        stage_cost_before = conductor._researcher_cost()
+        base_add_costs = getattr(conductor.researcher, "add_costs", None)
+
+        jobs: list[dict] = []
+        for index, sub_query, entry, prior_reason in gap_items:
+            attempt: dict = {
+                "query": sub_query,
+                "query_index": index,
+                "prior_reason": prior_reason,
+                "status": "",
+                "queries": [],
+                "queries_tried": [],
+                "rejected_queries": [],
+                "recovered_query": "",
+                "recovered_citation_ids": [],
+                "relevance_score": None,
+                "llm_seconds": 0.0,
+                "seconds": 0.0,
+                "cost_usd": 0.0,
+                "error": "",
+                "timeout_scope": "",
+            }
+            gap_cost = {"value": 0.0}
+
+            def _cost_callback(
+                cost: float,
+                *,
+                _gap_cost: dict = gap_cost,
+                _base_add_costs=base_add_costs,
+            ) -> None:
+                try:
+                    amount = float(cost)
+                except Exception:
+                    amount = 0.0
+                _gap_cost["value"] += max(0.0, amount)
+                if callable(_base_add_costs):
+                    _base_add_costs(cost)
+
+            jobs.append(
+                {
+                    "index": index,
+                    "sub_query": sub_query,
+                    "entry": entry,
+                    "prior_reason": prior_reason,
+                    "attempt": attempt,
+                    "cost": gap_cost,
+                    "cost_callback": _cost_callback,
+                    "response": None,
+                    "started": time.monotonic(),
+                    "before_refs": set(entry.evidence_refs),
+                }
+            )
+        meta["concurrency"] = min(len(jobs), LLM_REWRITE_MAX_CONCURRENCY)
+        meta["llm_calls"] = len(jobs)
+        semaphore = asyncio.Semaphore(LLM_REWRITE_MAX_CONCURRENCY)
+        active = {"now": 0, "max": 0}
+
+        async def _run_llm(job: dict):
+            attempt = job["attempt"]
+            sub_query = job["sub_query"]
+            llm_started = time.monotonic()
+            try:
+                async with semaphore:
+                    active["now"] += 1
+                    active["max"] = max(active["max"], active["now"])
+                    try:
+                        outcome = await asyncio.wait_for(
+                            gateway.text(
+                                ModelTier.FAST,
+                                [
+                                    {
+                                        "role": "user",
+                                        "content": f"{LLM_REWRITE_PROMPT}\n\n问题：{sub_query}",
+                                    }
+                                ],
+                                purpose="recovery.llm_rewrite",
+                                model=model or None,
+                                llm_provider=provider or None,
+                                temperature=0.2,
+                                max_tokens=max_tokens,
+                                llm_kwargs=getattr(cfg, "llm_kwargs", None),
+                                cost_callback=job["cost_callback"],
+                            ),
+                            timeout=LLM_REWRITE_TIMEOUT_S,
+                        )
+                    finally:
+                        active["now"] -= 1
+                if not outcome.ok:
+                    attempt["status"] = "llm_error"
+                    attempt["error"] = outcome.error_type or "llm_error"
+                    return None
+                return outcome.text
+            except asyncio.TimeoutError:
+                attempt["status"] = "llm_timeout"
+                attempt["error"] = "TimeoutError"
+                attempt["timeout_scope"] = "call"
+                return None
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                attempt["status"] = "llm_error"
+                attempt["error"] = type(exc).__name__ or "llm_error"
+                return None
+            finally:
+                attempt["llm_seconds"] = round(time.monotonic() - llm_started, 2)
+
+        llm_phase_started = time.monotonic()
+        tasks = [asyncio.create_task(_run_llm(job)) for job in jobs]
+        _, pending = await asyncio.wait(
+            tasks, timeout=LLM_REWRITE_TOTAL_TIMEOUT_S
+        )
+        pending_set = set(pending)
+        if pending:
+            for task in pending:
+                task.cancel()
+            await asyncio.gather(*pending, return_exceptions=True)
+        for task, job in zip(tasks, jobs):
+            attempt = job["attempt"]
+            if task in pending_set:
+                job["response"] = None
+                if not attempt["status"]:
+                    attempt["status"] = "llm_timeout"
+                    attempt["error"] = "TimeoutError"
+                    attempt["timeout_scope"] = "stage"
+                continue
+            try:
+                job["response"] = task.result()
+            except asyncio.CancelledError:
+                job["response"] = None
+                if not attempt["status"]:
+                    attempt["status"] = "llm_timeout"
+                    attempt["error"] = "TimeoutError"
+                    attempt["timeout_scope"] = "stage"
+            except Exception as exc:
+                job["response"] = None
+                if not attempt["status"]:
+                    attempt["status"] = "llm_error"
+                    attempt["error"] = type(exc).__name__ or "llm_error"
+        meta["llm_phase_seconds"] = round(time.monotonic() - llm_phase_started, 2)
+        meta["max_concurrent_llm"] = active["max"]
+
+        for job in jobs:
+            index = job["index"]
+            sub_query = job["sub_query"]
+            entry = job["entry"]
+            prior_reason = job["prior_reason"]
+            attempt = job["attempt"]
+            try:
+                if not attempt["status"]:
+                    parsed = parse_rewrite_queries(job["response"], sub_query)
+                    if parsed is None:
+                        attempt["status"] = "parse_failed"
+                        attempt["error"] = "parse_failed"
+                    elif not parsed:
+                        attempt["status"] = "no_queries"
+                        attempt["error"] = "no_queries"
+                    else:
+                        attempt["queries"] = parsed
+                        recovered = False
+                        for rewritten in parsed:
+                            before_refs = set(entry.evidence_refs)
+                            retry_context = await conductor._process_sub_query(
+                                sub_query,
+                                scraped_data,
+                                query_domains,
+                                state_text=sub_query,
+                                search_query=rewritten,
+                            )
+                            meta["retrieval_calls"] += 1
+                            attempt["queries_tried"].append(rewritten)
+                            new_ids = [
+                                cid
+                                for cid in entry.evidence_refs
+                                if cid not in before_refs
+                            ]
+                            if not new_ids:
+                                entry.zero_reason = prior_reason
+                                attempt["rejected_queries"].append(
+                                    {"query": rewritten, "reason": "no_new_evidence"}
+                                )
+                                continue
+                            meta["relevance_checks"] += 1
+                            is_strong, score = await conductor._rewrite_evidence_relevance(
+                                sub_query, new_ids
+                            )
+                            if is_strong is False:
+                                conductor._rollback_rewrite_evidence(entry, before_refs)
+                                entry.zero_reason = prior_reason
+                                attempt["rejected_queries"].append(
+                                    {
+                                        "query": rewritten,
+                                        "reason": "weak_result",
+                                        "score": score,
+                                    }
+                                )
+                                continue
+                            entry.zero_reason = ""
+                            entry.recovered_by = "llm_rewrite"
+                            if retry_context and retry_context.strip():
+                                context[index] = retry_context.strip()
+                            attempt["status"] = "recovered"
+                            attempt["recovered_query"] = rewritten
+                            attempt["recovered_citation_ids"] = new_ids
+                            attempt["relevance_score"] = score
+                            meta["recovered"] += 1
+                            recovered = True
+                            break
+                        if not recovered and not attempt["status"]:
+                            attempt["status"] = "no_evidence_found"
+                            attempt["error"] = "no_evidence_found"
+                            entry.zero_reason = prior_reason
+            except Exception as exc:
+                if attempt["status"] != "recovered":
+                    conductor._rollback_rewrite_evidence(entry, job["before_refs"])
+                    if not attempt["status"]:
+                        attempt["status"] = "error"
+                        attempt["error"] = type(exc).__name__ or "error"
+                    entry.zero_reason = prior_reason
+            if not attempt["status"]:
+                attempt["status"] = "failed"
+            if attempt["status"] != "recovered":
+                entry.zero_reason = prior_reason
+            attempt["cost_usd"] = round(job["cost"]["value"], 6)
+            attempt["seconds"] = round(time.monotonic() - job["started"], 2)
+            meta["attempted"].append(attempt)
+
+        stage_cost = max(0.0, conductor._researcher_cost() - stage_cost_before)
+        callback_cost = sum(job["cost"]["value"] for job in jobs)
+        elapsed = time.monotonic() - started_all
+        meta["seconds"] = round(elapsed, 2)
+        meta["stage_seconds"] = meta["seconds"]
+        meta["cost_usd"] = round(max(stage_cost, callback_cost), 6)
+        meta["budget_overrun"] = (
+            meta["llm_calls"] > LLM_REWRITE_MAX_GAPS
+            or len(meta["attempted"]) > LLM_REWRITE_MAX_GAPS
+            or any(
+                len(attempt.get("queries") or []) > LLM_REWRITE_MAX_QUERIES
+                or len(attempt.get("queries_tried") or []) > LLM_REWRITE_MAX_QUERIES
+                for attempt in meta["attempted"]
+            )
+        )
+        rc.set_llm_rewrite_meta(meta)
+        rcx.context = context
 
 
 def default_stages(conductor) -> list[RecoveryStage]:
