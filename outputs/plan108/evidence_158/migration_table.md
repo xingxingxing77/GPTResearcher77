@@ -41,6 +41,12 @@
 
 任务 3 测试替身调整：`tests/test_deep_research_parsing.py` 的 6 处 `deep_research_module.create_chat_completion` 改为 `deep_research_module.ModelGateway` 假网关（`_FakeGateway`，保留入参、返回 `ModelOutcome`），断言不变。任务 3 验证：`tests/test_deep_research_parsing.py`、`tests/test_construct_subtopics_error_log.py`、`tests/test_mcp_client_config.py`、`tests/stages`、`tests/test_localization_zh.py`、对拍 11 条与 `tests/memory` 642 条全过。
 
+## 任务 6：空报告改为明确说明
+
+- `report_generation.py`：新增模块级常量 `_RETURN_GENERATION_FAILURE_NOTICE=True`（回滚开关）、固定文案 `_generation_failure_notice(query, source_count)`、判定 `_is_generation_failure_notice(text)`；`generate_report()` 第二次也失败时不再留空，返回固定说明并发 `EventKind.WARNING` 事件 `report_generation_failed`（步骤名同）；返回前对固定说明跳过 `append_numbered_references`。
+- `stages/writer.py`：`write_report()` 识别固定说明后不追加“未覆盖”声明；`_check_answer_coverage_impl()` 的跳过条件加上 `_is_generation_failure_notice(body)`（记 `skipped`，不调模型）。
+- 测试：`tests/test_report_generation_failure_notice.py` 3 条（直接调用两次失败、走 `write_report` 端到端不追加声明、固定说明判定）；另有 `test_generate_report_rendering.py` 与答案覆盖/声明门测试回归 171 条、对拍 11 条全过。
+
 ## 任务 4：追问通道
 
 （待计划 105 收口后填）
