@@ -51,7 +51,6 @@ async def choose_agent(
             purpose="agent.select_role",
             model=cfg.smart_llm_model,
             temperature=0.15,
-            max_tokens=4000,
             llm_provider=cfg.smart_llm_provider,
             llm_kwargs=cfg.llm_kwargs,
             cost_callback=cost_callback,

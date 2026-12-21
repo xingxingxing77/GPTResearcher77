@@ -155,7 +155,6 @@ class MCPToolSelector:
                 model=self.cfg.strategic_llm_model,
                 temperature=0.0,  # 低温以保证工具选择稳定
                 llm_provider=self.cfg.strategic_llm_provider,
-                max_tokens=4000,
                 llm_kwargs=self.cfg.llm_kwargs,
                 cost_callback=self.researcher.add_costs if self.researcher and hasattr(self.researcher, 'add_costs') else None,
             )

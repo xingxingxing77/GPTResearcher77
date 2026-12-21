@@ -422,8 +422,6 @@ class DeepResearchSkill:
             model=self.researcher.cfg.strategic_llm_model,
             temperature=0.4,
             reasoning_effort=ReasoningEfforts.High.value,
-            # 推理模型需要为推理 token 留出余量
-            max_tokens=4000
         )
         if not outcome.ok:
             raise RuntimeError(

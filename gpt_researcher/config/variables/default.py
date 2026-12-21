@@ -22,7 +22,10 @@ DEFAULT_CONFIG: BaseConfig = {
     # 12000 会被思考吃光导致正文为空（端到端冒烟实测）；ARK 端点实测接受 65536，
     # 200000 会被拒绝（InvalidParameter），故取 65536。
     "SMART_TOKEN_LIMIT": 65536,
-    "STRATEGIC_TOKEN_LIMIT": 8000,
+    # 规划档同三档一致放开到 65536：思考型模型思考与正文共享输出额度，
+    # 8192 会被思考吃满导致正文为空（见 AGENTS.md 第 4 节与计划 101 的实测），
+    # 与 ARK 端点实测接受的上限一致（200000 会被拒绝）。
+    "STRATEGIC_TOKEN_LIMIT": 65536,
     "BROWSE_CHUNK_MAX_LENGTH": 8192,
     "CURATE_SOURCES": False,
     "SUMMARY_TOKEN_LIMIT": 700,
