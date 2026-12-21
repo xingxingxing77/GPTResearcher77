@@ -4,17 +4,22 @@
 """
 
 import json
+import logging
 import os
 import re
 from typing import Literal, Optional, Sequence
 
 import requests
 
+from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
+
+logger = logging.getLogger(__name__)
+
 # Google 风格的 site:域名 运算符，Tavily API 不支持。
 _SITE_OPERATOR_PATTERN = re.compile(r"site:(\S+)", re.IGNORECASE)
 
 
-class TavilySearch:
+class TavilySearch(ErrorSignalMixin):
     """
     Tavily API 检索器
     """
@@ -38,6 +43,7 @@ class TavilySearch:
             "Content-Type": "application/json",
         }
         self.query_domains = query_domains or None
+        self._reset_outcome()
 
     def get_api_key(self):
         """
@@ -45,15 +51,9 @@ class TavilySearch:
         Returns:
 
         """
-        api_key = self.headers.get("tavily_api_key")
+        api_key = self.headers.get("tavily_api_key") or os.environ.get("TAVILY_API_KEY")
         if not api_key:
-            try:
-                api_key = os.environ["TAVILY_API_KEY"]
-            except KeyError:
-                print(
-                    "未找到 Tavily API key，已置空。若需要检索器，请设置 TAVILY_API_KEY 环境变量。"
-                )
-                return ""
+            raise RetrieverNotConfigured("tavily", "TAVILY_API_KEY")
         return api_key
 
 
@@ -113,6 +113,7 @@ class TavilySearch:
         Returns:
 
         """
+        self._reset_outcome()
         try:
             # LLM 生成的查询常用 Google 风格的 site: 运算符，
             # 而 Tavily 会拒绝这类查询（返回零结果）。这里将其
@@ -136,7 +137,7 @@ class TavilySearch:
             )
             sources = results.get("results", [])
             if not sources:
-                raise Exception("Tavily API 搜索未找到任何结果。")
+                return self._empty()
             # 返回结果。对每个来源都做缺失/None 字段的防护，
             # 避免单条格式异常的结果拖垮整页数据。
             search_response = []
@@ -149,6 +150,6 @@ class TavilySearch:
                 body = obj.get("content") or obj.get("snippet") or ""
                 search_response.append({"href": href, "body": body})
         except Exception as e:
-            print(f"错误：{e}。获取来源失败，将返回空结果。")
-            search_response = []
-        return search_response
+            logger.warning(f"错误：{e}。获取来源失败，将返回空结果。")
+            return self._fail(e)
+        return search_response or self._empty()

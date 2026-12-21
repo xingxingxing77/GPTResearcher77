@@ -6,8 +6,10 @@ import os
 
 import requests
 
+from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
 
-class BraveSearch:
+
+class BraveSearch(ErrorSignalMixin):
     """
     Brave Search API 检索器
     """
@@ -22,6 +24,7 @@ class BraveSearch:
         self.query_domains = query_domains or None
         self.api_key = self.get_api_key()
         self.logger = logging.getLogger(__name__)
+        self._reset_outcome()
 
     def get_api_key(self):
         """
@@ -29,12 +32,9 @@ class BraveSearch:
         Returns:
 
         """
-        try:
-            api_key = os.environ["BRAVE_API_KEY"]
-        except Exception:
-            raise Exception(
-                "未找到 Brave Search API key。请设置 BRAVE_API_KEY 环境变量。"
-            )
+        api_key = os.environ.get("BRAVE_API_KEY")
+        if not api_key:
+            raise RetrieverNotConfigured("brave", "BRAVE_API_KEY")
         return api_key
 
     def search(self, max_results=7) -> list[dict[str, str]]:
@@ -43,6 +43,7 @@ class BraveSearch:
         Returns:
 
         """
+        self._reset_outcome()
         print("正在用查询 {0} 搜索……".format(self.query))
         """适用于使用 Brave Search API 的通用互联网搜索查询。"""
 
@@ -67,7 +68,10 @@ class BraveSearch:
             self.logger.error(
                 f"获取 Brave 搜索结果时出错：{e}。将返回空结果。"
             )
-            return []
+            return self._fail(e)
+
+        if not results:
+            return self._empty()
 
         search_results = []
 
@@ -83,4 +87,4 @@ class BraveSearch:
             }
             search_results.append(search_result)
 
-        return search_results
+        return search_results or self._empty()

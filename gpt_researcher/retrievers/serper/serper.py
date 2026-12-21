@@ -4,9 +4,16 @@
 import os
 import requests
 import json
+import logging
+
+import requests
+
+from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
+
+logger = logging.getLogger(__name__)
 
 
-class SerperSearch():
+class SerperSearch(ErrorSignalMixin):
     """
     Google Serper 检索器，支持国家、语言和日期过滤
     """
@@ -28,6 +35,7 @@ class SerperSearch():
         self.time_range = time_range or os.getenv("SERPER_TIME_RANGE")
         self.exclude_sites = exclude_sites or self._get_exclude_sites_from_env()
         self.api_key = self.get_api_key()
+        self._reset_outcome()
 
     def _get_exclude_sites_from_env(self):
         """
@@ -47,11 +55,9 @@ class SerperSearch():
         Returns:
 
         """
-        try:
-            api_key = os.environ["SERPER_API_KEY"]
-        except Exception:
-            raise Exception("未找到 Serper API key。请设置 SERPER_API_KEY 环境变量。"
-                            "可在 https://serper.dev/ 获取密钥")
+        api_key = os.environ.get("SERPER_API_KEY")
+        if not api_key:
+            raise RetrieverNotConfigured("serper", "SERPER_API_KEY")
         return api_key
 
     def search(self, max_results=7):
@@ -60,6 +66,7 @@ class SerperSearch():
         Returns:
             list: 含 title、href 和 body 的搜索结果列表
         """
+        self._reset_outcome()
         print("正在用查询 {0} 搜索……".format(self.query))
         """适用于使用 Serper API 的通用互联网搜索查询。"""
 
@@ -102,22 +109,32 @@ class SerperSearch():
 
         data = json.dumps(search_params)
 
-        resp = requests.request("POST", url, timeout=10, headers=headers, data=data)
+        try:
+            resp = requests.request("POST", url, timeout=10, headers=headers, data=data)
+        except Exception as e:
+            logger.warning(f"执行 Serper 搜索时出错：{e}")
+            return self._fail(e)
 
         # 预处理结果。始终返回列表，使调用方（会执行
         # `len(...)` 或迭代）不会拿到 None。
         if resp is None:
-            return []
+            return self._fail("Serper 未返回响应")
+        status = getattr(resp, "status_code", None)
+        if isinstance(status, int) and not (200 <= status < 300):
+            error = requests.HTTPError(f"HTTP {status}")
+            error.response = resp
+            return self._fail(error)
         try:
             search_results = json.loads(resp.text)
-        except Exception:
-            return []
+        except Exception as e:
+            logger.warning(f"解析 Serper 响应出错：{e}")
+            return self._fail(e)
         if search_results is None:
-            return []
+            return self._empty()
 
-        results = search_results.get("organic") or []
-        if not isinstance(results, list):
-            return []
+        results = search_results.get("organic") or [] if isinstance(search_results, dict) else []
+        if not isinstance(results, list) or not results:
+            return self._empty()
         search_results = []
 
         # 将结果归一化为与其他搜索 API 一致的格式
@@ -136,4 +153,4 @@ class SerperSearch():
                 }
             )
 
-        return search_results
+        return search_results or self._empty()

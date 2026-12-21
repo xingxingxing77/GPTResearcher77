@@ -1,10 +1,15 @@
+import logging
 from typing import List, Dict, Any, Optional
 import os
 import xml.etree.ElementTree as ET
 import requests
 
+from ...tools.adapters.search import ErrorSignalMixin
 
-class PubMedCentralSearch:
+logger = logging.getLogger(__name__)
+
+
+class PubMedCentralSearch(ErrorSignalMixin):
     """
     PubMed Central 全文搜索
     """
@@ -23,6 +28,7 @@ class PubMedCentralSearch:
         
         # 环境变量中的可选参数
         self.params = self._populate_params()
+        self._reset_outcome()
 
     def _populate_params(self) -> Dict[str, Any]:
         """
@@ -66,8 +72,9 @@ class PubMedCentralSearch:
             print(f"找到 {len(id_list)} 篇可获取全文的文章")
             return id_list
             
-        except requests.RequestException as e:
-            print(f"搜索文章失败：{e}")
+        except (requests.RequestException, ValueError) as e:
+            logger.warning(f"搜索文章失败：{e}")
+            self._fail(e)
             return None
 
     def _fetch_full_text(self, article_id: str) -> Optional[Dict[str, str]]:
@@ -139,13 +146,16 @@ class PubMedCentralSearch:
               ...
             ]
         """
+        self._reset_outcome()
         # 步骤 1：搜索文章 ID。始终返回列表（绝不为 None）：
         # 调用方如 actions.query_processing.get_search_results 声明为
         # -> List[Dict]，stages.researcher 也会执行 len(search_results)，
         # 对 None 会抛 TypeError。
         article_ids = self._search_articles(max_results)
-        if not article_ids:
+        if article_ids is None:
             return []
+        if not article_ids:
+            return self._empty()
         
         # 步骤 2：逐篇获取全文
         results = []
@@ -154,4 +164,4 @@ class PubMedCentralSearch:
             if article_content:
                 results.append(article_content)
         
-        return results
+        return results or self._empty()

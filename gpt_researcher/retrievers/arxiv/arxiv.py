@@ -1,7 +1,13 @@
+import logging
+
 import arxiv
 
+from ...tools.adapters.search import ErrorSignalMixin
 
-class ArxivSearch:
+logger = logging.getLogger(__name__)
+
+
+class ArxivSearch(ErrorSignalMixin):
     """
     Arxiv API 检索器
     """
@@ -10,6 +16,7 @@ class ArxivSearch:
         self.query = query
         assert sort in ['Relevance', 'SubmittedDate'], "无效的排序条件"
         self.sort = arxiv.SortCriterion.SubmittedDate if sort == 'SubmittedDate' else arxiv.SortCriterion.Relevance
+        self._reset_outcome()
         
 
     def search(self, max_results=5):
@@ -20,12 +27,20 @@ class ArxivSearch:
         :return:
         """
 
-        arxiv_gen = list(arxiv.Client().results(
-        self.arxiv.Search(
-            query= self.query, #+
-            max_results=max_results,
-            sort_by=self.sort,
-        )))
+        self._reset_outcome()
+        try:
+            arxiv_gen = list(arxiv.Client().results(
+                self.arxiv.Search(
+                    query=self.query,  # +
+                    max_results=max_results,
+                    sort_by=self.sort,
+                )))
+        except Exception as e:
+            logger.error(f"执行 Arxiv 搜索时出错：{e}")
+            return self._fail(e)
+
+        if not arxiv_gen:
+            return self._empty()
 
         search_result = []
 
@@ -37,4 +52,4 @@ class ArxivSearch:
                 "body": result.summary,
             })
         
-        return search_result
+        return search_result or self._empty()

@@ -3,10 +3,15 @@
 # 依赖库
 import os
 import requests
+import logging
 import urllib.parse
 
+from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
 
-class SearchApiSearch():
+logger = logging.getLogger(__name__)
+
+
+class SearchApiSearch(ErrorSignalMixin):
     """
     SearchApi 检索器
     """
@@ -18,6 +23,7 @@ class SearchApiSearch():
         """
         self.query = query
         self.api_key = self.get_api_key()
+        self._reset_outcome()
 
     def get_api_key(self):
         """
@@ -25,11 +31,9 @@ class SearchApiSearch():
         Returns:
 
         """
-        try:
-            api_key = os.environ["SEARCHAPI_API_KEY"]
-        except Exception:
-            raise Exception("未找到 SearchApi key。请设置 SEARCHAPI_API_KEY 环境变量。"
-                            "可在 https://www.searchapi.io/ 获取密钥")
+        api_key = os.environ.get("SEARCHAPI_API_KEY")
+        if not api_key:
+            raise RetrieverNotConfigured("searchapi", "SEARCHAPI_API_KEY")
         return api_key
 
     def search(self, max_results=7):
@@ -38,6 +42,7 @@ class SearchApiSearch():
         Returns:
 
         """
+        self._reset_outcome()
         print("SearchApiSearch: 正在用查询 {0} 搜索……".format(self.query))
         """适用于使用 SearchApi 的通用互联网搜索查询。"""
 
@@ -59,26 +64,27 @@ class SearchApiSearch():
 
         try:
             response = requests.get(encoded_url, headers=headers, timeout=20)
-            if response.status_code == 200:
-                search_results = response.json()
-                if search_results:
-                    results = search_results["organic_results"]
-                    results_processed = 0
-                    for result in results:
-                        # 跳过 youtube 结果
-                        if "youtube.com" in result["link"]:
-                            continue
-                        if results_processed >= max_results:
-                            break
-                        search_result = {
-                            "title": result["title"],
-                            "href": result["link"],
-                            "body": result["snippet"],
-                        }
-                        search_response.append(search_result)
-                        results_processed += 1
+            response.raise_for_status()
+            search_results = response.json()
+            if not search_results:
+                return self._empty()
+            results = search_results.get("organic_results") or []
+            results_processed = 0
+            for result in results:
+                # 跳过 youtube 结果
+                if "youtube.com" in result["link"]:
+                    continue
+                if results_processed >= max_results:
+                    break
+                search_result = {
+                    "title": result["title"],
+                    "href": result["link"],
+                    "body": result["snippet"],
+                }
+                search_response.append(search_result)
+                results_processed += 1
         except Exception as e:
-            print(f"错误：{e}。获取来源失败，将返回空结果。")
-            search_response = []
+            logger.warning(f"错误：{e}。获取来源失败，将返回空结果。")
+            return self._fail(e)
 
-        return search_response
+        return search_response or self._empty()

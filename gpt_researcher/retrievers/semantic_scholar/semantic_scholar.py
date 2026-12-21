@@ -1,9 +1,14 @@
+import logging
 from typing import Dict, List
 
 import requests
 
+from ...tools.adapters.search import ErrorSignalMixin
 
-class SemanticScholarSearch:
+logger = logging.getLogger(__name__)
+
+
+class SemanticScholarSearch(ErrorSignalMixin):
     """
     Semantic Scholar API 检索器
     """
@@ -24,6 +29,7 @@ class SemanticScholarSearch:
         # ``citationCount`` / ``publicationDate`` 保持原样；转小写后会变成
         # ``citationcount`` / ``publicationdate``，API 会拒绝或静默忽略。
         self.sort = sort
+        self._reset_outcome()
 
     def search(self, max_results: int = 20) -> List[Dict[str, str]]:
         """
@@ -32,6 +38,7 @@ class SemanticScholarSearch:
         :param max_results: 最多返回的结果数量
         :return: 包含每篇论文 title、href 和 body 的字典列表
         """
+        self._reset_outcome()
         params = {
             "query": self.query,
             "limit": max_results,
@@ -43,15 +50,18 @@ class SemanticScholarSearch:
             response = requests.get(self.BASE_URL, params=params)
             response.raise_for_status()
         except requests.RequestException as e:
-            print(f"访问 Semantic Scholar API 时出错：{e}")
-            return []
+            logger.error(f"访问 Semantic Scholar API 时出错：{e}")
+            return self._fail(e)
 
-        payload = response.json()
+        try:
+            payload = response.json()
+        except Exception as e:
+            return self._fail(e)
         if not isinstance(payload, dict):
-            return []
+            return self._empty()
         results = payload.get("data") or []
-        if not isinstance(results, list):
-            return []
+        if not isinstance(results, list) or not results:
+            return self._empty()
 
         search_result = []
         for result in results:
@@ -71,4 +81,4 @@ class SemanticScholarSearch:
                 }
             )
 
-        return search_result
+        return search_result or self._empty()

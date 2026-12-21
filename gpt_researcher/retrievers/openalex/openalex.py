@@ -1,10 +1,47 @@
+import logging
 import os
 from typing import Dict, List, Optional
 
 import requests
 
+try:
+    from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
+except ImportError:  # 直接按文件路径加载时（既有回归测试）的最小兜底
+    class RetrieverNotConfigured(Exception):
+        def __init__(self, retriever="", hint=""):
+            self.retriever, self.hint = retriever, hint
+            super().__init__(f"检索器 {retriever} 未配置（缺 {hint}）" if hint else f"检索器 {retriever} 未配置")
 
-class OpenAlexSearch:
+    class ErrorSignalMixin:
+        error_signal = True
+        last_error = None
+        last_outcome = None
+
+        def _reset_outcome(self):
+            self.last_error = None
+            self.last_outcome = "ok"
+
+        def _empty(self):
+            self.last_error = None
+            self.last_outcome = "empty"
+            return []
+
+        def _fail(self, error, *, outcome=None):
+            status = getattr(getattr(error, "response", None), "status_code", None)
+            if not isinstance(status, int):
+                status = getattr(error, "code", None)
+            self.last_error = {
+                "type": type(error).__name__ if isinstance(error, BaseException) else "Error",
+                "message": str(error)[:200],
+                "status": status if isinstance(status, int) else None,
+            }
+            self.last_outcome = getattr(outcome, "value", outcome) or "failed"
+            return []
+
+logger = logging.getLogger(__name__)
+
+
+class OpenAlexSearch(ErrorSignalMixin):
     """
     OpenAlex API 检索器。
 
@@ -39,6 +76,7 @@ class OpenAlexSearch:
         self.sort = sort
         self.email: Optional[str] = os.environ.get("OPENALEX_EMAIL")
         self.api_key: Optional[str] = os.environ.get("OPENALEX_API_KEY")
+        self._reset_outcome()
 
     def search(self, max_results: int = 20) -> List[Dict[str, str]]:
         """
@@ -47,6 +85,7 @@ class OpenAlexSearch:
         :param max_results: 最多返回的结果数量（单次请求上限 25）。
         :return: 包含每项作品 title、href 和 body 的字典列表。
         """
+        self._reset_outcome()
         params = {
             "search": self.query,
             "per_page": min(max_results, 25),
@@ -61,15 +100,18 @@ class OpenAlexSearch:
             response = requests.get(self.BASE_URL, params=params, timeout=10)
             response.raise_for_status()
         except requests.RequestException as e:
-            print(f"访问 OpenAlex API 时出错：{e}")
-            return []
+            logger.error(f"访问 OpenAlex API 时出错：{e}")
+            return self._fail(e)
 
-        payload = response.json()
+        try:
+            payload = response.json()
+        except Exception as e:
+            return self._fail(e)
         if not isinstance(payload, dict):
-            return []
+            return self._empty()
         results = payload.get("results", [])
-        if not isinstance(results, list):
-            return []
+        if not isinstance(results, list) or not results:
+            return self._empty()
 
         search_result = []
         for result in results:
@@ -88,7 +130,7 @@ class OpenAlexSearch:
                     }
                 )
 
-        return search_result
+        return search_result or self._empty()
 
     @staticmethod
     def _pick_href(result: dict) -> Optional[str]:

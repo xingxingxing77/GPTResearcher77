@@ -1,12 +1,17 @@
 """GPT Researcher 的 GetXAPI X/Twitter 检索器。"""
 
 import json
+import logging
 import os
 import urllib.parse
 import urllib.request
 
+from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
 
-class GetXAPISearch:
+logger = logging.getLogger(__name__)
+
+
+class GetXAPISearch(ErrorSignalMixin):
     """
     GetXAPI X/Twitter 搜索检索器。
 
@@ -20,15 +25,12 @@ class GetXAPISearch:
         self.query = query
         self.query_domains = query_domains
         self.api_key = self.get_api_key()
+        self._reset_outcome()
 
     def get_api_key(self):
-        try:
-            api_key = os.environ["GETXAPI_API_KEY"]
-        except KeyError:
-            raise Exception(
-                "未找到 GetXAPI API key。请设置 GETXAPI_API_KEY "
-                "环境变量。可在 https://getxapi.com 获取密钥"
-            )
+        api_key = os.environ.get("GETXAPI_API_KEY")
+        if not api_key:
+            raise RetrieverNotConfigured("getxapi", "GETXAPI_API_KEY")
         return api_key
 
     def search(self, max_results=10):
@@ -38,14 +40,15 @@ class GetXAPISearch:
         Returns:
             list: 搜索结果，格式为 [{title, href, body}, ...]
         """
+        self._reset_outcome()
         print(f"正在用查询搜索 X/Twitter：{self.query}……")
 
         try:
             results = self._search_tweets(max_results)
-            return results
+            return results or self._empty()
         except Exception as e:
-            print(f"错误：{e}。获取 X/Twitter 来源失败，将返回空结果。")
-            return []
+            logger.warning(f"错误：{e}。获取 X/Twitter 来源失败，将返回空结果。")
+            return self._fail(e)
 
     def _search_tweets(self, max_results):
         params = urllib.parse.urlencode({"q": self.query})
