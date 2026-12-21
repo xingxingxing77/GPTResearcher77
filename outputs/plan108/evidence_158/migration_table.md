@@ -47,4 +47,13 @@
 
 ## 任务 5：五处输出额度补齐
 
-（待填）
+| 调用点 | 档位 | 迁移后（任务 3 时） | 任务 5 改成 | 说明 |
+|---|---|---|---|---|
+| `actions/agent_creator.py` `choose_agent()` | smart | 显式 `max_tokens=4000` | 删除显式额度，取 `cfg.smart_token_limit`（默认 65536） | 原默认 4000 会耗尽思考额度 |
+| `stages/deep_research.py` `process_research_results()` | strategic | 显式 `max_tokens=4000` | 删除显式额度，取 `cfg.strategic_token_limit` | 仅第三处（提炼要点）改；前两处生成查询/计划保持 4000（计划 108 第 2 节只列五处） |
+| `stages/image_generator.py` 图片概念规划 | fast | 显式 `max_tokens=4000` | 删除显式额度，取 `cfg.fast_token_limit` | |
+| `stages/image_generator.py` `analyze_report_for_images()` | fast | 显式 `max_tokens=4000` | 删除显式额度，取 `cfg.fast_token_limit` | |
+| `mcp/tool_selector.py` `_call_llm_for_tool_selection()` | strategic | 显式 `max_tokens=4000` | 删除显式额度，取 `cfg.strategic_token_limit` | |
+| `config/variables/default.py` | — | `STRATEGIC_TOKEN_LIMIT=8000` | `65536`，更新注释写明依据（AGENTS 第 4 节、计划 101 实测） | Config() 未设环境变量时为 65536 |
+
+任务 5 测试：`tests/tools/test_output_quota.py` 先写后实现——6 条用例（五处各一条 + 默认规划档额度一条），实现前 6 条全失败、实现后 6 条全过；替身提供商在额度小于 65536 时返回空正文、否则返回固定正文。
