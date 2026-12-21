@@ -5,6 +5,7 @@
 """
 
 import asyncio
+import hashlib
 import logging
 import os
 import random
@@ -16,7 +17,7 @@ from uuid import uuid4
 import json_repair
 
 from ..actions.query_processing import get_search_results, plan_research_outline
-from ..context.model import FacetStatus, Origin, Purpose
+from ..context.model import FacetStatus, Origin, Purpose, SourceDocument
 from ..events import EventKind, get_event_bus_for
 from ..tools.adapters.memory import MemoryRecallTool, MemoryWriteTool
 from ..tools.adapters.search import SearchTool, outcome_signal_mode
@@ -75,6 +76,13 @@ def _wm_settings(researcher) -> WorkingMemorySettings:
     if isinstance(wm, WorkingMemorySettings):
         return wm
     return WorkingMemorySettings.from_cfg(getattr(researcher, "cfg", None))
+
+
+def _chunk_key(doc: SourceDocument) -> tuple[int | None, str]:
+    """渲染去重键：(来源编号, 片段文字的 md5)；与标题、地址等无关字段无关。"""
+    content = getattr(doc, "content", "") or ""
+    citation_id = getattr(doc, "citation_id", None)
+    return (citation_id, hashlib.md5(content.encode("utf-8")).hexdigest())
 
 
 # plan/62：按 asyncio 子任务隔离的检索错误桶（None = 未开启工作记忆）
@@ -1543,8 +1551,20 @@ class ResearchConductor:
             assembly = await self.researcher.research_context.recall(
                 query_for_search, purpose=Purpose.SUB_QUERY, items=scoped
             )
+            run_ctx = getattr(self.researcher, "run_ctx", None)
+            rendered_chunks = getattr(run_ctx, "rendered_chunks", None)
+            if rendered_chunks is not None:
+                items = [
+                    item
+                    for item in assembly.items
+                    if _chunk_key(item) not in rendered_chunks
+                ]
+                rendered_chunks.update(_chunk_key(item) for item in items)
+            else:
+                items = list(assembly.items)
+            filtered_rendered = bool(assembly.items) and not items
             # 旧 _combine_mcp_and_web_context 对 web_context 做过 strip()，保留该语义
-            combined_context = format_context_items(assembly.items, top_n=DEFAULT_WEB_MAX_RESULTS).strip()
+            combined_context = format_context_items(items, top_n=DEFAULT_WEB_MAX_RESULTS).strip()
 
             # 记录上下文合并结果
             if combined_context:
@@ -1557,6 +1577,8 @@ class ResearchConductor:
                     "context_combined",
                     f"📚 已合并研究上下文：{mcp_count} 个 MCP 来源，{'包含网页内容' if web_available else '无网页内容'}",
                 )
+            elif filtered_rendered:
+                self.logger.info(f"“{sub_query}”的片段已在前面拼入")
             else:
                 self.logger.warning(f"子查询未找到合并上下文：{sub_query}")
                 self._events().progress(

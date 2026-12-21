@@ -50,6 +50,7 @@ class RunContext:
     budget: BudgetRecorder = field(default_factory=BudgetRecorder)
     wm: "WorkingMemorySettings | None" = None
     fetch: Any = None  # 计划 111：抓取协调器（同一链接一次研究只抓一次）
+    rendered_chunks: set[tuple[int | None, str]] = field(default_factory=set)
 
     @classmethod
     def from_researcher(cls, researcher) -> "RunContext":
