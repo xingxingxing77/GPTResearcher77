@@ -1011,7 +1011,8 @@ class ResearchConductor:
             "starting_research",
             f"🔍 正在启动研究任务：“{self.researcher.query}”……",
         )
-        events.progress("agent_generated", self.researcher.agent)
+        if getattr(self.researcher, "agent", None):
+            events.progress("agent_generated", self.researcher.agent)
 
         # 智能体/角色选择只由 GPTResearcher.conduct_research 负责（含 _log_event 埋点），
         # 本方法经其调用，进入时必然已就绪——不再重复 choose_agent 分支（M5 清理）

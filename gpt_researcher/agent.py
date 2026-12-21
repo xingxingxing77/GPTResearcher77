@@ -513,10 +513,10 @@ class GPTResearcher:
                 import logging
                 logging.getLogger('research').error(f"_log_event 出错：{e}", exc_info=True)
 
-    async def _select_role(self):
+    async def _select_role(self, emit_when_done: bool = False):
         """后台选角色任务：把角色选择放进独立协程，便于与研究同时进行。"""
         async with self.events.span("agent.selection", parent=self.parent_query or ""):
-            return await choose_agent(
+            result = await choose_agent(
                 query=self.query,
                 cfg=self.cfg,
                 parent_query=self.parent_query,
@@ -525,6 +525,9 @@ class GPTResearcher:
                 prompt_family=self.prompt_family,
                 **self.kwargs,
             )
+        if emit_when_done:
+            self.events.progress("agent_generated", result[0])
+        return result
 
     async def conduct_research(self, on_progress=None):
         """执行研究流程。
@@ -554,7 +557,9 @@ class GPTResearcher:
             self._current_step = "agent_selection"
             await self._log_event("action", action="choose_agent")
             if research_parallel_enabled(self.cfg):
-                role_task = asyncio.create_task(self._select_role())
+                role_task = asyncio.create_task(
+                    self._select_role(emit_when_done=True)
+                )
             else:
                 self.agent, self.role = await self._select_role()
                 await self._log_event("action", action="agent_selected", details={
