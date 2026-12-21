@@ -1,0 +1,5 @@
+# Plan 112 deterministic verification commands (run from .worktrees/plan112)
+NO_PROXY=localhost,127.0.0.1,::1 .venv/Scripts/python.exe -m pytest tests/tools tests/backend tests/test_mcp_client_config.py tests/retrievers/test_retriever_contract.py -q
+NO_PROXY=localhost,127.0.0.1,::1 .venv/Scripts/python.exe -m pytest tests/memory -q
+NO_PROXY=localhost,127.0.0.1,::1 .venv/Scripts/python.exe -m pytest tests/context/test_golden_parity.py tests/context/test_loop_parity.py -q -k "not shared_url"
+git diff b14908b..HEAD -- gpt_researcher backend multi_agents | grep -nE '^\+.*((19|20)[0-9]{2}年?|营收|利润|市值|用户数|增长率)'

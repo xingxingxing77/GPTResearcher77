@@ -1,0 +1,37 @@
+{
+  "plan": "112",
+  "date": "2026-12-21",
+  "branch": "plan112-tool-loop",
+  "worktree": "E:/GPT Researcher/.worktrees/plan112",
+  "baseline_commit": "b14908b",
+  "commits": [
+    "fbd9978 feat(plan112): add tool-calling method to the model gateway",
+    "c117c29 feat(plan112): add unified tool loop",
+    "17cd27f fix(plan112): build chat search metadata from the executed tool result",
+    "5ef8829 refactor(plan112): run mcp research through the unified tool loop and drop the fake source"
+  ],
+  "tests": {
+    "targeted_and_neighbors": {
+      "command": "NO_PROXY=localhost,127.0.0.1,::1 .venv/Scripts/python.exe -m pytest tests/tools tests/backend tests/test_mcp_client_config.py tests/retrievers/test_retriever_contract.py -q",
+      "result": "235 passed, 6 skipped, 1 known environment failure (tests/backend/test_write_md_to_pdf_filename.py::test_empty_filename_does_not_write_dot_pdf, missing WeasyPrint native library libgobject-2.0-0)",
+      "log": "logs/targeted_and_neighbors.log"
+    },
+    "tests_memory": {
+      "command": "NO_PROXY=localhost,127.0.0.1,::1 .venv/Scripts/python.exe -m pytest tests/memory -q",
+      "result": "647 passed",
+      "log": "logs/tests_memory.log",
+      "note": "Worktree checkout converts tracked JSON to CRLF (core.autocrlf=true), which breaks the frozen v3 SHA test; the file was temporarily normalized to the committed LF bytes for this run and then restored to its original CRLF checkout bytes. Main worktree with LF passes the same test."
+    },
+    "parity": {
+      "command": "NO_PROXY=localhost,127.0.0.1,::1 .venv/Scripts/python.exe -m pytest tests/context/test_golden_parity.py tests/context/test_loop_parity.py -q -k \"not shared_url\"",
+      "result": "11 passed, 1 deselected (shared_url is doc mode per plan 111)",
+      "log": "logs/parity.log"
+    },
+    "shape_audit": {
+      "command": "git diff b14908b..HEAD -- gpt_researcher backend multi_agents | grep -nE '^\\+.*((19|20)[0-9]{2}年?|营收|利润|市值|用户数|增长率)'",
+      "result": "0 hits",
+      "log": "logs/shape_audit.log"
+    }
+  },
+  "mcp_verification_note": "MCP tests use a fake LangChain tool and a fake model provider; no real MCP server was run in this worktree (langchain_mcp_adapters import fails in this environment due mcp package version mismatch). The timeline mcp.research event/billing path was verified through the fake-tool cost callback test."
+}
