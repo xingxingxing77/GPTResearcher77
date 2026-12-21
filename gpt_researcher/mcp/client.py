@@ -142,9 +142,13 @@ class MCPClientManager:
         async with self._client_lock:
             if self._client is not None:
                 try:
-                    # langchain-mcp-adapters 0.1.0 中的 MultiServerMCPClient 不支持上下文管理器
-                    # 或显式 close 方法，因此这里只清理引用，交由垃圾回收处理
-                    logger.debug("释放 MCP 客户端引用")
+                    # langchain-mcp-adapters 的 MultiServerMCPClient 支持异步上下文管理器，
+                    # 用它的异步退出方法释放子进程/连接等资源。
+                    aexit = getattr(self._client, "__aexit__", None)
+                    if callable(aexit):
+                        await aexit(None, None, None)
+                    else:
+                        logger.debug("释放 MCP 客户端引用")
                 except Exception as e:
                     logger.error(f"清理 MCP 客户端时出错：{e}")
                 finally:
