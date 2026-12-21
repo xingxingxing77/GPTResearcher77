@@ -48,6 +48,7 @@ class RunContext:
     websocket: Any = None
     mcp_configs: list[dict] = field(default_factory=list)
     max_search_results_per_query: int = 5
+    max_sub_query_concurrency: int = 8
     owner: Any = None          # 过渡字段：拥有它的研究者实例，仅 needs_run_context 的工具可用
     budget: BudgetRecorder = field(default_factory=BudgetRecorder)
     wm: "WorkingMemorySettings | None" = None
@@ -61,6 +62,9 @@ class RunContext:
         fetch = getattr(run_ctx, "fetch", None) or getattr(
             researcher, "fetch_coordinator", None
         )
+        concurrency = getattr(cfg, "max_sub_query_concurrency", 8)
+        if concurrency is None:
+            concurrency = 8
         return cls(
             cfg=cfg,
             ledger=getattr(researcher, "research_context", None),
@@ -73,6 +77,7 @@ class RunContext:
             max_search_results_per_query=int(
                 getattr(cfg, "max_search_results_per_query", 5) or 5
             ),
+            max_sub_query_concurrency=int(concurrency),
             owner=researcher,
             fetch=fetch,
         )

@@ -72,6 +72,7 @@ class BaseConfig(TypedDict):
     EMBEDDING_KWARGS: dict
     VERBOSE: bool
     DEEP_RESEARCH_CONCURRENCY: int
+    MAX_SUB_QUERY_CONCURRENCY: int
     DEEP_RESEARCH_DEPTH: int
     DEEP_RESEARCH_BREADTH: int
     MCP_SERVERS: List[Dict[str, Any]]

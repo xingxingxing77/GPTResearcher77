@@ -64,6 +64,7 @@ from ..memory.episodic import RunSnapshot
 from ..retrieval.multi_source import MultiSourceOrchestrator
 from ..utils.enum import ReportSource, ReportType
 from ..utils.logging_config import get_task_json_handler
+from ..utils.workers import gather_limited
 from . import recovery as _recovery
 from .fetch_coordinator import fetch_sharing_enabled
 from .recovery import WorkingMemorySettings
@@ -76,6 +77,17 @@ def _wm_settings(researcher) -> WorkingMemorySettings:
     if isinstance(wm, WorkingMemorySettings):
         return wm
     return WorkingMemorySettings.from_cfg(getattr(researcher, "cfg", None))
+
+
+def _max_sub_query_concurrency(researcher) -> int:
+    """取子查询并发上限；优先用 RunContext 上已读好的值，测试替身按 cfg 兜底。"""
+    run_ctx = getattr(researcher, "run_ctx", None)
+    value = getattr(run_ctx, "max_sub_query_concurrency", None)
+    if value is None:
+        value = getattr(getattr(researcher, "cfg", None), "max_sub_query_concurrency", 8)
+    if value is None:
+        value = 8
+    return int(value)
 
 
 def _chunk_key(doc: SourceDocument) -> tuple[int | None, str]:
@@ -962,12 +974,13 @@ class ResearchConductor:
             data=sub_queries,
         )
 
-        # 使用 asyncio.gather 异步处理各子查询
-        context = await asyncio.gather(
-            *[
-                self._process_sub_query_with_vectorstore(sub_query, filter)
+        # 使用带并发上限的 gather 处理各子查询
+        context = await gather_limited(
+            [
+                (lambda sub_query=sub_query: self._process_sub_query_with_vectorstore(sub_query, filter))
                 for sub_query in sub_queries
-            ]
+            ],
+            _max_sub_query_concurrency(self.researcher),
         )
         return context
 
@@ -1179,11 +1192,16 @@ class ResearchConductor:
         reuse_state = getattr(self.researcher, "session_reuse", None)
         if not isinstance(reuse_state, dict):
             return list(
-                await asyncio.gather(
-                    *[
-                        self._process_sub_query(sub_query, scraped_data, query_domains)
+                await gather_limited(
+                    [
+                        (
+                            lambda sub_query=sub_query: self._process_sub_query(
+                                sub_query, scraped_data, query_domains
+                            )
+                        )
                         for sub_query in sub_queries
-                    ]
+                    ],
+                    _max_sub_query_concurrency(self.researcher),
                 )
             )
 
@@ -1210,11 +1228,16 @@ class ResearchConductor:
                 meta["unmatched_subqueries"] = len(sub_queries)
                 rc.set_reuse_meta(meta)
                 return list(
-                    await asyncio.gather(
-                        *[
-                            self._process_sub_query(sub_query, scraped_data, query_domains)
+                    await gather_limited(
+                        [
+                            (
+                                lambda sub_query=sub_query: self._process_sub_query(
+                                    sub_query, scraped_data, query_domains
+                                )
+                            )
                             for sub_query in sub_queries
-                        ]
+                        ],
+                        _max_sub_query_concurrency(self.researcher),
                     )
                 )
 
@@ -1230,13 +1253,16 @@ class ResearchConductor:
             async def _run_retrieval(indices: list[int]) -> None:
                 if not indices:
                     return
-                gathered = await asyncio.gather(
-                    *[
-                        self._process_sub_query(
-                            sub_queries[index], scraped_data, query_domains
+                gathered = await gather_limited(
+                    [
+                        (
+                            lambda index=index: self._process_sub_query(
+                                sub_queries[index], scraped_data, query_domains
+                            )
                         )
                         for index in indices
-                    ]
+                    ],
+                    _max_sub_query_concurrency(self.researcher),
                 )
                 for index, content in zip(indices, gathered):
                     results[index] = content
@@ -1344,11 +1370,16 @@ class ResearchConductor:
             except Exception:
                 pass
             return list(
-                await asyncio.gather(
-                    *[
-                        self._process_sub_query(sub_query, scraped_data, query_domains)
+                await gather_limited(
+                    [
+                        (
+                            lambda sub_query=sub_query: self._process_sub_query(
+                                sub_query, scraped_data, query_domains
+                            )
+                        )
                         for sub_query in sub_queries
-                    ]
+                    ],
+                    _max_sub_query_concurrency(self.researcher),
                 )
             )
 

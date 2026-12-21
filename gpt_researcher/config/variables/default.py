@@ -135,6 +135,8 @@ DEFAULT_CONFIG: BaseConfig = {
     "DEEP_RESEARCH_BREADTH": 3,
     "DEEP_RESEARCH_DEPTH": 2,
     "DEEP_RESEARCH_CONCURRENCY": 4,
+    # plan113：子查询并发上限；0 表示不限制，回滚可设 1 逐个执行。
+    "MAX_SUB_QUERY_CONCURRENCY": 8,
     
     # MCP 检索器相关设置
     "MCP_SERVERS": [],  # 预定义的 MCP 服务器配置列表
