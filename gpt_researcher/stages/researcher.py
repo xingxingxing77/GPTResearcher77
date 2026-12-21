@@ -751,13 +751,28 @@ class ResearchConductor:
         )
 
         async with events.span("plan.warmup_search", parent=self._span_parent()):
-            search_results = await get_search_results(
-                query,
-                self.researcher.retrievers[0],
-                query_domains,
-                researcher=self.researcher,
-                max_results=self.researcher.cfg.max_search_results_per_query,
+            first_retriever = self.researcher.retrievers[0]
+            spec = RetrieverSpec(
+                name=retriever_name(first_retriever),
+                import_path=first_retriever.__module__,
+                class_name=first_retriever.__name__,
+                caps=retriever_caps(first_retriever),
             )
+            run_ctx = self._tool_context(query_domains)
+            warmup_result = await SearchTool(spec).run(
+                ToolCall(
+                    tool=f"search.{spec.name}",
+                    args={
+                        "query": query,
+                        "query_domains": list(query_domains or []),
+                        "max_results": self.researcher.cfg.max_search_results_per_query,
+                    },
+                    purpose=str(query)[:80],
+                ),
+                run_ctx,
+                store_in_cache=True,
+            )
+            search_results = warmup_result.raw if warmup_result.raw is not None else []
         self.logger.info(f"已获得初始搜索结果：{len(search_results)} 条")
 
         events.emit(
@@ -1013,13 +1028,23 @@ class ResearchConductor:
         if query_domains is None:
             query_domains = []
 
-        # MCP 缓存填充已剥离到多源编排器（加锁，并发轮次只填充一次）
-        async with self._events().span("mcp.warmup", parent=self._span_parent()):
-            await self.researcher.multi_source.ensure_cache(query)
+        # MCP 缓存填充与规划同时进行（加锁，并发轮次只填充一次）
+        async def _warmup_mcp() -> None:
+            async with self._events().span("mcp.warmup", parent=self._span_parent()):
+                await self.researcher.multi_source.ensure_cache(query)
 
-        # 生成子查询（包含原始查询）
-        sub_queries = await self.plan_research(query, query_domains)
-        self.logger.info(f"已生成子查询：{sub_queries}")
+        mcp_task = asyncio.create_task(_warmup_mcp())
+        try:
+            # 生成子查询（包含原始查询）
+            sub_queries = await self.plan_research(query, query_domains)
+            self.logger.info(f"已生成子查询：{sub_queries}")
+            await mcp_task
+            mcp_task = None
+        finally:
+            if mcp_task is not None:
+                if not mcp_task.done():
+                    mcp_task.cancel()
+                await asyncio.gather(mcp_task, return_exceptions=True)
 
         settings = _wm_settings(self.researcher)
         ledger_enabled = settings.ledger
