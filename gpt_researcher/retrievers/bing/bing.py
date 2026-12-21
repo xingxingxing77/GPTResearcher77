@@ -16,6 +16,7 @@ except ImportError:  # 直接按文件路径加载时（既有回归测试）的
 
     class ErrorSignalMixin:
         error_signal = True
+        legacy_error_signal = False
         last_error = None
         last_outcome = None
 

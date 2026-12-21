@@ -65,6 +65,7 @@ class ErrorSignalMixin:
     """检索器统一结局上报：ok / empty / failed / not_configured / rate_limited / timeout。"""
 
     error_signal = True
+    legacy_error_signal = False
     last_error: dict | None = None
     last_outcome: ToolStatus = ToolStatus.OK
 

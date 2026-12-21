@@ -8,6 +8,7 @@ from gpt_researcher.context.research_context import ResearchContext
 from gpt_researcher.events import EventKind, new_event_bus
 from gpt_researcher.stages.researcher import (
     ResearchConductor,
+    _legacy_retriever_signal,
     _plan_retry_sub_queries,
     _plan_variant_retries,
 )
@@ -53,6 +54,28 @@ def test_not_configured_after_confirmed_empty():
         all_not_configured=True,
     )
     assert entry.zero_reason == "no_evidence"
+
+
+def test_legacy_rollback_signal_only_counts_pre_plan110_opt_in():
+    class _Migrated:
+        error_signal = True
+        legacy_error_signal = False
+
+    class _OldOptIn:
+        error_signal = True
+
+    class _CustomLike:
+        error_signal = True
+        legacy_error_signal = True
+
+    assert _legacy_retriever_signal(_Migrated) is False
+    assert _legacy_retriever_signal(_OldOptIn) is True
+    assert _legacy_retriever_signal(_CustomLike) is True
+    from gpt_researcher.retrievers.custom.custom import CustomRetriever
+    from gpt_researcher.retrievers.tavily.tavily_search import TavilySearch
+
+    assert _legacy_retriever_signal(CustomRetriever) is True
+    assert _legacy_retriever_signal(TavilySearch) is False
 
 
 class _Sink:

@@ -87,6 +87,13 @@ _SEARCH_OUTCOMES: ContextVar[list | None] = ContextVar(
 )
 
 
+def _legacy_retriever_signal(retriever_cls) -> bool:
+    """plan/110 回滚口径：只有升级前声明 error_signal 的检索器算“能报失败”。"""
+    if hasattr(retriever_cls, "legacy_error_signal"):
+        return bool(retriever_cls.legacy_error_signal)
+    return bool(getattr(retriever_cls, "error_signal", False))
+
+
 def _summarize_retrieval_error(err: dict) -> str:
     status = err.get("status")
     if status:
@@ -1481,8 +1488,7 @@ class ResearchConductor:
             if "mcpretriever" not in r.__name__.lower()
         ]
         legacy_retriever_error_signal = bool(non_mcp_retrievers) and all(
-            retriever_caps(r).reports_outcome or bool(getattr(r, "error_signal", False))
-            for r in non_mcp_retrievers
+            _legacy_retriever_signal(r) for r in non_mcp_retrievers
         )
 
         try:

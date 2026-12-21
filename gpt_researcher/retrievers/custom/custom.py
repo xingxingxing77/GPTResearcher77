@@ -15,6 +15,7 @@ class CustomRetriever(ErrorSignalMixin):
 
     # 工作记忆层用：本检索器能把失败信号透出到 last_error（由 ErrorSignalMixin 提供）
     error_signal = True
+    legacy_error_signal = True
 
     def __init__(self, query: str, query_domains=None):
         self.endpoint = os.getenv('RETRIEVER_ENDPOINT')
