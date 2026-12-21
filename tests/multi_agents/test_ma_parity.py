@@ -10,5 +10,5 @@ from ma_harness import record_or_compare, run_scenario
 @pytest.mark.asyncio
 @pytest.mark.parametrize("scenario", ["single", "revise", "feedback"])
 async def test_multi_agent_graph_parity(monkeypatch, tmp_path, scenario):
-    snapshot = await run_scenario(monkeypatch, tmp_path, scenario)
+    snapshot = await run_scenario(monkeypatch, tmp_path, scenario, outcomes=True)
     record_or_compare(scenario, snapshot)

@@ -1,4 +1,4 @@
-from .utils.views import print_agent_output
+from .utils.views import emit_progress
 from .utils.llms import call_model
 
 TEMPLATE = """你是一名资深研究文章审阅者。\
@@ -41,20 +41,17 @@ class ReviewerAgent:
             {"role": "user", "content": review_prompt},
         ]
 
-        response = await call_model(prompt, model=task.get("model"))
+        outcome = await call_model(
+            prompt, model=task.get("model"), purpose="ma.review"
+        )
+        response = outcome.text if outcome.ok else None
 
         if task.get("verbose"):
-            if self.websocket and self.stream_output:
-                await self.stream_output(
-                    "logs",
-                    "review_feedback",
-                    f"审阅意见：{response}……",
-                    self.websocket,
-                )
-            else:
-                print_agent_output(
-                    f"审阅意见：{response}……", agent="REVIEWER"
-                )
+            emit_progress(
+                "review_feedback",
+                f"审阅意见：{response}……",
+                "REVIEWER",
+            )
 
         from .utils.none_sentinels import is_none_accept_response
 
@@ -68,16 +65,23 @@ class ReviewerAgent:
         to_follow_guidelines = task.get("follow_guidelines")
         review = None
         if to_follow_guidelines:
-            print_agent_output(f"正在审阅草稿……", agent="REVIEWER")
+            emit_progress(
+                "review_feedback", "正在审阅草稿……", "REVIEWER", to_frontend=False
+            )
 
             if task.get("verbose"):
-                print_agent_output(
-                    f"正在遵循以下写作要求：{guidelines}……", agent="REVIEWER"
+                emit_progress(
+                    "review_feedback",
+                    f"正在遵循以下写作要求：{guidelines}……",
+                    "REVIEWER",
+                    to_frontend=False,
                 )
 
             review = await self.review_draft(draft_state)
         else:
-            print_agent_output(f"忽略写作要求……", agent="REVIEWER")
+            emit_progress(
+                "review_feedback", "忽略写作要求……", "REVIEWER", to_frontend=False
+            )
         out = {"review": review}
         if review is not None:
             out["draft_revision_count"] = draft_state.get("draft_revision_count", 0) + 1

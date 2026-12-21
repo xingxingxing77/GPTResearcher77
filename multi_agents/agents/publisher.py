@@ -5,7 +5,7 @@ from .utils.file_formats import \
     write_md_to_word, \
     write_text_to_md
 
-from .utils.views import print_agent_output
+from .utils.views import emit_progress
 from ..memory.task_memory import merge_task_memory_snapshots
 
 logger = logging.getLogger(__name__)
@@ -70,10 +70,11 @@ class PublisherAgent:
     async def run(self, research_state: dict):
         task = research_state.get("task")
         publish_formats = task.get("publish_formats")
-        if self.websocket and self.stream_output:
-            await self.stream_output("logs", "publishing", f"正在基于已检索的数据发布最终研究报告……", self.websocket)
-        else:
-            print_agent_output(output="正在基于已检索的数据发布最终研究报告……", agent="PUBLISHER")
+        emit_progress(
+            "publishing",
+            "正在基于已检索的数据发布最终研究报告……",
+            "PUBLISHER",
+        )
         final_research_report = await self.publish_research_report(research_state, publish_formats)
         update = {"report": final_research_report}
         snapshots = research_state.get("task_memory_snapshots") or []

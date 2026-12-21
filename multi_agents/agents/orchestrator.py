@@ -3,7 +3,14 @@ import time
 import datetime
 from langgraph.graph import StateGraph, END
 # from langgraph.checkpoint.memory import MemorySaver
-from .utils.views import print_agent_output
+from .utils.views import emit_progress
+from gpt_researcher.events import (
+    TimelineSink,
+    WebSocketSink,
+    bind_event_bus,
+    new_event_bus,
+    reset_event_bus,
+)
 from ..memory.research import ResearchState
 from .utils.utils import sanitize_filename
 from .plan_review import (
@@ -128,10 +135,7 @@ class ChiefEditorAgent:
 
     async def _log_research_start(self):
         message = f"正在启动查询“{self.task.get('query')}”的研究流程……"
-        if self.websocket and self.stream_output:
-            await self.stream_output("logs", "starting_research", message, self.websocket)
-        else:
-            print_agent_output(message, "MASTER")
+        emit_progress("starting_research", message, "MASTER")
 
     """
     多智能体流程的总入口：每次调用都重建并编译 LangGraph 工作流，以 task 为初始状态、
@@ -152,14 +156,29 @@ class ChiefEditorAgent:
         research_team = self.init_research_team()
         chain = research_team.compile()
 
-        await self._log_research_start()
-
-        config = {
-            "configurable": {
-                "thread_id": task_id,
-                "thread_ts": datetime.datetime.utcnow()
+        bus = new_event_bus(task_id=str(task_id or self.task_id))
+        timeline = TimelineSink(task_id=str(task_id or self.task_id))
+        bus.attach(timeline)
+        if self.websocket is not None:
+            bus.attach(
+                WebSocketSink(
+                    self.websocket.send_json,
+                    verbose=bool(self.task.get("verbose")),
+                )
+            )
+        token = bind_event_bus(bus)
+        try:
+            await self._log_research_start()
+            config = {
+                "configurable": {
+                    "thread_id": task_id,
+                    "thread_ts": datetime.datetime.utcnow()
+                }
             }
-        }
-
-        result = await chain.ainvoke({"task": self.task}, config=config)
+            result = await chain.ainvoke({"task": self.task}, config=config)
+        finally:
+            bus.flush()
+            reset_event_bus(token)
+        timeline.write(os.path.join(self.output_dir, "timeline.json"))
+        result["costs"] = timeline.cost_summary()
         return result

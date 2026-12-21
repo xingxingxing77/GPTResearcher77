@@ -3,7 +3,7 @@ import json as stdlib_json
 import re
 
 import json5 as json
-from .utils.views import print_agent_output
+from .utils.views import emit_progress
 from .utils.llms import call_model
 from .utils.fact_issues import (
     is_critical_issue,
@@ -239,12 +239,13 @@ class WriterAgent:
                 },
             ]
 
-        response = await call_model(
+        outcome = await call_model(
             prompt,
             task.get("model"),
             response_format="json",
+            purpose="ma.write_final",
         )
-        return response
+        return outcome.data if outcome.ok else None
 
     async def revise_headers(self, task: dict, headers: dict):
         prompt = [
@@ -264,26 +265,20 @@ class WriterAgent:
             },
         ]
 
-        response = await call_model(
+        outcome = await call_model(
             prompt,
             task.get("model"),
             response_format="json",
+            purpose="ma.revise_headers",
         )
-        return {"headers": response}
+        return {"headers": outcome.data if outcome.ok else None}
 
     async def run(self, research_state: dict):
-        if self.websocket and self.stream_output:
-            await self.stream_output(
-                "logs",
-                "writing_report",
-                f"正在基于研究数据撰写最终研究报告……",
-                self.websocket,
-            )
-        else:
-            print_agent_output(
-                f"正在基于研究数据撰写最终研究报告……",
-                agent="WRITER",
-            )
+        emit_progress(
+            "writing_report",
+            "正在基于研究数据撰写最终研究报告……",
+            "WRITER",
+        )
 
         structured_issues = self._structured_critical_issues(research_state)
         research_layout_content = await self.write_sections(research_state)
@@ -293,32 +288,22 @@ class WriterAgent:
         section_revisions = layout.pop("section_revisions", None) if structured_issues else None
 
         if research_state.get("task", {}).get("verbose"):
-            if self.websocket and self.stream_output:
-                research_layout_content_str = json.dumps(
-                    research_layout_content, indent=2
-                )
-                await self.stream_output(
-                    "logs",
-                    "research_layout_content",
-                    research_layout_content_str,
-                    self.websocket,
-                )
-            else:
-                print_agent_output(research_layout_content, agent="WRITER")
+            research_layout_content_str = json.dumps(
+                research_layout_content, indent=2
+            )
+            emit_progress(
+                "research_layout_content",
+                research_layout_content_str,
+                "WRITER",
+            )
 
         headers = self.get_headers(research_state)
         if research_state.get("task", {}).get("follow_guidelines"):
-            if self.websocket and self.stream_output:
-                await self.stream_output(
-                    "logs",
-                    "rewriting_layout",
-                    "正在根据写作要求调整报告结构……",
-                    self.websocket,
-                )
-            else:
-                print_agent_output(
-                    "正在根据写作要求调整报告结构……", agent="WRITER"
-                )
+            emit_progress(
+                "rewriting_layout",
+                "正在根据写作要求调整报告结构……",
+                "WRITER",
+            )
             headers = await self.revise_headers(
                 task=research_state.get("task"), headers=headers
             )

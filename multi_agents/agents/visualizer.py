@@ -1,4 +1,4 @@
-from .utils.views import print_agent_output
+from .utils.views import emit_progress
 from .utils.llms import call_model
 
 class VisualizerAgent:
@@ -22,33 +22,29 @@ class VisualizerAgent:
             }
         ]
 
-        response = await call_model(prompt, model=task.get("model"))
-        return response
+        outcome = await call_model(
+            prompt, model=task.get("model"), purpose="ma.visualize"
+        )
+        return outcome.text if outcome.ok else None
 
     async def run(self, research_state: dict):
-        if self.websocket and self.stream_output:
-            await self.stream_output(
-                "logs",
-                "visualizing",
-                f"正在为研究报告生成可视化图表……",
-                self.websocket,
-            )
-        else:
-            print_agent_output(f"正在为研究报告生成可视化图表……", agent="VISUALIZER")
+        emit_progress(
+            "visualizing",
+            "正在为研究报告生成可视化图表……",
+            "VISUALIZER",
+        )
 
         diagram_output = await self.generate_visualizations(research_state)
+        if diagram_output is None:
+            diagram_output = "None"
 
         diagrams = []
         if "None" not in diagram_output:
             diagrams.append(diagram_output)
-            if self.websocket and self.stream_output:
-                await self.stream_output("logs", "visualizing", f"已生成图表。", self.websocket)
-            else:
-                print_agent_output(f"已生成图表。", agent="VISUALIZER")
+            emit_progress("visualizing", "已生成图表。", "VISUALIZER")
         else:
-            if self.websocket and self.stream_output:
-                await self.stream_output("logs", "visualizing", "没有适合生成可视化的数据。", self.websocket)
-            else:
-                print_agent_output("没有适合生成可视化的数据。", agent="VISUALIZER")
+            emit_progress(
+                "visualizing", "没有适合生成可视化的数据。", "VISUALIZER"
+            )
 
         return {"diagrams": diagrams}

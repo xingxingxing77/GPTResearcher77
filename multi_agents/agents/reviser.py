@@ -1,4 +1,4 @@
-from .utils.views import print_agent_output
+from .utils.views import emit_progress
 from .utils.llms import call_model
 import json
 
@@ -48,29 +48,28 @@ class ReviserAgent:
             },
         ]
 
-        response = await call_model(
+        outcome = await call_model(
             prompt,
             model=task.get("model"),
             response_format="json",
+            purpose="ma.revise",
         )
-        return response
+        return outcome.data if outcome.ok else None
 
     async def run(self, draft_state: dict):
-        print_agent_output(f"正在根据反馈重写草稿……", agent="REVISOR")
+        emit_progress(
+            "revision_notes", "正在根据反馈重写草稿……", "REVISOR", to_frontend=False
+        )
         revision = await self.revise_draft(draft_state)
+        if not isinstance(revision, dict):
+            revision = revision or {}
 
         if draft_state.get("task").get("verbose"):
-            if self.websocket and self.stream_output:
-                await self.stream_output(
-                    "logs",
-                    "revision_notes",
-                    f"修订说明：{revision.get('revision_notes')}",
-                    self.websocket,
-                )
-            else:
-                print_agent_output(
-                    f"修订说明：{revision.get('revision_notes')}", agent="REVISOR"
-                )
+            emit_progress(
+                "revision_notes",
+                f"修订说明：{revision.get('revision_notes')}",
+                "REVISOR",
+            )
 
         return {
             "draft": revision.get("draft"),

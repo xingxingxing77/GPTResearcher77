@@ -2,7 +2,7 @@ import logging
 
 from gpt_researcher import GPTResearcher
 from colorama import Fore, Style
-from .utils.views import print_agent_output
+from .utils.views import emit_progress
 
 logger = logging.getLogger(__name__)
 
@@ -129,10 +129,11 @@ class ResearchAgent:
         query = task.get("query")
         source = task.get("source", "web")
 
-        if self.websocket and self.stream_output:
-            await self.stream_output("logs", "initial_research", f"正在对以下查询开展初步研究：{query}", self.websocket)
-        else:
-            print_agent_output(f"正在对以下查询开展初步研究：{query}", agent="RESEARCHER")
+        emit_progress(
+            "initial_research",
+            f"正在对以下查询开展初步研究：{query}",
+            "RESEARCHER",
+        )
         report, snapshot = await self._research_with_snapshot(
             query=query,
             verbose=task.get("verbose"),
@@ -158,10 +159,11 @@ class ResearchAgent:
         parent_query = task.get("query")
         source = task.get("source", "web")
         verbose = task.get("verbose")
-        if self.websocket and self.stream_output:
-            await self.stream_output("logs", "depth_research", f"正在对以下报告主题开展深度研究：{topic}", self.websocket)
-        else:
-            print_agent_output(f"正在对以下报告主题开展深度研究：{topic}", agent="RESEARCHER")
+        emit_progress(
+            "depth_research",
+            f"正在对以下报告主题开展深度研究：{topic}",
+            "RESEARCHER",
+        )
         research_draft, snapshot = await self._run_subtopic_with_snapshot(
             parent_query=parent_query,
             subtopic=topic,

@@ -1,6 +1,6 @@
 import json
 
-from .utils.views import print_agent_output
+from .utils.views import emit_progress
 from .utils.llms import call_model
 from .utils.fact_issues import (
     classify_fact_issues,
@@ -90,13 +90,13 @@ class FactCheckerAgent:
             prompt = self._legacy_prompt(research_state)
         else:
             prompt = self._structured_prompt(research_state, previous_issues)
-        return await call_model(prompt, model=task.get("model"))
+        outcome = await call_model(
+            prompt, model=task.get("model"), purpose="ma.fact_check"
+        )
+        return outcome.text if outcome.ok else None
 
     async def _stream_log(self, content: str, output: str) -> None:
-        if self.websocket and self.stream_output:
-            await self.stream_output("logs", content, output, self.websocket)
-        else:
-            print_agent_output(output, agent="FACT_CHECKER")
+        emit_progress(content, output, "FACT_CHECKER")
 
     async def _run_legacy(self, research_state: dict) -> dict:
         review = await self.check_facts(research_state)

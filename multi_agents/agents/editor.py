@@ -4,7 +4,7 @@ from typing import Any, Dict, List
 
 from langgraph.graph import StateGraph, END
 
-from .utils.views import print_agent_output
+from .utils.views import emit_progress
 from .utils.llms import call_model
 from ..memory.draft import DraftState
 from .draft_review import route_draft_review
@@ -37,13 +37,19 @@ class EditorAgent:
         prompt = self._create_planning_prompt(
             initial_research, include_human_feedback, feedback_history, max_sections)
 
-        print_agent_output(
-            "正在基于初步研究规划报告大纲……", agent="EDITOR")
-        plan = await call_model(
+        emit_progress(
+            "planning_research",
+            "正在基于初步研究规划报告大纲……",
+            "EDITOR",
+            to_frontend=False,
+        )
+        outcome = await call_model(
             prompt=prompt,
             model=task.get("model"),
             response_format="json",
+            purpose="ma.plan_sections",
         )
+        plan = outcome.data if outcome.ok and isinstance(outcome.data, dict) else {}
 
         return {
             "title": plan.get("title"),
@@ -169,18 +175,11 @@ class EditorAgent:
 
     def _log_parallel_research(self, queries: List[str]) -> None:
         """记录并行研究任务的开始。"""
-        if self.websocket and self.stream_output:
-            asyncio.create_task(self.stream_output(
-                "logs",
-                "parallel_research",
-                f"正在对以下查询并行开展研究：{queries}",
-                self.websocket,
-            ))
-        else:
-            print_agent_output(
-                f"正在并行执行以下研究任务：{queries}……",
-                agent="EDITOR",
-            )
+        emit_progress(
+            "parallel_research",
+            f"正在对以下查询并行开展研究：{queries}",
+            "EDITOR",
+        )
 
     def _create_task_input(self, research_state: Dict[str, Any], query: str, title: str) -> Dict[str, Any]:
         """构造单个研究任务的输入。"""
