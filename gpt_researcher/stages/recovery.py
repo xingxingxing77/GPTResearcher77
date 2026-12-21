@@ -5,7 +5,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import re
+import time
 from dataclasses import dataclass
 from typing import Protocol, Sequence
 
@@ -25,6 +27,8 @@ from ..context.weak_evidence import (
     LLM_REWRITE_TOTAL_TIMEOUT_S,
     WEAK_EVIDENCE_MAX_SIMILARITY,
     WEAK_EVIDENCE_TIMEOUT_S,
+    max_chunk_similarity,
+    source_chunks,
 )
 
 # 失败重试与查询变体的预算（第 7.2 节表的代码常量）
@@ -309,8 +313,15 @@ class QueryVariantStage:
             )
 
 
+def _legacy_researcher():
+    """取已加载的 researcher 模块：兼容测试对模块级常量的 monkeypatch。"""
+    from . import researcher as researcher_module
+
+    return researcher_module
+
+
 class WeakEvidenceStage:
-    """弱证据检出（占位，任务 4 迁入实现）。"""
+    """弱证据检出：有来源但查询与来源切片最大余弦低于阈值时记 weak_evidence。"""
 
     name = "recovery.weak_evidence"
 
@@ -320,8 +331,147 @@ class WeakEvidenceStage:
     def enabled(self, settings: WorkingMemorySettings) -> bool:
         return bool(settings.weak_evidence)
 
-    async def run(self, rcx: RecoveryContext) -> None:  # pragma: no cover
-        raise NotImplementedError
+    async def run(self, rcx: RecoveryContext) -> None:
+        researcher_module = _legacy_researcher()
+        WEAK_EVIDENCE_MAX_SIMILARITY = (
+            researcher_module.WEAK_EVIDENCE_MAX_SIMILARITY
+        )
+        WEAK_EVIDENCE_TIMEOUT_S = researcher_module.WEAK_EVIDENCE_TIMEOUT_S
+        """plan/97：有返回来源但查询与来源切片最大余弦低于阈值时记 weak_evidence。"""
+        rc = self.conductor.researcher.research_context
+        settings = rcx.settings
+        context = rcx.context
+        enabled = bool(settings.weak_evidence)
+        meta: dict = {
+            "enabled": enabled,
+            "threshold": WEAK_EVIDENCE_MAX_SIMILARITY,
+            "checked": 0,
+            "detected": [],
+            "embedding_calls": 0,
+            "embedded_texts": 0,
+            "seconds": 0.0,
+            "failed_reason": "",
+        }
+        if not enabled:
+            meta["failed_reason"] = "disabled"
+            rc.set_weak_evidence_meta(meta)
+            rcx.context = context
+            return
+        states = {q.text: q for q in rc.state.sub_queries}
+        entries: list[tuple[int, str, object]] = []
+        seen: set[str] = set()
+        for index, sub_query in enumerate(rcx.sub_queries):
+            entry = states.get(sub_query)
+            if entry is None or sub_query in seen:
+                continue
+            seen.add(sub_query)
+            if not entry.evidence_refs or entry.zero_reason:
+                continue
+            entries.append((index, sub_query, entry))
+        if not entries:
+            rc.set_weak_evidence_meta(meta)
+            rcx.context = context
+            return
+
+        sources_by_id = {
+            doc.citation_id: doc
+            for doc in rc.sources
+            if getattr(doc, "citation_id", None) is not None
+        }
+        checked_items: list[tuple[int, str, object, list[dict]]] = []
+        query_texts: list[str] = []
+        chunk_texts: list[str] = []
+        for index, sub_query, entry in entries:
+            source_chunks_list: list[dict] = []
+            for citation_id in dict.fromkeys(entry.evidence_refs):
+                if len(source_chunks_list) >= SEMANTIC_REUSE_MAX_EVIDENCE:
+                    break
+                source = sources_by_id.get(citation_id)
+                if source is None:
+                    continue
+                chunks = source_chunks(source)
+                if not chunks:
+                    continue
+                source_chunks_list.append(
+                    {
+                        "citation_id": citation_id,
+                        "url": str(source.url or ""),
+                        "title": str(source.title or ""),
+                        "chunks": chunks,
+                    }
+                )
+                chunk_texts.extend(chunks)
+            if not source_chunks_list:
+                continue
+            query_texts.append(sub_query)
+            checked_items.append((index, sub_query, entry, source_chunks_list))
+        if not checked_items:
+            rc.set_weak_evidence_meta(meta)
+            rcx.context = context
+            return
+
+        texts = query_texts + chunk_texts
+        pending = rc.pending_embedding_texts(texts)
+        meta["embedding_calls"] = 1 if pending else 0
+        meta["embedded_texts"] = len(pending)
+        started = time.monotonic()
+        try:
+            vectors = await asyncio.wait_for(
+                rc.embed_texts_cached(texts), timeout=WEAK_EVIDENCE_TIMEOUT_S
+            )
+        except asyncio.TimeoutError:
+            meta["failed_reason"] = "embedding_timeout"
+            meta["seconds"] = round(time.monotonic() - started, 2)
+            rc.set_weak_evidence_meta(meta)
+            rcx.context = context
+            return
+        except Exception as exc:
+            meta["failed_reason"] = type(exc).__name__ or "embedding_error"
+            meta["seconds"] = round(time.monotonic() - started, 2)
+            rc.set_weak_evidence_meta(meta)
+            rcx.context = context
+            return
+
+        query_count = len(query_texts)
+        query_vectors = vectors[:query_count]
+        rest = vectors[query_count:]
+        cursor = 0
+        meta["checked"] = len(checked_items)
+        for (index, sub_query, entry, source_chunks_list), query_vector in zip(
+            checked_items, query_vectors
+        ):
+            best_score = 0.0
+            best_chunk = ""
+            best_source: dict | None = None
+            for source_info in source_chunks_list:
+                count = len(source_info["chunks"])
+                chunk_vectors = rest[cursor : cursor + count]
+                cursor += count
+                score, chunk = max_chunk_similarity(
+                    query_vector, source_info["chunks"], chunk_vectors
+                )
+                if best_source is None or score > best_score:
+                    best_score = score
+                    best_chunk = chunk
+                    best_source = source_info
+            if best_source is None:
+                continue
+            if best_score < WEAK_EVIDENCE_MAX_SIMILARITY:
+                entry.zero_reason = "weak_evidence"
+                meta["detected"].append(
+                    {
+                        "query": sub_query,
+                        "query_index": index,
+                        "citation_id": best_source["citation_id"],
+                        "url": best_source["url"],
+                        "title": best_source["title"],
+                        "max_similarity": round(best_score, 4),
+                        "chunk": best_chunk[:200],
+                    }
+                )
+        meta["seconds"] = round(time.monotonic() - started, 2)
+        rc.set_weak_evidence_meta(meta)
+        rcx.context = context
 
 
 class SemanticReuseStage:
