@@ -26,7 +26,20 @@
 
 ## 任务 3：其余调用点
 
-（待填）
+| 文件 | 函数 | 档位 | 用途标签 | 迁移前 | 迁移后 | 备注 |
+|---|---|---|---|---|---|---|
+| gpt_researcher/stages/deep_research.py | generate_search_queries() | strategic | deep_research.queries | model=cfg.strategic_llm_model, llm_provider=cfg.strategic_llm_provider, reasoning_effort=cfg.reasoning_effort, temperature=0.4, 额度未传（默认 4000）, 无成本回调 | 同左原样（显式 max_tokens=4000 保留原默认）, 临时网关（无成本回调）, purpose=deep_research.queries | 失败时抛 RuntimeError（与原异常路径一致） |
+| 同上 | generate_research_plan() | strategic | deep_research.plan | model=cfg.strategic_llm_model, llm_provider=cfg.strategic_llm_provider, reasoning_effort=High, temperature=0.4, 额度未传（默认 4000）, 无成本回调 | 同左原样（显式 max_tokens=4000）, 临时网关, purpose=deep_research.plan | 同上 |
+| 同上 | process_research_results() | strategic | deep_research.results | model=cfg.strategic_llm_model, llm_provider=cfg.strategic_llm_provider, temperature=0.4, reasoning_effort=High, max_tokens=4000（写死）, 无成本回调 | 同左原样（任务 5 再改为档位配置值）, 临时网关, purpose=deep_research.results | 同上 |
+| gpt_researcher/stages/image_generator.py | 规划图片概念（plan_and_generate_images 前一步） | fast | images.plan | model=cfg.fast_llm_model, temperature=0.4, llm_provider=cfg.fast_llm_provider, max_tokens=4000（写死）, llm_kwargs=cfg.llm_kwargs, cost_callback=self.researcher.add_costs | 同左原样（任务 5 再把 max_tokens 改为档位配置值）, 临时网关并显式传 add_costs, purpose=images.plan | 失败仍记日志返回 [] |
+| 同上 | analyze_report_for_images() | fast | images.generate | model=cfg.fast_llm_model, temperature=0.3, llm_provider=cfg.fast_llm_provider, stream=False, websocket=None, max_tokens=4000（写死）, llm_kwargs=cfg.llm_kwargs, 无成本回调 | 同左原样（任务 5 再改 max_tokens）, 临时网关（无成本回调）, purpose=images.generate | 失败仍记日志返回 [] |
+| gpt_researcher/mcp/tool_selector.py | _call_llm_for_tool_selection() | strategic | mcp.tool_selection | model=cfg.strategic_llm_model, temperature=0.0, llm_provider=cfg.strategic_llm_provider, llm_kwargs=cfg.llm_kwargs, 额度未传（默认 4000）, cost_callback=researcher.add_costs（有则传） | 同左原样（显式 max_tokens=4000，任务 5 再改）, 临时网关显式传成本回调, purpose=mcp.tool_selection | 失败仍记日志返回 "" |
+| backend/report_type/deep_research/example.py | generate_feedback() | smart | example.deep_research.feedback | llm_provider="openai", model="o3-mini", temperature=0.7, max_tokens=500, reasoning_effort=High, 无成本回调 | 同左原样（cfg=None 的临时网关）, purpose=example.deep_research.feedback | 示例脚本；失败抛 RuntimeError |
+| 同上 | generate_serp_queries() | smart | example.deep_research.queries | llm_provider="openai", model="gpt-4o", temperature=0.7, max_tokens=1000 | 同左原样, purpose=example.deep_research.queries | 同上 |
+| 同上 | process_serp_result() | smart | example.deep_research.results | llm_provider="openai", model="o3-mini", temperature=0.7, max_tokens=1000, reasoning_effort=High | 同左原样, purpose=example.deep_research.results | 同上 |
+| gpt_researcher/utils/llm.py | construct_subtopics() | smart | report.subtopics | 经 LangChain `get_llm` 链（prompt→provider.llm→PydanticOutputParser），reasoning 模型用 reasoning_effort=High，其他用 config.temperature，max_tokens=config.smart_token_limit，无成本回调 | `gateway.json(ModelTier.SMART, [{"role":"user","content": prompt.format(...)}], purpose=report.subtopics, schema=Subtopics, temperature=getattr(config,"temperature",None))`，临时网关（无成本回调） | 解析失败/校验失败/异常仍原样返回传入的 subtopics；模型按档位配置取 smart_llm_model / smart_llm_provider |
+
+任务 3 测试替身调整：`tests/test_deep_research_parsing.py` 的 6 处 `deep_research_module.create_chat_completion` 改为 `deep_research_module.ModelGateway` 假网关（`_FakeGateway`，保留入参、返回 `ModelOutcome`），断言不变。任务 3 验证：`tests/test_deep_research_parsing.py`、`tests/test_construct_subtopics_error_log.py`、`tests/test_mcp_client_config.py`、`tests/stages`、`tests/test_localization_zh.py`、对拍 11 条与 `tests/memory` 642 条全过。
 
 ## 任务 4：追问通道
 
