@@ -5,12 +5,49 @@ fastCRW 是兼容 Firecrawl 的网页数据引擎（单二进制，可自托管�
 """
 
 import json
+import logging
 import os
 
 import requests
 
+try:
+    from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
+except ImportError:  # 直接按文件路径加载时（既有回归测试）的最小兜底
+    class RetrieverNotConfigured(Exception):
+        def __init__(self, retriever="", hint=""):
+            self.retriever, self.hint = retriever, hint
+            super().__init__(f"检索器 {retriever} 未配置（缺 {hint}）" if hint else f"检索器 {retriever} 未配置")
 
-class CRWRetriever:
+    class ErrorSignalMixin:
+        error_signal = True
+        last_error = None
+        last_outcome = None
+
+        def _reset_outcome(self):
+            self.last_error = None
+            self.last_outcome = "ok"
+
+        def _empty(self):
+            self.last_error = None
+            self.last_outcome = "empty"
+            return []
+
+        def _fail(self, error, *, outcome=None):
+            status = getattr(getattr(error, "response", None), "status_code", None)
+            if not isinstance(status, int):
+                status = getattr(error, "code", None)
+            self.last_error = {
+                "type": type(error).__name__ if isinstance(error, BaseException) else "Error",
+                "message": str(error)[:200],
+                "status": status if isinstance(status, int) else None,
+            }
+            self.last_outcome = getattr(outcome, "value", outcome) or "failed"
+            return []
+
+logger = logging.getLogger(__name__)
+
+
+class CRWRetriever(ErrorSignalMixin):
     """
     fastCRW API 检索器
     """
@@ -36,6 +73,7 @@ class CRWRetriever:
         if self.api_key:
             self.headers["Authorization"] = f"Bearer {self.api_key}"
         self.query_domains = query_domains or None
+        self._reset_outcome()
 
     def get_api_key(self, headers):
         """
@@ -50,7 +88,7 @@ class CRWRetriever:
             try:
                 api_key = os.environ["CRW_API_KEY"]
             except KeyError:
-                print(
+                logger.warning(
                     "未找到 CRW API key，已置空。若需要检索器，请设置 CRW_API_KEY 环境变量。"
                 )
                 return ""
@@ -102,12 +140,13 @@ class CRWRetriever:
         Returns:
 
         """
+        self._reset_outcome()
         try:
             # 搜索查询
             results = self._search(self.query, max_results=max_results)
             sources = results.get("data") or []
             if not sources:
-                raise Exception("fastCRW API 搜索未找到任何结果。")
+                return self._empty()
             # 返回结果。缺少 "url" 的来源无法使用，直接跳过，
             # 而不是抛出 KeyError 丢弃整批结果。
             search_response = [
@@ -119,6 +158,6 @@ class CRWRetriever:
                 if obj.get("url")
             ]
         except Exception as e:
-            print(f"错误：{e}。获取来源失败，将返回空结果。")
-            search_response = []
-        return search_response
+            logger.warning(f"错误：{e}。获取来源失败，将返回空结果。")
+            return self._fail(e)
+        return search_response or self._empty()

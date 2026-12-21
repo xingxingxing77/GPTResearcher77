@@ -1,8 +1,13 @@
+import logging
 import os
+
 from ..utils import check_pkg
+from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
+
+logger = logging.getLogger(__name__)
 
 
-class ExaSearch:
+class ExaSearch(ErrorSignalMixin):
     """
     Exa API 检索器
     """
@@ -20,6 +25,7 @@ class ExaSearch:
         self.api_key = self._retrieve_api_key()
         self.client = Exa(api_key=self.api_key)
         self.query_domains = query_domains or None
+        self._reset_outcome()
 
     def _retrieve_api_key(self):
         """
@@ -29,13 +35,9 @@ class ExaSearch:
         Raises:
             Exception: 未找到 API key 时抛出。
         """
-        try:
-            api_key = os.environ["EXA_API_KEY"]
-        except KeyError:
-            raise Exception(
-                "未找到 Exa API key。请设置 EXA_API_KEY 环境变量。"
-                "可在 https://exa.ai/ 获取密钥"
-            )
+        api_key = os.environ.get("EXA_API_KEY")
+        if not api_key:
+            raise RetrieverNotConfigured("exa", "EXA_API_KEY")
         return api_key
 
     def search(
@@ -51,14 +53,19 @@ class ExaSearch:
         Returns:
             搜索结果列表。
         """
-        results = self.client.search(
-            self.query,
-            type=search_type,
-            use_autoprompt=use_autoprompt,
-            num_results=max_results,
-            include_domains=self.query_domains,
-            **filters
-        )
+        self._reset_outcome()
+        try:
+            results = self.client.search(
+                self.query,
+                type=search_type,
+                use_autoprompt=use_autoprompt,
+                num_results=max_results,
+                include_domains=self.query_domains,
+                **filters
+            )
+        except Exception as e:
+            logger.warning(f"执行 Exa 搜索时出错：{e}")
+            return self._fail(e)
 
         search_response = []
         for result in results.results or []:
@@ -67,7 +74,7 @@ class ExaSearch:
                 continue
             body = getattr(result, "text", None) or getattr(result, "summary", None) or ""
             search_response.append({"href": href, "body": body})
-        return search_response
+        return search_response or self._empty()
 
     def find_similar(self, url, exclude_source_domain=False, **filters):
         """
