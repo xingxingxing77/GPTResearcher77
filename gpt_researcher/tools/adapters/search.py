@@ -3,9 +3,92 @@
 from __future__ import annotations
 
 import asyncio
+import socket
+
+import requests
 
 from ..contract import Caps, ToolCall, ToolKind, ToolResult, ToolStatus, is_full_content_hit
 from ..registry import RetrieverSpec, retriever_class
+
+
+class RetrieverNotConfigured(Exception):
+    """检索器构造时缺少必填配置（API key、端点等）。"""
+
+    def __init__(self, retriever: str, hint: str = "") -> None:
+        self.retriever = retriever
+        self.hint = hint
+        message = f"检索器 {retriever} 未配置"
+        if hint:
+            message += f"（缺 {hint}）"
+        super().__init__(message)
+
+
+def _status_code(error: BaseException) -> int | None:
+    """尽量从异常里取出 HTTP 状态码（requests/urllib/自定义异常都兼容）。"""
+    for candidate in (
+        getattr(getattr(error, "response", None), "status_code", None),
+        getattr(error, "status_code", None),
+        getattr(error, "code", None),
+    ):
+        if isinstance(candidate, int):
+            return candidate
+    return None
+
+
+def classify(error: BaseException) -> tuple[ToolStatus, int | None]:
+    """按 HTTP 状态与异常类型把错误归成结局状态。"""
+    status = _status_code(error)
+    if status == 429:
+        return ToolStatus.RATE_LIMITED, status
+    if status in (401, 403):
+        return ToolStatus.NOT_CONFIGURED, status
+    timeout_types: tuple[type[BaseException], ...] = (TimeoutError, socket.timeout)
+    request_timeout = getattr(requests, "Timeout", None)
+    if isinstance(request_timeout, type) and issubclass(request_timeout, BaseException):
+        timeout_types = timeout_types + (request_timeout,)
+    if isinstance(error, timeout_types):
+        return ToolStatus.TIMEOUT, None
+    return ToolStatus.FAILED, status
+
+
+class ErrorSignalMixin:
+    """检索器统一结局上报：ok / empty / failed / not_configured / rate_limited / timeout。"""
+
+    error_signal = True
+    last_error: dict | None = None
+    last_outcome: ToolStatus = ToolStatus.OK
+
+    def _reset_outcome(self) -> None:
+        self.last_error = None
+        self.last_outcome = ToolStatus.OK
+
+    def _empty(self) -> list[dict]:
+        """记“确实没有结果”，返回空列表。"""
+        self.last_error = None
+        self.last_outcome = ToolStatus.EMPTY
+        return []
+
+    def _fail(
+        self, error: BaseException | str, *, outcome: ToolStatus | None = None
+    ) -> list[dict]:
+        """记录失败信号并返回空列表；outcome 不传时按 classify() 归类。"""
+        if isinstance(error, BaseException):
+            if outcome is None:
+                outcome, _ = classify(error)
+            error_type = type(error).__name__
+            status = _status_code(error)
+        else:
+            if outcome is None:
+                outcome = ToolStatus.FAILED
+            error_type = "Error"
+            status = None
+        self.last_error = {
+            "type": error_type,
+            "message": str(error)[:200],
+            "status": status,
+        }
+        self.last_outcome = outcome
+        return []
 
 
 class SearchTool:
