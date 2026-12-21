@@ -5,6 +5,16 @@ import re
 import json5 as json
 from .utils.views import emit_progress
 from .utils.llms import call_model
+from gpt_researcher.events import EventKind, get_event_bus
+
+
+class WritingFailed(RuntimeError):
+    """撰写终稿的模型调用失败。"""
+
+    def __init__(self, reason: str, section_count: int = 0):
+        self.reason = str(reason or "model_failed")
+        self.section_count = int(section_count or 0)
+        super().__init__(f"撰写终稿失败：{self.reason}")
 from .utils.fact_issues import (
     is_critical_issue,
     section_revisions_enabled,
@@ -245,7 +255,12 @@ class WriterAgent:
             response_format="json",
             purpose="ma.write_final",
         )
-        return outcome.data if outcome.ok else None
+        if not outcome.ok or not isinstance(outcome.data, dict):
+            raise WritingFailed(
+                outcome.reason or outcome.error_type or "invalid",
+                len(research_state.get("research_data") or {}),
+            )
+        return outcome.data
 
     async def revise_headers(self, task: dict, headers: dict):
         prompt = [
@@ -271,7 +286,15 @@ class WriterAgent:
             response_format="json",
             purpose="ma.revise_headers",
         )
-        return {"headers": outcome.data if outcome.ok else None}
+        if not outcome.ok or not isinstance(outcome.data, dict):
+            get_event_bus().emit(
+                EventKind.WARNING,
+                "rewriting_layout",
+                "修订标题未完成，保留原标题",
+                data={"agent": "WRITER"},
+            )
+            return {"headers": headers}
+        return {"headers": outcome.data}
 
     async def run(self, research_state: dict):
         emit_progress(

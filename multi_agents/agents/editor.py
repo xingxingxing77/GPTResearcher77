@@ -6,6 +6,14 @@ from langgraph.graph import StateGraph, END
 
 from .utils.views import emit_progress
 from .utils.llms import call_model
+
+
+class PlanningFailed(RuntimeError):
+    """规划章节的模型调用失败。"""
+
+    def __init__(self, reason: str):
+        self.reason = str(reason or "model_failed")
+        super().__init__(f"规划章节失败：{self.reason}")
 from ..memory.draft import DraftState
 from .draft_review import route_draft_review
 from . import ResearchAgent, ReviewerAgent, ReviserAgent
@@ -49,7 +57,9 @@ class EditorAgent:
             response_format="json",
             purpose="ma.plan_sections",
         )
-        plan = outcome.data if outcome.ok and isinstance(outcome.data, dict) else {}
+        if not outcome.ok or not isinstance(outcome.data, dict):
+            raise PlanningFailed(outcome.reason or outcome.error_type or "invalid")
+        plan = outcome.data
 
         return {
             "title": plan.get("title"),

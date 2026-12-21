@@ -61,8 +61,13 @@ class ReviserAgent:
             "revision_notes", "正在根据反馈重写草稿……", "REVISOR", to_frontend=False
         )
         revision = await self.revise_draft(draft_state)
-        if not isinstance(revision, dict):
-            revision = revision or {}
+        if not isinstance(revision, dict) or not revision.get("draft"):
+            notes = "修订未完成：模型没有返回内容，保留原稿"
+            emit_progress("revision_notes", notes, "REVISOR")
+            return {
+                "draft": draft_state.get("draft"),
+                "revision_notes": notes,
+            }
 
         if draft_state.get("task").get("verbose"):
             emit_progress(

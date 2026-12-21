@@ -35,6 +35,7 @@ class FactCheckerAgent:
         self.websocket = websocket
         self.stream_output = stream_output
         self.headers = headers or {}
+        self._last_call_failed = False
 
     @staticmethod
     def _draft_text(research_state: dict) -> str:
@@ -90,16 +91,27 @@ class FactCheckerAgent:
             prompt = self._legacy_prompt(research_state)
         else:
             prompt = self._structured_prompt(research_state, previous_issues)
+        self._last_call_failed = False
         outcome = await call_model(
             prompt, model=task.get("model"), purpose="ma.fact_check"
         )
-        return outcome.text if outcome.ok else None
+        if not outcome.ok:
+            self._last_call_failed = True
+            return None
+        return outcome.text
 
     async def _stream_log(self, content: str, output: str) -> None:
         emit_progress(content, output, "FACT_CHECKER")
 
     async def _run_legacy(self, research_state: dict) -> dict:
         review = await self.check_facts(research_state)
+        if self._last_call_failed:
+            await self._stream_log("fact_checking", "事实核查未完成，按原稿继续")
+            return {
+                "fact_check_mode": "legacy",
+                "fact_check_notes": None,
+                "fact_check_summary": "check_failed",
+            }
         if is_none_accept_response(review):
             review = None
             await self._stream_log("fact_checking", "草稿已通过事实核查。")
@@ -146,6 +158,19 @@ class FactCheckerAgent:
             if isinstance(item, dict)
         ]
         review = await self.check_facts(research_state, previous_issues=previous_issues)
+        if self._last_call_failed:
+            out = {
+                "fact_check_mode": "structured",
+                "fact_check_notes": None,
+                "fact_check_issues": [],
+                "previous_fact_check_issues": previous_issues,
+                "unresolved_fact_issues": list(
+                    research_state.get("unresolved_fact_issues") or []
+                ),
+                "fact_check_summary": "check_failed",
+            }
+            await self._stream_log("fact_checking", "事实核查未完成，按原稿继续")
+            return out
         issues, summary, parsed = parse_fact_check_response(review)
         if not parsed:
             out = self._legacy_fallback_output(research_state, review)

@@ -5,13 +5,28 @@ from langgraph.graph import StateGraph, END
 # from langgraph.checkpoint.memory import MemorySaver
 from .utils.views import emit_progress
 from gpt_researcher.events import (
+    EventKind,
     TimelineSink,
     WebSocketSink,
     bind_event_bus,
+    get_event_bus,
     new_event_bus,
     reset_event_bus,
 )
 from ..memory.research import ResearchState
+from .editor import PlanningFailed
+from .writer import WritingFailed
+
+
+def _planning_failure_notice(query: str) -> str:
+    return f"未能为“{query}”生成报告：规划报告章节的模型调用没有成功。可以直接重试。"
+
+
+def _writing_failure_notice(query: str, section_count: int) -> str:
+    return (
+        f"未能为“{query}”生成报告：撰写终稿的模型调用没有成功。"
+        f"已完成 {section_count} 个章节的研究，可以直接重试。"
+    )
 from .utils.utils import sanitize_filename
 from .plan_review import (
     DEFAULT_MAX_PLAN_REVISIONS,
@@ -159,13 +174,13 @@ class ChiefEditorAgent:
         bus = new_event_bus(task_id=str(task_id or self.task_id))
         timeline = TimelineSink(task_id=str(task_id or self.task_id))
         bus.attach(timeline)
+        ws_sink = None
         if self.websocket is not None:
-            bus.attach(
-                WebSocketSink(
-                    self.websocket.send_json,
-                    verbose=bool(self.task.get("verbose")),
-                )
+            ws_sink = WebSocketSink(
+                self.websocket.send_json,
+                verbose=bool(self.task.get("verbose")),
             )
+            bus.attach(ws_sink)
         token = bind_event_bus(bus)
         try:
             await self._log_research_start()
@@ -176,7 +191,25 @@ class ChiefEditorAgent:
                 }
             }
             result = await chain.ainvoke({"task": self.task}, config=config)
+        except PlanningFailed as exc:
+            result = {
+                "task": self.task,
+                "report": _planning_failure_notice(self.task.get("query", "")),
+                "failure": {"stage": "planner", "reason": exc.reason},
+            }
+            get_event_bus().emit(EventKind.ERROR, "error", result["report"])
+        except WritingFailed as exc:
+            result = {
+                "task": self.task,
+                "report": _writing_failure_notice(
+                    self.task.get("query", ""), exc.section_count
+                ),
+                "failure": {"stage": "writer", "reason": exc.reason},
+            }
+            get_event_bus().emit(EventKind.ERROR, "error", result["report"])
         finally:
+            if ws_sink is not None:
+                await ws_sink.drain()
             bus.flush()
             reset_event_bus(token)
         timeline.write(os.path.join(self.output_dir, "timeline.json"))

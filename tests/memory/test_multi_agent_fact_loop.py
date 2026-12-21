@@ -3,6 +3,8 @@ import json
 
 import pytest
 
+from gpt_researcher.tools.model_gateway import ModelOutcome
+
 import multi_agents.agents.fact_checker as fact_checker_mod
 import multi_agents.agents.writer as writer_mod
 from multi_agents.agents.fact_checker import FactCheckerAgent
@@ -93,11 +95,14 @@ def test_parse_fact_check_response_structured_and_invalid():
 def test_fact_checker_structured_run(monkeypatch):
     captured = {}
 
-    async def fake_call_model(prompt, model=None, response_format=None):
+    async def fake_call_model(prompt, model=None, response_format=None, *, purpose=None, **kwargs):
         captured["prompt"] = prompt
-        return json.dumps(
-            {"issues": [_critical_issue()], "summary": "关键矛盾"},
-            ensure_ascii=False,
+        return ModelOutcome(
+            ok=True,
+            text=json.dumps(
+                {"issues": [_critical_issue()], "summary": "关键矛盾"},
+                ensure_ascii=False,
+            ),
         )
 
     monkeypatch.setattr(fact_checker_mod, "call_model", fake_call_model)
@@ -113,8 +118,8 @@ def test_fact_checker_structured_run(monkeypatch):
 
 
 def test_fact_checker_structured_fallback(monkeypatch):
-    async def fake_call_model(prompt, model=None, response_format=None):
-        return "- 旧文本核查意见"
+    async def fake_call_model(prompt, model=None, response_format=None, *, purpose=None, **kwargs):
+        return ModelOutcome(ok=True, text="- 旧文本核查意见")
 
     monkeypatch.setattr(fact_checker_mod, "call_model", fake_call_model)
     result = asyncio.run(FactCheckerAgent().run(_state()))
@@ -126,10 +131,13 @@ def test_fact_checker_structured_fallback(monkeypatch):
 
 
 def test_fact_checker_repeated_issue_goes_unresolved(monkeypatch):
-    async def fake_call_model(prompt, model=None, response_format=None):
-        return json.dumps(
-            {"issues": [_critical_issue(claim="章节A数值 120 错误")], "summary": ""},
-            ensure_ascii=False,
+    async def fake_call_model(prompt, model=None, response_format=None, *, purpose=None, **kwargs):
+        return ModelOutcome(
+            ok=True,
+            text=json.dumps(
+                {"issues": [_critical_issue(claim="章节A数值 120 错误")], "summary": ""},
+                ensure_ascii=False,
+            ),
         )
 
     monkeypatch.setattr(fact_checker_mod, "call_model", fake_call_model)
@@ -180,15 +188,18 @@ def test_apply_section_revisions_targeted_and_dropped():
 def test_writer_structured_revision(monkeypatch):
     captured = {}
 
-    async def fake_call_model(prompt, model=None, response_format=None):
+    async def fake_call_model(prompt, model=None, response_format=None, *, purpose=None, **kwargs):
         captured["prompt"] = prompt
-        return {
-            "table_of_contents": "新目录",
-            "introduction": "新引言",
-            "conclusion": "新结论",
-            "sources": ["- 新来源"],
-            "section_revisions": {"章节A": "修订后的正文" * 10},
-        }
+        return ModelOutcome(
+            ok=True,
+            data={
+                "table_of_contents": "新目录",
+                "introduction": "新引言",
+                "conclusion": "新结论",
+                "sources": ["- 新来源"],
+                "section_revisions": {"章节A": "修订后的正文" * 10},
+            },
+        )
 
     monkeypatch.setattr(writer_mod, "call_model", fake_call_model)
     state = _state(
@@ -213,14 +224,17 @@ def test_writer_structured_revision(monkeypatch):
 def test_writer_legacy_prompt_unchanged(monkeypatch):
     captured = {}
 
-    async def fake_call_model(prompt, model=None, response_format=None):
+    async def fake_call_model(prompt, model=None, response_format=None, *, purpose=None, **kwargs):
         captured["prompt"] = prompt
-        return {
-            "table_of_contents": "目录",
-            "introduction": "引言",
-            "conclusion": "结论",
-            "sources": ["- 来源"],
-        }
+        return ModelOutcome(
+            ok=True,
+            data={
+                "table_of_contents": "目录",
+                "introduction": "引言",
+                "conclusion": "结论",
+                "sources": ["- 来源"],
+            },
+        )
 
     monkeypatch.setattr(writer_mod, "call_model", fake_call_model)
     result = asyncio.run(WriterAgent().run(_state()))
@@ -265,21 +279,24 @@ def test_route_structured_boundaries_and_repeat():
 
 
 def test_fact_checker_minor_only_does_not_trigger_revision(monkeypatch):
-    async def fake_call_model(prompt, model=None, response_format=None):
-        return json.dumps(
-            {
-                "issues": [
-                    {
-                        "location": "section:章节A",
-                        "claim": "措辞可以更精炼",
-                        "evidence": "风格",
-                        "severity": "minor",
-                        "fix_instruction": "润色",
-                    }
-                ],
-                "summary": "只有次要问题",
-            },
-            ensure_ascii=False,
+    async def fake_call_model(prompt, model=None, response_format=None, *, purpose=None, **kwargs):
+        return ModelOutcome(
+            ok=True,
+            text=json.dumps(
+                {
+                    "issues": [
+                        {
+                            "location": "section:章节A",
+                            "claim": "措辞可以更精炼",
+                            "evidence": "风格",
+                            "severity": "minor",
+                            "fix_instruction": "润色",
+                        }
+                    ],
+                    "summary": "只有次要问题",
+                },
+                ensure_ascii=False,
+            ),
         )
 
     monkeypatch.setattr(fact_checker_mod, "call_model", fake_call_model)
@@ -294,22 +311,30 @@ def test_call_model_passes_configured_smart_token_limit(monkeypatch):
 
     captured = {}
 
-    async def fake_create(**kwargs):
-        captured.update(kwargs)
-        return "ok"
-
     class FakeConfig:
         smart_token_limit = 65536
         smart_llm_provider = "openai"
+        smart_llm_model = "smart-model"
         llm_kwargs = {}
 
-    monkeypatch.setattr(llms, "Config", FakeConfig)
-    monkeypatch.setattr(llms, "create_chat_completion", fake_create)
+    class FakeGateway:
+        cfg = FakeConfig()
+
+        async def text(self, tier, messages, **kwargs):
+            captured.update(kwargs)
+            return ModelOutcome(ok=True, text="ok")
+
+        async def json(self, tier, messages, **kwargs):
+            captured.update(kwargs)
+            return ModelOutcome(ok=True, data={"ok": True})
+
+    monkeypatch.setattr(llms, "_gateway", lambda: FakeGateway())
     result = asyncio.run(
         llms.call_model([{"role": "user", "content": "x"}], "test-model")
     )
-    assert result == "ok"
+    assert result.ok and result.text == "ok"
     assert captured["max_tokens"] == 65536
+    assert captured["model"] == "test-model"
 
 
 def test_switches_default_on_and_env_false(monkeypatch):

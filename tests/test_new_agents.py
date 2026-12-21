@@ -11,14 +11,17 @@ from multi_agents.agents.visualizer import VisualizerAgent
 import multi_agents.agents.fact_checker
 import multi_agents.agents.visualizer
 
-# Mock call_model
+# Mock call_model（return ModelOutcome after plan 118）
+from gpt_researcher.tools.model_gateway import ModelOutcome
+
+
 async def mock_call_model(prompt, model=None, response_format=None):
     prompt_text = str(prompt)
     if "事实核查" in prompt_text:
-        return "- Inaccuracy: You claim it will replace all jobs by 2025, but the research data says it will create new jobs."
+        return ModelOutcome(ok=True, text="- Inaccuracy: You claim it will replace all jobs by 2025, but the research data says it will create new jobs.")
     elif "数据可视化" in prompt_text:
-        return "```mermaid\npie title AI Jobs Impact\n    \"New Jobs Created\": 80\n    \"Jobs Replaced\": 20\n```"
-    return "None"
+        return ModelOutcome(ok=True, text="```mermaid\npie title AI Jobs Impact\n    \"New Jobs Created\": 80\n    \"Jobs Replaced\": 20\n```")
+    return ModelOutcome(ok=True, text="None")
 
 multi_agents.agents.fact_checker.call_model = mock_call_model
 multi_agents.agents.visualizer.call_model = mock_call_model

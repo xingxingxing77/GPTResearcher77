@@ -44,7 +44,12 @@ class ReviewerAgent:
         outcome = await call_model(
             prompt, model=task.get("model"), purpose="ma.review"
         )
-        response = outcome.text if outcome.ok else None
+        if not outcome.ok:
+            emit_progress(
+                "review_feedback", "审阅未完成，保留原稿", "REVIEWER"
+            )
+            return None
+        response = outcome.text
 
         if task.get("verbose"):
             emit_progress(

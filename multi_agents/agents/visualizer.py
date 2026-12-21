@@ -36,7 +36,8 @@ class VisualizerAgent:
 
         diagram_output = await self.generate_visualizations(research_state)
         if diagram_output is None:
-            diagram_output = "None"
+            emit_progress("visualizing", "图表生成未完成", "VISUALIZER")
+            return {"diagrams": []}
 
         diagrams = []
         if "None" not in diagram_output:
