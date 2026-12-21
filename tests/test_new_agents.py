@@ -15,7 +15,7 @@ import multi_agents.agents.visualizer
 from gpt_researcher.tools.model_gateway import ModelOutcome
 
 
-async def mock_call_model(prompt, model=None, response_format=None):
+async def mock_call_model(prompt, model=None, response_format=None, *, purpose=None, **kwargs):
     prompt_text = str(prompt)
     if "事实核查" in prompt_text:
         return ModelOutcome(ok=True, text="- Inaccuracy: You claim it will replace all jobs by 2025, but the research data says it will create new jobs.")
@@ -23,13 +23,11 @@ async def mock_call_model(prompt, model=None, response_format=None):
         return ModelOutcome(ok=True, text="```mermaid\npie title AI Jobs Impact\n    \"New Jobs Created\": 80\n    \"Jobs Replaced\": 20\n```")
     return ModelOutcome(ok=True, text="None")
 
-multi_agents.agents.fact_checker.call_model = mock_call_model
-multi_agents.agents.visualizer.call_model = mock_call_model
-
-load_dotenv()
 
 @pytest.mark.asyncio
-async def test_agents():
+async def test_agents(monkeypatch):
+    monkeypatch.setattr(multi_agents.agents.fact_checker, "call_model", mock_call_model)
+    monkeypatch.setattr(multi_agents.agents.visualizer, "call_model", mock_call_model)
     # Mock 研究状态
     state = {
         "task": {
