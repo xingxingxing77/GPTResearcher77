@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\GPT Researcher
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 119 items
+
+tests\stages\test_recovery_settings.py ...                               [  2%]
+tests\stages\test_recovery_loop.py ....                                  [  5%]
+tests\memory\test_working_memory_retry.py ....                           [  9%]
+tests\memory\test_working_memory_query_variants.py ......                [ 14%]
+tests\memory\test_working_memory_weak_evidence.py ....................   [ 31%]
+tests\memory\test_working_memory_semantic_reuse.py ............          [ 41%]
+tests\memory\test_working_memory_plan_coverage.py ...................... [ 59%]
+.                                                                        [ 60%]
+tests\memory\test_working_memory_session_reuse.py ...................... [ 78%]
+..                                                                       [ 80%]
+tests\memory\test_working_memory_state.py .....                          [ 84%]
+tests\memory\test_working_memory_stability.py .............              [ 95%]
+tests\memory\test_retrieval_error_signal.py .....                        [100%]
+
+============================== warnings summary ===============================
+gpt_researcher\scraper\pymupdf\pymupdf.py:5
+  E:\GPT Researcher\gpt_researcher\scraper\pymupdf\pymupdf.py:5: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.document_loaders import PyMuPDFLoader
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 119 passed, 1 warning in 2.34s ========================

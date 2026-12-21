@@ -1,0 +1,41 @@
+{
+ "stages": [
+  "recovery.retry",
+  "recovery.variants",
+  "recovery.weak_evidence",
+  "recovery.semantic_reuse",
+  "recovery.llm_rewrite"
+ ],
+ "budgets": [
+  {
+   "stage": "recovery.retry",
+   "max_items": 3
+  },
+  {
+   "stage": "recovery.variants",
+   "max_gaps": 3,
+   "max_variants": 2
+  },
+  {
+   "stage": "recovery.weak_evidence",
+   "max_similarity": 0.65,
+   "timeout_s": 20.0
+  },
+  {
+   "stage": "recovery.semantic_reuse",
+   "max_gaps": 5,
+   "max_evidence": 20,
+   "min_similarity": 0.7,
+   "timeout_s": 20.0
+  },
+  {
+   "stage": "recovery.llm_rewrite",
+   "max_gaps": 3,
+   "max_concurrency": 3,
+   "max_queries": 3,
+   "timeout_s": 10.0,
+   "total_timeout_s": 10.0,
+   "max_tokens": 65536
+  }
+ ]
+}

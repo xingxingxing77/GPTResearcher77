@@ -1,0 +1,20 @@
+{
+ "checked_at": "2026-12-21",
+ "head": "4a7ddb486df9ed71d959322e1f38099129ebb8aa",
+ "reviewer": "in-session independent subagent (general-purpose)",
+ "parity": "11 passed; focus 5 scenarios passed",
+ "pinned_memory_tests": "112 passed; tests/memory diff empty",
+ "new_tests": "7 passed",
+ "switch_grep_getattr": 0,
+ "duplicate_except_in_process_sub_query": 1,
+ "default_stage_order": ["recovery.retry", "recovery.variants", "recovery.weak_evidence", "recovery.semantic_reuse", "recovery.llm_rewrite"],
+ "budgets_match_plan_7_2": true,
+ "settings_defaults_match": true,
+ "line_counts": {"researcher.py": 1672, "recovery.py": 1108},
+ "code_spot_check": "five stages and legacy delegates present; RecoveryContext/RecoveryLoop wired in _get_context_by_web_search when ledger enabled",
+ "minor_observations": [
+  "_apply_gap_recovery remains a 6-line sequential legacy delegate composition",
+  "built-in stages rebuild their own states map instead of calling RecoveryLoop.gaps()"
+ ],
+ "files_altered": false
+}

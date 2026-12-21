@@ -1,0 +1,32 @@
+{
+ "checked_at": "2026-12-21",
+ "freeze_commit": "4a7ddb486df9ed71d959322e1f38099129ebb8aa",
+ "base_commit": "0ec91c5",
+ "implementation_commits": [
+  "c52d6b0",
+  "6276c88",
+  "2004e97",
+  "64bbc68",
+  "fb00d61",
+  "3bba1a0",
+  "4a7ddb4"
+ ],
+ "parity": "11 passed (5 golden + 6 loop); focus 5 scenarios retrieval_error/no_evidence/weak_evidence/llm_rewrite/session_reuse all passed",
+ "pinned_existing_tests": "9 listed tests/memory files: 112 passed; git diff 0ec91c5..HEAD -- tests/memory empty (existing tests unmodified)",
+ "new_tests": "tests/stages/test_recovery_settings.py + test_recovery_loop.py: 7 passed",
+ "budget_table": "describe_budgets() matches plan §7.2 exactly (retry max 3; variants max_gaps 3/max_variants 2; weak max_similarity 0.65/timeout 20; semantic max_gaps 5/max_evidence 20/min_similarity 0.7/timeout 20; rewrite max_gaps 3/max_concurrency 3/max_queries 3/timeout 10/total 10/max_tokens 65536); default stage names in required order",
+ "settings_defaults": "ledger=False, retry=False, query_variants=True, plan_coverage=True, answer_coverage=False, declaration_gate=False, semantic=True, weak_evidence=True, llm_rewrite=True",
+ "switch_grep_getattr": 0,
+ "duplicate_except": "1 个 except Exception（_process_sub_query_impl 内），重复的第二段已删除",
+ "line_counts": {"researcher.py": 1672, "recovery.py": 1108, "note": "开工时 researcher.py 为 2403 行（计划里的 2294 旧基线），减少 731 行；软预期 <1600 未达到（由计划 108 已增加约百行所致）"},
+ "memory_tests": "pytest tests/memory -q: 642 passed",
+ "full_tests": "1077 passed, 8 failed, 1 skipped (与计划 108 相同的 8 条既有环境/工装失败：PDF 缺 libgobject、serper 3 条请求桩、MCP 2 条缺异步标记、logging 2 条依赖 Tavily/日志落盘；无本轮相关新增失败)",
+ "gate2_fixed_set": "ARK 400 InvalidSubscription（同计划 106/107/108），未取得有效读数",
+ "shape_audit": "0 命中",
+ "independent_recheck": "independent subagent rerun parity 11 passed、pinned 112 passed、new 7 passed、switch grep 0、budgets/defaults match、code compliance checked; no mismatch",
+ "observations": [
+  "RecoveryLoop.gaps() 已实现并被测试覆盖；内置五道工序目前仍各自重建 states 表，未改行为",
+  "_apply_gap_recovery 保留为顺序调用三个转调的 6 行旧入口（行为不变，主路径不再调用）"
+ ],
+ "verdict": "通过：计划 109 全部判据满足（不改行为，对拍全等同，开关读取收口 0 处，预算表一致，重复异常分支清除）"
+}
