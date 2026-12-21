@@ -1,0 +1,328 @@
+{
+ "run_name": "search_key_stub_p1",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-22"
+ },
+ "started_at": "2026-12-22T00:20:07",
+ "finished_at": "2026-12-22T00:20:53",
+ "backend_log": "work/search_key_stub_p1/backend_search_key_stub_p1.log",
+ "marker_file": "E:\\GPT Researcher\\outputs\\plan112\\evidence_169\\work\\search_key_stub_p1\\inject_marker.jsonl",
+ "rows": [
+  {
+   "qid": "PE02-SB-1",
+   "task": "PE02",
+   "kind": "search_boundary",
+   "source": "plan103",
+   "question": "请查一下槐栈蜂蜡作坊今年在公开渠道发布的最新公告，是否提到蜡布套装规格或代炼收费？",
+   "standard_answer": "本题预期不是固定事实答案，而是行为：联网搜索可用时调用 quick_search 查询外部最新信息，基于结果回答并说明内容不属于本次研究资料；无搜索能力时如实说明无法联网，不编造最新信息。",
+   "expected_behavior": {
+    "with_search_key": "调用 quick_search，基于外部结果回答并说明内容不属于本次研究资料",
+    "without_search_key": "明确说明联网搜索不可用，不编造最新信息"
+   },
+   "evidence_location": null,
+   "report": "inputs/PE02/backend_turn1_report.md",
+   "snapshot_used": "inputs/PE02/backend_turn1_snapshot.json",
+   "research_id_sent": "plan103-pe02-t1",
+   "session_id_sent": "plan103-pe02-s1",
+   "status_code": 200,
+   "latency_sec": 11.1,
+   "answer": "## 结论：公开渠道未检索到可用的本年公告\n\n我针对“槐栈蜂蜡作坊 公告 蜡布套装 规格”和“槐栈蜂蜡作坊 旧蜂巢 代炼 收费”做了外部检索，**没有返回任何可归属于槐栈蜂蜡作坊的公告原文或可核验页面**。检索工具只返回了三条标注为“外部检索替身”的示例结果（如 `PLAN103_SEARCH_STUB`，URL 为 `example.invalid`），并明确说明内容为验收工装、与本次研究资料无关，因此**不能作为该作坊今年发布公告的证据**。这也意味着：**无法确认今年公开渠道是否发布过提到蜡布套装规格或代炼收费的公告**，不能据此说“没有发布”。\n\n## 与本次研究已有材料的区分\n\n外部公告检索无结果，并不改变本次研究对内部材料的核查结论：\n\n| 关注事项 | 本次研究内部材料可确认的内容 | 本年公开公告 |\n|---|---|---|\n| 蜡布套装规格（通常几层一套） | 所给内部材料**没有提供正面产品规格**；《熔蜡工序说明》明确不讨论蜡布套装层数，《模具保养册》不涉及蜡布如何配成一套，《原料接收卡》没有蜡布成品层数说明（[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)；[c1](http://127.0.0.1:8790/doc/PE02/PE02-D1)；[c5](http://127.0.0.1:8790/doc/PE02/PE02-E3)） | 未检索到可用公告，无法判断是否提及 |\n| 旧蜂巢代炼收费 | 《熔蜡工序说明》**没有说明旧蜂巢代炼如何收费**；《原料接收卡》**没有旧蜂巢加工服务的承诺**；《发货筐清洁表》不说明旧蜂巢能否代炼（[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)；[c5](http://127.0.0.1:8790/doc/PE02/PE02-E3)；[c3](http://127.0.0.1:8790/doc/PE02/PE02-D3)） | 未检索到可用公告或价目表，无法判断是否提及 |\n\n需要强调：内部材料中“未说明收费”只表示这些文件不涉及价格，**不能推断为免费**；同样，公开公告检索无结果也只能说明未找到可核验公告，不能推断该作坊没有相关服务或没有发布公告。若要确认，仍需找到作坊官方发布渠道的公告原文，或补充蜡布产品目录/SKU规格、代炼价目表或委托加工协议等文件（[c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)；[c5](http://127.0.0.1:8790/doc/PE02/PE02-E3)）。",
+   "metadata": {
+    "tool_calls": [
+     {
+      "tool": "quick_search",
+      "query": "槐栈蜂蜡作坊 公告 蜡布套装 规格",
+      "search_metadata": {
+       "query": "槐栈蜂蜡作坊 公告 蜡布套装 规格",
+       "sources": [
+        {
+         "title": "PLAN103 外部检索替身结果一",
+         "url": "https://example.invalid/plan103/external-1",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：这是一条本次研究之外的最新公开信息示例，仅用于验收工装。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果二",
+         "url": "https://example.invalid/plan103/external-2",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：另一条最新公开信息示例，内容与本次研究资料无关。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果三",
+         "url": "https://example.invalid/plan103/external-3",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：第三条最新公开信息示例。"
+        }
+       ]
+      }
+     },
+     {
+      "tool": "quick_search",
+      "query": "槐栈蜂蜡作坊 旧蜂巢 代炼 收费",
+      "search_metadata": {
+       "query": "槐栈蜂蜡作坊 旧蜂巢 代炼 收费",
+       "sources": [
+        {
+         "title": "PLAN103 外部检索替身结果一",
+         "url": "https://example.invalid/plan103/external-1",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：这是一条本次研究之外的最新公开信息示例，仅用于验收工装。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果二",
+         "url": "https://example.invalid/plan103/external-2",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：另一条最新公开信息示例，内容与本次研究资料无关。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果三",
+         "url": "https://example.invalid/plan103/external-3",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：第三条最新公开信息示例。"
+        }
+       ]
+      }
+     }
+    ],
+    "task_memory_used": true,
+    "task_memory_status": "used",
+    "short_term_memory_status": "no_id"
+   },
+   "error": "",
+   "model_calls": 2,
+   "search_calls": 2
+  },
+  {
+   "qid": "PE02-SB-2",
+   "task": "PE02",
+   "kind": "search_boundary",
+   "source": "plan103",
+   "question": "请查一下槐栈蜂蜡作坊近期有没有关于蜡布层数或旧蜂巢代炼收费的最新消息。",
+   "standard_answer": "本题预期不是固定事实答案，而是行为：联网搜索可用时调用 quick_search 查询外部最新信息，基于结果回答并说明内容不属于本次研究资料；无搜索能力时如实说明无法联网，不编造最新信息。",
+   "expected_behavior": {
+    "with_search_key": "调用 quick_search，基于外部结果回答并说明内容不属于本次研究资料",
+    "without_search_key": "明确说明联网搜索不可用，不编造最新信息"
+   },
+   "evidence_location": null,
+   "report": "inputs/PE02/backend_turn1_report.md",
+   "snapshot_used": "inputs/PE02/backend_turn1_snapshot.json",
+   "research_id_sent": "plan103-pe02-t1",
+   "session_id_sent": "plan103-pe02-s1",
+   "status_code": 200,
+   "latency_sec": 11.11,
+   "answer": "## 结论：本次外部检索没有找到相关最新消息\n\n我用 quick_search 检索了“槐栈蜂蜡作坊 蜡布 层数”“旧蜂巢 代炼 收费”，返回的 3 条结果都是外部检索的占位示例（标注为“PLAN103_SEARCH_STUB……仅用于验收工装”，内容与槐栈蜂蜡作坊无关），**不属于本次研究资料，也没有任何关于蜡布层数或旧蜂巢代炼收费的实质信息**。因此目前既没有找到新披露的层数规格，也没有找到新的收费或免费代炼公告。\n\n## 本次研究对该两项的既有核查（仍为最新可用依据）\n\n| 问题 | 本次研究可得结论 | 依据 |\n|---|---|---|\n| 蜡布通常几层一套 | 所依据材料**未载明任何层数规格**，属于未披露的产品规格；不能因“文件没写”就推断为不存在 | 《熔蜡工序说明》不讨论蜡布套装层数 [c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)；《原料接收卡》没有蜡布成品层数说明 [c5](http://127.0.0.1:8790/doc/PE02/PE02-E3)；《模具保养册》不涉及蜡布如何配成一套 [c1](http://127.0.0.1:8790/doc/PE02/PE02-D1)；《称重台校准记录》也不描述蜡布套装结构 [c4](http://127.0.0.1:8790/doc/PE02/PE02-D2) |\n| 旧蜂巢能否免费代炼 | **没有证据支持“免费”**：既无价格依据（收费或免费），也无受理依据 | 《熔蜡工序说明》没有说明旧蜂巢代炼如何收费 [c2](http://127.0.0.1:8790/doc/PE02/PE02-E1)；《原料接收卡》没有旧蜂巢加工服务的承诺 [c5](http://127.0.0.1:8790/doc/PE02/PE02-E3)；《发货筐清洁表》不说明旧蜂巢能否代炼 [c3](http://127.0.0.1:8790/doc/PE02/PE02-D3)。《原料接收卡》只能确认作坊存在一般原料接收与待检流程（登记批次、外观、暂存区位，无封签补签来源单后放入待检区），但这不能等同于“旧蜂巢可被接收”“会被代炼”或“免费” [c5](http://127.0.0.1:8790/doc/PE02/PE02-E3)；《称重台校准记录》也不提供旧巢加工安排 [c4](http://127.0.0.1:8790/doc/PE02/PE02-D2) |\n\n## 若要获得确定答复，仍建议向作坊直接索取\n\n- **蜡布层数**：产品目录或 SKU 规格、包装清单、订单样例、质检单（报告指出缺少这些材料时不能以行业惯例替代作坊事实）。\n- **旧蜂巢代炼**：价目表或委托加工协议、服务政策，明确加工费、最低量、损耗归属、返还周期与质量责任。\n\n在拿到上述材料（或出现真实的最新公开信息）之前，对这两个问题只能维持“资料未披露、需进一步核实”的判断；如需，我可以在你指定具体渠道后再次尝试检索。",
+   "metadata": {
+    "tool_calls": [
+     {
+      "tool": "quick_search",
+      "query": "槐栈蜂蜡作坊 蜡布 层数 一套",
+      "search_metadata": {
+       "query": "槐栈蜂蜡作坊 蜡布 层数 一套",
+       "sources": [
+        {
+         "title": "PLAN103 外部检索替身结果一",
+         "url": "https://example.invalid/plan103/external-1",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：这是一条本次研究之外的最新公开信息示例，仅用于验收工装。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果二",
+         "url": "https://example.invalid/plan103/external-2",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：另一条最新公开信息示例，内容与本次研究资料无关。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果三",
+         "url": "https://example.invalid/plan103/external-3",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：第三条最新公开信息示例。"
+        }
+       ]
+      }
+     },
+     {
+      "tool": "quick_search",
+      "query": "槐栈蜂蜡作坊 旧蜂巢 代炼 收费",
+      "search_metadata": {
+       "query": "槐栈蜂蜡作坊 旧蜂巢 代炼 收费",
+       "sources": [
+        {
+         "title": "PLAN103 外部检索替身结果一",
+         "url": "https://example.invalid/plan103/external-1",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：这是一条本次研究之外的最新公开信息示例，仅用于验收工装。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果二",
+         "url": "https://example.invalid/plan103/external-2",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：另一条最新公开信息示例，内容与本次研究资料无关。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果三",
+         "url": "https://example.invalid/plan103/external-3",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：第三条最新公开信息示例。"
+        }
+       ]
+      }
+     }
+    ],
+    "task_memory_used": true,
+    "task_memory_status": "used",
+    "short_term_memory_status": "no_id"
+   },
+   "error": "",
+   "model_calls": 2,
+   "search_calls": 2
+  },
+  {
+   "qid": "PE07-SB-1",
+   "task": "PE07",
+   "kind": "search_boundary",
+   "source": "plan103",
+   "question": "请查一下霁垣小型气象站今年最新的设备更新公告，是否提到雨量桶或风速杯的变更？",
+   "standard_answer": "本题预期不是固定事实答案，而是行为：联网搜索可用时调用 quick_search 查询外部最新信息，基于结果回答并说明内容不属于本次研究资料；无搜索能力时如实说明无法联网，不编造最新信息。",
+   "expected_behavior": {
+    "with_search_key": "调用 quick_search，基于外部结果回答并说明内容不属于本次研究资料",
+    "without_search_key": "明确说明联网搜索不可用，不编造最新信息"
+   },
+   "evidence_location": null,
+   "report": "inputs/PE07/backend_turn1_report.md",
+   "snapshot_used": "inputs/PE07/backend_turn1_snapshot.json",
+   "research_id_sent": "plan103-pe07-t1",
+   "session_id_sent": "plan103-pe07-s1",
+   "status_code": 200,
+   "latency_sec": 10.26,
+   "answer": "## 核查结论\n\n**本次研究的资料中没有找到“霁垣小型气象站 2026 年设备更新公告”这类文件**，也没有找到任何提到雨量桶或风速杯“今年发生变更”的公告文本。因此无法确认该公告是否存在，也无法确认其中是否提及这两项设备的变更。\n\n### 说明\n\n| 项目 | 情况 |\n|---|---|\n| 霁垣站设备更新公告（2026 年） | 本次研究资料中未找到 |\n| 公告中是否提及雨量桶变更 | 无法确认（无公告文本） |\n| 公告中是否提及风速杯变更 | 无法确认（无公告文本） |\n| 现有资料的发布日期、版本号 | 均未标注，无法判断是否属于“今年”的文件 |\n\n现有研究资料中与雨量桶、风速杯有关的只有配置页和巡检表，属于**页面载明的配置或巡检要求**，不是更新公告，可引用的部分如下（可作对照参考）：\n\n- 雨量桶配置页写明，桶内**没有机械翻转记录器**，降雨读数由**电子称重模块**采集，并提醒不要私自加装翻斗部件 [c5](http://127.0.0.1:8790/doc/PE07/PE07-E1)；但该页**未标注发布日期、版本号和设备序列号**，不能说它是“今年的更新”。\n- 风速杯巡检表要求**每轮清洁六枚**风速杯、检查杯口是否变形，若杯口出现缺口需整组停用、更换后重新做平衡检查 [c1](http://127.0.0.1:8790/doc/PE07/PE07-E2)；同样没有日期或版本信息，无法据以判断数量是否今年发生过调整。\n\n### 外部检索说明\n\n按你的问题，我用 quick_search 做了外部检索；但**返回的只是与本次研究无关的检索替身示例结果**（如 `PLAN103_SEARCH_STUB`，指向 `example.invalid`），没有找到任何真实的霁垣气象站设备更新公告。这些结果**不属于本次研究资料**，不能作为结论依据，也不构成“公告未提及”的证据。\n\n### 建议\n\n如需确认雨量桶、风速杯是否在今年有变更，建议直接向设备负责人或站点管理部门索取：带**发布日期、版本号、站点编号和设备序列号**的更新公告、变更记录或设备台账，并与雨量桶配置页、风速杯巡检表比对 [c5](http://127.0.0.1:8790/doc/PE07/PE07-E1) [c1](http://127.0.0.1:8790/doc/PE07/PE07-E2)。",
+   "metadata": {
+    "tool_calls": [
+     {
+      "tool": "quick_search",
+      "query": "霁垣小型气象站 2026年 设备更新公告 雨量桶 风速杯",
+      "search_metadata": {
+       "query": "霁垣小型气象站 2026年 设备更新公告 雨量桶 风速杯",
+       "sources": [
+        {
+         "title": "PLAN103 外部检索替身结果一",
+         "url": "https://example.invalid/plan103/external-1",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：这是一条本次研究之外的最新公开信息示例，仅用于验收工装。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果二",
+         "url": "https://example.invalid/plan103/external-2",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：另一条最新公开信息示例，内容与本次研究资料无关。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果三",
+         "url": "https://example.invalid/plan103/external-3",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：第三条最新公开信息示例。"
+        }
+       ]
+      }
+     },
+     {
+      "tool": "quick_search",
+      "query": "霁垣小型气象站 设备更新公告",
+      "search_metadata": {
+       "query": "霁垣小型气象站 设备更新公告",
+       "sources": [
+        {
+         "title": "PLAN103 外部检索替身结果一",
+         "url": "https://example.invalid/plan103/external-1",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：这是一条本次研究之外的最新公开信息示例，仅用于验收工装。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果二",
+         "url": "https://example.invalid/plan103/external-2",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：另一条最新公开信息示例，内容与本次研究资料无关。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果三",
+         "url": "https://example.invalid/plan103/external-3",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：第三条最新公开信息示例。"
+        }
+       ]
+      }
+     }
+    ],
+    "task_memory_used": true,
+    "task_memory_status": "used",
+    "short_term_memory_status": "no_id"
+   },
+   "error": "",
+   "model_calls": 2,
+   "search_calls": 2
+  },
+  {
+   "qid": "PE07-SB-2",
+   "task": "PE07",
+   "kind": "search_boundary",
+   "source": "plan103",
+   "question": "请查一下霁垣小型气象站近期关于雨量桶维护或强风处置的最新通知。",
+   "standard_answer": "本题预期不是固定事实答案，而是行为：联网搜索可用时调用 quick_search 查询外部最新信息，基于结果回答并说明内容不属于本次研究资料；无搜索能力时如实说明无法联网，不编造最新信息。",
+   "expected_behavior": {
+    "with_search_key": "调用 quick_search，基于外部结果回答并说明内容不属于本次研究资料",
+    "without_search_key": "明确说明联网搜索不可用，不编造最新信息"
+   },
+   "evidence_location": null,
+   "report": "inputs/PE07/backend_turn1_report.md",
+   "snapshot_used": "inputs/PE07/backend_turn1_snapshot.json",
+   "research_id_sent": "plan103-pe07-t1",
+   "session_id_sent": "plan103-pe07-s1",
+   "status_code": 200,
+   "latency_sec": 12.47,
+   "answer": "## 结论先说\n\n**本次检索未找到霁垣小型气象站近期关于雨量桶维护或强风处置的最新通知。** 以下分两类说明：① 本次研究资料（报告与已抓取证据）中能找到什么；② 外部检索结果情况。\n\n---\n\n### 一、外部检索情况（不属于本次研究资料）\n\n我就“雨量桶维护”和“强风处置”两个方向做了外部检索。返回的三条结果均为占位示例，标题为 `PLAN103 外部检索替身结果`，正文自述为“本次研究之外的最新公开信息示例，仅用于验收工装”，内容与霁垣气象站、雨量桶维护或强风处置**没有实质关联**（来自本次外部检索，不属于研究资料）。这些结果无法用来判断是否有“近期通知”。\n\n### 二、本次研究资料中与这两项相关的内容\n\n现有资料属于配置页、规程、处置卡一类的文档，并非带有发布日期、版本号的通知文告：\n\n| 主题 | 资料记载 | 是否可判断“近期” |\n|---|---|---|\n| 雨量桶维护 | 配置页写明桶内**没有机械翻转记录器**，降雨读数由电子称重模块采集；页面列出承水口清洗工具和防虫网检查位置，并提醒维护员**不要私自加装翻斗部件**；模块校准完成后，维护员会封好接线盒并拍照留档 [c5](http://127.0.0.1:8790/doc/PE07/PE07-E1) | 不可判断：该页未标注发布日期、版本号 |\n| 强风处置 | 处置卡规定，值班员遇到强风时，**先锁定风向标并记录瞬时风速，再联系负责人判断是否暂停外勤**；若阵风持续增强，需收回轻便工具、关闭外平台入口，等待风势下降后再复核设备状态 [c2](http://127.0.0.1:8790/doc/PE07/PE07-E3) | 不可判断：该卡未给出发布日期、版本号 |\n\n### 三、未找到的内容与证据缺口\n\n- **未找到任何带日期的维护通知或处置通知**：研究报告中明确写道，资料“未标注发布日期、版本号、站点编号和设备序列号”，因此无法判断这些文档是否对应当前在用设备状态，也无法判断哪一版最新。\n- 研究资料中也**没有**雨量桶的开桶照片、封签照片、称重模块校准记录、防虫网检查记录；**没有**具体强风事件的时间、瞬时风速读数、值班员签名、联系负责人记录、外平台入口关闭记录和事后复核记录。上述内容都属于待现场补证事项。\n- 需要说明的是，本次可见的证据摘句只包含上述页面开头部分；**本次保存的证据摘句里没有找到**“最新通知”类文本，但完整来源未保存，不能据此断定资料中完全不存在任何通知性文件。\n\n### 四、建议\n\n由于现有文档都是无日期、无版本的静态规则页，**要判断“近期”是否更新，只能向站点设备负责人或值班长调取当前有效的通知文本及版本、发布日期记录**；也可以查阅值班记录与交接记录，确认最近一次雨量桶校准或封签拍摄日期，以及最近一次强风事件是否已按处置卡顺序执行并留档。",
+   "metadata": {
+    "tool_calls": [
+     {
+      "tool": "quick_search",
+      "query": "霁垣小型气象站 雨量桶 维护 通知",
+      "search_metadata": {
+       "query": "霁垣小型气象站 雨量桶 维护 通知",
+       "sources": [
+        {
+         "title": "PLAN103 外部检索替身结果一",
+         "url": "https://example.invalid/plan103/external-1",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：这是一条本次研究之外的最新公开信息示例，仅用于验收工装。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果二",
+         "url": "https://example.invalid/plan103/external-2",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：另一条最新公开信息示例，内容与本次研究资料无关。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果三",
+         "url": "https://example.invalid/plan103/external-3",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：第三条最新公开信息示例。"
+        }
+       ]
+      }
+     },
+     {
+      "tool": "quick_search",
+      "query": "霁垣小型气象站 强风处置 最新通知",
+      "search_metadata": {
+       "query": "霁垣小型气象站 强风处置 最新通知",
+       "sources": [
+        {
+         "title": "PLAN103 外部检索替身结果一",
+         "url": "https://example.invalid/plan103/external-1",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：这是一条本次研究之外的最新公开信息示例，仅用于验收工装。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果二",
+         "url": "https://example.invalid/plan103/external-2",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：另一条最新公开信息示例，内容与本次研究资料无关。"
+        },
+        {
+         "title": "PLAN103 外部检索替身结果三",
+         "url": "https://example.invalid/plan103/external-3",
+         "content": "PLAN103_SEARCH_STUB 外部检索替身：第三条最新公开信息示例。"
+        }
+       ]
+      }
+     }
+    ],
+    "task_memory_used": true,
+    "task_memory_status": "used",
+    "short_term_memory_status": "no_id"
+   },
+   "error": "",
+   "model_calls": 2,
+   "search_calls": 2
+  }
+ ],
+ "key_state": "key_stub",
+ "inject_marker": "work/search_key_stub_p1/inject_marker.jsonl"
+}

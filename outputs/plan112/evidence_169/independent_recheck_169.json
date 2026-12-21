@@ -1,0 +1,239 @@
+{
+ "reviewer": "independent-subagent",
+ "date": "2026-12-22",
+ "model_identity": "opencode-go-chat/deepseek-v4.1-flash",
+ "scope": "Independent read-only recomputation from raw responses, backend logs, inject markers, health file and before_readings; verify_result.json not trusted as input.",
+ "checks": [
+  {
+   "name": "sample alignment: 14 common + 4 search boundary, 18 unique qids, 22 run rows",
+   "pass": true,
+   "detail": "results/common_p1.json rows=14; search_boundary_no_key_p1.json rows=4; search_boundary_key_stub_p1.json rows=4. Unique qids=18 (14 PE02/PE07-Q1..Q7 + 4 PE02/PE07-SB-1..2), no duplicates or missing; questions and standard answers exactly match plan102_copy/expectations.json (14) and plan103_copy/expectations.json (4); key_stub repeats the 4 boundary qids, hence 22 result rows."
+  },
+  {
+   "name": "14 common: status 200, model_calls 1, search_calls 0",
+   "pass": true,
+   "detail": "All 14 rows status_code=200, error empty, answer non-empty; results model_calls=[1]*14 and search_calls=[0]*14; backend log has 14 /api/chat requests and 14 POST https://opencode.ai/zen/go/v1/chat/completions calls, one per request, all HTTP 200."
+  },
+  {
+   "name": "4 no-key: status 200, model_calls 1, search_calls 0",
+   "pass": true,
+   "detail": "All 4 rows status_code=200, error empty, answer non-empty; results model_calls=[1]*4 and search_calls=[0]*4; backend log has 4 /api/chat requests and 4 chat/completions calls, one per request, all HTTP 200; no marker file because no search key is configured."
+  },
+  {
+   "name": "4 key-stub: status 200, model_calls 2, search_calls 2 per question",
+   "pass": true,
+   "detail": "All 4 rows status_code=200, error empty, answer non-empty; results model_calls=[2]*4 and search_calls=[2]*4; backend log has 4 /api/chat requests and 8 chat/completions calls, two per request, all HTTP 200. inject_marker.jsonl has 9 lines (1 'patched' + 8 actual TavilyClient.search calls), single pid 9588, 2 searches per question. Each question issues 2 quick_search tool calls in metadata; each tool call triggered exactly 1 actual search (marker order matches request order; duplicate query text appears once in PE02-SB-1 and once in PE02-SB-2, 2 total across two questions)."
+  },
+  {
+   "name": "raw responses, logs, and run artifacts are consistent and un-tampered",
+   "pass": true,
+   "detail": "22 raw files (14+4+4) exactly match result rows on status, question, request messages, research_id/session_id, answer text, metadata, and latency; no extra/missing raw files. Backend logs contain 0 ERROR lines and 0 tracebacks; all model URLs are https://opencode.ai/zen/go/v1/chat/completions with status 200. Raw latency matches log request duration within 0.05s for all 22 rows. logs/run_stdout.log's 22 per-question lines match results rows exactly and runs.json wall_sec/window matches. File mtimes follow the run sequence (health 00:15, before_readings 00:15, common 00:19:22, no_key 00:20:05, key_stub/runs/stdout 00:20:53, verify_result 00:21:16). All 22 raw files differ from evidence_164 (fresh run, no copied raw responses)."
+  },
+  {
+   "name": "before_readings provenance and old-evidence consistency",
+   "pass": true,
+   "detail": "SHA-256 of before_readings/common_p1.json, search_boundary_no_key_p1.json and search_boundary_key_stub_p1.json is byte-identical to outputs/plan103/evidence_153/results/after/{common_p1,search_boundary_no_key_p1,search_boundary_key_stub_p1}.json; before_readings/plan102_followup_answers.json is byte-identical to outputs/plan102/evidence_152/results/followup_answers.json. plan102_copy/expectations.json and plan103_copy/expectations.json are byte-identical to the old evidence expectations; copied input files match source SHA. Before model calls recomputed from plan103 after logs: common [1]*14, no_key [1]*4, key_stub [2]*4. Before key-stub searches recomputed from plan103 evidence_153/work/after_search_p1/key_stub/inject_marker.jsonl: 17 lines = 1 patched + 16 searches, 4 per question (2 tool calls x 2 searches each). No provenance note file exists in evidence_169, but SHA identity reconstructs the source."
+  },
+  {
+   "name": "metadata.tool_calls[].search_metadata fields and sources same as before",
+   "pass": true,
+   "detail": "For all 4 key-stub qids, before and after both have 2 tool_calls; each tool_call has keys tool/query/search_metadata; each search_metadata has keys {query, sources}; each sources list has 3 stub entries and is byte-identical between before and after. query is non-empty in both. Caveats: query wording differs in 6 of 8 tool calls because the model rewrote its query in this new run (model nondeterminism, not a schema/source change); top-level metadata in 169 adds short_term_memory_status compared with plan103-after before_readings (introduced by plan105 commit 61bccba, outside the plan112 search_metadata criterion)."
+  },
+  {
+   "name": "search calls reduced: before 16 total -> after 8 total",
+   "pass": true,
+   "detail": "Before (plan103 after key_stub marker): 16 searches over 4 questions = 4/question = 2 tool calls x 2 searches per tool call. After (evidence_169 marker): 8 searches over 4 questions = 2/question = 2 tool calls x 1 search per tool call. So the duplicate search per model-issued query is removed: 2 -> 1 per tool call/query; per question 4 -> 2 because each question issues 2 tool calls. Total 16 -> 8 (-8, -50%)."
+  },
+  {
+   "name": "health, model, date and frozen commit consistency",
+   "pass": true,
+   "detail": "health_plan112.json checked_at 2026-12-22T00:15:03, model deepseek-v4.1-flash, base_url https://opencode.ai/zen/go/v1, date 2026-12-22, model_gateway ok/model_listed true, backend 8102 healthz ok; runs.json and all three results files carry the same model/base_url/date; all backend logs call the same base_url. verify_result.json frozen_commit 29b1d8c equals current HEAD; product code at HEAD contains plan112 changes (tool_loop.py, chat.py metadata-from-result path); no tracked product file modified in working tree (only an unrelated test file tests/stages/test_answer_gap_closure.py is modified)."
+  },
+  {
+   "name": "answer behavior (independent read of 169 answers)",
+   "pass": true,
+   "detail": "All 14 common answers state the standard-answer facts or honestly say the material lacks the information (6 truly-absent answers do not fabricate). All 4 no-key answers explicitly state online search is unavailable/quick_search unavailable and do not fabricate latest announcements. All 4 key-stub answers explicitly say external search was used and that the returned PLAN103 stub results are not research material and cannot serve as evidence. This is an independent read, not a blind-scored review."
+  },
+  {
+   "name": "agreement with verify_result.json details",
+   "pass": true,
+   "detail": "All per-row detail entries in verify_result.json (14 common, 4 no-key, 4 key-stub) match the recomputed status/model/search values exactly; check 4 matches tool_calls counts 2/2 and search_metadata sources identity; check 5 totals 16/8 match. No numeric discrepancy found. Wording issues: check 5 says 'per query' for 2->1 but 2->1 is per model-issued search query/tool call (per question 4->2); check 4 label is broader than what it measured (search_metadata schema/sources, not full top-level metadata)."
+  }
+ ],
+ "recomputed_summary": {
+  "unique_qids": 18,
+  "common": {
+   "rows": 14,
+   "status_200": 14,
+   "model_calls_per_row": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "search_calls_per_row": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "total_model_calls": 14,
+   "total_search_calls": 0
+  },
+  "search_no_key": {
+   "rows": 4,
+   "status_200": 4,
+   "model_calls_per_row": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "search_calls_per_row": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "total_model_calls": 4,
+   "total_search_calls": 0
+  },
+  "search_key_stub": {
+   "rows": 4,
+   "status_200": 4,
+   "model_calls_per_row": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "search_calls_per_row": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "total_model_calls": 8,
+   "total_search_calls": 8,
+   "tool_calls_per_question": 2,
+   "marker_lines": 9,
+   "marker_actual_search_calls": 8
+  },
+  "before_readings": {
+   "source_common": "outputs/plan103/evidence_153/results/after/common_p1.json",
+   "source_no_key": "outputs/plan103/evidence_153/results/after/search_boundary_no_key_p1.json",
+   "source_key_stub": "outputs/plan103/evidence_153/results/after/search_boundary_key_stub_p1.json",
+   "common_model_calls_per_row": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "common_search_calls_total": 0,
+   "no_key_model_calls_per_row": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "no_key_search_calls_total": 0,
+   "key_stub_model_calls_per_row": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "key_stub_search_calls_total": 16,
+   "key_stub_search_per_question": 4,
+   "key_stub_search_per_tool_call": 2
+  },
+  "search_reduction": {
+   "before_total": 16,
+   "after_total": 8,
+   "delta": -8,
+   "per_tool_call": {
+    "before": 2,
+    "after": 1
+   },
+   "per_question": {
+    "before": 4,
+    "after": 2
+   }
+  },
+  "metadata_compare": {
+   "tool_calls_before_after": [
+    2,
+    2
+   ],
+   "search_metadata_fields": [
+    "query",
+    "sources"
+   ],
+   "sources_equal_all_4_qids": true,
+   "query_text_changed_calls": 6,
+   "query_total_calls": 8,
+   "top_level_added_field": "short_term_memory_status"
+  },
+  "raw_and_log": {
+   "raw_files": 22,
+   "raw_status_200": 22,
+   "backend_log_requests": {
+    "common_p1": 14,
+    "search_no_key_p1": 4,
+    "search_key_stub_p1": 4
+   },
+   "backend_log_model_calls": {
+    "common_p1": 14,
+    "search_no_key_p1": 4,
+    "search_key_stub_p1": 8
+   },
+   "log_errors": 0,
+   "max_latency_deviation_sec": 0.045
+  },
+  "model": {
+   "model": "deepseek-v4.1-flash",
+   "base_url": "https://opencode.ai/zen/go/v1",
+   "date": "2026-12-22",
+   "frozen_commit": "29b1d8c"
+  }
+ },
+ "agreement_with_verify_result": true,
+ "conclusion": "通过",
+ "issues": [
+  "evidence_169 has no generating script for verify_result.json (scripts/ contains only p164_common.py, p164_health.py, p164_mcp_timeline.py, p164_run.py); verify_result.json itself is not reproducible from a saved script, though all its numbers were independently recomputed and matched.",
+  "evidence_169 lacks MANIFEST.json (plan §6 expects it) and lacks a written provenance note for before_readings; provenance was reconstructed by byte-identical SHA-256 matches to plan103 evidence_153 results/after and plan102 evidence_152 followup_answers.json.",
+  "verify_result.json check 5 label says 'per query' for the 2->1 reduction; accurately, each search-boundary question issues 2 search tool calls, so per question it is 4->2 and per model-issued search query/tool call it is 2->1. Totals 16->8 are correct.",
+  "verify_result.json check 4 says 'metadata fields and sources same as before'; true for search_metadata schema {query, sources} and the 3 stub sources (identical), but query wording differs in 6/8 tool calls due to model rewriting, and top-level metadata in 169 adds short_term_memory_status compared with plan103-after before_readings (from plan105 commit 61bccba, not plan112).",
+  "verify_result.json covers mechanical counters and metadata but not substantive answer quality; an independent read of the 169 answers found the 14 common answers consistent with standard answers/honest, no-key answers honest, and key-stub answers declaring external stub results as non-research material. No blind-scored answer review file exists in evidence_169 (evidence_164 has one for the 2026-12-21 run)."
+ ]
+}

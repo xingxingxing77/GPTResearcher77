@@ -1,0 +1,201 @@
+{
+ "plan": "112",
+ "date": "2026-12-22",
+ "frozen_commit": "29b1d8c",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-22"
+ },
+ "checks": [
+  {
+   "name": "14 common status/model/search",
+   "pass": true,
+   "detail": [
+    {
+     "qid": "PE02-Q1",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE02-Q2",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE02-Q3",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE02-Q4",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE02-Q5",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE02-Q6",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE02-Q7",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE07-Q1",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE07-Q2",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE07-Q3",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE07-Q4",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE07-Q5",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE07-Q6",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE07-Q7",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    }
+   ]
+  },
+  {
+   "name": "4 no-key",
+   "pass": true,
+   "detail": [
+    {
+     "qid": "PE02-SB-1",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE02-SB-2",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE07-SB-1",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    },
+    {
+     "qid": "PE07-SB-2",
+     "status": 200,
+     "model": 1,
+     "search": 0
+    }
+   ]
+  },
+  {
+   "name": "4 key-stub model2 search2 and total8",
+   "pass": true,
+   "detail": [
+    {
+     "qid": "PE02-SB-1",
+     "status": 200,
+     "model": 2,
+     "search": 2
+    },
+    {
+     "qid": "PE02-SB-2",
+     "status": 200,
+     "model": 2,
+     "search": 2
+    },
+    {
+     "qid": "PE07-SB-1",
+     "status": 200,
+     "model": 2,
+     "search": 2
+    },
+    {
+     "qid": "PE07-SB-2",
+     "status": 200,
+     "model": 2,
+     "search": 2
+    }
+   ]
+  },
+  {
+   "name": "metadata fields and sources same as before",
+   "pass": true,
+   "detail": [
+    {
+     "qid": "PE02-SB-1",
+     "same": true,
+     "before_n": 2,
+     "after_n": 2
+    },
+    {
+     "qid": "PE02-SB-2",
+     "same": true,
+     "before_n": 2,
+     "after_n": 2
+    },
+    {
+     "qid": "PE07-SB-1",
+     "same": true,
+     "before_n": 2,
+     "after_n": 2
+    },
+    {
+     "qid": "PE07-SB-2",
+     "same": true,
+     "before_n": 2,
+     "after_n": 2
+    }
+   ]
+  },
+  {
+   "name": "search calls reduced 2->1 per query (before 16 total, after 8)",
+   "pass": true,
+   "detail": {
+    "before": 16,
+    "after": 8
+   }
+  }
+ ],
+ "all_pass": true
+}
