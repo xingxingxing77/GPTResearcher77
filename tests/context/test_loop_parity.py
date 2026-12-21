@@ -27,6 +27,7 @@ from golden_harness import (  # noqa: E402
     LOOP_FIXTURE_DIR,
     LoopFakeRetriever,
     RANDOM_SEED,
+    SHARED_URL,
     SUB_QUERIES,
     build_web_researcher,
     context_snapshot,
@@ -59,6 +60,7 @@ SCENARIOS = (
     "llm_rewrite",
     "session_reuse",
     "memory_on",
+    "shared_url",
 )
 
 _REUSE_PAYLOAD = {
@@ -99,6 +101,15 @@ def _configure_scenario(scenario: str) -> dict | None:
             SUB_QUERIES[0]: [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
             "https://docs.example.com/golden-1": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
         }
+    elif scenario == "shared_url":
+        FakeRetriever.results_per_query[SUB_QUERIES[0]] = [
+            {"href": SHARED_URL, "title": "共用资料：对拍夹具与契约测试"},
+            {"href": "https://docs.example.com/golden-2", "title": "确定性测试要点"},
+        ]
+        FakeRetriever.results_per_query[SUB_QUERIES[1]] = [
+            {"href": SHARED_URL, "title": "共用资料：对拍夹具与契约测试"},
+            {"href": "https://docs.example.com/golden-3", "title": "契约测试实践"},
+        ]
     elif scenario == "session_reuse":
         FakeEmbeddings.overrides = {
             SUB_QUERIES[0]: [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],

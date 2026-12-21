@@ -30,6 +30,8 @@ RANDOM_SEED = 20261101
 
 ORIGINAL_QUERY = "上下文管理重构的验收方法有哪些？"
 SUB_QUERIES = ["子查询A：对拍夹具设计", "子查询B：契约测试实践"]
+# 计划 111：两个子查询搜到同一个链接（shared_url 场景）
+SHARED_URL = "https://docs.example.com/shared-1"
 
 # 与 FakeRetriever.results_per_query 键保持一致
 RETRIEVER_RESULTS_PER_QUERY: dict[str, list[dict[str, str]]] = {
@@ -71,6 +73,7 @@ SCRAPED_CONTENT_PER_URL: dict[str, dict[str, str]] = {
         "https://docs.example.com/golden-2": "确定性测试要点",
         "https://docs.example.com/golden-3": "契约测试实践",
         "https://docs.example.com/golden-4": "总览：上下文重构",
+        SHARED_URL: "共用资料：对拍夹具与契约测试",
     }.items()
 }
 
