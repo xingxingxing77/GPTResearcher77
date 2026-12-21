@@ -1,0 +1,273 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\GPT Researcher
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 2 items
+
+tests\test_logging_output.py F                                           [ 50%]
+tests\test_researcher_logging.py F                                       [100%]
+
+================================== FAILURES ===================================
+____________________________ test_log_output_file _____________________________
+
+    @pytest.mark.asyncio
+    async def test_log_output_file():
+        """验证日志是否被正确写入输出文件"""
+        from gpt_researcher.agent import GPTResearcher
+        from backend.server.server_utils import CustomLogsHandler
+    
+        # 1. 与主应用一样进行初始化
+        websocket = TestWebSocket()
+        await websocket.accept()
+    
+        # 2. 像主应用一样初始化研究者
+        query = "What is the capital of France?"
+        research_id = f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{hash(query)}"
+        logs_handler = CustomLogsHandler(websocket=websocket, task=research_id)
+        researcher = GPTResearcher(query=query, websocket=logs_handler)
+    
+        # 3. 执行研究
+        await researcher.conduct_research()
+    
+        # 4. 验证事件已被捕获
+        logger.info(f"Events captured: {len(websocket.events)}")
+        assert len(websocket.events) > 0, "No events were captured"
+    
+        # 5. 检查输出文件
+        output_dir = Path().joinpath(Path.cwd(), "outputs")
+        output_files = list(output_dir.glob(f"task_*{research_id}*.json"))
+>       assert len(output_files) > 0, "No output file was created"
+E       AssertionError: No output file was created
+E       assert 0 > 0
+E        +  where 0 = len([])
+
+tests\test_logging_output.py:54: AssertionError
+---------------------------- Captured stdout call -----------------------------
+错误：401 Client Error: Unauthorized for url: https://api.tavily.com/search。获取来源失败，将返回空结果。
+错误：401 Client Error: Unauthorized for url: https://api.tavily.com/search。获取来源失败，将返回空结果。
+错误：401 Client Error: Unauthorized for url: https://api.tavily.com/search。获取来源失败，将返回空结果。
+错误：401 Client Error: Unauthorized for url: https://api.tavily.com/search。获取来源失败，将返回空结果。
+错误：401 Client Error: Unauthorized for url: https://api.tavily.com/search。获取来源失败，将返回空结果。
+---------------------------- Captured stderr call -----------------------------
+INFO:     [18:06:34] 🔍 正在启动研究任务：“What is the capital of France?”……
+INFO:     [18:06:34] 🌍 旅行顾问
+INFO:     [18:06:34] 🌐 正在浏览网络，以进一步了解任务：What is the capital of France?……
+INFO:     [18:06:34] 🤔 正在规划研究策略与子任务……
+INFO:     [18:06:40] 🗂️ 我将基于以下查询开展研究：['What is the capital city of France?', 'Which city is the capital of France?', 'France capital city information', 'What is the capital of France?']……
+INFO:     [18:06:40] 
+🔍 正在研究：“What is the capital city of France?”……
+INFO:     [18:06:40] 
+🔍 正在研究：“Which city is the capital of France?”……
+INFO:     [18:06:40] 
+🔍 正在研究：“France capital city information”……
+INFO:     [18:06:40] 
+🔍 正在研究：“What is the capital of France?”……
+INFO:     [18:06:40] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [18:06:40] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [18:06:40] 📄 已抓取 0 个页面的内容
+INFO:     [18:06:40] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [18:06:40] 🌐 抓取完成
+INFO:     [18:06:40] 🤷 未找到与“What is the capital of France?”相关的内容……
+INFO:     [18:06:40] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [18:06:40] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [18:06:40] 📄 已抓取 0 个页面的内容
+INFO:     [18:06:40] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [18:06:40] 🌐 抓取完成
+INFO:     [18:06:40] 🤷 未找到与“France capital city information”相关的内容……
+INFO:     [18:06:40] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [18:06:40] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [18:06:40] 📄 已抓取 0 个页面的内容
+INFO:     [18:06:40] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [18:06:40] 🌐 抓取完成
+INFO:     [18:06:40] 🤷 未找到与“Which city is the capital of France?”相关的内容……
+INFO:     [18:06:40] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [18:06:40] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [18:06:40] 📄 已抓取 0 个页面的内容
+INFO:     [18:06:40] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [18:06:40] 🌐 抓取完成
+INFO:     [18:06:40] 🤷 未找到与“What is the capital city of France?”相关的内容……
+INFO:     [18:06:40] 研究步骤已完成。
+💸 研究总费用：$0.015075
+------------------------------ Captured log call ------------------------------
+WARNING  gpt_researcher.retrievers.mcp:__init__.py:24 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+WARNING  gpt_researcher.mcp:__init__.py:36 MCP 依赖不可用：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+WARNING  research:researcher.py:2200 子查询未找到合并上下文：What is the capital of France?
+WARNING  research:researcher.py:2200 子查询未找到合并上下文：France capital city information
+WARNING  research:researcher.py:2200 子查询未找到合并上下文：Which city is the capital of France?
+WARNING  research:researcher.py:2200 子查询未找到合并上下文：What is the capital city of France?
+___________________________ test_researcher_logging ___________________________
+
+    @pytest.mark.asyncio
+    async def test_researcher_logging():  # Renamed function to be more specific
+        """
+        验证研究者日志基础设施的测试套件。
+        确保日志文件被正确创建并格式化。
+        """
+        try:
+            # 在此导入，便于捕获导入错误
+            from backend.server.server_utils import Researcher
+            logger.info("Successfully imported Researcher class")
+    
+            # 创建以日志为关注点的研究者实例
+            researcher = Researcher(
+                query="Test query for logging verification",
+                report_type="research_report"
+            )
+            logger.info("Created Researcher instance")
+    
+            # 执行研究
+            report = await researcher.research()
+            logger.info("Research completed successfully!")
+            logger.info(f"Report length: {len(report)}")
+    
+            # 报告基础断言
+            assert report is not None
+            assert len(report) > 0
+    
+            # 日志文件的详细验证
+            logs_dir = Path(project_root) / "logs"
+            log_files = list(logs_dir.glob("research_*.log"))
+            json_files = list(logs_dir.glob("research_*.json"))
+    
+            # 验证日志文件存在
+            assert len(log_files) > 0, "No log files were created"
+>           assert len(json_files) > 0, "No JSON files were created"
+E           AssertionError: No JSON files were created
+E           assert 0 > 0
+E            +  where 0 = len([])
+
+tests\test_researcher_logging.py:49: AssertionError
+---------------------------- Captured stdout call -----------------------------
+错误：401 Client Error: Unauthorized for url: https://api.tavily.com/search。获取来源失败，将返回空结果。
+错误：401 Client Error: Unauthorized for url: https://api.tavily.com/search。获取来源失败，将返回空结果。错误：401 Client Error: Unauthorized for url: https://api.tavily.com/search。获取来源失败，将返回空结果。
+
+错误：401 Client Error: Unauthorized for url: https://api.tavily.com/search。获取来源失败，将返回空结果。
+错误：401 Client Error: Unauthorized for url: https://api.tavily.com/search。获取来源失败，将返回空结果。
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797847622_a466ce3bf1.pdf
+报告已写入 outputs/task_1797847622_a466ce3bf1.docx
+---------------------------- Captured stderr call -----------------------------
+INFO:     [18:06:48] 🔍 正在启动研究任务：“Test query for logging verification”……
+INFO:     [18:06:48] 🧪 通用研究助手
+INFO:     [18:06:48] 🌐 正在浏览网络，以进一步了解任务：Test query for logging verification……
+INFO:     [18:06:48] 🤔 正在规划研究策略与子任务……
+INFO:     [18:07:01] 🗂️ 我将基于以下查询开展研究：['test query for logging verification example', 'how to verify search query logging', 'search logging verification test query', 'Test query for logging verification']……
+INFO:     [18:07:01] 
+🔍 正在研究：“test query for logging verification example”……
+INFO:     [18:07:01] 
+🔍 正在研究：“how to verify search query logging”……
+INFO:     [18:07:01] 
+🔍 正在研究：“search logging verification test query”……
+INFO:     [18:07:01] 
+🔍 正在研究：“Test query for logging verification”……
+INFO:     [18:07:02] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [18:07:02] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [18:07:02] 📄 已抓取 0 个页面的内容
+INFO:     [18:07:02] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [18:07:02] 🌐 抓取完成
+INFO:     [18:07:02] 🤷 未找到与“test query for logging verification example”相关的内容……
+INFO:     [18:07:02] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [18:07:02] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [18:07:02] 📄 已抓取 0 个页面的内容
+INFO:     [18:07:02] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [18:07:02] 🌐 抓取完成
+INFO:     [18:07:02] 🤷 未找到与“how to verify search query logging”相关的内容……
+INFO:     [18:07:02] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [18:07:02] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [18:07:02] 📄 已抓取 0 个页面的内容
+INFO:     [18:07:02] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [18:07:02] 🌐 抓取完成
+INFO:     [18:07:02] 🤷 未找到与“search logging verification test query”相关的内容……
+INFO:     [18:07:02] 🤔 正在多个来源中检索相关信息……
+
+INFO:     [18:07:02] 🌐 正在抓取 0 个 URL 的内容……
+INFO:     [18:07:02] 📄 已抓取 0 个页面的内容
+INFO:     [18:07:02] 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO:     [18:07:02] 🌐 抓取完成
+INFO:     [18:07:02] 🤷 未找到与“Test query for logging verification”相关的内容……
+INFO:     [18:07:02] 研究步骤已完成。
+💸 研究总费用：$0.023660000000000004
+------------------------------ Captured log call ------------------------------
+INFO     scraper:sinks.py:68 🔍 正在启动研究任务：“Test query for logging verification”……
+INFO     scraper:sinks.py:68 🧪 通用研究助手
+INFO     scraper:sinks.py:68 🌐 正在浏览网络，以进一步了解任务：Test query for logging verification……
+INFO     scraper:sinks.py:68 🤔 正在规划研究策略与子任务……
+INFO     scraper:sinks.py:68 🗂️ 我将基于以下查询开展研究：['test query for logging verification example', 'how to verify search query logging', 'search logging verification test query', 'Test query for logging verification']……
+INFO     scraper:sinks.py:68 
+🔍 正在研究：“test query for logging verification example”……
+INFO     scraper:sinks.py:68 
+🔍 正在研究：“how to verify search query logging”……
+INFO     scraper:sinks.py:68 
+🔍 正在研究：“search logging verification test query”……
+INFO     scraper:sinks.py:68 
+🔍 正在研究：“Test query for logging verification”……
+INFO     scraper:sinks.py:68 🤔 正在多个来源中检索相关信息……
+
+INFO     scraper:sinks.py:68 🌐 正在抓取 0 个 URL 的内容……
+INFO     scraper:sinks.py:68 📄 已抓取 0 个页面的内容
+INFO     scraper:sinks.py:68 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO     scraper:sinks.py:68 🌐 抓取完成
+WARNING  research:researcher.py:2200 子查询未找到合并上下文：test query for logging verification example
+INFO     scraper:sinks.py:68 🤷 未找到与“test query for logging verification example”相关的内容……
+INFO     scraper:sinks.py:68 🤔 正在多个来源中检索相关信息……
+
+INFO     scraper:sinks.py:68 🌐 正在抓取 0 个 URL 的内容……
+INFO     scraper:sinks.py:68 📄 已抓取 0 个页面的内容
+INFO     scraper:sinks.py:68 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO     scraper:sinks.py:68 🌐 抓取完成
+WARNING  research:researcher.py:2200 子查询未找到合并上下文：how to verify search query logging
+INFO     scraper:sinks.py:68 🤷 未找到与“how to verify search query logging”相关的内容……
+INFO     scraper:sinks.py:68 🤔 正在多个来源中检索相关信息……
+
+INFO     scraper:sinks.py:68 🌐 正在抓取 0 个 URL 的内容……
+INFO     scraper:sinks.py:68 📄 已抓取 0 个页面的内容
+INFO     scraper:sinks.py:68 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO     scraper:sinks.py:68 🌐 抓取完成
+WARNING  research:researcher.py:2200 子查询未找到合并上下文：search logging verification test query
+INFO     scraper:sinks.py:68 🤷 未找到与“search logging verification test query”相关的内容……
+INFO     scraper:sinks.py:68 🤔 正在多个来源中检索相关信息……
+
+INFO     scraper:sinks.py:68 🌐 正在抓取 0 个 URL 的内容……
+INFO     scraper:sinks.py:68 📄 已抓取 0 个页面的内容
+INFO     scraper:sinks.py:68 🖼️ 从 0 张图片中筛选出 0 张新图片
+INFO     scraper:sinks.py:68 🌐 抓取完成
+WARNING  research:researcher.py:2200 子查询未找到合并上下文：Test query for logging verification
+INFO     scraper:sinks.py:68 🤷 未找到与“Test query for logging verification”相关的内容……
+INFO     scraper:sinks.py:68 研究步骤已完成。
+💸 研究总费用：$0.023660000000000004
+ERROR    tests.test_researcher_logging:test_researcher_logging.py:67 Error during research: No JSON files were created
+assert 0 > 0
+ +  where 0 = len([])
+============================== warnings summary ===============================
+tests\test_logging_output.py:12
+  E:\GPT Researcher\tests\test_logging_output.py:12: PytestCollectionWarning: cannot collect test class 'TestWebSocket' because it has a __init__ constructor (from: tests/test_logging_output.py)
+    class TestWebSocket(WebSocket):
+
+tests/test_logging_output.py::test_log_output_file
+  E:\GPT Researcher\gpt_researcher\scraper\pymupdf\pymupdf.py:5: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.document_loaders import PyMuPDFLoader
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_logging_output.py::test_log_output_file - AssertionError: N...
+FAILED tests/test_researcher_logging.py::test_researcher_logging - AssertionE...
+======================= 2 failed, 2 warnings in 38.82s ========================
+

@@ -1,0 +1,104 @@
+{
+ "checked_at": "2026-12-21",
+ "freeze_commit": "7649289ee92ae6954648d0b73b59ee14c0c9628c",
+ "product_commit": "dae4713",
+ "commits": [
+  "f8d7d46",
+  "56cbef4",
+  "ad1487b",
+  "569e5f1",
+  "dae4713",
+  "7649289"
+ ],
+ "parity": {
+  "result": "11 passed (5 golden + 6 loop)",
+  "independent_recheck": "11 passed (general-purpose subagent, see independent_recheck.json)"
+ },
+ "unit_tests": {
+  "test_model_gateway": "9 passed",
+  "test_output_quota": "6 passed (failed 6/6 before implementation)",
+  "test_report_generation_failure_notice": "3 passed",
+  "test_purpose_labels": "12 passed (22 non-chat labels)",
+  "result": "all passed"
+ },
+ "migration_inventory": {
+  "expected_remaining": [
+   "gpt_researcher/utils/llm.py:46 (wrapper definition)",
+   "gpt_researcher/memory/episodic.py:428 (memory module untouched)",
+   "gpt_researcher/utils/tools.py:215 (tool-call entry fallback, plan 112)",
+   "multi_agents/agents/utils/llms.py:19 (call_model, plan 118; outside grep scope)"
+  ],
+  "deferred_task4_pending_plan105": [
+   "backend/chat/chat.py:394",
+   "backend/chat/chat.py:406",
+   "backend/chat/chat.py:452",
+   "backend/chat/short_term_memory.py:318"
+  ],
+  "unexpected_remaining": [],
+  "status": "部分完成：任务 4（追问通道 4 处）按预注册跳过，待计划 105 收口后补做；另 4 类预期剩余均已核对"
+ },
+ "purpose_labels": {
+  "planned_labels": 26,
+  "covered_by_tests": 22,
+  "deferred_chat_labels": [
+   "chat.answer",
+   "chat.answer_no_tools",
+   "chat.answer_after_tools",
+   "chat.short_term_state"
+  ],
+  "pe02_timeline_labels": [
+   "agent.select_role",
+   "plan.sub_queries",
+   "plan.coverage",
+   "recovery.llm_rewrite",
+   "report.write",
+   "report.answer_coverage",
+   "report.report_absences"
+  ],
+  "pe02_note": "PE02 实际走到的 7 个入口全部带正确标签；追问那次调用走旧 create_chat_completion（任务 4 未迁移），未进入 model.* 事件"
+ },
+ "quota_fix": "五处调用删除写死的 4000，取所在档位配置值；规划档默认 STRATEGIC_TOKEN_LIMIT=65536；6/6 测试通过",
+ "empty_report_notice": "两次失败返回固定说明（无引用编号）、发 ui.warning report_generation_failed、不追加未覆盖声明；3/3 测试通过",
+ "memory_tests": "pytest tests/memory -q: 642 passed",
+ "neighbor_tests": "pytest tests/context tests/tools tests/events tests/stages -q: 199 passed",
+ "full_tests": {
+  "command": "NO_PROXY=localhost,127.0.0.1,::1 FAST_LLM=openai:gpt-5.4-mini SMART_LLM=openai:gpt-5.4 STRATEGIC_LLM=openai:gpt-5.4 python -m pytest tests -q",
+  "result": "1070 passed, 8 failed, 1 skipped",
+  "new_failures_attributable_to_plan108": 0,
+  "known_environment_failures": [
+   "tests/backend/test_write_md_to_pdf_filename.py::test_empty_filename_does_not_write_dot_pdf (缺 libgobject-2.0-0)",
+   "tests/test_serper_returns_list.py 3 条 (requests stub 环境)",
+   "tests/test_mcp.py::test_web_search_mcp / test_github_mcp (async def 无 pytest 异步标记，既有工装问题)",
+   "tests/test_logging_output.py::test_log_output_file / tests/test_researcher_logging.py::test_researcher_logging (依赖真实 Tavily 与日志落盘；opencode 模型环境下复跑模型调用成功，但 Tavily 401 与无 JSON 日志)"
+  ]
+ },
+ "gate2_fixed_set": "ARK 判定端点 400 InvalidSubscription（与计划 106/107 相同环境不可用），未取得有效读数；探测记录见下",
+ "pe02_run": {
+  "model": "deepseek-v4.1-flash @ https://opencode.ai/zen/go/v1",
+  "research_id": "plan108-pe02-timeline",
+  "ws_wall_sec": 398.7,
+  "timeline_wall_sec": 397.047,
+  "model_calls": 7,
+  "model_seconds": 392.329,
+  "model_cost_usd": 0.58956,
+  "failures": 0,
+  "by_purpose": [
+   {"purpose": "agent.select_role", "calls": 1, "seconds": 15.516, "cost_usd": 0.014485},
+   {"purpose": "plan.sub_queries", "calls": 1, "seconds": 4.609, "cost_usd": 0.007645},
+   {"purpose": "plan.coverage", "calls": 1, "seconds": 43.188, "cost_usd": 0.054605},
+   {"purpose": "recovery.llm_rewrite", "calls": 1, "seconds": 3.938, "cost_usd": 0.00399},
+   {"purpose": "report.write", "calls": 1, "seconds": 152.844, "cost_usd": 0.209195},
+   {"purpose": "report.answer_coverage", "calls": 1, "seconds": 80.625, "cost_usd": 0.127905},
+   {"purpose": "report.report_absences", "calls": 1, "seconds": 91.609, "cost_usd": 0.171735}
+  ],
+  "followup": {
+   "question": "槐栈蜂蜡作坊的称重台每天开工前要做什么复核，午间还会怎样抽查？",
+   "status_code": 200,
+   "latency_sec": 4.37,
+   "task_memory_used": true,
+   "answer_chars": 138
+  }
+ },
+ "shape_audit": "0 条真实命中（1 条为注释数字 200000 被正则误匹配，见 shape_audit.md）",
+ "verdict": "除任务 4（追问通道 4 处，计划 105 未收口，按预注册跳过待补）外各判据通过；任务 4 补齐后迁移完成度与 chat.* 用途标签才完全满足"
+}

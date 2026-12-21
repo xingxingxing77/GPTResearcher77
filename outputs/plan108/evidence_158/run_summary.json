@@ -1,0 +1,105 @@
+{
+ "started_at": "2026-12-21T18:08:50",
+ "task": "PE02",
+ "research_id": "plan108-pe02-timeline",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-21"
+ },
+ "commit": "7649289ee92ae6954648d0b73b59ee14c0c9628c",
+ "ws": {
+  "wall_sec": 398.7,
+  "event_counts": {
+   "no_type": 1,
+   "logs": 43,
+   "report": 24,
+   "path": 1
+  },
+  "errors": [],
+  "path_output": {
+   "pdf": "outputs/task_1797847745_27018cd8ea.pdf",
+   "docx": "outputs/task_1797847745_27018cd8ea.docx",
+   "md": "outputs/task_1797847745_27018cd8ea.md",
+   "json": "outputs\\task_1797847745_27018cd8ea.json"
+  }
+ },
+ "followup": {
+  "question": "槐栈蜂蜡作坊的称重台每天开工前要做什么复核，午间还会怎样抽查？",
+  "status_code": 200,
+  "latency_sec": 4.37,
+  "answer": "根据《称重台校准记录》，槐栈蜂蜡作坊的称重台**每天开工前会进行空载复核**；**午间再由库管抽查一次**。校准记录还包括砝码编号、读数状态和复核人签名；如发现异常，会暂停称量并联系维修。[c4](http://127.0.0.1:8790/doc/PE02/PE02-D2)",
+  "metadata": {
+   "task_memory_used": true,
+   "task_memory_status": "used",
+   "short_term_memory_status": "no_id"
+  }
+ },
+ "timeline_source": "outputs/task_1797847745_27018cd8ea_timeline.json",
+ "model_by_purpose": [
+  {
+   "step": "agent.select_role",
+   "calls": 1,
+   "total_seconds": 15.516,
+   "failures": 0,
+   "cost_usd": 0.014485
+  },
+  {
+   "step": "plan.sub_queries",
+   "calls": 1,
+   "total_seconds": 4.609,
+   "failures": 0,
+   "cost_usd": 0.007645
+  },
+  {
+   "step": "plan.coverage",
+   "calls": 1,
+   "total_seconds": 43.188,
+   "failures": 0,
+   "cost_usd": 0.054605
+  },
+  {
+   "step": "recovery.llm_rewrite",
+   "calls": 1,
+   "total_seconds": 3.938,
+   "failures": 0,
+   "cost_usd": 0.00399
+  },
+  {
+   "step": "report.write",
+   "calls": 1,
+   "total_seconds": 152.844,
+   "failures": 0,
+   "cost_usd": 0.209195
+  },
+  {
+   "step": "report.answer_coverage",
+   "calls": 1,
+   "total_seconds": 80.625,
+   "failures": 0,
+   "cost_usd": 0.127905
+  },
+  {
+   "step": "report.report_absences",
+   "calls": 1,
+   "total_seconds": 91.609,
+   "failures": 0,
+   "cost_usd": 0.171735
+  }
+ ],
+ "project_files": [
+  "outputs/task_1797847505_7e0ca73a58.json",
+  "outputs/task_1797847505_2da940cef4.json",
+  "outputs/task_1797847508_69a6a24d95.json",
+  "outputs/task_1797847508_320dec82ea.json",
+  "outputs/task_1797847586_7715ae2b1e.json",
+  "outputs/task_1797847601_212930d347.json",
+  "outputs/task_1797847909_7e0ca73a58.json",
+  "outputs/task_1797847910_2da940cef4.json",
+  "outputs/task_1797847745_27018cd8ea.json",
+  "outputs/task_1797847745_27018cd8ea_timeline.json"
+ ],
+ "report_chars": 8007,
+ "finished_at": "2026-12-21T18:15:49",
+ "wall_sec": 418.5
+}

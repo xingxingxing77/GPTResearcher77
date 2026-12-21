@@ -1,0 +1,45 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\GPT Researcher
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 199 items
+
+tests\context\selectors\test_selectors.py ..........                     [  5%]
+tests\context\test_compat.py ....                                        [  7%]
+tests\context\test_event_wiring.py ..........                            [ 12%]
+tests\context\test_generate_report_rendering.py ....                     [ 14%]
+tests\context\test_golden_parity.py .....                                [ 16%]
+tests\context\test_injection.py .....................                    [ 27%]
+tests\context\test_loop_parity.py ......                                 [ 30%]
+tests\context\test_packer.py ............                                [ 36%]
+tests\context\test_renderer.py ..................                        [ 45%]
+tests\context\test_research_context.py .............                     [ 51%]
+tests\context\test_trace.py ....                                         [ 53%]
+tests\tools\test_adapters.py .......                                     [ 57%]
+tests\tools\test_contract.py .....                                       [ 59%]
+tests\tools\test_executor.py ......                                      [ 62%]
+tests\tools\test_model_gateway.py .........                              [ 67%]
+tests\tools\test_output_quota.py ......                                  [ 70%]
+tests\tools\test_purpose_labels.py ............                          [ 76%]
+tests\tools\test_registry.py ...........................                 [ 89%]
+tests\events\test_bus.py ......                                          [ 92%]
+tests\events\test_sinks.py ...........                                   [ 98%]
+tests\stages\test_deep_research_empty_results.py .                       [ 98%]
+tests\stages\test_tavily_mcp_dedupe.py ..                                [100%]
+
+============================== warnings summary ===============================
+gpt_researcher\scraper\pymupdf\pymupdf.py:5
+  E:\GPT Researcher\gpt_researcher\scraper\pymupdf\pymupdf.py:5: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.document_loaders import PyMuPDFLoader
+
+tests/context/test_golden_parity.py::test_golden_web_slow_path
+tests/context/test_golden_parity.py::test_golden_web_fast_path
+tests/context/test_golden_parity.py::test_golden_vectorstore
+tests/context/test_golden_parity.py::test_golden_curated
+  E:\GPT Researcher\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:295: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
+    show_warning(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 199 passed, 5 warnings in 19.42s =======================

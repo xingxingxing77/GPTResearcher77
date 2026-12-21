@@ -1,0 +1,27 @@
+{
+ "checked_at": "2026-12-21",
+ "commit": "7649289ee92ae6954648d0b73b59ee14c0c9628c",
+ "reviewer": "in-session independent subagent (general-purpose)",
+ "parity": {
+  "command": "NO_PROXY=localhost,127.0.0.1,::1 .venv/Scripts/python.exe -m pytest tests/context/test_golden_parity.py tests/context/test_loop_parity.py -q",
+  "result": "11 passed, 5 warnings in 19.28s",
+  "all_equal": true
+ },
+ "migration_inventory": [
+  "gpt_researcher/memory/episodic.py:428 (expected: memory module untouched)",
+  "gpt_researcher/utils/llm.py:46 (expected: wrapper definition)",
+  "gpt_researcher/utils/tools.py:215 (expected: tool-call entry fallback, plan 112)",
+  "backend/chat/short_term_memory.py:318 (deferred pending plan 105)",
+  "backend/chat/chat.py:394,406,452 (deferred pending plan 105)"
+ ],
+ "unexpected_call_sites": [],
+ "purpose_labels": {
+  "planned_table_labels": 26,
+  "non_chat_labels_covered": 22,
+  "test_result": "tests/tools/test_purpose_labels.py 12 passed",
+  "not_covered": ["chat.answer", "chat.answer_no_tools", "chat.answer_after_tools", "chat.short_term_state"],
+  "note": "chat.* 四个标签对应计划 108 任务 4，按计划在计划 105 收口后补做，当前未迁移、未发出"
+ },
+ "quota_and_notice_tests": "tests/tools/test_output_quota.py + tests/test_report_generation_failure_notice.py: 9 passed",
+ "files_altered": false
+}

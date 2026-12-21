@@ -1,0 +1,30 @@
+[
+ {
+  "source": "outputs/plan106/evidence_156/inputs/frozen_tasks.json",
+  "source_sha256": "11935c49e074edcb7d8782cd08f63ff06cda083ad58c5b7abcf1c996265478a5",
+  "copy": "outputs/plan108/evidence_158/inputs/frozen_tasks.json",
+  "copy_sha256": "11935c49e074edcb7d8782cd08f63ff06cda083ad58c5b7abcf1c996265478a5",
+  "equal": true
+ },
+ {
+  "source": "outputs/plan102/evidence_152/expectations.json",
+  "source_sha256": "08a76592f35b8316744d1f5bc0fab30e5b8e4ca4f635b6562abf7202a27455f5",
+  "copy": "outputs/plan108/evidence_158/inputs/expectations_pe02.json",
+  "copy_sha256": "08a76592f35b8316744d1f5bc0fab30e5b8e4ca4f635b6562abf7202a27455f5",
+  "equal": true
+ },
+ {
+  "source": "outputs/plan102/evidence_152/p152_common.py",
+  "source_sha256": "42e54fc35b762e90236735397608ec36c2ed40af59f9393f3f111c7bbf70358d",
+  "copy": "outputs/plan108/evidence_158/p152_common.py",
+  "copy_sha256": "42e54fc35b762e90236735397608ec36c2ed40af59f9393f3f111c7bbf70358d",
+  "equal": true
+ },
+ {
+  "source": "outputs/plan102/evidence_152/p152_dossier_server.py",
+  "source_sha256": "b1d18b4130c48027507fed8672c975eb4d29b97b93e4102d3b39f8d541037915",
+  "copy": "outputs/plan108/evidence_158/p152_dossier_server.py",
+  "copy_sha256": "b1d18b4130c48027507fed8672c975eb4d29b97b93e4102d3b39f8d541037915",
+  "equal": true
+ }
+]
