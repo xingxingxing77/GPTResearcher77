@@ -20,6 +20,7 @@ class _Researcher:
         self.parent_query = ""
         self.events = EventBus()
         self.episodic_memory = None
+        self.retrievers = [_DummyRetriever]
         self.research_context = SimpleNamespace(
             state=SimpleNamespace(core_query="测试查询"),
             set_facets=lambda *a, **k: None,
@@ -37,6 +38,10 @@ class _Researcher:
                 intervals["mcp"].append((started, time.monotonic()))
 
         self.multi_source = _MultiSource()
+
+
+class _DummyRetriever:
+    pass
 
 
 intervals = {"mcp": [], "plan": []}
