@@ -62,6 +62,8 @@ SCENARIOS = (
     "memory_on",
     "shared_url",
     "role_selection",
+    "answer_gap_rewrite",
+    "answer_gap_search",
 )
 
 _REUSE_PAYLOAD = {
@@ -117,6 +119,8 @@ def _configure_scenario(scenario: str) -> dict | None:
             "https://docs.example.com/reused-1": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
         }
         return _REUSE_PAYLOAD
+    elif scenario == "answer_gap_search":
+        FakeRetriever.outcome_for_query = {SUB_QUERIES[0]: "failed"}
     return None
 
 
@@ -125,6 +129,9 @@ async def _run_scenario(monkeypatch, tmp_path, scenario: str) -> dict:
     monkeypatch.setenv("TAVILY_API_KEY", "")
     random.seed(RANDOM_SEED)
     reset_loop_fakes()
+    import golden_harness as _gh
+
+    _gh.LOOP_ACTIVE_SCENARIO = scenario
     install_fake_llm(monkeypatch)
     session_reuse = _configure_scenario(scenario)
     ws = FakeWebSocket()

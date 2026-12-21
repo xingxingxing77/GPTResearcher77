@@ -330,6 +330,8 @@ LOOP_FACETS = ["对拍夹具设计", "契约测试实践"]
 LOOP_REPORT_QUOTE = "对拍夹具设计与契约测试实践都已在固定报告正文中说明。"
 LOOP_REPORT_TEXT = LOOP_REPORT_QUOTE + "\n\n补充说明：无。"
 LOOP_REWRITE_RESPONSE = '["改写查询甲"]'
+LOOP_ACTIVE_SCENARIO = ""
+LOOP_ANSWER_CHECK_CALLS: dict[str, int] = {}
 
 
 class FakeWebSocket:
@@ -399,10 +401,29 @@ async def fake_get_chat_response(self, messages, stream, websocket=None, **kwarg
         )
     if "你是研究报告的答案覆盖检查器" in text:
         facets = _extract_facets_from_prompt(text)
-        answers = [
-            {
-                "facet_index": i,
-                "slots": [
+        call_no = LOOP_ANSWER_CHECK_CALLS.get(LOOP_ACTIVE_SCENARIO, 0) + 1
+        LOOP_ANSWER_CHECK_CALLS[LOOP_ACTIVE_SCENARIO] = call_no
+        unanswered: set[int] = set()
+        if call_no == 1:
+            if LOOP_ACTIVE_SCENARIO == "answer_gap_rewrite":
+                unanswered = {1}
+            elif LOOP_ACTIVE_SCENARIO == "answer_gap_search":
+                unanswered = {0}
+        answers = []
+        for i, facet in enumerate(facets):
+            if i in unanswered:
+                slots = [
+                    {
+                        "slot": facet,
+                        "state": "unmet",
+                        "quote": "",
+                        "kind": "direct",
+                        "confirmation_required": False,
+                        "confirmation_quote": "",
+                    }
+                ]
+            else:
+                slots = [
                     {
                         "slot": facet,
                         "state": "met",
@@ -411,10 +432,8 @@ async def fake_get_chat_response(self, messages, stream, websocket=None, **kwarg
                         "confirmation_required": False,
                         "confirmation_quote": "",
                     }
-                ],
-            }
-            for i, facet in enumerate(facets)
-        ]
+                ]
+            answers.append({"facet_index": i, "slots": slots})
         return json.dumps({"answers": answers}, ensure_ascii=False)
     if "你是研究报告的信息位补齐员" in text:
         return json.dumps({"answers": []}, ensure_ascii=False)
@@ -450,6 +469,9 @@ def install_fake_llm(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def reset_loop_fakes() -> None:
     """每个 loop 场景开始前把假实现的类级状态清干净。"""
+    global LOOP_ACTIVE_SCENARIO
+    LOOP_ACTIVE_SCENARIO = ""
+    LOOP_ANSWER_CHECK_CALLS.clear()
     FakeEmbeddings.overrides = {}
     FakeRetriever.results_per_query = {
         key: [dict(item) for item in value] for key, value in RETRIEVER_RESULTS_PER_QUERY.items()
