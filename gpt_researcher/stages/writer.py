@@ -19,6 +19,7 @@ from ..actions import (
     write_conclusion,
     write_report_introduction,
 )
+from ..actions.report_generation import _is_generation_failure_notice
 from ..context.research_context import DECLARATION_HEADING
 from ..context import research_context as research_context_mod
 from ..events import EventKind, get_event_bus_for
@@ -885,6 +886,8 @@ class ReportGenerator:
         ):
             report = await generate_report(**report_params, **self.researcher.kwargs)
 
+        is_failure_notice = _is_generation_failure_notice(report)
+
         # plan/69：报告正文生成后、追加声明前，做一次"答了没有"核对（一次快速模型调用）。
         # 结果只进账本，由下面的声明小节如实列出没回答的方面；检查失败不拒绝交付报告。
         try:
@@ -897,8 +900,10 @@ class ReportGenerator:
         # 只列方面文字与原因，不列答案，判分器把该小节排除出 S4。
         try:
             cfg = self.researcher.cfg
-            if getattr(cfg, "working_memory_ledger", False) and getattr(
-                cfg, "working_memory_plan_coverage", True
+            if (
+                not is_failure_notice
+                and getattr(cfg, "working_memory_ledger", False)
+                and getattr(cfg, "working_memory_plan_coverage", True)
             ):
                 declaration = await self._build_coverage_declaration()
                 if declaration and report:
@@ -1033,7 +1038,11 @@ class ReportGenerator:
 
         query = self.researcher.query
         body = _DECLARATION_RE.sub("", report or "").rstrip()
-        if not body or body == _no_source_refusal(query).strip():
+        if (
+            not body
+            or body == _no_source_refusal(query).strip()
+            or _is_generation_failure_notice(body)
+        ):
             ctx.record_answer_coverage_meta(source="skipped", measured=False, seconds=0.0, error="")
             return
 

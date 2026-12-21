@@ -1,4 +1,5 @@
 import asyncio
+import re
 from typing import List, Dict, Any
 from ..config.config import Config
 from ..context.renderer import (
@@ -7,6 +8,7 @@ from ..context.renderer import (
     append_numbered_references,
     render_evidence,
 )
+from ..events import EventKind, get_event_bus
 from ..tools.model_gateway import ModelGateway, ModelTier
 from ..utils.logger import get_formatted_logger
 from ..utils.logging_config import get_task_json_handler
@@ -14,6 +16,28 @@ from ..prompts import PromptFamily, get_prompt_by_report_type
 from ..utils.enum import Tone
 
 logger = get_formatted_logger()
+
+# 回滚开关：关闭后正文两次生成都失败时回到旧行为（返回空字符串）。
+_RETURN_GENERATION_FAILURE_NOTICE = True
+
+_GENERATION_FAILURE_NOTICE_RE = re.compile(
+    r"^未能为“.+”生成报告正文：写作模型两次都没有返回内容。"
+    r"本次研究已收集 \d+ 条来源，可以直接重试。$",
+    re.DOTALL,
+)
+
+
+def _generation_failure_notice(query: str, source_count: int) -> str:
+    return (
+        f"未能为“{query}”生成报告正文：写作模型两次都没有返回内容。"
+        f"本次研究已收集 {source_count} 条来源，可以直接重试。"
+    )
+
+
+def _is_generation_failure_notice(text: str) -> bool:
+    return isinstance(text, str) and bool(
+        _GENERATION_FAILURE_NOTICE_RE.fullmatch(text.strip())
+    )
 
 
 def prepare_report_context(context, cfg):
@@ -407,8 +431,19 @@ async def generate_report(
             report = outcome.text
         else:
             logger.error("生成报告时出错：%s", outcome.error_type or outcome.reason)
+            if _RETURN_GENERATION_FAILURE_NOTICE:
+                report = _generation_failure_notice(query, len(sources))
+                get_event_bus().emit(
+                    EventKind.WARNING,
+                    "report_generation_failed",
+                    "报告正文两次都没有返回内容，已返回固定说明。",
+                )
 
-    if report and report_type != "subtopic_report":
+    if (
+        report
+        and report_type != "subtopic_report"
+        and not _is_generation_failure_notice(report)
+    ):
         # 子主题报告会拼进 detailed 报告，避免每个子主题各带一份 References
         report = append_numbered_references(report, sources)
     return report
