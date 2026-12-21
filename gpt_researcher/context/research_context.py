@@ -379,6 +379,11 @@ class ResearchContext:
         st.dropped_facets = dropped_facets
         st.supplement_count = supplement_count
 
+    def record_plan_source(self, source: str, reason: str = "") -> None:
+        """plan/115：记录规划走的是合并调用还是两步流程及回退原因。"""
+        self._state.plan_source = str(source or "")
+        self._state.plan_source_reason = str(reason or "")
+
     @property
     def plan_coverage(self) -> float | None:
         """已覆盖方面 / 全部方面。
@@ -839,6 +844,8 @@ class ResearchContext:
             "saved_at": datetime.now().isoformat(timespec="seconds"),
             "query": str(state.core_query or ""),
             "role": state.role,
+            "plan_source": state.plan_source,
+            "plan_source_reason": state.plan_source_reason,
             "facets": facets_snapshot,
             "evidence": evidence_snapshot,
             "reuse_evidence": reuse_evidence,

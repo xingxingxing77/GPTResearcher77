@@ -13,11 +13,16 @@ import random
 import re
 import time
 from contextvars import ContextVar
+from datetime import datetime, timezone
 from uuid import uuid4
 
 import json_repair
 
-from ..actions.query_processing import get_search_results, plan_research_outline
+from ..actions.query_processing import (
+    _normalize_sub_queries,
+    get_search_results,
+    plan_research_outline,
+)
 from ..context.model import FacetStatus, Origin, Purpose, SourceDocument
 from ..events import EventKind, get_event_bus_for
 from ..tools.adapters.memory import MemoryRecallTool, MemoryWriteTool
@@ -499,6 +504,8 @@ class ResearchConductor:
         # plan/49：复合题缺口（来自 RecallResult.gaps）注入研究上下文，避免编造。
         self._memory_gaps: list = []
         self._not_configured_warned: set[str] = set()
+        self._last_plan_merged_reason = ""
+        self._last_warmup_search_results = []
         # 多源（MCP）检索编排：策略/缓存/冗余判定自 M5 起剥离到 retrieval 层，
         # 权威实例挂在 researcher 上（GPTResearcher.multi_source），此处不另建
 
@@ -795,13 +802,8 @@ class ResearchConductor:
         }
         return facets, supplements, meta
 
-    async def plan_research(self, query, query_domains=None):
-        """做一次首检索器预热搜索，并返回后续逐个检索用的子查询列表。
-        Args:
-            query: 原始查询
-        Returns:
-            查询列表
-        """
+    async def _warmup_search(self, query, query_domains=None):
+        """预热搜索一次（首检索器），供规划作参考并写入搜索缓存。"""
         events = self._events()
         events.emit(
             EventKind.PROGRESS,
@@ -842,19 +844,20 @@ class ResearchConductor:
                     researcher=self.researcher,
                     max_results=self.researcher.cfg.max_search_results_per_query,
                 )
-        self.logger.info(f"已获得初始搜索结果：{len(search_results)} 条")
+        self._last_warmup_search_results = search_results
+        return search_results
 
-        events.emit(
+    def _emit_planning_progress(self) -> None:
+        self._events().emit(
             EventKind.PROGRESS,
             "planning_research",
             "🤔 正在规划研究策略与子任务……",
             verbose_only=False,
         )
 
+    async def _plan_outline_from_results(self, query, search_results, query_domains=None):
+        events = self._events()
         retriever_names = [retriever_name(r) for r in self.researcher.retrievers]
-        # 去掉重复日志——该信息将统一在 conduct_research 中记录一次
-
-        # 生成大纲，同时传入原始查询，预热搜索结果，角色提示词，配置
         async with events.span("plan.sub_queries", parent=self._span_parent()):
             outline = await plan_research_outline(
                 query=query,
@@ -871,6 +874,99 @@ class ResearchConductor:
             )
         self.logger.info(f"研究大纲已规划：{outline}")
         return outline
+
+    async def plan_research(self, query, query_domains=None):
+        """做一次首检索器预热搜索，并返回后续逐个检索用的子查询列表。
+        Args:
+            query: 原始查询
+        Returns:
+            查询列表
+        """
+        search_results = await self._warmup_search(query, query_domains)
+        self.logger.info(f"已获得初始搜索结果：{len(search_results)} 条")
+        self._emit_planning_progress()
+        return await self._plan_outline_from_results(query, search_results, query_domains)
+
+    async def _plan_merged(self, query, search_results, max_queries: int):
+        """计划 115：一次调用产出方面、子查询与覆盖关系；失败返回 None 并记原因。"""
+        cfg = self.researcher.cfg
+        today = datetime.now(timezone.utc).strftime("%Y年%m月%d日")
+        prompt = build_plan_merged_prompt(
+            max_queries=max_queries, today=today, search_results=search_results
+        )
+        prompt = f"{prompt}\n\n原始任务：{query}"
+        started = time.monotonic()
+        gateway = getattr(self.researcher, "gateway", None)
+        cost_callback = None
+        if not isinstance(gateway, ModelGateway):
+            gateway = ModelGateway(cfg, events=None)
+            cost_callback = getattr(self.researcher, "add_costs", None)
+        try:
+            async with get_event_bus_for(self.researcher).span(
+                "plan.merged", parent=self._span_parent()
+            ):
+                outcome = await gateway.json(
+                    ModelTier.STRATEGIC,
+                    [{"role": "user", "content": prompt}],
+                    purpose="plan.merged",
+                    timeout=_PLAN_COVERAGE_TIMEOUT_S,
+                    max_tokens=getattr(cfg, "strategic_token_limit", None),
+                    llm_kwargs=getattr(cfg, "llm_kwargs", None),
+                    cost_callback=cost_callback,
+                )
+        except Exception as exc:
+            self._last_plan_merged_reason = "model_failed"
+            self.logger.warning(
+                "合并规划失败，回退两步流程：%s: %s", type(exc).__name__, exc
+            )
+            return None
+        elapsed = round(time.monotonic() - started, 1)
+
+        def _fail(reason: str):
+            self._last_plan_merged_reason = reason
+            self.logger.warning("合并规划不可用（%s），回退两步流程", reason)
+            return None
+
+        if not outcome.ok:
+            if outcome.reason == "timeout":
+                return _fail("timeout")
+            if outcome.reason == "invalid":
+                return _fail("parse_failed")
+            return _fail("model_failed")
+        data = outcome.data
+        if not isinstance(data, dict):
+            return _fail("parse_failed")
+        raw_facets = data.get("facets")
+        if not isinstance(raw_facets, list):
+            return _fail("parse_failed")
+        if not raw_facets:
+            return _fail("no_facets")
+        raw_queries = data.get("sub_queries")
+        if not raw_queries:
+            return _fail("no_queries")
+        sub_queries = _normalize_sub_queries(raw_queries, "")
+        if not sub_queries:
+            return _fail("no_queries")
+        parsed = _parse_plan_coverage(json.dumps(data, ensure_ascii=False), sub_queries)
+        if parsed is None:
+            return _fail("parse_failed")
+        facets, supplements, reasons, dropped = parsed
+        self._last_plan_merged_reason = ""
+        self.logger.info(
+            "合并规划完成，用时 %.1fs：方面 %d，子查询 %d，补充 %d",
+            elapsed,
+            len(facets),
+            len(sub_queries),
+            len(supplements),
+        )
+        return {
+            "facets": facets,
+            "sub_queries": sub_queries,
+            "supplements": supplements,
+            "backfill_reasons": reasons,
+            "dropped_facets": dropped,
+            "seconds": elapsed,
+        }
 
     def start_memory_recall(self) -> asyncio.Task | None:
         """起后台召回；非顶层或没开记忆时返回 None。"""
@@ -1111,39 +1207,105 @@ class ResearchConductor:
             mcp_task = asyncio.create_task(_warmup_mcp())
         else:
             await _warmup_mcp()
-        try:
-            # 生成子查询（包含原始查询）
-            sub_queries = await self.plan_research(query, query_domains)
-            self.logger.info(f"已生成子查询：{sub_queries}")
+
+        settings = _wm_settings(self.researcher)
+        ledger_enabled = settings.ledger
+        plan_coverage_enabled = settings.plan_coverage
+        cfg = self.researcher.cfg
+        retriever_names = [retriever_name(r) for r in self.researcher.retrievers]
+        mcp_only = len(retriever_names) == 1 and (
+            "mcp" in retriever_names or "MCPRetriever" in retriever_names
+        )
+        merged_allowed = (
+            ledger_enabled
+            and plan_coverage_enabled
+            and bool(getattr(cfg, "plan_merged_call", True))
+            and not mcp_only
+        )
+
+        async def _await_mcp():
+            nonlocal mcp_task
             if mcp_task is not None:
                 await mcp_task
                 mcp_task = None
+
+        try:
+            merged = None
+            search_results = None
+            rc = self.researcher.research_context
+            if merged_allowed:
+                search_results = await self._warmup_search(query, query_domains)
+                self.logger.info(f"已获得初始搜索结果：{len(search_results)} 条")
+                self._emit_planning_progress()
+                merged = await self._plan_merged(
+                    query, search_results, cfg.max_iterations or 3
+                )
+
+            if merged is not None:
+                await _await_mcp()
+                rc.set_facets(merged["facets"])
+                rc.record_plan_coverage_meta(
+                    source="llm",
+                    measured=True,
+                    seconds=float(merged.get("seconds", 0.0)),
+                    error="",
+                    backfill_reasons=merged["backfill_reasons"],
+                    dropped_facets=merged["dropped_facets"],
+                    supplement_count=len(merged["supplements"]),
+                )
+                rc.record_plan_source("merged", "")
+                sub_queries = list(merged["sub_queries"]) + list(merged["supplements"])
+                self.logger.info(f"已生成子查询：{sub_queries}")
+            elif merged_allowed:
+                await _await_mcp()
+                sub_queries = await self._plan_outline_from_results(
+                    query, search_results or [], query_domains
+                )
+                self.logger.info(f"已生成子查询：{sub_queries}")
+                rc.record_plan_source("two_step", self._last_plan_merged_reason)
+                facets, supplements, cov_meta = await self._check_plan_coverage(
+                    query, sub_queries
+                )
+                rc.set_facets(facets)
+                rc.record_plan_coverage_meta(
+                    source=cov_meta["source"],
+                    measured=cov_meta["measured"],
+                    seconds=cov_meta["seconds"],
+                    error=cov_meta["error"],
+                    backfill_reasons=cov_meta["backfill_reasons"],
+                    dropped_facets=cov_meta["dropped_facets"],
+                    supplement_count=len(supplements),
+                )
+                if supplements:
+                    sub_queries.extend(supplements)
+                    self.logger.info(f"计划覆盖补充子查询：{supplements}")
+            else:
+                sub_queries = await self.plan_research(query, query_domains)
+                self.logger.info(f"已生成子查询：{sub_queries}")
+                await _await_mcp()
+                if ledger_enabled and plan_coverage_enabled:
+                    rc.record_plan_source("two_step", "")
+                    facets, supplements, cov_meta = await self._check_plan_coverage(
+                        query, sub_queries
+                    )
+                    rc.set_facets(facets)
+                    rc.record_plan_coverage_meta(
+                        source=cov_meta["source"],
+                        measured=cov_meta["measured"],
+                        seconds=cov_meta["seconds"],
+                        error=cov_meta["error"],
+                        backfill_reasons=cov_meta["backfill_reasons"],
+                        dropped_facets=cov_meta["dropped_facets"],
+                        supplement_count=len(supplements),
+                    )
+                    if supplements:
+                        sub_queries.extend(supplements)
+                        self.logger.info(f"计划覆盖补充子查询：{supplements}")
         finally:
             if mcp_task is not None:
                 if not mcp_task.done():
                     mcp_task.cancel()
                 await asyncio.gather(mcp_task, return_exceptions=True)
-
-        settings = _wm_settings(self.researcher)
-        ledger_enabled = settings.ledger
-        plan_coverage_enabled = settings.plan_coverage
-        if ledger_enabled and plan_coverage_enabled:
-            facets, supplements, cov_meta = await self._check_plan_coverage(
-                query, sub_queries
-            )
-            self.researcher.research_context.set_facets(facets)
-            self.researcher.research_context.record_plan_coverage_meta(
-                source=cov_meta["source"],
-                measured=cov_meta["measured"],
-                seconds=cov_meta["seconds"],
-                error=cov_meta["error"],
-                backfill_reasons=cov_meta["backfill_reasons"],
-                dropped_facets=cov_meta["dropped_facets"],
-                supplement_count=len(supplements),
-            )
-            if supplements:
-                sub_queries.extend(supplements)
-                self.logger.info(f"计划覆盖补充子查询：{supplements}")
 
         # 若非子研究者，则把原始查询也加入研究，以获得更好结果
         if self.researcher.report_type != "subtopic_report":

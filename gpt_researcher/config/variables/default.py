@@ -139,6 +139,8 @@ DEFAULT_CONFIG: BaseConfig = {
     "MAX_SUB_QUERY_CONCURRENCY": 8,
     # plan114：研究流程前后的并行化整包开关；设 off 回到依次执行。
     "RESEARCH_PARALLEL": "on",
+    # plan115：规划合并为一次调用；回滚用环境变量 PLAN_MERGED_CALL=false。
+    "PLAN_MERGED_CALL": True,
     
     # MCP 检索器相关设置
     "MCP_SERVERS": [],  # 预定义的 MCP 服务器配置列表
