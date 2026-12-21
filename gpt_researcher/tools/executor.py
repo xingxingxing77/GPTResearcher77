@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import asyncio
 import time
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Sequence
 
 from ..events import EventBus, EventKind, get_event_bus
+from ..utils.workers import gather_limited
 from .contract import Tool, ToolCall, ToolResult, ToolStatus
 
 if TYPE_CHECKING:
@@ -126,13 +128,26 @@ class ToolExecutor:
         return result
 
     async def run_many(
-        self, jobs: Sequence[tuple[Tool, ToolCall]], ctx: RunContext
+        self,
+        jobs: Sequence[tuple[Tool, ToolCall]],
+        ctx: RunContext,
+        *,
+        concurrency: int | None = None,
     ) -> list[ToolResult]:
-        """依次执行，返回顺序与输入一致。"""
-        out: list[ToolResult] = []
-        for tool, call in jobs:
-            out.append(await self.run(tool, call, ctx))
-        return out
+        """同时执行，返回顺序与输入一致；concurrency 给了就用信号量限制。"""
+        if not jobs:
+            return []
+
+        async def _run_one(tool: Tool, call: ToolCall) -> ToolResult:
+            return await self.run(tool, call, ctx)
+
+        factories = [
+            (lambda tool=tool, call=call: _run_one(tool, call))
+            for tool, call in jobs
+        ]
+        if concurrency is not None:
+            return list(await gather_limited(factories, int(concurrency)))
+        return list(await asyncio.gather(*[factory() for factory in factories]))
 
 
 def _http_status(exc: Exception) -> int | None:

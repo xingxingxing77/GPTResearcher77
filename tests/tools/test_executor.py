@@ -122,3 +122,51 @@ async def test_executor_uses_ctx_events_when_bus_is_none():
     ctx = make_ctx(bus)
     await ToolExecutor(None).run(_Ok(), ToolCall(tool="x"), ctx=ctx)
     assert [e.kind for e in seen] == [EventKind.TOOL_CALL, EventKind.TOOL_RESULT]
+
+
+class _TimedTool:
+    name = "timed"
+    kind = ToolKind.SEARCH
+    caps = Caps()
+
+    def __init__(self, delay, stats):
+        self.delay = delay
+        self.stats = stats
+
+    async def run(self, call, ctx):
+        self.stats["now"] += 1
+        self.stats["max"] = max(self.stats["max"], self.stats["now"])
+        await asyncio.sleep(self.delay)
+        self.stats["now"] -= 1
+        return ToolResult(status=ToolStatus.OK, raw=call.args.get("i"))
+
+
+@pytest.mark.asyncio
+async def test_run_many_runs_concurrently_and_keeps_order():
+    import time
+
+    bus = EventBus()
+    stats = {"now": 0, "max": 0}
+    jobs = [
+        (_TimedTool(delay, stats), ToolCall(tool=f"t{i}", args={"i": i}))
+        for i, delay in enumerate([0.12, 0.06, 0.09])
+    ]
+    started = time.monotonic()
+    out = await ToolExecutor(bus).run_many(jobs, ctx=make_ctx(bus))
+    elapsed = time.monotonic() - started
+    assert elapsed < 0.25
+    assert stats["max"] == 3
+    assert [r.raw for r in out] == [0, 1, 2]
+
+
+@pytest.mark.asyncio
+async def test_run_many_honors_concurrency_limit_and_keeps_order():
+    bus = EventBus()
+    stats = {"now": 0, "max": 0}
+    jobs = [
+        (_TimedTool(0.05, stats), ToolCall(tool=f"t{i}", args={"i": i}))
+        for i in range(6)
+    ]
+    out = await ToolExecutor(bus).run_many(jobs, ctx=make_ctx(bus), concurrency=2)
+    assert stats["max"] == 2
+    assert [r.raw for r in out] == list(range(6))
