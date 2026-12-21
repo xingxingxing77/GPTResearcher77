@@ -1079,159 +1079,20 @@ class ResearchConductor:
         sub_queries: list[str],
         context: list[str],
     ) -> list[str]:
+        rc = self.researcher.research_context
+        rcx = _recovery.RecoveryContext(
+            sub_queries=sub_queries,
+            scraped_data=None,
+            query_domains=None,
+            context=context,
+            settings=_wm_settings(self.researcher),
+            core_query=rc.state.core_query,
+        )
         async with self._events().span(
             "recovery.semantic_reuse", parent=self._span_parent()
         ):
-            return await self._apply_semantic_gap_reuse_impl(sub_queries, context)
-
-    async def _apply_semantic_gap_reuse_impl(
-        self,
-        sub_queries: list[str],
-        context: list[str],
-    ) -> list[str]:
-        """plan/95/97：对 no_evidence/weak_evidence 缺口用本次任务证据做零模型语义复用。"""
-        rc = self.researcher.research_context
-        settings = _wm_settings(self.researcher)
-        if not bool(settings.semantic):
-            rc.set_semantic_reuse_meta(
-                {
-                    "enabled": False,
-                    "threshold": SEMANTIC_REUSE_MIN_SIMILARITY,
-                    "gaps": 0,
-                    "recovered": [],
-                    "failed_reason": "disabled",
-                    "embedding_calls": 0,
-                    "embedded_texts": 0,
-                    "seconds": 0.0,
-                }
-            )
-            return context
-        states = {q.text: q for q in rc.state.sub_queries}
-        gap_items: list[tuple[int, str, object]] = []
-        seen: set[str] = set()
-        for index, sub_query in enumerate(sub_queries):
-            entry = states.get(sub_query)
-            if (
-                entry is None
-                or entry.zero_reason not in ("no_evidence", "weak_evidence")
-                or sub_query in seen
-            ):
-                continue
-            seen.add(sub_query)
-            gap_items.append((index, sub_query, entry))
-        meta: dict = {
-            "enabled": True,
-            "threshold": SEMANTIC_REUSE_MIN_SIMILARITY,
-            "gaps": min(len(gap_items), SEMANTIC_REUSE_MAX_GAPS),
-            "recovered": [],
-            "failed_reason": "",
-            "embedding_calls": 0,
-            "embedded_texts": 0,
-            "seconds": 0.0,
-        }
-        if not gap_items:
-            rc.set_semantic_reuse_meta(meta)
-            return context
-        gap_items = gap_items[:SEMANTIC_REUSE_MAX_GAPS]
-
-        sources_by_id = {
-            doc.citation_id: doc
-            for doc in rc.sources
-            if getattr(doc, "citation_id", None) is not None
-        }
-        candidates: list[dict] = []
-        for ref in rc.state.evidence[:SEMANTIC_REUSE_MAX_EVIDENCE]:
-            source = sources_by_id.get(ref.citation_id)
-            if source is None:
-                continue
-            raw_text = str(source.content or "").strip()
-            if not raw_text:
-                continue
-            excerpt = raw_text[:SEMANTIC_REUSE_EVIDENCE_CHARS]
-            chunks = source_chunks(source)
-            if not chunks:
-                continue
-            flat_excerpt = re.sub(r"\s+", " ", excerpt).strip()
-            candidates.append(
-                {
-                    "citation_id": source.citation_id,
-                    "url": str(source.url or ""),
-                    "title": str(source.title or ""),
-                    "text": flat_excerpt,
-                    "entity_text": f"{source.title or ''} {flat_excerpt}",
-                    "chunks": chunks,
-                    "vectors": [],
-                }
-            )
-        if not candidates:
-            meta["failed_reason"] = "no_evidence_to_reuse"
-            rc.set_semantic_reuse_meta(meta)
-            return context
-
-        texts = [query for _, query, _ in gap_items] + [
-            chunk for candidate in candidates for chunk in candidate["chunks"]
-        ]
-        pending = rc.pending_embedding_texts(texts)
-        started = time.time()
-        try:
-            vectors = await asyncio.wait_for(
-                rc.embed_texts_cached(texts), timeout=SEMANTIC_REUSE_TIMEOUT_S
-            )
-        except asyncio.TimeoutError:
-            meta["failed_reason"] = "embedding_timeout"
-            meta["seconds"] = round(time.time() - started, 2)
-            rc.set_semantic_reuse_meta(meta)
-            return context
-        except Exception as exc:
-            meta["failed_reason"] = type(exc).__name__ or "embedding_error"
-            meta["seconds"] = round(time.time() - started, 2)
-            rc.set_semantic_reuse_meta(meta)
-            return context
-        meta["embedding_calls"] = 1 if pending else 0
-        meta["embedded_texts"] = len(texts)
-        gap_count = len(gap_items)
-        query_vectors = vectors[:gap_count]
-        rest = vectors[gap_count:]
-        cursor = 0
-        for candidate in candidates:
-            count = len(candidate["chunks"])
-            candidate["vectors"] = rest[cursor : cursor + count]
-            cursor += count
-        for (index, sub_query, entry), query_vector in zip(gap_items, query_vectors):
-            match = pick_best_semantic_match(
-                sub_query,
-                query_vector,
-                candidates,
-                threshold=SEMANTIC_REUSE_MIN_SIMILARITY,
-            )
-            if not match:
-                continue
-            citation_id = match.get("citation_id")
-            source = sources_by_id.get(citation_id)
-            if source is None:
-                continue
-            prior_reason = entry.zero_reason
-            rc.link_evidence(entry.query_id, [source])
-            entry.recovered_by = "ledger_semantic"
-            entry.zero_reason = ""
-            context[index] = format_context_items(
-                [source], top_n=DEFAULT_WEB_MAX_RESULTS
-            ).strip()
-            meta["recovered"].append(
-                {
-                    "query": sub_query,
-                    "query_index": index,
-                    "prior_reason": prior_reason,
-                    "citation_id": citation_id,
-                    "url": source.url,
-                    "title": source.title,
-                    "similarity": match.get("similarity"),
-                    "chunk": match.get("chunk"),
-                }
-            )
-        meta["seconds"] = round(time.time() - started, 2)
-        rc.set_semantic_reuse_meta(meta)
-        return context
+            await _recovery.SemanticReuseStage(self).run(rcx)
+        return rcx.context
 
     def _researcher_cost(self) -> float:
         getter = getattr(self.researcher, "get_costs", None)
