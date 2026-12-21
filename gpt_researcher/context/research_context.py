@@ -384,6 +384,21 @@ class ResearchContext:
         self._state.plan_source = str(source or "")
         self._state.plan_source_reason = str(reason or "")
 
+    def facet_zero_reasons(self, facet_id: int) -> set[str]:
+        """plan/117：与方面关联的子查询（covered_by 与 supplement_queries）零证据原因并集。"""
+        state = self._state
+        facet = next((f for f in state.facets if f.facet_id == facet_id), None)
+        if facet is None:
+            return set()
+        query_ids = set(facet.covered_by or [])
+        texts = set(facet.supplement_queries or [])
+        reasons: set[str] = set()
+        for entry in state.sub_queries:
+            if entry.query_id in query_ids or entry.text in texts:
+                if entry.zero_reason:
+                    reasons.add(str(entry.zero_reason))
+        return reasons
+
     @property
     def plan_coverage(self) -> float | None:
         """已覆盖方面 / 全部方面。
