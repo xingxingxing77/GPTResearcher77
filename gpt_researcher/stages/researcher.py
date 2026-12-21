@@ -975,6 +975,28 @@ class ResearchConductor:
             return None
         return asyncio.create_task(self._recall_memory())
 
+    async def research_facet_texts(self, texts: list[str], query_domains) -> dict[str, str]:
+        """plan/117：按方面原文补查一次（复用子查询流程，并发上限沿用子查询配置）。"""
+        if not texts:
+            return {}
+        ctx = self.researcher.research_context
+        for text in texts:
+            ctx.record_sub_query(text)
+
+        async def _one(text: str) -> str:
+            try:
+                content = await self._process_sub_query(text, [], query_domains or [])
+                return content or ""
+            except Exception as exc:  # noqa: BLE001 —— 单个方面失败不拖累其它方面
+                self.logger.warning("方面补查失败（%s）：%s", text[:40], exc)
+                return ""
+
+        gathered = await gather_limited(
+            [(lambda text=text: _one(text)) for text in texts],
+            _max_sub_query_concurrency(self.researcher),
+        )
+        return {text: content for text, content in zip(texts, gathered)}
+
     async def _conduct_research_body(self, recall_task: asyncio.Task | None):
         research_data = []
 

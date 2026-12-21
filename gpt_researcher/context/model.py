@@ -194,6 +194,8 @@ class TaskState:
     # plan/115：规划路径记录（merged / two_step）与回退原因
     plan_source: str = ""
     plan_source_reason: str = ""
+    # plan/117：答案缺口闭环记录
+    closure_meta: dict | None = None
     # plan/69：答案覆盖检查账本（四态：llm / fallback / skipped / off；未核对不得报 0%）
     answer_coverage_source: str = "off"  # llm / fallback / skipped / off
     answer_coverage_measured: bool = False

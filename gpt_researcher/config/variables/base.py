@@ -35,6 +35,7 @@ class BaseConfig(TypedDict):
     WORKING_MEMORY_WEAK_EVIDENCE: bool
     WORKING_MEMORY_LLM_REWRITE: bool
     PLAN_MERGED_CALL: bool
+    ANSWER_GAP_CLOSURE: bool
     MEMORY_DB_PATH: str
     MEMORY_SCOPE: str
     MEMORY_QDRANT_URL: str

@@ -399,6 +399,68 @@ class ResearchContext:
                     reasons.add(str(entry.zero_reason))
         return reasons
 
+    def snapshot_answers(self) -> dict:
+        """plan/117：保存答案层结论与核对元数据，交付第一稿时原样恢复。"""
+        st = self._state
+        facets = [
+            {
+                "facet_id": f.facet_id,
+                "answer_status": f.answer_status,
+                "answer_quote": f.answer_quote,
+                "answer_quote_raw": f.answer_quote_raw,
+                "answer_verified_by": f.answer_verified_by,
+                "facts_source": f.facts_source,
+                "slots": [dict(slot) for slot in (f.slots or [])],
+                "uncovered_segments": list(f.uncovered_segments or []),
+                "report_absences": [dict(entry) for entry in (f.report_absences or [])],
+            }
+            for f in st.facets
+        ]
+        meta = {
+            "answer_coverage_source": st.answer_coverage_source,
+            "answer_coverage_measured": st.answer_coverage_measured,
+            "answer_coverage_seconds": st.answer_coverage_seconds,
+            "answer_coverage_error": st.answer_coverage_error,
+            "answer_coverage_retry_attempted": st.answer_coverage_retry_attempted,
+            "answer_coverage_retry_seconds": st.answer_coverage_retry_seconds,
+            "answer_coverage_retry_error": st.answer_coverage_retry_error,
+            "answer_coverage_retry_facets": st.answer_coverage_retry_facets,
+            "answer_coverage_retry_accepted": st.answer_coverage_retry_accepted,
+        }
+        return {"facets": facets, "meta": meta}
+
+    def restore_answers(self, snapshot: dict) -> None:
+        """plan/117：把答案层字段与核对元数据恢复成快照中的第一稿状态。"""
+        if not isinstance(snapshot, dict):
+            return
+        st = self._state
+        meta = snapshot.get("meta") or {}
+        for key, value in meta.items():
+            setattr(st, str(key), value)
+        by_id = {f.facet_id: f for f in st.facets}
+        for item in snapshot.get("facets") or []:
+            if not isinstance(item, dict):
+                continue
+            facet = by_id.get(item.get("facet_id"))
+            if facet is None:
+                continue
+            facet.answer_status = str(item.get("answer_status") or "unknown")
+            facet.answer_quote = str(item.get("answer_quote") or "")
+            facet.answer_quote_raw = str(item.get("answer_quote_raw") or "")
+            facet.answer_verified_by = str(item.get("answer_verified_by") or "")
+            facet.facts_source = str(item.get("facts_source") or "")
+            facet.slots = [dict(slot) for slot in (item.get("slots") or []) if isinstance(slot, dict)]
+            facet.uncovered_segments = [
+                str(seg) for seg in (item.get("uncovered_segments") or [])
+            ]
+            facet.report_absences = [
+                dict(entry) for entry in (item.get("report_absences") or []) if isinstance(entry, dict)
+            ]
+
+    def record_closure_meta(self, meta: dict | None) -> None:
+        """plan/117：写入答案缺口闭环记录。"""
+        self._state.closure_meta = dict(meta) if isinstance(meta, dict) else None
+
     @property
     def plan_coverage(self) -> float | None:
         """已覆盖方面 / 全部方面。
@@ -861,6 +923,9 @@ class ResearchContext:
             "role": state.role,
             "plan_source": state.plan_source,
             "plan_source_reason": state.plan_source_reason,
+            "answer_gap_closure": (
+                dict(state.closure_meta) if isinstance(state.closure_meta, dict) else None
+            ),
             "facets": facets_snapshot,
             "evidence": evidence_snapshot,
             "reuse_evidence": reuse_evidence,

@@ -25,6 +25,7 @@ from ..context import research_context as research_context_mod
 from ..events import EventKind, get_event_bus_for
 from ..tools.model_gateway import ModelGateway, ModelTier
 from ..utils.llm import construct_subtopics
+from .closure import close_answer_gaps
 from .recovery import WorkingMemorySettings
 
 logger = logging.getLogger("research")
@@ -904,6 +905,38 @@ class ReportGenerator:
             await self._check_answer_coverage(report)
         except Exception:
             logger.warning("答案覆盖检查异常（已忽略，不影响交付报告）", exc_info=True)
+
+        # plan/117：核对后、声明前，按缺口闭环决定是否补查并补写一稿。
+        if getattr(self.researcher.cfg, "answer_gap_closure", False) and (
+            self.researcher.report_type != "subtopic_report"
+        ):
+            async def _regenerate(instruction: str) -> str:
+                params = report_params.copy()
+                params["websocket"] = None
+                params["context"] = self.researcher.context
+                previous = str(params.get("extra_system_instruction") or "")
+                params["extra_system_instruction"] = (
+                    f"{previous}\n\n{instruction}" if previous else instruction
+                )
+                return await generate_report(**params, **self.researcher.kwargs)
+
+            try:
+                outcome = await close_answer_gaps(
+                    self,
+                    report,
+                    regenerate=_regenerate,
+                    recheck=self._check_answer_coverage,
+                    query_domains=self.researcher.query_domains,
+                )
+                report = outcome.report
+                if outcome.delivered == "second":
+                    websocket = getattr(self.researcher, "websocket", None)
+                    if websocket is not None:
+                        await websocket.send_json(
+                            {"type": "report_complete", "output": report}
+                        )
+            except Exception:
+                logger.warning("答案缺口闭环异常（已忽略，不影响交付报告）", exc_info=True)
 
         # plan/65 r2：确定性追加"未覆盖/未完成方面"声明（不调 LLM、不改报告提示词）；
         # plan/70 修法一：产品默认只印数量（不调模型）；机制全开时先剪括号再逐条确认。
