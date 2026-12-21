@@ -38,7 +38,7 @@ from .stages.deep_research import DeepResearchSkill
 from .stages.fetch_coordinator import FetchCoordinator, fetch_sharing_enabled
 from .stages.image_generator import ImageGenerator
 from .stages.recovery import WorkingMemorySettings
-from .stages.researcher import ResearchConductor
+from .stages.researcher import ResearchConductor, research_parallel_enabled
 from .stages.writer import ReportGenerator
 from .utils.enum import ReportSource, ReportType, Tone
 from .utils.logging_config import get_task_json_handler
@@ -553,7 +553,14 @@ class GPTResearcher:
         if not (self.agent and self.role):
             self._current_step = "agent_selection"
             await self._log_event("action", action="choose_agent")
-            role_task = asyncio.create_task(self._select_role())
+            if research_parallel_enabled(self.cfg):
+                role_task = asyncio.create_task(self._select_role())
+            else:
+                self.agent, self.role = await self._select_role()
+                await self._log_event("action", action="agent_selected", details={
+                    "agent": self.agent,
+                    "role": self.role
+                })
 
         completed = False
         try:

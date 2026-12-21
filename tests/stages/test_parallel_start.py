@@ -80,6 +80,31 @@ async def test_role_task_cancelled_when_research_raises(monkeypatch):
 
 
 @pytest.mark.asyncio
+async def test_research_parallel_off_runs_role_before_research(monkeypatch):
+    order: list[str] = []
+
+    async def fake_choose_agent(**kwargs):
+        order.append("role_start")
+        await asyncio.sleep(0.02)
+        order.append("role_end")
+        return "研究员", "角色"
+
+    monkeypatch.setenv("RESEARCH_PARALLEL", "off")
+    researcher = _make_researcher(monkeypatch)
+    monkeypatch.setattr("gpt_researcher.agent.choose_agent", fake_choose_agent)
+
+    async def fake_research():
+        order.append("research_start")
+        await asyncio.sleep(0.02)
+        return "上下文"
+
+    researcher.research_conductor.conduct_research = fake_research
+    await researcher.conduct_research()
+    assert order == ["role_start", "role_end", "research_start"]
+    assert researcher.role == "角色"
+
+
+@pytest.mark.asyncio
 async def test_role_task_cancelled_when_research_is_cancelled(monkeypatch, caplog):
     started = asyncio.Event()
     state = {"cancelled": False}

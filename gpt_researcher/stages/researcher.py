@@ -90,6 +90,14 @@ def _max_sub_query_concurrency(researcher) -> int:
     return int(value)
 
 
+def research_parallel_enabled(cfg) -> bool:
+    """计划 114 整包开关：RESEARCH_PARALLEL=off 时回到五项依次执行。"""
+    value = getattr(cfg, "research_parallel", None)
+    if value is None:
+        value = os.getenv("RESEARCH_PARALLEL", "on")
+    return str(value).strip().lower() not in {"off", "false", "0", "no", "disabled"}
+
+
 def _chunk_key(doc: SourceDocument) -> tuple[int | None, str]:
     """渲染去重键：(来源编号, 片段文字的 md5)；与标题、地址等无关字段无关。"""
     content = getattr(doc, "content", "") or ""
@@ -751,28 +759,37 @@ class ResearchConductor:
         )
 
         async with events.span("plan.warmup_search", parent=self._span_parent()):
-            first_retriever = self.researcher.retrievers[0]
-            spec = RetrieverSpec(
-                name=retriever_name(first_retriever),
-                import_path=first_retriever.__module__,
-                class_name=first_retriever.__name__,
-                caps=retriever_caps(first_retriever),
-            )
-            run_ctx = self._tool_context(query_domains)
-            warmup_result = await SearchTool(spec).run(
-                ToolCall(
-                    tool=f"search.{spec.name}",
-                    args={
-                        "query": query,
-                        "query_domains": list(query_domains or []),
-                        "max_results": self.researcher.cfg.max_search_results_per_query,
-                    },
-                    purpose=str(query)[:80],
-                ),
-                run_ctx,
-                store_in_cache=True,
-            )
-            search_results = warmup_result.raw if warmup_result.raw is not None else []
+            if research_parallel_enabled(getattr(self.researcher, "cfg", None)):
+                first_retriever = self.researcher.retrievers[0]
+                spec = RetrieverSpec(
+                    name=retriever_name(first_retriever),
+                    import_path=first_retriever.__module__,
+                    class_name=first_retriever.__name__,
+                    caps=retriever_caps(first_retriever),
+                )
+                run_ctx = self._tool_context(query_domains)
+                warmup_result = await SearchTool(spec).run(
+                    ToolCall(
+                        tool=f"search.{spec.name}",
+                        args={
+                            "query": query,
+                            "query_domains": list(query_domains or []),
+                            "max_results": self.researcher.cfg.max_search_results_per_query,
+                        },
+                        purpose=str(query)[:80],
+                    ),
+                    run_ctx,
+                    store_in_cache=True,
+                )
+                search_results = warmup_result.raw if warmup_result.raw is not None else []
+            else:
+                search_results = await get_search_results(
+                    query,
+                    self.researcher.retrievers[0],
+                    query_domains,
+                    researcher=self.researcher,
+                    max_results=self.researcher.cfg.max_search_results_per_query,
+                )
         self.logger.info(f"已获得初始搜索结果：{len(search_results)} 条")
 
         events.emit(
@@ -943,7 +960,11 @@ class ResearchConductor:
         retriever_names = [retriever_name(r) for r in self.researcher.retrievers]
         self.logger.info(f"启用的检索器：{retriever_names}")
 
-        recall_task = self.start_memory_recall()
+        recall_task = None
+        if research_parallel_enabled(getattr(self.researcher, "cfg", None)):
+            recall_task = self.start_memory_recall()
+        else:
+            await self._recall_memory()
         try:
             return await self._conduct_research_body(recall_task)
         finally:
@@ -1033,13 +1054,18 @@ class ResearchConductor:
             async with self._events().span("mcp.warmup", parent=self._span_parent()):
                 await self.researcher.multi_source.ensure_cache(query)
 
-        mcp_task = asyncio.create_task(_warmup_mcp())
+        mcp_task = None
+        if research_parallel_enabled(getattr(self.researcher, "cfg", None)):
+            mcp_task = asyncio.create_task(_warmup_mcp())
+        else:
+            await _warmup_mcp()
         try:
             # 生成子查询（包含原始查询）
             sub_queries = await self.plan_research(query, query_domains)
             self.logger.info(f"已生成子查询：{sub_queries}")
-            await mcp_task
-            mcp_task = None
+            if mcp_task is not None:
+                await mcp_task
+                mcp_task = None
         finally:
             if mcp_task is not None:
                 if not mcp_task.done():

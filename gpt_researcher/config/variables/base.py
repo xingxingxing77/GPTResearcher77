@@ -73,6 +73,7 @@ class BaseConfig(TypedDict):
     VERBOSE: bool
     DEEP_RESEARCH_CONCURRENCY: int
     MAX_SUB_QUERY_CONCURRENCY: int
+    RESEARCH_PARALLEL: str
     DEEP_RESEARCH_DEPTH: int
     DEEP_RESEARCH_BREADTH: int
     MCP_SERVERS: List[Dict[str, Any]]
