@@ -227,75 +227,17 @@ class MCPRetriever(ErrorSignalMixin):
         logger.info(f"MCPRetriever.search 被调用，查询：{self.query}")
         
         try:
-            # 正确处理异步/同步边界
-            try:
-                # 尝试获取当前事件循环
-                loop = asyncio.get_running_loop()
-                # 处于异步上下文时，需要调度该协程
-                # 这里稍作变通：创建任务并让它运行
-                import concurrent.futures
-                import threading
-                
-                # 在单独线程中创建新的事件循环
-                def run_in_thread():
-                    new_loop = asyncio.new_event_loop()
-                    asyncio.set_event_loop(new_loop)
-                    try:
-                        result = new_loop.run_until_complete(self.search_async(max_results))
-                        return result
-                    finally:
-                        # 加强 MCP 连接的清理流程
-                        try:
-                            # 取消所有待处理任务（带超时）
-                            pending = asyncio.all_tasks(new_loop)
-                            for task in pending:
-                                task.cancel()
-                            
-                            # 等待被取消的任务完成（带超时）
-                            if pending:
-                                try:
-                                    new_loop.run_until_complete(
-                                        asyncio.wait_for(
-                                            asyncio.gather(*pending, return_exceptions=True),
-                                            timeout=5.0  # 清理超时 5 秒
-                                        )
-                                    )
-                                except asyncio.TimeoutError:
-                                    logger.debug("清理任务时超时，继续……")
-                                except Exception:
-                                    pass  # 忽略其他清理错误
-                        except Exception:
-                            pass  # 忽略清理错误
-                        finally:
-                            try:
-                                # 给事件循环一点时间完成最后的清理
-                                import time
-                                time.sleep(0.1)
-                                
-                                # 强制垃圾回收，清理残余引用
-                                import gc
-                                gc.collect()
-                                
-                                # 再给 HTTP 客户端一点时间完成清理
-                                time.sleep(0.2)
-                                
-                                # 关闭事件循环
-                                if not new_loop.is_closed():
-                                    new_loop.close()
-                            except Exception:
-                                pass  # 忽略关闭错误
-                
-                # 在线程池中执行，避免阻塞主事件循环
-                with concurrent.futures.ThreadPoolExecutor() as executor:
-                    future = executor.submit(run_in_thread)
-                    results = future.result(timeout=300)  # 超时 5 分钟
-                    
-            except RuntimeError:
-                # 没有运行中的事件循环，可以直接执行
-                results = asyncio.run(self.search_async(max_results))
-            
+            asyncio.get_running_loop()
+        except RuntimeError:
+            pass
+        else:
+            raise RuntimeError(
+                "MCPRetriever.search() 不能在运行中的事件循环里同步调用，请改用 await search_async()"
+            )
+
+        try:
+            results = asyncio.run(self.search_async(max_results))
             return results
-            
         except Exception as e:
             logger.error(f"MCP 搜索出错：{e}")
             self.streamer.stream_log_sync(f"❌ MCP 搜索出错：{str(e)}")

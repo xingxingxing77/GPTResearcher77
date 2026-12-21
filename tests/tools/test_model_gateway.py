@@ -27,6 +27,21 @@ class ListSink:
         pass
 
 
+class _FakeToolChatModel:
+    def __init__(self, provider):
+        self.provider = provider
+        self.bound_tools = None
+
+    def bind_tools(self, tools, **kwargs):
+        self.bound_tools = tools
+        return self
+
+    async def ainvoke(self, messages, **kwargs):
+        if self.provider.error is not None:
+            raise self.provider.error
+        return self.provider.tool_response
+
+
 class FakeProvider:
     def __init__(self):
         self.responses = []
@@ -35,6 +50,8 @@ class FakeProvider:
         self.calls = 0
         self.last_response_metadata = {}
         self.last_usage_metadata = {}
+        self.tool_response = None
+        self.llm = _FakeToolChatModel(self)
 
     async def get_chat_response(self, messages, stream, websocket=None, **kwargs):
         self.calls += 1
@@ -74,6 +91,16 @@ def fake_llm(monkeypatch):
     return provider
 
 
+fake_schema_tool = {
+    "type": "function",
+    "function": {
+        "name": "s",
+        "description": "测试工具",
+        "parameters": {"type": "object", "properties": {"query": {"type": "string"}}},
+    },
+}
+
+
 @pytest.fixture
 def bus():
     bus = EventBus()
@@ -84,6 +111,31 @@ def bus():
 
 async def _no_sleep(*args, **kwargs):
     return None
+
+
+@pytest.mark.asyncio
+async def test_tools_returns_tool_calls_and_counts_cost(fake_llm, bus):
+    costs = []
+    from langchain_core.messages import AIMessage
+
+    fake_llm.tool_response = AIMessage(
+        content="", tool_calls=[{"id": "1", "name": "s", "args": {"query": "q"}}]
+    )
+    out = await ModelGateway(make_cfg(), events=bus, cost_callback=costs.append).tools(
+        "smart", [{"role": "user", "content": "hi"}], tools=[fake_schema_tool], purpose="chat.answer"
+    )
+    assert out.ok and out.data["tool_calls"] == [{"id": "1", "name": "s", "args": {"query": "q"}}]
+    assert costs and [e.kind for e in bus.events][-2:] == [
+        EventKind.MODEL_CALL,
+        EventKind.MODEL_RESULT,
+    ]
+
+
+@pytest.mark.asyncio
+async def test_tools_failure_returns_not_ok(fake_llm):
+    fake_llm.error = RuntimeError("down")
+    out = await ModelGateway(make_cfg()).tools("smart", [], tools=[], purpose="p")
+    assert not out.ok and out.reason == "error"
 
 
 @pytest.mark.asyncio

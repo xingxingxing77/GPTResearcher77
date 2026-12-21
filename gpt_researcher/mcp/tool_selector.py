@@ -3,12 +3,23 @@ MCP 工具选择模块
 
 通过 LLM 分析实现智能的工具选择。
 """
-import asyncio
-import json
 import logging
-from typing import List, Dict, Any, Optional
+from typing import List, Any
+
+from pydantic import BaseModel, Field
 
 logger = logging.getLogger(__name__)
+
+
+class _SelectedTool(BaseModel):
+    index: int
+    reason: str = ""
+    relevance_score: float = 0.0
+
+
+class _ToolSelection(BaseModel):
+    selected_tools: List[_SelectedTool] = Field(default_factory=list)
+    selection_reasoning: str = ""
 
 
 class MCPToolSelector:
@@ -31,6 +42,20 @@ class MCPToolSelector:
         """
         self.cfg = cfg
         self.researcher = researcher
+
+    def _get_gateway(self):
+        from ..tools.model_gateway import ModelGateway
+
+        researcher = self.researcher
+        gateway = getattr(researcher, "gateway", None) if researcher is not None else None
+        if isinstance(gateway, ModelGateway):
+            if gateway.cost_callback is None and researcher is not None and hasattr(researcher, "add_costs"):
+                gateway.bind_cost(researcher.add_costs)
+            return gateway
+        gateway = ModelGateway(self.cfg, events=None)
+        if researcher is not None and hasattr(researcher, "add_costs"):
+            gateway.bind_cost(researcher.add_costs)
+        return gateway
 
     async def select_relevant_tools(self, query: str, all_tools: List, max_tools: int = 3) -> List:
         """
@@ -64,58 +89,44 @@ class MCPToolSelector:
         
         # 在此导入以避免循环依赖
         from ..prompts import PromptFamily
+        from ..tools.model_gateway import ModelTier
         
         # 构造智能工具选择的提示词
         prompt = PromptFamily.generate_mcp_tool_selection_prompt(query, tools_info, max_tools)
 
         try:
-            # 调用 LLM 进行工具选择
-            response = await self._call_llm_for_tool_selection(prompt)
-            
-            if not response:
-                logger.warning("LLM 未返回工具选择结果，使用回退方案")
+            gateway = self._get_gateway()
+            outcome = await gateway.json(
+                ModelTier.STRATEGIC,
+                [{"role": "user", "content": prompt}],
+                purpose="mcp.tool_selection",
+                schema=_ToolSelection,
+                temperature=0.0,  # 低温以保证工具选择稳定
+                model=getattr(self.cfg, "strategic_llm_model", None),
+                llm_provider=getattr(self.cfg, "strategic_llm_provider", None),
+                llm_kwargs=getattr(self.cfg, "llm_kwargs", None),
+            )
+            if not outcome.ok or not isinstance(outcome.data, _ToolSelection):
+                logger.warning("LLM 未返回合法的工具选择结果，使用回退方案")
                 return self._fallback_tool_selection(all_tools, max_tools)
-            
-            # 记录 LLM 响应的片段，便于排查
-            response_preview = response[:500] + "..." if len(response) > 500 else response
-            logger.debug(f"LLM 工具选择响应：{response_preview}")
-            
-            # 解析 LLM 响应
-            try:
-                selection_result = json.loads(response)
-            except json.JSONDecodeError:
-                # 尝试从响应中提取 JSON
-                import re
-                json_match = re.search(r"\{.*\}", response, re.DOTALL)
-                if json_match:
-                    try:
-                        selection_result = json.loads(json_match.group(0))
-                    except json.JSONDecodeError:
-                        logger.warning("无法解析提取出的 JSON，使用回退方案")
-                        return self._fallback_tool_selection(all_tools, max_tools)
-                else:
-                    logger.warning("LLM 响应中未找到 JSON，使用回退方案")
-                    return self._fallback_tool_selection(all_tools, max_tools)
-            
+
+            selection_result = outcome.data
             selected_tools = []
-            
-            # 处理选中的工具
-            for tool_selection in selection_result.get("selected_tools", []):
-                tool_index = tool_selection.get("index")
-                tool_name = tool_selection.get("name", "")
-                reason = tool_selection.get("reason", "")
-                relevance_score = tool_selection.get("relevance_score", 0)
-                
+            for tool_selection in selection_result.selected_tools:
+                tool_index = tool_selection.index
                 if tool_index is not None and 0 <= tool_index < len(all_tools):
                     selected_tools.append(all_tools[tool_index])
-                    logger.info(f"已选中工具 '{tool_name}'（得分：{relevance_score}）：{reason}")
+                    logger.info(
+                        f"已选中工具 '{getattr(all_tools[tool_index], 'name', '')}'"
+                        f"（得分：{tool_selection.relevance_score}）：{tool_selection.reason}"
+                    )
             
             if len(selected_tools) == 0:
                 logger.warning("LLM 未选中任何工具，使用回退选择")
                 return self._fallback_tool_selection(all_tools, max_tools)
             
             # 记录整体选择理由
-            selection_reasoning = selection_result.get("selection_reasoning", "未提供理由")
+            selection_reasoning = selection_result.selection_reasoning or "未提供理由"
             logger.info(f"LLM 选择策略：{selection_reasoning}")
             
             logger.info(f"LLM 为研究选中了 {len(selected_tools)} 个工具")
@@ -128,7 +139,7 @@ class MCPToolSelector:
 
     async def _call_llm_for_tool_selection(self, prompt: str) -> str:
         """
-        复用 create_chat_completion 调用 LLM 进行工具选择。
+        复用统一模型入口调用 LLM 进行工具选择（文本响应）。
         
         Args:
             prompt (str): 发给 LLM 的提示词。
@@ -141,13 +152,13 @@ class MCPToolSelector:
             return ""
             
         try:
-            from ..tools.model_gateway import ModelGateway, ModelTier
+            from ..tools.model_gateway import ModelTier
 
             # 为 LLM 创建消息
             messages = [{"role": "user", "content": prompt}]
 
             # 使用战略 LLM 进行工具选择（推理更复杂）
-            gateway = ModelGateway(self.cfg, events=None)
+            gateway = self._get_gateway()
             outcome = await gateway.text(
                 ModelTier.STRATEGIC,
                 messages,
@@ -156,7 +167,6 @@ class MCPToolSelector:
                 temperature=0.0,  # 低温以保证工具选择稳定
                 llm_provider=self.cfg.strategic_llm_provider,
                 llm_kwargs=self.cfg.llm_kwargs,
-                cost_callback=self.researcher.add_costs if self.researcher and hasattr(self.researcher, 'add_costs') else None,
             )
             if not outcome.ok:
                 logger.error(
@@ -209,4 +219,4 @@ class MCPToolSelector:
         for i, (tool, score) in enumerate(scored_tools[:max_tools]):
             logger.info(f"回退选择第 {i+1} 个工具：{tool.name}（得分：{score}）")
         
-        return selected_tools 
+        return selected_tools
