@@ -141,21 +141,30 @@ class MCPToolSelector:
             return ""
             
         try:
-            from ..utils.llm import create_chat_completion
-            
+            from ..tools.model_gateway import ModelGateway, ModelTier
+
             # 为 LLM 创建消息
             messages = [{"role": "user", "content": prompt}]
-            
+
             # 使用战略 LLM 进行工具选择（推理更复杂）
-            result = await create_chat_completion(
+            gateway = ModelGateway(self.cfg, events=None)
+            outcome = await gateway.text(
+                ModelTier.STRATEGIC,
+                messages,
+                purpose="mcp.tool_selection",
                 model=self.cfg.strategic_llm_model,
-                messages=messages,
                 temperature=0.0,  # 低温以保证工具选择稳定
                 llm_provider=self.cfg.strategic_llm_provider,
+                max_tokens=4000,
                 llm_kwargs=self.cfg.llm_kwargs,
                 cost_callback=self.researcher.add_costs if self.researcher and hasattr(self.researcher, 'add_costs') else None,
             )
-            return result
+            if not outcome.ok:
+                logger.error(
+                    f"调用 LLM 进行工具选择时出错：{outcome.error_type or outcome.reason}"
+                )
+                return ""
+            return outcome.text
         except Exception as e:
             logger.error(f"调用 LLM 进行工具选择时出错：{e}")
             return ""

@@ -9,6 +9,26 @@ from gpt_researcher.stages.deep_research import (
     parse_research_results_response,
     parse_search_queries_response,
 )
+from gpt_researcher.tools.model_gateway import ModelOutcome
+
+
+class _FakeGateway:
+    """把旧的假模型函数适配成网关替身（保留入参）。"""
+
+    def __init__(self, fake_llm):
+        self._fake_llm = fake_llm
+
+    async def text(self, tier, messages, **kwargs):
+        text = await self._fake_llm(**{**kwargs, "messages": messages})
+        return ModelOutcome(ok=True, text=text)
+
+
+def _install_fake_llm(monkeypatch, fake_llm) -> None:
+    monkeypatch.setattr(
+        deep_research_module,
+        "ModelGateway",
+        lambda *args, **kwargs: _FakeGateway(fake_llm),
+    )
 
 
 def make_skill() -> DeepResearchSkill:
@@ -86,7 +106,7 @@ async def test_generate_search_queries_parses_supported_formats(monkeypatch, res
     async def fake_create_chat_completion(**kwargs):
         return response
 
-    monkeypatch.setattr(deep_research_module, "create_chat_completion", fake_create_chat_completion)
+    _install_fake_llm(monkeypatch, fake_create_chat_completion)
 
     assert await skill.generate_search_queries("topic", num_queries=3) == expected
 
@@ -100,7 +120,7 @@ async def test_generate_search_queries_prompt_requires_json(monkeypatch):
         captured["messages"] = kwargs["messages"]
         return "[]"
 
-    monkeypatch.setattr(deep_research_module, "create_chat_completion", fake_create_chat_completion)
+    _install_fake_llm(monkeypatch, fake_create_chat_completion)
 
     await skill.generate_search_queries("topic", num_queries=2)
 
@@ -146,7 +166,7 @@ async def test_generate_research_plan_parses_supported_formats(monkeypatch, resp
     async def fake_create_chat_completion(**kwargs):
         return response
 
-    monkeypatch.setattr(deep_research_module, "create_chat_completion", fake_create_chat_completion)
+    _install_fake_llm(monkeypatch, fake_create_chat_completion)
 
     assert await skill.generate_research_plan("topic", num_questions=3) == expected
 
@@ -161,7 +181,7 @@ async def test_generate_research_plan_prompt_requires_json(monkeypatch):
         captured["messages"] = kwargs["messages"]
         return '{"questions":[]}'
 
-    monkeypatch.setattr(deep_research_module, "create_chat_completion", fake_create_chat_completion)
+    _install_fake_llm(monkeypatch, fake_create_chat_completion)
 
     await skill.generate_research_plan("topic", num_questions=2)
 
@@ -238,7 +258,7 @@ async def test_process_research_results_parses_supported_formats(monkeypatch, re
     async def fake_create_chat_completion(**kwargs):
         return response
 
-    monkeypatch.setattr(deep_research_module, "create_chat_completion", fake_create_chat_completion)
+    _install_fake_llm(monkeypatch, fake_create_chat_completion)
 
     assert await skill.process_research_results("topic", "context", num_learnings=3) == expected
 
@@ -252,7 +272,7 @@ async def test_process_research_results_prompt_requires_json(monkeypatch):
         captured["messages"] = kwargs["messages"]
         return '{"learnings":[],"followUpQuestions":[]}'
 
-    monkeypatch.setattr(deep_research_module, "create_chat_completion", fake_create_chat_completion)
+    _install_fake_llm(monkeypatch, fake_create_chat_completion)
 
     await skill.process_research_results("topic", "context", num_learnings=2)
 

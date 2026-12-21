@@ -9,7 +9,7 @@ import json_repair
 
 from gpt_researcher.llm_provider.generic.base import ReasoningEfforts
 from ..context.packer import Budget, Packable, pack
-from ..utils.llm import create_chat_completion
+from ..tools.model_gateway import ModelGateway, ModelTier
 from ..utils.enum import ReportType, ReportSource, Tone
 from ..actions.query_processing import get_search_results
 from ..events import get_event_bus_for
@@ -304,13 +304,22 @@ class DeepResearchSkill:
             },
         ]
 
-        response = await create_chat_completion(
-            messages=messages,
+        gateway = ModelGateway(self.researcher.cfg, events=None)
+        outcome = await gateway.text(
+            ModelTier.STRATEGIC,
+            messages,
+            purpose="deep_research.queries",
             llm_provider=self.researcher.cfg.strategic_llm_provider,
             model=self.researcher.cfg.strategic_llm_model,
             reasoning_effort=self.researcher.cfg.reasoning_effort,
-            temperature=0.4
+            temperature=0.4,
+            max_tokens=4000,
         )
+        if not outcome.ok:
+            raise RuntimeError(
+                f"未能从 {self.researcher.cfg.strategic_llm_provider} API 获取响应"
+            )
+        response = outcome.text
 
         return parse_search_queries_response(response, num_queries)
 
@@ -364,13 +373,22 @@ class DeepResearchSkill:
 {{"questions": ["<问题 1>", "<问题 2>"]}}"""}
         ]
 
-        response = await create_chat_completion(
-            messages=messages,
+        gateway = ModelGateway(self.researcher.cfg, events=None)
+        outcome = await gateway.text(
+            ModelTier.STRATEGIC,
+            messages,
+            purpose="deep_research.plan",
             llm_provider=self.researcher.cfg.strategic_llm_provider,
             model=self.researcher.cfg.strategic_llm_model,
             reasoning_effort=ReasoningEfforts.High.value,
-            temperature=0.4
+            temperature=0.4,
+            max_tokens=4000,
         )
+        if not outcome.ok:
+            raise RuntimeError(
+                f"未能从 {self.researcher.cfg.strategic_llm_provider} API 获取响应"
+            )
+        response = outcome.text
 
         return parse_follow_up_questions_response(response, num_questions)
 
@@ -395,8 +413,11 @@ class DeepResearchSkill:
              )}
         ]
 
-        response = await create_chat_completion(
-            messages=messages,
+        gateway = ModelGateway(self.researcher.cfg, events=None)
+        outcome = await gateway.text(
+            ModelTier.STRATEGIC,
+            messages,
+            purpose="deep_research.results",
             llm_provider=self.researcher.cfg.strategic_llm_provider,
             model=self.researcher.cfg.strategic_llm_model,
             temperature=0.4,
@@ -404,6 +425,11 @@ class DeepResearchSkill:
             # 推理模型需要为推理 token 留出余量
             max_tokens=4000
         )
+        if not outcome.ok:
+            raise RuntimeError(
+                f"未能从 {self.researcher.cfg.strategic_llm_provider} API 获取响应"
+            )
+        response = outcome.text
 
         return parse_research_results_response(response, num_learnings)
 

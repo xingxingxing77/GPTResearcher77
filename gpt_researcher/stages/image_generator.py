@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from ..events import EventKind, get_event_bus_for
 from ..llm_provider.image import ImageGeneratorProvider, ModelsLabImageGeneratorProvider
-from ..utils.llm import create_chat_completion
+from ..tools.model_gateway import ModelGateway, ModelTier
 
 logger = logging.getLogger(__name__)
 
@@ -211,21 +211,29 @@ class ImageGenerator:
 以 JSON 数组返回 2-3 个可视化概念："""
 
         try:
-            response = await create_chat_completion(
-                model=self.cfg.fast_llm_model,
-                messages=[
+            gateway = ModelGateway(self.cfg, events=None)
+            outcome = await gateway.text(
+                ModelTier.FAST,
+                [
                     {"role": "system", "content": "你是一名可视化专家。只返回有效的 JSON 数组。"},
                     {"role": "user", "content": planning_prompt}
                 ],
+                purpose="images.plan",
+                model=self.cfg.fast_llm_model,
                 temperature=0.4,
                 llm_provider=self.cfg.fast_llm_provider,
                 max_tokens=4000,  # headroom for reasoning tokens on reasoning models
                 llm_kwargs=self.cfg.llm_kwargs,
                 cost_callback=self.researcher.add_costs,
             )
-            
+            if not outcome.ok:
+                logger.error(
+                    f"图片规划过程中出错：{outcome.error_type or outcome.reason}"
+                )
+                return []
+
             # 解析 JSON 响应
-            response = response.strip()
+            response = outcome.text.strip()
             # 若存在 markdown 代码块则去掉
             if response.startswith("```"):
                 response = re.sub(r'^```(?:json)?\n?', '', response)
@@ -279,12 +287,15 @@ class ImageGenerator:
         try:
             analysis_prompt = self._build_analysis_prompt(query, sections)
             
-            response = await create_chat_completion(
-                model=self.cfg.fast_llm_model,
-                messages=[
+            gateway = ModelGateway(self.cfg, events=None)
+            outcome = await gateway.text(
+                ModelTier.FAST,
+                [
                     {"role": "system", "content": "你是一名擅长判断哪些内容适合配图的专家。"},
                     {"role": "user", "content": analysis_prompt},
                 ],
+                purpose="images.generate",
+                model=self.cfg.fast_llm_model,
                 temperature=0.3,
                 llm_provider=self.cfg.fast_llm_provider,
                 stream=False,
@@ -292,7 +303,13 @@ class ImageGenerator:
                 max_tokens=4000,  # headroom for reasoning tokens on reasoning models
                 llm_kwargs=self.cfg.llm_kwargs,
             )
-            
+            if not outcome.ok:
+                logger.error(
+                    f"分析报告以生成图片时出错：{outcome.error_type or outcome.reason}"
+                )
+                return []
+            response = outcome.text
+
             # 解析响应
             image_suggestions = self._parse_analysis_response(response, sections)
             return image_suggestions[:self.max_images]

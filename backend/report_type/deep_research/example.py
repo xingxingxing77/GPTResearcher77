@@ -9,7 +9,7 @@ from gpt_researcher.stages.deep_research import (
     parse_research_results_response,
     parse_search_queries_response,
 )
-from gpt_researcher.utils.llm import create_chat_completion
+from gpt_researcher.tools.model_gateway import ModelGateway, ModelTier
 from gpt_researcher.utils.enum import ReportType, ReportSource, Tone
 
 logger = logging.getLogger(__name__)
@@ -73,14 +73,20 @@ class DeepResearch:
             },
         ]
 
-        response = await create_chat_completion(
-            messages=messages,
+        gateway = ModelGateway(None, events=None)
+        outcome = await gateway.text(
+            ModelTier.SMART,
+            messages,
+            purpose="example.deep_research.feedback",
             llm_provider=LLM_PROVIDER,
             model=O3_MINI_MODEL,  # Using reasoning model for better question generation
             temperature=0.7,
             max_tokens=500,
             reasoning_effort=ReasoningEfforts.High.value
         )
+        if not outcome.ok:
+            raise RuntimeError(f"未能从 {LLM_PROVIDER} API 获取响应")
+        response = outcome.text
 
         return parse_follow_up_questions_response(response, num_questions)
 
@@ -106,13 +112,19 @@ class DeepResearch:
             },
         ]
 
-        response = await create_chat_completion(
-            messages=messages,
+        gateway = ModelGateway(None, events=None)
+        outcome = await gateway.text(
+            ModelTier.SMART,
+            messages,
+            purpose="example.deep_research.queries",
             llm_provider=LLM_PROVIDER,
             model=GPT4_MODEL,  # Using GPT-4 for general task
             temperature=0.7,
             max_tokens=1000
         )
+        if not outcome.ok:
+            raise RuntimeError(f"未能从 {LLM_PROVIDER} API 获取响应")
+        response = outcome.text
 
         return parse_search_queries_response(response, num_queries)
 
@@ -139,14 +151,20 @@ class DeepResearch:
             },
         ]
 
-        response = await create_chat_completion(
-            messages=messages,
+        gateway = ModelGateway(None, events=None)
+        outcome = await gateway.text(
+            ModelTier.SMART,
+            messages,
+            purpose="example.deep_research.results",
             llm_provider=LLM_PROVIDER,
             model=O3_MINI_MODEL,  # Using reasoning model for analysis
             temperature=0.7,
             max_tokens=1000,
             reasoning_effort=ReasoningEfforts.High.value
         )
+        if not outcome.ok:
+            raise RuntimeError(f"未能从 {LLM_PROVIDER} API 获取响应")
+        response = outcome.text
 
         return parse_research_results_response(response, num_learnings)
 

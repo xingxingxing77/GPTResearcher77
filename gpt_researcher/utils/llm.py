@@ -120,6 +120,8 @@ async def construct_subtopics(
         Subtopics: 解析后的子主题模型；异常时原样返回传入的 subtopics。
     """
     try:
+        from ..tools.model_gateway import ModelGateway, ModelTier
+
         parser = PydanticOutputParser(pydantic_object=Subtopics)
 
         prompt = PromptTemplate(
@@ -129,31 +131,25 @@ async def construct_subtopics(
                 "format_instructions": parser.get_format_instructions()},
         )
 
-        provider_kwargs = {'model': config.smart_llm_model}
-
-        if config.llm_kwargs:
-            provider_kwargs.update(config.llm_kwargs)
-
-        if config.smart_llm_model in SUPPORT_REASONING_EFFORT_MODELS:
-            provider_kwargs['reasoning_effort'] = ReasoningEfforts.High.value
-        else:
-            provider_kwargs['temperature'] = config.temperature
-        provider_kwargs['max_tokens'] = config.smart_token_limit
-
-        provider = get_llm(config.smart_llm_provider, **provider_kwargs)
-
-        model = provider.llm
-
-        chain = prompt | model | parser
-
-        output = await chain.ainvoke({
-            "task": task,
-            "data": data,
-            "subtopics": subtopics,
-            "max_subtopics": config.max_subtopics
-        }, **kwargs)
-
-        return output
+        gateway = ModelGateway(config, events=None)
+        outcome = await gateway.json(
+            ModelTier.SMART,
+            [{
+                "role": "user",
+                "content": prompt.format(
+                    task=task,
+                    data=data,
+                    subtopics=subtopics,
+                    max_subtopics=config.max_subtopics,
+                ),
+            }],
+            purpose="report.subtopics",
+            schema=Subtopics,
+            temperature=getattr(config, "temperature", None),
+        )
+        if not outcome.ok or outcome.data is None:
+            return subtopics
+        return outcome.data
 
     except Exception as e:
         logging.getLogger(__name__).error(
