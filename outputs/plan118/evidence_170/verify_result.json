@@ -1,0 +1,569 @@
+{
+ "plan": "118",
+ "date": "2026-12-22",
+ "frozen_commit": "e7115ac",
+ "total": 20,
+ "passed": 20,
+ "failed": 0,
+ "all_pass": true,
+ "checks": [
+  {
+   "check": "copied_scripts_match_plan99_evidence",
+   "pass": true,
+   "details": {
+    "source": "outputs\\plan99\\evidence_149",
+    "target": "outputs\\plan118\\evidence_170",
+    "copied": {
+     "p143_b_dossier_server.py": {
+      "source_sha256": "b1d18b4130c48027507fed8672c975eb4d29b97b93e4102d3b39f8d541037915",
+      "target_sha256": "b1d18b4130c48027507fed8672c975eb4d29b97b93e4102d3b39f8d541037915",
+      "equal": true
+     },
+     "p143_c_e2e_backend_multi_agent.py": {
+      "source_sha256": "0cf624e454ce2a202bfb4d35ecb05fd0bffd006341b2d8f0dfaab0057a07ecdb",
+      "target_sha256": "0cf624e454ce2a202bfb4d35ecb05fd0bffd006341b2d8f0dfaab0057a07ecdb",
+      "equal": true
+     },
+     "p143_d_e2e_langgraph.py": {
+      "source_sha256": "268185aa6cd498b235b6bbbeac2749a1acb49ff663033ff08a337dfa1513cc05",
+      "target_sha256": "268185aa6cd498b235b6bbbeac2749a1acb49ff663033ff08a337dfa1513cc05",
+      "equal": true
+     },
+     "expectations.json": {
+      "source_sha256": "3d662d9bc3a1b61fc9e628db15e7749295c08201d45f0b53404addd2dd9e5a3c",
+      "target_sha256": "3d662d9bc3a1b61fc9e628db15e7749295c08201d45f0b53404addd2dd9e5a3c",
+      "equal": true
+     },
+     "stub_site/sitecustomize.py": {
+      "source_sha256": "2532a08c1daee2ed01dffe20759f0a4d31a6d7ce83ecfcf84581e14044f8a53c",
+      "target_sha256": "2532a08c1daee2ed01dffe20759f0a4d31a6d7ce83ecfcf84581e14044f8a53c",
+      "equal": true
+     }
+    },
+    "source_unchanged": true
+   }
+  },
+  {
+   "check": "backend_health_check",
+   "pass": true,
+   "details": {
+    "date": "2026-12-22",
+    "ollama": true,
+    "dossier": true,
+    "backend": true,
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1"
+   }
+  },
+  {
+   "check": "langgraph_health_check",
+   "pass": true,
+   "details": {
+    "date": "2026-12-22",
+    "backend_port": 8100,
+    "dossier_port": 8790,
+    "langgraph_port": 2024,
+    "langgraph_cli": "E:\\GPT Researcher\\.worktrees\\plan99\\.venv-langgraph\\Scripts\\langgraph.exe",
+    "assistant_id": "fe096781-5601-53d2-b2f6-0d3403f7e9ca",
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1"
+   }
+  },
+  {
+   "check": "backend_turn1_snapshot_valid",
+   "pass": true,
+   "details": {
+    "bytes": 22645,
+    "research_id": "plan99-pe07-t1",
+    "session_id": "plan99-pe07-t1",
+    "parent_research_id": "",
+    "evidence": 5,
+    "citation_ids": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "citations_continuous": true,
+    "reuse_evidence": 5,
+    "reuse_max_text": 153,
+    "reuse": null,
+    "sub_queries": 7,
+    "facets": 7,
+    "truncated": false
+   }
+  },
+  {
+   "check": "backend_followup_uses_snapshot_and_cites",
+   "pass": true,
+   "details": {
+    "metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    },
+    "chars": 247
+   }
+  },
+  {
+   "check": "backend_control_without_id_has_no_task_memory",
+   "pass": true,
+   "details": {
+    "status_code": 200,
+    "metadata": {
+     "task_memory_used": false,
+     "task_memory_status": "no_id",
+     "short_term_memory_status": "no_id"
+    }
+   }
+  },
+  {
+   "check": "backend_turn2_reuses_previous_evidence",
+   "pass": true,
+   "details": {
+    "bytes": 28007,
+    "research_id": "plan99-pe07-t2",
+    "session_id": "plan99-pe07-t1",
+    "parent_research_id": "plan99-pe07-t1",
+    "evidence": 8,
+    "citation_ids": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "citations_continuous": true,
+    "reuse_evidence": 5,
+    "reuse_max_text": 153,
+    "reuse": {
+     "enabled": true,
+     "source_research_id": "plan99-pe07-t1",
+     "source_saved_at": "2026-12-22T00:32:55",
+     "skipped_reason": "",
+     "reused": [
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 电子称重模块",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 电子称重模块",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站雨量桶是否配有机械翻转记录器 电子称重模块",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站风速杯每轮巡检清洁几枚",
+       "query_index": 1,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站风速杯每轮巡检清洁几枚",
+       "query_index": 1,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站风速杯每轮巡检清洁几枚",
+       "query_index": 1,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站雨量桶有没有机械翻转记录器以及风速杯每轮巡检清洁几枚",
+       "query_index": 2,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站雨量桶有没有机械翻转记录器以及风速杯每轮巡检清洁几枚",
+       "query_index": 2,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+       "query_index": 3,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+       "query_index": 3,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？",
+       "query_index": 3,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站雨量桶是否配置机械翻转记录器",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站雨量桶是否配置机械翻转记录器",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站雨量桶是否配置机械翻转记录器",
+       "query_index": 0,
+       "rendered": true
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站风速杯每轮巡检需要清洁多少枚",
+       "query_index": 1,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站风速杯每轮巡检需要清洁多少枚",
+       "query_index": 1,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 3,
+       "new_citation_id": 2,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E2",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站雨量桶是否配置机械翻转记录器，以及风速杯每轮巡检需要清洁多少枚",
+       "query_index": 2,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 1,
+       "new_citation_id": 3,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E3",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站雨量桶是否配置机械翻转记录器，以及风速杯每轮巡检需要清洁多少枚",
+       "query_index": 2,
+       "rendered": false
+      },
+      {
+       "old_citation_id": 2,
+       "new_citation_id": 1,
+       "url": "http://127.0.0.1:8790/doc/PE07/PE07-E1",
+       "title": "",
+       "fetched_at": "2026-12-22T00:26:59.342683",
+       "query": "霁垣小型气象站雨量桶是否配置机械翻转记录器，以及风速杯每轮巡检需要清洁多少枚",
+       "query_index": 2,
+       "rendered": false
+      }
+     ],
+     "skipped_retrieval_count": 7,
+     "unmatched_subqueries": 0,
+     "conflicts": []
+    },
+    "sub_queries": 7,
+    "facets": 4,
+    "truncated": false
+   }
+  },
+  {
+   "check": "langgraph_turn1_reuse_empty_and_input_has_session",
+   "pass": true,
+   "details": {
+    "reuse_before": {
+     "session_id": "plan99-pe07-lg-session",
+     "parent_research_id": "",
+     "reuse": null
+    },
+    "input_task_keys": [
+     "follow_guidelines",
+     "guidelines",
+     "include_human_feedback",
+     "max_fact_check_revisions",
+     "max_plan_revisions",
+     "max_sections",
+     "model",
+     "publish_formats",
+     "query",
+     "research_id",
+     "session_id",
+     "source",
+     "verbose"
+    ]
+   }
+  },
+  {
+   "check": "langgraph_turn1_snapshot_submitted_and_readable",
+   "pass": true,
+   "details": {
+    "submit": {
+     "success": true,
+     "saved": true
+    },
+    "report_session_id": "plan99-pe07-lg-session",
+    "followup_metadata": {
+     "task_memory_used": true,
+     "task_memory_status": "used",
+     "short_term_memory_status": "no_id"
+    }
+   }
+  },
+  {
+   "check": "langgraph_turn2_reuse_and_session_fields",
+   "pass": true,
+   "details": {
+    "reuse_enabled": true,
+    "report_session_id": "plan99-pe07-lg-session",
+    "report_parent_research_id": "plan99-pe07-lg-t1"
+   }
+  },
+  {
+   "check": "langgraph_cross_session_reuse_empty",
+   "pass": true,
+   "details": {
+    "session_id": "plan99-other-session",
+    "parent_research_id": "",
+    "reuse": null
+   }
+  },
+  {
+   "check": "direct_e2e_success",
+   "pass": true,
+   "details": {
+    "ok": true,
+    "report_chars": 9589,
+    "has_costs": true,
+    "failure": null,
+    "wall_sec": 301.6
+   }
+  },
+  {
+   "check": "direct_costs_positive_and_sum_matches",
+   "pass": true,
+   "details": {
+    "total_usd": 1.04114,
+    "by_step": {
+     "plan.merged": 0.056225,
+     "agent.select_role": 0.058675,
+     "report.write": 0.32136,
+     "report.answer_coverage": 0.166015,
+     "report.report_absences": 0.30859,
+     "ma.plan_sections": 0.019995,
+     "ma.write_final": 0.07591,
+     "ma.visualize": 0.03437
+    },
+    "sum": 1.04114
+   }
+  },
+  {
+   "check": "e2e_timeline_present_and_records_model_steps",
+   "pass": true,
+   "details": {
+    "files": [
+     "backend_outputs\\run_1797870411_请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检\\timeline.json",
+     "backend_outputs\\run_1797870785_霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？\\timeline.json",
+     "direct_outputs\\run_1797872223_请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检\\timeline.json"
+    ],
+    "purposes": [
+     "agent.select_role",
+     "ma.plan_sections",
+     "ma.visualize",
+     "ma.write_final",
+     "plan.merged",
+     "recovery.llm_rewrite",
+     "report.answer_coverage",
+     "report.answer_slots_retry",
+     "report.report_absences",
+     "report.write"
+    ],
+    "steps": [
+     "agent.selection",
+     "mcp.warmup",
+     "plan.merged",
+     "plan.warmup_search",
+     "recovery.llm_rewrite",
+     "recovery.retry",
+     "recovery.semantic_reuse",
+     "recovery.variants",
+     "recovery.weak_evidence",
+     "report.answer_coverage",
+     "report.declaration",
+     "report.write",
+     "research.sub_queries",
+     "research.sub_query"
+    ]
+   }
+  },
+  {
+   "check": "deterministic_tests_no_failure",
+   "pass": true,
+   "details": {
+    "tail": [
+     "",
+     "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+     "======================== 72 passed, 1 warning in 2.74s ========================"
+    ]
+   }
+  },
+  {
+   "check": "failure_path_and_timeline_tests_present",
+   "pass": true,
+   "details": {
+    "manifest": {
+     "date": "2026-12-22",
+     "command": "pytest tests/multi_agents tests/test_multi_agents_*.py tests/test_new_agents.py tests/memory/test_multi_agent_fact_loop.py tests/memory/test_working_memory_multi_agent_task_memory.py -q",
+     "result": "72 passed, 1 warning in 2.74s",
+     "exit_code": 0,
+     "files": [
+      "tests/multi_agents",
+      "tests/test_multi_agents_draft_revisions.py",
+      "tests/test_multi_agents_fact_revisions.py",
+      "tests/test_multi_agents_feedback_history.py",
+      "tests/test_multi_agents_partial_replan.py",
+      "tests/test_multi_agents_plan_revisions.py",
+      "tests/test_multi_agents_workflow_smoke.py",
+      "tests/test_new_agents.py",
+      "tests/memory/test_multi_agent_fact_loop.py",
+      "tests/memory/test_working_memory_multi_agent_task_memory.py"
+     ],
+     "note": "失败路径与事件/时间线单测已包含在 tests/multi_agents/test_ma_failures.py、test_ma_concurrency.py、test_ma_parity.py 等文件中"
+    }
+   }
+  },
+  {
+   "check": "failed_model_call_recorded_in_timeline",
+   "pass": true,
+   "details": {
+    "date": "2026-12-22",
+    "review_type": "假模型检查（不花钱）",
+    "outcome_ok": false,
+    "outcome_reason": "error",
+    "timeline_model_entry": {
+     "step": "ma.plan_sections",
+     "calls": 1,
+     "total_seconds": 55.062,
+     "failures": 1,
+     "cost_usd": 0.0
+    },
+    "passed": true
+   }
+  },
+  {
+   "check": "memory_tests_all_pass",
+   "pass": true,
+   "details": {
+    "tail": [
+     "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+     "======================= 647 passed, 5 warnings in 8.85s ======================="
+    ]
+   }
+  },
+  {
+   "check": "full_tests_no_new_failures",
+   "pass": true,
+   "details": {
+    "failed": [
+     "FAILED tests/backend/test_write_md_to_pdf_filename.py::test_empty_filename_does_not_write_dot_pdf",
+     "FAILED tests/test_mcp.py::test_web_search_mcp - Failed: async def functions a...",
+     "FAILED tests/test_mcp.py::test_github_mcp - Failed: async def functions are n...",
+     "FAILED tests/test_serper_returns_list.py::test_search_returns_list_when_response_none",
+     "FAILED tests/test_serper_returns_list.py::test_search_returns_list_when_body_unparseable",
+     "FAILED tests/test_serper_returns_list.py::test_search_returns_list_when_json_null"
+    ],
+    "tail": [
+     "==== 6 failed, 1332 passed, 8 skipped, 2 deselected, 12 warnings in 31.02s ===="
+    ]
+   }
+  },
+  {
+   "check": "role_progress_event_logs_copied",
+   "pass": true,
+   "details": {
+    "files": [
+     "task_1797870411_15209a3c1d.json",
+     "task_1797870785_02f7d7966b.json"
+    ]
+   }
+  }
+ ]
+}

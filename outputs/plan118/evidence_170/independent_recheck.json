@@ -1,0 +1,252 @@
+{
+ "reviewer": "独立复核子代理（ZCode subagent；只读复核，另建本文件）",
+ "date": "2026-12-22",
+ "model_identity": "opencode-go-chat/deepseek-v4.1-flash",
+ "tests_rerun": {
+  "pytest": {
+   "command": "NO_PROXY=localhost,127.0.0.1,::1 E:/GPT Researcher/.venv/Scripts/python.exe -m pytest tests/multi_agents tests/test_multi_agents_draft_revisions.py tests/test_multi_agents_fact_revisions.py tests/test_multi_agents_feedback_history.py tests/test_multi_agents_partial_replan.py tests/test_multi_agents_plan_revisions.py tests/test_multi_agents_workflow_smoke.py tests/test_new_agents.py tests/memory/test_multi_agent_fact_loop.py tests/memory/test_working_memory_multi_agent_task_memory.py -q",
+   "result": "72 passed, 1 warning in 3.78s",
+   "passed": 72,
+   "failed": 0,
+   "exit_code": 0
+  },
+  "failure_timeline_check": {
+   "command": "NO_PROXY=localhost,127.0.0.1,::1 E:/GPT Researcher/.venv/Scripts/python.exe outputs/plan118/evidence_170/p170_failure_timeline_check.py",
+   "result": "passed=true; outcome_ok=false; outcome_reason=error; timeline_model_entry={step: ma.plan_sections, calls: 1, failures: 1, total_seconds: 55.047, cost_usd: 0.0}",
+   "exit_code": 0,
+   "note": "该脚本会覆写 failure_timeline_check.json（原记录 total_seconds=55.062）；复核后已将文件恢复为原记录，本次重跑读数见本字段与 recomputed.timeline"
+  }
+ },
+ "recomputed": {
+  "health_and_identity": {
+   "date": "2026-12-22",
+   "model": "deepseek-v4.1-flash",
+   "base_url": "https://opencode.ai/zen/go/v1",
+   "backend_health": "ollama=true, dossier=true, backend=true",
+   "langgraph_health": "backend_port=8100, dossier_port=8790, langgraph_port=2024, assistant_id=fe096781-5601-53d2-b2f6-0d3403f7e9ca, model=deepseek-v4.1-flash, base_url=https://opencode.ai/zen/go/v1",
+   "consistent_across_all_summaries": true,
+   "stub_markers": {
+    "backend": "2 条（00:26:49、00:46:24），patch=FactCheckerAgent.run->forced_accept",
+    "langgraph": "2 条（00:46:29、00:46:31），patch=FactCheckerAgent.run->forced_accept",
+    "direct": "1 条（00:57:03），patch=FactCheckerAgent.run->forced_accept"
+   }
+  },
+  "copy_check": {
+   "copied_count": 5,
+   "target_equals_old_worktree_bytes": true,
+   "copied_files": [
+    "p143_b_dossier_server.py",
+    "p143_c_e2e_backend_multi_agent.py",
+    "p143_d_e2e_langgraph.py",
+    "expectations.json",
+    "stub_site/sitecustomize.py"
+   ],
+   "old_dir_git_diff_clean": true,
+   "old_dir_head": "67fffc3",
+   "source_hashes_match_copy_manifest": true,
+   "note": "旧目录相对 HEAD 无 git diff；旧 MANIFEST.json 有 8/82 项原始哈希不一致（均为行尾/CRLF 规范化差异，工作区未被改动），不影响目标与旧工作区逐字节一致"
+  },
+  "backend": {
+   "finished_at": "2026-12-22T00:38:38",
+   "wall_sec": 719.7,
+   "turn1": {
+    "wall_sec": 364.6,
+    "errors": 0,
+    "report_chars": 9027,
+    "snapshot_bytes": 22645,
+    "snapshot_canonical_bytes_match": true,
+    "research_id": "plan99-pe07-t1",
+    "session_id": "plan99-pe07-t1",
+    "parent_research_id": "",
+    "evidence": 5,
+    "citation_ids": [1, 2, 3, 4, 5],
+    "citations_continuous": true,
+    "reuse_evidence": 5,
+    "reuse_max_text": 153,
+    "sub_queries": 7,
+    "facets": 7,
+    "truncated": false
+   },
+   "followup": {
+    "status_code": 200,
+    "task_memory_used": true,
+    "task_memory_status": "used",
+    "content_chars": 247,
+    "has_citation_marker": true
+   },
+   "control_no_id": {
+    "status_code": 200,
+    "task_memory_used": false,
+    "task_memory_status": "no_id"
+   },
+   "turn2": {
+    "wall_sec": 333.1,
+    "errors": 0,
+    "report_chars": 9774,
+    "snapshot_bytes": 28007,
+    "snapshot_canonical_bytes_match": true,
+    "research_id": "plan99-pe07-t2",
+    "session_id": "plan99-pe07-t1",
+    "parent_research_id": "plan99-pe07-t1",
+    "evidence": 8,
+    "citation_ids": [1, 2, 3, 4, 5, 6, 7, 8],
+    "citations_continuous": true,
+    "reuse_enabled": true,
+    "reuse_source_research_id": "plan99-pe07-t1",
+    "skipped_retrieval_count": 7,
+    "reused_entries": 19,
+    "sub_queries": 7,
+    "facets": 4,
+    "truncated": false
+   }
+  },
+  "langgraph": {
+   "finished_at": "2026-12-22T00:55:53",
+   "wall_sec": 577.5,
+   "turn1": {
+    "wall_sec": 331.1,
+    "event_count": 11,
+    "report_chars": 8847,
+    "snapshot_present": true,
+    "research_id": "plan99-pe07-lg-t1",
+    "session_id": "plan99-pe07-lg-session",
+    "parent_research_id": "",
+    "reuse_before_status": 200,
+    "reuse_before": null,
+    "input_has_research_id_and_session_id": true,
+    "snapshot_submit_saved": true,
+    "report_get_session_id": "plan99-pe07-lg-session",
+    "followup_status": 200,
+    "followup_task_memory_used": true
+   },
+   "turn2": {
+    "wall_sec": 223.2,
+    "event_count": 11,
+    "report_chars": 8216,
+    "snapshot_present": true,
+    "research_id": "plan99-pe07-lg-t2",
+    "session_id": "plan99-pe07-lg-session",
+    "parent_research_id": "plan99-pe07-lg-t1",
+    "reuse_turn2_status": 200,
+    "reuse_enabled": true,
+    "reuse_source_research_id": "plan99-pe07-lg-t1",
+    "skipped_retrieval_count": 7,
+    "input_session_reuse_equals_reuse_payload": true,
+    "snapshot_submit_saved": true,
+    "report_get_session_id": "plan99-pe07-lg-session",
+    "report_get_parent_research_id": "plan99-pe07-lg-t1"
+   },
+   "cross_session": {
+    "status_code": 200,
+    "reuse": null
+   },
+   "timeline_json_present": false,
+   "final_state_has_costs": false
+  },
+  "direct": {
+   "ok": true,
+   "wall_sec": 301.6,
+   "report_chars": 9589,
+   "failure": null,
+   "has_costs": true,
+   "total_usd": 1.04114,
+   "by_step": {
+    "plan.merged": 0.056225,
+    "agent.select_role": 0.058675,
+    "report.write": 0.32136,
+    "report.answer_coverage": 0.166015,
+    "report.report_absences": 0.30859,
+    "ma.plan_sections": 0.019995,
+    "ma.write_final": 0.07591,
+    "ma.visualize": 0.03437
+   },
+   "by_step_count": 8,
+   "all_by_step_positive": true,
+   "sum_by_step": 1.04114,
+   "sum_minus_total": 0.0
+  },
+  "timeline": {
+   "files": [
+    "backend_outputs/run_1797870411_.../timeline.json",
+    "backend_outputs/run_1797870785_.../timeline.json",
+    "direct_outputs/run_1797872223_.../timeline.json"
+   ],
+   "count": 3,
+   "langgraph_timeline_count": 0,
+   "backend_turn1": {
+    "total_seconds": 363.407,
+    "model_entries": 9,
+    "model_calls": 14,
+    "model_failures": 0,
+    "model_cost_usd": 1.06744,
+    "steps_entries": 14
+   },
+   "backend_turn2": {
+    "total_seconds": 332.25,
+    "model_entries": 9,
+    "model_calls": 19,
+    "model_failures": 0,
+    "model_cost_usd": 0.96756,
+    "steps_entries": 14
+   },
+   "direct": {
+    "total_seconds": 301.172,
+    "model_entries": 8,
+    "model_calls": 13,
+    "model_failures": 0,
+    "model_cost_usd": 1.04114,
+    "steps_entries": 14,
+    "cost_summary_equals_direct_summary": true
+   },
+   "failure_test_rerun": {
+    "step": "ma.plan_sections",
+    "calls": 1,
+    "failures": 1,
+    "total_seconds": 55.047,
+    "cost_usd": 0.0,
+    "passed": true
+   },
+   "role_progress_in_timeline_json": false,
+   "role_progress_in_task_event_log": "outputs/task_1797870411_15209a3c1d.json 有 225 条事件，含 planning_research/parallel_research/review_feedback/writing_report/visualizing/publishing/initial_research 等进度；未复制进 evidence_170，也未被 p170_verify 检查"
+  }
+ },
+ "agreement_with_verify_result": true,
+ "shape_audit": {
+  "scope": "e9fc4c3..f27699f 与审查修复 66213bc、e7115ac 中 multi_agents/agents、gpt_researcher/events、gpt_researcher/tools/model_gateway.py、tests/multi_agents",
+  "hits": [],
+  "checked_patterns": [
+   "具体考题实体/词：霁垣、气象站、雨量、风速、翻转记录器、称重模块、强风、值班员、PE07",
+   "年份/指标词：2024/2025/2026年、同比、毛利率、营收、净利润",
+   "题面指代/题型分支字符串"
+  ],
+  "generic_only": [
+   "通用告知文案（正在规划/并行研究/事实核查未完成/修订未完成/未能生成说明）",
+   "用途标签 ma.plan_sections、ma.review、ma.revise、ma.fact_check、ma.visualize、ma.write_final、ma.revise_headers",
+   "配置常量 MAX_PARALLEL_SECTIONS 默认 4、思考模型 token 上限 65536（计划内已预注册）"
+  ],
+  "conclusion": "未发现按考题/实体/年份/指标/题型硬编码或分支；新增测试文件也未含考题词"
+ },
+ "issues": [
+  {
+   "severity": "中",
+   "item": "verify_result.frozen_commit 为 null",
+   "detail": "p170_verify.py 读取 run_meta.json 的 frozen_commit 字段，但 run_meta.json 只有 product_code_commit=e7115ac 和 frozen_head_when_runs_started=29b1d8c，没有 frozen_commit。数据未伪造，产品代码在 e7115ac..29b1d8c 及 e7115ac..HEAD 均无改动，但 verify_result 的冻结提交字段失实为空，收口时应修正字段读取。"
+  },
+  {
+   "severity": "中",
+   "item": "时间线验收检查覆盖弱于计划表述",
+   "detail": "p170_verify 的 e2e_timeline_present_and_records_model_steps 只要求至少存在 timeline 文件且 model/steps 计数>0，不检查‘七个角色的进度’是否记录。timeline.json 实际只聚合 STEP_END/MODEL_RESULT/TOOL_RESULT，不含多智能体 PROGRESS 播报；角色进度在仓库 outputs/task_1797870411_15209a3c1d.json 事件日志里，但未复制到 evidence_170。另 langgraph_outputs 无 timeline.json，LangGraph 最终状态也无 costs（因 multi_agents/agent.py 直接编译图、绕过 run_research_task；与计划非目标 2 只在总编出口附加 costs 一致，但 LangGraph 路径因此未覆盖 costs/timeline 验收）。"
+  },
+  {
+   "severity": "中低",
+   "item": "证据目录缺少计划第 6 节要求的 MANIFEST.json 与 tests/memory / 全量测试输出",
+   "detail": "plan 118 第 6 节列明证据目录需有 MANIFEST.json；第 9 节任务 5 列明 pytest tests/memory -q 与 pytest tests -q，但 evidence_170 只有 copy_manifest.json、deterministic_test_manifest.json 和定向 72 条输出。任务栏记录统一验证全量结果为 1332 passed / 6 failed（既有环境问题），但未落在本证据目录，且计划 118 任务 5 在任务栏仍为未勾选。"
+  },
+  {
+   "severity": "低",
+   "item": "direct_e2e_stdout.txt 非纯 UTF-8",
+   "detail": "第 185 字节起不是合法 UTF-8（子进程输出编码混杂，含 0xba 等字节）；summary.json/timeline.json 均正常 UTF-8 且独立解析通过。"
+  }
+ ],
+ "conclusion": "通过"
+}

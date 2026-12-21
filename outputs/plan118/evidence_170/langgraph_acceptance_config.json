@@ -1,0 +1,10 @@
+{
+  "python_version": "3.11",
+  "dependencies": [
+    "./multi_agents"
+  ],
+  "graphs": {
+    "agent": "./multi_agents/agent.py:graph"
+  },
+  "env": "E:\\GPT Researcher\\outputs\\plan118\\evidence_170\\work\\langgraph_env.env"
+}

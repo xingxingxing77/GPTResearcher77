@@ -1,0 +1,15 @@
+{
+ "plan": "118",
+ "date": "2026-12-22",
+ "product_code_commit": "e7115ac",
+ "frozen_head_when_runs_started": "29b1d8c",
+ "note": "验证运行期间只有测试/文档/证据提交（8dd0326、50300fc），产品代码未变",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-22"
+ },
+ "task": "PE07 (fixed sample from plan101/99 e2e scripts)",
+ "fact_check_handling": "固定放行事实核查（plan99 stub_site，验收工装，不改产品）",
+ "frozen_commit": "e7115ac"
+}

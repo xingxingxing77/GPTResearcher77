@@ -1,0 +1,165 @@
+{
+  "task_id": "plan99-pe07-t1",
+  "started_at": "2026-12-22T00:26:51.691162",
+  "ended_at": "2026-12-22T00:32:55.472576",
+  "total_seconds": 363.766,
+  "steps": [
+    {
+      "step": "mcp.warmup",
+      "calls": 2,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "plan.warmup_search",
+      "calls": 2,
+      "total_seconds": 1.109,
+      "max_seconds": 1.093
+    },
+    {
+      "step": "plan.merged",
+      "calls": 2,
+      "total_seconds": 23.781,
+      "max_seconds": 17.843
+    },
+    {
+      "step": "research.sub_query",
+      "calls": 7,
+      "total_seconds": 0.064,
+      "max_seconds": 0.016
+    },
+    {
+      "step": "research.sub_queries",
+      "calls": 2,
+      "total_seconds": 0.032,
+      "max_seconds": 0.016
+    },
+    {
+      "step": "recovery.retry",
+      "calls": 2,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.variants",
+      "calls": 2,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "agent.selection",
+      "calls": 2,
+      "total_seconds": 16.687,
+      "max_seconds": 8.547
+    },
+    {
+      "step": "recovery.weak_evidence",
+      "calls": 2,
+      "total_seconds": 3.594,
+      "max_seconds": 3.156
+    },
+    {
+      "step": "recovery.semantic_reuse",
+      "calls": 2,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.llm_rewrite",
+      "calls": 2,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "report.write",
+      "calls": 2,
+      "total_seconds": 103.672,
+      "max_seconds": 59.422
+    },
+    {
+      "step": "report.answer_coverage",
+      "calls": 2,
+      "total_seconds": 195.766,
+      "max_seconds": 107.719
+    },
+    {
+      "step": "report.declaration",
+      "calls": 2,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    }
+  ],
+  "model": [
+    {
+      "step": "plan.merged",
+      "calls": 2,
+      "total_seconds": 23.781,
+      "failures": 0,
+      "cost_usd": 0.062405
+    },
+    {
+      "step": "agent.select_role",
+      "calls": 2,
+      "total_seconds": 16.671,
+      "failures": 0,
+      "cost_usd": 0.02947
+    },
+    {
+      "step": "report.write",
+      "calls": 2,
+      "total_seconds": 103.485,
+      "failures": 0,
+      "cost_usd": 0.249485
+    },
+    {
+      "step": "report.answer_coverage",
+      "calls": 2,
+      "total_seconds": 31.75,
+      "failures": 0,
+      "cost_usd": 0.122105
+    },
+    {
+      "step": "report.answer_slots_retry",
+      "calls": 1,
+      "total_seconds": 13.094,
+      "failures": 0,
+      "cost_usd": 0.036985
+    },
+    {
+      "step": "report.report_absences",
+      "calls": 2,
+      "total_seconds": 150.876,
+      "failures": 0,
+      "cost_usd": 0.43394
+    },
+    {
+      "step": "ma.plan_sections",
+      "calls": 1,
+      "total_seconds": 3.718,
+      "failures": 0,
+      "cost_usd": 0.01847
+    },
+    {
+      "step": "ma.write_final",
+      "calls": 1,
+      "total_seconds": 21.609,
+      "failures": 0,
+      "cost_usd": 0.0738
+    },
+    {
+      "step": "ma.visualize",
+      "calls": 1,
+      "total_seconds": 9.485,
+      "failures": 0,
+      "cost_usd": 0.04078
+    }
+  ],
+  "tools": [
+    {
+      "tool": "search.custom",
+      "calls": 7,
+      "total_seconds": 0.064,
+      "failures": 0
+    }
+  ]
+}

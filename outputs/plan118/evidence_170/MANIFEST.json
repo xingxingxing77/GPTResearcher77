@@ -1,0 +1,432 @@
+{
+ "evidence_dir": "E:\\GPT Researcher\\outputs\\plan118\\evidence_170",
+ "generated_at": "2026-12-22T01:25:52",
+ "count": 85,
+ "files": [
+  {
+   "path": "backend_chat_control_no_id.json",
+   "bytes": 1039,
+   "sha256": "da863e0e70a17927ad2dc524cb183e038dfadcd8cca372a41b048a8c276cb906"
+  },
+  {
+   "path": "backend_e2e_stdout.txt",
+   "bytes": 8548,
+   "sha256": "2764dded0581cd4efee4fef64009f9ecbe549fabe0c73233e3eafeb690c2aa4c"
+  },
+  {
+   "path": "backend_e2e_summary.json",
+   "bytes": 8546,
+   "sha256": "408ac76ca0412c17e941016f69844d55a7f19830123d0473712806fb9eb18636"
+  },
+  {
+   "path": "backend_followup.json",
+   "bytes": 997,
+   "sha256": "4e7f03ddaca418f2e8d3ec5e7e181275a2388db4a3106d39a773b15e209fab1f"
+  },
+  {
+   "path": "backend_outputs/run_1797870411_请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检/a9c1638df43b411886b37b6af890ff8b.md",
+   "bytes": 20484,
+   "sha256": "e2e42d88a34de63313beb5074e272c00e25a38154a701a9f258065d7b3d652b5"
+  },
+  {
+   "path": "backend_outputs/run_1797870411_请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检/f8b0ab5680a440e5abc8f3ef008fcd61.docx",
+   "bytes": 42522,
+   "sha256": "35bd07088cf340b64403970631cdc3422434a10c8b32fbf38f77b447f7529a60"
+  },
+  {
+   "path": "backend_outputs/run_1797870411_请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检/timeline.json",
+   "bytes": 3480,
+   "sha256": "806c1995fdd0ed9dd0d4a817497957f71afcb56741b13863a995e075219c5776"
+  },
+  {
+   "path": "backend_outputs/run_1797870785_霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？/92c0ea013d7f495b9d3096c3fe971767.docx",
+   "bytes": 42060,
+   "sha256": "c47fce6761ae3b87d2d9c24f46562074f1d52c46df30805fb4cdac1af225350d"
+  },
+  {
+   "path": "backend_outputs/run_1797870785_霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？/bf84f0fe590c475193485c79deac4fba.md",
+   "bytes": 18621,
+   "sha256": "83b7b4fc794e713027c76e4bcc4f720862b36bfee358758d55f50dfcaf89679b"
+  },
+  {
+   "path": "backend_outputs/run_1797870785_霁垣小型气象站的雨量桶是否配有机械翻转记录器？风速杯每轮巡检清洁几枚？/timeline.json",
+   "bytes": 3471,
+   "sha256": "5850a57b5ac8e8376af0105d9f5dbb5a2eb5a8320c93f6d90291d7c37583e339"
+  },
+  {
+   "path": "backend_turn1_report.md",
+   "bytes": 20484,
+   "sha256": "e2e42d88a34de63313beb5074e272c00e25a38154a701a9f258065d7b3d652b5"
+  },
+  {
+   "path": "backend_turn1_snapshot.json",
+   "bytes": 24887,
+   "sha256": "ece782dc1cdf116a1b0de2f4236ca986b28df3c7fc1a39d049a3d32a277f2105"
+  },
+  {
+   "path": "backend_turn1_ws.json",
+   "bytes": 770,
+   "sha256": "05de78d5dfcb1cbb0f414974b0be02130ddf70931badfb63d152bc9318ab8420"
+  },
+  {
+   "path": "backend_turn2_report.md",
+   "bytes": 18621,
+   "sha256": "83b7b4fc794e713027c76e4bcc4f720862b36bfee358758d55f50dfcaf89679b"
+  },
+  {
+   "path": "backend_turn2_snapshot.json",
+   "bytes": 31650,
+   "sha256": "009a58795ec80dd5acd026e5c53f54040657a53b047fe6fddcb5e008ebf29cce"
+  },
+  {
+   "path": "backend_turn2_ws.json",
+   "bytes": 738,
+   "sha256": "4c1c8f5775ec485a825773a175ae52d0d5b199c88126ae074e2cf93c2223cfa4"
+  },
+  {
+   "path": "copy_manifest.json",
+   "bytes": 1388,
+   "sha256": "675b94b1ae86fe176aafcddd4cd11c8b6b5ac3f0559e4a592a469f436e1c006e"
+  },
+  {
+   "path": "deterministic_test_manifest.json",
+   "bytes": 931,
+   "sha256": "746211ded87966eb8cff34ffcefe138f395efba578bd7008409bcaf88e42b465"
+  },
+  {
+   "path": "deterministic_tests_stdout.txt",
+   "bytes": 2194,
+   "sha256": "2e46531d7102da661e4f9c7ff936097f42a56bd8b3a24b8242191f09d3ec83e2"
+  },
+  {
+   "path": "direct_e2e_stdout.txt",
+   "bytes": 25698,
+   "sha256": "adc6e8968b529f691f8bcb1e158f7a0f7c3c1a5cff10fba8b54ba366ce4fd7c7"
+  },
+  {
+   "path": "direct_e2e_summary.json",
+   "bytes": 1251,
+   "sha256": "613f8f781cfa414a30bda8c01da2f1c70dc5c735c0754a56e1f3467de02f25dd"
+  },
+  {
+   "path": "direct_output_dirs.json",
+   "bytes": 594,
+   "sha256": "7297d5da1145535315b3a2dbac2b57941ef8a16e6e33ce74a72026030475bde5"
+  },
+  {
+   "path": "direct_outputs/run_1797872223_请核对霁垣小型气象站的三项现场记录：雨量桶是否配有机械翻转记录器、风速杯每轮巡检/timeline.json",
+   "bytes": 3311,
+   "sha256": "2870955c83b8bb33245a7bcf23ab4081474ae89c53b70ca02f56920503a2cdb6"
+  },
+  {
+   "path": "evidence_notes.md",
+   "bytes": 2021,
+   "sha256": "be9f5086f156a79e53f18fa69b134514506e745c0d014d0c573fb5461c89d6f9"
+  },
+  {
+   "path": "expectations.json",
+   "bytes": 3509,
+   "sha256": "3d662d9bc3a1b61fc9e628db15e7749295c08201d45f0b53404addd2dd9e5a3c"
+  },
+  {
+   "path": "failure_timeline_check.json",
+   "bytes": 292,
+   "sha256": "89bf9ae392e4b34aefcac76c3da4292a7067475e05bf87a0b03051800f8c08d9"
+  },
+  {
+   "path": "full_tests_stdout.txt",
+   "bytes": 28279,
+   "sha256": "dd685cd9218d42ece5ae99f39ea8363eaa9cb9fa2157698071214838178c0837"
+  },
+  {
+   "path": "health_plan99_backend.json",
+   "bytes": 164,
+   "sha256": "e2455d20d68f246a761ced1a8b45446344a08d26422e4814bfe2e724cb7109f0"
+  },
+  {
+   "path": "health_plan99_langgraph.json",
+   "bytes": 342,
+   "sha256": "120ac02d06d909511f083d4601af88bafe56b0114f2b4b069a2b9c17513d3df9"
+  },
+  {
+   "path": "independent_recheck.json",
+   "bytes": 10498,
+   "sha256": "6c9fa87b0889b4f8e3a6d138a6f09899abe034e116edee461ea418b10def4efc"
+  },
+  {
+   "path": "langgraph_acceptance_config.json",
+   "bytes": 237,
+   "sha256": "74f64fe7573ac636d537fde68c54d4db0a4e552caf4d671f1bcaabf316f0cda3"
+  },
+  {
+   "path": "langgraph_cross_session_reuse.json",
+   "bytes": 129,
+   "sha256": "09e45038595cd9bdfc32cf0cc46f05adb68ae86d32700b576549e09ad123ecbb"
+  },
+  {
+   "path": "langgraph_e2e_stdout.txt",
+   "bytes": 51687,
+   "sha256": "d31e4f2d200513e59f7faf96d727f511031a6ef1632b05e928d1534de0f8128b"
+  },
+  {
+   "path": "langgraph_e2e_summary.json",
+   "bytes": 51685,
+   "sha256": "d715e52602b130fc5ce1323e91ffb9d4a3e5201586fccb9dadfcfe83fbf4ff7b"
+  },
+  {
+   "path": "langgraph_outputs/run_1797871593_AI 是否处于炒作周期？/27b959c1eef54d95be1789c06b4f34a5.md",
+   "bytes": 17352,
+   "sha256": "c5b6e1d1ea3d23eafe7e3e8b550a63c0ffaad5bdf4a8198ef1ce8a010447632b"
+  },
+  {
+   "path": "langgraph_outputs/run_1797871593_AI 是否处于炒作周期？/34df03b6e4b54ea0a0b174e048546f13.docx",
+   "bytes": 41707,
+   "sha256": "1c54ff8112ae8914b797ef181cd8a4b1603b49922a13a73a013f78123f4e2757"
+  },
+  {
+   "path": "langgraph_outputs/run_1797871593_AI 是否处于炒作周期？/5a92dcade9344524a7b06bcfc0480f7d.md",
+   "bytes": 19436,
+   "sha256": "50285ce0f11d7c8ca23f392ca1c5c4bcb1c317af464e1393a78f85e5f6d70c24"
+  },
+  {
+   "path": "langgraph_outputs/run_1797871593_AI 是否处于炒作周期？/b0a97cdd92104d8da7f4abb9e38355c2.docx",
+   "bytes": 42188,
+   "sha256": "d0075137f94edd688482f1da3b602ebc80a631be96461c3140cc95dd9f8163e7"
+  },
+  {
+   "path": "langgraph_reuse_before_turn1.json",
+   "bytes": 131,
+   "sha256": "f10a98475de4f8bcc367a1e9e6abd8fc57b4afb27ff404162a0561d03d98aecd"
+  },
+  {
+   "path": "langgraph_reuse_turn2.json",
+   "bytes": 5564,
+   "sha256": "5c08b667ab84e47a44bb42a772a975378b7bf14c535202bfdbdb21fc5a0c5d6f"
+  },
+  {
+   "path": "langgraph_turn1_final_state.json",
+   "bytes": 123551,
+   "sha256": "fcca0b6e9ef7e75a97d57e4a56096e34c17179d26482ca75129d5f08e229b5f8"
+  },
+  {
+   "path": "langgraph_turn1_followup.json",
+   "bytes": 1008,
+   "sha256": "d4a71f5dce7e1c7672e000111ce2b198b969d0bc3ab4ea0a78269d665ea1b590"
+  },
+  {
+   "path": "langgraph_turn1_input.json",
+   "bytes": 891,
+   "sha256": "d54188f5267582205be934bb62a4a8ff6eb6f02e9dda875afbbad4729bceca1b"
+  },
+  {
+   "path": "langgraph_turn1_report_get.json",
+   "bytes": 19944,
+   "sha256": "bbdf5f2ef7fe70f581a90607b0d3596a8df10b8c1a6f61fbc1c5071ff2462e56"
+  },
+  {
+   "path": "langgraph_turn1_report_save.json",
+   "bytes": 91,
+   "sha256": "f268a1518d252cd4b6268eac11d69ab55eb5a4df1cfaca2ec7bbf8dedeea9a63"
+  },
+  {
+   "path": "langgraph_turn1_run.json",
+   "bytes": 46995,
+   "sha256": "c803b1de7afea144193cb2fcde48bbcfc1619889bbeaf64ac62a981c9f01f78c"
+  },
+  {
+   "path": "langgraph_turn1_snapshot_submit.json",
+   "bytes": 79,
+   "sha256": "5dd11a0f6629900376d0e81dd33608df88848fa8945ebf54e22a80aeb5c1f8fd"
+  },
+  {
+   "path": "langgraph_turn2_final_state.json",
+   "bytes": 130773,
+   "sha256": "1c37d2a940e6453ea051ffd3400b8f934eff201ffd88199885c6eff9d63dd789"
+  },
+  {
+   "path": "langgraph_turn2_input.json",
+   "bytes": 6304,
+   "sha256": "a2dd7154055d6b8a66cc436b7783b109229b1284e08280dabb9575a068c5bc0a"
+  },
+  {
+   "path": "langgraph_turn2_report_get.json",
+   "bytes": 17826,
+   "sha256": "1f82587be1e56be19b7bc73936e349221be24b9a87b923fd603e62e00aed53df"
+  },
+  {
+   "path": "langgraph_turn2_report_save.json",
+   "bytes": 91,
+   "sha256": "fb143e98c901a716ef9877890905951133f823c6397fa1c5328b3efe9f99c70e"
+  },
+  {
+   "path": "langgraph_turn2_run.json",
+   "bytes": 46689,
+   "sha256": "3502490371d0256dc40a54d7a331f43a83702d3bd1593217b10a932254b2ec86"
+  },
+  {
+   "path": "langgraph_turn2_snapshot_submit.json",
+   "bytes": 79,
+   "sha256": "5dd11a0f6629900376d0e81dd33608df88848fa8945ebf54e22a80aeb5c1f8fd"
+  },
+  {
+   "path": "memory_tests_stdout.txt",
+   "bytes": 5621,
+   "sha256": "92070bf1af24b3e44ebb300cd5112ebf4409e6a6928c268595329ff0b2cf875b"
+  },
+  {
+   "path": "p143_b_dossier_server.py",
+   "bytes": 2352,
+   "sha256": "b1d18b4130c48027507fed8672c975eb4d29b97b93e4102d3b39f8d541037915"
+  },
+  {
+   "path": "p143_c_e2e_backend_multi_agent.py",
+   "bytes": 17912,
+   "sha256": "0cf624e454ce2a202bfb4d35ecb05fd0bffd006341b2d8f0dfaab0057a07ecdb"
+  },
+  {
+   "path": "p143_d_e2e_langgraph.py",
+   "bytes": 25220,
+   "sha256": "268185aa6cd498b235b6bbbeac2749a1acb49ff663033ff08a337dfa1513cc05"
+  },
+  {
+   "path": "p170_direct_costs.py",
+   "bytes": 10196,
+   "sha256": "7615a4a3ec97899c5055394750c614e59d0b5b129de02249670efd6a09e3cd71"
+  },
+  {
+   "path": "p170_failure_timeline_check.py",
+   "bytes": 2244,
+   "sha256": "2b3e09a883187dc485a1631542bad35f9989aa79de94f44068cc4a4e1bbea821"
+  },
+  {
+   "path": "p170_verify.py",
+   "bytes": 13845,
+   "sha256": "ff05ba35d753daa6feb1e0e19d9bed88fd1d3010f702a7c68d6dd8256f5969ae"
+  },
+  {
+   "path": "run_meta.json",
+   "bytes": 555,
+   "sha256": "4576e977b25a48560edca31a3622b41a16fbb3ce6ac1ccd2d443aaf7119a699d"
+  },
+  {
+   "path": "stub_marker_backend.jsonl",
+   "bytes": 310,
+   "sha256": "8b5f7e919f0b2147d40af7d4680ae896178102a6afc83916e342b76a51e72922"
+  },
+  {
+   "path": "stub_marker_direct.jsonl",
+   "bytes": 287,
+   "sha256": "9afbba01816b23553b733c6fb295d3cb4e05b656c4c3ebb9f8c51c21c39d4ffa"
+  },
+  {
+   "path": "stub_marker_langgraph.jsonl",
+   "bytes": 346,
+   "sha256": "7fda5d6e9d5b9f309ffd648a7f595f382b587aba758a713244a9db0d49b272e1"
+  },
+  {
+   "path": "stub_site/sitecustomize.py",
+   "bytes": 1250,
+   "sha256": "2532a08c1daee2ed01dffe20759f0a4d31a6d7ce83ecfcf84581e14044f8a53c"
+  },
+  {
+   "path": "task_1797870411_15209a3c1d.json",
+   "bytes": 295979,
+   "sha256": "4c9bf80764dd07a75cd85c08e00433d6b40ea37643e1c433d8f942479f83becf"
+  },
+  {
+   "path": "task_1797870411_15209a3c1d_timeline.json",
+   "bytes": 3484,
+   "sha256": "29bd0f7c7c75c3a7a3efec9197d4b9583dcb6bfa5025a440a54ac6ff825df203"
+  },
+  {
+   "path": "task_1797870785_02f7d7966b.json",
+   "bytes": 307498,
+   "sha256": "ec79037a66f4e4a1af65903e01795b47272633ec4616bd1d9713a56405ef59a5"
+  },
+  {
+   "path": "task_1797870785_02f7d7966b_timeline.json",
+   "bytes": 3476,
+   "sha256": "956d1022979e796d6cd6e818b9fc2e66dc15651e335d174fc66a48709e07019b"
+  },
+  {
+   "path": "verify_result.json",
+   "bytes": 17708,
+   "sha256": "6997e7bfbca79dc71e2ce572790807d7f698cd2f8681b8abd1f0876431befaf0"
+  },
+  {
+   "path": "work/backend.log",
+   "bytes": 300753,
+   "sha256": "e5419fdf5c865abd57b15e30e69ae05be66f950f17586fcf5a4bb02a52126111"
+  },
+  {
+   "path": "work/backend_langgraph.log",
+   "bytes": 3709,
+   "sha256": "39e5f7aededcbf939e0e09979f81d5a4292f00be2d7fdd192f6b1343e22dbfe7"
+  },
+  {
+   "path": "work/dossier/server.jsonl",
+   "bytes": 9037,
+   "sha256": "671ff33c29ce18d3cae106012f6a50b544f4e84ce7d07cbff27ed86e8b8d48dd"
+  },
+  {
+   "path": "work/dossier_server.log",
+   "bytes": 103,
+   "sha256": "aa8c069ef0a7836d0519e88d45cb8144f291684edd345510d134c49be8ca12f1"
+  },
+  {
+   "path": "work/langgraph_dev.log",
+   "bytes": 112386,
+   "sha256": "186c24269b398afc0ecc436b0a33d4b28d27e265a593b88e5dc2baf2be9c0d4d"
+  },
+  {
+   "path": "work/langgraph_env.env",
+   "bytes": 9349,
+   "sha256": "e51ea63166f488649177356f44e0babcc23e956c3a11510d47942e9674807971"
+  },
+  {
+   "path": "work/multi_agents_task.json",
+   "bytes": 609,
+   "sha256": "306eda447ffb9af01e9173f1a2c52356e665c547d9d80d1eff31c7a5598585f1"
+  },
+  {
+   "path": "work/ollama_serve.log",
+   "bytes": 71393,
+   "sha256": "3c03f726cb461032bb31e5a01110eef705cf3cf066bd61100ee23f08eb47d0cd"
+  },
+  {
+   "path": "work/reports.json",
+   "bytes": 37626,
+   "sha256": "bdcb606a0f654a5ec9ae456bd3f593ea18d178a1b8efa56ef43bb95ecc184b58"
+  },
+  {
+   "path": "work/task_memory.json",
+   "bytes": 100385,
+   "sha256": "cdb866868a1c7148ee88a2de4a40522b78e493805bd57c3cd52fa62d7a567bf0"
+  },
+  {
+   "path": "work_direct/dossier/server.jsonl",
+   "bytes": 2575,
+   "sha256": "c798476f29fae43eff445558d13a24e70ce7e40a6008eab8ecde48e03a311806"
+  },
+  {
+   "path": "work_direct/dossier_server.log",
+   "bytes": 103,
+   "sha256": "aa8c069ef0a7836d0519e88d45cb8144f291684edd345510d134c49be8ca12f1"
+  },
+  {
+   "path": "work_direct/multi_agents_task.json",
+   "bytes": 609,
+   "sha256": "306eda447ffb9af01e9173f1a2c52356e665c547d9d80d1eff31c7a5598585f1"
+  },
+  {
+   "path": "work_direct/ollama_serve.log",
+   "bytes": 39161,
+   "sha256": "4c8b7b9d527aeafb342edfca0df52abc03f9d5a1ec24dbc6e9de1fa2eaf83839"
+  },
+  {
+   "path": "work_direct/worker_args.json",
+   "bytes": 86,
+   "sha256": "2d7467c5c2e74c833bd1dd8fe0d6326fbfca6fac128544001a9ad41ace03c5be"
+  }
+ ]
+}

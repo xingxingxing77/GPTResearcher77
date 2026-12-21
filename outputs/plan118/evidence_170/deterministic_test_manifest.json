@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-22",
+ "command": "pytest tests/multi_agents tests/test_multi_agents_*.py tests/test_new_agents.py tests/memory/test_multi_agent_fact_loop.py tests/memory/test_working_memory_multi_agent_task_memory.py -q",
+ "result": "72 passed, 1 warning in 2.74s",
+ "exit_code": 0,
+ "files": [
+  "tests/multi_agents",
+  "tests/test_multi_agents_draft_revisions.py",
+  "tests/test_multi_agents_fact_revisions.py",
+  "tests/test_multi_agents_feedback_history.py",
+  "tests/test_multi_agents_partial_replan.py",
+  "tests/test_multi_agents_plan_revisions.py",
+  "tests/test_multi_agents_workflow_smoke.py",
+  "tests/test_new_agents.py",
+  "tests/memory/test_multi_agent_fact_loop.py",
+  "tests/memory/test_working_memory_multi_agent_task_memory.py"
+ ],
+ "note": "失败路径与事件/时间线单测已包含在 tests/multi_agents/test_ma_failures.py、test_ma_concurrency.py、test_ma_parity.py 等文件中"
+}
