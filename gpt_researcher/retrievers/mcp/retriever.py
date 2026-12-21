@@ -17,6 +17,8 @@ except ImportError:
     HAS_MCP_ADAPTERS = False
 
 from ...mcp.client import MCPClientManager
+from ...tools.adapters.search import ErrorSignalMixin
+from ...tools.contract import ToolStatus
 from ...mcp.tool_selector import MCPToolSelector
 from ...mcp.research import MCPResearchSkill
 from ...mcp.streaming import MCPStreamer
@@ -24,7 +26,7 @@ from ...mcp.streaming import MCPStreamer
 logger = logging.getLogger(__name__)
 
 
-class MCPRetriever:
+class MCPRetriever(ErrorSignalMixin):
     """
     GPT Researcher 的 Model Context Protocol (MCP) 检索器。
     
@@ -65,6 +67,7 @@ class MCPRetriever:
         self.query_domains = query_domains or []
         self.websocket = websocket
         self.researcher = researcher
+        self._reset_outcome()
         
         # 从 researcher 实例中提取 mcp_configs 与配置
         self.mcp_configs = self._get_mcp_configs()
@@ -122,11 +125,13 @@ class MCPRetriever:
         Returns:
             List[Dict[str, str]]: 搜索结果。
         """
+        self._reset_outcome()
         # 检查是否有服务器配置
         if not self.mcp_configs:
             error_msg = "没有可用的 MCP 服务器配置。请向 GPTResearcher 传入 mcp_configs 参数。"
             logger.error(error_msg)
             await self.streamer.stream_error("缺少服务器配置，MCP 检索器无法继续。")
+            self.last_outcome = ToolStatus.NOT_CONFIGURED
             return []  # 返回空而不是抛异常，以便研究流程继续
             
         # 记录日志，便于调试集成流程
@@ -139,7 +144,7 @@ class MCPRetriever:
             
             if not all_tools:
                 await self.streamer.stream_warning("没有可用的 MCP 工具，跳过 MCP 研究")
-                return []
+                return self._empty()
             
             # 阶段 2：选出最相关的工具
             await self.streamer.stream_stage_start("阶段 2", "挑选最相关的工具")
@@ -147,7 +152,7 @@ class MCPRetriever:
             
             if not selected_tools:
                 await self.streamer.stream_warning("未选出相关工具，跳过 MCP 研究")
-                return []
+                return self._empty()
             
             # 阶段 3：用选中的工具开展研究
             await self.streamer.stream_stage_start("阶段 3", "使用选中的工具开展研究")
@@ -184,12 +189,12 @@ class MCPRetriever:
                     remaining_content = sum(len(result.get("body", "")) for result in results[3:])
                     logger.debug(f"…… 另有 {remaining_results} 条结果（{remaining_content:,} 字符）")
                     
-            return results
+            return results or self._empty()
             
         except Exception as e:
             logger.error(f"MCP 搜索出错：{e}")
             await self.streamer.stream_error(f"MCP 搜索出错：{str(e)}")
-            return []
+            return self._fail(e)
         finally:
             # 搜索结束后确保清理客户端
             try:
@@ -209,11 +214,13 @@ class MCPRetriever:
         Returns:
             List[Dict[str, str]]: 搜索结果。
         """
+        self._reset_outcome()
         # 检查是否有服务器配置
         if not self.mcp_configs:
             error_msg = "没有可用的 MCP 服务器配置。请向 GPTResearcher 传入 mcp_configs 参数。"
             logger.error(error_msg)
             self.streamer.stream_log_sync("❌ 缺少服务器配置，MCP 检索器无法继续。")
+            self.last_outcome = ToolStatus.NOT_CONFIGURED
             return []  # 返回空而不是抛异常，以便研究流程继续
             
         # 记录日志，便于调试集成流程
@@ -293,7 +300,7 @@ class MCPRetriever:
             logger.error(f"MCP 搜索出错：{e}")
             self.streamer.stream_log_sync(f"❌ MCP 搜索出错：{str(e)}")
             # 返回空结果而不是抛异常，以便研究流程继续
-            return []
+            return self._fail(e)
 
     async def _get_all_tools(self) -> List:
         """
