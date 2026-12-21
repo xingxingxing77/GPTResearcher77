@@ -1,45 +1,108 @@
 """
 GPT Researcher 的工具调用 LLM 工具
 
-本模块基于 LangChain 的统一接口，提供与提供商无关的工具调用能力。
-任何支持函数调用的 LLM 提供商都可以无缝使用这些工具。
+本模块基于统一的工具循环（计划 112），提供与提供商无关的工具调用能力。
 """
 
-import asyncio
+import inspect
 import logging
+from types import SimpleNamespace
 from typing import Any, Dict, List, Tuple, Callable, Optional
-from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
-from langchain_core.tools import tool
 
-from .costs import calculate_llm_cost
+from pydantic import BaseModel, ConfigDict, create_model
+
 from .llm import create_chat_completion
+from ..tools.contract import ToolKind
+from ..tools.executor import RunContext, ToolExecutor
+from ..tools.model_gateway import ModelGateway, ModelTier
+from ..tools.tool_loop import (
+    FunctionLoopTool,
+    result_text_for_model,
+    run_tool_loop,
+)
 
 logger = logging.getLogger(__name__)
 
+SEARCH_TOOL_NAME = "search_tool"
+SEARCH_TOOL_DESCRIPTION = "当需要当前上下文之外的最新事件或网络信息时，执行网络搜索"
 
-def _track_response_cost(
-    *,
-    llm_provider: str | None,
-    model: str | None,
-    input_payload: Any,
-    response_message: Any,
-    request_options: Dict[str, Any],
-    cost_callback: Callable | None,
-) -> None:
-    if not cost_callback:
-        return
 
-    response_content = getattr(response_message, "content", "") or ""
-    llm_costs = calculate_llm_cost(
-        llm_provider=llm_provider,
-        model=model,
-        input_content=str(input_payload),
-        output_content=str(response_content),
-        response_metadata=getattr(response_message, "response_metadata", None),
-        usage_metadata=getattr(response_message, "usage_metadata", None),
-        request_options=request_options,
+class _SearchToolArgs(BaseModel):
+    model_config = ConfigDict(title=SEARCH_TOOL_NAME)
+    query: str
+
+
+def _format_search_result(raw: Any, query: str = "") -> str:
+    """把 quick_search 的原始返回整理成给模型看的文字（与原 search_tool 一致）。"""
+    if raw and isinstance(raw, dict) and "results" in raw:
+        lines = [f"搜索查询 '{query}' 的结果：\n\n"]
+        for result in (raw.get("results") or [])[:5]:
+            if not isinstance(result, dict):
+                continue
+            content = str(result.get("content", "") or "")[:300]
+            lines.append(f"标题：{result.get('title', '')}\n")
+            lines.append(f"内容：{content}……\n")
+            lines.append(f"URL：{result.get('url', '')}\n\n")
+        return "".join(lines)
+    return f"未找到与 {query} 相关的搜索结果"
+
+
+def _args_model_from_schema(name: str, parameter_schema: Optional[Dict] = None):
+    if isinstance(parameter_schema, type) and issubclass(parameter_schema, BaseModel):
+        return parameter_schema
+    schema = parameter_schema if isinstance(parameter_schema, dict) else {}
+    properties = schema.get("properties") if isinstance(schema.get("properties"), dict) else {}
+    required = set(schema.get("required") or [])
+    type_map = {
+        "string": str,
+        "integer": int,
+        "number": float,
+        "boolean": bool,
+        "array": list,
+        "object": dict,
+    }
+    fields: Dict[str, Any] = {}
+    for key, spec in properties.items():
+        spec = spec if isinstance(spec, dict) else {}
+        python_type = type_map.get(str(spec.get("type") or ""), Any)
+        default = ... if key in required else None
+        fields[key] = (python_type, default)
+    model_name = f"{name or 'custom'}_args"
+    return create_model(model_name, **fields)
+
+
+def _as_loop_tool(tool: Any) -> Any:
+    """兼容旧调用方传入的 LangChain 工具；已是循环工具（异步 run）则原样返回。"""
+    if inspect.iscoroutinefunction(getattr(tool, "run", None)) and hasattr(tool, "args_schema"):
+        return tool
+    name = getattr(tool, "name", "tool")
+    description = getattr(tool, "description", "") or ""
+    args_schema = getattr(tool, "args_schema", None)
+    if not (isinstance(args_schema, type) and issubclass(args_schema, BaseModel)):
+        if isinstance(args_schema, dict):
+            args_schema = _args_model_from_schema(name, args_schema)
+        else:
+            raw_args = getattr(tool, "args", None)
+            args_schema = _args_model_from_schema(name, raw_args if isinstance(raw_args, dict) else {})
+
+    async def _invoke(args: dict):
+        if hasattr(tool, "ainvoke"):
+            return await tool.ainvoke(args)
+        if hasattr(tool, "invoke"):
+            return tool.invoke(args)
+        result = tool(**args)
+        if inspect.isawaitable(result):
+            return await result
+        return result
+
+    return FunctionLoopTool(
+        name,
+        description,
+        args_schema,
+        _invoke,
+        kind=ToolKind.SEARCH,
+        model_text=str,
     )
-    cost_callback(llm_costs)
 
 
 async def create_chat_completion_with_tools(
@@ -52,17 +115,15 @@ async def create_chat_completion_with_tools(
     llm_kwargs: Dict[str, Any] | None = None,
     cost_callback: Callable = None,
     websocket: Any | None = None,
+    on_tool_result: Callable[[str, dict, Any], None] | None = None,
     **kwargs
 ) -> Tuple[str, List[Dict[str, Any]]]:
     """
-    创建支持跨所有 LLM 提供商的工具调用聊天补全。
-    
-    该函数使用 LangChain 的 bind_tools() 以提供商无关的方式启用函数调用。
-    AI 会自主决定何时以及如何使用工具。
-    
+    创建支持跨所有 LLM 提供商的工具调用聊天补全（一轮工具调用 + 一次最终补全）。
+
     Args:
         messages: 包含 role 和 content 的聊天消息列表
-        tools: LangChain 工具函数列表（用 @tool 装饰）
+        tools: 工具列表（循环工具或旧的 LangChain 工具）
         model: 要使用的模型（来自配置）
         temperature: 生成温度
         max_tokens: 生成的最大 token 数
@@ -70,148 +131,52 @@ async def create_chat_completion_with_tools(
         llm_kwargs: 其他 LLM 关键字参数
         cost_callback: 成本统计回调函数
         websocket: 可选的流式输出 websocket
+        on_tool_result: 每执行完一个工具调用时的回调 (工具名, 参数, 原始返回)
         **kwargs: 其他参数
-        
+
     Returns:
         (response_content, tool_calls_metadata) 元组
-        
-    Raises:
-        Exception: 工具调用失败时，回退到不启用工具的普通补全
     """
+    loop_tools = []
+    for tool in tools or []:
+        try:
+            loop_tools.append(_as_loop_tool(tool))
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("跳过无法识别的工具：%s", exc)
+
+    cfg = SimpleNamespace(
+        smart_llm_model=model,
+        smart_llm_provider=llm_provider,
+        smart_token_limit=max_tokens,
+        llm_kwargs=dict(llm_kwargs or {}),
+    )
+    gateway = ModelGateway(cfg, events=None, cost_callback=cost_callback)
+    ctx = RunContext(cfg=cfg, websocket=websocket)
     try:
-        from ..llm_provider.generic.base import GenericLLMProvider
-        
-        # 使用配置创建 LLM 提供商
-        provider_kwargs = {
-            'model': model,
-            **(llm_kwargs or {})
-        }
-        
-        llm_provider_instance = GenericLLMProvider.from_provider(
-            llm_provider, 
-            **provider_kwargs
+        round_result = await run_tool_loop(
+            gateway,
+            ToolExecutor(),
+            ctx,
+            messages=messages,
+            tools=loop_tools,
+            max_rounds=1,
+            purpose="chat.answer",
+            tier=ModelTier.SMART,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            finalize_without_tools=True,
         )
-        
-        # 将消息转换为 LangChain 格式
-        lc_messages = []
-        for msg in messages:
-            if msg["role"] == "system":
-                lc_messages.append(SystemMessage(content=msg["content"]))
-            elif msg["role"] == "user":
-                lc_messages.append(HumanMessage(content=msg["content"]))
-            elif msg["role"] == "assistant":
-                lc_messages.append(AIMessage(content=msg["content"]))
-        
-        # 将工具绑定到 LLM —— 所有支持函数调用的 LangChain 提供商均适用
-        llm_with_tools = llm_provider_instance.llm.bind_tools(tools)
-        
-        # 带工具调用 LLM —— 后续会处理完整对话流程
-        logger.info(f"正在调用 LLM，可用工具 {len(tools)} 个")
-        
-        # 工具调用需要处理包含工具返回结果的完整对话
-        from langchain_core.messages import ToolMessage
-        
-        # 首次调用 LLM
-        response = await llm_with_tools.ainvoke(lc_messages)
-        _track_response_cost(
-            llm_provider=llm_provider,
-            model=model,
-            input_payload=lc_messages,
-            response_message=response,
-            request_options=provider_kwargs,
-            cost_callback=cost_callback,
-        )
-        
-        # 若产生工具调用则逐个处理
-        tool_calls_metadata = []
-        if hasattr(response, 'tool_calls') and response.tool_calls:
-            logger.info(f"LLM 发起了 {len(response.tool_calls)} 次工具调用")
-            
-            # 将带工具调用的助手响应加入对话
-            lc_messages.append(response)
-            
-            # 执行每个工具调用，并把结果加入对话
-            for tool_call in response.tool_calls:
-                tool_name = tool_call.get('name', 'unknown')
-                tool_args = tool_call.get('args', {})
-                tool_id = tool_call.get('id', '')
-                
-                logger.info(f"调用的工具：{tool_name}")
-                if tool_args:
-                    args_str = ", ".join([f"{k}={v}" for k, v in tool_args.items()])
-                    logger.debug(f"工具参数：{args_str}")
-                
-                # 查找并执行工具
-                tool_result = "工具执行失败"
-                for tool in tools:
-                    if tool.name == tool_name:
-                        try:
-                            if hasattr(tool, 'ainvoke'):
-                                tool_result = await tool.ainvoke(tool_args)
-                            elif hasattr(tool, 'invoke'):
-                                tool_result = tool.invoke(tool_args)
-                            else:
-                                tool_result = await tool(**tool_args) if asyncio.iscoroutinefunction(tool) else tool(**tool_args)
-                            break
-                        except Exception as e:
-                            error_type = type(e).__name__
-                            error_msg = str(e)
-                            logger.error(
-                                f"执行工具 '{tool_name}' 时出错：{error_type}: {error_msg}",
-                                exc_info=True
-                            )
-                            # 给出更易读的错误信息
-                            if "timeout" in error_msg.lower() or "timed out" in error_msg.lower():
-                                tool_result = f"工具 '{tool_name}' 执行超时。操作耗时过长，请重试或检查网络连接。"
-                            elif "connection" in error_msg.lower() or "network" in error_msg.lower():
-                                tool_result = f"工具 '{tool_name}' 因网络问题失败。请检查网络连接后重试。"
-                            elif "permission" in error_msg.lower() or "access" in error_msg.lower():
-                                tool_result = f"工具 '{tool_name}' 因权限不足而失败。请检查 API key 或访问凭证。"
-                            else:
-                                tool_result = f"工具 '{tool_name}' 发生错误：{error_msg}。更多细节请查看日志。"
-                
-                # 将工具结果加入对话
-                tool_message = ToolMessage(content=str(tool_result), tool_call_id=tool_id)
-                lc_messages.append(tool_message)
-                
-                # 加入元数据
-                tool_calls_metadata.append({
-                    "tool": tool_name,
-                    "args": tool_args,
-                    "call_id": tool_id,
-                    "result": str(tool_result)[:200] + "..." if len(str(tool_result)) > 200 else str(tool_result)
-                })
-            
-            # 工具执行完后，获取 LLM 的最终响应
-            logger.info("工具执行完毕，正在获取 LLM 的最终响应")
-            final_response = await llm_with_tools.ainvoke(lc_messages)
-             
-            # 若提供了回调则统计成本
-            _track_response_cost(
-                llm_provider=llm_provider,
-                model=model,
-                input_payload=lc_messages,
-                response_message=final_response,
-                request_options=provider_kwargs,
-                cost_callback=cost_callback,
-            )
-             
-            return final_response.content, tool_calls_metadata
-         
-        else:
-            # 没有工具调用，直接返回普通响应
-            return response.content, []
-        
-    except Exception as e:
-        error_type = type(e).__name__
-        error_msg = str(e)
+    except Exception as exc:  # noqa: BLE001
         logger.error(
-            f"工具调用聊天补全时出错：{error_type}: {error_msg}",
-            exc_info=True
+            "工具调用聊天补全时出错：%s: %s",
+            type(exc).__name__,
+            exc,
+            exc_info=True,
         )
+        round_result = None
+
+    if round_result is None or round_result.stop_reason == "model_failed":
         logger.info("回退到不带工具的普通聊天补全")
-        
-        # 回退到不带工具的普通聊天补全
         response = await create_chat_completion(
             model=model,
             messages=messages,
@@ -225,124 +190,139 @@ async def create_chat_completion_with_tools(
         )
         return response, []
 
+    tool_map = {tool.name: tool for tool in loop_tools}
+    tool_calls_metadata: List[Dict[str, Any]] = []
+    for round_ in round_result.rounds:
+        for call, result in zip(round_.calls, round_.results):
+            tool_name = call.get("name", "unknown")
+            tool_args = call.get("args", {})
+            call_id = call.get("id", "")
+            raw = result.raw
+            model_result = result_text_for_model(tool_map.get(tool_name), result)
+            if on_tool_result is not None:
+                try:
+                    on_tool_result(tool_name, tool_args, raw)
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("on_tool_result 回调出错：%s", exc)
+            preview = (
+                model_result[:200] + "..." if len(model_result) > 200 else model_result
+            )
+            tool_calls_metadata.append({
+                "tool": tool_name,
+                "args": tool_args,
+                "call_id": call_id,
+                "result": preview,
+            })
+
+    return round_result.text or "", tool_calls_metadata
+
 
 def create_search_tool(search_function: Callable[[str], Dict]) -> Callable:
     """
     创建一个标准化的搜索工具，供开启工具调用的聊天补全使用。
-    
+
     Args:
         search_function: 接收查询字符串并返回搜索结果的函数
-        
+
     Returns:
-        用 @tool 装饰的 LangChain 工具函数
+        FunctionLoopTool：名称为 search_tool，说明与参数结构保持原样
     """
-    @tool
-    def search_tool(query: str) -> str:
-        """当需要当前上下文之外的最新事件或网络信息时，执行网络搜索"""
+    state = {"query": ""}
+
+    def _search(args: dict):
+        query = str((args or {}).get("query") or "")
+        state["query"] = query
         try:
-            results = search_function(query)
-            if results and 'results' in results:
-                search_content = f"搜索查询 '{query}' 的结果：\n\n"
-                for result in results['results'][:5]:
-                    search_content += f"标题：{result.get('title', '')}\n"
-                    search_content += f"内容：{result.get('content', '')[:300]}……\n"
-                    search_content += f"URL：{result.get('url', '')}\n\n"
-                return search_content
-            else:
-                return f"未找到与 {query} 相关的搜索结果"
-        except Exception as e:
-            error_type = type(e).__name__
-            error_msg = str(e)
+            return search_function(query)
+        except Exception as exc:  # noqa: BLE001
             logger.error(
-                f"搜索工具出错：{error_type}: {error_msg}",
-                exc_info=True
+                "搜索工具出错：%s: %s",
+                type(exc).__name__,
+                exc,
+                exc_info=True,
             )
-            # 根据错误类型给出有针对性的提示
-            if "api" in error_msg.lower() or "key" in error_msg.lower():
-                return f"搜索失败：API key 有问题。请确认搜索 API 凭证配置正确。"
-            elif "timeout" in error_msg.lower() or "timed out" in error_msg.lower():
-                return f"搜索超时。请求耗时过长，请换个查询重试。"
-            elif "rate limit" in error_msg.lower() or "quota" in error_msg.lower():
-                return f"搜索触发限流。请稍后再试。"
-            else:
-                return f"搜索发生错误：{error_msg}。请检查搜索提供商配置。"
-    
-    return search_tool
+            return {"error": str(exc), "results": []}
+
+    return FunctionLoopTool(
+        SEARCH_TOOL_NAME,
+        SEARCH_TOOL_DESCRIPTION,
+        _SearchToolArgs,
+        _search,
+        kind=ToolKind.SEARCH,
+        model_text=lambda raw: _format_search_result(raw, state["query"]),
+    )
 
 
 def create_custom_tool(
     name: str,
-    description: str, 
+    description: str,
     function: Callable,
     parameter_schema: Optional[Dict] = None
 ) -> Callable:
     """
     创建一个自定义工具，供开启工具调用的聊天补全使用。
-    
+
     Args:
         name: 工具名称
         description: 工具功能描述
         function: 实际执行的函数
         parameter_schema: 可选的函数参数 schema
-        
+
     Returns:
-        用 @tool 装饰的 LangChain 工具函数
+        FunctionLoopTool：带名称、说明、参数结构与执行函数
     """
-    @tool
-    def custom_tool(*args, **kwargs) -> str:
+    args_schema = _args_model_from_schema(name, parameter_schema)
+
+    def _call(args: dict):
         try:
-            result = function(*args, **kwargs)
-            return str(result) if result is not None else "工具执行成功"
-        except Exception as e:
-            error_type = type(e).__name__
-            error_msg = str(e)
+            result = function(**(args or {}))
+            return result if result is not None else "工具执行成功"
+        except Exception as exc:  # noqa: BLE001
             logger.error(
-                f"自定义工具 '{name}' 出错：{error_type}: {error_msg}",
-                exc_info=True
+                "自定义工具 '%s' 出错：%s: %s",
+                name,
+                type(exc).__name__,
+                exc,
+                exc_info=True,
             )
-            # 给出有信息量但不暴露内部细节的错误提示
-            if "validation" in error_msg.lower() or "invalid" in error_msg.lower():
-                return f"工具 '{name}' 收到无效输入。请检查参数后重试。"
-            elif "not found" in error_msg.lower() or "missing" in error_msg.lower():
-                return f"工具 '{name}' 未能找到所需资源。请确认输入数据正确。"
-            else:
-                return f"工具 '{name}' 发生错误：{error_msg}。请检查工具配置。"
-    
-    # 设置工具元数据
-    custom_tool.name = name
-    custom_tool.description = description
-    
-    return custom_tool
+            raise
+
+    return FunctionLoopTool(
+        name,
+        description,
+        args_schema,
+        _call,
+        kind=ToolKind.SEARCH,
+        model_text=str,
+    )
 
 
 # 常见工具模式的工具函数
 def get_available_providers_with_tools() -> List[str]:
     """
     获取支持工具调用的 LLM 提供商列表。
-    
+
     Returns:
         支持函数调用的提供商名称列表
     """
-    # 以下是已知在 LangChain 中支持函数调用的提供商
     return [
         "openai",
-        "anthropic", 
+        "anthropic",
         "google_genai",
         "azure_openai",
         "fireworks",
         "groq",
-        # 注意：随着更多提供商支持函数调用，该列表可能扩展
     ]
 
 
 def supports_tools(provider: str) -> bool:
     """
     检查给定提供商是否支持工具调用。
-    
+
     Args:
         provider: LLM 提供商名称
-        
+
     Returns:
-        提供商支持工具时返回 True，否则返回 False
+        提供商支持工具调用时返回 True，否则返回 False
     """
     return provider in get_available_providers_with_tools()

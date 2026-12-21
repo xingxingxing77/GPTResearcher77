@@ -379,15 +379,48 @@ class ChatAgentWithMemory:
             }
 
 
+    def _capture_search_result(self, tool_name: str, args: Dict[str, Any], raw: Any) -> None:
+        """统一工具循环执行完 quick_search 后回调，保存原始返回供前端元数据使用。"""
+        if tool_name != "search_tool":
+            return
+        query = (args or {}).get("query", "") if isinstance(args, dict) else ""
+        if not isinstance(getattr(self, "_captured_search_results", None), list):
+            self._captured_search_results = []
+        self._captured_search_results.append((query, raw))
+
+    def _search_metadata_from_result(self, query: str, raw: Any) -> Dict[str, Any]:
+        """按 quick_search 现有写法，从原始返回构造前端要的 search_metadata。"""
+        if isinstance(raw, dict) and raw.get("error"):
+            error = str(raw.get("error"))
+            if "未配置" in error:
+                metadata = {"query": query, "sources": [], "error": error}
+            else:
+                metadata = {"error": "网络搜索失败，请稍后重试。", "results": []}
+            self.search_metadata = metadata
+            return metadata
+        results = raw if isinstance(raw, dict) else {}
+        sources = []
+        for result in results.get("results", []) or []:
+            if not isinstance(result, dict):
+                continue
+            content = result.get("content", "")
+            sources.append({
+                "title": result.get("title", ""),
+                "url": result.get("url", ""),
+                "content": content[:200] + "..." if len(content) > 200 else content,
+            })
+        metadata = {"query": query, "sources": sources}
+        self.search_metadata = metadata
+        return metadata
+
     """
-    聊天补全的工具调用层：把 quick_search 包成 LangChain 工具，先让 LLM 决定是否调用，
-    再执行工具、把结果回填对话并取最终回复。
-    容易忽略的一点是：工具调用成功后，它会按同一查询再执行一次 quick_search，
-    目的只是补齐返回给前端的 search_metadata——这次重复搜索也会真实消耗 Tavily 配额。
-    它不是多轮工具循环，只跑「一轮工具调用 + 一次最终补全」。
+    聊天补全的工具调用层：把 quick_search 包成统一循环工具（FunctionLoopTool），
+    先让 LLM 决定是否调用，再执行工具、把结果回填对话并取最终回复。
+    工具执行时通过 on_tool_result 回调拿到原始搜索结果，直接构造前端 search_metadata，
+    不再为补元数据重复调用 quick_search。
     """
     async def process_chat_completion(self, messages: List[Dict[str, str]]):
-        """执行一轮工具调用并把结果回填给 LLM，同时补搜一次以生成前端元数据。"""
+        """执行一轮工具调用并把结果回填给 LLM，从工具结果直接生成前端元数据。"""
         token_limit = getattr(self.config, "smart_token_limit", 65536)
         gateway = ModelGateway(self.config, events=None)
         if getattr(self, "tavily_client", None) is None:
@@ -428,6 +461,7 @@ class ChatAgentWithMemory:
 
         # 使用工具函数创建搜索工具
         search_tool = create_search_tool(self.quick_search)
+        self._captured_search_results = []
         
         # 使用支持工具调用的聊天补全工具
         response, tool_calls_metadata = await create_chat_completion_with_tools(
@@ -437,24 +471,37 @@ class ChatAgentWithMemory:
             llm_provider=self.config.smart_llm_provider,
             llm_kwargs=self.config.llm_kwargs,
             max_tokens=token_limit,
+            on_tool_result=self._capture_search_result,
         )
         
         # 处理元数据，使其匹配聊天系统预期格式
         processed_metadata = []
+        captured = list(getattr(self, "_captured_search_results", []) or [])
         for metadata in tool_calls_metadata:
             if metadata.get("tool") == "search_tool":
                 # 从 args 中提取查询
                 query = metadata.get("args", {}).get("query", "")
-                
-                # 再次触发搜索以获取元数据（搜索已由 LangChain 执行）
-                if query:
-                    self.quick_search(query)  # This populates self.search_metadata
-                    
+                raw = None
+                for index, (captured_query, captured_raw) in enumerate(captured):
+                    if captured_query == query:
+                        raw = captured_raw
+                        captured.pop(index)
+                        break
+                if raw is None and captured:
+                    _, raw = captured.pop(0)
+                search_metadata = self._search_metadata_from_result(query, raw)
                 processed_metadata.append({
                     "tool": "quick_search",
                     "query": query,
-                    "search_metadata": self.search_metadata
+                    "search_metadata": search_metadata
                 })
+        for query, raw in captured:
+            search_metadata = self._search_metadata_from_result(query, raw)
+            processed_metadata.append({
+                "tool": "quick_search",
+                "query": query,
+                "search_metadata": search_metadata
+            })
 
         if not (response or "").strip():
             # 思考模型在工具轮之后可能只返回工具调用或空正文；有界重试一次普通补全。
