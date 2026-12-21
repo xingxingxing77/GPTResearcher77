@@ -513,6 +513,19 @@ class GPTResearcher:
                 import logging
                 logging.getLogger('research').error(f"_log_event 出错：{e}", exc_info=True)
 
+    async def _select_role(self):
+        """后台选角色任务：把角色选择放进独立协程，便于与研究同时进行。"""
+        async with self.events.span("agent.selection", parent=self.parent_query or ""):
+            return await choose_agent(
+                query=self.query,
+                cfg=self.cfg,
+                parent_query=self.parent_query,
+                cost_callback=self.add_costs,
+                headers=self.headers,
+                prompt_family=self.prompt_family,
+                **self.kwargs,
+            )
+
     async def conduct_research(self, on_progress=None):
         """执行研究流程。
 
@@ -536,55 +549,56 @@ class GPTResearcher:
             self._current_step = "deep_research"
             return await self._handle_deep_research(on_progress)
 
+        role_task: Optional[asyncio.Task] = None
         if not (self.agent and self.role):
             self._current_step = "agent_selection"
             await self._log_event("action", action="choose_agent")
-            # 过滤掉 encoding 参数，因为 LLM 接口不支持该参数
-            # filtered_kwargs = {k: v for k, v in self.kwargs.items() if k != 'encoding'}
-            async with self.events.span("agent.selection", parent=self.parent_query or ""):
-                self.agent, self.role = await choose_agent(
-                    query=self.query,
-                    cfg=self.cfg,
-                    parent_query=self.parent_query,
-                    cost_callback=self.add_costs,
-                    headers=self.headers,
-                    prompt_family=self.prompt_family,
-                    **self.kwargs,
-                    # **filtered_kwargs
-                )
+            role_task = asyncio.create_task(self._select_role())
+
+        completed = False
+        try:
+            await self._log_event("research", step="conducting_research", details={
+                "agent": self.agent,
+                "role": self.role
+            })
+            self._current_step = "research"
+            self.research_context.set_result(await self.research_conductor.conduct_research())
+
+            await self._log_event("research", step="research_completed", details={
+                "context_length": len(self.context)
+            })
+
+            # 如已启用则预先生成图片（在写报告之前完成，以改善用户体验）
+            self.available_images = []
+            if self.image_generator and self.image_generator.is_enabled():
+                await self._log_event("research", step="planning_images")
+                # 将上下文列表转为字符串以便分析
+                context_str = "\n\n".join(self.context) if isinstance(self.context, list) else str(self.context)
+                async with self.events.span("images.plan", parent=self.parent_query or ""):
+                    self.available_images = await self.image_generator.plan_and_generate_images(
+                        context=context_str,
+                        query=self.query,
+                        research_id=self._generate_research_id(),
+                    )
+                await self._log_event("research", step="images_pre_generated", details={
+                    "images_count": len(self.available_images)
+                })
+
+            await self._drain_local_events()
+            completed = True
+        finally:
+            if role_task is not None and not completed:
+                if not role_task.done():
+                    role_task.cancel()
+                await asyncio.gather(role_task, return_exceptions=True)
+
+        if role_task is not None:
+            self.agent, self.role = await role_task
             await self._log_event("action", action="agent_selected", details={
                 "agent": self.agent,
                 "role": self.role
             })
 
-        await self._log_event("research", step="conducting_research", details={
-            "agent": self.agent,
-            "role": self.role
-        })
-        self._current_step = "research"
-        self.research_context.set_result(await self.research_conductor.conduct_research())
-
-        await self._log_event("research", step="research_completed", details={
-            "context_length": len(self.context)
-        })
-        
-        # 如已启用则预先生成图片（在写报告之前完成，以改善用户体验）
-        self.available_images = []
-        if self.image_generator and self.image_generator.is_enabled():
-            await self._log_event("research", step="planning_images")
-            # 将上下文列表转为字符串以便分析
-            context_str = "\n\n".join(self.context) if isinstance(self.context, list) else str(self.context)
-            async with self.events.span("images.plan", parent=self.parent_query or ""):
-                self.available_images = await self.image_generator.plan_and_generate_images(
-                    context=context_str,
-                    query=self.query,
-                    research_id=self._generate_research_id(),
-                )
-            await self._log_event("research", step="images_pre_generated", details={
-                "images_count": len(self.available_images)
-            })
-        
-        await self._drain_local_events()
         return self.context
 
     async def _handle_deep_research(self, on_progress=None):
