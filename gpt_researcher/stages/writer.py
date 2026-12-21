@@ -25,8 +25,18 @@ from ..context import research_context as research_context_mod
 from ..events import EventKind, get_event_bus_for
 from ..tools.model_gateway import ModelGateway, ModelTier
 from ..utils.llm import construct_subtopics
+from .recovery import WorkingMemorySettings
 
 logger = logging.getLogger("research")
+
+
+def _wm_settings(researcher) -> WorkingMemorySettings:
+    """取研究者已建好的开关对象；测试里的假研究者没有 run_ctx 时按 cfg 现算。"""
+    run_ctx = getattr(researcher, "run_ctx", None)
+    wm = getattr(run_ctx, "wm", None)
+    if isinstance(wm, WorkingMemorySettings):
+        return wm
+    return WorkingMemorySettings.from_cfg(getattr(researcher, "cfg", None))
 
 _SESSION_REUSE_INSTRUCTION = (
     "部分来源复用自上一轮研究（来源标题和内容开头已标注“复用自上一轮研究”及抓取日期）。"
@@ -899,11 +909,11 @@ class ReportGenerator:
         # plan/70 修法一：产品默认只印数量（不调模型）；机制全开时先剪括号再逐条确认。
         # 只列方面文字与原因，不列答案，判分器把该小节排除出 S4。
         try:
-            cfg = self.researcher.cfg
+            settings = _wm_settings(self.researcher)
             if (
                 not is_failure_notice
-                and getattr(cfg, "working_memory_ledger", False)
-                and getattr(cfg, "working_memory_plan_coverage", True)
+                and settings.ledger
+                and settings.plan_coverage
             ):
                 declaration = await self._build_coverage_declaration()
                 if declaration and report:
@@ -965,14 +975,14 @@ class ReportGenerator:
           门没做成（超时/出错/解析失败/条数对不上）→ 只印数量，不印任何方面文字。
         """
         ctx = self.researcher.research_context
-        cfg = self.researcher.cfg
+        settings = _wm_settings(self.researcher)
         entries = ctx.declaration_entries()
         # 只印数量排在最前：不管声明门开关是开是关，都不调模型（plan/70 v4 裁定第 6 条）。
         if not research_context_mod._DECLARATION_LIST_FACETS:
             ctx.record_declaration_gate(source="off", seconds=0.0, error="")
             ctx.record_declaration_listing(printed=False)
             return ctx.coverage_declaration(count_only=True)
-        if not getattr(cfg, "working_memory_declaration_gate", False):
+        if not settings.declaration_gate:
             # 开关关闭：逐条列方面文字（plan/71 起用剪过括号的文字；门关闭不调模型）。
             printed = []
             for entry in entries:
@@ -1023,10 +1033,11 @@ class ReportGenerator:
         （plan/70：answer_quote_raw，校验没过也存，不进报告、不进声明）。
         """
         cfg = self.researcher.cfg
+        settings = _wm_settings(self.researcher)
         enabled = (
-            getattr(cfg, "working_memory_ledger", False)
-            and getattr(cfg, "working_memory_plan_coverage", True)
-            and getattr(cfg, "working_memory_answer_coverage", False)
+            settings.ledger
+            and settings.plan_coverage
+            and settings.answer_coverage
         )
         if not enabled:
             return  # 开关关闭：账本保持默认 off

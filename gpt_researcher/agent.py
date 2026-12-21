@@ -36,6 +36,7 @@ from .retrieval.multi_source import MultiSourceOrchestrator
 from .stages.browser import BrowserManager
 from .stages.deep_research import DeepResearchSkill
 from .stages.image_generator import ImageGenerator
+from .stages.recovery import WorkingMemorySettings
 from .stages.researcher import ResearchConductor
 from .stages.writer import ReportGenerator
 from .utils.enum import ReportSource, ReportType, Tone
@@ -224,6 +225,7 @@ class GPTResearcher:
 
         # 计划 107：运行上下文与工具执行器（在检索器与事件总线就绪后建）
         self.run_ctx = RunContext.from_researcher(self)
+        self.run_ctx.wm = WorkingMemorySettings.from_cfg(self.cfg)
         self.tool_executor = ToolExecutor(self.events)
         # 计划 108：模型调用统一入口（events=None 让它按当前任务总线发事件）
         self.gateway = ModelGateway(self.cfg, events=None, cost_callback=self.add_costs)

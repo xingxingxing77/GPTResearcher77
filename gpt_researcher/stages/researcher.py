@@ -63,6 +63,17 @@ from ..memory.episodic import RunSnapshot
 from ..retrieval.multi_source import MultiSourceOrchestrator
 from ..utils.enum import ReportSource, ReportType
 from ..utils.logging_config import get_task_json_handler
+from .recovery import WorkingMemorySettings
+
+
+def _wm_settings(researcher) -> WorkingMemorySettings:
+    """取研究者已建好的开关对象；测试里的假研究者没有 run_ctx 时按 cfg 现算。"""
+    run_ctx = getattr(researcher, "run_ctx", None)
+    wm = getattr(run_ctx, "wm", None)
+    if isinstance(wm, WorkingMemorySettings):
+        return wm
+    return WorkingMemorySettings.from_cfg(getattr(researcher, "cfg", None))
+
 
 # plan/62：按 asyncio 子任务隔离的检索错误桶（None = 未开启工作记忆）
 _RETRIEVAL_ERRORS: ContextVar[list[dict] | None] = ContextVar(
@@ -955,12 +966,9 @@ class ResearchConductor:
         sub_queries = await self.plan_research(query, query_domains)
         self.logger.info(f"已生成子查询：{sub_queries}")
 
-        ledger_enabled = bool(
-            getattr(self.researcher.cfg, "working_memory_ledger", False)
-        )
-        plan_coverage_enabled = bool(
-            getattr(self.researcher.cfg, "working_memory_plan_coverage", True)
-        )
+        settings = _wm_settings(self.researcher)
+        ledger_enabled = settings.ledger
+        plan_coverage_enabled = settings.plan_coverage
         if ledger_enabled and plan_coverage_enabled:
             facets, supplements, cov_meta = await self._check_plan_coverage(
                 query, sub_queries
@@ -998,12 +1006,9 @@ class ResearchConductor:
             context = await self._collect_sub_query_contexts(
                 sub_queries, scraped_data, query_domains, ledger_enabled
             )
-            retry_enabled = bool(
-                getattr(self.researcher.cfg, "working_memory_retry", False)
-            )
-            ledger_enabled = bool(
-                getattr(self.researcher.cfg, "working_memory_ledger", False)
-            )
+            settings = _wm_settings(self.researcher)
+            retry_enabled = settings.retry
+            ledger_enabled = settings.ledger
             if ledger_enabled and retry_enabled:
                 async with self._events().span(
                     "recovery.retry", parent=self._span_parent()
@@ -1021,9 +1026,7 @@ class ResearchConductor:
                             context[index] = retry_context
                     if retries:
                         self.logger.info(f"工作记忆补查：{len(retries)} 个子查询")
-            variants_enabled = bool(
-                getattr(self.researcher.cfg, "working_memory_query_variants", True)
-            )
+            variants_enabled = settings.query_variants
             if ledger_enabled and variants_enabled:
                 async with self._events().span(
                     "recovery.variants", parent=self._span_parent()
@@ -1114,7 +1117,8 @@ class ResearchConductor:
         """plan/97：有返回来源但查询与来源切片最大余弦低于阈值时记 weak_evidence。"""
         rc = self.researcher.research_context
         cfg = getattr(self.researcher, "cfg", None)
-        enabled = bool(getattr(cfg, "working_memory_weak_evidence", True))
+        settings = _wm_settings(self.researcher)
+        enabled = bool(settings.weak_evidence)
         meta: dict = {
             "enabled": enabled,
             "threshold": WEAK_EVIDENCE_MAX_SIMILARITY,
@@ -1258,7 +1262,8 @@ class ResearchConductor:
     ) -> list[str]:
         """plan/95/97：对 no_evidence/weak_evidence 缺口用本次任务证据做零模型语义复用。"""
         rc = self.researcher.research_context
-        if not bool(getattr(self.researcher.cfg, "working_memory_ledger_semantic", True)):
+        settings = _wm_settings(self.researcher)
+        if not bool(settings.semantic):
             rc.set_semantic_reuse_meta(
                 {
                     "enabled": False,
@@ -1501,7 +1506,8 @@ class ResearchConductor:
         """plan/97/98：语义复用后仍缺的缺口，每缺口 1 次、每任务最多 3 个并行、总时限 10 秒的有界改写。"""
         rc = self.researcher.research_context
         cfg = getattr(self.researcher, "cfg", None)
-        enabled = bool(getattr(cfg, "working_memory_llm_rewrite", True))
+        settings = _wm_settings(self.researcher)
+        enabled = bool(settings.llm_rewrite)
         provider = str(getattr(cfg, "fast_llm_provider", "") or "")
         model = str(getattr(cfg, "fast_llm_model", "") or "")
         gateway = ModelGateway(cfg, events=None)
@@ -2129,9 +2135,8 @@ class ResearchConductor:
         )
 
         # plan/61 P0：工作记忆状态机 + 证据台账（默认关闭，只记账不改答案）
-        ledger_enabled = bool(
-            getattr(self.researcher.cfg, "working_memory_ledger", False)
-        )
+        settings = _wm_settings(self.researcher)
+        ledger_enabled = bool(settings.ledger)
         ledger_entry = (
             self.researcher.research_context.begin_sub_query(state_key)
             if ledger_enabled

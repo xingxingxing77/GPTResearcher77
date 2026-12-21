@@ -344,6 +344,13 @@ class ResearchContext:
         self._state.sub_queries.append(entry)
         return entry
 
+    def sub_query_by_text(self) -> dict[str, SubQueryStatus]:
+        """按子查询文字取当前状态条目（同一文字保留列表里最新的状态）。"""
+        by_text: dict[str, SubQueryStatus] = {}
+        for entry in self._state.sub_queries:
+            by_text[entry.text] = entry
+        return by_text
+
     # ------------------------------------------------------------ 计划覆盖（plan/65）
 
     def set_facets(self, facets: Iterable[FacetStatus]) -> None:

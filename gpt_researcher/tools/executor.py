@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
-from typing import Any, Sequence
+from typing import TYPE_CHECKING, Any, Sequence
 
 from ..events import EventBus, EventKind, get_event_bus
 from .contract import Tool, ToolCall, ToolResult, ToolStatus
+
+if TYPE_CHECKING:
+    from ..stages.recovery import WorkingMemorySettings
 
 
 class BudgetRecorder:
@@ -45,6 +48,7 @@ class RunContext:
     max_search_results_per_query: int = 5
     owner: Any = None          # 过渡字段：拥有它的研究者实例，仅 needs_run_context 的工具可用
     budget: BudgetRecorder = field(default_factory=BudgetRecorder)
+    wm: "WorkingMemorySettings | None" = None
 
     @classmethod
     def from_researcher(cls, researcher) -> "RunContext":
