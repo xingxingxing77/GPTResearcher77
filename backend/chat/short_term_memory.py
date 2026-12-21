@@ -19,7 +19,7 @@ from typing import Any, Callable
 
 import json_repair
 
-from gpt_researcher.utils.llm import create_chat_completion
+from gpt_researcher.tools.model_gateway import ModelGateway, ModelTier
 
 logger = logging.getLogger(__name__)
 
@@ -312,12 +312,15 @@ async def extract_short_term_state(
     ]
     first_turn = state_is_empty(previous)
     attempts = 2 if first_turn else 1
+    gateway = ModelGateway(None, events=None)
     for attempt in range(attempts):
         try:
-            response = await asyncio.wait_for(
-                create_chat_completion(
+            outcome = await asyncio.wait_for(
+                gateway.text(
+                    ModelTier.SMART,
+                    messages,
+                    purpose="chat.short_term_state",
                     model=model,
-                    messages=messages,
                     temperature=0.0,
                     max_tokens=token_limit,
                     llm_provider=provider,
@@ -325,6 +328,9 @@ async def extract_short_term_state(
                 ),
                 timeout=timeout,
             )
+            if not outcome.ok:
+                raise RuntimeError(outcome.error_type or outcome.reason or "llm_error")
+            response = outcome.text
         except Exception as exc:  # noqa: BLE001
             if attempt + 1 < attempts:
                 continue

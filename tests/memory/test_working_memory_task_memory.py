@@ -20,6 +20,25 @@ from gpt_researcher.context.research_context import (
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+
+from gpt_researcher.tools.model_gateway import ModelOutcome
+
+
+class _FakeGateway:
+    def __init__(self, fake):
+        self._fake = fake
+
+    async def text(self, tier, messages, **kwargs):
+        call = {**kwargs, "messages": messages}
+        result = await self._fake(**call)
+        if isinstance(result, ModelOutcome):
+            return result
+        return ModelOutcome(ok=True, text="" if result is None else str(result))
+
+
+def _install_gateway(monkeypatch, module, fake):
+    monkeypatch.setattr(module, "ModelGateway", lambda *a, **k: _FakeGateway(fake))
+
 def _make_doc(url: str, content: str, title: str = "") -> SourceDocument:
     return SourceDocument(url=url, title=title, content=content, origin=Origin.WEB)
 
@@ -423,7 +442,7 @@ def test_process_chat_completion_retries_empty_response_without_tools(monkeypatc
         return "fallback answer"
 
     monkeypatch.setattr(chat, "create_chat_completion_with_tools", _empty_with_tools)
-    monkeypatch.setattr(chat, "create_chat_completion", _plain_completion)
+    _install_gateway(monkeypatch, chat, _plain_completion)
 
     async def run() -> None:
         response, metadata = await agent.process_chat_completion(

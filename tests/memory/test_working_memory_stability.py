@@ -18,6 +18,25 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+
+from gpt_researcher.tools.model_gateway import ModelOutcome
+
+
+class _FakeGateway:
+    def __init__(self, fake):
+        self._fake = fake
+
+    async def text(self, tier, messages, **kwargs):
+        call = {**kwargs, "messages": messages}
+        result = await self._fake(**call)
+        if isinstance(result, ModelOutcome):
+            return result
+        return ModelOutcome(ok=True, text="" if result is None else str(result))
+
+
+def _install_gateway(monkeypatch, module, fake):
+    monkeypatch.setattr(module, "ModelGateway", lambda *a, **k: _FakeGateway(fake))
+
 def _chat_mod():
     return importlib.import_module("backend.chat.chat")
 
@@ -153,7 +172,7 @@ def test_no_search_key_skips_tool_binding_and_passes_token_limit(monkeypatch) ->
         return "plain answer"
 
     monkeypatch.setattr(chat, "create_chat_completion_with_tools", _tools_not_expected)
-    monkeypatch.setattr(chat, "create_chat_completion", _plain_completion)
+    _install_gateway(monkeypatch, chat, _plain_completion)
 
     async def run() -> None:
         response, metadata = await agent.process_chat_completion(
@@ -189,7 +208,7 @@ def test_with_search_key_binds_tools_and_passes_token_limit(monkeypatch) -> None
         raise AssertionError("有密钥且工具轮正常时不应走普通补全")
 
     monkeypatch.setattr(chat, "create_chat_completion_with_tools", _tools)
-    monkeypatch.setattr(chat, "create_chat_completion", _plain_completion)
+    _install_gateway(monkeypatch, chat, _plain_completion)
 
     async def run() -> None:
         response, metadata = await agent.process_chat_completion(
@@ -225,7 +244,7 @@ def test_empty_response_retry_uses_smart_token_limit(monkeypatch) -> None:
         return "fallback answer"
 
     monkeypatch.setattr(chat, "create_chat_completion_with_tools", _empty_with_tools)
-    monkeypatch.setattr(chat, "create_chat_completion", _plain_completion)
+    _install_gateway(monkeypatch, chat, _plain_completion)
 
     async def run() -> None:
         response, metadata = await agent.process_chat_completion(
@@ -351,7 +370,7 @@ def test_no_search_key_retries_empty_response_once(monkeypatch) -> None:
         calls["n"] += 1
         return "" if calls["n"] == 1 else "second answer"
 
-    monkeypatch.setattr(chat, "create_chat_completion", _plain)
+    _install_gateway(monkeypatch, chat, _plain)
 
     async def run() -> None:
         response, metadata = await agent.process_chat_completion(

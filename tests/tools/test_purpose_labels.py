@@ -27,7 +27,7 @@ from gpt_researcher.stages.deep_research import DeepResearchSkill
 from gpt_researcher.stages.image_generator import ImageGenerator
 from gpt_researcher.stages.researcher import ResearchConductor
 from gpt_researcher.tools import model_gateway
-from gpt_researcher.tools.model_gateway import ModelGateway, ModelTier
+from gpt_researcher.tools.model_gateway import ModelGateway, ModelOutcome, ModelTier
 from gpt_researcher.utils.enum import Tone
 from gpt_researcher.utils.llm import construct_subtopics
 
@@ -398,3 +398,106 @@ async def test_mcp_tool_selection_label(bus, provider):
     result = await selector._call_llm_for_tool_selection("提示")
     assert result == "工具选择结果"
     assert "mcp.tool_selection" in _steps(bus)
+
+
+@pytest.mark.asyncio
+async def test_chat_answer_no_tools_label(bus, provider):
+    from backend.chat import chat as chat_mod
+
+    provider.reply = "回答"
+    agent = chat_mod.ChatAgentWithMemory.__new__(chat_mod.ChatAgentWithMemory)
+    agent.config = SimpleNamespace(
+        smart_llm_model="smart-model",
+        smart_llm_provider="test",
+        llm_kwargs={},
+        smart_token_limit=1000,
+    )
+    agent.search_metadata = None
+    agent.tavily_client = None
+    response, metadata = await agent.process_chat_completion(
+        [{"role": "user", "content": "问题"}]
+    )
+    assert response == "回答" and metadata == []
+    assert "chat.answer_no_tools" in _steps(bus)
+
+
+@pytest.mark.asyncio
+async def test_chat_answer_after_tools_label(bus, provider, monkeypatch):
+    from backend.chat import chat as chat_mod
+
+    provider.reply = "回退回答"
+
+    async def _empty_tools(**kwargs):
+        return "", []
+
+    monkeypatch.setattr(chat_mod, "create_chat_completion_with_tools", _empty_tools)
+    agent = chat_mod.ChatAgentWithMemory.__new__(chat_mod.ChatAgentWithMemory)
+    agent.config = SimpleNamespace(
+        smart_llm_model="smart-model",
+        smart_llm_provider="test",
+        llm_kwargs={},
+        smart_token_limit=1000,
+    )
+    agent.search_metadata = None
+    agent.tavily_client = object()
+    response, metadata = await agent.process_chat_completion(
+        [{"role": "user", "content": "问题"}]
+    )
+    assert response == "回退回答" and metadata == []
+    assert "chat.answer_after_tools" in _steps(bus)
+
+
+@pytest.mark.asyncio
+async def test_chat_answer_retry_label(bus, monkeypatch):
+    from backend.chat import chat as chat_mod
+    from gpt_researcher.events import EventKind, get_event_bus
+
+    purposes = []
+
+    class _EmptyThenTextGateway:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def text(self, tier, messages, **kwargs):
+            purpose = kwargs.get("purpose")
+            purposes.append(purpose)
+            get_event_bus().emit(EventKind.MODEL_CALL, purpose, data={"purpose": purpose})
+            return ModelOutcome(ok=True, text="" if len(purposes) == 1 else "重试回答")
+
+    monkeypatch.setattr(chat_mod, "ModelGateway", _EmptyThenTextGateway)
+    agent = chat_mod.ChatAgentWithMemory.__new__(chat_mod.ChatAgentWithMemory)
+    agent.config = SimpleNamespace(
+        smart_llm_model="smart-model",
+        smart_llm_provider="test",
+        llm_kwargs={},
+        smart_token_limit=1000,
+    )
+    agent.search_metadata = None
+    agent.tavily_client = None
+    response, metadata = await agent.process_chat_completion(
+        [{"role": "user", "content": "问题"}]
+    )
+    assert response == "重试回答" and metadata == []
+    assert purposes == ["chat.answer_no_tools", "chat.answer"]
+    assert "chat.answer" in _steps(bus)
+
+
+@pytest.mark.asyncio
+async def test_chat_short_term_state_label(bus, provider):
+    from backend.chat.short_term_memory import extract_short_term_state
+
+    provider.reply = json.dumps(
+        {"constraints": ["只答一句"], "user_facts": [], "aliases": [], "corrections": [], "summary": ""},
+        ensure_ascii=False,
+    )
+    parsed = await extract_short_term_state(
+        None,
+        "只答一句",
+        model="smart-model",
+        provider="test",
+        llm_kwargs={},
+        token_limit=1000,
+        timeout=5,
+    )
+    assert parsed and parsed["constraints"] == ["只答一句"]
+    assert "chat.short_term_state" in _steps(bus)

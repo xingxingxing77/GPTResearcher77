@@ -19,6 +19,25 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+
+from gpt_researcher.tools.model_gateway import ModelOutcome
+
+
+class _FakeGateway:
+    def __init__(self, fake):
+        self._fake = fake
+
+    async def text(self, tier, messages, **kwargs):
+        call = {**kwargs, "messages": messages}
+        result = await self._fake(**call)
+        if isinstance(result, ModelOutcome):
+            return result
+        return ModelOutcome(ok=True, text="" if result is None else str(result))
+
+
+def _install_gateway(monkeypatch, module, fake):
+    monkeypatch.setattr(module, "ModelGateway", lambda *a, **k: _FakeGateway(fake))
+
 def _chat_mod():
     return importlib.import_module("backend.chat.chat")
 
@@ -177,7 +196,7 @@ def test_extract_state_uses_one_bounded_call_and_keeps_old_on_error(monkeypatch)
         calls.append(kwargs)
         return '{"constraints":["新约束"],"user_facts":[],"aliases":[],"corrections":[],"summary":"摘要"}'
 
-    monkeypatch.setattr(stm, "create_chat_completion", _fake)
+    _install_gateway(monkeypatch, stm, _fake)
     out = asyncio.run(
         stm.extract_short_term_state(
             _state(),
@@ -201,7 +220,7 @@ def test_extract_state_uses_one_bounded_call_and_keeps_old_on_error(monkeypatch)
         calls.append(kwargs)
         raise RuntimeError("extractor unavailable")
 
-    monkeypatch.setattr(stm, "create_chat_completion", _boom)
+    _install_gateway(monkeypatch, stm, _boom)
     assert (
         asyncio.run(
             stm.extract_short_term_state(
@@ -231,7 +250,7 @@ def test_extract_first_turn_retries_once_when_constraints_missing(monkeypatch) -
         calls.append(kwargs)
         return responses[len(calls) - 1]
 
-    monkeypatch.setattr(stm, "create_chat_completion", _fake)
+    _install_gateway(monkeypatch, stm, _fake)
     out = asyncio.run(
         stm.extract_short_term_state(
             None,

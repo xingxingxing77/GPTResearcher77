@@ -10,7 +10,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import InMemoryVectorStore
 from gpt_researcher.memory import Memory
 from gpt_researcher.config.config import Config
-from gpt_researcher.utils.llm import create_chat_completion
+from gpt_researcher.tools.model_gateway import ModelGateway, ModelTier
 from gpt_researcher.utils.tools import create_chat_completion_with_tools, create_search_tool
 from tavily import TavilyClient
 from datetime import datetime
@@ -389,28 +389,39 @@ class ChatAgentWithMemory:
     async def process_chat_completion(self, messages: List[Dict[str, str]]):
         """执行一轮工具调用并把结果回填给 LLM，同时补搜一次以生成前端元数据。"""
         token_limit = getattr(self.config, "smart_token_limit", 65536)
+        gateway = ModelGateway(self.config, events=None)
         if getattr(self, "tavily_client", None) is None:
             # plan/103：未配置搜索密钥时不把搜索工具交给模型，直接普通补全。
-            response = await create_chat_completion(
+            outcome = await gateway.text(
+                ModelTier.SMART,
+                messages,
+                purpose="chat.answer_no_tools",
                 model=self.config.smart_llm_model,
-                messages=messages,
                 temperature=0.4,
                 max_tokens=token_limit,
                 llm_provider=self.config.smart_llm_provider,
                 llm_kwargs=self.config.llm_kwargs,
             )
+            if not outcome.ok:
+                raise RuntimeError(outcome.error_type or outcome.reason or "llm_error")
+            response = outcome.text
             if not (response or "").strip():
                 # 思考模型可能空正文；有界重试一次普通补全。
                 logger.warning("普通补全返回空响应，重试一次")
                 try:
-                    response = await create_chat_completion(
+                    outcome = await gateway.text(
+                        ModelTier.SMART,
+                        messages,
+                        purpose="chat.answer",
                         model=self.config.smart_llm_model,
-                        messages=messages,
                         temperature=0.4,
                         max_tokens=token_limit,
                         llm_provider=self.config.smart_llm_provider,
                         llm_kwargs=self.config.llm_kwargs,
                     )
+                    if not outcome.ok:
+                        raise RuntimeError(outcome.error_type or outcome.reason or "llm_error")
+                    response = outcome.text
                 except Exception as exc:  # noqa: BLE001
                     logger.warning("空响应重试失败：%s", exc)
             return response, []
@@ -449,14 +460,19 @@ class ChatAgentWithMemory:
             # 思考模型在工具轮之后可能只返回工具调用或空正文；有界重试一次普通补全。
             logger.warning("工具调用聊天返回空响应，改用不带工具的普通补全重试一次")
             try:
-                response = await create_chat_completion(
+                outcome = await gateway.text(
+                    ModelTier.SMART,
+                    messages,
+                    purpose="chat.answer_after_tools",
                     model=self.config.smart_llm_model,
-                    messages=messages,
                     temperature=0.4,
                     max_tokens=getattr(self.config, "smart_token_limit", 65536),
                     llm_provider=self.config.smart_llm_provider,
                     llm_kwargs=self.config.llm_kwargs,
                 )
+                if not outcome.ok:
+                    raise RuntimeError(outcome.error_type or outcome.reason or "llm_error")
+                response = outcome.text
             except Exception as exc:  # noqa: BLE001
                 logger.warning("空响应重试失败：%s", exc)
 
