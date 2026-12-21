@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Protocol, Sequence
 
@@ -30,6 +31,83 @@ from ..context.weak_evidence import (
 RETRY_MAX_SUB_QUERIES = 3
 VARIANT_MAX_GAPS = 3
 VARIANT_MAX_VARIANTS = 2
+
+
+def _plan_retry_sub_queries(
+    sub_queries: list[str], states_by_text: dict, max_retries: int = 3
+) -> list[tuple[int, str]]:
+    """plan/63：只挑 retrieval_error 且 attempts<2 的子查询，最多 max_retries 个。"""
+    selected: list[tuple[int, str]] = []
+    for index, sub_query in enumerate(sub_queries):
+        state = states_by_text.get(sub_query)
+        if state is None:
+            continue
+        if state.zero_reason != "retrieval_error" or state.attempts >= 2:
+            continue
+        selected.append((index, sub_query))
+        if len(selected) >= max_retries:
+            break
+    return selected
+
+
+_TIME_RE = re.compile(r"(?:19|20)\d{2}\s*年?")
+# plan/65 r2：移除单字连接词（的/和/及/与），防止"以及→以、参与→参"式误删
+_QUESTION_RE = re.compile(
+    r"分别|是多少|是什么|有哪些|哪里|哪个|多少|如何|是否|，|。|？|\?"
+)
+
+
+def _strip_variant_query(query: str) -> str:
+    text = _TIME_RE.sub(" ", query or "")
+    text = _QUESTION_RE.sub(" ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _entity_from_core(core_query: str) -> str:
+    core = (core_query or "").strip()
+    if not core:
+        return ""
+    first = re.split(r"[\s，。？?]", core)[0]
+    return first[:12]
+
+
+def _build_query_variants(sub_query: str, core_query: str) -> list[str]:
+    """plan/64：去时间/问句修饰 + 补实体，最多 2 个变体。"""
+    stripped = _strip_variant_query(sub_query)
+    variants: list[str] = []
+    if stripped and stripped != sub_query:
+        variants.append(stripped)
+    entity = _entity_from_core(core_query)
+    if entity and entity not in sub_query:
+        variants.insert(0, f"{entity} {stripped or sub_query}".strip())
+    out: list[str] = []
+    for variant in variants:
+        if variant and variant != sub_query and variant not in out:
+            out.append(variant)
+    return out[:2]
+
+
+def _plan_variant_retries(
+    sub_queries: list[str],
+    states_by_text: dict,
+    core_query: str,
+    max_gaps: int = 3,
+) -> list[tuple[int, str, list[str]]]:
+    """plan/64：只挑 no_evidence 且 attempts<3 的缺口，最多 max_gaps 个。"""
+    selected: list[tuple[int, str, list[str]]] = []
+    for index, sub_query in enumerate(sub_queries):
+        state = states_by_text.get(sub_query)
+        if state is None:
+            continue
+        if state.zero_reason != "no_evidence" or state.attempts >= 3:
+            continue
+        variants = _build_query_variants(sub_query, core_query)
+        if not variants:
+            continue
+        selected.append((index, sub_query, variants))
+        if len(selected) >= max_gaps:
+            break
+    return selected
 
 
 def _flag(cfg, key: str, default: bool) -> bool:
@@ -152,7 +230,7 @@ class RecoveryLoop:
 
 
 class RetryStage:
-    """失败重试（占位，任务 3 迁入实现）。"""
+    """失败重试：retrieval_error 且 attempts<2 的子查询，最多 3 个依次重试。"""
 
     name = "recovery.retry"
 
@@ -162,12 +240,27 @@ class RetryStage:
     def enabled(self, settings: WorkingMemorySettings) -> bool:
         return bool(settings.retry)
 
-    async def run(self, rcx: RecoveryContext) -> None:  # pragma: no cover
-        raise NotImplementedError
+    async def run(self, rcx: RecoveryContext) -> None:
+        conductor = self.conductor
+        states = {
+            q.text: q
+            for q in conductor.researcher.research_context.state.sub_queries
+        }
+        retries = _plan_retry_sub_queries(
+            rcx.sub_queries, states, max_retries=RETRY_MAX_SUB_QUERIES
+        )
+        for index, sub_query in retries:
+            retry_context = await conductor._process_sub_query(
+                sub_query, rcx.scraped_data, rcx.query_domains
+            )
+            if retry_context:
+                rcx.context[index] = retry_context
+        if retries:
+            conductor.logger.info(f"工作记忆补查：{len(retries)} 个子查询")
 
 
 class QueryVariantStage:
-    """查询变体（占位，任务 3 迁入实现）。"""
+    """查询变体：no_evidence 且 attempts<3 的缺口，最多 3 个，每缺口最多 2 个变体。"""
 
     name = "recovery.variants"
 
@@ -177,8 +270,43 @@ class QueryVariantStage:
     def enabled(self, settings: WorkingMemorySettings) -> bool:
         return bool(settings.query_variants)
 
-    async def run(self, rcx: RecoveryContext) -> None:  # pragma: no cover
-        raise NotImplementedError
+    async def run(self, rcx: RecoveryContext) -> None:
+        conductor = self.conductor
+        states = {
+            q.text: q
+            for q in conductor.researcher.research_context.state.sub_queries
+        }
+        core_query = rcx.core_query
+        variant_retries = _plan_variant_retries(
+            rcx.sub_queries, states, core_query, max_gaps=VARIANT_MAX_GAPS
+        )
+        for index, sub_query, variants in variant_retries:
+            for variant in variants:
+                current = {
+                    q.text: q
+                    for q in conductor.researcher.research_context.state.sub_queries
+                }.get(sub_query)
+                if (
+                    current is None
+                    or current.zero_reason != "no_evidence"
+                    or current.attempts >= 3
+                ):
+                    break
+                current.variant_queries.append(variant)
+                retry_context = await conductor._process_sub_query(
+                    sub_query,
+                    rcx.scraped_data,
+                    rcx.query_domains,
+                    state_text=sub_query,
+                    search_query=variant,
+                )
+                if retry_context:
+                    rcx.context[index] = retry_context
+                    break
+        if variant_retries:
+            conductor.logger.info(
+                f"工作记忆查询变体补查：{len(variant_retries)} 个缺口"
+            )
 
 
 class WeakEvidenceStage:

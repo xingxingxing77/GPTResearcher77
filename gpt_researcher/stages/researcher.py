@@ -63,6 +63,7 @@ from ..memory.episodic import RunSnapshot
 from ..retrieval.multi_source import MultiSourceOrchestrator
 from ..utils.enum import ReportSource, ReportType
 from ..utils.logging_config import get_task_json_handler
+from . import recovery as _recovery
 from .recovery import WorkingMemorySettings
 
 
@@ -91,55 +92,21 @@ def _summarize_retrieval_error(err: dict) -> str:
 def _plan_retry_sub_queries(
     sub_queries: list[str], states_by_text: dict, max_retries: int = 3
 ) -> list[tuple[int, str]]:
-    """plan/63：只挑 retrieval_error 且 attempts<2 的子查询，最多 max_retries 个。"""
-    selected: list[tuple[int, str]] = []
-    for index, sub_query in enumerate(sub_queries):
-        state = states_by_text.get(sub_query)
-        if state is None:
-            continue
-        if state.zero_reason != "retrieval_error" or state.attempts >= 2:
-            continue
-        selected.append((index, sub_query))
-        if len(selected) >= max_retries:
-            break
-    return selected
-
-
-_TIME_RE = re.compile(r"(?:19|20)\d{2}\s*年?")
-# plan/65 r2：移除单字连接词（的/和/及/与），防止"以及→以、参与→参"式误删
-_QUESTION_RE = re.compile(
-    r"分别|是多少|是什么|有哪些|哪里|哪个|多少|如何|是否|，|。|？|\?"
-)
+    return _recovery._plan_retry_sub_queries(
+        sub_queries, states_by_text, max_retries=max_retries
+    )
 
 
 def _strip_variant_query(query: str) -> str:
-    text = _TIME_RE.sub(" ", query or "")
-    text = _QUESTION_RE.sub(" ", text)
-    return re.sub(r"\s+", " ", text).strip()
+    return _recovery._strip_variant_query(query)
 
 
 def _entity_from_core(core_query: str) -> str:
-    core = (core_query or "").strip()
-    if not core:
-        return ""
-    first = re.split(r"[\s，。？?]", core)[0]
-    return first[:12]
+    return _recovery._entity_from_core(core_query)
 
 
 def _build_query_variants(sub_query: str, core_query: str) -> list[str]:
-    """plan/64：去时间/问句修饰 + 补实体，最多 2 个变体。"""
-    stripped = _strip_variant_query(sub_query)
-    variants: list[str] = []
-    if stripped and stripped != sub_query:
-        variants.append(stripped)
-    entity = _entity_from_core(core_query)
-    if entity and entity not in sub_query:
-        variants.insert(0, f"{entity} {stripped or sub_query}".strip())
-    out: list[str] = []
-    for variant in variants:
-        if variant and variant != sub_query and variant not in out:
-            out.append(variant)
-    return out[:2]
+    return _recovery._build_query_variants(sub_query, core_query)
 
 
 def _plan_variant_retries(
@@ -148,21 +115,9 @@ def _plan_variant_retries(
     core_query: str,
     max_gaps: int = 3,
 ) -> list[tuple[int, str, list[str]]]:
-    """plan/64：只挑 no_evidence 且 attempts<3 的缺口，最多 max_gaps 个。"""
-    selected: list[tuple[int, str, list[str]]] = []
-    for index, sub_query in enumerate(sub_queries):
-        state = states_by_text.get(sub_query)
-        if state is None:
-            continue
-        if state.zero_reason != "no_evidence" or state.attempts >= 3:
-            continue
-        variants = _build_query_variants(sub_query, core_query)
-        if not variants:
-            continue
-        selected.append((index, sub_query, variants))
-        if len(selected) >= max_gaps:
-            break
-    return selected
+    return _recovery._plan_variant_retries(
+        sub_queries, states_by_text, core_query, max_gaps=max_gaps
+    )
 
 
 _PLAN_COVERAGE_PROMPT = """你是研究计划的覆盖检查器。给定原始任务和已生成的子查询，请：
