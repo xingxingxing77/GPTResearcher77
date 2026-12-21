@@ -1,0 +1,418 @@
+{
+ "checked_at": "2026-12-21",
+ "before_commit": "7c35f903f2c624d7a67a1c519ef8c4f687e402ee",
+ "after_commit": "fc7712650d0537644cb3210154fc5bd842cd3ba1",
+ "harness_note": "受控故障为构造/替身：LLM/抓取/嵌入确定性替身；检索器、适配器、执行器、账本、补查循环为真实产品代码",
+ "checks": [
+  {
+   "check": "key_missing_zero_reason_not_configured",
+   "pass": true,
+   "expected": "所有子查询 zero_reason=not_configured",
+   "actual": [
+    "not_configured",
+    "not_configured",
+    "not_configured",
+    "not_configured"
+   ]
+  },
+  {
+   "check": "key_missing_no_recovery_triggers",
+   "pass": true,
+   "expected": "五道补查触发 0 次",
+   "actual": {
+    "retry": 0,
+    "variant": false,
+    "semantic": 0,
+    "rewrite": 0
+   }
+  },
+  {
+   "check": "key_missing_warning_once",
+   "pass": true,
+   "expected": "1 条 retriever_not_configured 警告（含缺 TAVILY_API_KEY）",
+   "actual": {
+    "count": 1,
+    "steps": [
+     "retriever_not_configured"
+    ],
+    "message": [
+     "检索器 tavily 未配置（缺 TAVILY_API_KEY），已跳过"
+    ]
+   }
+  },
+  {
+   "check": "key_missing_report_honest",
+   "pass": true,
+   "expected": "无来源时报告如实拒答说明",
+   "actual": {
+    "chars": 115,
+    "refused": true,
+    "prefix": "未能为“我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”收集到任何来源材料。没有检索到任何来源（搜索可能没有结果，或请求被拦截），因此无法生成一份可靠、有出处的研究报告。"
+   }
+  },
+  {
+   "check": "empty_first_gap_no_evidence",
+   "pass": true,
+   "expected": "第一个子查询 zero_reason=no_evidence",
+   "actual": {
+    "text": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+    "zero_reason": "no_evidence"
+   }
+  },
+  {
+   "check": "empty_variant_triggered",
+   "pass": true,
+   "expected": "查询变体补查至少 1 次且 variant_queries 非空",
+   "actual": {
+    "variant_triggered": true,
+    "variant_queries": [
+     {
+      "text": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+      "variants": [
+       "我们想核对槐栈蜂蜡作坊的 槐栈蜂蜡作坊 采用化学漂白处理蜂蜡",
+       "槐栈蜂蜡作坊 采用化学漂白处理蜂蜡"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "check": "http500_first_gap_retrieval_error",
+   "pass": true,
+   "expected": "第一个子查询 zero_reason=retrieval_error",
+   "actual": {
+    "zero_reason": "retrieval_error"
+   }
+  },
+  {
+   "check": "http500_retry_triggered",
+   "pass": true,
+   "expected": "失败重试至少 1 次",
+   "actual": 1
+  },
+  {
+   "check": "http500_retrieval_errors",
+   "pass": true,
+   "expected": "retrieval_errors 含 HTTP500",
+   "actual": [
+    "HTTP500"
+   ]
+  },
+  {
+   "check": "http429_first_gap_retrieval_error",
+   "pass": true,
+   "expected": "第一个子查询 zero_reason=retrieval_error",
+   "actual": {
+    "zero_reason": "retrieval_error"
+   }
+  },
+  {
+   "check": "http429_tool_status_rate_limited",
+   "pass": true,
+   "expected": "tool.result 结局状态含 rate_limited",
+   "actual": [
+    "ok",
+    "rate_limited",
+    "ok",
+    "ok",
+    "ok",
+    "rate_limited"
+   ]
+  },
+  {
+   "check": "http429_retry_triggered",
+   "pass": true,
+   "expected": "失败重试至少 1 次",
+   "actual": 1
+  },
+  {
+   "check": "normal_all_covered",
+   "pass": true,
+   "expected": "所有子查询无缺口原因",
+   "actual": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "check": "normal_no_triggers",
+   "pass": true,
+   "expected": "无补查触发、无警告",
+   "actual": {
+    "triggers": {
+     "retry_executed_count": 0,
+     "retry_entries": [],
+     "variant_triggered": false,
+     "variant_queries": [],
+     "semantic_meta": {
+      "gaps": 0,
+      "recovered": [],
+      "failed_reason": ""
+     },
+     "semantic_recovered_count": 0,
+     "weak_detected_count": 0,
+     "llm_rewrite_attempted_count": 0,
+     "llm_rewrite_recovered_count": 0,
+     "llm_rewrite_attempts": []
+    },
+    "warnings": 0
+   }
+  },
+  {
+   "check": "custom_before_after_identical",
+   "pass": true,
+   "expected": "改动前/后子查询账本与补查触发一致",
+   "actual": {
+    "before": [
+     [
+      "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+      "done",
+      1,
+      "",
+      [],
+      [],
+      ""
+     ],
+     [
+      "槐栈蜂蜡作坊的蜡布通常几层组成一套？",
+      "done",
+      1,
+      "",
+      [],
+      [],
+      ""
+     ],
+     [
+      "槐栈蜂蜡作坊是否免费代炼旧蜂巢？",
+      "done",
+      1,
+      "",
+      [],
+      [],
+      ""
+     ],
+     [
+      "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+      "done",
+      1,
+      "",
+      [],
+      [],
+      ""
+     ]
+    ],
+    "after": [
+     [
+      "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+      "done",
+      1,
+      "",
+      [],
+      [],
+      ""
+     ],
+     [
+      "槐栈蜂蜡作坊的蜡布通常几层组成一套？",
+      "done",
+      1,
+      "",
+      [],
+      [],
+      ""
+     ],
+     [
+      "槐栈蜂蜡作坊是否免费代炼旧蜂巢？",
+      "done",
+      1,
+      "",
+      [],
+      [],
+      ""
+     ],
+     [
+      "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+      "done",
+      1,
+      "",
+      [],
+      [],
+      ""
+     ]
+    ],
+    "triggers_before": {
+     "retry_executed_count": 0,
+     "variant_triggered": false,
+     "semantic_recovered_count": 0,
+     "llm_rewrite_attempted_count": 0
+    },
+    "triggers_after": {
+     "retry_executed_count": 0,
+     "variant_triggered": false,
+     "semantic_recovered_count": 0,
+     "llm_rewrite_attempted_count": 0
+    }
+   }
+  }
+ ],
+ "all_passed": true,
+ "before_baseline": {
+  "key_missing": {
+   "zero_reason_distribution": {
+    "unknown": 4
+   },
+   "retry_executed_count": 0,
+   "variant_triggered": false,
+   "semantic_recovered_count": 0,
+   "llm_rewrite_attempted_count": 0,
+   "warnings": 0,
+   "retrieval_errors": [],
+   "memory_error_lines": 0
+  },
+  "empty": {
+   "zero_reason_distribution": {
+    "unknown": 1,
+    "(none)": 3
+   },
+   "retry_executed_count": 0,
+   "variant_triggered": false,
+   "semantic_recovered_count": 0,
+   "llm_rewrite_attempted_count": 0,
+   "warnings": 0,
+   "retrieval_errors": [],
+   "memory_error_lines": 0
+  },
+  "http500": {
+   "zero_reason_distribution": {
+    "unknown": 1,
+    "(none)": 3
+   },
+   "retry_executed_count": 0,
+   "variant_triggered": false,
+   "semantic_recovered_count": 0,
+   "llm_rewrite_attempted_count": 0,
+   "warnings": 0,
+   "retrieval_errors": [],
+   "memory_error_lines": 0
+  },
+  "http429": {
+   "zero_reason_distribution": {
+    "unknown": 1,
+    "(none)": 3
+   },
+   "retry_executed_count": 0,
+   "variant_triggered": false,
+   "semantic_recovered_count": 0,
+   "llm_rewrite_attempted_count": 0,
+   "warnings": 0,
+   "retrieval_errors": [],
+   "memory_error_lines": 0
+  },
+  "normal": {
+   "zero_reason_distribution": {
+    "(none)": 4
+   },
+   "retry_executed_count": 0,
+   "variant_triggered": false,
+   "semantic_recovered_count": 0,
+   "llm_rewrite_attempted_count": 0,
+   "warnings": 0,
+   "retrieval_errors": [],
+   "memory_error_lines": 0
+  },
+  "custom": {
+   "zero_reason_distribution": {
+    "(none)": 4
+   },
+   "retry_executed_count": 0,
+   "variant_triggered": false,
+   "semantic_recovered_count": 0,
+   "llm_rewrite_attempted_count": 0,
+   "warnings": 0,
+   "retrieval_errors": [],
+   "memory_error_lines": 0
+  }
+ },
+ "after_stats": {
+  "key_missing": {
+   "zero_reason_distribution": {
+    "not_configured": 4
+   },
+   "retry_executed_count": 0,
+   "variant_triggered": false,
+   "semantic_recovered_count": 0,
+   "llm_rewrite_attempted_count": 0,
+   "warnings": 1,
+   "retrieval_errors": [],
+   "memory_error_lines": 0
+  },
+  "empty": {
+   "zero_reason_distribution": {
+    "no_evidence": 1,
+    "(none)": 3
+   },
+   "retry_executed_count": 0,
+   "variant_triggered": true,
+   "semantic_recovered_count": 0,
+   "llm_rewrite_attempted_count": 1,
+   "warnings": 0,
+   "retrieval_errors": [],
+   "memory_error_lines": 0
+  },
+  "http500": {
+   "zero_reason_distribution": {
+    "retrieval_error": 1,
+    "(none)": 3
+   },
+   "retry_executed_count": 1,
+   "variant_triggered": false,
+   "semantic_recovered_count": 0,
+   "llm_rewrite_attempted_count": 0,
+   "warnings": 0,
+   "retrieval_errors": [
+    "HTTP500"
+   ],
+   "memory_error_lines": 0
+  },
+  "http429": {
+   "zero_reason_distribution": {
+    "retrieval_error": 1,
+    "(none)": 3
+   },
+   "retry_executed_count": 1,
+   "variant_triggered": false,
+   "semantic_recovered_count": 0,
+   "llm_rewrite_attempted_count": 0,
+   "warnings": 0,
+   "retrieval_errors": [
+    "HTTP429"
+   ],
+   "memory_error_lines": 0
+  },
+  "normal": {
+   "zero_reason_distribution": {
+    "(none)": 4
+   },
+   "retry_executed_count": 0,
+   "variant_triggered": false,
+   "semantic_recovered_count": 0,
+   "llm_rewrite_attempted_count": 0,
+   "warnings": 0,
+   "retrieval_errors": [],
+   "memory_error_lines": 0
+  },
+  "custom": {
+   "zero_reason_distribution": {
+    "(none)": 4
+   },
+   "retry_executed_count": 0,
+   "variant_triggered": false,
+   "semantic_recovered_count": 0,
+   "llm_rewrite_attempted_count": 0,
+   "warnings": 0,
+   "retrieval_errors": [],
+   "memory_error_lines": 0
+  }
+ }
+}

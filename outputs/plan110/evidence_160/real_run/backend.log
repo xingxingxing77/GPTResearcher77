@@ -1,0 +1,569 @@
+INFO:     Started server process [20900]
+INFO:     Waiting for application startup.
+2026-12-21 19:28:14,413 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8106 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54549 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54552 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-21 19:28:14,713 - INFO - 收到 WebSocket 消息：start {"task": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布……
+2026-12-21 19:28:14,713 - INFO - 正在处理 start 命令
+2026-12-21 19:28:15,223 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-21 19:28:16,085 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-21 19:28:24,228 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 19:28:24,243 - research - INFO - 开始研究查询：我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。
+2026-12-21 19:28:24,248 - WARNING - MCP 依赖不可用：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-21 19:28:24,252 - research - INFO - 启用的检索器：['tavily']
+2026-12-21 19:28:24,252 - INFO - 🔍 正在启动研究任务：“我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”……
+2026-12-21 19:28:24,252 - INFO - 🔍 供应链与加工合规调查员
+2026-12-21 19:28:24,252 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-21 19:28:24,253 - research - INFO - 开始网络搜索，查询：我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。
+2026-12-21 19:28:24,253 - INFO - 🌐 正在浏览网络，以进一步了解任务：我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。……
+2026-12-21 19:28:25,480 - research - INFO - 已获得初始搜索结果：5 条
+2026-12-21 19:28:25,480 - INFO - 🤔 正在规划研究策略与子任务……
+2026-12-21 19:28:27,876 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 19:28:27,879 - research - INFO - 研究大纲已规划：['槐栈蜂蜡作坊的蜂蜡会不会经过化学漂白', '槐栈蜂蜡作坊蜡布一般几层一套', '槐栈蜂蜡作坊是否提供旧蜂巢免费代炼']
+2026-12-21 19:28:27,879 - research - INFO - 已生成子查询：['槐栈蜂蜡作坊的蜂蜡会不会经过化学漂白', '槐栈蜂蜡作坊蜡布一般几层一套', '槐栈蜂蜡作坊是否提供旧蜂巢免费代炼']
+2026-12-21 19:28:33,504 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 19:28:33,506 - research - INFO - 计划覆盖检查耗时 5.6s：方面 3，补充 0
+2026-12-21 19:28:33,506 - INFO - 🗂️ 我将基于以下查询开展研究：['槐栈蜂蜡作坊的蜂蜡会不会经过化学漂白', '槐栈蜂蜡作坊蜡布一般几层一套', '槐栈蜂蜡作坊是否提供旧蜂巢免费代炼', '我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。']……
+2026-12-21 19:28:33,506 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊的蜂蜡会不会经过化学漂白”……
+2026-12-21 19:28:33,506 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊蜡布一般几层一套”……
+2026-12-21 19:28:33,506 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊是否提供旧蜂巢免费代炼”……
+2026-12-21 19:28:33,509 - INFO - 
+🔍 正在研究：“我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”……
+2026-12-21 19:28:34,252 - INFO - ✅ 已将来源 URL 加入研究：https://biogreenwax.com/zh/products/beeswax/faq
+
+2026-12-21 19:28:34,252 - INFO - ✅ 已将来源 URL 加入研究：https://m.chemicalbook.com/NewsInfo_59123.htm
+
+2026-12-21 19:28:34,252 - INFO - ✅ 已将来源 URL 加入研究：https://patents.google.com/patent/CN1208072A/zh
+
+2026-12-21 19:28:34,252 - INFO - ✅ 已将来源 URL 加入研究：https://www.anayalife.com/zh/blogs/%E5%AD%A6%E4%B9%A0/%E8%BF%99-%E8%AE%B8%E5%A4%9A-%E7%94%A8%E9%80%94-%E7%9A%84-%E8%9C%82%E8%9C%A1-%E4%BD%A0-%E4%BB%8E%E6%9C%AA-%E7%9F%A5%E9%81%93
+
+2026-12-21 19:28:34,252 - INFO - ✅ 已将来源 URL 加入研究：https://baike.baidu.com/item/%E8%9C%82%E8%A0%9F/22100?noadapt=1
+
+2026-12-21 19:28:34,252 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 19:28:34,252 - INFO - 🌐 正在抓取 5 个 URL 的内容……
+2026-12-21 19:28:34,254 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,254 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,254 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,254 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,258 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,389 - WARNING - https://baike.baidu.com/item/%E8%9C%82%E8%A0%9F/22100?noadapt=1 返回 HTTP 403，已跳过
+2026-12-21 19:28:34,389 - WARNING - https://baike.baidu.com/item/%E8%9C%82%E8%A0%9F/22100?noadapt=1 的内容过短或为空
+2026-12-21 19:28:34,656 - INFO - ✅ 已将来源 URL 加入研究：https://yangtze.silkroadinfo.org.cn/2020/6/20200623135047017%E5%B0%91%E6%95%B0%E6%B0%91%E6%97%8F%E9%9D%9E%E7%89%A9%E8%B4%A8%E6%96%87%E5%8C%96%E9%81%97%E4%BA%A7%E8%AE%B0%E5%BD%95%E4%B8%8E%E7%A0%94%E7%A9%B6%E2%80%94%E2%80%94%E5%9F%BA%E4%BA%8E%E8%B4%B5%E5%B7%9E%E8%8B%97%E6%97%8F%E8%9C%A1%E6%9F%93%E8%83%8C%E6%99%AF.pdf
+
+2026-12-21 19:28:34,656 - INFO - ✅ 已将来源 URL 加入研究：https://m.1688.com/article/-%E5%B7%A5%E8%89%BA%E5%8E%9F%E6%96%99%E9%80%82%E7%94%A8%E6%8E%A8%E8%8D%90%20%E7%94%A8%E4%BA%8E%E8%9C%A1%E6%9F%93%E5%B7%A5%E8%89%BA.html
+
+2026-12-21 19:28:34,656 - INFO - ✅ 已将来源 URL 加入研究：https://haniecollective.com/zh-hans/blogs/news/check-authentic-beeswax-wrap-tips
+
+2026-12-21 19:28:34,656 - INFO - ✅ 已将来源 URL 加入研究：https://blog.wenxuecity.com/myblog/8802/200602/1830.html
+
+2026-12-21 19:28:34,656 - INFO - ✅ 已将来源 URL 加入研究：https://www.sytzw.com/mzzj/202209/t20220914_4291809.html
+
+2026-12-21 19:28:34,656 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 19:28:34,656 - INFO - 🌐 正在抓取 5 个 URL 的内容……
+2026-12-21 19:28:34,656 - INFO - 
+=== Using PyMuPDFScraper ===
+2026-12-21 19:28:34,659 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,661 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,661 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,661 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,680 - INFO - ✅ 已将来源 URL 加入研究：https://b2bwiki.baidu.com/article/784799785627877379?fid=402980864
+
+2026-12-21 19:28:34,680 - INFO - ✅ 已将来源 URL 加入研究：https://youblob.com/cn/blueprints/a38z96v8
+
+2026-12-21 19:28:34,680 - INFO - ✅ 已将来源 URL 加入研究：http://www.360doc.com/content/16/0819/11/32204545_584290342.shtml
+
+2026-12-21 19:28:34,680 - INFO - ✅ 已将来源 URL 加入研究：https://wapbaike.baidu.com/item/%E8%9C%82%E8%85%8A
+
+2026-12-21 19:28:34,680 - INFO - ✅ 已将来源 URL 加入研究：https://zhuanlan.zhihu.com/p/266024983
+
+2026-12-21 19:28:34,680 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 19:28:34,680 - INFO - 🌐 正在抓取 5 个 URL 的内容……
+2026-12-21 19:28:34,680 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,680 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,680 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,680 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,680 - INFO - 
+=== Using BeautifulSoupScraper ===
+加载 PDF 出错：https://yangtze.silkroadinfo.org.cn/2020/6/20200623135047017%E5%B0%91%E6%95%B0%E6%B0%91%E6%97%8F%E9%9D%9E%E7%89%A9%E8%B4%A8%E6%96%87%E5%8C%96%E9%81%97%E4%BA%A7%E8%AE%B0%E5%BD%95%E4%B8%8E%E7%A0%94%E7%A9%B6%E2%80%94%E2%80%94%E5%9F%BA%E4%BA%8E%E8%B4%B5%E5%B7%9E%E8%8B%97%E6%97%8F%E8%9C%A1%E6%9F%93%E8%83%8C%E6%99%AF.pdf HTTPSConnectionPool(host='yangtze.silkroadinfo.org.cn', port=443): Max retries exceeded with url: /2020/6/20200623135047017%E5%B0%91%E6%95%B0%E6%B0%91%E6%97%8F%E9%9D%9E%E7%89%A9%E8%B4%A8%E6%96%87%E5%8C%96%E9%81%97%E4%BA%A7%E8%AE%B0%E5%BD%95%E4%B8%8E%E7%A0%94%E7%A9%B6%E2%80%94%E2%80%94%E5%9F%BA%E4%BA%8E%E8%B4%B5%E5%B7%9E%E8%8B%97%E6%97%8F%E8%9C%A1%E6%9F%93%E8%83%8C%E6%99%AF.pdf (Caused by NameResolutionError("HTTPSConnection(host='yangtze.silkroadinfo.org.cn', port=443): Failed to resolve 'yangtze.silkroadinfo.org.cn' ([Errno 11001] getaddrinfo failed)"))
+2026-12-21 19:28:34,693 - WARNING - https://yangtze.silkroadinfo.org.cn/2020/6/20200623135047017%E5%B0%91%E6%95%B0%E6%B0%91%E6%97%8F%E9%9D%9E%E7%89%A9%E8%B4%A8%E6%96%87%E5%8C%96%E9%81%97%E4%BA%A7%E8%AE%B0%E5%BD%95%E4%B8%8E%E7%A0%94%E7%A9%B6%E2%80%94%E2%80%94%E5%9F%BA%E4%BA%8E%E8%B4%B5%E5%B7%9E%E8%8B%97%E6%97%8F%E8%9C%A1%E6%9F%93%E8%83%8C%E6%99%AF.pdf 的内容过短或为空
+2026-12-21 19:28:34,701 - INFO - ✅ 已将来源 URL 加入研究：https://m.guokr.com/article/447112
+
+2026-12-21 19:28:34,701 - INFO - ✅ 已将来源 URL 加入研究：https://m.chemicalbook.com/NewsInfo_10337.htm
+
+2026-12-21 19:28:34,701 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 19:28:34,701 - INFO - 🌐 正在抓取 2 个 URL 的内容……
+2026-12-21 19:28:34,702 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,702 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:28:34,761 - WARNING - 请求 http://www.360doc.com/content/16/0819/11/32204545_584290342.shtml 失败（第 1 次尝试）：HTTPConnectionPool(host='www.360doc.com', port=80): Max retries exceeded with url: /content/16/0819/11/32204545_584290342.shtml (Caused by NameResolutionError("HTTPConnection(host='www.360doc.com', port=80): Failed to resolve 'www.360doc.com' ([Errno 11004] getaddrinfo failed)"))
+2026-12-21 19:28:34,802 - INFO - 
+标题：蜂蜡的药用价值和用途
+2026-12-21 19:28:34,804 - INFO - 内容长度：2726 字符
+2026-12-21 19:28:34,804 - INFO - 图片数量：5
+2026-12-21 19:28:34,804 - INFO - URL：https://m.chemicalbook.com/NewsInfo_59123.htm
+2026-12-21 19:28:34,804 - INFO - ==================================================
+2026-12-21 19:28:34,911 - WARNING - https://zhuanlan.zhihu.com/p/266024983 返回 HTTP 403，已跳过
+2026-12-21 19:28:34,911 - WARNING - https://zhuanlan.zhihu.com/p/266024983 的内容过短或为空
+2026-12-21 19:28:35,015 - INFO - 
+标题：蜡染工艺原料搭配指南：三款高适配性基础材料推荐-阿里巴巴
+2026-12-21 19:28:35,015 - INFO - 内容长度：648 字符
+2026-12-21 19:28:35,015 - INFO - 图片数量：5
+2026-12-21 19:28:35,015 - INFO - URL：https://m.1688.com/article/-%E5%B7%A5%E8%89%BA%E5%8E%9F%E6%96%99%E9%80%82%E7%94%A8%E6%8E%A8%E8%8D%90%20%E7%94%A8%E4%BA%8E%E8%9C%A1%E6%9F%93%E5%B7%A5%E8%89%BA.html
+2026-12-21 19:28:35,015 - INFO - ==================================================
+2026-12-21 19:28:35,118 - INFO - 
+标题：蜂蜡（修造蜂巢的物质）_百度百科
+2026-12-21 19:28:35,118 - INFO - 内容长度：12571 字符
+2026-12-21 19:28:35,118 - INFO - 图片数量：9
+2026-12-21 19:28:35,118 - INFO - URL：https://wapbaike.baidu.com/item/%E8%9C%82%E8%85%8A
+2026-12-21 19:28:35,118 - INFO - ==================================================
+2026-12-21 19:28:35,298 - INFO - 
+标题：西南少数民族地区蜡染艺术-民族宗教-沈阳同舟网
+2026-12-21 19:28:35,298 - INFO - 内容长度：2544 字符
+2026-12-21 19:28:35,298 - INFO - 图片数量：0
+2026-12-21 19:28:35,298 - INFO - URL：https://www.sytzw.com/mzzj/202209/t20220914_4291809.html
+2026-12-21 19:28:35,298 - INFO - ==================================================
+2026-12-21 19:28:35,382 - INFO - 
+标题：没事儿总被人点一根的蜡，到底是什么做的？| 果壳 科技有意思
+2026-12-21 19:28:35,382 - INFO - 内容长度：3014 字符
+2026-12-21 19:28:35,382 - INFO - 图片数量：10
+2026-12-21 19:28:35,382 - INFO - URL：https://m.guokr.com/article/447112
+2026-12-21 19:28:35,382 - INFO - ==================================================
+2026-12-21 19:28:35,486 - INFO - 
+标题：蜜蜂会回收蜂蜡吗
+2026-12-21 19:28:35,486 - INFO - 内容长度：2149 字符
+2026-12-21 19:28:35,486 - INFO - 图片数量：7
+2026-12-21 19:28:35,486 - INFO - URL：https://b2bwiki.baidu.com/article/784799785627877379?fid=402980864
+2026-12-21 19:28:35,486 - INFO - ==================================================
+2026-12-21 19:28:35,782 - WARNING - 请求 http://www.360doc.com/content/16/0819/11/32204545_584290342.shtml 失败（第 2 次尝试）：HTTPConnectionPool(host='www.360doc.com', port=80): Max retries exceeded with url: /content/16/0819/11/32204545_584290342.shtml (Caused by NameResolutionError("HTTPConnection(host='www.360doc.com', port=80): Failed to resolve 'www.360doc.com' ([Errno 11004] getaddrinfo failed)"))
+2026-12-21 19:28:35,782 - WARNING - http://www.360doc.com/content/16/0819/11/32204545_584290342.shtml 的内容过短或为空
+2026-12-21 19:28:36,030 - INFO - 
+标题：蜂蜡的理化性质
+2026-12-21 19:28:36,030 - INFO - 内容长度：2263 字符
+2026-12-21 19:28:36,030 - INFO - 图片数量：4
+2026-12-21 19:28:36,030 - INFO - URL：https://m.chemicalbook.com/NewsInfo_10337.htm
+2026-12-21 19:28:36,030 - INFO - ==================================================
+2026-12-21 19:28:36,032 - INFO - 📄 已抓取 2 个页面的内容
+2026-12-21 19:28:36,033 - INFO - 🖼️ 从 14 张图片中筛选出 4 张新图片
+2026-12-21 19:28:36,033 - INFO - 🌐 抓取完成
+2026-12-21 19:28:36,033 - research - INFO - 抓取数据大小：2
+2026-12-21 19:28:36,033 - research - INFO - “槐栈蜂蜡作坊的蜂蜡会不会经过化学漂白”的合并上下文：5417 字符
+2026-12-21 19:28:36,033 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 19:28:36,085 - WARNING - https://www.anayalife.com/zh/blogs/%E5%AD%A6%E4%B9%A0/%E8%BF%99-%E8%AE%B8%E5%A4%9A-%E7%94%A8%E9%80%94-%E7%9A%84-%E8%9C%82%E8%9C%A1-%E4%BD%A0-%E4%BB%8E%E6%9C%AA-%E7%9F%A5%E9%81%93 返回 HTTP 404，已跳过
+2026-12-21 19:28:36,086 - WARNING - https://www.anayalife.com/zh/blogs/%E5%AD%A6%E4%B9%A0/%E8%BF%99-%E8%AE%B8%E5%A4%9A-%E7%94%A8%E9%80%94-%E7%9A%84-%E8%9C%82%E8%9C%A1-%E4%BD%A0-%E4%BB%8E%E6%9C%AA-%E7%9F%A5%E9%81%93 的内容过短或为空
+2026-12-21 19:28:36,097 - INFO - 
+标题：蜂蜡 — 常见问题 | Bio Green Wax
+2026-12-21 19:28:36,097 - INFO - 内容长度：3902 字符
+2026-12-21 19:28:36,097 - INFO - 图片数量：0
+2026-12-21 19:28:36,097 - INFO - URL：https://biogreenwax.com/zh/products/beeswax/faq
+2026-12-21 19:28:36,097 - INFO - ==================================================
+2026-12-21 19:28:37,094 - WARNING - https://youblob.com/cn/blueprints/a38z96v8 返回 HTTP 403，已跳过
+2026-12-21 19:28:37,094 - WARNING - https://youblob.com/cn/blueprints/a38z96v8 的内容过短或为空
+2026-12-21 19:28:37,097 - INFO - 📄 已抓取 2 个页面的内容
+2026-12-21 19:28:37,097 - INFO - 🖼️ 从 16 张图片中筛选出 4 张新图片
+2026-12-21 19:28:37,097 - INFO - 🌐 抓取完成
+2026-12-21 19:28:37,097 - research - INFO - 抓取数据大小：2
+2026-12-21 19:28:37,276 - INFO - 
+标题：Are You Using Authentic Beeswax Wrap?
+ – Hanie Collective
+2026-12-21 19:28:37,276 - INFO - 内容长度：2345 字符
+2026-12-21 19:28:37,276 - INFO - 图片数量：4
+2026-12-21 19:28:37,276 - INFO - URL：https://haniecollective.com/zh-hans/blogs/news/check-authentic-beeswax-wrap-tips
+2026-12-21 19:28:37,276 - INFO - ==================================================
+2026-12-21 19:28:41,398 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:28:41,445 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:28:41,450 - research - INFO - “槐栈蜂蜡作坊是否提供旧蜂巢免费代炼”的合并上下文：10261 字符
+2026-12-21 19:28:41,450 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 19:28:44,296 - WARNING - 请求 https://patents.google.com/patent/CN1208072A/zh 失败（第 1 次尝试）：HTTPSConnectionPool(host='patents.google.com', port=443): Max retries exceeded with url: /patent/CN1208072A/zh (Caused by ConnectTimeoutError(<HTTPSConnection(host='patents.google.com', port=443) at 0x2ad3e531fd0>, 'Connection to patents.google.com timed out. (connect timeout=10)'))
+2026-12-21 19:28:54,712 - WARNING - 请求 https://blog.wenxuecity.com/myblog/8802/200602/1830.html 失败（第 1 次尝试）：HTTPSConnectionPool(host='blog.wenxuecity.com', port=443): Max retries exceeded with url: /myblog/8802/200602/1830.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='blog.wenxuecity.com', port=443) at 0x2ad3e552490>, 'Connection to blog.wenxuecity.com timed out. (connect timeout=10)'))
+2026-12-21 19:28:55,324 - WARNING - 请求 https://patents.google.com/patent/CN1208072A/zh 失败（第 2 次尝试）：HTTPSConnectionPool(host='patents.google.com', port=443): Max retries exceeded with url: /patent/CN1208072A/zh (Caused by ConnectTimeoutError(<HTTPSConnection(host='patents.google.com', port=443) at 0x2ad3fae3ed0>, 'Connection to patents.google.com timed out. (connect timeout=10)'))
+2026-12-21 19:28:55,324 - WARNING - https://patents.google.com/patent/CN1208072A/zh 的内容过短或为空
+2026-12-21 19:28:55,327 - INFO - 📄 已抓取 2 个页面的内容
+2026-12-21 19:28:55,327 - INFO - 🖼️ 从 5 张图片中筛选出 4 张新图片
+2026-12-21 19:28:55,327 - INFO - 🌐 抓取完成
+2026-12-21 19:28:55,327 - research - INFO - 抓取数据大小：2
+2026-12-21 19:28:55,327 - research - INFO - “我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”的合并上下文：6779 字符
+2026-12-21 19:28:55,327 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 19:29:15,730 - WARNING - 请求 https://blog.wenxuecity.com/myblog/8802/200602/1830.html 失败（第 2 次尝试）：HTTPSConnectionPool(host='blog.wenxuecity.com', port=443): Max retries exceeded with url: /myblog/8802/200602/1830.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='blog.wenxuecity.com', port=443) at 0x2ad3fae3190>, 'Connection to blog.wenxuecity.com timed out. (connect timeout=10)'))
+2026-12-21 19:29:15,730 - WARNING - https://blog.wenxuecity.com/myblog/8802/200602/1830.html 的内容过短或为空
+2026-12-21 19:29:15,737 - INFO - 📄 已抓取 3 个页面的内容
+2026-12-21 19:29:15,737 - INFO - 🖼️ 从 9 张图片中筛选出 4 张新图片
+2026-12-21 19:29:15,737 - INFO - 🌐 抓取完成
+2026-12-21 19:29:15,737 - research - INFO - 抓取数据大小：3
+2026-12-21 19:29:15,737 - research - INFO - “槐栈蜂蜡作坊蜡布一般几层一套”的合并上下文：5980 字符
+2026-12-21 19:29:15,737 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 19:29:16,456 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:18,667 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 19:29:18,854 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 19:29:18,951 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 19:29:18,951 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊的蜂蜡会不会经过化学漂白”……
+2026-12-21 19:29:19,792 - INFO - ✅ 已将来源 URL 加入研究：https://wiki.smzdm.com/n/nouns23jyol
+
+2026-12-21 19:29:19,792 - INFO - ✅ 已将来源 URL 加入研究：http://www.czjdly.com
+
+2026-12-21 19:29:19,792 - INFO - ✅ 已将来源 URL 加入研究：https://m.chemicalbook.com/ChemicalProductProperty_CN_CB1546228.htm
+
+2026-12-21 19:29:19,792 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 19:29:19,792 - INFO - 🌐 正在抓取 3 个 URL 的内容……
+2026-12-21 19:29:19,792 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:29:19,792 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:29:19,792 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:29:20,009 - INFO - 
+标题：蜂蜡
+2026-12-21 19:29:20,009 - INFO - 内容长度：3265 字符
+2026-12-21 19:29:20,009 - INFO - 图片数量：3
+2026-12-21 19:29:20,010 - INFO - URL：https://m.chemicalbook.com/ChemicalProductProperty_CN_CB1546228.htm
+2026-12-21 19:29:20,010 - INFO - ==================================================
+2026-12-21 19:29:20,203 - INFO - 
+标题：蜂蜡介绍_解释_什么意思-什么值得买
+2026-12-21 19:29:20,203 - INFO - 内容长度：4606 字符
+2026-12-21 19:29:20,203 - INFO - 图片数量：8
+2026-12-21 19:29:20,203 - INFO - URL：https://wiki.smzdm.com/n/nouns23jyol
+2026-12-21 19:29:20,203 - INFO - ==================================================
+2026-12-21 19:29:20,521 - INFO - 
+标题：蜂蜡,白蜂蜡,川蜡,桃胶-东光县金鼎蜡制品厂
+2026-12-21 19:29:20,521 - INFO - 内容长度：1998 字符
+2026-12-21 19:29:20,521 - INFO - 图片数量：5
+2026-12-21 19:29:20,521 - INFO - URL：http://www.czjdly.com
+2026-12-21 19:29:20,521 - INFO - ==================================================
+2026-12-21 19:29:20,528 - INFO - 📄 已抓取 3 个页面的内容
+2026-12-21 19:29:20,528 - INFO - 🖼️ 从 16 张图片中筛选出 4 张新图片
+2026-12-21 19:29:20,528 - INFO - 🌐 抓取完成
+2026-12-21 19:29:20,528 - research - INFO - 抓取数据大小：3
+2026-12-21 19:29:21,213 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:21,243 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:21,247 - research - INFO - “槐栈蜂蜡作坊的蜂蜡会不会经过化学漂白”的合并上下文：10155 字符
+2026-12-21 19:29:21,248 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 19:29:21,342 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:21,344 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊的蜂蜡会不会经过化学漂白”……
+2026-12-21 19:29:22,489 - INFO - ✅ 已将来源 URL 加入研究：https://www.ronpharm.com/m/news_view.aspx?TypeId=5&Id=854&Fid=t2%3A5%3A2
+
+2026-12-21 19:29:22,489 - INFO - ✅ 已将来源 URL 加入研究：https://www.163.com/dy/article/DFHEH7BT0517TA7Q.html
+
+2026-12-21 19:29:22,489 - INFO - ✅ 已将来源 URL 加入研究：https://ceraricanoda.com/zh-cn/%E4%BA%A7%E5%93%81%E4%BF%A1%E6%81%AF/%E7%9A%87%E5%AE%B6cerarica/%E8%9C%82%E8%9C%A1
+
+2026-12-21 19:29:22,489 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 19:29:22,489 - INFO - 🌐 正在抓取 3 个 URL 的内容……
+2026-12-21 19:29:22,489 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:29:22,489 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:29:22,489 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:29:22,874 - INFO - 
+标题：“孤独”的养蜂人，为一个甜蜜的理由坚守_网易订阅
+2026-12-21 19:29:22,874 - INFO - 内容长度：8241 字符
+2026-12-21 19:29:22,874 - INFO - 图片数量：10
+2026-12-21 19:29:22,874 - INFO - URL：https://www.163.com/dy/article/DFHEH7BT0517TA7Q.html
+2026-12-21 19:29:22,874 - INFO - ==================================================
+2026-12-21 19:29:22,967 - INFO - 
+标题：【药辅新品】“蜡” Waxes——药用巴西棕榈蜡、石蜡、微晶蜡、小烛树蜡、蜂蜡 - 罗辅医药科技（上海）有限公司
+2026-12-21 19:29:22,967 - INFO - 内容长度：3007 字符
+2026-12-21 19:29:22,967 - INFO - 图片数量：10
+2026-12-21 19:29:22,967 - INFO - URL：https://www.ronpharm.com/m/news_view.aspx?TypeId=5&Id=854&Fid=t2%3A5%3A2
+2026-12-21 19:29:22,967 - INFO - ==================================================
+2026-12-21 19:29:29,492 - INFO - 
+标题：蜂蜡 - CERARICA NODA 有限公司
+2026-12-21 19:29:29,492 - INFO - 内容长度：1631 字符
+2026-12-21 19:29:29,492 - INFO - 图片数量：10
+2026-12-21 19:29:29,492 - INFO - URL：https://ceraricanoda.com/zh-cn/%E4%BA%A7%E5%93%81%E4%BF%A1%E6%81%AF/%E7%9A%87%E5%AE%B6cerarica/%E8%9C%82%E8%9C%A1
+2026-12-21 19:29:29,492 - INFO - ==================================================
+2026-12-21 19:29:29,500 - INFO - 📄 已抓取 3 个页面的内容
+2026-12-21 19:29:29,500 - INFO - 🖼️ 从 30 张图片中筛选出 4 张新图片
+2026-12-21 19:29:29,500 - INFO - 🌐 抓取完成
+2026-12-21 19:29:29,500 - research - INFO - 抓取数据大小：3
+2026-12-21 19:29:30,311 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:30,327 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:30,332 - research - INFO - “槐栈蜂蜡作坊的蜂蜡会不会经过化学漂白”的合并上下文：9974 字符
+2026-12-21 19:29:30,332 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 19:29:30,452 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:30,452 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊的蜂蜡会不会经过化学漂白”……
+2026-12-21 19:29:31,292 - INFO - ✅ 已将来源 URL 加入研究：https://www.chemicalbook.com/ChemicalProductProperty_CN_CB9684201.htm
+
+2026-12-21 19:29:31,292 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 19:29:31,292 - INFO - 🌐 正在抓取 1 个 URL 的内容……
+2026-12-21 19:29:31,292 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:29:31,646 - INFO - 
+标题：白蜂蜡 | 8012-89-3
+2026-12-21 19:29:31,646 - INFO - 内容长度：10192 字符
+2026-12-21 19:29:31,646 - INFO - 图片数量：6
+2026-12-21 19:29:31,646 - INFO - URL：https://www.chemicalbook.com/ChemicalProductProperty_CN_CB9684201.htm
+2026-12-21 19:29:31,646 - INFO - ==================================================
+2026-12-21 19:29:31,646 - INFO - 📄 已抓取 1 个页面的内容
+2026-12-21 19:29:31,646 - INFO - 🖼️ 从 6 张图片中筛选出 4 张新图片
+2026-12-21 19:29:31,646 - INFO - 🌐 抓取完成
+2026-12-21 19:29:31,646 - research - INFO - 抓取数据大小：1
+2026-12-21 19:29:31,978 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:31,993 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:31,997 - research - INFO - “槐栈蜂蜡作坊的蜂蜡会不会经过化学漂白”的合并上下文：8005 字符
+2026-12-21 19:29:31,997 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 19:29:33,589 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:33,594 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊蜡布一般几层一套”……
+2026-12-21 19:29:34,445 - INFO - ✅ 已将来源 URL 加入研究：https://guangtao.taobao.com/product-6b3a0b01cdcd3e890c6bb07d0876ad7e65566aad02df7c53866a92486a8a5022.html
+
+2026-12-21 19:29:34,445 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 19:29:34,445 - INFO - 🌐 正在抓取 1 个 URL 的内容……
+2026-12-21 19:29:34,445 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:29:35,110 - INFO - 
+标题：可水洗蜂蜡布成都版-可水洗蜂蜡布成都版促销价格、可水洗蜂蜡布成都版品牌 - 淘宝
+2026-12-21 19:29:35,118 - INFO - 内容长度：3672 字符
+2026-12-21 19:29:35,118 - INFO - 图片数量：1
+2026-12-21 19:29:35,118 - INFO - URL：https://guangtao.taobao.com/product-6b3a0b01cdcd3e890c6bb07d0876ad7e65566aad02df7c53866a92486a8a5022.html
+2026-12-21 19:29:35,118 - INFO - ==================================================
+2026-12-21 19:29:35,118 - INFO - 📄 已抓取 1 个页面的内容
+2026-12-21 19:29:35,118 - INFO - 🖼️ 从 1 张图片中筛选出 1 张新图片
+2026-12-21 19:29:35,118 - INFO - 🌐 抓取完成
+2026-12-21 19:29:35,118 - research - INFO - 抓取数据大小：1
+2026-12-21 19:29:35,118 - research - INFO - “槐栈蜂蜡作坊蜡布一般几层一套”的合并上下文：3828 字符
+2026-12-21 19:29:35,118 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 19:29:35,164 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:35,165 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊蜡布一般几层一套”……
+2026-12-21 19:29:36,001 - INFO - ✅ 已将来源 URL 加入研究：https://zh.wikipedia.org/zh-hans/%E8%A0%9F%E7%89%87
+
+2026-12-21 19:29:36,001 - INFO - ✅ 已将来源 URL 加入研究：https://zh.wikipedia.org/zh-cn/%E8%A0%9F%E7%89%87
+
+2026-12-21 19:29:36,001 - INFO - ✅ 已将来源 URL 加入研究：https://sci.ptc.edu.tw/Pthsci61/Upfile/Works/1615518661_076955_24.pdf
+
+2026-12-21 19:29:36,002 - INFO - ✅ 已将来源 URL 加入研究：https://www.facebook.com/ZeroZeroMarket
+
+2026-12-21 19:29:36,002 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 19:29:36,002 - INFO - 🌐 正在抓取 4 个 URL 的内容……
+2026-12-21 19:29:36,002 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:29:36,002 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:29:36,002 - INFO - 
+=== Using PyMuPDFScraper ===
+2026-12-21 19:29:36,002 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:29:36,095 - WARNING - 请求 https://www.facebook.com/ZeroZeroMarket 失败（第 1 次尝试）：('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))
+2026-12-21 19:29:37,181 - WARNING - 请求 https://www.facebook.com/ZeroZeroMarket 失败（第 2 次尝试）：('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))
+2026-12-21 19:29:37,181 - WARNING - https://www.facebook.com/ZeroZeroMarket 的内容过短或为空
+2026-12-21 19:29:37,567 - INFO - 
+标题：
+2026-12-21 19:29:37,567 - INFO - 内容长度：9316 字符
+2026-12-21 19:29:37,567 - INFO - 图片数量：0
+2026-12-21 19:29:37,567 - INFO - URL：https://sci.ptc.edu.tw/Pthsci61/Upfile/Works/1615518661_076955_24.pdf
+2026-12-21 19:29:37,567 - INFO - ==================================================
+2026-12-21 19:29:46,447 - WARNING - 请求 https://zh.wikipedia.org/zh-cn/%E8%A0%9F%E7%89%87 失败（第 1 次尝试）：HTTPSConnectionPool(host='zh.wikipedia.org', port=443): Read timed out. (read timeout=10)
+2026-12-21 19:29:46,447 - WARNING - 请求 https://zh.wikipedia.org/zh-hans/%E8%A0%9F%E7%89%87 失败（第 1 次尝试）：HTTPSConnectionPool(host='zh.wikipedia.org', port=443): Read timed out. (read timeout=10)
+2026-12-21 19:29:57,892 - WARNING - 请求 https://zh.wikipedia.org/zh-hans/%E8%A0%9F%E7%89%87 失败（第 2 次尝试）：HTTPSConnectionPool(host='zh.wikipedia.org', port=443): Read timed out. (read timeout=10)
+2026-12-21 19:29:57,892 - WARNING - 请求 https://zh.wikipedia.org/zh-cn/%E8%A0%9F%E7%89%87 失败（第 2 次尝试）：HTTPSConnectionPool(host='zh.wikipedia.org', port=443): Read timed out. (read timeout=10)
+2026-12-21 19:29:57,892 - WARNING - https://zh.wikipedia.org/zh-hans/%E8%A0%9F%E7%89%87 的内容过短或为空
+2026-12-21 19:29:57,892 - WARNING - https://zh.wikipedia.org/zh-cn/%E8%A0%9F%E7%89%87 的内容过短或为空
+2026-12-21 19:29:57,893 - INFO - 📄 已抓取 1 个页面的内容
+2026-12-21 19:29:57,893 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-21 19:29:57,893 - INFO - 🌐 抓取完成
+2026-12-21 19:29:57,893 - research - INFO - 抓取数据大小：1
+2026-12-21 19:29:58,561 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:58,575 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:58,580 - research - INFO - “槐栈蜂蜡作坊蜡布一般几层一套”的合并上下文：10072 字符
+2026-12-21 19:29:58,580 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 19:29:58,599 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:29:58,599 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊蜡布一般几层一套”……
+2026-12-21 19:29:59,510 - INFO - ✅ 已将来源 URL 加入研究：https://vocus.cc/article/5eacfed4fd897800019ef4f4
+
+2026-12-21 19:29:59,510 - INFO - ✅ 已将来源 URL 加入研究：https://www.trainchinese.com/v2/wordDetails.php?rAp=0&wordId=51957&tcLanguage=en
+
+2026-12-21 19:29:59,510 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 19:29:59,510 - INFO - 🌐 正在抓取 2 个 URL 的内容……
+2026-12-21 19:29:59,510 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:29:59,510 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:30:00,097 - INFO - 
+标题：trainchinese
+2026-12-21 19:30:00,098 - INFO - 内容长度：125 字符
+2026-12-21 19:30:00,098 - INFO - 图片数量：0
+2026-12-21 19:30:00,098 - INFO - URL：https://www.trainchinese.com/v2/wordDetails.php?rAp=0&wordId=51957&tcLanguage=en
+2026-12-21 19:30:00,098 - INFO - ==================================================
+2026-12-21 19:30:19,546 - WARNING - 请求 https://vocus.cc/article/5eacfed4fd897800019ef4f4 失败（第 1 次尝试）：HTTPSConnectionPool(host='vocus.cc', port=443): Max retries exceeded with url: /article/5eacfed4fd897800019ef4f4 (Caused by ConnectTimeoutError(<HTTPSConnection(host='vocus.cc', port=443) at 0x2ad44e34250>, 'Connection to vocus.cc timed out. (connect timeout=10)'))
+2026-12-21 19:30:40,577 - WARNING - 请求 https://vocus.cc/article/5eacfed4fd897800019ef4f4 失败（第 2 次尝试）：HTTPSConnectionPool(host='vocus.cc', port=443): Max retries exceeded with url: /article/5eacfed4fd897800019ef4f4 (Caused by ConnectTimeoutError(<HTTPSConnection(host='vocus.cc', port=443) at 0x2ad44e13ed0>, 'Connection to vocus.cc timed out. (connect timeout=10)'))
+2026-12-21 19:30:40,577 - WARNING - https://vocus.cc/article/5eacfed4fd897800019ef4f4 的内容过短或为空
+2026-12-21 19:30:40,577 - INFO - 📄 已抓取 1 个页面的内容
+2026-12-21 19:30:40,577 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-21 19:30:40,577 - INFO - 🌐 抓取完成
+2026-12-21 19:30:40,577 - research - INFO - 抓取数据大小：1
+2026-12-21 19:30:40,577 - research - INFO - “槐栈蜂蜡作坊蜡布一般几层一套”的合并上下文：228 字符
+2026-12-21 19:30:40,577 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 19:30:40,790 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:30:40,791 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊是否提供旧蜂巢免费代炼”……
+2026-12-21 19:30:41,722 - INFO - ✅ 已将来源 URL 加入研究：http://www.xcdsw.gov.cn/e/action/ShowInfo.php?classid=107&id=11528
+
+2026-12-21 19:30:41,722 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 19:30:41,722 - INFO - 🌐 正在抓取 1 个 URL 的内容……
+2026-12-21 19:30:41,722 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:30:41,903 - INFO - 
+标题：许昌党史方志网
+2026-12-21 19:30:41,903 - INFO - 内容长度：718 字符
+2026-12-21 19:30:41,903 - INFO - 图片数量：2
+2026-12-21 19:30:41,903 - INFO - URL：http://www.xcdsw.gov.cn/e/action/ShowInfo.php?classid=107&id=11528
+2026-12-21 19:30:41,903 - INFO - ==================================================
+2026-12-21 19:30:41,903 - INFO - 📄 已抓取 1 个页面的内容
+2026-12-21 19:30:41,903 - INFO - 🖼️ 从 2 张图片中筛选出 2 张新图片
+2026-12-21 19:30:41,903 - INFO - 🌐 抓取完成
+2026-12-21 19:30:41,903 - research - INFO - 抓取数据大小：1
+2026-12-21 19:30:41,903 - research - INFO - “槐栈蜂蜡作坊是否提供旧蜂巢免费代炼”的合并上下文：802 字符
+2026-12-21 19:30:41,903 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 19:30:41,970 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:30:41,972 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊是否提供旧蜂巢免费代炼”……
+2026-12-21 19:30:42,867 - INFO - ✅ 已将来源 URL 加入研究：https://jianghu.taobao.com/detail/47992_83249840
+
+2026-12-21 19:30:42,867 - INFO - ✅ 已将来源 URL 加入研究：https://www.huf.org.tw/essay/content/4089
+
+2026-12-21 19:30:42,867 - INFO - ✅ 已将来源 URL 加入研究：https://www.facebook.com/100063923290422/posts/%E5%82%B3%E7%B5%B1%E6%9B%B8%E7%95%AB%E8%83%8C%E8%A5%AF%E7%B4%99%E4%B8%8A%E8%A0%9F%E7%A0%91%E7%A3%A8%E7%9A%84%E8%BF%B7%E6%80%9D%E8%A7%A3%E6%83%91-%E5%BE%9E%E5%8F%A4%E6%B2%BF%E5%82%B3%E8%87%B3%E4%BB%8A%E7%9A%84%E5%82%B3%E7%B5%B1%E6%9B%B8%E7%95%AB%E8%A3%B1%E8%83%8C%E8%A5%AF%E7%B4%99%E4%B8%8A%E8%A0%9F%E5%B7%9D%E8%A0%9F%E5%85%B6%E5%AF%A6%E6%98%AF%E4%B8%80%E7%A8%AE%E7%94%A2%E8%87%AA%E5%9B%9B%E5%B7%9D%E7%9A%84%E7%99%BD%E8%A0%9F%E8%9F%B2%E5%AE%83%E6%98%AF%E5%9C%A8%E7%99%BD%E8%A0%9F%E6%A8%B9%E4%B8%8A%E5%88%86%E6%B3%8C%E4%B8%80%E7%A8%AE%E7%99%BD%E8%A0%9F%E4%B8%BB%E8%A6%81%E6%88%90%E4%BB%BD%E6%98%AF%E8%A0%9F%E9%86%87%E5%92%8C%E7%99%BD%E8%A0%9F%E9%86%87%E7%9A%84%E9%85%AF%E9%A1%9E%E8%B3%AA%E5%9C%B0%E6%BD%94%E7%99%BD/1005087764965324
+
+2026-12-21 19:30:42,867 - INFO - ✅ 已将来源 URL 加入研究：https://www.taobao.com/chanpin/7079c00123f45d0724c22f432aaf153d.html
+
+2026-12-21 19:30:42,867 - INFO - ✅ 已将来源 URL 加入研究：http://www.e-bidding.org/shangxun/Article-1gWpn-389.html
+
+2026-12-21 19:30:42,867 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 19:30:42,867 - INFO - 🌐 正在抓取 5 个 URL 的内容……
+2026-12-21 19:30:42,873 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:30:42,873 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:30:42,873 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:30:42,873 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:30:42,873 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:30:42,982 - WARNING - 请求 https://www.facebook.com/100063923290422/posts/%E5%82%B3%E7%B5%B1%E6%9B%B8%E7%95%AB%E8%83%8C%E8%A5%AF%E7%B4%99%E4%B8%8A%E8%A0%9F%E7%A0%91%E7%A3%A8%E7%9A%84%E8%BF%B7%E6%80%9D%E8%A7%A3%E6%83%91-%E5%BE%9E%E5%8F%A4%E6%B2%BF%E5%82%B3%E8%87%B3%E4%BB%8A%E7%9A%84%E5%82%B3%E7%B5%B1%E6%9B%B8%E7%95%AB%E8%A3%B1%E8%83%8C%E8%A5%AF%E7%B4%99%E4%B8%8A%E8%A0%9F%E5%B7%9D%E8%A0%9F%E5%85%B6%E5%AF%A6%E6%98%AF%E4%B8%80%E7%A8%AE%E7%94%A2%E8%87%AA%E5%9B%9B%E5%B7%9D%E7%9A%84%E7%99%BD%E8%A0%9F%E8%9F%B2%E5%AE%83%E6%98%AF%E5%9C%A8%E7%99%BD%E8%A0%9F%E6%A8%B9%E4%B8%8A%E5%88%86%E6%B3%8C%E4%B8%80%E7%A8%AE%E7%99%BD%E8%A0%9F%E4%B8%BB%E8%A6%81%E6%88%90%E4%BB%BD%E6%98%AF%E8%A0%9F%E9%86%87%E5%92%8C%E7%99%BD%E8%A0%9F%E9%86%87%E7%9A%84%E9%85%AF%E9%A1%9E%E8%B3%AA%E5%9C%B0%E6%BD%94%E7%99%BD/1005087764965324 失败（第 1 次尝试）：('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))
+2026-12-21 19:30:43,143 - WARNING - https://www.taobao.com/chanpin/7079c00123f45d0724c22f432aaf153d.html 的内容过短或为空
+2026-12-21 19:30:43,245 - INFO - 
+标题：洋槐蜂蜜为何呈水白色？揭秘天然槐花蜜的结晶特性与风味成因 - 种草笔记 - 淘江湖
+2026-12-21 19:30:43,245 - INFO - 内容长度：1487 字符
+2026-12-21 19:30:43,245 - INFO - 图片数量：10
+2026-12-21 19:30:43,245 - INFO - URL：https://jianghu.taobao.com/detail/47992_83249840
+2026-12-21 19:30:43,245 - INFO - ==================================================
+2026-12-21 19:30:44,063 - WARNING - 请求 https://www.facebook.com/100063923290422/posts/%E5%82%B3%E7%B5%B1%E6%9B%B8%E7%95%AB%E8%83%8C%E8%A5%AF%E7%B4%99%E4%B8%8A%E8%A0%9F%E7%A0%91%E7%A3%A8%E7%9A%84%E8%BF%B7%E6%80%9D%E8%A7%A3%E6%83%91-%E5%BE%9E%E5%8F%A4%E6%B2%BF%E5%82%B3%E8%87%B3%E4%BB%8A%E7%9A%84%E5%82%B3%E7%B5%B1%E6%9B%B8%E7%95%AB%E8%A3%B1%E8%83%8C%E8%A5%AF%E7%B4%99%E4%B8%8A%E8%A0%9F%E5%B7%9D%E8%A0%9F%E5%85%B6%E5%AF%A6%E6%98%AF%E4%B8%80%E7%A8%AE%E7%94%A2%E8%87%AA%E5%9B%9B%E5%B7%9D%E7%9A%84%E7%99%BD%E8%A0%9F%E8%9F%B2%E5%AE%83%E6%98%AF%E5%9C%A8%E7%99%BD%E8%A0%9F%E6%A8%B9%E4%B8%8A%E5%88%86%E6%B3%8C%E4%B8%80%E7%A8%AE%E7%99%BD%E8%A0%9F%E4%B8%BB%E8%A6%81%E6%88%90%E4%BB%BD%E6%98%AF%E8%A0%9F%E9%86%87%E5%92%8C%E7%99%BD%E8%A0%9F%E9%86%87%E7%9A%84%E9%85%AF%E9%A1%9E%E8%B3%AA%E5%9C%B0%E6%BD%94%E7%99%BD/1005087764965324 失败（第 2 次尝试）：('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))
+2026-12-21 19:30:44,063 - WARNING - https://www.facebook.com/100063923290422/posts/%E5%82%B3%E7%B5%B1%E6%9B%B8%E7%95%AB%E8%83%8C%E8%A5%AF%E7%B4%99%E4%B8%8A%E8%A0%9F%E7%A0%91%E7%A3%A8%E7%9A%84%E8%BF%B7%E6%80%9D%E8%A7%A3%E6%83%91-%E5%BE%9E%E5%8F%A4%E6%B2%BF%E5%82%B3%E8%87%B3%E4%BB%8A%E7%9A%84%E5%82%B3%E7%B5%B1%E6%9B%B8%E7%95%AB%E8%A3%B1%E8%83%8C%E8%A5%AF%E7%B4%99%E4%B8%8A%E8%A0%9F%E5%B7%9D%E8%A0%9F%E5%85%B6%E5%AF%A6%E6%98%AF%E4%B8%80%E7%A8%AE%E7%94%A2%E8%87%AA%E5%9B%9B%E5%B7%9D%E7%9A%84%E7%99%BD%E8%A0%9F%E8%9F%B2%E5%AE%83%E6%98%AF%E5%9C%A8%E7%99%BD%E8%A0%9F%E6%A8%B9%E4%B8%8A%E5%88%86%E6%B3%8C%E4%B8%80%E7%A8%AE%E7%99%BD%E8%A0%9F%E4%B8%BB%E8%A6%81%E6%88%90%E4%BB%BD%E6%98%AF%E8%A0%9F%E9%86%87%E5%92%8C%E7%99%BD%E8%A0%9F%E9%86%87%E7%9A%84%E9%85%AF%E9%A1%9E%E8%B3%AA%E5%9C%B0%E6%BD%94%E7%99%BD/1005087764965324 的内容过短或为空
+2026-12-21 19:30:45,685 - INFO - 
+标题：跟蜜蜂借來的包材-蜂蠟保鮮布 | 主婦聯盟環境保護基金會
+2026-12-21 19:30:45,685 - INFO - 内容长度：1946 字符
+2026-12-21 19:30:45,685 - INFO - 图片数量：6
+2026-12-21 19:30:45,685 - INFO - URL：https://www.huf.org.tw/essay/content/4089
+2026-12-21 19:30:45,685 - INFO - ==================================================
+2026-12-21 19:30:52,943 - WARNING - 请求 http://www.e-bidding.org/shangxun/Article-1gWpn-389.html 失败（第 1 次尝试）：HTTPConnectionPool(host='www.e-bidding.org', port=80): Read timed out. (read timeout=10)
+2026-12-21 19:31:04,017 - WARNING - 请求 http://www.e-bidding.org/shangxun/Article-1gWpn-389.html 失败（第 2 次尝试）：HTTPConnectionPool(host='www.e-bidding.org', port=80): Read timed out. (read timeout=10)
+2026-12-21 19:31:04,017 - WARNING - http://www.e-bidding.org/shangxun/Article-1gWpn-389.html 的内容过短或为空
+2026-12-21 19:31:04,022 - INFO - 📄 已抓取 2 个页面的内容
+2026-12-21 19:31:04,023 - INFO - 🖼️ 从 16 张图片中筛选出 4 张新图片
+2026-12-21 19:31:04,023 - INFO - 🌐 抓取完成
+2026-12-21 19:31:04,023 - research - INFO - 抓取数据大小：2
+2026-12-21 19:31:04,023 - research - INFO - “槐栈蜂蜡作坊是否提供旧蜂巢免费代炼”的合并上下文：3615 字符
+2026-12-21 19:31:04,023 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 19:31:04,459 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:31:04,461 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊是否提供旧蜂巢免费代炼”……
+2026-12-21 19:31:05,408 - INFO - ✅ 已将来源 URL 加入研究：https://www.youtube.com/watch?v=cmsaGba-rsg
+
+2026-12-21 19:31:05,408 - INFO - ✅ 已将来源 URL 加入研究：https://chiayi2.webnode.tw/%E9%A4%8A%E8%9C%82%E8%A8%93%E7%B7%B4%E7%8F%AD
+
+2026-12-21 19:31:05,408 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-21 19:31:05,408 - INFO - 🌐 正在抓取 2 个 URL 的内容……
+2026-12-21 19:31:05,408 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:31:05,408 - INFO - 
+=== Using BeautifulSoupScraper ===
+2026-12-21 19:31:05,438 - WARNING - 请求 https://www.youtube.com/watch?v=cmsaGba-rsg 失败（第 1 次尝试）：('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))
+2026-12-21 19:31:06,459 - WARNING - 请求 https://www.youtube.com/watch?v=cmsaGba-rsg 失败（第 2 次尝试）：('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))
+2026-12-21 19:31:06,459 - WARNING - https://www.youtube.com/watch?v=cmsaGba-rsg 的内容过短或为空
+2026-12-21 19:31:07,223 - INFO - 
+标题：養蜂訓練班 :: 財團法人嘉義社區發展教育事務基金會
+2026-12-21 19:31:07,223 - INFO - 内容长度：14920 字符
+2026-12-21 19:31:07,223 - INFO - 图片数量：10
+2026-12-21 19:31:07,223 - INFO - URL：https://chiayi2.webnode.tw/%E9%A4%8A%E8%9C%82%E8%A8%93%E7%B7%B4%E7%8F%AD
+2026-12-21 19:31:07,223 - INFO - ==================================================
+2026-12-21 19:31:07,230 - INFO - 📄 已抓取 1 个页面的内容
+2026-12-21 19:31:07,233 - INFO - 🖼️ 从 10 张图片中筛选出 4 张新图片
+2026-12-21 19:31:07,233 - INFO - 🌐 抓取完成
+2026-12-21 19:31:07,233 - research - INFO - 抓取数据大小：1
+2026-12-21 19:31:08,170 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:31:08,188 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:31:08,196 - research - INFO - “槐栈蜂蜡作坊是否提供旧蜂巢免费代炼”的合并上下文：10458 字符
+2026-12-21 19:31:08,196 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-21 19:31:08,239 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-21 19:31:08,240 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-21 19:31:08,240 - research - INFO - 合并后的上下文大小：28440
+2026-12-21 19:31:08,240 - INFO - 研究步骤已完成。
+💸 研究总费用：$0.06542906
+2026-12-21 19:31:08,250 - research - INFO - 研究完成。上下文大小：28440
+2026-12-21 19:31:08,251 - INFO - ✍️ 正在为《我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。》撰写报告……
+2026-12-21 19:31:10,003 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 19:32:48,639 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 19:33:27,108 - INFO - ping
+2026-12-21 19:33:39,767 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 19:33:39,808 - research - INFO - 答案覆盖检查耗时 21.6s：方面 3，已答 3，未答 0，未能核对 0，slot 非法 0；事实 3，已答 3，未答 0，未确认 0，无事实方面 0；报告明说事项 15
+2026-12-21 19:33:39,808 - INFO - 📝 已完成《我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1797852494_27018cd8ea.pdf
+报告已写入 outputs/task_1797852494_27018cd8ea.docx
+2026-12-21 19:33:40,658 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\backend\server\server_utils.py", line 494, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')

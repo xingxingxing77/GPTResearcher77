@@ -1,0 +1,146 @@
+{
+ "phase": "before",
+ "scenario": "key_missing",
+ "repo": "E:\\GPT Researcher\\.worktrees\\plan110-before",
+ "commit": "7c35f903f2c624d7a67a1c519ef8c4f687e402ee",
+ "harness_note": "LLM/抓取/嵌入用确定性替身（构造/替身）；检索器、适配器、执行器、账本、补查循环为真实产品代码",
+ "query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+ "model": {
+  "name": "fake-llm-harness",
+  "real_model": false
+ },
+ "dossier_port": null,
+ "started_at": "2026-12-21T19:21:01",
+ "wall_sec": 0.34,
+ "sub_queries": [
+  {
+   "query_id": 1,
+   "text": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+   "status": "done",
+   "attempts": 1,
+   "zero_reason": "unknown",
+   "variant_queries": [],
+   "retrieval_errors": [],
+   "evidence_refs": [],
+   "recovered_by": ""
+  },
+  {
+   "query_id": 2,
+   "text": "槐栈蜂蜡作坊的蜡布通常几层组成一套？",
+   "status": "done",
+   "attempts": 1,
+   "zero_reason": "unknown",
+   "variant_queries": [],
+   "retrieval_errors": [],
+   "evidence_refs": [],
+   "recovered_by": ""
+  },
+  {
+   "query_id": 3,
+   "text": "槐栈蜂蜡作坊是否免费代炼旧蜂巢？",
+   "status": "done",
+   "attempts": 1,
+   "zero_reason": "unknown",
+   "variant_queries": [],
+   "retrieval_errors": [],
+   "evidence_refs": [],
+   "recovered_by": ""
+  },
+  {
+   "query_id": 4,
+   "text": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+   "status": "done",
+   "attempts": 1,
+   "zero_reason": "unknown",
+   "variant_queries": [],
+   "retrieval_errors": [],
+   "evidence_refs": [],
+   "recovered_by": ""
+  }
+ ],
+ "zero_reason_distribution": {
+  "unknown": 4
+ },
+ "triggers": {
+  "retry_executed_count": 0,
+  "retry_entries": [],
+  "variant_triggered": false,
+  "variant_queries": [],
+  "semantic_meta": {
+   "gaps": 0,
+   "recovered": [],
+   "failed_reason": ""
+  },
+  "semantic_recovered_count": 0,
+  "weak_detected_count": 0,
+  "llm_rewrite_attempted_count": 0,
+  "llm_rewrite_recovered_count": 0,
+  "llm_rewrite_attempts": []
+ },
+ "warnings": [],
+ "tool_result_statuses": [
+  {
+   "tool": "search.tavily",
+   "status": "empty",
+   "step": "search.tavily"
+  },
+  {
+   "tool": "search.tavily",
+   "status": "empty",
+   "step": "search.tavily"
+  },
+  {
+   "tool": "search.tavily",
+   "status": "empty",
+   "step": "search.tavily"
+  },
+  {
+   "tool": "search.tavily",
+   "status": "empty",
+   "step": "search.tavily"
+  },
+  {
+   "tool": "search.tavily",
+   "status": "empty",
+   "step": "search.tavily"
+  }
+ ],
+ "retrieval_errors": [],
+ "memory_error_lines": 0,
+ "error_log_lines": [],
+ "plan_coverage_meta": {
+  "source": null,
+  "measured": null,
+  "error": null,
+  "dropped_facets": null
+ },
+ "report": {
+  "chars": 115,
+  "refused": true,
+  "prefix": "未能为“我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”收集到任何来源材料。没有检索到任何来源（搜索可能没有结果，或请求被拦截），因此无法生成一份可靠、有出处的研究报告。"
+ },
+ "tavily_stub_calls": [
+  {
+   "query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+   "scenario": "key_missing"
+  },
+  {
+   "query": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+   "scenario": "key_missing"
+  },
+  {
+   "query": "槐栈蜂蜡作坊的蜡布通常几层组成一套？",
+   "scenario": "key_missing"
+  },
+  {
+   "query": "槐栈蜂蜡作坊是否免费代炼旧蜂巢？",
+   "scenario": "key_missing"
+  },
+  {
+   "query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+   "scenario": "key_missing"
+  }
+ ],
+ "context_chars": 0,
+ "events_count": 58
+}

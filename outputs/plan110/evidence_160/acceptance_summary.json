@@ -1,0 +1,123 @@
+{
+ "checked_at": "2026-12-21",
+ "plan": "方案/智能体循环与工具调用层重构/110-检索结局状态接入账本-2026-12-20.md",
+ "base_commit": "7c35f903f2c624d7a67a1c519ef8c4f687e402ee",
+ "freeze_commit": "fc7712650d0537644cb3210154fc5bd842cd3ba1",
+ "implementation_commits": [
+  "7bd2079",
+  "4d4a81f",
+  "771df67",
+  "f95d0ca",
+  "39b80ed",
+  "c783375",
+  "af8a33c",
+  "fc77126"
+ ],
+ "criteria": [
+  {
+   "name": "契约测试",
+   "category": "修法目标",
+   "status": "passed",
+   "reading": "改动前 contract_tests_before.log: 114 failed, 6 skipped；改动后 contract_tests_after.log: 206 passed, 6 skipped（exa 未测：可选依赖 exa_py 未安装，5 场景+1 缺配置共 6 条，已在 requires_config.json 单列）",
+   "evidence": [
+    "contract_tests_before.log",
+    "contract_tests_after.log",
+    "requires_config.json"
+   ]
+  },
+  {
+   "name": "默认配置受控故障六项",
+   "category": "修法目标",
+   "status": "passed",
+   "reading": "15/15 检查通过；改动前基线（7c35f90）：缺密钥/空结果/500/429 缺口原因均为 unknown、补查触发 0、无警告；改动后（fc77126）：缺密钥 not_configured×4+1 条 retriever_not_configured 警告（含 TAVILY_API_KEY）+无补查触发+报告如实拒答；空结果第一个子查询 no_evidence+查询变体触发+variant_queries 非空；HTTP500 第一个子查询 retrieval_error+失败重试>=1+retrieval_errors 含 HTTP500；HTTP429 第一个子查询 retrieval_error+tool.result 含 rate_limited+失败重试>=1；一切正常无缺口原因；自定义检索器路径改动前后账本与补查触发完全一致。偏差：LLM/抓取/嵌入用确定性替身（构造/替身），检索器、适配器、执行器、账本、补查循环为真实产品代码。",
+   "evidence": [
+    "controlled_faults_before.json",
+    "controlled_faults_after.json",
+    "controlled_faults_comparison.json",
+    "controlled_faults_before_raw/",
+    "controlled_faults_after_raw/",
+    "p110_research_harness.py",
+    "p110_controlled_faults.py",
+    "p110_faults_compare.py"
+   ]
+  },
+  {
+   "name": "“资料确实没有”不被误记成失败",
+   "category": "修法目标",
+   "status": "unmeasured",
+   "reading": "未按预注册单独取得计划102固定材料4道真缺题与PE02/PE07真缺方面的研究账本 zero_reason 读数（本次未跑该固定材料研究流水线专项）。已有旁证不能冒充该项通过：tests/memory 647 passed（含 test_retrieval_error_signal.py、test_zero_reason_not_configured.py），受控故障空结果场景为 no_evidence；固定材料14题聊天里4道真缺题诚实说明4/4（聊天不是研究账本缺口读数）。",
+   "evidence": [
+    "pytest_memory.log",
+    "fixed_materials_regression.json"
+   ],
+   "note": "若需按该条判定，必须补跑固定材料研究流水线并读账本 zero_reason"
+  },
+  {
+   "name": "固定材料回归",
+   "category": "防改坏",
+   "status": "passed_with_scope_limit",
+   "reading": "计划102固定材料14道常见题，改动前(7c35f90)/后(fc77126)各1遍，同一模型 deepseek-v4.1-flash（https://opencode.ai/zen/go/v1），全部200：常见题关键短语全中 10/10 -> 10/10；真缺题诚实说明 4/4 -> 4/4；编造代理指标（去URL后电话/时间数字）0 -> 0；自定义检索器路径语义复用救回 0 -> 0（不减少）、误恢复 0。限制：确定性关键词核对、非盲评；未重跑计划102的4份长报告复用对照。",
+   "evidence": [
+    "fixed_materials_regression.json",
+    "fixed_materials/fingerprints.json",
+    "fixed_materials_results/before_rows.json",
+    "fixed_materials_results/after_rows.json",
+    "fixed_materials_results/before/",
+    "fixed_materials_results/after/",
+    "p110_fixed_materials_run.py",
+    "p110_fixed_materials_compare.py"
+   ]
+  },
+  {
+   "name": "现有测试",
+   "category": "防改坏",
+   "status": "passed",
+   "reading": "pytest tests/memory -q: 647 passed, 5 warnings（当次输出）；tests/memory/test_retrieval_error_signal.py 未被本轮 diff 修改",
+   "evidence": [
+    "pytest_memory.log"
+   ]
+  },
+  {
+   "name": "完整测试",
+   "category": "防改坏",
+   "status": "passed_with_known_failures",
+   "reading": "pytest tests -q: 1216 passed, 8 failed, 7 skipped（8 条既有环境/工装失败：PDF 缺 libgobject、serper 3 条请求桩、MCP 2 条异步标记、logging 2 条依赖；无本轮相关新增失败）",
+   "evidence": [
+    "pytest_full.log"
+   ]
+  },
+  {
+   "name": "固定题集回归",
+   "category": "防改坏",
+   "status": "blocked",
+   "reading": "ARK 判定端点 HTTP 400 InvalidSubscription（与计划106–109相同），未取得有效固定题集读数",
+   "evidence": [
+    "gate2_probe.json"
+   ]
+  },
+  {
+   "name": "真实默认配置读数",
+   "category": "记录",
+   "status": "recorded",
+   "reading": "Tavily 密钥探活 HTTP 200；默认配置（RETRIEVER 未设、MEMORY_ENABLED=false）真实 PE02 研究任务完成：墙钟338.2秒，模型调用9次/175.186秒/0.49465美元，缺口原因分布 weak_evidence=4，recovery.retry/variants/weak_evidence/semantic_reuse/llm_rewrite 各执行1次（llm_rewrite 模型调用3次，research.sub_query 调用13次=初始4+补查重跑9），memory.error 行数0，报告7443字符。仅记录，不设门槛。",
+   "evidence": [
+    "tavily_key_probe.json",
+    "real_default_tavily_pe02.json",
+    "real_run/"
+   ]
+  }
+ ],
+ "deviations": [
+  "受控故障六项的 LLM/抓取/嵌入使用确定性替身（p110_research_harness.py，标注构造/替身），不是真实模型跑六遍；检索器/适配器/执行器/账本/补查循环为真实产品代码。",
+  "固定材料回归的14题使用真实模型，但质量判定是确定性关键词核对，不是盲评；自定义检索器路径的语义复用读数来自确定性替身流水线（PE02）。",
+  "改动后验收统一在 fc77126 上执行（主代理回滚语义修正后重跑；早先 af8a33c 的 after 中间结果已由 fc77126 覆盖）。",
+  "改动前固定材料与受控故障均在临时 detached worktree（7c35f90）上运行，运行后已 git worktree remove 清理，未动主工作树产品代码。"
+ ],
+ "unmeasured": [
+  "固定题集回归（ARK 400 InvalidSubscription 阻塞）",
+  "“资料确实没有”不被误记成失败：固定材料研究账本 zero_reason 专项未跑（见上）",
+  "计划102 4份长报告复用对照未重跑（语义复用与误恢复仅取自定义检索器路径确定性替身读数）",
+  "真实默认配置仅1次 PE02 记录；异常路径未在真实模型上重复六遍"
+ ],
+ "evidence_files_note": "完整文件与指纹见 MANIFEST.json；固定材料来源只读复制与新旧指纹见 fixed_materials/fingerprints.json"
+}

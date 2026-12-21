@@ -1,0 +1,3127 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\GPT Researcher
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 120 items
+
+tests\retrievers\test_retriever_contract.py FFFFFFFsFFFFFFFFFFFFFFFFFFFF [ 23%]
+sFFFFFFFFFFFFFFFFFFFFsFFFFFFFFFFFFFFFFFFFFsFFFFFFFFFFFFFFFFFFFFsFFFFFFFF [ 83%]
+FFFFFFFFFsFFFFFFFFFF                                                     [100%]
+
+================================== FAILURES ===================================
+__________________ test_retriever_reports_outcome[ok-arxiv] ___________________
+
+name = 'arxiv', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'ArxivSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  gpt_researcher.retrievers.mcp:__init__.py:24 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+___________________ test_retriever_reports_outcome[ok-bing] ___________________
+
+name = 'bing', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BingSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+__________________ test_retriever_reports_outcome[ok-bocha] ___________________
+
+name = 'bocha', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BoChaSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+__________________ test_retriever_reports_outcome[ok-brave] ___________________
+
+name = 'brave', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BraveSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+___________________ test_retriever_reports_outcome[ok-crw] ____________________
+
+name = 'crw', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'CRWRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+__________________ test_retriever_reports_outcome[ok-custom] __________________
+
+name = 'custom', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'CustomRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+________________ test_retriever_reports_outcome[ok-duckduckgo] ________________
+
+name = 'duckduckgo', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'Duckduckgo' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+_________________ test_retriever_reports_outcome[ok-getxapi] __________________
+
+name = 'getxapi', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GetXAPISearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询搜索 X/Twitter：q……
+__________________ test_retriever_reports_outcome[ok-google] __________________
+
+name = 'google', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GoogleSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+Searching with query q...
+_______________ test_retriever_reports_outcome[ok-groundroute] ________________
+
+name = 'groundroute', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GroundRouteSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+___________________ test_retriever_reports_outcome[ok-mcp] ____________________
+
+name = 'mcp', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'MCPRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  gpt_researcher.mcp:__init__.py:36 MCP 依赖不可用：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+_________________ test_retriever_reports_outcome[ok-openalex] _________________
+
+name = 'openalex', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'OpenAlexSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+______________ test_retriever_reports_outcome[ok-pubmed_central] ______________
+
+name = 'pubmed_central', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'PubMedCentralSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+警告：未设置 NCBI_API_KEY，请求将受到限流。
+找到 1 篇可获取全文的文章
+________________ test_retriever_reports_outcome[ok-searchapi] _________________
+
+name = 'searchapi', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SearchApiSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+SearchApiSearch: 正在用查询 q 搜索……
+__________________ test_retriever_reports_outcome[ok-searx] ___________________
+
+name = 'searx', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SearxSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+_____________ test_retriever_reports_outcome[ok-semantic_scholar] _____________
+
+name = 'semantic_scholar', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SemanticScholarSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+_________________ test_retriever_reports_outcome[ok-serpapi] __________________
+
+name = 'serpapi', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SerpApiSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+SerpApiSearch: 正在用查询 q 搜索……
+__________________ test_retriever_reports_outcome[ok-serper] __________________
+
+name = 'serper', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SerperSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+__________________ test_retriever_reports_outcome[ok-tavily] __________________
+
+name = 'tavily', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'TavilySearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+__________________ test_retriever_reports_outcome[ok-xquik] ___________________
+
+name = 'xquik', scenario = 'ok'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'XquikSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询搜索 X/Twitter：q……
+_________________ test_retriever_reports_outcome[empty-arxiv] _________________
+
+name = 'arxiv', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'ArxivSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+_________________ test_retriever_reports_outcome[empty-bing] __________________
+
+name = 'bing', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BingSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+------------------------------ Captured log call ------------------------------
+WARNING  gpt_researcher.retrievers.bing.bing:bing.py:79 查询 q 未找到任何搜索结果
+_________________ test_retriever_reports_outcome[empty-bocha] _________________
+
+name = 'bocha', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BoChaSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+_________________ test_retriever_reports_outcome[empty-brave] _________________
+
+name = 'brave', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BraveSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+__________________ test_retriever_reports_outcome[empty-crw] __________________
+
+name = 'crw', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'CRWRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+错误：fastCRW API 搜索未找到任何结果。。获取来源失败，将返回空结果。
+________________ test_retriever_reports_outcome[empty-custom] _________________
+
+name = 'custom', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'CustomRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+______________ test_retriever_reports_outcome[empty-duckduckgo] _______________
+
+name = 'duckduckgo', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'Duckduckgo' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+________________ test_retriever_reports_outcome[empty-getxapi] ________________
+
+name = 'getxapi', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GetXAPISearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询搜索 X/Twitter：q……
+________________ test_retriever_reports_outcome[empty-google] _________________
+
+name = 'google', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GoogleSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+Searching with query q...
+______________ test_retriever_reports_outcome[empty-groundroute] ______________
+
+name = 'groundroute', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GroundRouteSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+__________________ test_retriever_reports_outcome[empty-mcp] __________________
+
+name = 'mcp', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'MCPRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+_______________ test_retriever_reports_outcome[empty-openalex] ________________
+
+name = 'openalex', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'OpenAlexSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+____________ test_retriever_reports_outcome[empty-pubmed_central] _____________
+
+name = 'pubmed_central', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'PubMedCentralSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+警告：未设置 NCBI_API_KEY，请求将受到限流。
+找到 0 篇可获取全文的文章
+_______________ test_retriever_reports_outcome[empty-searchapi] _______________
+
+name = 'searchapi', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SearchApiSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+SearchApiSearch: 正在用查询 q 搜索……
+_________________ test_retriever_reports_outcome[empty-searx] _________________
+
+name = 'searx', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SearxSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+___________ test_retriever_reports_outcome[empty-semantic_scholar] ____________
+
+name = 'semantic_scholar', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SemanticScholarSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+________________ test_retriever_reports_outcome[empty-serpapi] ________________
+
+name = 'serpapi', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SerpApiSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+SerpApiSearch: 正在用查询 q 搜索……
+________________ test_retriever_reports_outcome[empty-serper] _________________
+
+name = 'serper', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SerperSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+________________ test_retriever_reports_outcome[empty-tavily] _________________
+
+name = 'tavily', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'TavilySearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+错误：Tavily API 搜索未找到任何结果。。获取来源失败，将返回空结果。
+_________________ test_retriever_reports_outcome[empty-xquik] _________________
+
+name = 'xquik', scenario = 'empty'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'XquikSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询搜索 X/Twitter：q……
+_______________ test_retriever_reports_outcome[http_500-arxiv] ________________
+
+name = 'arxiv', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+>           hits = retriever.search(max_results=5)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\retrievers\test_retriever_contract.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gpt_researcher\retrievers\arxiv\arxiv.py:23: in search
+    arxiv_gen = list(arxiv.Client().results(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <tests.retrievers.contract_cases._arxiv_transport.<locals>.FakeClient object at 0x000002A0D909AE50>
+search = arxiv.Search(query='q', id_list=[], max_results=5, sort_by=<SortCriterion.Relevance: 'relevance'>, sort_order=<SortOrder.Descending: 'descending'>)
+
+    def results(self, search):
+        if scenario == "timeout":
+            raise requests.Timeout("timed out")
+        if scenario in ("http_500", "http_429"):
+>           raise _http_error(int(scenario.split("_")[1]))
+E           requests.exceptions.HTTPError: HTTP 500
+
+tests\retrievers\contract_cases.py:211: HTTPError
+________________ test_retriever_reports_outcome[http_500-bing] ________________
+
+name = 'bing', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BingSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+------------------------------ Captured log call ------------------------------
+WARNING  gpt_researcher.retrievers.bing.bing:bing.py:79 查询 q 未找到任何搜索结果
+_______________ test_retriever_reports_outcome[http_500-bocha] ________________
+
+name = 'bocha', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BoChaSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  gpt_researcher.retrievers.bocha.bocha:bocha.py:48 错误：HTTP 500。获取来源失败，将返回空结果。
+_______________ test_retriever_reports_outcome[http_500-brave] ________________
+
+name = 'brave', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BraveSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+------------------------------ Captured log call ------------------------------
+ERROR    gpt_researcher.retrievers.brave.brave:brave.py:67 获取 Brave 搜索结果时出错：HTTP 500。将返回空结果。
+________________ test_retriever_reports_outcome[http_500-crw] _________________
+
+name = 'crw', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'CRWRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+错误：HTTP 500。获取来源失败，将返回空结果。
+_______________ test_retriever_reports_outcome[http_500-custom] _______________
+
+name = 'custom', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'CustomRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+获取搜索结果失败：HTTP 500
+_____________ test_retriever_reports_outcome[http_500-duckduckgo] _____________
+
+name = 'duckduckgo', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'Duckduckgo' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+错误：HTTP 500。获取来源失败，将返回空结果。
+______________ test_retriever_reports_outcome[http_500-getxapi] _______________
+
+name = 'getxapi', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GetXAPISearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询搜索 X/Twitter：q……
+错误：HTTP Error 500: err。获取 X/Twitter 来源失败，将返回空结果。
+_______________ test_retriever_reports_outcome[http_500-google] _______________
+
+name = 'google', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GoogleSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+Searching with query q...
+Google 搜索：意外的响应状态码： 500
+____________ test_retriever_reports_outcome[http_500-groundroute] _____________
+
+name = 'groundroute', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GroundRouteSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+执行 GroundRoute 搜索时出错：HTTP 500
+________________ test_retriever_reports_outcome[http_500-mcp] _________________
+
+name = 'mcp', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'MCPRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+------------------------------ Captured log call ------------------------------
+ERROR    gpt_researcher.retrievers.mcp.retriever:retriever.py:190 MCP 搜索出错：HTTP 500
+______________ test_retriever_reports_outcome[http_500-openalex] ______________
+
+name = 'openalex', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'OpenAlexSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+访问 OpenAlex API 时出错：HTTP 500
+___________ test_retriever_reports_outcome[http_500-pubmed_central] ___________
+
+name = 'pubmed_central', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'PubMedCentralSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+警告：未设置 NCBI_API_KEY，请求将受到限流。
+搜索文章失败：HTTP 500
+_____________ test_retriever_reports_outcome[http_500-searchapi] ______________
+
+name = 'searchapi', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SearchApiSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+SearchApiSearch: 正在用查询 q 搜索……
+_______________ test_retriever_reports_outcome[http_500-searx] ________________
+
+self = <gpt_researcher.retrievers.searx.searx.SearxSearch object at 0x000002A0D90B1910>
+max_results = 5
+
+    def search(self, max_results: int = 10) -> List[Dict[str, str]]:
+        """
+        使用 SearxNG API 搜索查询
+        Args:
+            max_results: 返回结果的最大数量
+        Returns:
+            包含搜索结果的字典列表
+        """
+        search_url = urljoin(self.base_url, "search")
+        # TODO: 增加对查询域名的支持
+        params = {
+            # 搜索查询。
+            'q': self.query,
+            # 结果输出格式。需要在 searxng 配置中启用。
+            'format': 'json'
+        }
+    
+        try:
+            response = requests.get(
+                search_url,
+                params=params,
+                headers={'Accept': 'application/json'}
+            )
+>           response.raise_for_status()
+
+gpt_researcher\retrievers\searx\searx.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <tests.retrievers.contract_cases.FakeResponse object at 0x000002A0D905A690>
+
+    def raise_for_status(self) -> None:
+        if self.status_code >= 400:
+            error = requests.HTTPError(f"HTTP {self.status_code}")
+            error.response = self
+>           raise error
+E           requests.exceptions.HTTPError: HTTP 500
+
+tests\retrievers\contract_cases.py:86: HTTPError
+
+During handling of the above exception, another exception occurred:
+
+name = 'searx', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+>           hits = retriever.search(max_results=5)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\retrievers\test_retriever_contract.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <gpt_researcher.retrievers.searx.searx.SearxSearch object at 0x000002A0D90B1910>
+max_results = 5
+
+    def search(self, max_results: int = 10) -> List[Dict[str, str]]:
+        """
+        使用 SearxNG API 搜索查询
+        Args:
+            max_results: 返回结果的最大数量
+        Returns:
+            包含搜索结果的字典列表
+        """
+        search_url = urljoin(self.base_url, "search")
+        # TODO: 增加对查询域名的支持
+        params = {
+            # 搜索查询。
+            'q': self.query,
+            # 结果输出格式。需要在 searxng 配置中启用。
+            'format': 'json'
+        }
+    
+        try:
+            response = requests.get(
+                search_url,
+                params=params,
+                headers={'Accept': 'application/json'}
+            )
+            response.raise_for_status()
+            results = response.json()
+        except requests.exceptions.RequestException as e:
+>           raise Exception(f"查询 SearxNG 时出错：{str(e)}")
+E           Exception: 查询 SearxNG 时出错：HTTP 500
+
+gpt_researcher\retrievers\searx\searx.py:65: Exception
+__________ test_retriever_reports_outcome[http_500-semantic_scholar] __________
+
+name = 'semantic_scholar', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SemanticScholarSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+访问 Semantic Scholar API 时出错：HTTP 500
+______________ test_retriever_reports_outcome[http_500-serpapi] _______________
+
+name = 'serpapi', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SerpApiSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+SerpApiSearch: 正在用查询 q 搜索……
+_______________ test_retriever_reports_outcome[http_500-serper] _______________
+
+name = 'serper', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SerperSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+_______________ test_retriever_reports_outcome[http_500-tavily] _______________
+
+name = 'tavily', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'TavilySearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+错误：HTTP 500。获取来源失败，将返回空结果。
+_______________ test_retriever_reports_outcome[http_500-xquik] ________________
+
+name = 'xquik', scenario = 'http_500'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'XquikSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询搜索 X/Twitter：q……
+错误：HTTP Error 500: err。获取 X/Twitter 来源失败，将返回空结果。
+________________ test_retriever_reports_outcome[timeout-arxiv] ________________
+
+name = 'arxiv', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+>           hits = retriever.search(max_results=5)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\retrievers\test_retriever_contract.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gpt_researcher\retrievers\arxiv\arxiv.py:23: in search
+    arxiv_gen = list(arxiv.Client().results(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <tests.retrievers.contract_cases._arxiv_transport.<locals>.FakeClient object at 0x000002A0D9059510>
+search = arxiv.Search(query='q', id_list=[], max_results=5, sort_by=<SortCriterion.Relevance: 'relevance'>, sort_order=<SortOrder.Descending: 'descending'>)
+
+    def results(self, search):
+        if scenario == "timeout":
+>           raise requests.Timeout("timed out")
+E           requests.exceptions.Timeout: timed out
+
+tests\retrievers\contract_cases.py:209: Timeout
+________________ test_retriever_reports_outcome[timeout-bing] _________________
+
+name = 'bing', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+>           hits = retriever.search(max_results=5)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\retrievers\test_retriever_contract.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gpt_researcher\retrievers\bing\bing.py:66: in search
+    resp = requests.get(url, headers=headers, params=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1124: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1128: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1189: in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ('https://api.bing.microsoft.com/v7.0/search',)
+kwargs = {'headers': {'Ocp-Apim-Subscription-Key': 'test-key', 'Content-Type': 'application/json'}, 'params': {'responseFilter': 'Webpages', 'q': 'q', 'count': 5, 'setLang': 'en-GB', ...}}
+
+    def fake(*args, **kwargs):
+>       raise requests.Timeout("timed out")
+E       requests.exceptions.Timeout: timed out
+
+tests\retrievers\contract_cases.py:117: Timeout
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+________________ test_retriever_reports_outcome[timeout-bocha] ________________
+
+name = 'bocha', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BoChaSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  gpt_researcher.retrievers.bocha.bocha:bocha.py:48 错误：timed out。获取来源失败，将返回空结果。
+________________ test_retriever_reports_outcome[timeout-brave] ________________
+
+name = 'brave', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BraveSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+------------------------------ Captured log call ------------------------------
+ERROR    gpt_researcher.retrievers.brave.brave:brave.py:67 获取 Brave 搜索结果时出错：timed out。将返回空结果。
+_________________ test_retriever_reports_outcome[timeout-crw] _________________
+
+name = 'crw', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'CRWRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+错误：timed out。获取来源失败，将返回空结果。
+_______________ test_retriever_reports_outcome[timeout-custom] ________________
+
+name = 'custom', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'CustomRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+获取搜索结果失败：timed out
+_____________ test_retriever_reports_outcome[timeout-duckduckgo] ______________
+
+name = 'duckduckgo', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'Duckduckgo' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+错误：timed out。获取来源失败，将返回空结果。
+_______________ test_retriever_reports_outcome[timeout-getxapi] _______________
+
+name = 'getxapi', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GetXAPISearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询搜索 X/Twitter：q……
+错误：timed out。获取 X/Twitter 来源失败，将返回空结果。
+_______________ test_retriever_reports_outcome[timeout-google] ________________
+
+name = 'google', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+>           hits = retriever.search(max_results=5)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\retrievers\test_retriever_contract.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gpt_researcher\retrievers\google\google.py:79: in search
+    resp = requests.get(url)
+           ^^^^^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1124: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1128: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1189: in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ('https://www.googleapis.com/customsearch/v1?key=test-key&cx=test-cx&q=q&start=1',)
+kwargs = {}
+
+    def fake(*args, **kwargs):
+>       raise requests.Timeout("timed out")
+E       requests.exceptions.Timeout: timed out
+
+tests\retrievers\contract_cases.py:117: Timeout
+---------------------------- Captured stdout call -----------------------------
+Searching with query q...
+_____________ test_retriever_reports_outcome[timeout-groundroute] _____________
+
+name = 'groundroute', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GroundRouteSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+执行 GroundRoute 搜索时出错：timed out
+_________________ test_retriever_reports_outcome[timeout-mcp] _________________
+
+name = 'mcp', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'MCPRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+------------------------------ Captured log call ------------------------------
+ERROR    gpt_researcher.retrievers.mcp.retriever:retriever.py:190 MCP 搜索出错：timed out
+______________ test_retriever_reports_outcome[timeout-openalex] _______________
+
+name = 'openalex', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'OpenAlexSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+访问 OpenAlex API 时出错：timed out
+___________ test_retriever_reports_outcome[timeout-pubmed_central] ____________
+
+name = 'pubmed_central', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'PubMedCentralSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+警告：未设置 NCBI_API_KEY，请求将受到限流。
+搜索文章失败：timed out
+______________ test_retriever_reports_outcome[timeout-searchapi] ______________
+
+name = 'searchapi', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SearchApiSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+SearchApiSearch: 正在用查询 q 搜索……
+错误：timed out。获取来源失败，将返回空结果。
+________________ test_retriever_reports_outcome[timeout-searx] ________________
+
+self = <gpt_researcher.retrievers.searx.searx.SearxSearch object at 0x000002A0D90D3A10>
+max_results = 5
+
+    def search(self, max_results: int = 10) -> List[Dict[str, str]]:
+        """
+        使用 SearxNG API 搜索查询
+        Args:
+            max_results: 返回结果的最大数量
+        Returns:
+            包含搜索结果的字典列表
+        """
+        search_url = urljoin(self.base_url, "search")
+        # TODO: 增加对查询域名的支持
+        params = {
+            # 搜索查询。
+            'q': self.query,
+            # 结果输出格式。需要在 searxng 配置中启用。
+            'format': 'json'
+        }
+    
+        try:
+>           response = requests.get(
+                search_url,
+                params=params,
+                headers={'Accept': 'application/json'}
+            )
+
+gpt_researcher\retrievers\searx\searx.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1124: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1128: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1189: in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ('https://searx.test/search',)
+kwargs = {'params': {'q': 'q', 'format': 'json'}, 'headers': {'Accept': 'application/json'}}
+
+    def fake(*args, **kwargs):
+>       raise requests.Timeout("timed out")
+E       requests.exceptions.Timeout: timed out
+
+tests\retrievers\contract_cases.py:117: Timeout
+
+During handling of the above exception, another exception occurred:
+
+name = 'searx', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+>           hits = retriever.search(max_results=5)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\retrievers\test_retriever_contract.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <gpt_researcher.retrievers.searx.searx.SearxSearch object at 0x000002A0D90D3A10>
+max_results = 5
+
+    def search(self, max_results: int = 10) -> List[Dict[str, str]]:
+        """
+        使用 SearxNG API 搜索查询
+        Args:
+            max_results: 返回结果的最大数量
+        Returns:
+            包含搜索结果的字典列表
+        """
+        search_url = urljoin(self.base_url, "search")
+        # TODO: 增加对查询域名的支持
+        params = {
+            # 搜索查询。
+            'q': self.query,
+            # 结果输出格式。需要在 searxng 配置中启用。
+            'format': 'json'
+        }
+    
+        try:
+            response = requests.get(
+                search_url,
+                params=params,
+                headers={'Accept': 'application/json'}
+            )
+            response.raise_for_status()
+            results = response.json()
+        except requests.exceptions.RequestException as e:
+>           raise Exception(f"查询 SearxNG 时出错：{str(e)}")
+E           Exception: 查询 SearxNG 时出错：timed out
+
+gpt_researcher\retrievers\searx\searx.py:65: Exception
+__________ test_retriever_reports_outcome[timeout-semantic_scholar] ___________
+
+name = 'semantic_scholar', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SemanticScholarSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+访问 Semantic Scholar API 时出错：timed out
+_______________ test_retriever_reports_outcome[timeout-serpapi] _______________
+
+name = 'serpapi', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SerpApiSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+SerpApiSearch: 正在用查询 q 搜索……
+错误：timed out。获取来源失败，将返回空结果。
+_______________ test_retriever_reports_outcome[timeout-serper] ________________
+
+name = 'serper', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+>           hits = retriever.search(max_results=5)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\retrievers\test_retriever_contract.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gpt_researcher\retrievers\serper\serper.py:105: in search
+    resp = requests.request("POST", url, timeout=10, headers=headers, data=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1124: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1128: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1189: in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ('POST', 'https://google.serper.dev/search')
+kwargs = {'timeout': 10, 'headers': {'X-API-KEY': 'test-key', 'Content-Type': 'application/json'}, 'data': '{"q": "q", "num": 5}'}
+
+    def fake(*args, **kwargs):
+>       raise requests.Timeout("timed out")
+E       requests.exceptions.Timeout: timed out
+
+tests\retrievers\contract_cases.py:117: Timeout
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+_______________ test_retriever_reports_outcome[timeout-tavily] ________________
+
+name = 'tavily', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'TavilySearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+错误：timed out。获取来源失败，将返回空结果。
+________________ test_retriever_reports_outcome[timeout-xquik] ________________
+
+name = 'xquik', scenario = 'timeout'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'XquikSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询搜索 X/Twitter：q……
+错误：timed out。获取 X/Twitter 来源失败，将返回空结果。
+_______________ test_retriever_reports_outcome[http_429-arxiv] ________________
+
+name = 'arxiv', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+>           hits = retriever.search(max_results=5)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\retrievers\test_retriever_contract.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gpt_researcher\retrievers\arxiv\arxiv.py:23: in search
+    arxiv_gen = list(arxiv.Client().results(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <tests.retrievers.contract_cases._arxiv_transport.<locals>.FakeClient object at 0x000002A0D90CDBD0>
+search = arxiv.Search(query='q', id_list=[], max_results=5, sort_by=<SortCriterion.Relevance: 'relevance'>, sort_order=<SortOrder.Descending: 'descending'>)
+
+    def results(self, search):
+        if scenario == "timeout":
+            raise requests.Timeout("timed out")
+        if scenario in ("http_500", "http_429"):
+>           raise _http_error(int(scenario.split("_")[1]))
+E           requests.exceptions.HTTPError: HTTP 429
+
+tests\retrievers\contract_cases.py:211: HTTPError
+________________ test_retriever_reports_outcome[http_429-bing] ________________
+
+name = 'bing', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BingSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+------------------------------ Captured log call ------------------------------
+WARNING  gpt_researcher.retrievers.bing.bing:bing.py:79 查询 q 未找到任何搜索结果
+_______________ test_retriever_reports_outcome[http_429-bocha] ________________
+
+name = 'bocha', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BoChaSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  gpt_researcher.retrievers.bocha.bocha:bocha.py:48 错误：HTTP 429。获取来源失败，将返回空结果。
+_______________ test_retriever_reports_outcome[http_429-brave] ________________
+
+name = 'brave', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'BraveSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+------------------------------ Captured log call ------------------------------
+ERROR    gpt_researcher.retrievers.brave.brave:brave.py:67 获取 Brave 搜索结果时出错：HTTP 429。将返回空结果。
+________________ test_retriever_reports_outcome[http_429-crw] _________________
+
+name = 'crw', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'CRWRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+错误：HTTP 429。获取来源失败，将返回空结果。
+_______________ test_retriever_reports_outcome[http_429-custom] _______________
+
+name = 'custom', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'CustomRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+获取搜索结果失败：HTTP 429
+_____________ test_retriever_reports_outcome[http_429-duckduckgo] _____________
+
+name = 'duckduckgo', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'Duckduckgo' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+错误：HTTP 429。获取来源失败，将返回空结果。
+______________ test_retriever_reports_outcome[http_429-getxapi] _______________
+
+name = 'getxapi', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GetXAPISearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询搜索 X/Twitter：q……
+错误：HTTP Error 429: err。获取 X/Twitter 来源失败，将返回空结果。
+_______________ test_retriever_reports_outcome[http_429-google] _______________
+
+name = 'google', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GoogleSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+Searching with query q...
+Google 搜索：意外的响应状态码： 429
+____________ test_retriever_reports_outcome[http_429-groundroute] _____________
+
+name = 'groundroute', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'GroundRouteSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+执行 GroundRoute 搜索时出错：HTTP 429
+________________ test_retriever_reports_outcome[http_429-mcp] _________________
+
+name = 'mcp', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'MCPRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+------------------------------ Captured log call ------------------------------
+ERROR    gpt_researcher.retrievers.mcp.retriever:retriever.py:190 MCP 搜索出错：HTTP 429
+______________ test_retriever_reports_outcome[http_429-openalex] ______________
+
+name = 'openalex', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'OpenAlexSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+访问 OpenAlex API 时出错：HTTP 429
+___________ test_retriever_reports_outcome[http_429-pubmed_central] ___________
+
+name = 'pubmed_central', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'PubMedCentralSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+警告：未设置 NCBI_API_KEY，请求将受到限流。
+搜索文章失败：HTTP 429
+_____________ test_retriever_reports_outcome[http_429-searchapi] ______________
+
+name = 'searchapi', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SearchApiSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+SearchApiSearch: 正在用查询 q 搜索……
+_______________ test_retriever_reports_outcome[http_429-searx] ________________
+
+self = <gpt_researcher.retrievers.searx.searx.SearxSearch object at 0x000002A0D9178510>
+max_results = 5
+
+    def search(self, max_results: int = 10) -> List[Dict[str, str]]:
+        """
+        使用 SearxNG API 搜索查询
+        Args:
+            max_results: 返回结果的最大数量
+        Returns:
+            包含搜索结果的字典列表
+        """
+        search_url = urljoin(self.base_url, "search")
+        # TODO: 增加对查询域名的支持
+        params = {
+            # 搜索查询。
+            'q': self.query,
+            # 结果输出格式。需要在 searxng 配置中启用。
+            'format': 'json'
+        }
+    
+        try:
+            response = requests.get(
+                search_url,
+                params=params,
+                headers={'Accept': 'application/json'}
+            )
+>           response.raise_for_status()
+
+gpt_researcher\retrievers\searx\searx.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <tests.retrievers.contract_cases.FakeResponse object at 0x000002A0D917A690>
+
+    def raise_for_status(self) -> None:
+        if self.status_code >= 400:
+            error = requests.HTTPError(f"HTTP {self.status_code}")
+            error.response = self
+>           raise error
+E           requests.exceptions.HTTPError: HTTP 429
+
+tests\retrievers\contract_cases.py:86: HTTPError
+
+During handling of the above exception, another exception occurred:
+
+name = 'searx', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+>           hits = retriever.search(max_results=5)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\retrievers\test_retriever_contract.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <gpt_researcher.retrievers.searx.searx.SearxSearch object at 0x000002A0D9178510>
+max_results = 5
+
+    def search(self, max_results: int = 10) -> List[Dict[str, str]]:
+        """
+        使用 SearxNG API 搜索查询
+        Args:
+            max_results: 返回结果的最大数量
+        Returns:
+            包含搜索结果的字典列表
+        """
+        search_url = urljoin(self.base_url, "search")
+        # TODO: 增加对查询域名的支持
+        params = {
+            # 搜索查询。
+            'q': self.query,
+            # 结果输出格式。需要在 searxng 配置中启用。
+            'format': 'json'
+        }
+    
+        try:
+            response = requests.get(
+                search_url,
+                params=params,
+                headers={'Accept': 'application/json'}
+            )
+            response.raise_for_status()
+            results = response.json()
+        except requests.exceptions.RequestException as e:
+>           raise Exception(f"查询 SearxNG 时出错：{str(e)}")
+E           Exception: 查询 SearxNG 时出错：HTTP 429
+
+gpt_researcher\retrievers\searx\searx.py:65: Exception
+__________ test_retriever_reports_outcome[http_429-semantic_scholar] __________
+
+name = 'semantic_scholar', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SemanticScholarSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+访问 Semantic Scholar API 时出错：HTTP 429
+______________ test_retriever_reports_outcome[http_429-serpapi] _______________
+
+name = 'serpapi', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SerpApiSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+SerpApiSearch: 正在用查询 q 搜索……
+_______________ test_retriever_reports_outcome[http_429-serper] _______________
+
+name = 'serper', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'SerperSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询 q 搜索……
+_______________ test_retriever_reports_outcome[http_429-tavily] _______________
+
+name = 'tavily', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'TavilySearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+错误：HTTP 429。获取来源失败，将返回空结果。
+_______________ test_retriever_reports_outcome[http_429-xquik] ________________
+
+name = 'xquik', scenario = 'http_429'
+
+    @pytest.mark.parametrize("name", sorted(search_retriever_names()))
+    @pytest.mark.parametrize("scenario", SCENARIOS)
+    def test_retriever_reports_outcome(name, scenario):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+        with case.fake_transport(scenario), case.fake_env():
+            cls = retriever_class(name)
+            retriever = case.build(cls)
+            hits = retriever.search(max_results=5)
+        assert bool(hits) is (scenario == "ok"), f"{name}/{scenario} 返回条数不符合预期"
+>       assert retriever.last_outcome is EXPECTED[scenario], (
+               ^^^^^^^^^^^^^^^^^^^^^^
+            f"{name}/{scenario} 结局状态为 {getattr(retriever, 'last_outcome', None)!r}"
+        )
+E       AttributeError: 'XquikSearch' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:40: AttributeError
+---------------------------- Captured stdout call -----------------------------
+正在用查询搜索 X/Twitter：q……
+错误：HTTP Error 429: err。获取 X/Twitter 来源失败，将返回空结果。
+__________ test_retriever_missing_config_raises_not_configured[bing] __________
+
+name = 'bing'
+
+    @pytest.mark.parametrize("name", sorted(REQUIRES_CONFIG))
+    def test_retriever_missing_config_raises_not_configured(name):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+>       from gpt_researcher.tools.adapters.search import RetrieverNotConfigured
+E       ImportError: cannot import name 'RetrieverNotConfigured' from 'gpt_researcher.tools.adapters.search' (E:\GPT Researcher\gpt_researcher\tools\adapters\search.py)
+
+tests\retrievers\test_retriever_contract.py:58: ImportError
+_________ test_retriever_missing_config_raises_not_configured[bocha] __________
+
+name = 'bocha'
+
+    @pytest.mark.parametrize("name", sorted(REQUIRES_CONFIG))
+    def test_retriever_missing_config_raises_not_configured(name):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+>       from gpt_researcher.tools.adapters.search import RetrieverNotConfigured
+E       ImportError: cannot import name 'RetrieverNotConfigured' from 'gpt_researcher.tools.adapters.search' (E:\GPT Researcher\gpt_researcher\tools\adapters\search.py)
+
+tests\retrievers\test_retriever_contract.py:58: ImportError
+_________ test_retriever_missing_config_raises_not_configured[brave] __________
+
+name = 'brave'
+
+    @pytest.mark.parametrize("name", sorted(REQUIRES_CONFIG))
+    def test_retriever_missing_config_raises_not_configured(name):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+>       from gpt_researcher.tools.adapters.search import RetrieverNotConfigured
+E       ImportError: cannot import name 'RetrieverNotConfigured' from 'gpt_researcher.tools.adapters.search' (E:\GPT Researcher\gpt_researcher\tools\adapters\search.py)
+
+tests\retrievers\test_retriever_contract.py:58: ImportError
+_________ test_retriever_missing_config_raises_not_configured[custom] _________
+
+name = 'custom'
+
+    @pytest.mark.parametrize("name", sorted(REQUIRES_CONFIG))
+    def test_retriever_missing_config_raises_not_configured(name):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+>       from gpt_researcher.tools.adapters.search import RetrieverNotConfigured
+E       ImportError: cannot import name 'RetrieverNotConfigured' from 'gpt_researcher.tools.adapters.search' (E:\GPT Researcher\gpt_researcher\tools\adapters\search.py)
+
+tests\retrievers\test_retriever_contract.py:58: ImportError
+________ test_retriever_missing_config_raises_not_configured[getxapi] _________
+
+name = 'getxapi'
+
+    @pytest.mark.parametrize("name", sorted(REQUIRES_CONFIG))
+    def test_retriever_missing_config_raises_not_configured(name):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+>       from gpt_researcher.tools.adapters.search import RetrieverNotConfigured
+E       ImportError: cannot import name 'RetrieverNotConfigured' from 'gpt_researcher.tools.adapters.search' (E:\GPT Researcher\gpt_researcher\tools\adapters\search.py)
+
+tests\retrievers\test_retriever_contract.py:58: ImportError
+_________ test_retriever_missing_config_raises_not_configured[google] _________
+
+name = 'google'
+
+    @pytest.mark.parametrize("name", sorted(REQUIRES_CONFIG))
+    def test_retriever_missing_config_raises_not_configured(name):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+>       from gpt_researcher.tools.adapters.search import RetrieverNotConfigured
+E       ImportError: cannot import name 'RetrieverNotConfigured' from 'gpt_researcher.tools.adapters.search' (E:\GPT Researcher\gpt_researcher\tools\adapters\search.py)
+
+tests\retrievers\test_retriever_contract.py:58: ImportError
+______ test_retriever_missing_config_raises_not_configured[groundroute] _______
+
+name = 'groundroute'
+
+    @pytest.mark.parametrize("name", sorted(REQUIRES_CONFIG))
+    def test_retriever_missing_config_raises_not_configured(name):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+>       from gpt_researcher.tools.adapters.search import RetrieverNotConfigured
+E       ImportError: cannot import name 'RetrieverNotConfigured' from 'gpt_researcher.tools.adapters.search' (E:\GPT Researcher\gpt_researcher\tools\adapters\search.py)
+
+tests\retrievers\test_retriever_contract.py:58: ImportError
+_______ test_retriever_missing_config_raises_not_configured[searchapi] ________
+
+name = 'searchapi'
+
+    @pytest.mark.parametrize("name", sorted(REQUIRES_CONFIG))
+    def test_retriever_missing_config_raises_not_configured(name):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+>       from gpt_researcher.tools.adapters.search import RetrieverNotConfigured
+E       ImportError: cannot import name 'RetrieverNotConfigured' from 'gpt_researcher.tools.adapters.search' (E:\GPT Researcher\gpt_researcher\tools\adapters\search.py)
+
+tests\retrievers\test_retriever_contract.py:58: ImportError
+_________ test_retriever_missing_config_raises_not_configured[searx] __________
+
+name = 'searx'
+
+    @pytest.mark.parametrize("name", sorted(REQUIRES_CONFIG))
+    def test_retriever_missing_config_raises_not_configured(name):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+>       from gpt_researcher.tools.adapters.search import RetrieverNotConfigured
+E       ImportError: cannot import name 'RetrieverNotConfigured' from 'gpt_researcher.tools.adapters.search' (E:\GPT Researcher\gpt_researcher\tools\adapters\search.py)
+
+tests\retrievers\test_retriever_contract.py:58: ImportError
+________ test_retriever_missing_config_raises_not_configured[serpapi] _________
+
+name = 'serpapi'
+
+    @pytest.mark.parametrize("name", sorted(REQUIRES_CONFIG))
+    def test_retriever_missing_config_raises_not_configured(name):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+>       from gpt_researcher.tools.adapters.search import RetrieverNotConfigured
+E       ImportError: cannot import name 'RetrieverNotConfigured' from 'gpt_researcher.tools.adapters.search' (E:\GPT Researcher\gpt_researcher\tools\adapters\search.py)
+
+tests\retrievers\test_retriever_contract.py:58: ImportError
+_________ test_retriever_missing_config_raises_not_configured[serper] _________
+
+name = 'serper'
+
+    @pytest.mark.parametrize("name", sorted(REQUIRES_CONFIG))
+    def test_retriever_missing_config_raises_not_configured(name):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+>       from gpt_researcher.tools.adapters.search import RetrieverNotConfigured
+E       ImportError: cannot import name 'RetrieverNotConfigured' from 'gpt_researcher.tools.adapters.search' (E:\GPT Researcher\gpt_researcher\tools\adapters\search.py)
+
+tests\retrievers\test_retriever_contract.py:58: ImportError
+_________ test_retriever_missing_config_raises_not_configured[tavily] _________
+
+name = 'tavily'
+
+    @pytest.mark.parametrize("name", sorted(REQUIRES_CONFIG))
+    def test_retriever_missing_config_raises_not_configured(name):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+>       from gpt_researcher.tools.adapters.search import RetrieverNotConfigured
+E       ImportError: cannot import name 'RetrieverNotConfigured' from 'gpt_researcher.tools.adapters.search' (E:\GPT Researcher\gpt_researcher\tools\adapters\search.py)
+
+tests\retrievers\test_retriever_contract.py:58: ImportError
+_________ test_retriever_missing_config_raises_not_configured[xquik] __________
+
+name = 'xquik'
+
+    @pytest.mark.parametrize("name", sorted(REQUIRES_CONFIG))
+    def test_retriever_missing_config_raises_not_configured(name):
+        case = CONTRACT_CASES[name]
+        reason = case.unavailable_reason()
+        if reason:
+            pytest.skip(f"{name} 未测：{reason}")
+>       from gpt_researcher.tools.adapters.search import RetrieverNotConfigured
+E       ImportError: cannot import name 'RetrieverNotConfigured' from 'gpt_researcher.tools.adapters.search' (E:\GPT Researcher\gpt_researcher\tools\adapters\search.py)
+
+tests\retrievers\test_retriever_contract.py:58: ImportError
+________________ test_mcp_without_config_marks_not_configured _________________
+
+    def test_mcp_without_config_marks_not_configured():
+        """MCP 没有环境变量契约：无配置时按“未配置”记，不抛异常也不改流程。"""
+        case = CONTRACT_CASES["mcp"]
+        with case.fake_transport("ok"), case.fake_env():
+            cls = retriever_class("mcp")
+            retriever = case.build(cls, configs=[])
+            hits = retriever.search(max_results=5)
+        assert hits == []
+>       assert retriever.last_outcome is ToolStatus.NOT_CONFIGURED
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'MCPRetriever' object has no attribute 'last_outcome'
+
+tests\retrievers\test_retriever_contract.py:75: AttributeError
+------------------------------ Captured log call ------------------------------
+ERROR    gpt_researcher.retrievers.mcp.retriever:retriever.py:215 没有可用的 MCP 服务器配置。请向 GPTResearcher 传入 mcp_configs 参数。
+============================== warnings summary ===============================
+gpt_researcher\scraper\pymupdf\pymupdf.py:5
+  E:\GPT Researcher\gpt_researcher\scraper\pymupdf\pymupdf.py:5: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.document_loaders import PyMuPDFLoader
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-arxiv]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-bing]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-bocha]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-brave]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-crw]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-custom]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-duckduckgo]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-getxapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-google]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-groundroute]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-mcp]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-openalex]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-pubmed_central]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-searchapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-searx]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-semantic_scholar]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-serpapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-serper]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-tavily]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[ok-xquik]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-arxiv]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-bing]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-bocha]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-brave]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-crw]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-custom]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-duckduckgo]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-getxapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-google]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-groundroute]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-mcp]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-openalex]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-pubmed_central]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-searchapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-searx]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-semantic_scholar]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-serpapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-serper]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-tavily]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[empty-xquik]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-arxiv]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-bing]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-bocha]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-brave]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-crw]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-custom]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-duckduckgo]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-getxapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-google]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-groundroute]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-mcp]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-openalex]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-pubmed_central]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-searchapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-searx]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-semantic_scholar]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-serpapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-serper]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-tavily]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_500-xquik]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-arxiv]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-bing]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-bocha]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-brave]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-crw]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-custom]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-duckduckgo]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-getxapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-google]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-groundroute]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-mcp]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-openalex]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-pubmed_central]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-searchapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-searx]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-semantic_scholar]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-serpapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-serper]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-tavily]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[timeout-xquik]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-arxiv]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-bing]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-bocha]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-brave]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-crw]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-custom]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-duckduckgo]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-getxapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-google]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-groundroute]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-mcp]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-openalex]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-pubmed_central]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-searchapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-searx]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-semantic_scholar]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-serpapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-serper]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-tavily]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_reports_outcome[http_429-xquik]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_missing_config_raises_not_configured[bing]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_missing_config_raises_not_configured[bocha]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_missing_config_raises_not_configured[brave]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_missing_config_raises_not_configured[custom]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_missing_config_raises_not_configured[getxapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_missing_config_raises_not_configured[google]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_missing_config_raises_not_configured[groundroute]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_missing_config_raises_not_configured[searchapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_missing_config_raises_not_configured[searx]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_missing_config_raises_not_configured[serpapi]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_missing_config_raises_not_configured[serper]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_missing_config_raises_not_configured[tavily]
+FAILED tests/retrievers/test_retriever_contract.py::test_retriever_missing_config_raises_not_configured[xquik]
+FAILED tests/retrievers/test_retriever_contract.py::test_mcp_without_config_marks_not_configured
+================== 114 failed, 6 skipped, 1 warning in 3.25s ==================

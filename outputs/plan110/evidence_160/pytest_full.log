@@ -1,0 +1,851 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\GPT Researcher
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 1230 items / 1 skipped
+
+tests\backend\test_custom_logs_handler.py ....                           [  0%]
+tests\backend\test_write_md_to_pdf_filename.py F.                        [  0%]
+tests\context\selectors\test_selectors.py ..........                     [  1%]
+tests\context\test_compat.py ....                                        [  1%]
+tests\context\test_event_wiring.py ..........                            [  2%]
+tests\context\test_generate_report_rendering.py ....                     [  2%]
+tests\context\test_golden_parity.py .....                                [  3%]
+tests\context\test_injection.py .....................                    [  4%]
+tests\context\test_loop_parity.py ......                                 [  5%]
+tests\context\test_packer.py ............                                [  6%]
+tests\context\test_renderer.py ..................                        [  7%]
+tests\context\test_research_context.py .............                     [  8%]
+tests\context\test_trace.py ....                                         [  9%]
+tests\events\test_bus.py ......                                          [  9%]
+tests\events\test_sinks.py ...........                                   [ 10%]
+tests\memory\test_coverage_guard.py ......                               [ 11%]
+tests\memory\test_deep_research_memory.py .....                          [ 11%]
+tests\memory\test_episodic_manager.py .............................      [ 13%]
+tests\memory\test_episodic_store.py ...........                          [ 14%]
+tests\memory\test_gate_llm_quota.py ......                               [ 15%]
+tests\memory\test_gate_single_mode.py ....                               [ 15%]
+tests\memory\test_memory_gates.py ...............                        [ 16%]
+tests\memory\test_memory_hybrid.py .............                         [ 17%]
+tests\memory\test_memory_integration.py ................                 [ 19%]
+tests\memory\test_memory_judge_passes.py ...                             [ 19%]
+tests\memory\test_memory_selector.py ...........                         [ 20%]
+tests\memory\test_memory_timeouts.py ...                                 [ 20%]
+tests\memory\test_multi_agent_fact_loop.py ............                  [ 21%]
+tests\memory\test_pair_judge.py ..                                       [ 21%]
+tests\memory\test_partial_fallback_single.py ....                        [ 21%]
+tests\memory\test_plan67_scorer.py .....................                 [ 23%]
+tests\memory\test_plan69_acceptance.py ....................              [ 25%]
+tests\memory\test_plan69_scorer.py ................................      [ 27%]
+tests\memory\test_plan69_tooling.py ......................               [ 29%]
+tests\memory\test_plan70_scorer.py ....................                  [ 31%]
+tests\memory\test_plan70_tooling.py ......................               [ 33%]
+tests\memory\test_qdrant_store.py ....................                   [ 34%]
+tests\memory\test_retrieval_error_signal.py .....                        [ 35%]
+tests\memory\test_score_notation.py ......                               [ 35%]
+tests\memory\test_short_term_memory.py ...............                   [ 36%]
+tests\memory\test_subq_gaps.py .....                                     [ 37%]
+tests\memory\test_working_memory_answer_coverage.py .................... [ 38%]
+........................................................................ [ 44%]
+..........................................................               [ 49%]
+tests\memory\test_working_memory_declaration_gate.py ..............      [ 50%]
+tests\memory\test_working_memory_multi_agent_task_memory.py ............ [ 51%]
+.......                                                                  [ 52%]
+tests\memory\test_working_memory_plan_coverage.py ...................... [ 53%]
+.                                                                        [ 53%]
+tests\memory\test_working_memory_query_variants.py ......                [ 54%]
+tests\memory\test_working_memory_retry.py ....                           [ 54%]
+tests\memory\test_working_memory_semantic_reuse.py ............          [ 55%]
+tests\memory\test_working_memory_session_reuse.py ...................... [ 57%]
+..                                                                       [ 57%]
+tests\memory\test_working_memory_stability.py .............              [ 58%]
+tests\memory\test_working_memory_state.py .....                          [ 59%]
+tests\memory\test_working_memory_task_memory.py ...................      [ 60%]
+tests\memory\test_working_memory_weak_evidence.py ....................   [ 62%]
+tests\memory\test_year_gate_multi_fact.py .....                          [ 62%]
+tests\memory\test_zero_reason_not_configured.py .....                    [ 63%]
+tests\retrievers\test_retriever_contract.py .......s.................... [ 65%]
+s....................s....................s....................s........ [ 71%]
+.........s..........                                                     [ 72%]
+tests\stages\test_deep_research_empty_results.py .                       [ 73%]
+tests\stages\test_recovery_loop.py ....                                  [ 73%]
+tests\stages\test_recovery_settings.py ...                               [ 73%]
+tests\stages\test_tavily_mcp_dedupe.py ..                                [ 73%]
+tests\test_add_references_order.py ..                                    [ 73%]
+tests\test_agent_discovery.py ...                                        [ 74%]
+tests\test_arxiv_scraper.py ..                                           [ 74%]
+tests\test_azure_document_loader.py ..                                   [ 74%]
+tests\test_bing_retriever_malformed.py ..                                [ 74%]
+tests\test_bocha_error_handling.py ...                                   [ 74%]
+tests\test_brave_retriever.py ..                                         [ 75%]
+tests\test_browser_pdf_detection.py .......                              [ 75%]
+tests\test_construct_subtopics_error_log.py .                            [ 75%]
+tests\test_context_compressor_source_url.py ..                           [ 75%]
+tests\test_convert_env_value_optional.py .......                         [ 76%]
+tests\test_costs.py .......                                              [ 76%]
+tests\test_crw_retriever.py ......                                       [ 77%]
+tests\test_crw_retriever_malformed.py .                                  [ 77%]
+tests\test_custom_retriever_guard.py ....                                [ 77%]
+tests\test_deep_research_parsing.py .......................              [ 79%]
+tests\test_detailed_report_references.py ......                          [ 80%]
+tests\test_duckduckgo_normalize.py ..                                    [ 80%]
+tests\test_exa_null_attrs.py ...                                         [ 80%]
+tests\test_extract_json_with_regex.py ....                               [ 80%]
+tests\test_get_retrievers_whitespace.py ....                             [ 81%]
+tests\test_google_malformed.py ..                                        [ 81%]
+tests\test_google_search_url_encoding.py ...                             [ 81%]
+tests\test_groundroute_malformed_results.py ..                           [ 81%]
+tests\test_llm_max_tokens.py ..                                          [ 82%]
+tests\test_llm_usage_tracking.py .                                       [ 82%]
+tests\test_localization_zh.py .....                                      [ 82%]
+tests\test_logging.py ..                                                 [ 82%]
+tests\test_logging_output.py F                                           [ 82%]
+tests\test_logs.py .                                                     [ 82%]
+tests\test_mcp.py FF                                                     [ 83%]
+tests\test_mcp_client_config.py ...                                      [ 83%]
+tests\test_multi_agents_draft_revisions.py ....                          [ 83%]
+tests\test_multi_agents_fact_revisions.py ...                            [ 83%]
+tests\test_multi_agents_feedback_history.py ....                         [ 84%]
+tests\test_multi_agents_partial_replan.py ...                            [ 84%]
+tests\test_multi_agents_plan_revisions.py ......                         [ 84%]
+tests\test_multi_agents_workflow_smoke.py .                              [ 84%]
+tests\test_nebius_provider.py .....                                      [ 85%]
+tests\test_new_agents.py .                                               [ 85%]
+tests\test_none_accept_sentinels.py ......                               [ 85%]
+tests\test_online_document_extension.py ...                              [ 86%]
+tests\test_openalex_malformed_results.py ..                              [ 86%]
+tests\test_parse_dimension.py ......                                     [ 86%]
+tests\test_pubmed_central_returns_list.py ..                             [ 86%]
+tests\test_pymupdf_tempfile_cleanup.py .                                 [ 87%]
+tests\test_quick_search.py .....                                         [ 87%]
+tests\test_quick_search_summary_context.py .                             [ 87%]
+tests\test_report_generation_failure_notice.py ...                       [ 87%]
+tests\test_report_type_enum.py ..                                        [ 87%]
+tests\test_research_conductor_retrieval.py ..                            [ 88%]
+tests\test_researcher_logging.py F                                       [ 88%]
+tests\test_scraper_auto_install.py ....                                  [ 88%]
+tests\test_scraper_extract_title.py .....                                [ 88%]
+tests\test_scraper_get_scraper.py ......                                 [ 89%]
+tests\test_searchapi_retriever_none.py ...                               [ 89%]
+tests\test_searx_malformed_results.py ..                                 [ 89%]
+tests\test_semantic_scholar_retriever.py ...                             [ 90%]
+tests\test_semantic_scholar_sort.py ....                                 [ 90%]
+tests\test_serpapi_retriever_malformed.py ..                             [ 90%]
+tests\test_serper_retriever.py ..                                        [ 90%]
+tests\test_serper_returns_list.py FFF                                    [ 90%]
+tests\test_stream_messages_zh.py ..                                      [ 91%]
+tests\test_sub_query_normalization.py ........                           [ 91%]
+tests\test_tavily_malformed.py .                                         [ 91%]
+tests\test_trace_task_isolation.py ..                                    [ 92%]
+tests\test_websocket_manager.py ...                                      [ 92%]
+tests\test_xquik_null_fields.py ...                                      [ 92%]
+tests\tools\test_adapters.py .......                                     [ 93%]
+tests\tools\test_contract.py .....                                       [ 93%]
+tests\tools\test_error_signal.py ...........                             [ 94%]
+tests\tools\test_executor.py ......                                      [ 94%]
+tests\tools\test_model_gateway.py .........                              [ 95%]
+tests\tools\test_output_quota.py ......                                  [ 96%]
+tests\tools\test_purpose_labels.py ............                          [ 97%]
+tests\tools\test_registry.py ...........................                 [ 99%]
+tests\tools\test_search_outcome.py .........                             [100%]
+
+================================== FAILURES ===================================
+_________________ test_empty_filename_does_not_write_dot_pdf __________________
+
+tmp_path = WindowsPath('C:/Users/LUBIYUE/AppData/Local/Temp/pytest-of-LUBIYUE/pytest-2738/test_empty_filename_does_not_w0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000022E8944C3D0>
+
+    @pytest.mark.asyncio
+    async def test_empty_filename_does_not_write_dot_pdf(tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+    
+        def fake_md2pdf(file_path, raw=None, css=None, base_url=None):
+            Path(file_path).parent.mkdir(parents=True, exist_ok=True)
+            Path(file_path).write_text("pdf-bytes", encoding="utf-8")
+    
+        with patch.dict("sys.modules", {}):
+>           with patch("md2pdf.core.md2pdf", create=True, side_effect=fake_md2pdf):
+
+E:\GPT Researcher\tests\backend\test_write_md_to_pdf_filename.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:690: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:940: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+E:\GPT Researcher\.venv\Lib\site-packages\md2pdf\__init__.py:3: in <module>
+    from .core import md2pdf  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+E:\GPT Researcher\.venv\Lib\site-packages\md2pdf\core.py:10: in <module>
+    from weasyprint import CSS, HTML
+E:\GPT Researcher\.venv\Lib\site-packages\weasyprint\__init__.py:376: in <module>
+    from .css import preprocess_stylesheet  # noqa: I001, E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\GPT Researcher\.venv\Lib\site-packages\weasyprint\css\__init__.py:30: in <module>
+    from ..text.fonts import FontConfiguration
+E:\GPT Researcher\.venv\Lib\site-packages\weasyprint\text\fonts.py:17: in <module>
+    from .constants import (  # isort:skip
+E:\GPT Researcher\.venv\Lib\site-packages\weasyprint\text\constants.py:5: in <module>
+    from .ffi import pango
+E:\GPT Researcher\.venv\Lib\site-packages\weasyprint\text\ffi.py:503: in <module>
+    gobject = _dlopen(
+E:\GPT Researcher\.venv\Lib\site-packages\weasyprint\text\ffi.py:490: in _dlopen
+    return ffi.dlopen(names[0], flags)  # pragma: no cover
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\GPT Researcher\.venv\Lib\site-packages\cffi\api.py:143: in dlopen
+    lib, function_cache = _make_ffi_library(self, name, flags)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\GPT Researcher\.venv\Lib\site-packages\cffi\api.py:827: in _make_ffi_library
+    backendlib = _load_backend_lib(backend, libname, flags)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+backend = <module '_cffi_backend' from 'E:\\GPT Researcher\\.venv\\Lib\\site-packages\\_cffi_backend.cp311-win_amd64.pyd'>
+name = 'libgobject-2.0-0', flags = 4096
+
+    def _load_backend_lib(backend, name, flags):
+        import os
+        if not isinstance(name, basestring):
+            if sys.platform != "win32" or name is not None:
+                return backend.load_library(name, flags)
+            name = "c"    # Windows: load_library(None) fails, but this works
+                          # on Python 2 (backward compatibility hack only)
+        first_error = None
+        if '.' in name or '/' in name or os.sep in name:
+            try:
+                return backend.load_library(name, flags)
+            except OSError as e:
+                first_error = e
+        import ctypes.util
+        path = ctypes.util.find_library(name)
+        if path is None:
+            if name == "c" and sys.platform == "win32" and sys.version_info >= (3,):
+                raise OSError("dlopen(None) cannot work on Windows for Python 3 "
+                              "(see http://bugs.python.org/issue23606)")
+            msg = ("ctypes.util.find_library() did not manage "
+                   "to locate a library called %r" % (name,))
+            if first_error is not None:
+                msg = "%s.  Additionally, %s" % (first_error, msg)
+>           raise OSError(msg)
+E           OSError: cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+
+E:\GPT Researcher\.venv\Lib\site-packages\cffi\api.py:822: OSError
+---------------------------- Captured stdout call -----------------------------
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+____________________________ test_log_output_file _____________________________
+
+    @pytest.mark.asyncio
+    async def test_log_output_file():
+        """验证日志是否被正确写入输出文件"""
+        from gpt_researcher.agent import GPTResearcher
+        from backend.server.server_utils import CustomLogsHandler
+    
+        # 1. 与主应用一样进行初始化
+        websocket = TestWebSocket()
+        await websocket.accept()
+    
+        # 2. 像主应用一样初始化研究者
+        query = "What is the capital of France?"
+        research_id = f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{hash(query)}"
+        logs_handler = CustomLogsHandler(websocket=websocket, task=research_id)
+        researcher = GPTResearcher(query=query, websocket=logs_handler)
+    
+        # 3. 执行研究
+>       await researcher.conduct_research()
+
+tests\test_logging_output.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gpt_researcher\agent.py:557: in conduct_research
+    self.research_context.set_result(await self.research_conductor.conduct_research())
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gpt_researcher\stages\researcher.py:810: in conduct_research
+    research_data = await self._get_context_by_web_search(self.researcher.query, [], self.researcher.query_domains)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gpt_researcher\stages\researcher.py:977: in _get_context_by_web_search
+    sub_queries = await self.plan_research(query, query_domains)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gpt_researcher\stages\researcher.py:747: in plan_research
+    outline = await plan_research_outline(
+gpt_researcher\actions\query_processing.py:263: in plan_research_outline
+    sub_queries = await generate_sub_queries(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+query = 'What is the capital of France?', parent_query = ''
+report_type = 'research_report'
+context = [{'href': 'https://www.definitions.net/definition/capital+of+france', 'body': '# Definitions for capital of france cap...ent functions are centered in Paris — making it not just a historic capital, but an active center of national power.'}]
+cfg = <gpt_researcher.config.config.Config object at 0x0000022E962A61D0>
+cost_callback = <bound method GPTResearcher.add_costs of <gpt_researcher.agent.GPTResearcher object at 0x0000022E962A5590>>
+prompt_family = <class 'gpt_researcher.prompts.PromptFamily'>, kwargs = {}
+
+    async def generate_sub_queries(
+        query: str,
+        parent_query: str,
+        report_type: str,
+        context: List[Dict[str, Any]],
+        cfg: Config,
+        cost_callback: callable = None,
+        prompt_family: type[PromptFamily] | PromptFamily = PromptFamily,
+        **kwargs
+    ) -> List[str]:
+        """
+        使用指定的 LLM 模型生成子查询。
+    
+        Args:
+            query: 原始查询
+            parent_query: 父查询
+            report_type: 报告类型
+            max_iterations: 研究迭代的最大次数
+            context: 搜索结果上下文
+            cfg: 配置对象
+            cost_callback: 成本计算回调
+            prompt_family: 提示词家族
+    
+        Returns:
+            子查询列表
+        """
+        gen_queries_prompt = prompt_family.generate_search_queries_prompt(
+            query,
+            parent_query,
+            report_type,
+            max_iterations=cfg.max_iterations or 3,
+            context=context,
+        )
+    
+        gateway = ModelGateway(cfg, events=None)
+        outcome = await gateway.text(
+            ModelTier.STRATEGIC,
+            [{"role": "user", "content": gen_queries_prompt}],
+            purpose="plan.sub_queries",
+            attempt=1,
+            model=cfg.strategic_llm_model,
+            llm_provider=cfg.strategic_llm_provider,
+            max_tokens=None,
+            llm_kwargs=cfg.llm_kwargs,
+            reasoning_effort=ReasoningEfforts.Medium.value,
+            cost_callback=cost_callback,
+            **kwargs
+        )
+        if outcome.ok:
+            response = outcome.text
+        else:
+            logger.warning(
+                f"战略 LLM 出错：{outcome.error_type or outcome.reason}。"
+                f"正使用 max_tokens={cfg.strategic_token_limit} 重试。"
+            )
+            logger.warning(f"参见 https://github.com/xingxingxing77/GPTResearcher77/issues/1022")
+            outcome = await gateway.text(
+                ModelTier.STRATEGIC,
+                [{"role": "user", "content": gen_queries_prompt}],
+                purpose="plan.sub_queries",
+                attempt=2,
+                model=cfg.strategic_llm_model,
+                max_tokens=cfg.strategic_token_limit,
+                llm_provider=cfg.strategic_llm_provider,
+                llm_kwargs=cfg.llm_kwargs,
+                cost_callback=cost_callback,
+                **kwargs
+            )
+            if outcome.ok:
+                response = outcome.text
+                logger.warning(f"使用 max_tokens={cfg.strategic_token_limit} 重试成功。")
+            else:
+                logger.warning(f"使用 max_tokens={cfg.strategic_token_limit} 重试失败。")
+                logger.warning(
+                    f"战略 LLM 出错：{outcome.error_type or outcome.reason}。回退到 smart LLM。"
+                )
+                outcome = await gateway.text(
+                    ModelTier.SMART,
+                    [{"role": "user", "content": gen_queries_prompt}],
+                    purpose="plan.sub_queries",
+                    attempt=3,
+                    model=cfg.smart_llm_model,
+                    temperature=cfg.temperature,
+                    max_tokens=cfg.smart_token_limit,
+                    llm_provider=cfg.smart_llm_provider,
+                    llm_kwargs=cfg.llm_kwargs,
+                    cost_callback=cost_callback,
+                    **kwargs
+                )
+                if not outcome.ok:
+>                   raise RuntimeError(
+                        f"未能从 {cfg.smart_llm_provider} API 获取响应"
+                    )
+E                   RuntimeError: 未能从 openai API 获取响应
+
+gpt_researcher\actions\query_processing.py:202: RuntimeError
+---------------------------- Captured stderr call -----------------------------
+INFO:     [19:23:13] 🔍 正在启动研究任务：“What is the capital of France?”……
+INFO:     [19:23:13] 默认智能体
+INFO:     [19:23:13] 🌐 正在浏览网络，以进一步了解任务：What is the capital of France?……
+INFO:     [19:23:14] 🤔 正在规划研究策略与子任务……
+WARNING:  [19:23:14] plan.sub_queries 失败：RuntimeError
+------------------------------ Captured log call ------------------------------
+WARNING  gpt_researcher.actions.agent_creator:agent_creator.py:88 使用 json_repair 解析智能体 JSON 失败：TypeError: 'NoneType' object is not subscriptable
+Traceback (most recent call last):
+  File "E:\GPT Researcher\gpt_researcher\actions\agent_creator.py", line 61, in choose_agent
+    agent_dict = json.loads(response)
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\__init__.py", line 339, in loads
+    raise TypeError(f'the JSON object must be str, bytes or bytearray, '
+TypeError: the JSON object must be str, bytes or bytearray, not NoneType
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\GPT Researcher\gpt_researcher\actions\agent_creator.py", line 82, in handle_json_error
+    agent_dict = json_repair.loads(response)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_repair.py", line 253, in loads
+    return repair_json(
+           ^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_repair.py", line 213, in repair_json
+    parsed_json = parser.parse()
+                  ^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_parser.py", line 100, in parse
+    return self._parse_top_level(self.parse_json)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_parser.py", line 144, in _parse_top_level
+    json = parse_element()
+           ^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_parser.py", line 294, in parse_json
+    char = self.get_char_at()
+           ^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_parser.py", line 393, in get_char_at
+    return self.json_str[self.index + count]
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+INFO     scraper:sinks.py:68 🔍 正在启动研究任务：“What is the capital of France?”……
+INFO     scraper:sinks.py:68 默认智能体
+INFO     scraper:sinks.py:68 🌐 正在浏览网络，以进一步了解任务：What is the capital of France?……
+INFO     scraper:sinks.py:68 🤔 正在规划研究策略与子任务……
+WARNING  gpt_researcher.actions.query_processing:query_processing.py:163 战略 LLM 出错：OpenAIError。正使用 max_tokens=65536 重试。
+WARNING  gpt_researcher.actions.query_processing:query_processing.py:167 参见 https://github.com/xingxingxing77/GPTResearcher77/issues/1022
+WARNING  gpt_researcher.actions.query_processing:query_processing.py:184 使用 max_tokens=65536 重试失败。
+WARNING  gpt_researcher.actions.query_processing:query_processing.py:185 战略 LLM 出错：OpenAIError。回退到 smart LLM。
+WARNING  scraper:sinks.py:78 plan.sub_queries 失败：RuntimeError
+_____________________________ test_web_search_mcp _____________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_______________________________ test_github_mcp _______________________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+___________________________ test_researcher_logging ___________________________
+
+    @pytest.mark.asyncio
+    async def test_researcher_logging():  # Renamed function to be more specific
+        """
+        验证研究者日志基础设施的测试套件。
+        确保日志文件被正确创建并格式化。
+        """
+        try:
+            # 在此导入，便于捕获导入错误
+            from backend.server.server_utils import Researcher
+            logger.info("Successfully imported Researcher class")
+    
+            # 创建以日志为关注点的研究者实例
+            researcher = Researcher(
+                query="Test query for logging verification",
+                report_type="research_report"
+            )
+            logger.info("Created Researcher instance")
+    
+            # 执行研究
+>           report = await researcher.research()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+E:\GPT Researcher\tests\test_researcher_logging.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E:\GPT Researcher\backend\server\server_utils.py:161: in research
+    await self.researcher.conduct_research()
+E:\GPT Researcher\gpt_researcher\agent.py:557: in conduct_research
+    self.research_context.set_result(await self.research_conductor.conduct_research())
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\GPT Researcher\gpt_researcher\stages\researcher.py:810: in conduct_research
+    research_data = await self._get_context_by_web_search(self.researcher.query, [], self.researcher.query_domains)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\GPT Researcher\gpt_researcher\stages\researcher.py:977: in _get_context_by_web_search
+    sub_queries = await self.plan_research(query, query_domains)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E:\GPT Researcher\gpt_researcher\stages\researcher.py:747: in plan_research
+    outline = await plan_research_outline(
+E:\GPT Researcher\gpt_researcher\actions\query_processing.py:263: in plan_research_outline
+    sub_queries = await generate_sub_queries(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+query = 'Test query for logging verification', parent_query = ''
+report_type = 'research_report'
+context = [{'href': 'https://anta.arista.com/stable/api/tests/logging', 'body': '# Logging\n## VerifyLoggingAccounting ¶\n### Te...GDPR/PCI compliance\n\n✅ Example (JUnit Test for Log Compliance):\n\n`assertFalse(logContent.contains("password"));`'}]
+cfg = <gpt_researcher.config.config.Config object at 0x0000022E9785AF50>
+cost_callback = <bound method GPTResearcher.add_costs of <gpt_researcher.agent.GPTResearcher object at 0x0000022E979D36D0>>
+prompt_family = <class 'gpt_researcher.prompts.PromptFamily'>, kwargs = {}
+
+    async def generate_sub_queries(
+        query: str,
+        parent_query: str,
+        report_type: str,
+        context: List[Dict[str, Any]],
+        cfg: Config,
+        cost_callback: callable = None,
+        prompt_family: type[PromptFamily] | PromptFamily = PromptFamily,
+        **kwargs
+    ) -> List[str]:
+        """
+        使用指定的 LLM 模型生成子查询。
+    
+        Args:
+            query: 原始查询
+            parent_query: 父查询
+            report_type: 报告类型
+            max_iterations: 研究迭代的最大次数
+            context: 搜索结果上下文
+            cfg: 配置对象
+            cost_callback: 成本计算回调
+            prompt_family: 提示词家族
+    
+        Returns:
+            子查询列表
+        """
+        gen_queries_prompt = prompt_family.generate_search_queries_prompt(
+            query,
+            parent_query,
+            report_type,
+            max_iterations=cfg.max_iterations or 3,
+            context=context,
+        )
+    
+        gateway = ModelGateway(cfg, events=None)
+        outcome = await gateway.text(
+            ModelTier.STRATEGIC,
+            [{"role": "user", "content": gen_queries_prompt}],
+            purpose="plan.sub_queries",
+            attempt=1,
+            model=cfg.strategic_llm_model,
+            llm_provider=cfg.strategic_llm_provider,
+            max_tokens=None,
+            llm_kwargs=cfg.llm_kwargs,
+            reasoning_effort=ReasoningEfforts.Medium.value,
+            cost_callback=cost_callback,
+            **kwargs
+        )
+        if outcome.ok:
+            response = outcome.text
+        else:
+            logger.warning(
+                f"战略 LLM 出错：{outcome.error_type or outcome.reason}。"
+                f"正使用 max_tokens={cfg.strategic_token_limit} 重试。"
+            )
+            logger.warning(f"参见 https://github.com/xingxingxing77/GPTResearcher77/issues/1022")
+            outcome = await gateway.text(
+                ModelTier.STRATEGIC,
+                [{"role": "user", "content": gen_queries_prompt}],
+                purpose="plan.sub_queries",
+                attempt=2,
+                model=cfg.strategic_llm_model,
+                max_tokens=cfg.strategic_token_limit,
+                llm_provider=cfg.strategic_llm_provider,
+                llm_kwargs=cfg.llm_kwargs,
+                cost_callback=cost_callback,
+                **kwargs
+            )
+            if outcome.ok:
+                response = outcome.text
+                logger.warning(f"使用 max_tokens={cfg.strategic_token_limit} 重试成功。")
+            else:
+                logger.warning(f"使用 max_tokens={cfg.strategic_token_limit} 重试失败。")
+                logger.warning(
+                    f"战略 LLM 出错：{outcome.error_type or outcome.reason}。回退到 smart LLM。"
+                )
+                outcome = await gateway.text(
+                    ModelTier.SMART,
+                    [{"role": "user", "content": gen_queries_prompt}],
+                    purpose="plan.sub_queries",
+                    attempt=3,
+                    model=cfg.smart_llm_model,
+                    temperature=cfg.temperature,
+                    max_tokens=cfg.smart_token_limit,
+                    llm_provider=cfg.smart_llm_provider,
+                    llm_kwargs=cfg.llm_kwargs,
+                    cost_callback=cost_callback,
+                    **kwargs
+                )
+                if not outcome.ok:
+>                   raise RuntimeError(
+                        f"未能从 {cfg.smart_llm_provider} API 获取响应"
+                    )
+E                   RuntimeError: 未能从 openai API 获取响应
+
+E:\GPT Researcher\gpt_researcher\actions\query_processing.py:202: RuntimeError
+---------------------------- Captured stderr call -----------------------------
+INFO:     [19:23:18] 🔍 正在启动研究任务：“Test query for logging verification”……
+INFO:     [19:23:18] 默认智能体
+INFO:     [19:23:18] 🌐 正在浏览网络，以进一步了解任务：Test query for logging verification……
+INFO:     [19:23:19] 🤔 正在规划研究策略与子任务……
+WARNING:  [19:23:19] plan.sub_queries 失败：RuntimeError
+------------------------------ Captured log call ------------------------------
+WARNING  gpt_researcher.actions.agent_creator:agent_creator.py:88 使用 json_repair 解析智能体 JSON 失败：TypeError: 'NoneType' object is not subscriptable
+Traceback (most recent call last):
+  File "E:\GPT Researcher\gpt_researcher\actions\agent_creator.py", line 61, in choose_agent
+    agent_dict = json.loads(response)
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\__init__.py", line 339, in loads
+    raise TypeError(f'the JSON object must be str, bytes or bytearray, '
+TypeError: the JSON object must be str, bytes or bytearray, not NoneType
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\GPT Researcher\gpt_researcher\actions\agent_creator.py", line 82, in handle_json_error
+    agent_dict = json_repair.loads(response)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_repair.py", line 253, in loads
+    return repair_json(
+           ^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_repair.py", line 213, in repair_json
+    parsed_json = parser.parse()
+                  ^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_parser.py", line 100, in parse
+    return self._parse_top_level(self.parse_json)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_parser.py", line 144, in _parse_top_level
+    json = parse_element()
+           ^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_parser.py", line 294, in parse_json
+    char = self.get_char_at()
+           ^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_parser.py", line 393, in get_char_at
+    return self.json_str[self.index + count]
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+INFO     scraper:sinks.py:68 🔍 正在启动研究任务：“Test query for logging verification”……
+INFO     scraper:sinks.py:68 默认智能体
+INFO     scraper:sinks.py:68 🌐 正在浏览网络，以进一步了解任务：Test query for logging verification……
+INFO     scraper:sinks.py:68 🤔 正在规划研究策略与子任务……
+WARNING  gpt_researcher.actions.query_processing:query_processing.py:163 战略 LLM 出错：OpenAIError。正使用 max_tokens=65536 重试。
+WARNING  gpt_researcher.actions.query_processing:query_processing.py:167 参见 https://github.com/xingxingxing77/GPTResearcher77/issues/1022
+WARNING  gpt_researcher.actions.query_processing:query_processing.py:184 使用 max_tokens=65536 重试失败。
+WARNING  gpt_researcher.actions.query_processing:query_processing.py:185 战略 LLM 出错：OpenAIError。回退到 smart LLM。
+WARNING  scraper:sinks.py:78 plan.sub_queries 失败：RuntimeError
+ERROR    tests.test_researcher_logging:test_researcher_logging.py:67 Error during research: 未能从 openai API 获取响应
+_________________ test_search_returns_list_when_response_none _________________
+
+    def test_search_returns_list_when_response_none():
+        from unittest.mock import patch
+    
+        s = _make()
+>       with patch(
+            "gpt_researcher.retrievers.serper.serper.requests.request",
+            return_value=None,
+        ):
+
+E:\GPT Researcher\tests\test_serper_returns_list.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000022E97972390>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <module 'requests'> does not have the attribute 'request'
+
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1419: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  gpt_researcher.retrievers.mcp:__init__.py:24 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+_______________ test_search_returns_list_when_body_unparseable ________________
+
+    def test_search_returns_list_when_body_unparseable():
+        from unittest.mock import patch
+    
+        s = _make()
+    
+        class _Resp:
+            text = "<<not json>>"
+    
+>       with patch(
+            "gpt_researcher.retrievers.serper.serper.requests.request",
+            return_value=_Resp(),
+        ):
+
+E:\GPT Researcher\tests\test_serper_returns_list.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000022E97969FD0>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <module 'requests'> does not have the attribute 'request'
+
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1419: AttributeError
+___________________ test_search_returns_list_when_json_null ___________________
+
+    def test_search_returns_list_when_json_null():
+        from unittest.mock import patch
+    
+        s = _make()
+    
+        class _Resp:
+            text = "null"
+    
+>       with patch(
+            "gpt_researcher.retrievers.serper.serper.requests.request",
+            return_value=_Resp(),
+        ):
+
+E:\GPT Researcher\tests\test_serper_returns_list.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <unittest.mock._patch object at 0x0000022E97B42990>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <module 'requests'> does not have the attribute 'request'
+
+C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\mock.py:1419: AttributeError
+============================== warnings summary ===============================
+gpt_researcher\scraper\pymupdf\pymupdf.py:5
+  E:\GPT Researcher\gpt_researcher\scraper\pymupdf\pymupdf.py:5: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.document_loaders import PyMuPDFLoader
+
+tests\test_logging_output.py:12
+  E:\GPT Researcher\tests\test_logging_output.py:12: PytestCollectionWarning: cannot collect test class 'TestWebSocket' because it has a __init__ constructor (from: tests/test_logging_output.py)
+    class TestWebSocket(WebSocket):
+
+tests/context/test_golden_parity.py::test_golden_web_slow_path
+tests/context/test_golden_parity.py::test_golden_web_fast_path
+tests/test_logging_output.py::test_log_output_file
+tests/test_researcher_logging.py::test_researcher_logging
+  E:\GPT Researcher\gpt_researcher\tools\model_gateway.py:63: UserWarning: WARNING! num_ctx is not default parameter.
+                  num_ctx was transferred to model_kwargs.
+                  Please confirm that num_ctx is what you intended.
+    return llm_module.get_llm(llm_provider, **kwargs)
+
+tests/memory/test_episodic_manager.py::test_recall_rerank_scores_decide_order
+  E:\GPT Researcher\gpt_researcher\memory\qdrant_store.py:125: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.
+    self._client.create_payload_index(
+
+tests/memory/test_memory_integration.py::test_agent_survives_unreachable_memory_dependencies
+  E:\GPT Researcher\gpt_researcher\memory\qdrant_store.py:101: UserWarning: Api key is used with an insecure connection.
+    self._client = client if client is not None else QdrantClient(
+
+tests/memory/test_working_memory_answer_coverage.py::test_plan_level_line_comes_before_answer_lines
+  E:\GPT Researcher\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:295: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
+    show_warning(
+
+tests/test_stream_messages_zh.py::test_stream_output_fixed_messages_are_chinese
+  <unknown>:4: DeprecationWarning: invalid escape sequence '\ '
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/backend/test_write_md_to_pdf_filename.py::test_empty_filename_does_not_write_dot_pdf
+FAILED tests/test_logging_output.py::test_log_output_file - RuntimeError: 未...
+FAILED tests/test_mcp.py::test_web_search_mcp - Failed: async def functions a...
+FAILED tests/test_mcp.py::test_github_mcp - Failed: async def functions are n...
+FAILED tests/test_researcher_logging.py::test_researcher_logging - RuntimeErr...
+FAILED tests/test_serper_returns_list.py::test_search_returns_list_when_response_none
+FAILED tests/test_serper_returns_list.py::test_search_returns_list_when_body_unparseable
+FAILED tests/test_serper_returns_list.py::test_search_returns_list_when_json_null
+=========== 8 failed, 1216 passed, 7 skipped, 10 warnings in 31.84s ===========
+EXIT:1

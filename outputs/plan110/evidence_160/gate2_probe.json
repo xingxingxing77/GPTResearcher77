@@ -1,0 +1,9 @@
+{
+ "checked_at": "2026-12-21T19:27:52",
+ "endpoint": "https://ark.cn-beijing.volces.com/api/coding/v1/messages",
+ "model": "glm-5.3-flash",
+ "http_status": 400,
+ "error_code": "InvalidSubscription",
+ "error_message": "Your account (2134140246) does not have a valid CodingPlan subscription, or your subscription has expired. Please visit https://console.volcengine.com/ark/region:ark+cn-beijing/openManagement?OpenModelVisible=false&tab=CodingPlan to review your subscription status or complete the subscription or ren",
+ "conclusion": "ARK 判定订阅过期（InvalidSubscription），与计划 106–109 相同，固定题集回归无法取得有效读数（已知环境问题）"
+}

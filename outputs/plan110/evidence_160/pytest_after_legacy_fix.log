@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\GPT Researcher
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 222 items
+
+tests\retrievers\test_retriever_contract.py .......s.................... [ 12%]
+s....................s....................s....................s........ [ 45%]
+.........s..........                                                     [ 54%]
+tests\tools\test_adapters.py .......                                     [ 57%]
+tests\tools\test_contract.py .....                                       [ 59%]
+tests\tools\test_error_signal.py ...........                             [ 64%]
+tests\tools\test_executor.py ......                                      [ 67%]
+tests\tools\test_model_gateway.py .........                              [ 71%]
+tests\tools\test_output_quota.py ......                                  [ 73%]
+tests\tools\test_purpose_labels.py ............                          [ 79%]
+tests\tools\test_registry.py ...........................                 [ 91%]
+tests\tools\test_search_outcome.py .........                             [ 95%]
+tests\memory\test_zero_reason_not_configured.py .....                    [ 97%]
+tests\memory\test_retrieval_error_signal.py .....                        [100%]
+
+============================== warnings summary ===============================
+gpt_researcher\scraper\pymupdf\pymupdf.py:5
+  E:\GPT Researcher\gpt_researcher\scraper\pymupdf\pymupdf.py:5: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.document_loaders import PyMuPDFLoader
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 216 passed, 6 skipped, 1 warning in 4.38s ==================

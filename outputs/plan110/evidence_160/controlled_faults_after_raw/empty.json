@@ -1,0 +1,199 @@
+{
+ "phase": "after",
+ "scenario": "empty",
+ "repo": "E:\\GPT Researcher",
+ "commit": "fc7712650d0537644cb3210154fc5bd842cd3ba1",
+ "harness_note": "LLM/抓取/嵌入用确定性替身（构造/替身）；检索器、适配器、执行器、账本、补查循环为真实产品代码",
+ "query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+ "model": {
+  "name": "fake-llm-harness",
+  "real_model": false
+ },
+ "dossier_port": null,
+ "started_at": "2026-12-21T19:22:20",
+ "wall_sec": 0.32,
+ "sub_queries": [
+  {
+   "query_id": 1,
+   "text": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+   "status": "done",
+   "attempts": 4,
+   "zero_reason": "no_evidence",
+   "variant_queries": [
+    "我们想核对槐栈蜂蜡作坊的 槐栈蜂蜡作坊 采用化学漂白处理蜂蜡",
+    "槐栈蜂蜡作坊 采用化学漂白处理蜂蜡"
+   ],
+   "retrieval_errors": [],
+   "evidence_refs": [],
+   "recovered_by": ""
+  },
+  {
+   "query_id": 2,
+   "text": "槐栈蜂蜡作坊的蜡布通常几层组成一套？",
+   "status": "done",
+   "attempts": 1,
+   "zero_reason": "",
+   "variant_queries": [],
+   "retrieval_errors": [],
+   "evidence_refs": [
+    1
+   ],
+   "recovered_by": ""
+  },
+  {
+   "query_id": 3,
+   "text": "槐栈蜂蜡作坊是否免费代炼旧蜂巢？",
+   "status": "done",
+   "attempts": 1,
+   "zero_reason": "",
+   "variant_queries": [],
+   "retrieval_errors": [],
+   "evidence_refs": [
+    2
+   ],
+   "recovered_by": ""
+  },
+  {
+   "query_id": 4,
+   "text": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+   "status": "done",
+   "attempts": 1,
+   "zero_reason": "",
+   "variant_queries": [],
+   "retrieval_errors": [],
+   "evidence_refs": [
+    3
+   ],
+   "recovered_by": ""
+  }
+ ],
+ "zero_reason_distribution": {
+  "no_evidence": 1,
+  "(none)": 3
+ },
+ "triggers": {
+  "retry_executed_count": 0,
+  "retry_entries": [],
+  "variant_triggered": true,
+  "variant_queries": [
+   {
+    "text": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+    "variants": [
+     "我们想核对槐栈蜂蜡作坊的 槐栈蜂蜡作坊 采用化学漂白处理蜂蜡",
+     "槐栈蜂蜡作坊 采用化学漂白处理蜂蜡"
+    ]
+   }
+  ],
+  "semantic_meta": {
+   "gaps": 1,
+   "recovered": [],
+   "failed_reason": ""
+  },
+  "semantic_recovered_count": 0,
+  "weak_detected_count": 0,
+  "llm_rewrite_attempted_count": 1,
+  "llm_rewrite_recovered_count": 0,
+  "llm_rewrite_attempts": [
+   {
+    "query": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+    "status": "no_evidence_found",
+    "queries": [
+     "模型改写查询甲"
+    ]
+   }
+  ]
+ },
+ "warnings": [],
+ "tool_result_statuses": [
+  {
+   "tool": "search.tavily",
+   "status": "ok",
+   "step": "search.tavily"
+  },
+  {
+   "tool": "search.tavily",
+   "status": "empty",
+   "step": "search.tavily"
+  },
+  {
+   "tool": "search.tavily",
+   "status": "ok",
+   "step": "search.tavily"
+  },
+  {
+   "tool": "search.tavily",
+   "status": "ok",
+   "step": "search.tavily"
+  },
+  {
+   "tool": "search.tavily",
+   "status": "ok",
+   "step": "search.tavily"
+  },
+  {
+   "tool": "search.tavily",
+   "status": "empty",
+   "step": "search.tavily"
+  },
+  {
+   "tool": "search.tavily",
+   "status": "empty",
+   "step": "search.tavily"
+  },
+  {
+   "tool": "search.tavily",
+   "status": "empty",
+   "step": "search.tavily"
+  }
+ ],
+ "retrieval_errors": [],
+ "memory_error_lines": 0,
+ "error_log_lines": [],
+ "plan_coverage_meta": {
+  "source": null,
+  "measured": null,
+  "error": null,
+  "dropped_facets": null
+ },
+ "report": {
+  "chars": 101,
+  "refused": false,
+  "prefix": "构造报告正文：关于蜂蜡是否化学漂白、蜡布层数与旧蜂巢代炼，现有资料有相应说明。本句由受控替身模型生成，仅用于验收工装。\n\n## 未覆盖/未完成方面\n\n- 蜂蜡是否采用化学漂白处理：已规划但未检索到证据\n"
+ },
+ "tavily_stub_calls": [
+  {
+   "query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+   "scenario": "empty"
+  },
+  {
+   "query": "槐栈蜂蜡作坊是否采用化学漂白处理蜂蜡？",
+   "scenario": "empty"
+  },
+  {
+   "query": "槐栈蜂蜡作坊的蜡布通常几层组成一套？",
+   "scenario": "empty"
+  },
+  {
+   "query": "槐栈蜂蜡作坊是否免费代炼旧蜂巢？",
+   "scenario": "empty"
+  },
+  {
+   "query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+   "scenario": "empty"
+  },
+  {
+   "query": "我们想核对槐栈蜂蜡作坊的 槐栈蜂蜡作坊 采用化学漂白处理蜂蜡",
+   "scenario": "empty"
+  },
+  {
+   "query": "槐栈蜂蜡作坊 采用化学漂白处理蜂蜡",
+   "scenario": "empty"
+  },
+  {
+   "query": "模型改写查询甲",
+   "scenario": "empty"
+  }
+ ],
+ "context_chars": 431,
+ "events_count": 98
+}

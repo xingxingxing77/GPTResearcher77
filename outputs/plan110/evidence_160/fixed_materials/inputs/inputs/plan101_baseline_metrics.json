@@ -1,0 +1,23 @@
+{
+  "note": "从计划 99 失败证据的同任务日志按 WebSocket start 分段统计；用于调用量工程门（同任务同配置总模型调用次数不超过当前失败运行基线的 60%）。",
+  "metric": "HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions 行数（单轮 start 消息之间）",
+  "PE02": {
+    "source": "outputs/plan99/evidence_143/work/backend.log",
+    "baseline_turn1_model_calls": 29,
+    "baseline_turn2_model_calls": 20,
+    "baseline_turn1_failed_fact_check_rounds": 4,
+    "baseline_full_two_turn_model_calls": 49,
+    "threshold_60pct_turn1": 17.4,
+    "threshold_60pct_full_two_turn": 29.4,
+    "mode": "default max_fact_check_revisions=3; turn1 failed with MaxFactCheckRevisionsExceededError (4 rounds)"
+  },
+  "PE07": {
+    "source": "outputs/plan99/evidence_146/work/backend.log",
+    "baseline_turn1_model_calls": 22,
+    "baseline_turn2_model_calls": 0,
+    "baseline_turn1_failed_fact_check_rounds": 4,
+    "baseline_full_two_turn_model_calls": 22,
+    "threshold_60pct_turn1": 13.2,
+    "mode": "default max_fact_check_revisions=3; fail-fast after turn1 MaxFactCheckRevisionsExceededError (4 rounds)"
+  }
+}
