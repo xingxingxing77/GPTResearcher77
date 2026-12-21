@@ -1,0 +1,155 @@
+{
+  "result": {
+    "title": "标题-revise",
+    "date": "2026年12月21日",
+    "sections": [
+      "第一章",
+      "第二章",
+      "第三章"
+    ],
+    "research_data": {
+      "第一章": "修订后的第一章",
+      "第二章": "固定研究报告：第二章",
+      "第三章": "固定研究报告：第三章"
+    },
+    "headers": {
+      "title": "标题-revise",
+      "date": "日期",
+      "introduction": "引言",
+      "table_of_contents": "目录",
+      "conclusion": "结论",
+      "references": "参考文献"
+    },
+    "introduction": "引言内容（revise）",
+    "conclusion": "结论内容",
+    "sources": [
+      "- 来源一 [链接](https://example.test/1)"
+    ],
+    "report": "# 标题-revise\n#### 日期: 2026年12月21日\n\n## 引言\n引言内容（revise）\n\n## 目录\n- 第一章\n\n修订后的第一章\n\n固定研究报告：第二章\n\n固定研究报告：第三章\n\n## 结论\n结论内容\n\n## 参考文献\n- 来源一 [链接](https://example.test/1)\n",
+    "task_memory": null,
+    "fact_check_revision_count": null,
+    "plan_revision_count": 0,
+    "human_feedback_history": [],
+    "fact_check_mode": "structured",
+    "fact_check_summary": "草稿事实无误",
+    "diagrams": [],
+    "section_revision_applied": null,
+    "section_revision_dropped": null
+  },
+  "messages": [
+    {
+      "type": "logs",
+      "content": "starting_research",
+      "output": "正在启动查询“测试任务-revise”的研究流程……",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "initial_research",
+      "output": "正在对以下查询开展初步研究：测试任务-revise",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "parallel_research",
+      "output": "正在对以下查询并行开展研究：['第一章', '第二章', '第三章']",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "depth_research",
+      "output": "正在对以下报告主题开展深度研究：第一章",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "depth_research",
+      "output": "正在对以下报告主题开展深度研究：第二章",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "depth_research",
+      "output": "正在对以下报告主题开展深度研究：第三章",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "review_feedback",
+      "output": "审阅意见：请补充第一章的来源说明……",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "review_feedback",
+      "output": "审阅意见：None……",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "review_feedback",
+      "output": "审阅意见：None……",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "revision_notes",
+      "output": "修订说明：已按审阅意见修订。",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "review_feedback",
+      "output": "审阅意见：None……",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "writing_report",
+      "output": "正在基于研究数据撰写最终研究报告……",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "research_layout_content",
+      "output": "{\n  table_of_contents: \"- \\u7b2c\\u4e00\\u7ae0\",\n  introduction: \"\\u5f15\\u8a00\\u5185\\u5bb9\\uff08revise\\uff09\",\n  conclusion: \"\\u7ed3\\u8bba\\u5185\\u5bb9\",\n  sources: [\n    \"- \\u6765\\u6e90\\u4e00 [\\u94fe\\u63a5](https://example.test/1)\",\n  ],\n}",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "rewriting_layout",
+      "output": "正在根据写作要求调整报告结构……",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "fact_checking",
+      "output": "正在核查汇总草稿中的事实……",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "fact_checking",
+      "output": "草稿已通过事实核查。",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "visualizing",
+      "output": "正在为研究报告生成可视化图表……",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "visualizing",
+      "output": "没有适合生成可视化的数据。",
+      "metadata": null
+    },
+    {
+      "type": "logs",
+      "content": "publishing",
+      "output": "正在基于已检索的数据发布最终研究报告……",
+      "metadata": null
+    }
+  ]
+}
