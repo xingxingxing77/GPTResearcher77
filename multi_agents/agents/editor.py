@@ -6,6 +6,17 @@ from langgraph.graph import StateGraph, END
 
 from .utils.views import emit_progress
 from .utils.llms import call_model
+from gpt_researcher.utils.workers import gather_limited
+
+
+def _max_parallel_sections() -> int:
+    from gpt_researcher.config import Config
+
+    try:
+        value = getattr(Config(), "max_parallel_sections", 4)
+    except Exception:  # noqa: BLE001
+        value = 4
+    return 4 if value is None else int(value)
 
 
 class PlanningFailed(RuntimeError):
@@ -91,12 +102,18 @@ class EditorAgent:
 
         self._log_parallel_research(queries)
 
-        final_drafts = [
-            chain.ainvoke(self._create_task_input(
-                research_state, query, title), config={"tags": ["gpt-researcher"]})
-            for query in pending
-        ]
-        results = await asyncio.gather(*final_drafts)
+        results = await gather_limited(
+            [
+                (
+                    lambda query=query: chain.ainvoke(
+                        self._create_task_input(research_state, query, title),
+                        config={"tags": ["gpt-researcher"]},
+                    )
+                )
+                for query in pending
+            ],
+            _max_parallel_sections(),
+        )
         drafts: Dict[str, Any] = {}
         snapshots: List[dict] = []
         for result in results:

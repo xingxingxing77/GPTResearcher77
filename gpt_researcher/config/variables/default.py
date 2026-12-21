@@ -137,6 +137,8 @@ DEFAULT_CONFIG: BaseConfig = {
     "DEEP_RESEARCH_CONCURRENCY": 4,
     # plan113：子查询并发上限；0 表示不限制，回滚可设 1 逐个执行。
     "MAX_SUB_QUERY_CONCURRENCY": 8,
+    # plan118：多智能体章节并行上限；0 表示不限制。
+    "MAX_PARALLEL_SECTIONS": 4,
     # plan114：研究流程前后的并行化整包开关；设 off 回到依次执行。
     "RESEARCH_PARALLEL": "on",
     # plan115：规划合并为一次调用；回滚用环境变量 PLAN_MERGED_CALL=false。
