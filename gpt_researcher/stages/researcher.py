@@ -788,22 +788,15 @@ class ResearchConductor:
         self.logger.info(f"研究大纲已规划：{outline}")
         return outline
 
-    async def conduct_research(self):
-        """运行 GPT Researcher 执行研究"""
-        if self.json_handler:
-            self.json_handler.update_content("query", self.researcher.query)
-        
-        self.logger.info(f"开始研究查询：{self.researcher.query}")
-        
-        # 在研究开始时记录当前启用的检索器
-        retriever_names = [retriever_name(r) for r in self.researcher.retrievers]
-        self.logger.info(f"启用的检索器：{retriever_names}")
-        
-        # 注意：这里刻意不清空 visited_urls。它可能由父研究者共享
-        # （例如详细报告会把已积累的 URL 传给每个子主题研究者），
-        # 以免已经抓取过的 URL 被重复拉取。
+    def start_memory_recall(self) -> asyncio.Task | None:
+        """起后台召回；非顶层或没开记忆时返回 None。"""
+        manager = getattr(self.researcher, "episodic_memory", None)
+        if manager is None or not self._is_top_level():
+            return None
+        return asyncio.create_task(self._recall_memory())
+
+    async def _conduct_research_body(self, recall_task: asyncio.Task | None):
         research_data = []
-        await self._recall_memory()
 
         events = self._events()
         events.progress(
@@ -903,6 +896,9 @@ class ResearchConductor:
             else:
                 self.researcher.research_context.set_result(curated)
 
+        if recall_task is not None:
+            await recall_task
+            recall_task = None
         memory_free = self.researcher.research_context.text_view()
         if self._memory_docs:
             self.researcher.research_context.set_result(
@@ -920,6 +916,25 @@ class ResearchConductor:
 
         self.logger.info(f"研究完成。上下文大小：{len(str(self.researcher.context))}")
         return self.researcher.context
+
+    async def conduct_research(self):
+        """运行 GPT Researcher 执行研究"""
+        if self.json_handler:
+            self.json_handler.update_content("query", self.researcher.query)
+
+        self.logger.info(f"开始研究查询：{self.researcher.query}")
+
+        # 在研究开始时记录当前启用的检索器
+        retriever_names = [retriever_name(r) for r in self.researcher.retrievers]
+        self.logger.info(f"启用的检索器：{retriever_names}")
+
+        recall_task = self.start_memory_recall()
+        try:
+            return await self._conduct_research_body(recall_task)
+        finally:
+            if recall_task is not None and not recall_task.done():
+                recall_task.cancel()
+                await asyncio.gather(recall_task, return_exceptions=True)
 
     async def _get_context_by_urls(self, urls):
         """抓取并压缩给定 URL 的上下文"""
