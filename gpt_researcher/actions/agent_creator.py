@@ -65,6 +65,32 @@ async def choose_agent(
         return await handle_json_error(response)
 
 
+def _coerce_agent_dict(value, *, max_string_unwraps: int = 2):
+    """把解析结果规范化为角色字典：最多解开两层 JSON 字符串包裹，字段须为非空字符串。"""
+    current = value
+    for depth in range(max_string_unwraps + 1):
+        if isinstance(current, dict):
+            server = current.get("server")
+            role = current.get("agent_role_prompt")
+            if (
+                isinstance(server, str)
+                and server.strip()
+                and isinstance(role, str)
+                and role.strip()
+            ):
+                return current
+            return None
+        if not isinstance(current, str):
+            return None
+        if depth >= max_string_unwraps:
+            return None
+        try:
+            current = json_repair.loads(current)
+        except Exception:  # noqa: BLE001 —— 解不开字符串时交给后续兜底
+            return None
+    return None
+
+
 async def handle_json_error(response: str | None):
     """处理 LLM 响应中的 JSON 解析错误。
 
@@ -79,8 +105,9 @@ async def handle_json_error(response: str | None):
         则返回默认智能体。
     """
     try:
-        agent_dict = json_repair.loads(response)
-        if agent_dict.get("server") and agent_dict.get("agent_role_prompt"):
+        parsed = json_repair.loads(response)
+        agent_dict = _coerce_agent_dict(parsed)
+        if agent_dict is not None:
             return agent_dict["server"], agent_dict["agent_role_prompt"]
     except Exception as e:
         error_type = type(e).__name__
@@ -95,8 +122,9 @@ async def handle_json_error(response: str | None):
     json_string = extract_json_with_regex(response)
     if json_string:
         try:
-            json_data = json.loads(json_string)
-            return json_data["server"], json_data["agent_role_prompt"]
+            json_data = _coerce_agent_dict(json.loads(json_string))
+            if json_data is not None:
+                return json_data["server"], json_data["agent_role_prompt"]
         except json.JSONDecodeError as e:
             logger.warning(
                 f"从正则提取结果中解析 JSON 失败：{str(e)}",
