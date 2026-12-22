@@ -66,7 +66,11 @@ async def choose_agent(
 
 
 def _coerce_agent_dict(value, *, max_string_unwraps: int = 2):
-    """把解析结果规范化为角色字典：最多解开两层 JSON 字符串包裹，字段须为非空字符串。"""
+    """把解析结果规范化为角色字典：最多解开 max_string_unwraps 层字符串包裹（直接传入时计层）；
+
+    handle_json_error 会先经 json_repair 解析一次，因此整体可处理两层 JSON 字符串包裹。
+    字段须为非空字符串（去空白后非空）。
+    """
     current = value
     for depth in range(max_string_unwraps + 1):
         if isinstance(current, dict):

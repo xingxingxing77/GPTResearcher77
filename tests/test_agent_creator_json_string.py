@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+from types import SimpleNamespace
 
 import pytest
 
+from gpt_researcher.actions import agent_creator
 from gpt_researcher.actions.agent_creator import handle_json_error
+from gpt_researcher.tools.model_gateway import ModelOutcome
 
 DEFAULT_ROLE = (
     "你是一名具有批判性思维的 AI 研究助理。你的唯一目标是根据给定文本撰写结构良好、客观、具有批判性且广受认可的报告。"
@@ -39,9 +42,57 @@ async def test_handle_json_error_unwraps_two_json_string_layers():
 
 
 @pytest.mark.asyncio
-async def test_handle_json_error_keeps_regex_fallback_for_text_with_object():
-    response = f"说明文字 {{'server': '数据分析师', 'agent_role_prompt': '你是数据分析师。'}} 结尾"
+async def test_handle_json_error_rejects_too_many_string_layers():
+    response = json.dumps(
+        json.dumps(
+            json.dumps(json.dumps(PAYLOAD, ensure_ascii=False), ensure_ascii=False),
+            ensure_ascii=False,
+        ),
+        ensure_ascii=False,
+    )
+    assert await handle_json_error(response) == ("默认智能体", DEFAULT_ROLE)
+
+
+@pytest.mark.asyncio
+async def test_handle_json_error_repairs_single_quoted_object():
+    response = "说明文字 {'server': '数据分析师', 'agent_role_prompt': '你是数据分析师。'} 结尾"
     assert await handle_json_error(response) == ("数据分析师", "你是数据分析师。")
+
+
+@pytest.mark.asyncio
+async def test_handle_json_error_uses_regex_fallback_when_repair_fails(monkeypatch):
+    def boom(*args, **kwargs):
+        raise ValueError("repair disabled for test")
+
+    monkeypatch.setattr(agent_creator.json_repair, "loads", boom)
+    response = '说明文字 {"server": "数据分析师", "agent_role_prompt": "你是数据分析师。"} 结尾'
+    assert await handle_json_error(response) == ("数据分析师", "你是数据分析师。")
+
+
+@pytest.mark.asyncio
+async def test_handle_json_error_regex_fallback_rejects_missing_field(monkeypatch):
+    def boom(*args, **kwargs):
+        raise ValueError("repair disabled for test")
+
+    monkeypatch.setattr(agent_creator.json_repair, "loads", boom)
+    response = '说明文字 {"server": "只有名字"} 结尾'
+    assert await handle_json_error(response) == ("默认智能体", DEFAULT_ROLE)
+
+
+@pytest.mark.asyncio
+async def test_choose_agent_accepts_json_string_wrapped_response(monkeypatch):
+    class FakeGateway:
+        def __init__(self, cfg, *, events=None, cost_callback=None):
+            self.cfg = cfg
+
+        async def text(self, *args, **kwargs):
+            wrapped = json.dumps(json.dumps(PAYLOAD, ensure_ascii=False), ensure_ascii=False)
+            return ModelOutcome(ok=True, text=wrapped)
+
+    monkeypatch.setattr(agent_creator, "ModelGateway", FakeGateway)
+    cfg = SimpleNamespace(smart_llm_model="model-x", smart_llm_provider="openai", llm_kwargs={})
+    result = await agent_creator.choose_agent("测试任务", cfg)
+    assert result == (PAYLOAD["server"], PAYLOAD["agent_role_prompt"])
 
 
 @pytest.mark.asyncio
@@ -50,13 +101,18 @@ async def test_handle_json_error_keeps_regex_fallback_for_text_with_object():
     [
         None,
         "",
+        "   ",
         "完全不是 JSON",
         "[]",
         json.dumps(["server", "role"]),
         json.dumps({"server": "只有名字"}),
         json.dumps({"agent_role_prompt": "只有角色文字"}),
         json.dumps({"server": "", "agent_role_prompt": "空名字"}),
+        json.dumps({"server": "   ", "agent_role_prompt": "空白名字"}),
         json.dumps({"server": "名字", "agent_role_prompt": ""}),
+        json.dumps({"server": "名字", "agent_role_prompt": "   "}),
+        json.dumps({"server": 123, "agent_role_prompt": "非字符串名字"}),
+        json.dumps({"server": "名字", "agent_role_prompt": ["非字符串角色"]}),
         json.dumps("普通字符串而不是对象"),
         json.dumps(json.dumps("普通字符串而不是对象")),
     ],
