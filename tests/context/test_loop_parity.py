@@ -124,11 +124,13 @@ def _configure_scenario(scenario: str) -> dict | None:
     return None
 
 
-async def _run_scenario(monkeypatch, tmp_path, scenario: str, *, answer_gap_closure: bool = False) -> dict:
+async def _run_scenario(monkeypatch, tmp_path, scenario: str, *, answer_gap_closure: bool = False, role_selection: bool = True) -> dict:
     monkeypatch.setenv("MEMORY_ENABLED", "false")
     monkeypatch.setenv("TAVILY_API_KEY", "")
     # 计划 117：对拍基线是“答案缺口闭环开关关闭”的表现；打开时的预期差异由单独用例验证。
     monkeypatch.setenv("ANSWER_GAP_CLOSURE", "true" if answer_gap_closure else "false")
+    # 计划 116 阶段二 A：对拍基线保持“选角色开关打开”的旧行为；关闭时的预期差异由单独用例验证。
+    monkeypatch.setenv("ROLE_SELECTION", "on" if role_selection else "off")
     random.seed(RANDOM_SEED)
     reset_loop_fakes()
     import golden_harness as _gh
@@ -263,3 +265,36 @@ async def test_answer_gap_search_with_closure_on_matches_expected_differences(mo
     contents = [m.get("content") for m in snapshots["websocket"]]
     assert contents.count("closure") == 1
     assert "running_subquery_research" in contents
+
+
+# ============================================================================
+# 计划 116 阶段二 A：选角色开关关闭（默认）时，只差预期之处
+# ============================================================================
+
+@pytest.mark.asyncio
+async def test_role_selection_switch_off_matches_expected_differences(monkeypatch, tmp_path):
+    snapshots = await _run_scenario(monkeypatch, tmp_path, "role_selection", role_selection=False)
+    # 上下文、账本、报告与旧基线逐字节相同
+    assert snapshots["context"] == _load_golden("role_selection", "context")
+    assert snapshots["ledger"] == _load_golden("role_selection", "ledger")
+    assert snapshots["report"] == _load_golden("role_selection", "report")
+    # 前端消息：只差 agent_generated（固定名称替代模型选出的“研究员”，且不再等并行选角）
+    # 与费用行（少一次选角模型调用）
+    golden_ws = _load_golden("role_selection", "websocket")
+    assert len(snapshots["websocket"]) == len(golden_ws)
+    ws_by_content = {m.get("content"): m for m in snapshots["websocket"]}
+    assert ws_by_content["agent_generated"]["output"] == "默认智能体"
+    # 其余消息序列和内容一致（去掉 agent_generated 与费用行后逐项相同）
+    def _strip(payload):
+        out = []
+        for m in payload:
+            if m.get("content") in ("agent_generated", "research_step_finalized"):
+                continue
+            out.append(m)
+        return out
+    assert _strip(snapshots["websocket"]) == _strip(golden_ws)
+    # 日志：成本因少了选角调用而降低；其余内容不变
+    golden_log = _load_golden("role_selection", "log")
+    assert snapshots["log"]["content"]["costs"] < golden_log["content"]["costs"]
+    assert snapshots["log"]["content"]["report"] == golden_log["content"]["report"]
+    assert len(snapshots["log"]["events"]) == len(golden_log["events"])

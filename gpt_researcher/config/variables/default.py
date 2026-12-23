@@ -119,6 +119,8 @@ DEFAULT_CONFIG: BaseConfig = {
     "REPORT_FORMAT": "APA",
     "MAX_ITERATIONS": 3,
     "AGENT_ROLE": None,
+    # plan116 阶段二 A：默认不再调用模型选角色，直接用默认角色文字；回滚用 ROLE_SELECTION=on。
+    "ROLE_SELECTION": "off",
     "SCRAPER": "bs",
     "SCRAPER_AUTO_INSTALL": False,
     "MAX_SCRAPER_WORKERS": 15,

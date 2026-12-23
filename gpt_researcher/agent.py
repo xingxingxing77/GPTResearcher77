@@ -20,6 +20,7 @@ from .actions import (
     get_search_results,
     table_of_contents,
 )
+from .actions.agent_creator import DEFAULT_AGENT_NAME, DEFAULT_ROLE_PROMPT
 from .config import Config
 from .context import ContextDeps, ResearchContext
 from .events import EventBus, WebSocketSink, get_event_bus, has_task_bus
@@ -45,6 +46,14 @@ from .utils.logging_config import get_task_json_handler
 from .vector_store import VectorStoreWrapper
 
 logger = logging.getLogger(__name__)
+
+
+def role_selection_enabled(cfg) -> bool:
+    """计划 116 阶段二 A 回滚开关：默认关闭选角色模型调用；ROLE_SELECTION=on 回到每次调用模型选角色。"""
+    value = os.getenv("ROLE_SELECTION")
+    if value is None:
+        value = getattr(cfg, "role_selection", "off")
+    return str(value or "off").strip().lower() in {"on", "true", "1", "yes"}
 
 
 class GPTResearcher:
@@ -555,13 +564,22 @@ class GPTResearcher:
         role_task: Optional[asyncio.Task] = None
         if not (self.agent and self.role):
             self._current_step = "agent_selection"
-            await self._log_event("action", action="choose_agent")
-            if research_parallel_enabled(self.cfg):
-                role_task = asyncio.create_task(
-                    self._select_role(emit_when_done=True)
-                )
+            if role_selection_enabled(self.cfg):
+                await self._log_event("action", action="choose_agent")
+                if research_parallel_enabled(self.cfg):
+                    role_task = asyncio.create_task(
+                        self._select_role(emit_when_done=True)
+                    )
+                else:
+                    self.agent, self.role = await self._select_role()
+                    await self._log_event("action", action="agent_selected", details={
+                        "agent": self.agent,
+                        "role": self.role
+                    })
             else:
-                self.agent, self.role = await self._select_role()
+                # 计划 116 阶段二 A：开关 off 时不调用模型，直接用默认角色文字。
+                self.agent = self.agent or DEFAULT_AGENT_NAME
+                self.role = self.role or DEFAULT_ROLE_PROMPT
                 await self._log_event("action", action="agent_selected", details={
                     "agent": self.agent,
                     "role": self.role

@@ -62,6 +62,7 @@ class BaseConfig(TypedDict):
     MAX_ITERATIONS: int
     LANGUAGE: str
     AGENT_ROLE: Union[str, None]
+    ROLE_SELECTION: str
     SCRAPER: str
     SCRAPER_AUTO_INSTALL: bool
     MAX_SCRAPER_WORKERS: int
