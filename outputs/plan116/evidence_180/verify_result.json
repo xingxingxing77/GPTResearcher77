@@ -1,0 +1,99 @@
+{
+ "plan": "116 phase2A",
+ "date": "2026-12-23",
+ "frozen_commit": "260794a",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-23"
+ },
+ "checks": [
+  {
+   "name": "pe02_smoke_two_runs_no_role_selection_call",
+   "pass": true,
+   "detail": [
+    {
+     "run": 1,
+     "ok": true,
+     "report_chars": 4421,
+     "agent": "默认智能体",
+     "role_len": 58,
+     "role_is_default_prompt": true,
+     "agent_select_role_calls": 0,
+     "has_agent_selection_step": false,
+     "timeline_steps": [
+      "mcp.warmup",
+      "plan.warmup_search",
+      "plan.merged",
+      "research.sub_query",
+      "research.sub_queries",
+      "recovery.retry",
+      "recovery.variants",
+      "recovery.weak_evidence",
+      "recovery.semantic_reuse",
+      "recovery.llm_rewrite",
+      "report.write",
+      "report.answer_coverage",
+      "report.declaration"
+     ],
+     "wall_seconds": 177.07,
+     "error": null
+    },
+    {
+     "run": 2,
+     "ok": true,
+     "report_chars": 7125,
+     "agent": "默认智能体",
+     "role_len": 58,
+     "role_is_default_prompt": true,
+     "agent_select_role_calls": 0,
+     "has_agent_selection_step": false,
+     "timeline_steps": [
+      "mcp.warmup",
+      "plan.warmup_search",
+      "plan.merged",
+      "research.sub_query",
+      "research.sub_queries",
+      "recovery.retry",
+      "recovery.variants",
+      "recovery.weak_evidence",
+      "recovery.semantic_reuse",
+      "recovery.llm_rewrite",
+      "report.write",
+      "report.answer_coverage",
+      "report.declaration"
+     ],
+     "wall_seconds": 221.32,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "fixed_material_14_common_all_200_no_regression",
+   "pass": true,
+   "detail": {
+    "rows": 14
+   }
+  },
+  {
+   "name": "search_boundary_no_key_all_200",
+   "pass": true,
+   "detail": {
+    "rows": 4
+   }
+  },
+  {
+   "name": "search_boundary_key_stub_model2_search2",
+   "pass": true,
+   "detail": {
+    "rows": 4
+   }
+  },
+  {
+   "name": "role_switch_unit_tests",
+   "pass": false,
+   "detail": null
+  }
+ ],
+ "all_pass": false
+}
