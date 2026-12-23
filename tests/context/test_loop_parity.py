@@ -124,9 +124,11 @@ def _configure_scenario(scenario: str) -> dict | None:
     return None
 
 
-async def _run_scenario(monkeypatch, tmp_path, scenario: str) -> dict:
+async def _run_scenario(monkeypatch, tmp_path, scenario: str, *, answer_gap_closure: bool = False) -> dict:
     monkeypatch.setenv("MEMORY_ENABLED", "false")
     monkeypatch.setenv("TAVILY_API_KEY", "")
+    # 计划 117：对拍基线是“答案缺口闭环开关关闭”的表现；打开时的预期差异由单独用例验证。
+    monkeypatch.setenv("ANSWER_GAP_CLOSURE", "true" if answer_gap_closure else "false")
     random.seed(RANDOM_SEED)
     reset_loop_fakes()
     import golden_harness as _gh
@@ -201,3 +203,63 @@ def _check_or_record(scenario: str, snapshots: dict) -> None:
 async def test_loop_parity(monkeypatch, tmp_path, scenario):
     snapshots = await _run_scenario(monkeypatch, tmp_path, scenario)
     _check_or_record(scenario, snapshots)
+
+
+# ============================================================================
+# 计划 117：答案缺口闭环打开时，两个新增场景只差第 3 节列出的预期之处
+# ============================================================================
+
+def _load_golden(scenario: str, part: str):
+    import json
+
+    path = LOOP_FIXTURE_DIR / f"{scenario}.{part}.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@pytest.mark.asyncio
+async def test_answer_gap_rewrite_with_closure_on_matches_expected_differences(monkeypatch, tmp_path):
+    snapshots = await _run_scenario(monkeypatch, tmp_path, "answer_gap_rewrite", answer_gap_closure=True)
+    # 其他部分与开关关闭基线逐字节相同
+    assert snapshots["context"] == _load_golden("answer_gap_rewrite", "context")
+    # 账本：答案层变成第二稿的核对结果，闭环记录写明交付第二稿
+    ledger = snapshots["ledger"]
+    assert ledger["answer_coverage"] == 1.0
+    assert [f["answer_status"] for f in ledger["facets"]] == ["answered", "answered"]
+    closure = ledger["task_memory"]["answer_gap_closure"]
+    assert closure["triggered"] is True and closure["delivered"] == "second"
+    assert closure["kinds"]["rewrite_only"] == [2]
+    assert closure["answered_before"] == 1 and closure["answered_after"] == 2
+    # 报告：第二稿被交付
+    assert "补充说明：无。" in snapshots["report"]
+    # 前端消息：多一条“正在补写”和一条定稿替换
+    golden_ws = _load_golden("answer_gap_rewrite", "websocket")
+    assert len(snapshots["websocket"]) == len(golden_ws) + 2
+    extras = [m for m in snapshots["websocket"] if m not in golden_ws]
+    assert [m["type"] for m in extras] == ["logs", "report_complete"]
+    assert extras[0]["content"] == "closure"
+    assert extras[1]["output"] == snapshots["report"]
+    # 其余部分：日志事件允许新增进度消息，原有步骤事件与结构仍在
+    golden_log = _load_golden("answer_gap_rewrite", "log")
+    assert set(snapshots["log"].keys()) == set(golden_log.keys())
+    assert snapshots["log"]["content"]["query"] == golden_log["content"]["query"]
+    assert len(snapshots["log"]["events"]) > len(golden_log["events"])
+
+
+@pytest.mark.asyncio
+async def test_answer_gap_search_with_closure_on_matches_expected_differences(monkeypatch, tmp_path):
+    snapshots = await _run_scenario(monkeypatch, tmp_path, "answer_gap_search", answer_gap_closure=True)
+    assert snapshots["context"] == _load_golden("answer_gap_search", "context")
+    assert snapshots["report"] == _load_golden("answer_gap_search", "report")
+    ledger = snapshots["ledger"]
+    closure = ledger["task_memory"]["answer_gap_closure"]
+    assert closure["triggered"] is True and closure["delivered"] == "first"
+    assert closure["kinds"]["research_then_rewrite"] == [1]
+    assert closure["searched"] == ["对拍夹具设计"]
+    facet1 = ledger["facets"][0]
+    assert facet1["supplement_queries"] == ["对拍夹具设计"]
+    # 前端消息：多一条“正在补写”和一次补查子查询事件
+    golden_ws = _load_golden("answer_gap_search", "websocket")
+    assert len(snapshots["websocket"]) > len(golden_ws)
+    contents = [m.get("content") for m in snapshots["websocket"]]
+    assert contents.count("closure") == 1
+    assert "running_subquery_research" in contents

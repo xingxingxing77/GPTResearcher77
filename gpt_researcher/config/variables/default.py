@@ -144,7 +144,7 @@ DEFAULT_CONFIG: BaseConfig = {
     # plan115：规划合并为一次调用；回滚用环境变量 PLAN_MERGED_CALL=false。
     "PLAN_MERGED_CALL": True,
     # plan117：答案缺口闭环；开发期默认 false，验收前按计划切 true。
-    "ANSWER_GAP_CLOSURE": False,
+    "ANSWER_GAP_CLOSURE": True,
     
     # MCP 检索器相关设置
     "MCP_SERVERS": [],  # 预定义的 MCP 服务器配置列表
