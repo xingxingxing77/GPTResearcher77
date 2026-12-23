@@ -119,3 +119,13 @@ async def test_choose_agent_accepts_json_string_wrapped_response(monkeypatch):
 )
 async def test_handle_json_error_rejects_invalid_and_falls_back_to_default(response):
     assert await handle_json_error(response) == ("默认智能体", DEFAULT_ROLE)
+
+
+def test_auto_agent_instructions_requires_role_json_only():
+    from gpt_researcher.prompts import PromptFamily
+
+    text = PromptFamily.auto_agent_instructions()
+    assert "只负责为任务选择研究智能体" in text
+    assert "不要回答任务本身" in text
+    assert "只输出一个 JSON 对象" in text
+    assert '"server"' in text and '"agent_role_prompt"' in text
