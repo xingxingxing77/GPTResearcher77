@@ -1,0 +1,613 @@
+{
+  "schema_version": "1.0",
+  "plan": "116",
+  "phase": "stage1_role_selection_evaluation",
+  "author_model": "opencode-go-chat/deepseek-v4.1-flash",
+  "date": "2026-12-22",
+  "question_count": 10,
+  "questions": [
+    {
+      "qid": "R01",
+      "domain": "金融",
+      "shape": "regular",
+      "question": "澜川农商银行在2025年第三季度流动性风险情景评估中，对同业存单到期集中度设定了什么预警线，触发后由哪个委员会在几个工作日内完成复核？",
+      "dossier_files": [
+        "dossier/R01/R01-D1.md",
+        "dossier/R01/R01-D2.md",
+        "dossier/R01/R01-D3.md",
+        "dossier/R01/R01-D4.md"
+      ],
+      "standard_answer": "预警线为未来30日内到期同业存单余额占同业负债余额的比例达到35%（黄色预警）。黄色预警触发后，由资产负债管理部在1个工作日内提交期限错配说明，流动性风险管理委员会在3个工作日内完成复核并形成书面意见。2025年第三季度评估时点该比例为38.6%，已触发黄色预警但未达到45%的橙色预警线。",
+      "evidence_locations": [
+        {
+          "document": "R01-D1.md",
+          "title": "澜川农商银行流动性风险管理办法",
+          "section": "第三章 同业负债集中度管理，第三十一条、第三十二条"
+        },
+        {
+          "document": "R01-D2.md",
+          "title": "澜川农商银行2025年第三季度流动性风险情景评估纪要",
+          "section": "三、集中度读数；五、复核安排"
+        },
+        {
+          "document": "R01-D4.md",
+          "title": "澜川农商银行流动性风险指标数据口径说明",
+          "section": "一、同业存单到期余额；二、同业负债余额"
+        }
+      ],
+      "expected_answers": [
+        {
+          "point": "同业存单到期集中度预警线为35%（黄色预警），口径为未来30日内到期同业存单余额÷同业负债余额。",
+          "evidence_location": "R01-D1.md 第三十一条"
+        },
+        {
+          "point": "黄色预警触发后由流动性风险管理委员会复核。",
+          "evidence_location": "R01-D1.md 第三十二条；R01-D2.md 五、复核安排"
+        },
+        {
+          "point": "流动性风险管理委员会应在3个工作日内完成复核并形成书面意见。",
+          "evidence_location": "R01-D1.md 第三十二条；R01-D2.md 五、复核安排"
+        },
+        {
+          "point": "2025年第三季度评估时点集中度为38.6%，高于黄色预警线、未达到45%的橙色预警线。",
+          "evidence_location": "R01-D2.md 三、集中度读数"
+        }
+      ],
+      "real_words": [
+        "澜川农商银行",
+        "2025年第三季度",
+        "流动性风险情景评估",
+        "同业存单到期集中度",
+        "预警线",
+        "流动性风险管理委员会",
+        "复核"
+      ]
+    },
+    {
+      "qid": "R02",
+      "domain": "医疗",
+      "shape": "regular",
+      "question": "宁和市第二人民医院消毒供应中心对骨科外来器械的接收核验、清洗灭菌和放行做了哪些规定？",
+      "dossier_files": [
+        "dossier/R02/R02-D1.md",
+        "dossier/R02/R02-D2.md",
+        "dossier/R02/R02-D3.md",
+        "dossier/R02/R02-D4.md"
+      ],
+      "standard_answer": "接收前供应商应提前24小时预约，并提交植入物清单、器械说明书、灭菌参数和上一批次灭菌追溯凭证；接收人员核对名称、数量、规格、关节完整性和追溯标识，资料不全或标识不清不得进入去污区，急诊器械可走绿色通道但须在术后24小时内补齐资料。清洗时先拆卸至最小功能单元，管腔器械手工刷洗后超声清洗10分钟，关节类器械打开关节刷洗，再按90℃、5分钟程序清洗消毒，干燥并检查关节灵活性和残留物后包装，放置化学指示卡、外来器械标识牌和植入物清单。灭菌按134℃、4分钟压力蒸汽程序处理，每锅次放置生物指示剂和第五类化学指示物；生物监测合格后放行植入物器械，急诊植入物可凭第五类化学指示物先行放行并追踪生物监测结果；生物监测阳性时立即停用同锅次全部器械，通知手术室和院感科并在24小时内完成同锅次器械召回。",
+      "evidence_locations": [
+        {
+          "document": "R02-D1.md",
+          "title": "宁和市第二人民医院骨科外来器械接收与交接制度",
+          "section": "一、预约与资料核验；三、急诊器械"
+        },
+        {
+          "document": "R02-D2.md",
+          "title": "宁和市第二人民医院消毒供应中心外来器械清洗消毒操作规程",
+          "section": "一、清洗流程；二、干燥与检查；三、包装与标识"
+        },
+        {
+          "document": "R02-D3.md",
+          "title": "宁和市第二人民医院外来器械灭菌放行与生物监测规定",
+          "section": "一、灭菌参数；二、生物监测；三、急诊放行与追踪"
+        },
+        {
+          "document": "R02-D4.md",
+          "title": "宁和市第二人民医院消毒供应中心质量追溯与召回记录",
+          "section": "二、阳性处置"
+        }
+      ],
+      "expected_answers": [
+        {
+          "point": "接收前提前24小时预约，核验植入物清单、说明书、灭菌参数和追溯凭证；资料不全或标识不清不得进入去污区。",
+          "evidence_location": "R02-D1.md 一、预约与资料核验"
+        },
+        {
+          "point": "管腔器械手工刷洗后超声清洗10分钟，经90℃、5分钟清洗消毒程序，干燥检查后包装并放置化学指示卡和标识牌。",
+          "evidence_location": "R02-D2.md 一、清洗流程；二、干燥与检查；三、包装与标识"
+        },
+        {
+          "point": "灭菌按134℃、4分钟程序处理，每锅次放置生物指示剂和第五类化学指示物，生物监测合格后放行。",
+          "evidence_location": "R02-D3.md 一、灭菌参数；二、生物监测"
+        },
+        {
+          "point": "急诊植入物可凭第五类化学指示物先行放行并追踪生物监测；阳性时停用同锅次、通知手术室和院感科并在24小时内召回。",
+          "evidence_location": "R02-D3.md 三、急诊放行与追踪；R02-D4.md 二、阳性处置"
+        }
+      ],
+      "real_words": [
+        "宁和市第二人民医院",
+        "消毒供应中心",
+        "骨科外来器械",
+        "接收核验",
+        "清洗灭菌",
+        "放行"
+      ]
+    },
+    {
+      "qid": "R03",
+      "domain": "法律",
+      "shape": "regular",
+      "question": "澄江区法律援助中心对农民工欠薪案件的经济困难核查和先予受理是如何规定的？",
+      "dossier_files": [
+        "dossier/R03/R03-D1.md",
+        "dossier/R03/R03-D2.md",
+        "dossier/R03/R03-D3.md"
+      ],
+      "standard_answer": "农民工请求支付劳动报酬的，免予核查经济困难状况，凭本人身份证和欠薪线索即可申请。申请材料不齐全但欠薪事实基本清楚、有明确用工主体和金额线索的，应先予受理并一次性告知补正，申请人应在受理后3个工作日内补齐材料。5人以上就同一用工主体提出申请的，按群体性案件处理，当日登记、当日审批、当日指派承办律师，并同步报告区司法局公共法律服务管理科。",
+      "evidence_locations": [
+        {
+          "document": "R03-D1.md",
+          "title": "澄江区法律援助实施办法",
+          "section": "第七条 经济困难核查；第十二条 先予受理；第十三条 群体性案件"
+        },
+        {
+          "document": "R03-D2.md",
+          "title": "澄江区法律援助中心农民工欠薪案件受理指引",
+          "section": "一、申请材料；二、先予受理情形"
+        },
+        {
+          "document": "R03-D3.md",
+          "title": "澄江区法律援助案件质量监督与回访办法",
+          "section": "一、承办时限"
+        }
+      ],
+      "expected_answers": [
+        {
+          "point": "农民工请求支付劳动报酬的，免予核查经济困难状况。",
+          "evidence_location": "R03-D1.md 第七条 经济困难核查"
+        },
+        {
+          "point": "材料不齐全但欠薪事实基本清楚的，先予受理并一次性告知补正，补正期限为受理后3个工作日。",
+          "evidence_location": "R03-D1.md 第十二条 先予受理；R03-D2.md 二、先予受理情形"
+        },
+        {
+          "point": "5人以上同一用工主体的欠薪申请按群体性案件处理，当日登记、审批和指派。",
+          "evidence_location": "R03-D1.md 第十三条 群体性案件"
+        },
+        {
+          "point": "无法提供书面劳动合同不得仅以此为由拒绝受理。",
+          "evidence_location": "R03-D2.md 一、申请材料"
+        }
+      ],
+      "real_words": [
+        "澄江区法律援助中心",
+        "农民工",
+        "欠薪案件",
+        "经济困难核查",
+        "先予受理",
+        "群体性案件"
+      ]
+    },
+    {
+      "qid": "R04",
+      "domain": "教育",
+      "shape": "regular",
+      "question": "南屏职业技术学院化工实训中心对危化品领用、双人双锁和泄漏处置有哪些规定？",
+      "dossier_files": [
+        "dossier/R04/R04-D1.md",
+        "dossier/R04/R04-D2.md",
+        "dossier/R04/R04-D3.md",
+        "dossier/R04/R04-D4.md"
+      ],
+      "standard_answer": "危化品库房实行双人双锁，两名库管员同时到场才能开库，钥匙不得代管转借。领用须由指导教师填写领用单并经实训中心负责人审批，常规领用提前1个工作日申请，单次领用量不超过当次实训用量，易燃液体装入防爆周转箱，未用完的化学品当日退库。泄漏量小于500毫升且性质已知时，由受训人员佩戴护目镜和丁腈手套用吸附棉围堵吸附；泄漏量达到或超过500毫升、性质不明或产生刺激性气体时，立即切断实训台电源、撤离至上风向并报告，不得单独处置；皮肤接触立即喷淋至少15分钟并送医。",
+      "evidence_locations": [
+        {
+          "document": "R04-D1.md",
+          "title": "南屏职业技术学院化工实训中心危险化学品库房管理制度",
+          "section": "一、双人双锁；二、领用审批；三、退库与盘点"
+        },
+        {
+          "document": "R04-D2.md",
+          "title": "南屏职业技术学院化工实训中心危化品领用与使用登记细则",
+          "section": "一、领用时限；二、登记内容"
+        },
+        {
+          "document": "R04-D3.md",
+          "title": "南屏职业技术学院化工实训中心化学品泄漏应急处置卡",
+          "section": "一、小量泄漏；二、大量泄漏；三、人员接触"
+        }
+      ],
+      "expected_answers": [
+        {
+          "point": "库房实行双人双锁，两名库管员必须同时在场开库，钥匙不得代管转借。",
+          "evidence_location": "R04-D1.md 一、双人双锁"
+        },
+        {
+          "point": "领用须指导教师填写领用单并经实训中心负责人审批，常规领用提前1个工作日申请，限当次用量，剩余当日退库。",
+          "evidence_location": "R04-D1.md 二、领用审批；R04-D2.md 一、领用时限"
+        },
+        {
+          "point": "小于500毫升且性质已知的泄漏由受训人员防护后吸附；达到或超过500毫升、性质不明或产生刺激性气体时切断电源、撤离上报，不得单独处置。",
+          "evidence_location": "R04-D3.md 一、小量泄漏；二、大量泄漏"
+        },
+        {
+          "point": "皮肤接触后立即喷淋至少15分钟，眼睛接触用洗眼器冲洗并送医。",
+          "evidence_location": "R04-D3.md 三、人员接触"
+        }
+      ],
+      "real_words": [
+        "南屏职业技术学院",
+        "化工实训中心",
+        "危化品",
+        "领用",
+        "双人双锁",
+        "泄漏处置"
+      ]
+    },
+    {
+      "qid": "R05",
+      "domain": "环境",
+      "shape": "no_year",
+      "question": "青岚河流域湿地修复项目在枯水期监测溶解氧时，采样点应如何布设，出现低氧读数后应启动哪一级响应？",
+      "dossier_files": [
+        "dossier/R05/R05-D1.md",
+        "dossier/R05/R05-D2.md",
+        "dossier/R05/R05-D3.md",
+        "dossier/R05/R05-D4.md"
+      ],
+      "standard_answer": "枯水期设5个固定采样点：湿地进水闸前、东支流汇入口、西支流汇入口、南支流汇入口和湿地出水口；在水面下0.3—0.5米采样，水深不足0.5米时取中层，避开水流死角和曝气设施，距岸不少于1.5米。现场读数低于4.0毫克/升时，30分钟内复测；复测仍低于4.0毫克/升但高于等于2.0毫克/升启动黄色响应，低于2.0毫克/升启动橙色响应。",
+      "evidence_locations": [
+        {
+          "document": "R05-D2.md",
+          "title": "青岚河流域湿地修复项目枯水期溶解氧采样点布设说明",
+          "section": "一、固定点位；二、采样水深"
+        },
+        {
+          "document": "R05-D3.md",
+          "title": "青岚河流域湿地修复项目低氧分级响应预案",
+          "section": "二、黄色响应；三、橙色响应"
+        },
+        {
+          "document": "R05-D4.md",
+          "title": "青岚河流域湿地修复项目溶解氧监测仪校准与原始记录规范",
+          "section": "二、低氧读数复核"
+        }
+      ],
+      "expected_answers": [
+        {
+          "point": "枯水期设5个固定采样点：进水闸前、东/西/南三条支流汇入口和出水口。",
+          "evidence_location": "R05-D2.md 一、固定点位"
+        },
+        {
+          "point": "水面下0.3—0.5米采样，水深不足0.5米取中层，避开水流死角和曝气设施，距岸不少于1.5米。",
+          "evidence_location": "R05-D2.md 二、采样水深"
+        },
+        {
+          "point": "读数低于4.0毫克/升时30分钟内复测；低于4.0但不低于2.0毫克/升启动黄色响应，低于2.0毫克/升启动橙色响应。",
+          "evidence_location": "R05-D3.md 二、黄色响应；三、橙色响应；R05-D4.md 二、低氧读数复核"
+        },
+        {
+          "point": "黄色响应加密至每日2次并检查进水闸和跌水曝气；橙色响应立即关闭进水闸、开启应急曝气并在2小时内报告区生态环境分局。",
+          "evidence_location": "R05-D3.md 二、黄色响应；三、橙色响应"
+        }
+      ],
+      "real_words": [
+        "青岚河流域",
+        "湿地修复项目",
+        "枯水期",
+        "溶解氧",
+        "采样点布设",
+        "低氧读数",
+        "黄色响应",
+        "橙色响应"
+      ]
+    },
+    {
+      "qid": "R06",
+      "domain": "能源",
+      "shape": "regular",
+      "question": "海陵湾储能电站对电池舱热失控早期探测和消防联动有哪些规定，2024年度联合演练发现的喷淋盲区如何整改？",
+      "dossier_files": [
+        "dossier/R06/R06-D1.md",
+        "dossier/R06/R06-D2.md",
+        "dossier/R06/R06-D3.md",
+        "dossier/R06/R06-D4.md"
+      ],
+      "standard_answer": "电池舱配置可燃气体、烟感、温感探测器和模组温度、电压监测；温度达到55℃或可燃气体达到50 ppm持续10秒触发一级告警，启动舱内排风、切断充电回路和声光告警；温度达到60℃或烟感动作触发二级告警，关闭防火阀、启动舱级细水雾和事故排风并报告，值班员2分钟内确认。2024年度演练发现3号电池舱西北角电池架顶层因两只喷头被桥架遮挡形成喷淋盲区；整改为在西北角增设两只下垂型喷头，将受遮挡的两只改为侧向布置，2024年12月20日前完成并连续复测3次，确保最不利点30秒内被水雾覆盖。",
+      "evidence_locations": [
+        {
+          "document": "R06-D1.md",
+          "title": "海陵湾储能电站电池舱消防运行规程",
+          "section": "一、探测配置；二、告警分级；三、消防联动"
+        },
+        {
+          "document": "R06-D2.md",
+          "title": "海陵湾储能电站电池舱热失控早期探测阈值表",
+          "section": "一、温度与温升；二、可燃气体与烟雾；三、确认与记录"
+        },
+        {
+          "document": "R06-D3.md",
+          "title": "海陵湾储能电站2024年度消防联合演练评估报告",
+          "section": "二、发现问题；三、整改建议"
+        },
+        {
+          "document": "R06-D4.md",
+          "title": "海陵湾储能电站消防隐患整改跟踪表",
+          "section": "一、整改项；二、复测要求"
+        }
+      ],
+      "expected_answers": [
+        {
+          "point": "配置可燃气体、烟感、温感探测器和电池模组温度、电压监测，并接入消防控制室和远程监控平台。",
+          "evidence_location": "R06-D1.md 一、探测配置"
+        },
+        {
+          "point": "55℃或50 ppm持续10秒触发一级告警，启动排风、切断充电回路和声光告警；60℃或烟感动作触发二级告警，关闭防火阀、启动舱级细水雾和事故排风。",
+          "evidence_location": "R06-D1.md 二、告警分级；三、消防联动；R06-D2.md 一、温度与温升；二、可燃气体与烟雾"
+        },
+        {
+          "point": "值班员应在告警后2分钟内完成确认。",
+          "evidence_location": "R06-D1.md 三、消防联动；R06-D2.md 三、确认与记录"
+        },
+        {
+          "point": "演练发现3号舱西北角电池架顶层喷淋盲区；增设两只下垂型喷头、将受桥架遮挡的两只改为侧向布置，2024年12月20日前完成并连续复测3次、最不利点30秒内覆盖。",
+          "evidence_location": "R06-D3.md 二、发现问题；三、整改建议；R06-D4.md 一、整改项；二、复测要求"
+        }
+      ],
+      "real_words": [
+        "海陵湾储能电站",
+        "电池舱",
+        "热失控",
+        "早期探测",
+        "消防联动",
+        "2024年度联合演练",
+        "喷淋盲区",
+        "整改"
+      ]
+    },
+    {
+      "qid": "R07",
+      "domain": "交通",
+      "shape": "open_ended",
+      "question": "根据资料，岚州港老港区在推进客货分流改造时，应优先解决哪些冲突点，并给出两项实施顺序建议。",
+      "dossier_files": [
+        "dossier/R07/R07-D1.md",
+        "dossier/R07/R07-D2.md",
+        "dossier/R07/R07-D3.md",
+        "dossier/R07/R07-D4.md",
+        "dossier/R07/R07-D5.md"
+      ],
+      "standard_answer": "优先冲突点包括：候船厅前落客区与货车通道交叉、旅客步行流线与货车转向轨迹重叠；滨海路与二号门交叉口缺少信号灯和行人过街设施；夜间货车在二号门外排队挤占人行通道并产生噪声；施工围挡与运营交叉还可能占用消防通道。实施顺序建议：先完成北侧停车楼落客区、二层连廊和步行广场改造，实现人车分离，再实施滨海路货车限时管制；在限时管制前先启用二号门信号灯、三号门扩容和二号门外货车缓冲等待区，并设置3个月过渡期。",
+      "evidence_locations": [
+        {
+          "document": "R07-D1.md",
+          "title": "岚州港老港区交通组织现状调查报告",
+          "section": "二、主要冲突点；三、现状道路条件"
+        },
+        {
+          "document": "R07-D2.md",
+          "title": "老港区客运码头候船区布局方案",
+          "section": "一、落客区调整；二、步行流线"
+        },
+        {
+          "document": "R07-D3.md",
+          "title": "港区货运通道限时管制方案",
+          "section": "一、通行时段；二、预约进港；三、过渡安排"
+        },
+        {
+          "document": "R07-D4.md",
+          "title": "老港区改造安全风险评估纪要",
+          "section": "二、消防与应急通道；三、实施顺序建议"
+        },
+        {
+          "document": "R07-D5.md",
+          "title": "岚州港老港区改造公众咨询意见汇总",
+          "section": "一、居民意见；三、货运企业意见"
+        }
+      ],
+      "expected_answers": [
+        {
+          "point": "优先冲突点包括候船厅前落客与货车通道交叉、步行流线与货车转向重叠，以及二号门路口缺少信号和行人过街设施。",
+          "evidence_location": "R07-D1.md 二、主要冲突点"
+        },
+        {
+          "point": "夜间货车在二号门外排队挤占人行通道并产生噪声，需要通过预约进港和缓冲等待区处理。",
+          "evidence_location": "R07-D1.md 二、主要冲突点；R07-D3.md 二、预约进港；R07-D5.md 一、居民意见"
+        },
+        {
+          "point": "实施顺序上先完成北侧落客区、二层连廊和步行广场改造，实现人车分离，再实施滨海路货车限时管制。",
+          "evidence_location": "R07-D2.md 一、落客区调整；二、步行流线；R07-D4.md 三、实施顺序建议"
+        },
+        {
+          "point": "限时管制前先启用二号门信号灯、三号门扩容和货车缓冲等待区，并设置3个月过渡期。",
+          "evidence_location": "R07-D3.md 一、通行时段；三、过渡安排；R07-D4.md 三、实施顺序建议；R07-D5.md 三、货运企业意见"
+        }
+      ],
+      "real_words": [
+        "岚州港老港区",
+        "客货分流改造",
+        "冲突点",
+        "实施顺序",
+        "滨海路",
+        "二号门",
+        "三号门",
+        "北环路",
+        "候船厅"
+      ]
+    },
+    {
+      "qid": "R08",
+      "domain": "农业",
+      "shape": "multi_entity",
+      "question": "比较稻香合作社与禾丰合作社在早稻育秧温控和立枯病防治上的做法差异，并说明在连续阴雨条件下哪一种方案更稳妥。",
+      "dossier_files": [
+        "dossier/R08/R08-D1.md",
+        "dossier/R08/R08-D2.md",
+        "dossier/R08/R08-D3.md",
+        "dossier/R08/R08-D4.md",
+        "dossier/R08/R08-D5.md"
+      ],
+      "standard_answer": "稻香合作社采用双膜覆盖育秧，播种后棚温28—30℃、出苗后约25℃，阴雨时主要靠中午人工揭开背风侧内膜通风约30分钟，立枯病防治以床土消毒加一叶一心期喷药、病株拔除和发病中心灌根为主。禾丰合作社采用大棚电热温控和循环风扇，出苗后棚温22—25℃、温差不超过2℃，阴雨时开启循环风扇并减少浇水优先降湿，立枯病防治采用种子包衣、基质消毒、发病初期喷淋并3天后复查。连续阴雨条件下禾丰方案更稳妥：其降湿和温控更稳定，对照记录中发病中心1处、病株率2.1%，低于稻香的3处、6.8%；但禾丰的用电和维护成本较高。",
+      "evidence_locations": [
+        {
+          "document": "R08-D1.md",
+          "title": "稻香合作社早稻育秧棚操作规程",
+          "section": "一、温度管理；二、阴雨天气管理；三、立枯病防治"
+        },
+        {
+          "document": "R08-D2.md",
+          "title": "禾丰合作社早稻育秧棚操作规程",
+          "section": "一、温度管理；二、阴雨天气管理；三、立枯病防治"
+        },
+        {
+          "document": "R08-D3.md",
+          "title": "稻香合作社与禾丰合作社育秧技术观摩记录",
+          "section": "二、现场读数；三、技术员点评"
+        },
+        {
+          "document": "R08-D5.md",
+          "title": "稻香合作社与禾丰合作社立枯病防治对照记录",
+          "section": "一、稻香合作社；二、禾丰合作社；三、对照结论"
+        }
+      ],
+      "expected_answers": [
+        {
+          "point": "稻香采用双膜覆盖，播后28—30℃、出苗后约25℃，阴雨时中午人工短时通风约30分钟；以床土消毒、一叶一心期喷药和病株拔除灌根防治立枯病。",
+          "evidence_location": "R08-D1.md 一、温度管理；二、阴雨天气管理；三、立枯病防治"
+        },
+        {
+          "point": "禾丰采用大棚电热温控和循环风扇，出苗后22—25℃、温差不超过2℃，阴雨时开循环风扇并减少浇水；以种子包衣、基质消毒和发病初期喷淋、3天后复查防治立枯病。",
+          "evidence_location": "R08-D2.md 一、温度管理；二、阴雨天气管理；三、立枯病防治"
+        },
+        {
+          "point": "连续阴雨条件下禾丰方案更稳妥，因其温控更均匀、降湿更快；对照记录中禾丰发病中心1处、病株率2.1%，低于稻香的3处、6.8%。",
+          "evidence_location": "R08-D3.md 二、现场读数；三、技术员点评；R08-D5.md 三、对照结论"
+        },
+        {
+          "point": "禾丰方案的用电和维护成本较高，稻香方案保温成本较低但阴雨时通风偏短。",
+          "evidence_location": "R08-D3.md 三、技术员点评；R08-D5.md 三、对照结论"
+        }
+      ],
+      "real_words": [
+        "稻香合作社",
+        "禾丰合作社",
+        "早稻育秧",
+        "温控",
+        "立枯病防治",
+        "连续阴雨"
+      ]
+    },
+    {
+      "qid": "R09",
+      "domain": "材料",
+      "shape": "english",
+      "question": "According to the qualification file for the Northbridge Bridge Deck Rehabilitation, what surface preparation and curing requirements apply to the epoxy-coated reinforcement, and what must happen if a batch fails the adhesion check?",
+      "dossier_files": [
+        "dossier/R09/R09-D1.md",
+        "dossier/R09/R09-D2.md",
+        "dossier/R09/R09-D3.md",
+        "dossier/R09/R09-D4.md"
+      ],
+      "standard_answer": "The bars shall be blast cleaned to Sa 2.5 near-white finish with a 40–75 µm anchor profile, dust and blast residue removed, and coated within 4 hours when relative humidity is at or below 80% and steel temperature is at least 3°C above the dew point. Coated bars shall cure at least 24 hours at 15–25°C before handling and 72 hours before embedding or salt-spray exposure; below 10°C, extend curing to 48 hours before handling and 96 hours before embedding. If a batch fails the adhesion check (below 5 MPa or adhesive failure at the substrate), the entire batch is placed on hold, tagged HOLD — DO NOT USE and segregated, a nonconformance report is issued within 24 hours, and two additional pull-off checks are made; if either fails, the batch is rejected and removed, and rework requires bridge engineer approval and rechecking under the acceptance protocol.",
+      "evidence_locations": [
+        {
+          "document": "R09-D1.md",
+          "title": "Northbridge Bridge Deck Rehabilitation — Materials Qualification Specification",
+          "section": "4. Surface Preparation; 5. Curing and Handling"
+        },
+        {
+          "document": "R09-D2.md",
+          "title": "Northbridge Bridge Deck Rehabilitation — Coating Application Work Procedure",
+          "section": "4.1 Surface Preparation; 4.2 Application; 4.3 Curing and Protection"
+        },
+        {
+          "document": "R09-D3.md",
+          "title": "Northbridge Bridge Deck Rehabilitation — Quality Assurance Sampling and Acceptance Protocol",
+          "section": "5.2 Adhesion Acceptance; 5.3 Failed Batch"
+        },
+        {
+          "document": "R09-D4.md",
+          "title": "Northbridge Bridge Deck Rehabilitation — Nonconformance and Batch Quarantine Procedure",
+          "section": "6.1 Identification and Segregation; 6.2 Notification and Retest; 6.3 Rework and Release"
+        }
+      ],
+      "expected_answers": [
+        {
+          "point": "Blast clean to Sa 2.5 near-white with a 40–75 µm anchor profile and remove dust/blast residue before coating.",
+          "evidence_location": "R09-D1.md 4. Surface Preparation; R09-D2.md 4.1 Surface Preparation"
+        },
+        {
+          "point": "Apply coating within 4 hours when relative humidity is at or below 80% and steel temperature is at least 3°C above the dew point.",
+          "evidence_location": "R09-D1.md 4. Surface Preparation; R09-D2.md 4.2 Application"
+        },
+        {
+          "point": "Cure at least 24 hours at 15–25°C before handling and 72 hours before embedding or salt-spray exposure; below 10°C extend to 48 hours and 96 hours respectively.",
+          "evidence_location": "R09-D1.md 5. Curing and Handling; R09-D2.md 4.3 Curing and Protection"
+        },
+        {
+          "point": "On a failed adhesion check, place the entire batch on hold and segregate it, issue a nonconformance report within 24 hours, take two additional pull-off checks, reject if either fails, and require bridge engineer approval and rechecking before release after rework.",
+          "evidence_location": "R09-D3.md 5.3 Failed Batch; R09-D4.md 6.1 Identification and Segregation; 6.2 Notification and Retest; 6.3 Rework and Release"
+        }
+      ],
+      "real_words": [
+        "Northbridge Bridge Deck Rehabilitation",
+        "epoxy-coated reinforcement",
+        "surface preparation",
+        "curing requirements",
+        "adhesion check"
+      ]
+    },
+    {
+      "qid": "R10",
+      "domain": "历史档案",
+      "shape": "regular",
+      "question": "临江市档案馆对1932—1937年商号账簿的脱酸修复、原件调阅和复制有哪些限制？",
+      "dossier_files": [
+        "dossier/R10/R10-D1.md",
+        "dossier/R10/R10-D2.md",
+        "dossier/R10/R10-D3.md",
+        "dossier/R10/R10-D4.md"
+      ],
+      "standard_answer": "脱酸前测定纸张pH值和强度，仅对pH低于7.0且强度未严重下降的账簿脱酸；先做字迹耐水性点检，蓝黑墨水或复写纸字迹洇散时改用非水脱酸，修复前逐页拍照建档，脱酸后pH控制在7.5—8.5并记录，不得随意裁切或拆分原装订。原件仅限馆内特藏阅览室调阅，须提前2个工作日预约，每半天不超过2册、单次不超过3小时、每日不超过4册，佩戴棉质手套、用铅笔记录、禁饮食和闪光灯。复制以馆内扫描为主，单册复制不超过全册三分之一，不得整册复制，涉未公开商号信息或个人隐私须审核遮盖，复制件加水印和档号，商业出版等须另行授权。",
+      "evidence_locations": [
+        {
+          "document": "R10-D1.md",
+          "title": "临江市档案馆纸质档案脱酸修复规程",
+          "section": "一、脱酸条件；二、字迹耐水性点检；三、修复后处理"
+        },
+        {
+          "document": "R10-D2.md",
+          "title": "临江市档案馆民国商号账簿整理说明",
+          "section": "二、整理要求"
+        },
+        {
+          "document": "R10-D3.md",
+          "title": "临江市档案馆阅览室调阅规则",
+          "section": "一、调阅范围；二、调阅限量；三、现场要求"
+        },
+        {
+          "document": "R10-D4.md",
+          "title": "临江市档案馆档案复制与授权办法",
+          "section": "一、复制方式；二、复制限制；三、授权与使用"
+        }
+      ],
+      "expected_answers": [
+        {
+          "point": "仅对pH低于7.0且纸张强度未严重下降的账簿脱酸；先做字迹耐水性点检，蓝黑墨水或复写纸字迹洇散时改用非水脱酸。",
+          "evidence_location": "R10-D1.md 一、脱酸条件；二、字迹耐水性点检"
+        },
+        {
+          "point": "修复前逐页拍照建档，脱酸后pH控制在7.5—8.5并记录，不得随意裁切或拆分原装订。",
+          "evidence_location": "R10-D1.md 三、修复后处理；R10-D2.md 二、整理要求"
+        },
+        {
+          "point": "原件仅限馆内特藏阅览室调阅，提前2个工作日预约，每半天不超过2册、单次不超过3小时、每日不超过4册，戴棉质手套、用铅笔、禁饮食和闪光灯。",
+          "evidence_location": "R10-D3.md 一、调阅范围；二、调阅限量；三、现场要求"
+        },
+        {
+          "point": "复制以馆内扫描为主，单册不超过三分之一且不得整册复制，涉未公开信息或隐私须审核遮盖，复制件加水印和档号，商业出版等须另行授权。",
+          "evidence_location": "R10-D4.md 一、复制方式；二、复制限制；三、授权与使用"
+        }
+      ],
+      "real_words": [
+        "临江市档案馆",
+        "1932—1937年",
+        "商号账簿",
+        "脱酸修复",
+        "原件调阅",
+        "复制"
+      ]
+    }
+  ]
+}

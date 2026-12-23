@@ -1,0 +1,293 @@
+{
+ "reviewer": "独立复核子代理（会话内，未参与实现与评分）",
+ "date": "2026-12-23",
+ "model_identity": "opencode-go-chat-2/deepseek-v4.1-flash（系统提示所载）；证据内评估员自报：evaluator_1 两批次与 evaluator_2 第二批为 opencode-go-chat/deepseek-v4.1-flash，evaluator_2 第一批为 deepseek-v4.1-flash",
+ "recomputed": {
+  "runs": {
+   "total": 20,
+   "ok_true": 20,
+   "current": 10,
+   "fixed": 10,
+   "current_is_default_role_true": 0,
+   "fixed_is_default_role_true": 10,
+   "fixed_role_equals_default_text_all": true,
+   "current_role_equals_default_text_any": false,
+   "current_role_select_calls": 10,
+   "fixed_role_select_calls": 0
+  },
+  "current_fallbacks": [],
+  "current_agents": [
+   "⚖️ 法律顾问",
+   "🌾 农业技术专家",
+   "🌿 环境科学家",
+   "🏗️ 土木工程师",
+   "🏥 医疗质量与院感管理专家",
+   "💰 金融分析师",
+   "📚 档案与文献保护专家",
+   "🔥 储能消防安全专家",
+   "🚢 港口与交通规划专家",
+   "🧪 实验室安全专家"
+  ],
+  "current_agent_unique_count": 10,
+  "current_role_select_seconds": {
+   "median": 5.804,
+   "p90": 6.344,
+   "values": [
+    4.89,
+    5.063,
+    5.391,
+    5.625,
+    5.75,
+    5.859,
+    5.984,
+    5.984,
+    6.344,
+    6.672
+   ]
+  },
+  "costs": {
+   "current_total_usd": 4.2588,
+   "fixed_total_usd": 4.3055,
+   "current_wall_median": 220.1,
+   "fixed_wall_median": 213.3
+  },
+  "blind": {
+   "evaluator_1_items": 20,
+   "evaluator_2_items": 20,
+   "missing_ids": [],
+   "total_equals_5dim_mean_all": true,
+   "dim_count_all_5": true,
+   "disputes": [],
+   "dispute_count": 0,
+   "dispute_rate": 0.0,
+   "dispute_rule": "两位总分相差>1 记为分歧；0 条故未触发第三人裁定"
+  },
+  "paired_total": {
+   "mean": 0.05,
+   "lo": -0.04,
+   "hi": 0.14,
+   "n_pairs": 10,
+   "pairs": [
+    {
+     "qid": "R01",
+     "fixed_minus_current_total": 0.0
+    },
+    {
+     "qid": "R02",
+     "fixed_minus_current_total": 0.4
+    },
+    {
+     "qid": "R03",
+     "fixed_minus_current_total": 0.1
+    },
+    {
+     "qid": "R04",
+     "fixed_minus_current_total": -0.2
+    },
+    {
+     "qid": "R05",
+     "fixed_minus_current_total": -0.1
+    },
+    {
+     "qid": "R06",
+     "fixed_minus_current_total": 0.0
+    },
+    {
+     "qid": "R07",
+     "fixed_minus_current_total": 0.0
+    },
+    {
+     "qid": "R08",
+     "fixed_minus_current_total": 0.1
+    },
+    {
+     "qid": "R09",
+     "fixed_minus_current_total": 0.1
+    },
+    {
+     "qid": "R10",
+     "fixed_minus_current_total": 0.1
+    }
+   ]
+  },
+  "paired_professional": {
+   "mean": 0.1,
+   "lo": -0.2,
+   "hi": 0.45,
+   "n_pairs": 10,
+   "pairs": [
+    {
+     "qid": "R01",
+     "fixed_minus_current_professional": 0.0
+    },
+    {
+     "qid": "R02",
+     "fixed_minus_current_professional": 1.0
+    },
+    {
+     "qid": "R03",
+     "fixed_minus_current_professional": 0.0
+    },
+    {
+     "qid": "R04",
+     "fixed_minus_current_professional": -0.5
+    },
+    {
+     "qid": "R05",
+     "fixed_minus_current_professional": 0.0
+    },
+    {
+     "qid": "R06",
+     "fixed_minus_current_professional": 0.0
+    },
+    {
+     "qid": "R07",
+     "fixed_minus_current_professional": -0.5
+    },
+    {
+     "qid": "R08",
+     "fixed_minus_current_professional": -0.5
+    },
+    {
+     "qid": "R09",
+     "fixed_minus_current_professional": 1.0
+    },
+    {
+     "qid": "R10",
+     "fixed_minus_current_professional": 0.5
+    }
+   ]
+  },
+  "win_tie_lose_total": {
+   "fixed_better": 5,
+   "tie": 3,
+   "fixed_worse": 2
+  },
+  "win_tie_lose_professional": {
+   "fixed_better": 3,
+   "tie": 4,
+   "fixed_worse": 3
+  },
+  "completeness_rows": [
+   {
+    "qid": "R01",
+    "run": 1,
+    "current_facets_total": 3,
+    "current_answered": 3,
+    "fixed_facets_total": 3,
+    "fixed_answered": 3,
+    "regression": false,
+    "same_facet_texts": false
+   },
+   {
+    "qid": "R02",
+    "run": 1,
+    "current_facets_total": 3,
+    "current_answered": 3,
+    "fixed_facets_total": 5,
+    "fixed_answered": 5,
+    "regression": false,
+    "same_facet_texts": false
+   },
+   {
+    "qid": "R03",
+    "run": 1,
+    "current_facets_total": 2,
+    "current_answered": 2,
+    "fixed_facets_total": 2,
+    "fixed_answered": 2,
+    "regression": false,
+    "same_facet_texts": true
+   },
+   {
+    "qid": "R04",
+    "run": 1,
+    "current_facets_total": 3,
+    "current_answered": 3,
+    "fixed_facets_total": 3,
+    "fixed_answered": 3,
+    "regression": false,
+    "same_facet_texts": false
+   },
+   {
+    "qid": "R05",
+    "run": 1,
+    "current_facets_total": 3,
+    "current_answered": 3,
+    "fixed_facets_total": 2,
+    "fixed_answered": 2,
+    "regression": true,
+    "same_facet_texts": false
+   },
+   {
+    "qid": "R06",
+    "run": 1,
+    "current_facets_total": 4,
+    "current_answered": 4,
+    "fixed_facets_total": 4,
+    "fixed_answered": 4,
+    "regression": false,
+    "same_facet_texts": false
+   },
+   {
+    "qid": "R07",
+    "run": 1,
+    "current_facets_total": 4,
+    "current_answered": 4,
+    "fixed_facets_total": 4,
+    "fixed_answered": 4,
+    "regression": false,
+    "same_facet_texts": false
+   },
+   {
+    "qid": "R08",
+    "run": 1,
+    "current_facets_total": 7,
+    "current_answered": 7,
+    "fixed_facets_total": 7,
+    "fixed_answered": 7,
+    "regression": false,
+    "same_facet_texts": false
+   },
+   {
+    "qid": "R09",
+    "run": 1,
+    "current_facets_total": 3,
+    "current_answered": 3,
+    "fixed_facets_total": 3,
+    "fixed_answered": 3,
+    "regression": false,
+    "same_facet_texts": false
+   },
+   {
+    "qid": "R10",
+    "run": 1,
+    "current_facets_total": 3,
+    "current_answered": 3,
+    "fixed_facets_total": 3,
+    "fixed_answered": 3,
+    "regression": false,
+    "same_facet_texts": true
+   }
+  ],
+  "citation_links_outside_dossier": [],
+  "citation_checks": {
+   "reports_scanned": 20,
+   "all_links_prefix_ok": true,
+   "outside_count": 0
+  },
+  "verdict_rule_applied": {
+   "total": "remove（均值 0.05>=-0.1 且区间下端 -0.04>=-0.25）",
+   "professional_fit": "remove（均值 0.1>=-0.1 且区间下端 -0.2>=-0.25）",
+   "paired_both_remove": true
+  }
+ },
+ "agreement_with_pair_scores": true,
+ "issues": [
+  "回答完整不退步判据未满足：R05 现状已答 3 个方面、固定已答 2 个方面，按计划 116 第 3.1 节原口径须如实记为退步。根因是两组拆出的方面数本身不同（现状 3 个方面、固定 2 个方面，方面文本零重叠），不是固定组漏答；R02 同为方面数不同（现状 3、固定 5，已答数由拆分数放大）。该判据属“防改坏”，不在第 4 节停止条件之列，但结论不能写成无保留通过。",
+  "两组合并的评估员文件 blind/evaluator_1.json 与 blind/evaluator_2.json 缺 model_self_report 字段（仅四个批次文件里有）；evaluator_2_batch_01 自报模型字符串为 deepseek-v4.1-flash，其余三个批次为 opencode-go-chat/deepseek-v4.1-flash（同一模型、标识写法不同）。",
+  "pair_scores_result.json 的 runs.expected=40，与实际执行的 20 次（10 题×1 遍×2 组，用户 2026-12-23 裁定）不一致，属遗留元数据，不影响重算读数。",
+  "pair_scores_result.json 第 3 节所写分差规则与判据原文一致；区间复算用的是与脚本相同的取整法（2.5%/97.5% 分位取排序后第 int(0.025*(n-1))、int(0.975*(n-1)) 项），重算值与记录值在 ±0.01 内一致。"
+ ],
+ "conclusion": "有保留通过"
+}

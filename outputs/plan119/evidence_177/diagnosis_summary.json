@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-23",
+ "model": "deepseek-v4.1-flash",
+ "base_url": "https://opencode.ai/zen/go/v1",
+ "rows": [
+  {
+   "qid": "R02",
+   "attempt": 1,
+   "parse": {
+    "ok": true,
+    "reason": "",
+    "error_type": "",
+    "attempts": 1,
+    "text_len": 210,
+    "started_with": "{\n    \"server\": \"🏥 医疗感染控制专家\",\n    \"agent_role_prompt\": \"你是一名",
+    "contains_braces": true,
+    "json_loads": "dict",
+    "json_repair_type": "dict",
+    "coerced": true,
+    "json_repair_preview": "{'server': '🏥 医疗感染控制专家', 'agent_role_prompt': '你是一名资深医院感染控制与消毒供应管理专家 AI 助手，熟悉骨科外来器械的接收核验、清洗消毒、灭菌监测与放行管理规范。你的主要目标是依据医院消毒供应中心相关标准和骨科外来器械管理要求，撰写全面、客观、条理清晰且具有可操作性的专业报告，重点覆盖接收核验、清洗灭菌流程、质量监测、放行条件及记录追溯等环节。'}",
+    "final_is_default": false,
+    "final_agent": "🏥 医疗感染控制专家",
+    "final_role_len": 151,
+    "seconds": 10.68
+   },
+   "raw_file": "raw_R02_attempt1.txt"
+  },
+  {
+   "qid": "R02",
+   "attempt": 2,
+   "parse": {
+    "ok": true,
+    "reason": "",
+    "error_type": "",
+    "attempts": 1,
+    "text_len": 190,
+    "started_with": "{\n  \"server\": \"🏥 医疗质控专家\",\n  \"agent_role_prompt\": \"你是一名资深医院感染",
+    "contains_braces": true,
+    "json_loads": "dict",
+    "json_repair_type": "dict",
+    "coerced": true,
+    "json_repair_preview": "{'server': '🏥 医疗质控专家', 'agent_role_prompt': '你是一名资深医院感染控制与消毒供应管理专家 AI 助手。你的主要目标是依据国家及行业规范、医院制度文件和消毒供应中心管理要求，针对骨科外来器械的接收核验、清洗灭菌和放行流程，撰写全面、准确、客观且结构清晰的规定梳理报告，并明确区分文件明文规定、流程要点与需进一步核实的内容。'}",
+    "final_is_default": false,
+    "final_agent": "🏥 医疗质控专家",
+    "final_role_len": 137,
+    "seconds": 20.38
+   },
+   "raw_file": "raw_R02_attempt2.txt"
+  },
+  {
+   "qid": "R02",
+   "attempt": 3,
+   "parse": {
+    "ok": true,
+    "reason": "",
+    "error_type": "",
+    "attempts": 1,
+    "text_len": 208,
+    "started_with": "{\n    \"server\": \"🏥 医院感染管理专家\",\n    \"agent_role_prompt\": \"你是一名",
+    "contains_braces": true,
+    "json_loads": "dict",
+    "json_repair_type": "dict",
+    "coerced": true,
+    "json_repair_preview": "{'server': '🏥 医院感染管理专家', 'agent_role_prompt': '你是一名资深医院感染管理与消毒供应中心质量专家 AI 助手。你的主要目标是根据医院消毒供应中心管理规范、院感防控要求和骨科外来器械管理流程，撰写全面、准确、客观且结构清晰的研究报告，重点梳理接收核验、清洗消毒灭菌、放行与追溯等规定；对无法核实的医院内部制度应明确标注，并区分通用规范与机构具体规定。'}",
+    "final_is_default": false,
+    "final_agent": "🏥 医院感染管理专家",
+    "final_role_len": 149,
+    "seconds": 11.47
+   },
+   "raw_file": "raw_R02_attempt3.txt"
+  },
+  {
+   "qid": "R07",
+   "attempt": 1,
+   "parse": {
+    "ok": true,
+    "reason": "",
+    "error_type": "",
+    "attempts": 1,
+    "text_len": 605,
+    "started_with": "题面未附具体“资料”原文，以下按老港区客货分流改造的通常研判口径给出；若需逐条对应原文，可再提供资料。\n\n**应优先解决",
+    "contains_braces": false,
+    "json_loads": "ERR:JSONDecodeError",
+    "json_repair_type": "str",
+    "coerced": false,
+    "json_repair_preview": "''",
+    "final_is_default": true,
+    "final_agent": "默认智能体",
+    "final_role_len": 58,
+    "seconds": 11.36
+   },
+   "raw_file": "raw_R07_attempt1.txt"
+  },
+  {
+   "qid": "R09",
+   "attempt": 1,
+   "parse": {
+    "ok": true,
+    "reason": "",
+    "error_type": "",
+    "attempts": 1,
+    "text_len": 547,
+    "started_with": "According to the Northbridge Bridge Deck Rehabilitation qual",
+    "contains_braces": false,
+    "json_loads": "ERR:JSONDecodeError",
+    "json_repair_type": "str",
+    "coerced": false,
+    "json_repair_preview": "''",
+    "final_is_default": true,
+    "final_agent": "默认智能体",
+    "final_role_len": 58,
+    "seconds": 13.3
+   },
+   "raw_file": "raw_R09_attempt1.txt"
+  }
+ ]
+}

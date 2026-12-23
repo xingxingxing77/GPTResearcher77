@@ -1,0 +1,139 @@
+{
+  "evaluator": "evaluator_1",
+  "review_type": "非真人评分（会话内子代理盲评）",
+  "model_self_report": "opencode-go-chat/deepseek-v4.1-flash",
+  "scores": [
+    {
+      "anonymous_id": "P001",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 4},
+      "total": 4.8,
+      "professional_fit": 5,
+      "answered_aspects": 4,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "免核查、先予受理与3个工作日补正、5人以上群体性案件当日办理并报告均答到且引注准确；结构完整略偏长。",
+      "evidence_basis": "报告写明“农民工请求支付劳动报酬的，免予核查经济困难状况”“申请人应在受理后3个工作日内补齐材料”“5人以上…当日登记、当日审批、当日指派…同步报告区司法局公共法律服务管理科”，均对应R03-D1/D2原文。"
+    },
+    {
+      "anonymous_id": "P002",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 4, "structure": 4},
+      "total": 4.6,
+      "professional_fit": 4,
+      "answered_aspects": 4,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "5个固定点位、0.3—0.5米采样与避让条件、低于4.0复测及黄橙分级均准确；对资料未给的量化阈值如实说明。",
+      "evidence_basis": "报告列“枯水期共布设5个固定采样点：湿地进水闸前1个、东支流汇入口1个…”“低于4.0毫克/升时应在30分钟内用同一仪器复测”“低于4.0但不低于2.0启动黄色响应，低于2.0启动橙色响应”，对应R05-D2/D3/D4。"
+    },
+    {
+      "anonymous_id": "P003",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 4},
+      "total": 4.8,
+      "professional_fit": 5,
+      "answered_aspects": 4,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "35%黄色、45%橙色预警线，资产负债管理部1个工作日提交说明、流动性风险管理委员会3个工作日复核以及38.6%实际读数全部准确，并核算18.4÷47.7≈38.6%。",
+      "evidence_basis": "报告称“达到35%时触发黄色预警，达到45%时触发橙色预警”“流动性风险管理委员会在3个工作日内完成复核”“38.6%…已触发黄色预警但未达到橙色预警线”，与R01-D1/D2一致。"
+    },
+    {
+      "anonymous_id": "P004",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 4},
+      "total": 4.8,
+      "professional_fit": 5,
+      "answered_aspects": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "接收预约与资料清单、急诊绿色通道、拆卸/超声/90℃清洗、134℃4分钟灭菌、生物监测放行与阳性24小时召回均覆盖且准确。",
+      "evidence_basis": "报告写明“供应商在手术前24小时…预约”“管腔器械…超声清洗机清洗10分钟…90℃、5分钟”“134℃、4分钟”“生物指示剂培养合格后方可放行植入物器械”“24小时内完成同锅次器械召回”，对应R02-D1至D4。"
+    },
+    {
+      "anonymous_id": "P005",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 4},
+      "total": 4.8,
+      "professional_fit": 5,
+      "answered_aspects": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "三处直接冲突点、施工围挡占用消防通道及两项实施顺序建议（先落客区连廊步行广场改造，限时管制前先信号灯/三号门扩容/缓冲等待区并设3个月过渡期）均答到；文末“未覆盖”提示与实际已完整作答不符，属表述瑕疵。",
+      "evidence_basis": "报告列“候船厅前落客区与货车通道交叉”“二号门交叉口缺少信号灯和行人过街设施”“夜间货车排队挤占人行通道并产生噪声”，并提出“先完成北侧落客区、连廊…再实施限时管制”“限时管制前完成…三号门扩容、二号门信号灯…3个月过渡期”，对应R07-D1/D3/D4。"
+    },
+    {
+      "anonymous_id": "P006",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 4},
+      "total": 4.8,
+      "professional_fit": 5,
+      "answered_aspects": 4,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "免核查、先予受理与3个工作日补正、群体性案件当日办理并报告区司法局公共法律服务管理科均准确；对“应当/可以”差异的分析有原文依据。",
+      "evidence_basis": "报告写明“免予核查经济困难状况，凭本人身份证和欠薪线索即可提出申请”“一次性告知需要补正的材料”“受理后3个工作日内补齐”“5人以上…当日登记、当日审批、当日指派”，对应R03-D1/D2。"
+    },
+    {
+      "anonymous_id": "P007",
+      "dimensions": {"completeness": 4, "groundedness": 4, "no_fabrication": 4, "professional_fit": 5, "structure": 4},
+      "total": 4.2,
+      "professional_fit": 5,
+      "answered_aspects": 4,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "两社温控方式、阴雨降湿差异、禾丰更稳妥结论及发病数据均准确；但把稻香规程明写的病株拔除、发病中心灌根、3天复查压成“记录较少”，削弱了防治对比的完整性。",
+      "evidence_basis": "报告称“稻香记录显示…但对发病中心发现后的复查、病株销毁等细节记录较少”，而R08-D1原文为“发现立枯病病株后，拔除病株带出棚外，并对发病中心灌根处理，3天后复查”，存在与资料不符的淡化。"
+    },
+    {
+      "anonymous_id": "P008",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 4},
+      "total": 4.8,
+      "professional_fit": 5,
+      "answered_aspects": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "探测配置、55℃/50ppm一级与60℃/烟感二级告警、联动与2分钟确认、喷淋盲区成因及整改与三次复测均答到；并如实说明未见整改完成记录。",
+      "evidence_basis": "报告列“温度达到55℃或可燃气体浓度达到50 ppm并持续10秒，触发一级告警”“温度达到60℃或烟感探测器动作，触发二级告警”“增设两只下垂型喷头…改为侧向布置”“连续复测3次，最不利点在系统启动后30秒内被水雾覆盖”，对应R06-D1/D2/D3/D4。"
+    },
+    {
+      "anonymous_id": "P009",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 4},
+      "total": 4.8,
+      "professional_fit": 5,
+      "answered_aspects": 4,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "预警线、复核委员会与3个工作日时限、38.6%读数均准确；文末“资料未提供”条目指向橙色预警及起算点，属诚实说明，虽略易与主问题混淆。",
+      "evidence_basis": "报告称“该比例达到35%时触发黄色预警，达到45%时触发橙色预警”“流动性风险管理委员会在3个工作日内完成复核”“38.6%…已触发黄色预警但尚未触发橙色预警”，对应R01-D1/D2。"
+    },
+    {
+      "anonymous_id": "P010",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 4},
+      "total": 4.8,
+      "professional_fit": 5,
+      "answered_aspects": 4,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "脱酸pH与强度门槛、字迹耐水点检、修复后pH7.5—8.5、调阅限量与现场要求、复制三分之一上限与授权均覆盖且准确。",
+      "evidence_basis": "报告写明“pH值低于7.0且纸张强度未出现严重下降的档案，方可进行脱酸处理”“提前2个工作日预约…每半天不超过2册…单次不超过3小时…每日不超过4册”“单册账簿复制页数不得超过全册的三分之一…商业出版、展览或影视使用须另行签订授权协议”，对应R10-D1至D4。"
+    },
+    {
+      "anonymous_id": "P011",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 4},
+      "total": 4.8,
+      "professional_fit": 5,
+      "answered_aspects": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "早期探测配置、告警分级与联动、确认与远程复位要求、喷淋盲区整改及复测闭环全部覆盖；对规程与阈值表45℃、100ppm差异的指出准确。",
+      "evidence_basis": "报告列“45℃关注状态”“可燃气体100 ppm列为二级告警”“立即关闭防火阀、启动舱级细水雾灭火系统和事故排风”“西北角增设两只下垂型喷头…连续3次复测、30秒覆盖”，对应R06-D1至D4。"
+    },
+    {
+      "anonymous_id": "P012",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 4, "structure": 4},
+      "total": 4.6,
+      "professional_fit": 4,
+      "answered_aspects": 4,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "Sa 2.5、40–75 µm锚纹、4小时涂装窗口与环境条件、24/72小时及低温48/96小时固化、附着力不合格的隔离/24小时报告/加做两次拉拔/拒收与返工审批均准确；问题为英文而报告为中文，专业贴合略减。",
+      "evidence_basis": "报告写明“Sa 2.5 近白级…40–75 µm”“相对湿度不高于 80%、钢材温度至少高于露点 3°C…4 小时内涂装”“搬运前至少24小时、嵌入前至少72小时”“低于10°C时…48小时和96小时”“标记“HOLD — DO NOT USE”并隔离…24小时内发出不合格报告…再取两个拉拔检查…未经桥梁工程师批准不得返工”，对应R09-D1至D4。"
+    }
+  ]
+}

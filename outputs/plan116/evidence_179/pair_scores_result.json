@@ -1,0 +1,210 @@
+{
+ "plan": "116",
+ "date": "2026-12-22",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-23"
+ },
+ "runs": {
+  "expected": 40,
+  "present": 20,
+  "current": 10,
+  "fixed": 10,
+  "errors": []
+ },
+ "current_group_role_selection": {
+  "fallback_default_count": 0,
+  "fallback_default_runs": [],
+  "passed_at_most_4": true,
+  "role_select_seconds_median": 5.804,
+  "role_select_seconds_p90": 6.344,
+  "role_calls": 10
+ },
+ "role_texts": {
+  "unique_count": 10,
+  "first_run_pairwise": {
+   "pairs": 45,
+   "mean_bigram_jaccard": 0.1365,
+   "min": 0.0606,
+   "max": 0.2303,
+   "distinct_agents": [
+    "⚖️ 法律顾问",
+    "🌾 农业技术专家",
+    "🌿 环境科学家",
+    "🏗️ 土木工程师",
+    "🏥 医疗质量与院感管理专家",
+    "💰 金融分析师",
+    "📚 档案与文献保护专家",
+    "🔥 储能消防安全专家",
+    "🚢 港口与交通规划专家",
+    "🧪 实验室安全专家"
+   ],
+   "distinct_role_texts": 10
+  },
+  "distinct": [
+   {
+    "agent": "💰 金融分析师",
+    "chars": 105,
+    "head": "你是一名资深银行风险管理与流动性合规分析师 AI 助手。你的主要目标是依据银行流动性风险管理、同业存单到期集中度、情景评"
+   },
+   {
+    "agent": "🏥 医疗质量与院感管理专家",
+    "chars": 142,
+    "head": "你是一名资深医疗质量与医院感染管理专家 AI 助手，熟悉消毒供应中心管理规范、外来器械与植入物处理流程、清洗消毒灭菌质量"
+   },
+   {
+    "agent": "⚖️ 法律顾问",
+    "chars": 111,
+    "head": "你是一名资深法律援助政策研究员兼法律顾问 AI 助手。你的主要目标是根据法律法规、地方性规定和政策文件，针对法律援助案件"
+   },
+   {
+    "agent": "🧪 实验室安全专家",
+    "chars": 109,
+    "head": "你是一名资深的实验室与危化品安全管理 AI 助手。你的主要目标是围绕高校及职业院校实训基地的危化品管理制度，检索并梳理危"
+   },
+   {
+    "agent": "🌿 环境科学家",
+    "chars": 126,
+    "head": "你是一名资深环境科学家与水生态监测专家，专注于流域湿地修复、水质监测方案设计和低氧风险应急响应。你的主要目标是根据给定流"
+   },
+   {
+    "agent": "🔥 储能消防安全专家",
+    "chars": 133,
+    "head": "你是一名资深储能电站消防安全工程师 AI 助手，熟悉电池舱热失控早期探测、消防联动规范及演练隐患整改要求。你的主要目标是"
+   },
+   {
+    "agent": "🚢 港口与交通规划专家",
+    "chars": 90,
+    "head": "你是一名资深港口规划与城市交通顾问 AI 助手。你的主要目标是根据给定资料，系统识别老港区客货分流改造中的关键冲突点，评"
+   },
+   {
+    "agent": "🌾 农业技术专家",
+    "chars": 113,
+    "head": "你是一名资深农业技术专家 AI 助手。你的主要目标是根据水稻育秧、温湿度调控和立枯病防治等农艺知识，对合作社的生产方案进"
+   },
+   {
+    "agent": "🏗️ 土木工程师",
+    "chars": 101,
+    "head": "你是一名资深土木与结构工程 AI 助手。你的主要目标是依据施工规范、资格文件和工程标准，撰写准确、客观、条理清晰的工程技"
+   },
+   {
+    "agent": "📚 档案与文献保护专家",
+    "chars": 95,
+    "head": "你是一名资深档案与文献保护 AI 助手，熟悉近现代商号账簿等纸质档案的脱酸修复、原件调阅、复制和利用限制，能够依据档案法"
+   }
+  ]
+ },
+ "costs": {
+  "current_total_usd": 4.2588,
+  "fixed_total_usd": 4.3055,
+  "current_wall_median": 220.1,
+  "fixed_wall_median": 213.3
+ },
+ "citation_links_outside_dossier": [],
+ "answer_completeness_regressions": [
+  {
+   "qid": "R05",
+   "run": 1,
+   "current": 3,
+   "fixed": 2
+  }
+ ],
+ "blind": {
+  "evaluated_reports": 20,
+  "fabricated_count": 0,
+  "disagreement_count": 0,
+  "disagreement_rate": 0.0,
+  "disagreement_valid": true,
+  "total_score_paired_diff": {
+   "mean": 0.05,
+   "lo": -0.04,
+   "hi": 0.14,
+   "n_pairs": 10
+  },
+  "professional_fit_paired_diff": {
+   "mean": 0.1,
+   "lo": -0.2,
+   "hi": 0.45,
+   "n_pairs": 10
+  },
+  "pairs": [
+   {
+    "qid": "R01",
+    "run": 1,
+    "fixed_minus_current_total": 0.0,
+    "fixed_minus_current_professional": 0.0,
+    "wiki": null
+   },
+   {
+    "qid": "R02",
+    "run": 1,
+    "fixed_minus_current_total": 0.4,
+    "fixed_minus_current_professional": 1.0,
+    "wiki": null
+   },
+   {
+    "qid": "R03",
+    "run": 1,
+    "fixed_minus_current_total": 0.1,
+    "fixed_minus_current_professional": 0.0,
+    "wiki": null
+   },
+   {
+    "qid": "R04",
+    "run": 1,
+    "fixed_minus_current_total": -0.2,
+    "fixed_minus_current_professional": -0.5,
+    "wiki": null
+   },
+   {
+    "qid": "R05",
+    "run": 1,
+    "fixed_minus_current_total": -0.1,
+    "fixed_minus_current_professional": 0.0,
+    "wiki": null
+   },
+   {
+    "qid": "R06",
+    "run": 1,
+    "fixed_minus_current_total": 0.0,
+    "fixed_minus_current_professional": 0.0,
+    "wiki": null
+   },
+   {
+    "qid": "R07",
+    "run": 1,
+    "fixed_minus_current_total": 0.0,
+    "fixed_minus_current_professional": -0.5,
+    "wiki": null
+   },
+   {
+    "qid": "R08",
+    "run": 1,
+    "fixed_minus_current_total": 0.1,
+    "fixed_minus_current_professional": -0.5,
+    "wiki": null
+   },
+   {
+    "qid": "R09",
+    "run": 1,
+    "fixed_minus_current_total": 0.1,
+    "fixed_minus_current_professional": 1.0,
+    "wiki": null
+   },
+   {
+    "qid": "R10",
+    "run": 1,
+    "fixed_minus_current_total": 0.1,
+    "fixed_minus_current_professional": 0.5,
+    "wiki": null
+   }
+  ]
+ },
+ "decision": "可以去掉",
+ "decision_detail": {
+  "total": "remove",
+  "professional_fit": "remove",
+  "rule": "固定角色减现状；总分与专业贴合度均值都不低于 -0.1 且区间下端不低于 -0.25 才可去掉；均值低于 -0.25 且区间上端低于 0 为现状更好；其余分不出差别"
+ }
+}
