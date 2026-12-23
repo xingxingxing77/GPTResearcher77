@@ -11,6 +11,7 @@
 - 测试/脚本必须用仓库 `.venv/Scripts/python.exe`（全局 Python 缺 `json_repair`）；`NO_PROXY=localhost,127.0.0.1,::1`（不带方括号）。
 - 评测脚本在 `outputs/memory_eval_v4/scripts/`（git add -f）；冻结数据在 `outputs/memory_eval_v4/frozen/`（v8 考卷 300 题，SHA `23204d17…`）；报告在 `方案/评测指标数据/`，编号递增；计划在 `方案/Plan/`。本文和历史文档里的 `plan/XX`、`报告 XX` 仍指原编号；文件现在按阶段存放，文件名没变，按编号在 `方案/Plan/` 或 `方案/评测指标数据/` 里找（见 `方案/README.md` 的“旧编号怎么找”）。
 - 服务：云端 Qdrant（`.env` 的 `MEMORY_QDRANT_URL`+`QDRANT_API_KEY`，本地容器 `gptr-qdrant` 为冷备份回滚点）；重排器 `reranker/start_native.bat`（8081，healthz 200 才算就绪；Git Bash 经 `cmd start` 拉起会丢 `RERANK_MODEL_DIR`，需 PowerShell 显式传环境变量）；Ollama（11434）。服务空闲会退出，跑批前必查。
+- 云端 Qdrant 闲置风险（用户 2026-12-24 提示）：免费档超过 7 天不使用会清空所有集合；长期停跑前必须保活或做全量本地备份。工具：`scripts/qdrant_keepalive.py`（只读一次，写 `outputs/qdrant_backup/keepalive.log`）、`scripts/qdrant_backup.py backup|verify|restore`；已建 Windows 计划任务 `GptrQdrantKeepalive`（每 2 天 09:00）与 `GptrQdrantBackup`（每周日 09:30）；备份目录 `outputs/qdrant_backup/<时间戳>/`（含集合配置、全部点、manifest 摘要）。
 
 ## 0.1 方案目录与阅读顺序（2026-12-07 起）
 
