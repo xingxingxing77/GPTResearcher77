@@ -1,0 +1,251 @@
+{
+ "reviewer": "独立复核子代理（只读复算，未改任何已有文件）",
+ "date": "2026-12-23",
+ "model_identity": {
+  "reviewer_model": "opencode-go-chat-2/deepseek-v4.1-flash",
+  "run_model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "run_date": "2026-12-23",
+  "exam_authoring_date": "2026-12-22",
+  "blind_evaluator_self_reports": {
+   "evaluator_1_batch_01": "deepseek-v4.1-flash",
+   "evaluator_1_batch_02": "opencode-go-chat-2/deepseek-v4.1-flash",
+   "evaluator_2_batch_01": "opencode-go-chat-2/deepseek-v4.1-flash",
+   "evaluator_2_batch_02": "opencode-go-chat-2/deepseek-v4.1-flash"
+  },
+  "all_15_runs_consistent": true
+ },
+ "recomputed": {
+  "sample": {
+   "total_runs": 15,
+   "configs": {
+    "A_fetch_off": ["C01", "C02", "C03"],
+    "B_plan_two_step": ["C01", "C02", "C03", "C04"],
+    "C_default_closed": ["C01", "C02", "C03", "C04"],
+    "D_closure_on": ["C01", "C02", "C03", "C04"]
+   },
+   "all_ok_true": true,
+   "all_report_chars_positive": true,
+   "report_chars_range": [5287, 10363],
+   "errors": [],
+   "attempts_all_1": true,
+   "model_env_consistent": true,
+   "env_flags_match_configs": {
+    "A_fetch_off": {"FETCH_SHARING": "off", "PLAN_MERGED_CALL": "true", "ANSWER_GAP_CLOSURE": "false"},
+    "B_plan_two_step": {"FETCH_SHARING": "on", "PLAN_MERGED_CALL": "false", "ANSWER_GAP_CLOSURE": "false"},
+    "C_default_closed": {"FETCH_SHARING": "on", "PLAN_MERGED_CALL": "true", "ANSWER_GAP_CLOSURE": "false"},
+    "D_closure_on": {"FETCH_SHARING": "on", "PLAN_MERGED_CALL": "true", "ANSWER_GAP_CLOSURE": "true"}
+   },
+   "started_at_min": "2026-12-23T21:10:52",
+   "started_at_max": "2026-12-23T22:13:29",
+   "runs_sequential_no_overlap": true,
+   "runs_index_matches_raw": true,
+   "manifest_177_file_hashes_ok": true,
+   "frozen_exam_32_file_hashes_ok": true,
+   "expectations_sha256": "f766c673d8edeadd2c3de2afe00c70cc6cda19e567782e11ff23f9729d686a32",
+   "expectations_sha256_matches_manifest": true,
+   "packets_match_raw_reports_and_frozen_questions": true,
+   "packets_anonymized_no_config_field": true,
+   "answered_quotes_total": 92,
+   "answered_quotes_not_in_report": 0,
+   "min_answer_quote_len": 13,
+   "facet_counts_match_facets_all_15": true,
+   "report_chars_equal_report_len_all_15": true,
+   "timestamps_within_run_window": true,
+   "report_hashes_unique": 15,
+   "citation_bounds": {
+    "numeric_marker_reports": "14/15 使用 [1]-[3]，均在证据编号 1-3 内",
+    "D_closure_on_C02": "使用 [C02-D1..D3](http://127.0.0.1:8790/doc/C02/...) 链接式引用，均在证据集内",
+    "out_of_bounds": [],
+    "external_url_domains": []
+   },
+   "attempt_429_isolated_zero_runs": true,
+   "fabrication_signs_in_artifact": []
+  },
+  "plan111": {
+   "comparison": "A_fetch_off（改动前） vs C_default_closed（改动后），C01-C03",
+   "rows": [
+    {"qid": "C01", "before_facets": 6, "before_evidence_covered": 0, "before_answered": 6, "before_answered_ratio": 1.0, "after_facets": 6, "after_evidence_covered": 6, "after_answered": 6, "after_answered_ratio": 1.0, "after_duplicate_chunks": 0, "before_fetch": {"fetched": 0, "shared": 0, "failed": 0}, "after_fetch": {"fetched": 3, "shared": 36, "failed": 0}},
+    {"qid": "C02", "before_facets": 7, "before_evidence_covered": 0, "before_answered": 7, "before_answered_ratio": 1.0, "after_facets": 7, "after_evidence_covered": 7, "after_answered": 7, "after_answered_ratio": 1.0, "after_duplicate_chunks": 0, "before_fetch": {"fetched": 0, "shared": 0, "failed": 0}, "after_fetch": {"fetched": 3, "shared": 36, "failed": 0}},
+    {"qid": "C03", "before_facets": 6, "before_evidence_covered": 0, "before_answered": 5, "before_answered_ratio": 0.8333, "after_facets": 6, "after_evidence_covered": 6, "after_answered": 6, "after_answered_ratio": 1.0, "after_duplicate_chunks": 0, "before_fetch": {"fetched": 0, "shared": 0, "failed": 0}, "after_fetch": {"fetched": 3, "shared": 36, "failed": 0}}
+   ],
+   "rescued_questions": 3,
+   "rescued_threshold_used": "至少 2/3（原预注册 6 题至少 4 题，按样本缩减比例）",
+   "lost_evidence_questions": 0,
+   "duplicate_context_chunks_all_15_runs": 0,
+   "cross_url_duplicate_content_all_15_runs": 0,
+   "fetch_sharing": {
+    "A_fetch_off_shared_all_zero": true,
+    "B_plan_two_step_shared": [36, 38, 36, 39],
+    "C_default_closed_shared": [36, 36, 36, 35],
+    "D_closure_on_shared": [36, 36, 36, 36],
+    "shared_all_positive_outside_A": true,
+    "failed_all_zero": true
+   },
+   "check_reproduced": true,
+   "caveat": "方面由模型每次重新生成，前后方面文字大多不一一对应（C01/C02 文字重合 0 条，C03 重合 2 条；冻结题 5 条预期方面与运行方面仅 1 条启发式匹配）。消化比较口径为单次运行内 facets 的 evidence_status=covered 计数，不能做逐方面配对复核；因 A 全部为 0、C 全部为 covered，救回与零丢失结论方向不受影响。"
+  },
+  "plan115": {
+   "comparison": "B_plan_two_step（改动前） vs C_default_closed（改动后），C01-C04",
+   "rows": [
+    {"qid": "C01", "before_plan_coverage": 1.0, "after_plan_coverage": 1.0, "before_facets": 6, "after_facets": 6, "after_max_facet_len": 28, "after_over_120": 0, "after_truncated": 0, "before_answered": 6, "after_answered": 6, "before_plan_calls": {"plan.sub_queries": 1, "plan.coverage": 1}, "after_plan_calls": {"plan.merged": 1}, "after_plan_source": "merged", "before_planning_seconds": 31.828, "after_planning_seconds": 32.797},
+    {"qid": "C02", "before_plan_coverage": 1.0, "after_plan_coverage": 1.0, "before_facets": 7, "after_facets": 7, "after_max_facet_len": 35, "after_over_120": 0, "after_truncated": 0, "before_answered": 7, "after_answered": 7, "before_plan_calls": {"plan.sub_queries": 1, "plan.coverage": 1}, "after_plan_calls": {"plan.merged": 1}, "after_plan_source": "merged", "before_planning_seconds": 24.657, "after_planning_seconds": 27.421},
+    {"qid": "C03", "before_plan_coverage": 1.0, "after_plan_coverage": 1.0, "before_facets": 6, "after_facets": 6, "after_max_facet_len": 37, "after_over_120": 0, "after_truncated": 0, "before_answered": 6, "after_answered": 6, "before_plan_calls": {"plan.sub_queries": 1, "plan.coverage": 1}, "after_plan_calls": {"plan.merged": 1}, "after_plan_source": "merged", "before_planning_seconds": 15.906, "after_planning_seconds": 24.719},
+    {"qid": "C04", "before_plan_coverage": 1.0, "after_plan_coverage": 1.0, "before_facets": 6, "after_facets": 6, "after_max_facet_len": 35, "after_over_120": 0, "after_truncated": 0, "before_answered": 6, "after_answered": 6, "before_plan_calls": {"plan.sub_queries": 1, "plan.coverage": 1}, "after_plan_calls": {"plan.merged": 1}, "after_plan_source": "merged", "before_planning_seconds": 16.328, "after_planning_seconds": 17.797}
+   ],
+   "plan_coverage_not_regress": true,
+   "facet_bounds_ok": true,
+   "answer_count_not_regress": true,
+   "all_4_after_merged": true,
+   "no_plan_sub_queries_or_coverage_calls_in_C": true,
+   "no_fallback_in_C": true,
+   "B_plan_source_empty": true,
+   "planning_seconds_recorded_only": true,
+   "check_reproduced": true
+  },
+  "plan117": {
+   "comparison": "C_default_closed（闭环关） vs D_closure_on（闭环开），C01-C04",
+   "rows": [
+    {"qid": "C01", "c_answered": 6, "c_total": 6, "c_ratio": 1.0, "d_answered": 6, "d_total": 6, "d_ratio": 1.0, "d_closure_meta": null, "d_task_memory_answer_gap_closure": null, "d_closure_events": false},
+    {"qid": "C02", "c_answered": 7, "c_total": 7, "c_ratio": 1.0, "d_answered": 7, "d_total": 7, "d_ratio": 1.0, "d_closure_meta": null, "d_task_memory_answer_gap_closure": null, "d_closure_events": false},
+    {"qid": "C03", "c_answered": 6, "c_total": 6, "c_ratio": 1.0, "d_answered": 6, "d_total": 6, "d_ratio": 1.0, "d_closure_meta": null, "d_task_memory_answer_gap_closure": null, "d_closure_events": false},
+    {"qid": "C04", "c_answered": 6, "c_total": 6, "c_ratio": 1.0, "d_answered": 5, "d_total": 5, "d_ratio": 1.0, "d_closure_meta": null, "d_task_memory_answer_gap_closure": null, "d_closure_events": false}
+   ],
+   "d_env_answer_gap_closure_true": true,
+   "c_env_answer_gap_closure_false": true,
+   "triggered_runs": 0,
+   "total_runs": 4,
+   "triggered_definition_basis": "D 运行无 closure.research/rewrite/recheck 事件、closure_meta 与 task_memory.answer_gap_closure 均为 null；且 D 各题方面全部 answer_status=answered（无漏答），按 code 逻辑闭环不会触发，因此只能判定为“未触发”，不能从输出单独证明 close_answer_gaps 被调用过。",
+   "rescue_rate_computed": false,
+   "rescue_rate_reason": "无触发运行，按预注册无分母、不计算",
+   "c_ratio_mean": 1.0,
+   "d_ratio_mean": 1.0,
+   "answer_coverage_not_regress": true,
+   "check_reproduced": true
+  },
+  "blind": {
+   "scored": 15,
+   "expected": 15,
+   "missing": [],
+   "duplicate_anonymous_ids": [],
+   "batch_merge_matches_full_files": true,
+   "scores_consistent_with_dimension_mean": true,
+   "disputes_abs_gt_1": 0,
+   "adjudicated": 0,
+   "fabricated_count": 0,
+   "misrepresents_count": 0,
+   "evaluator_model_notes": "evaluator_1_batch_01 自报 deepseek-v4.1-flash，其余三批自报 opencode-go-chat-2/deepseek-v4.1-flash，同一模型写法差异；均为会话内子代理非真人评分。",
+   "bootstrap_seed_requested": 20261223,
+   "bootstrap_default_seed_in_script": 20261222,
+   "bootstrap_seed_effect": "两 seed 复算结果相同",
+   "plans": {
+    "plan111": {
+     "pair_qids": ["C01", "C02", "C03"],
+     "n_pairs": 3,
+     "total_deltas": [0.4, 0.1, 0.3],
+     "total_mean": 0.2667,
+     "total_lo": 0.1,
+     "total_hi": 0.4,
+     "positive": 3,
+     "equal": 0,
+     "negative": 0,
+     "professional_deltas": [0.5, 0.0, 0.0],
+     "professional_mean": 0.1667,
+     "professional_lo": 0.0,
+     "professional_hi": 0.5,
+     "threshold_ge_0": true
+    },
+    "plan115": {
+     "pair_qids": ["C01", "C02", "C03", "C04"],
+     "n_pairs": 4,
+     "total_deltas": [0.0, -0.3, 0.1, 0.2],
+     "total_mean": 0.0,
+     "total_lo": -0.2,
+     "total_hi": 0.15,
+     "positive": 2,
+     "equal": 1,
+     "negative": 1,
+     "professional_deltas": [0.0, -1.0, 0.0, 0.0],
+     "professional_mean": -0.25,
+     "professional_lo": -0.75,
+     "professional_hi": 0.0,
+     "threshold_ge_0": true
+    },
+    "plan117": {
+     "pair_qids": ["C01", "C02", "C03", "C04"],
+     "n_pairs": 4,
+     "total_deltas": [-0.1, 0.4, 0.0, -0.1],
+     "total_mean": 0.05,
+     "total_lo": -0.1,
+     "total_hi": 0.275,
+     "positive": 1,
+     "equal": 1,
+     "negative": 2,
+     "professional_deltas": [0.0, 1.0, 0.0, 0.0],
+     "professional_mean": 0.25,
+     "professional_lo": 0.0,
+     "professional_hi": 0.75,
+     "threshold_ge_minus_0_1": true
+    }
+   },
+   "matches_blind_summary": true,
+   "check_reproduced": true
+  },
+  "deterministic_checks": {
+   "total": 14,
+   "passed": 14,
+   "failed": 0,
+   "reproduced_pass": 14,
+   "arithmetic_mismatches": [],
+   "scope_corrections": [
+    "plan111_rescued_at_least_2_of_3_tasks 的及格线从原预注册 4/6 改为 2/3，是用户缩减样本后的比例换算，notes 与 check details 已写明，但属事后调整。",
+    "plan111_no_lost_evidence / answer_count_not_regress 只按每题证据层 covered 总数和已答总数比较，不是逐方面配对（方面每次重新生成）。",
+    "sample_is_15_runs_all_ok 本身不校验模型名/接口/日期一致性；本次独立复核补查，15 次一致。"
+   ]
+  }
+ },
+ "agreement_with_summaries": true,
+ "issues": [
+  {
+   "level": "保留",
+   "item": "词面审计的记录范围与实际改动范围不一致（不含计划 111，且混入范围外改动）",
+   "detail": "word_audit.json 写 range 为 e3aac7e..HEAD、811 行新增、0 命中；但独立核对提交拓扑发现计划 111 的三个产品提交（622afc3、8f3cda1、6168ecf）是 e3aac7e 的祖先，e3aac7e 已包含 fetch_coordinator.py 与 FETCH_SHARING 默认值，因此该 diff 实际不含计划 111 的产品改动，却包含计划 112/114/115/117/118/119/120 及 116 阶段二A 等非全部属于本轮 111/115/117 的改动。按提交组独立扫描 67 个考题实词：计划 111（213 行）、115（268 行）、117（425 行）、116 阶段二A（34 行，超出本次范围单列），以及从 plan111 开始前 4d408ef^ 到 HEAD 的全部产品新增（2364 行），均 0 命中，且无年份字面量和题型分支；结论“0 命中”成立，但审计记录范围标注不准确。"
+  },
+  {
+   "level": "保留",
+   "item": "样本从 72 次缩减为 15 次，判据门槛按比例下调且统计功效有限",
+   "detail": "用户 2026-12-23 裁定缩减为 15 次（A=3、B/C/D 各 4，均第 1 遍），run_manifest.json 的 sample_decision、evidence_notes_15.md 与 verify 脚本均如实写明。计划 111 原“6 题至少 4 题”门槛改为“3 题至少 2 题”；计划 115/117 原定 10 题×2 遍的样本量未达，配对仅 3–4 组、bootstrap 区间很宽（如 117 为 -0.10~+0.275，115 为 -0.20~+0.15）。结论只能算缩减版合并验收，notes 已注明不冒充原预注册全量达标。"
+  },
+  {
+   "level": "次要",
+   "item": "计划 117 闭环未触发缺乏独立记录，只能由环境开关与全部已答反推",
+   "detail": "4 次 D 运行 closure_meta 与 task_memory.answer_gap_closure 均为 null，timeline 无 closure.* 步骤。按产品实现，未触发时 close_answer_gaps 直接返回且不写 closure_meta，因此输出无法区分“调用后判定未触发”和“未调用”。结合 D 环境 ANSWER_GAP_CLOSURE=true、C 为 false 且 D 各题方面全部 answered（无漏答），判定“均未触发、不计算救回率”合理，notes 与任务栏已如实写明。"
+  },
+  {
+   "level": "次要",
+   "item": "run_manifest.json 残留旧 72 次计划字段 six_for_plan111",
+   "detail": "manifest 中 six_for_plan111 仍为 [C07,C08,C09,C10,C01,C02]，与本次 15 次样本（A 组 C01–C03）不符，也没有 C07–C10 结果；job_count=15、passes=1 与 sample_decision 正确。属旧字段残留，建议清理或标注为历史备注，避免误导。"
+  },
+  {
+   "level": "次要",
+   "item": "B 组开关关闭时账本 plan_source 为空串",
+   "detail": "B_plan_two_step 4 次运行 plan_source 均为 ''（不是 two_step），但 timeline 明确包含 plan.sub_queries=1 与 plan.coverage=1，路径可由时间线核验；属账本记录小缺口，不影响 14 项检查结论。"
+  },
+  {
+   "level": "提示",
+   "item": "盲评脚本 bootstrap 默认 seed 与本次要求的 seed 不同",
+   "detail": "blind_15/finalize_blind_exam.py 的 bootstrap_ci 默认 seed=20261222（旧批次残留），而 mapping.json 与本轮要求为 20261223。独立用 20261223 与 20261222 复算 3 组 total 与专业贴合均值/区间，数值完全相同，均与 blind_summary.json 一致。"
+  },
+  {
+   "level": "提示",
+   "item": "runs_index.json 的 elapsed_sec 只覆盖前 13 次",
+   "detail": "elapsed_sec=3117.1 约等于前 13 次墙钟之和，后补的 C03-A_fetch_off 与 C04-D_closure_on（run_remaining_15_stdout.txt 记录 419.6 秒）未计入；台账已写明“保留 13 次、补跑 2 次”，不影响样本完整性。"
+  },
+  {
+   "level": "提示",
+   "item": "D 组 C04 方面数为 5（C 组为 6），按比例口径判不回归",
+   "detail": "模型每次重新拆方面，C C04 为 6/6 已答、D C04 为 5/5 已答，已答比例均 1.0；按预注册“已答方面数÷方面总数”判据不回归成立，notes 已写“已答比例不降”。"
+  }
+ ],
+ "conclusion": "有保留通过"
+}

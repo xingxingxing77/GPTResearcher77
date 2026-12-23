@@ -1,0 +1,26 @@
+使用 json_repair 解析智能体 JSON 失败：TypeError: 'NoneType' object is not subscriptable
+Traceback (most recent call last):
+  File "E:\GPT Researcher\gpt_researcher\actions\agent_creator.py", line 118, in handle_json_error
+    parsed = json_repair.loads(response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_repair.py", line 253, in loads
+    return repair_json(
+           ^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_repair.py", line 213, in repair_json
+    parsed_json = parser.parse()
+                  ^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_parser.py", line 100, in parse
+    return self._parse_top_level(self.parse_json)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_parser.py", line 144, in _parse_top_level
+    json = parse_element()
+           ^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_parser.py", line 294, in parse_json
+    char = self.get_char_at()
+           ^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\json_repair\json_parser.py", line 393, in get_char_at
+    return self.json_str[self.index + count]
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+{"case_id": "B_plan_two_step-C03-p1-a1", "ok": true, "report_chars": 7513, "wall_seconds": 166.39, "error": null}

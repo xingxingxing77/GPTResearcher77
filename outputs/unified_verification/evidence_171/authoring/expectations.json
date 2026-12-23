@@ -1,0 +1,1465 @@
+{
+  "schema_version": "unified_verification_exam_v1",
+  "plan": "unified_111_115_117",
+  "authored_at": "2026-12-22T00:37:35+08:00",
+  "date": "2026-12-22",
+  "author": {
+    "role": "independent_question_author",
+    "model": "opencode-go-chat/deepseek-v4.1-flash"
+  },
+  "spec": {
+    "question_count": 10,
+    "regular_count": 6,
+    "irregular_shapes": [
+      "no_year",
+      "open_ended",
+      "english",
+      "multi_entity"
+    ],
+    "expected_facets_range": [
+      4,
+      6
+    ],
+    "shared_page_facets_min": 2,
+    "secondary_paragraph_facets_min": 2,
+    "absent_facets_min": 1,
+    "dossier_docs_range": [
+      3,
+      5
+    ],
+    "long_doc_min_chars": 1200
+  },
+  "questions": [
+    {
+      "qid": "C01",
+      "question": "云栖镇档案馆藏《通济桥修缮档案》记载，桥面石板更换要经过哪些工序，石料从哪里采运？档案对这次修缮的监工安排和总工期有什么记录，是否写到石工工钱按日结算的标准？",
+      "shape": "regular",
+      "domain": "历史档案",
+      "dossier_files": [
+        "dossier/C01/C01-D1.md",
+        "dossier/C01/C01-D2.md",
+        "dossier/C01/C01-D3.md"
+      ],
+      "dossier": [
+        {
+          "doc_id": "C01-D1",
+          "file": "dossier/C01/C01-D1.md",
+          "title": "通济桥修缮档案摘编"
+        },
+        {
+          "doc_id": "C01-D2",
+          "file": "dossier/C01/C01-D2.md",
+          "title": "《云栖县志·工役卷》摘抄"
+        },
+        {
+          "doc_id": "C01-D3",
+          "file": "dossier/C01/C01-D3.md",
+          "title": "通济桥修缮纪事碑阴抄本"
+        }
+      ],
+      "standard_answer": "桥面石板更换先用木橇撬起松动石板并逐块编号，抬到河滩浅水处刷洗晾干，按原缝回嵌，缝侧刷桐油后用桐油石灰勾缝；新补石板取自西岭青石场，由小船沿溪水运到桥埠再抬上桥面。监工由县工房书吏周允中与两名乡董轮值，每三日一轮并在桥头签押簿登记；工期自三月初五开工至五月廿三完工，共七十九日（含梅雨停工六日）。档案未写到石工工钱按日结算的标准。",
+      "evidence_locations": [
+        {
+          "doc": "C01-D1",
+          "location": "二、桥面石板更换工序；三、石料采运"
+        },
+        {
+          "doc": "C01-D2",
+          "location": "四、通济桥监工轮值"
+        },
+        {
+          "doc": "C01-D3",
+          "location": "三、工期记录"
+        }
+      ],
+      "expected_facets": [
+        {
+          "text": "桥面石板更换工序：先撬起松动石板并逐块编号，抬到河滩浅水处刷洗晾干，按原缝回嵌，缝侧刷桐油后用桐油石灰勾缝。",
+          "keywords": [
+            "撬起",
+            "编号",
+            "河滩",
+            "回嵌",
+            "桐油石灰"
+          ],
+          "evidence_location": "C01-D1《通济桥修缮档案摘编》二、桥面石板更换工序",
+          "absent": false
+        },
+        {
+          "text": "新补石板采自西岭青石场，由小船沿溪水运到桥埠，再抬上桥面。",
+          "keywords": [
+            "西岭青石场",
+            "小船",
+            "桥埠"
+          ],
+          "evidence_location": "C01-D1《通济桥修缮档案摘编》三、石料采运",
+          "absent": false
+        },
+        {
+          "text": "监工由县工房书吏周允中与两名乡董轮值，每三日一轮，并在桥头签押簿登记当值人。",
+          "keywords": [
+            "周允中",
+            "轮值监工",
+            "签押簿"
+          ],
+          "evidence_location": "C01-D2《云栖县志·工役卷》摘抄 四、通济桥监工轮值（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "工期自三月初五开工，五月廿三完工，共七十九日，其中梅雨停工六日。",
+          "keywords": [
+            "三月初五",
+            "五月廿三",
+            "七十九日"
+          ],
+          "evidence_location": "C01-D3《通济桥修缮纪事碑阴抄本》三、工期记录（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "石工工钱按日结算的标准。资料袋三篇均未提及工钱、日结或任何工价标准。",
+          "keywords": [
+            "工钱",
+            "日结",
+            "按日结算",
+            "日薪"
+          ],
+          "evidence_location": "C01-D1、C01-D2、C01-D3 全文均无相关内容",
+          "absent": true
+        }
+      ],
+      "shared_page_facets": [
+        {
+          "doc": "C01-D1",
+          "facets": [
+            0,
+            1
+          ],
+          "note": "工序与石料采运两方面的完整答案都位于同一篇《通济桥修缮档案摘编》的第二、三节。"
+        }
+      ],
+      "secondary_paragraph_facets": [
+        {
+          "doc": "C01-D2",
+          "location": "四、通济桥监工轮值（后段小节）",
+          "facets": [
+            2
+          ],
+          "note": "监工姓名、轮值方式与签押簿只出现在该篇后段的第四节。"
+        },
+        {
+          "doc": "C01-D3",
+          "location": "三、工期记录（后段小节）",
+          "facets": [
+            3
+          ],
+          "note": "开工日、完工日与总日数只出现在该篇后段的第三节。"
+        }
+      ],
+      "absent_facets": [
+        {
+          "facet_index": 4,
+          "text": "石工工钱按日结算的标准",
+          "absent": true
+        }
+      ],
+      "real_words": [
+        "云栖镇",
+        "通济桥",
+        "修缮档案",
+        "桥面石板",
+        "石工",
+        "监工",
+        "工钱"
+      ]
+    },
+    {
+      "qid": "C02",
+      "question": "青芦湿地自然保护区的年度水鸟监测方案规定，浅滩样线调查在什么时段进行，记录哪些行为？发现受伤水鸟时按什么流程处置？监测数据录入后如何核对和汇总，方案是否规定了水鸟环志编号的编码规则？",
+      "shape": "regular",
+      "domain": "生态环境",
+      "dossier_files": [
+        "dossier/C02/C02-D1.md",
+        "dossier/C02/C02-D2.md",
+        "dossier/C02/C02-D3.md"
+      ],
+      "dossier": [
+        {
+          "doc_id": "C02-D1",
+          "file": "dossier/C02/C02-D1.md",
+          "title": "青芦湿地水鸟监测方案（节选）"
+        },
+        {
+          "doc_id": "C02-D2",
+          "file": "dossier/C02/C02-D2.md",
+          "title": "青芦湿地救护站协作手册"
+        },
+        {
+          "doc_id": "C02-D3",
+          "file": "dossier/C02/C02-D3.md",
+          "title": "监测日志整理办法"
+        }
+      ],
+      "standard_answer": "浅滩样线调查在日出后两小时和日落前两小时进行，沿固定样线步行观察，记录觅食、栖息、飞行、理羽、警戒五类行为，每五分钟扫描一次。发现受伤水鸟时先安置在阴凉救护箱内，通知救护站值班员，转送前不得喂食、不得在伤口涂抹药物。录入后由两名记录员双人核对，缺失项注明原因，每周汇总一次。方案未规定水鸟环志编号的编码规则。",
+      "evidence_locations": [
+        {
+          "doc": "C02-D1",
+          "location": "二、调查时段与观察方法；三、行为记录"
+        },
+        {
+          "doc": "C02-D2",
+          "location": "四、现场处置流程"
+        },
+        {
+          "doc": "C02-D3",
+          "location": "三、核对与周报"
+        }
+      ],
+      "expected_facets": [
+        {
+          "text": "浅滩样线调查只在日出后两小时和日落前两小时进行，沿固定样线步行观察。",
+          "keywords": [
+            "日出后两小时",
+            "日落前两小时",
+            "固定样线步行"
+          ],
+          "evidence_location": "C02-D1《青芦湿地水鸟监测方案（节选）》二、调查时段与观察方法",
+          "absent": false
+        },
+        {
+          "text": "每次扫描记录觅食、栖息、飞行、理羽、警戒五类行为，每五分钟扫描一次。",
+          "keywords": [
+            "觅食",
+            "栖息",
+            "理羽",
+            "警戒",
+            "每五分钟扫描一次"
+          ],
+          "evidence_location": "C02-D1《青芦湿地水鸟监测方案（节选）》三、行为记录",
+          "absent": false
+        },
+        {
+          "text": "发现受伤水鸟先安置在阴凉救护箱内，通知救护站值班员，转送前不得喂食，也不得在伤口涂抹药物。",
+          "keywords": [
+            "阴凉救护箱",
+            "不得喂食",
+            "涂抹药物"
+          ],
+          "evidence_location": "C02-D2《青芦湿地救护站协作手册》四、现场处置流程（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "当日监测表录入后由两名记录员双人核对，缺失项注明原因，每周汇总一次交档案柜保存。",
+          "keywords": [
+            "双人核对",
+            "缺失项",
+            "每周汇总"
+          ],
+          "evidence_location": "C02-D3《监测日志整理办法》三、核对与周报（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "水鸟环志编号的编码规则。资料袋三篇均未提及环志、脚环或编号编码规则。",
+          "keywords": [
+            "环志",
+            "编码规则",
+            "脚环",
+            "旗标"
+          ],
+          "evidence_location": "C02-D1、C02-D2、C02-D3 全文均无相关内容",
+          "absent": true
+        }
+      ],
+      "shared_page_facets": [
+        {
+          "doc": "C02-D1",
+          "facets": [
+            0,
+            1
+          ],
+          "note": "调查时段与行为记录两方面的完整答案都位于同一篇《青芦湿地水鸟监测方案（节选）》的第二、三节。"
+        }
+      ],
+      "secondary_paragraph_facets": [
+        {
+          "doc": "C02-D2",
+          "location": "四、现场处置流程（后段小节）",
+          "facets": [
+            2
+          ],
+          "note": "阴凉救护箱、不得喂食与不得涂抹药物的规定只出现在该篇后段的第四节。"
+        },
+        {
+          "doc": "C02-D3",
+          "location": "三、核对与周报（后段小节）",
+          "facets": [
+            3
+          ],
+          "note": "双人核对、缺失项说明与每周汇总只出现在该篇后段的第三节。"
+        }
+      ],
+      "absent_facets": [
+        {
+          "facet_index": 4,
+          "text": "水鸟环志编号的编码规则",
+          "absent": true
+        }
+      ],
+      "real_words": [
+        "青芦湿地",
+        "自然保护区",
+        "浅滩样线",
+        "受伤水鸟",
+        "水鸟",
+        "环志编号"
+      ]
+    },
+    {
+      "qid": "C03",
+      "question": "岚屿材料暴露试验站对桥梁耐候钢试片做涂装时，表面处理要达到什么等级，底漆与面漆的涂装间隔怎样控制？年度检查包含哪些项目，试片在暴晒架上如何悬挂？资料是否给出涂层盐雾试验的箱内温度设定？",
+      "shape": "regular",
+      "domain": "材料工程",
+      "dossier_files": [
+        "dossier/C03/C03-D1.md",
+        "dossier/C03/C03-D2.md",
+        "dossier/C03/C03-D3.md"
+      ],
+      "dossier": [
+        {
+          "doc_id": "C03-D1",
+          "file": "dossier/C03/C03-D1.md",
+          "title": "耐候钢试片涂装作业规程"
+        },
+        {
+          "doc_id": "C03-D2",
+          "file": "dossier/C03/C03-D2.md",
+          "title": "暴露试片年度检查细则"
+        },
+        {
+          "doc_id": "C03-D3",
+          "file": "dossier/C03/C03-D3.md",
+          "title": "暴晒架布置与试片编号规则"
+        }
+      ],
+      "standard_answer": "表面处理采用喷砂除锈并达到Sa2.5级，表面粗糙度Rz 30–50微米；底漆与面漆间隔至少八小时且不超过四十八小时，相对湿度大于85%或板温低于露点3℃时不得施工。年度检查记录涂层起泡、锈点、干膜厚度、划格附着力与边缘锈蚀扩展长度。试片与水平面成45度角朝南悬挂，每排间距不小于三十厘米，上下两排错位布置。资料未给出涂层盐雾试验的箱内温度设定。",
+      "evidence_locations": [
+        {
+          "doc": "C03-D1",
+          "location": "二、表面处理；三、涂料配套与间隔"
+        },
+        {
+          "doc": "C03-D2",
+          "location": "四、年度检查项目与判定"
+        },
+        {
+          "doc": "C03-D3",
+          "location": "三、悬挂角度与朝向"
+        }
+      ],
+      "expected_facets": [
+        {
+          "text": "试片表面采用喷砂除锈达到Sa2.5级，表面粗糙度控制在Rz 30–50微米，喷砂后四小时内完成底漆涂装。",
+          "keywords": [
+            "喷砂除锈",
+            "Sa2.5",
+            "Rz 30–50 微米"
+          ],
+          "evidence_location": "C03-D1《耐候钢试片涂装作业规程》二、表面处理",
+          "absent": false
+        },
+        {
+          "text": "底漆与面漆间隔至少八小时且不超过四十八小时，相对湿度大于85%或板温低于露点3℃时不得施工。",
+          "keywords": [
+            "八小时",
+            "四十八小时",
+            "相对湿度大于85%"
+          ],
+          "evidence_location": "C03-D1《耐候钢试片涂装作业规程》三、涂料配套与间隔",
+          "absent": false
+        },
+        {
+          "text": "年度检查逐片记录涂层起泡、锈点、干膜厚度、划格附着力与边缘锈蚀扩展长度。",
+          "keywords": [
+            "涂层起泡",
+            "锈点",
+            "干膜厚度",
+            "划格附着力",
+            "边缘锈蚀扩展"
+          ],
+          "evidence_location": "C03-D2《暴露试片年度检查细则》四、年度检查项目与判定（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "试片与水平面成45度角朝南悬挂，每排间距不小于三十厘米，上下两排错位布置。",
+          "keywords": [
+            "45度角",
+            "朝南悬挂",
+            "错位布置"
+          ],
+          "evidence_location": "C03-D3《暴晒架布置与试片编号规则》三、悬挂角度与朝向（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "涂层盐雾试验的箱内温度设定。资料袋三篇均未提及盐雾试验或箱内温度。",
+          "keywords": [
+            "盐雾",
+            "箱内温度",
+            "喷雾温度"
+          ],
+          "evidence_location": "C03-D1、C03-D2、C03-D3 全文均无相关内容",
+          "absent": true
+        }
+      ],
+      "shared_page_facets": [
+        {
+          "doc": "C03-D1",
+          "facets": [
+            0,
+            1
+          ],
+          "note": "表面处理等级与底漆面漆间隔两方面的完整答案都位于同一篇《耐候钢试片涂装作业规程》的第二、三节。"
+        }
+      ],
+      "secondary_paragraph_facets": [
+        {
+          "doc": "C03-D2",
+          "location": "四、年度检查项目与判定（后段小节）",
+          "facets": [
+            2
+          ],
+          "note": "年度检查项目清单只出现在该篇后段的第四节。"
+        },
+        {
+          "doc": "C03-D3",
+          "location": "三、悬挂角度与朝向（后段小节）",
+          "facets": [
+            3
+          ],
+          "note": "45度角朝南、三十厘米间距与错位布置只出现在该篇后段的第三节。"
+        }
+      ],
+      "absent_facets": [
+        {
+          "facet_index": 4,
+          "text": "涂层盐雾试验的箱内温度设定",
+          "absent": true
+        }
+      ],
+      "real_words": [
+        "岚屿材料暴露试验站",
+        "耐候钢试片",
+        "底漆",
+        "面漆",
+        "暴晒架",
+        "盐雾试验"
+      ]
+    },
+    {
+      "qid": "C04",
+      "question": "苍岚山天文观测站的主望远镜每季度维护时，镜面清洗按什么步骤进行，驱动机构润滑要注意哪些事项？夜间值班交接有什么规定，观测数据归档有哪些要求？资料是否记载了圆顶空调的设定温度？",
+      "shape": "regular",
+      "domain": "天文观测",
+      "dossier_files": [
+        "dossier/C04/C04-D1.md",
+        "dossier/C04/C04-D2.md",
+        "dossier/C04/C04-D3.md"
+      ],
+      "dossier": [
+        {
+          "doc_id": "C04-D1",
+          "file": "dossier/C04/C04-D1.md",
+          "title": "主望远镜季度维护规程"
+        },
+        {
+          "doc_id": "C04-D2",
+          "file": "dossier/C04/C04-D2.md",
+          "title": "夜间观测值班细则"
+        },
+        {
+          "doc_id": "C04-D3",
+          "file": "dossier/C04/C04-D3.md",
+          "title": "观测数据归档办法"
+        }
+      ],
+      "standard_answer": "镜面清洗先用干燥氮气吹扫浮尘，再用无纺布蘸少量无水乙醇从中心向外螺旋擦拭，最后用光学检测灯检查残留水痕。驱动机构只使用低温合成润滑脂，加注前用无绒布擦去旧脂，加注量为齿槽的三分之一，严禁与锂基脂混用。夜间交接须提前十五分钟到岗，核对天窗开合状态、圆顶湿度读数、观测日志与钥匙，双方在交接簿签字。观测数据每夜在次日上午十点前备份到两台离线硬盘，分存观测室与档案室，并按季度抽读核验。资料未记载圆顶空调的设定温度。",
+      "evidence_locations": [
+        {
+          "doc": "C04-D1",
+          "location": "二、主镜清洗；三、驱动润滑"
+        },
+        {
+          "doc": "C04-D2",
+          "location": "四、交接程序"
+        },
+        {
+          "doc": "C04-D3",
+          "location": "三、备份与介质保管"
+        }
+      ],
+      "expected_facets": [
+        {
+          "text": "镜面清洗先用干燥氮气吹扫浮尘，再用无纺布蘸少量无水乙醇从中心向外螺旋擦拭，最后用光学检测灯检查残留水痕。",
+          "keywords": [
+            "干燥氮气",
+            "无纺布",
+            "无水乙醇",
+            "螺旋擦拭",
+            "光学检测灯"
+          ],
+          "evidence_location": "C04-D1《主望远镜季度维护规程》二、主镜清洗",
+          "absent": false
+        },
+        {
+          "text": "驱动机构只使用低温合成润滑脂，加注前用无绒布擦去旧脂，加注量为齿槽的三分之一，严禁与锂基脂混用。",
+          "keywords": [
+            "低温合成润滑脂",
+            "擦去旧脂",
+            "齿槽",
+            "锂基脂"
+          ],
+          "evidence_location": "C04-D1《主望远镜季度维护规程》三、驱动润滑",
+          "absent": false
+        },
+        {
+          "text": "夜间值班交接须提前十五分钟到岗，逐项核对天窗开合状态、圆顶湿度读数、观测日志与钥匙，双方在交接簿签字。",
+          "keywords": [
+            "提前十五分钟",
+            "天窗开合状态",
+            "圆顶湿度",
+            "交接簿签字"
+          ],
+          "evidence_location": "C04-D2《夜间观测值班细则》四、交接程序（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "每夜原始观测文件在次日上午十点前备份到两台离线硬盘，分存观测室与档案室，并按季度抽读核验。",
+          "keywords": [
+            "次日上午十点",
+            "两台离线硬盘",
+            "抽读核验"
+          ],
+          "evidence_location": "C04-D3《观测数据归档办法》三、备份与介质保管（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "圆顶空调的设定温度。资料袋三篇均未提及空调或设定温度。",
+          "keywords": [
+            "空调",
+            "设定温度",
+            "制冷"
+          ],
+          "evidence_location": "C04-D1、C04-D2、C04-D3 全文均无相关内容",
+          "absent": true
+        }
+      ],
+      "shared_page_facets": [
+        {
+          "doc": "C04-D1",
+          "facets": [
+            0,
+            1
+          ],
+          "note": "镜面清洗步骤与驱动润滑注意事项两方面的完整答案都位于同一篇《主望远镜季度维护规程》的第二、三节。"
+        }
+      ],
+      "secondary_paragraph_facets": [
+        {
+          "doc": "C04-D2",
+          "location": "四、交接程序（后段小节）",
+          "facets": [
+            2
+          ],
+          "note": "提前十五分钟到岗、核对四项内容与交接簿签字只出现在该篇后段的第四节。"
+        },
+        {
+          "doc": "C04-D3",
+          "location": "三、备份与介质保管（后段小节）",
+          "facets": [
+            3
+          ],
+          "note": "次日上午十点、两台离线硬盘与季度抽读核验只出现在该篇后段的第三节。"
+        }
+      ],
+      "absent_facets": [
+        {
+          "facet_index": 4,
+          "text": "圆顶空调的设定温度",
+          "absent": true
+        }
+      ],
+      "real_words": [
+        "苍岚山天文观测站",
+        "主望远镜",
+        "镜面清洗",
+        "驱动机构",
+        "夜间值班",
+        "圆顶",
+        "空调"
+      ]
+    },
+    {
+      "qid": "C05",
+      "question": "临江区社区卫生服务中心在夏秋季开展蚊媒密度监测时，选择哪些类型的点位，诱蚊诱卵器多久检查一次？查到阳性容器后如何处理，监测数据的上报时限是多少？工作手册是否写明白纹伊蚊抗药性检测的用药浓度？",
+      "shape": "regular",
+      "domain": "公共卫生",
+      "dossier_files": [
+        "dossier/C05/C05-D1.md",
+        "dossier/C05/C05-D2.md",
+        "dossier/C05/C05-D3.md"
+      ],
+      "dossier": [
+        {
+          "doc_id": "C05-D1",
+          "file": "dossier/C05/C05-D1.md",
+          "title": "蚊媒密度监测工作手册（夏秋季）"
+        },
+        {
+          "doc_id": "C05-D2",
+          "file": "dossier/C05/C05-D2.md",
+          "title": "社区蚊媒阳性容器处置指引"
+        },
+        {
+          "doc_id": "C05-D3",
+          "file": "dossier/C05/C05-D3.md",
+          "title": "监测数据汇总与报告制度"
+        }
+      ],
+      "standard_answer": "每个街道选择居民区、公园绿地、废品回收站、建筑工地和学校五类点位，每类至少三个监测点；诱蚊诱卵器每五天检查一次，记录积水、蚊卵和蚊幼数量。查到阳性容器后先将积水倒入专用收集桶，再用硬毛刷刷洗容器内壁，倒扣晾干，并在七天内复检一次。各监测点当日下班前报社区卫生服务中心，中心在次工作日中午前报区疾控中心，密度异常升高时即时电话报告。工作手册未写明白纹伊蚊抗药性检测的用药浓度。",
+      "evidence_locations": [
+        {
+          "doc": "C05-D1",
+          "location": "二、监测点位；三、诱蚊诱卵器检查"
+        },
+        {
+          "doc": "C05-D2",
+          "location": "四、阳性容器处置"
+        },
+        {
+          "doc": "C05-D3",
+          "location": "三、上报时限"
+        }
+      ],
+      "expected_facets": [
+        {
+          "text": "监测点位包括居民区、公园绿地、废品回收站、建筑工地和学校五类，每类至少三个监测点，点位间隔不少于两百米。",
+          "keywords": [
+            "居民区",
+            "公园绿地",
+            "废品回收站",
+            "建筑工地",
+            "五类点位"
+          ],
+          "evidence_location": "C05-D1《蚊媒密度监测工作手册（夏秋季）》二、监测点位",
+          "absent": false
+        },
+        {
+          "text": "诱蚊诱卵器每五天检查一次，记录器内积水、蚊卵和蚊幼数量，检查后补换清水。",
+          "keywords": [
+            "诱蚊诱卵器",
+            "每五天检查一次",
+            "积水",
+            "蚊卵",
+            "蚊幼"
+          ],
+          "evidence_location": "C05-D1《蚊媒密度监测工作手册（夏秋季）》三、诱蚊诱卵器检查",
+          "absent": false
+        },
+        {
+          "text": "阳性容器处置：先将积水倒入专用收集桶，再用硬毛刷刷洗容器内壁，倒扣晾干，七天内复检一次。",
+          "keywords": [
+            "专用收集桶",
+            "刷洗容器内壁",
+            "七天内复检"
+          ],
+          "evidence_location": "C05-D2《社区蚊媒阳性容器处置指引》四、阳性容器处置（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "各监测点当日下班前报社区卫生服务中心，中心在次工作日中午前报区疾控中心，异常升高时即时电话报告。",
+          "keywords": [
+            "当日下班前",
+            "次工作日中午前",
+            "区疾控中心",
+            "即时电话报告"
+          ],
+          "evidence_location": "C05-D3《监测数据汇总与报告制度》三、上报时限（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "白纹伊蚊抗药性检测的用药浓度。资料袋三篇均未提及抗药性、用药浓度或药敏内容。",
+          "keywords": [
+            "抗药性",
+            "用药浓度",
+            "药敏",
+            "耐药"
+          ],
+          "evidence_location": "C05-D1、C05-D2、C05-D3 全文均无相关内容",
+          "absent": true
+        }
+      ],
+      "shared_page_facets": [
+        {
+          "doc": "C05-D1",
+          "facets": [
+            0,
+            1
+          ],
+          "note": "监测点位类型与诱蚊诱卵器检查周期两方面的完整答案都位于同一篇《蚊媒密度监测工作手册（夏秋季）》的第二、三节。"
+        }
+      ],
+      "secondary_paragraph_facets": [
+        {
+          "doc": "C05-D2",
+          "location": "四、阳性容器处置（后段小节）",
+          "facets": [
+            2
+          ],
+          "note": "专用收集桶、刷洗容器内壁与七天内复检只出现在该篇后段的第四节。"
+        },
+        {
+          "doc": "C05-D3",
+          "location": "三、上报时限（后段小节）",
+          "facets": [
+            3
+          ],
+          "note": "当日下班前、次工作日中午前、区疾控中心与即时电话报告只出现在该篇后段的第三节。"
+        }
+      ],
+      "absent_facets": [
+        {
+          "facet_index": 4,
+          "text": "白纹伊蚊抗药性检测的用药浓度",
+          "absent": true
+        }
+      ],
+      "real_words": [
+        "临江区",
+        "社区卫生服务中心",
+        "蚊媒密度",
+        "诱蚊诱卵器",
+        "阳性容器",
+        "白纹伊蚊",
+        "抗药性",
+        "用药浓度"
+      ]
+    },
+    {
+      "qid": "C06",
+      "question": "望禾县稻作试验站的水稻育秧技术要点要求，种子播前如何处理，秧田水温如何管理？插秧前怎样炼苗，秧田排水沟如何设置？资料是否记录了育秧基质每袋的装填重量？",
+      "shape": "regular",
+      "domain": "农业种植",
+      "dossier_files": [
+        "dossier/C06/C06-D1.md",
+        "dossier/C06/C06-D2.md",
+        "dossier/C06/C06-D3.md"
+      ],
+      "dossier": [
+        {
+          "doc_id": "C06-D1",
+          "file": "dossier/C06/C06-D1.md",
+          "title": "水稻育秧技术要点"
+        },
+        {
+          "doc_id": "C06-D2",
+          "file": "dossier/C06/C06-D2.md",
+          "title": "秧田炼苗与移栽衔接办法"
+        },
+        {
+          "doc_id": "C06-D3",
+          "file": "dossier/C06/C06-D3.md",
+          "title": "秧田排水与围沟设置规范"
+        }
+      ],
+      "standard_answer": "播种前先将种子摊晒一天，用盐水选种捞去瘪粒，清水冲洗两遍后浸种二十四小时，再浸种催芽至露白。出苗前秧田水温保持二十五至二十八摄氏度，夜间低温加盖薄膜保温，晴天中午揭膜通风两小时。移栽前五至七天开始炼苗，先揭两端薄膜通风并逐日延长，移栽前两日停止补水，让秧苗叶色转淡、叶片挺实。秧田四周挖宽二十厘米、深十五厘米的围沟，每块田设两个排水口并装防虫网。资料未记录育秧基质每袋的装填重量。",
+      "evidence_locations": [
+        {
+          "doc": "C06-D1",
+          "location": "二、播前处理；三、水温管理"
+        },
+        {
+          "doc": "C06-D2",
+          "location": "四、炼苗步骤"
+        },
+        {
+          "doc": "C06-D3",
+          "location": "四、围沟与排水口设置"
+        }
+      ],
+      "expected_facets": [
+        {
+          "text": "播前先将种子摊晒一天，用盐水选种捞去瘪粒，清水冲洗两遍后浸种二十四小时，再浸种催芽至露白。",
+          "keywords": [
+            "摊晒一天",
+            "盐水选种",
+            "瘪粒",
+            "浸种催芽",
+            "露白"
+          ],
+          "evidence_location": "C06-D1《水稻育秧技术要点》二、播前处理",
+          "absent": false
+        },
+        {
+          "text": "出苗前秧田水温保持二十五至二十八摄氏度，夜间低温加盖薄膜保温，晴天中午揭膜通风两小时。",
+          "keywords": [
+            "二十五至二十八摄氏度",
+            "加盖薄膜",
+            "揭膜通风"
+          ],
+          "evidence_location": "C06-D1《水稻育秧技术要点》三、水温管理",
+          "absent": false
+        },
+        {
+          "text": "移栽前五至七天开始炼苗，先揭两端薄膜通风并逐日延长，移栽前两日停止补水，让秧苗叶色转淡、叶片挺实。",
+          "keywords": [
+            "前五至七天",
+            "两端薄膜通风",
+            "前两日停止补水",
+            "叶色转淡"
+          ],
+          "evidence_location": "C06-D2《秧田炼苗与移栽衔接办法》四、炼苗步骤（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "秧田四周挖宽二十厘米、深十五厘米的围沟，每块田设两个排水口并装防虫网。",
+          "keywords": [
+            "宽二十厘米",
+            "深十五厘米",
+            "两个排水口",
+            "防虫网"
+          ],
+          "evidence_location": "C06-D3《秧田排水与围沟设置规范》四、围沟与排水口设置（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "育秧基质每袋的装填重量。资料袋三篇均未提及育秧基质、每袋或装填重量。",
+          "keywords": [
+            "基质",
+            "每袋",
+            "装填重量"
+          ],
+          "evidence_location": "C06-D1、C06-D2、C06-D3 全文均无相关内容",
+          "absent": true
+        }
+      ],
+      "shared_page_facets": [
+        {
+          "doc": "C06-D1",
+          "facets": [
+            0,
+            1
+          ],
+          "note": "播前处理与水温管理两方面的完整答案都位于同一篇《水稻育秧技术要点》的第二、三节。"
+        }
+      ],
+      "secondary_paragraph_facets": [
+        {
+          "doc": "C06-D2",
+          "location": "四、炼苗步骤（后段小节）",
+          "facets": [
+            2
+          ],
+          "note": "前五至七天开始炼苗、两端薄膜通风、前两日停止补水与叶色转淡只出现在该篇后段的第四节。"
+        },
+        {
+          "doc": "C06-D3",
+          "location": "四、围沟与排水口设置（后段小节）",
+          "facets": [
+            3
+          ],
+          "note": "围沟宽深尺寸、两个排水口与防虫网只出现在该篇后段的第四节。"
+        }
+      ],
+      "absent_facets": [
+        {
+          "facet_index": 4,
+          "text": "育秧基质每袋的装填重量",
+          "absent": true
+        }
+      ],
+      "real_words": [
+        "望禾县稻作试验站",
+        "水稻育秧",
+        "种子",
+        "秧田",
+        "炼苗",
+        "排水沟",
+        "育秧基质"
+      ]
+    },
+    {
+      "qid": "C07",
+      "question": "澄江市中心城区慢行系统规划提出，跨河步行桥选址优先考虑哪些条件，桥面净宽和纵坡控制在什么范围？共享单车停放区怎样分类，慢行交叉口有哪些安全要求？规划是否规定了夜间照明的最低照度标准？",
+      "shape": "no_year",
+      "domain": "交通规划",
+      "dossier_files": [
+        "dossier/C07/C07-D1.md",
+        "dossier/C07/C07-D2.md",
+        "dossier/C07/C07-D3.md"
+      ],
+      "dossier": [
+        {
+          "doc_id": "C07-D1",
+          "file": "dossier/C07/C07-D1.md",
+          "title": "中心城区慢行系统规划·步行桥专章"
+        },
+        {
+          "doc_id": "C07-D2",
+          "file": "dossier/C07/C07-D2.md",
+          "title": "共享单车停放区设置指引"
+        },
+        {
+          "doc_id": "C07-D3",
+          "file": "dossier/C07/C07-D3.md",
+          "title": "慢行交叉口安全设计要点"
+        }
+      ],
+      "standard_answer": "跨河步行桥选址优先连接两岸公交站点、学校与滨河绿道，避开河道行洪断面收窄处，并预留无障碍坡道用地。桥面净宽不小于四米，纵坡不大于百分之二点五，连续坡长超过六十米时设置不小于一点五米深的休息平台。共享单车停放区分为轨道站点接驳区、社区日常停放区和景区临时停放区，接驳区布设在轨道出入口步行两百米范围内，景区临时停放区可在节假日增设移动围栏。慢行交叉口应设置减速提示带、反光道钉和让行标志，转角处清除遮挡视线的灌木并保持铺装颜色连续。规划未规定夜间照明的最低照度标准。",
+      "evidence_locations": [
+        {
+          "doc": "C07-D1",
+          "location": "二、选址原则；三、桥面几何标准"
+        },
+        {
+          "doc": "C07-D2",
+          "location": "四、分类管理"
+        },
+        {
+          "doc": "C07-D3",
+          "location": "三、减速与警示设施"
+        }
+      ],
+      "expected_facets": [
+        {
+          "text": "跨河步行桥选址优先连接两岸公交站点、学校与滨河绿道，桥位避开河道行洪断面收窄处，并预留无障碍坡道用地。",
+          "keywords": [
+            "公交站点",
+            "学校",
+            "滨河绿道",
+            "行洪断面收窄处"
+          ],
+          "evidence_location": "C07-D1《中心城区慢行系统规划·步行桥专章》二、选址原则",
+          "absent": false
+        },
+        {
+          "text": "桥面净宽不小于四米，纵坡不大于百分之二点五，连续坡长超过六十米时设置休息平台，平台深度不小于一点五米。",
+          "keywords": [
+            "桥面净宽不小于四米",
+            "纵坡不大于百分之二点五",
+            "休息平台"
+          ],
+          "evidence_location": "C07-D1《中心城区慢行系统规划·步行桥专章》三、桥面几何标准",
+          "absent": false
+        },
+        {
+          "text": "停放区分为轨道站点接驳区、社区日常停放区和景区临时停放区三类，接驳区布设在轨道出入口步行两百米范围内，景区临时停放区在节假日可增设移动围栏。",
+          "keywords": [
+            "轨道站点接驳区",
+            "社区日常停放区",
+            "景区临时停放区",
+            "步行两百米",
+            "移动围栏"
+          ],
+          "evidence_location": "C07-D2《共享单车停放区设置指引》四、分类管理（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "骑行道与步行道交叉口应设置减速提示带、反光道钉和让行标志，转角处清除遮挡视线的灌木，并保持铺装颜色连续。",
+          "keywords": [
+            "减速提示带",
+            "反光道钉",
+            "让行标志",
+            "铺装颜色连续"
+          ],
+          "evidence_location": "C07-D3《慢行交叉口安全设计要点》三、减速与警示设施（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "夜间照明的最低照度标准。资料袋三篇均未提及照度、勒克斯或照明标准。",
+          "keywords": [
+            "照度",
+            "勒克斯",
+            "lux",
+            "照明标准",
+            "路灯"
+          ],
+          "evidence_location": "C07-D1、C07-D2、C07-D3 全文均无相关内容",
+          "absent": true
+        }
+      ],
+      "shared_page_facets": [
+        {
+          "doc": "C07-D1",
+          "facets": [
+            0,
+            1
+          ],
+          "note": "步行桥选址条件与桥面净宽纵坡两方面的完整答案都位于同一篇《中心城区慢行系统规划·步行桥专章》的第二、三节。"
+        }
+      ],
+      "secondary_paragraph_facets": [
+        {
+          "doc": "C07-D2",
+          "location": "四、分类管理（后段小节）",
+          "facets": [
+            2
+          ],
+          "note": "三类停放区名称、接驳区两百米范围与景区移动围栏只出现在该篇后段的第四节。"
+        },
+        {
+          "doc": "C07-D3",
+          "location": "三、减速与警示设施（后段小节）",
+          "facets": [
+            3
+          ],
+          "note": "减速提示带、反光道钉、让行标志与铺装颜色连续只出现在该篇后段的第三节。"
+        }
+      ],
+      "absent_facets": [
+        {
+          "facet_index": 4,
+          "text": "夜间照明的最低照度标准",
+          "absent": true
+        }
+      ],
+      "real_words": [
+        "澄江市",
+        "中心城区",
+        "慢行系统",
+        "跨河步行桥",
+        "共享单车",
+        "慢行交叉口",
+        "照度标准"
+      ]
+    },
+    {
+      "qid": "C08",
+      "question": "东岭方言志编纂组记录峒话时，如何确定发音合作人，记音和标调采用什么做法？编纂组怎样处理同一词条的异读，词典正文按什么顺序排列？资料是否说明峒话使用者的总人数？",
+      "shape": "open_ended",
+      "domain": "语言学",
+      "dossier_files": [
+        "dossier/C08/C08-D1.md",
+        "dossier/C08/C08-D2.md",
+        "dossier/C08/C08-D3.md"
+      ],
+      "dossier": [
+        {
+          "doc_id": "C08-D1",
+          "file": "dossier/C08/C08-D1.md",
+          "title": "东岭方言志编纂工作方案"
+        },
+        {
+          "doc_id": "C08-D2",
+          "file": "dossier/C08/C08-D2.md",
+          "title": "峒话词条异读处理细则"
+        },
+        {
+          "doc_id": "C08-D3",
+          "file": "dossier/C08/C08-D3.md",
+          "title": "东岭方言词典编排体例"
+        }
+      ],
+      "standard_answer": "发音合作人从三代以上本地居住、日常以峒话交流且口齿清楚的居民中遴选，每个调查村至少两名，按老年、中年、青年三个年龄层各取一人。记音采用国际音标宽式记音，声调采用五度标记法，每个字音记录例词并现场录音。同一词条有异读时先核实使用场合差异，正文分列主读与又读，不作合并，也不随意取舍，并注明提供人编号。词典正文按韵母分部，同韵母按声母顺序，同声母再按声调次序排列，轻声词另列附表。资料未说明峒话使用者的总人数。",
+      "evidence_locations": [
+        {
+          "doc": "C08-D1",
+          "location": "二、发音合作人确定；三、记音与标调"
+        },
+        {
+          "doc": "C08-D2",
+          "location": "四、主读与又读处理"
+        },
+        {
+          "doc": "C08-D3",
+          "location": "三、正文排序"
+        }
+      ],
+      "expected_facets": [
+        {
+          "text": "发音合作人从三代以上本地居住、日常以峒话交流且口齿清楚的居民中遴选，每个调查村至少两名，按老年、中年、青年三个年龄层各取一人。",
+          "keywords": [
+            "三代以上",
+            "峒话交流",
+            "每个调查村至少两名",
+            "老年、中年、青年"
+          ],
+          "evidence_location": "C08-D1《东岭方言志编纂工作方案》二、发音合作人确定",
+          "absent": false
+        },
+        {
+          "text": "记音采用国际音标宽式记音，声调采用五度标记法，每个字音记录例词并现场录音。",
+          "keywords": [
+            "国际音标宽式记音",
+            "五度标记法",
+            "现场录音"
+          ],
+          "evidence_location": "C08-D1《东岭方言志编纂工作方案》三、记音与标调",
+          "absent": false
+        },
+        {
+          "text": "同一词条有异读时先核实使用场合差异，正文分列主读与又读，不作合并，也不随意取舍，并注明提供人编号。",
+          "keywords": [
+            "主读与又读",
+            "提供人编号",
+            "不作合并"
+          ],
+          "evidence_location": "C08-D2《峒话词条异读处理细则》四、主读与又读处理（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "词典正文按韵母分部，同韵母按声母顺序排列，同声母再按声调次序排列，轻声词另列附表。",
+          "keywords": [
+            "按韵母分部",
+            "按声母顺序",
+            "按声调次序",
+            "轻声词"
+          ],
+          "evidence_location": "C08-D3《东岭方言词典编排体例》三、正文排序（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "峒话使用者的总人数。资料袋三篇均未提及总人数或使用人口。",
+          "keywords": [
+            "总人数",
+            "使用人口",
+            "人数"
+          ],
+          "evidence_location": "C08-D1、C08-D2、C08-D3 全文均无相关内容",
+          "absent": true
+        }
+      ],
+      "shared_page_facets": [
+        {
+          "doc": "C08-D1",
+          "facets": [
+            0,
+            1
+          ],
+          "note": "发音合作人确定与记音标调两方面的完整答案都位于同一篇《东岭方言志编纂工作方案》的第二、三节。"
+        }
+      ],
+      "secondary_paragraph_facets": [
+        {
+          "doc": "C08-D2",
+          "location": "四、主读与又读处理（后段小节）",
+          "facets": [
+            2
+          ],
+          "note": "主读与又读分列、不作合并与提供人编号只出现在该篇后段的第四节。"
+        },
+        {
+          "doc": "C08-D3",
+          "location": "三、正文排序（后段小节）",
+          "facets": [
+            3
+          ],
+          "note": "按韵母分部、按声母顺序、按声调次序与轻声词附表只出现在该篇后段的第三节。"
+        }
+      ],
+      "absent_facets": [
+        {
+          "facet_index": 4,
+          "text": "峒话使用者的总人数",
+          "absent": true
+        }
+      ],
+      "real_words": [
+        "东岭",
+        "方言志编纂组",
+        "峒话",
+        "发音合作人",
+        "记音",
+        "标调",
+        "异读",
+        "词典正文"
+      ]
+    },
+    {
+      "qid": "C09",
+      "question": "How does Harborview Museum's conservation manual specify the cleaning and stabilization of its lacquered wooden sea chest, and what environmental conditions are required for its display case? What does the manual say about documenting treatments, and does it give the chest's acquisition price?",
+      "shape": "english",
+      "domain": "博物馆藏品",
+      "dossier_files": [
+        "dossier/C09/C09-D1.md",
+        "dossier/C09/C09-D2.md",
+        "dossier/C09/C09-D3.md"
+      ],
+      "dossier": [
+        {
+          "doc_id": "C09-D1",
+          "file": "dossier/C09/C09-D1.md",
+          "title": "Harborview Museum Lacquered Wooden Sea Chest Conservation Manual"
+        },
+        {
+          "doc_id": "C09-D2",
+          "file": "dossier/C09/C09-D2.md",
+          "title": "Display Case Environmental Specification"
+        },
+        {
+          "doc_id": "C09-D3",
+          "file": "dossier/C09/C09-D3.md",
+          "title": "Treatment Documentation Procedure"
+        }
+      ],
+      "standard_answer": "For cleaning, the manual specifies a dry soft dust brush followed by cotton swabs dampened with deionized water, changed often, with no solvents or abrasive cloths, all done under raking light. Lifted lacquer edges are stabilized with dilute rabbit-skin glue applied with a fine sable brush, covered with silicone release film and weighted for 24 hours. The display case must be kept at 18–20 °C, 50–55% relative humidity, and no more than 50 lux with UV filtered glazing. Treatment records must be completed within five working days as a condition report with before-and-after photographs, a materials list, and a signed treatment statement filed in the object file. The manual does not give the chest's acquisition price.",
+      "evidence_locations": [
+        {
+          "doc": "C09-D1",
+          "location": "2. Cleaning; 3. Stabilization"
+        },
+        {
+          "doc": "C09-D2",
+          "location": "4. Environmental Set Points"
+        },
+        {
+          "doc": "C09-D3",
+          "location": "4. Treatment Report Contents"
+        }
+      ],
+      "expected_facets": [
+        {
+          "text": "Cleaning uses a dry soft dust brush, then cotton swabs dampened with deionized water changed often, with no solvents or abrasive cloths, under raking light.",
+          "keywords": [
+            "soft dust brush",
+            "cotton swab",
+            "deionized water",
+            "raking light"
+          ],
+          "evidence_location": "C09-D1 Section 2. Cleaning",
+          "absent": false
+        },
+        {
+          "text": "Lifted lacquer edges are consolidated with dilute rabbit-skin glue applied with a fine sable brush, covered with silicone release film and weighted for 24 hours.",
+          "keywords": [
+            "rabbit-skin glue",
+            "fine sable brush",
+            "silicone release film",
+            "24 hours"
+          ],
+          "evidence_location": "C09-D1 Section 3. Stabilization",
+          "absent": false
+        },
+        {
+          "text": "Display case conditions: 18–20 °C, 50–55% relative humidity, illumination no more than 50 lux, and UV filtered glazing.",
+          "keywords": [
+            "18–20 °C",
+            "50–55%",
+            "50 lux",
+            "UV filtered"
+          ],
+          "evidence_location": "C09-D2 Section 4. Environmental Set Points (late section)",
+          "absent": false
+        },
+        {
+          "text": "Within five working days the conservator completes a condition report with before-and-after photographs, a materials list, and a signed treatment statement, filed in the object file.",
+          "keywords": [
+            "five working days",
+            "condition report",
+            "before-and-after photographs",
+            "materials list",
+            "object file"
+          ],
+          "evidence_location": "C09-D3 Section 4. Treatment Report Contents (late section)",
+          "absent": false
+        },
+        {
+          "text": "The chest's acquisition price. None of the three dossier documents mentions acquisition, purchase, price, or cost.",
+          "keywords": [
+            "acquisition price",
+            "purchase price",
+            "cost",
+            "price",
+            "acquisition"
+          ],
+          "evidence_location": "C09-D1, C09-D2, C09-D3 full text has no related content",
+          "absent": true
+        }
+      ],
+      "shared_page_facets": [
+        {
+          "doc": "C09-D1",
+          "facets": [
+            0,
+            1
+          ],
+          "note": "Cleaning and stabilization answers are both fully given in Sections 2 and 3 of the same conservation manual."
+        }
+      ],
+      "secondary_paragraph_facets": [
+        {
+          "doc": "C09-D2",
+          "location": "Section 4. Environmental Set Points (late section)",
+          "facets": [
+            2
+          ],
+          "note": "The temperature, humidity, 50 lux, and UV filtered requirements appear only in Section 4 near the end."
+        },
+        {
+          "doc": "C09-D3",
+          "location": "Section 4. Treatment Report Contents (late section)",
+          "facets": [
+            3
+          ],
+          "note": "The five-working-day deadline, condition report, before-and-after photographs, materials list, and object file appear only in Section 4 near the end."
+        }
+      ],
+      "absent_facets": [
+        {
+          "facet_index": 4,
+          "text": "the chest's acquisition price",
+          "absent": true
+        }
+      ],
+      "real_words": [
+        "Harborview Museum",
+        "lacquered wooden sea chest",
+        "conservation manual",
+        "display case",
+        "acquisition price"
+      ]
+    },
+    {
+      "qid": "C10",
+      "question": "北屿潮汐电站与南屏地热电站在机组检修周期和并网调度方式上有什么不同？南屏地热电站的冷却水源来自哪里，资料是否分别给出两座电站的年发电量目标？",
+      "shape": "multi_entity",
+      "domain": "能源设施",
+      "dossier_files": [
+        "dossier/C10/C10-D1.md",
+        "dossier/C10/C10-D2.md",
+        "dossier/C10/C10-D3.md"
+      ],
+      "dossier": [
+        {
+          "doc_id": "C10-D1",
+          "file": "dossier/C10/C10-D1.md",
+          "title": "市域清洁能源电站运行月报摘编"
+        },
+        {
+          "doc_id": "C10-D2",
+          "file": "dossier/C10/C10-D2.md",
+          "title": "并网调度与功率申报细则"
+        },
+        {
+          "doc_id": "C10-D3",
+          "file": "dossier/C10/C10-D3.md",
+          "title": "南屏地热电站公用系统说明"
+        }
+      ],
+      "standard_answer": "北屿潮汐电站利用每月小潮期停机检修，每季度一次，检查机组叶片、闸门与导流罩，单次停机不超过三天；南屏地热电站每半年停井检修一次，做回灌井洗井、换热器清洗与井口阀门检查，安排在非供暖季。调度上，北屿潮汐电站按潮汐预报提前一日向市调申报次日出力曲线并在涨落潮切换时段预留调节余量；南屏地热电站作为基荷机组按月度计划上报，日内仅做小幅调整，超过百分之五需重新申报。南屏地热电站冷却水取自站区北侧人工蓄水池，采用闭式循环，蒸发损失后由备用井补充井水。资料未分别给出两座电站的年发电量目标。",
+      "evidence_locations": [
+        {
+          "doc": "C10-D1",
+          "location": "二、北屿潮汐电站检修安排；三、南屏地热电站检修安排"
+        },
+        {
+          "doc": "C10-D2",
+          "location": "四、申报与调整方式"
+        },
+        {
+          "doc": "C10-D3",
+          "location": "三、冷却水源与循环"
+        }
+      ],
+      "expected_facets": [
+        {
+          "text": "北屿潮汐电站利用每月小潮期停机检修，每季度一次，检查机组叶片、闸门与导流罩，单次停机不超过三天。",
+          "keywords": [
+            "小潮期",
+            "每季度",
+            "叶片",
+            "导流罩",
+            "不超过三天"
+          ],
+          "evidence_location": "C10-D1《市域清洁能源电站运行月报摘编》二、北屿潮汐电站检修安排",
+          "absent": false
+        },
+        {
+          "text": "南屏地热电站每半年停井检修一次，主要做回灌井洗井、换热器清洗和井口阀门检查，检修安排在非供暖季。",
+          "keywords": [
+            "每半年",
+            "回灌井洗井",
+            "换热器清洗",
+            "非供暖季"
+          ],
+          "evidence_location": "C10-D1《市域清洁能源电站运行月报摘编》三、南屏地热电站检修安排",
+          "absent": false
+        },
+        {
+          "text": "北屿潮汐电站按潮汐预报提前一日向市调申报次日出力曲线，在涨落潮切换时段预留调节余量；南屏地热电站作为基荷机组按月度计划上报，日内小幅调整，调整幅度超过百分之五需重新申报。",
+          "keywords": [
+            "提前一日",
+            "潮汐预报",
+            "调节余量",
+            "基荷机组",
+            "按月度计划上报",
+            "百分之五"
+          ],
+          "evidence_location": "C10-D2《并网调度与功率申报细则》四、申报与调整方式（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "南屏地热电站冷却水取自站区北侧人工蓄水池，采用闭式循环，仅在蒸发损失后由一口备用井补充井水。",
+          "keywords": [
+            "人工蓄水池",
+            "闭式循环",
+            "备用井"
+          ],
+          "evidence_location": "C10-D3《南屏地热电站公用系统说明》三、冷却水源与循环（后段小节）",
+          "absent": false
+        },
+        {
+          "text": "两座电站的年发电量目标。资料袋三篇均未提及年发电量或发电量目标。",
+          "keywords": [
+            "年发电量",
+            "发电量目标",
+            "年度发电量目标",
+            "电量目标"
+          ],
+          "evidence_location": "C10-D1、C10-D2、C10-D3 全文均无相关内容",
+          "absent": true
+        }
+      ],
+      "shared_page_facets": [
+        {
+          "doc": "C10-D1",
+          "facets": [
+            0,
+            1
+          ],
+          "note": "北屿潮汐电站与南屏地热电站的检修周期与内容两方面的完整答案都位于同一篇《市域清洁能源电站运行月报摘编》的第二、三节。"
+        }
+      ],
+      "secondary_paragraph_facets": [
+        {
+          "doc": "C10-D2",
+          "location": "四、申报与调整方式（后段小节）",
+          "facets": [
+            2
+          ],
+          "note": "两站并网申报与调整方式的差异只出现在该篇后段的第四节。"
+        },
+        {
+          "doc": "C10-D3",
+          "location": "三、冷却水源与循环（后段小节）",
+          "facets": [
+            3
+          ],
+          "note": "人工蓄水池、闭式循环与备用井补水只出现在该篇后段的第三节。"
+        }
+      ],
+      "absent_facets": [
+        {
+          "facet_index": 4,
+          "text": "两座电站的年发电量目标",
+          "absent": true
+        }
+      ],
+      "real_words": [
+        "北屿潮汐电站",
+        "南屏地热电站",
+        "机组检修",
+        "并网调度",
+        "冷却水源",
+        "年发电量目标"
+      ]
+    }
+  ]
+}

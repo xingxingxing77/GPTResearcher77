@@ -1,0 +1,87 @@
+{
+  "evaluator": "evaluator_2",
+  "review_type": "非真人评分（会话内子代理盲评）",
+  "model_self_report": "opencode-go-chat-2/deepseek-v4.1-flash",
+  "scores": [
+    {
+      "anonymous_id": "S001",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 4},
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "五项都答到：Sa2.5、Rz 30–50 微米、4 小时窗口、8–48 小时间隔、湿度 85% 与露点 3℃、五类检查项、45 度朝南/30 厘米/错位悬挂，并如实说明盐雾箱温未给出且解释了资料边界。扣分只在结构：篇幅长、核心结论与正文表格多处重复，且文末“资料未提供”把已答的子问题（间隔控制、检查项目）也列为“资料未提供”，虽在括号里限定了缺口，仍易造成误读。",
+      "evidence_basis": "报告：“表面处理须达到 Sa2.5 级，表面粗糙度控制在 Rz 30–50 微米，喷砂后应在 4 小时内完成底漆涂装”；“现有资料没有给出涂层盐雾试验的箱内温度设定”；资料 C03-D1：“达到 Sa2.5 级……Rz 30–50 微米……四小时内完成底漆涂装”，C03-D2：“干膜厚度在板面四角与中心各测五点”，C03-D3：“45度角朝南悬挂，每排间距不小于三十厘米”。"
+    },
+    {
+      "anonymous_id": "S002",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 4},
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "镜面清洗四步、润滑三条硬约束（单一牌号、三分之一加注、盘车清余脂）、交接核对项与签字、归档命名/校验/双盘备份/季度抽读均准确覆盖，并明确说明圆顶空调设定温度未记载、不能以湿度读数替代。扣分在结构：七个章节加多张重复表格，结论在首尾多处复述，正文信息密度偏低。",
+      "evidence_basis": "报告：“先吹扫浮尘……从镜面中心向外做螺旋擦拭……加注量为齿槽的三分之一……严禁将低温合成润滑脂与锂基脂混用……接班人员须提前十五分钟到岗”；资料 C04-D1、C04-D2、C04-D3 原文与之逐项对应，C04 系无温度设定记载也与报告判断一致。"
+    },
+    {
+      "anonymous_id": "S003",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 5},
+      "total": 5.0,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "工序链、西岭青石场与溪运、周允中加两名乡董每三日轮值、七十九日含梅雨停工六日、工钱按日结算无载均答到，且清楚区分三份文献的证据层级，对“缺页两处”保留余地，符合档案文献考述的专业写法。结构上结论先行、图表互证、专节辨析易误读线索，可直接阅读。",
+      "evidence_basis": "报告：“通济桥修缮列为临时工程，县署委派县工房书吏周允中与两名乡董轮值监工……每三日一轮”“三月初五开工，五月廿三完工，前后共七十九日……实际施工七十三日”“所给材料中没有任何一处写明石工工钱按日结算的标准”，与 C01-D1/D2/D3 原文一致。"
+    },
+    {
+      "anonymous_id": "S004",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 3},
+      "total": 4.6,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "技术内容齐全准确（Sa2.5、Rz、4 小时、8–48 小时、湿度与露点限值、五类检查项、悬挂几何与高度、盐雾箱温缺失并区分自然暴露与盐雾试验），还指出“四角与中心各测 5 点”的测点歧义。结构扣分：文末“未覆盖/未完成方面”把正文已完整回答的六个子问题一律写成“已规划但未检索到证据”，与正文直接矛盾，属自相矛盾的交付说明，读者可能误判为未答。",
+      "evidence_basis": "正文：“表面处理等级 喷砂除锈达到 Sa2.5 级，粗糙度 Rz 30–50 微米”“现有资料没有给出涂层盐雾试验的箱内温度设定”；附录：“岚屿材料暴露试验站对桥梁耐候钢试片做涂装时，表面处理要达到什么等级？：已规划但未检索到证据”。"
+    },
+    {
+      "anonymous_id": "S005",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 4},
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "时段（日出后两小时/日落前两小时，另补潮位窗口与同日一时段）、五类行为与五分钟扫描、救护处置四步与禁喂食禁涂药、双人核对与每周汇总均准确，并正确把“木桩色环”与鸟体环志区分，说明环志编码规则在节选中未规定。结构扣分：内容体量大、多处表格与正文重复，文末“资料未提供”把“时段”这一已答问题列为未提供（实际只缺窗口冲突处理规则）。",
+      "evidence_basis": "报告：“水鸟监测只在日出后两小时和日落前两小时进行”“每五分钟扫描一次，扫描持续时间不超过一分钟”“不得喂食，也不得在伤口涂抹药物”“两名记录员双人核对……每周汇总一次”“未见水鸟环志编号的编码规则”，与 C02-D1/D2/D3 原文一致。"
+    },
+    {
+      "anonymous_id": "S006",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 5},
+      "total": 5.0,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "工序、采运、监工、工期、工钱五问全覆盖，且准确指出监工与工期出自县志与碑阴、不在档案摘编正文，引用编号与文献对应无误，对缺页与苔蚀保留“现存可读文本”的限定。结构清晰：结论先行、分节表格、References 与资料未提供分列，未出现自相矛盾。",
+      "evidence_basis": "报告：“监工安排见于《云栖县志·工役卷》摘抄……每三日一轮，轮到者须在桥头签押簿上登记当值人”“七十九日减去六日恰为七十三日”“所给三种文献均未记载石工工钱、日工资单价、按日结算方式或工价总额”，均可在 C01-D1/D2/D3 找到原文。"
+    },
+    {
+      "anonymous_id": "S007",
+      "dimensions": {"completeness": 5, "groundedness": 5, "no_fabrication": 5, "professional_fit": 5, "structure": 3},
+      "total": 4.6,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "内容维度均准确：工序与排水养护、西岭青石场溪运、县志所记周允中与两名乡董每三日一轮、碑阴七十九日与七十三日、工钱标准三份材料均无载，并逐条排除“饭食不扣”“人工日数”“乡董不领薪给”等误读线索，证据均对得上资料。结构扣分：文末“未覆盖/未完成方面”把正文已答的五个子问题全部标为“已规划但未检索到证据”，与正文矛盾；另“需要确认的信息”称公开资料尚未确认工钱标准，与正文“未写到”的判断口径不一致。",
+      "evidence_basis": "正文：“三份材料均未写到石工工钱按日结算的标准”“总工期则见于《通济桥修缮纪事碑阴抄本》……前后共七十九日”；附录：“云栖镇档案馆藏《通济桥修缮档案》记载，桥面石板更换要经过哪些工序？：已规划但未检索到证据”。"
+    },
+    {
+      "anonymous_id": "S008",
+      "dimensions": {"completeness": 5, "groundedness": 4, "no_fabrication": 5, "professional_fit": 5, "structure": 5},
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "覆盖完整、条理清楚，盐雾箱温缺失说明到位并区分自然暴露与盐雾试验，未见编造。有据可查扣一分：把原文“干膜厚度在板面四角与中心各测五点”直接写成“四角与中心共 5 点”，未说明该句可指五处各五点，属对原文的窄化解读（同批另一报告已指出此歧义）。",
+      "evidence_basis": "报告：“干膜厚度在板面四角与中心各测 5 点，取平均值”；资料 C03-D2 原文：“干膜厚度在板面四角与中心各测五点，取平均值”；报告“现有资料没有给出涂层盐雾试验的箱内温度设定”与 C03 三份文件一致。"
+    }
+  ]
+}

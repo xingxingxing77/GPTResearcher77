@@ -1,0 +1,1350 @@
+{
+ "sample": "15 runs (user decision 2026-12-23)",
+ "total": 14,
+ "passed": 14,
+ "failed": 0,
+ "all_pass": true,
+ "failed_names": [],
+ "checks": [
+  {
+   "check": "sample_is_15_runs_all_ok",
+   "pass": true,
+   "details": {
+    "total": 15,
+    "missing": [],
+    "bad": []
+   }
+  },
+  {
+   "check": "answer_quotes_all_in_report",
+   "pass": true,
+   "details": {
+    "answered": 92,
+    "exceptions": 0,
+    "rows": []
+   }
+  },
+  {
+   "check": "plan111_rescued_at_least_2_of_3_tasks",
+   "pass": true,
+   "details": {
+    "rescued_questions": 3,
+    "rows": [
+     {
+      "qid": "C01",
+      "before_facets": 6,
+      "before_covered": 0,
+      "after_facets": 6,
+      "after_covered": 6,
+      "rescued": true
+     },
+     {
+      "qid": "C02",
+      "before_facets": 7,
+      "before_covered": 0,
+      "after_facets": 7,
+      "after_covered": 7,
+      "rescued": true
+     },
+     {
+      "qid": "C03",
+      "before_facets": 6,
+      "before_covered": 0,
+      "after_facets": 6,
+      "after_covered": 6,
+      "rescued": true
+     }
+    ],
+    "note": "原预注册 6 题至少 4 题；用户缩减为 3 题样本，按比例至少 2 题"
+   }
+  },
+  {
+   "check": "plan111_no_lost_evidence",
+   "pass": true,
+   "details": {
+    "lost": []
+   }
+  },
+  {
+   "check": "plan111_answer_count_not_regress",
+   "pass": true,
+   "details": {
+    "regress": [],
+    "coverage": [
+     {
+      "qid": "C01",
+      "before_answered": 6,
+      "after_answered": 6,
+      "before_ratio": 1.0,
+      "after_ratio": 1.0
+     },
+     {
+      "qid": "C02",
+      "before_answered": 7,
+      "after_answered": 7,
+      "before_ratio": 1.0,
+      "after_ratio": 1.0
+     },
+     {
+      "qid": "C03",
+      "before_answered": 5,
+      "after_answered": 6,
+      "before_ratio": 0.8333333333333334,
+      "after_ratio": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "check": "plan111_duplicate_context_chunks_zero",
+   "pass": true,
+   "details": {
+    "duplicates": 0,
+    "rows": [
+     {
+      "qid": "C01",
+      "blocks": 3,
+      "duplicates": 0,
+      "detail": []
+     },
+     {
+      "qid": "C02",
+      "blocks": 3,
+      "duplicates": 0,
+      "detail": []
+     },
+     {
+      "qid": "C03",
+      "blocks": 3,
+      "duplicates": 0,
+      "detail": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "plan111_fetch_sharing_actually_used",
+   "pass": true,
+   "details": {
+    "fetch_rows": [
+     {
+      "config": "A_fetch_off",
+      "qid": "C01",
+      "fetched": 0,
+      "shared": 0,
+      "failed": 0
+     },
+     {
+      "config": "A_fetch_off",
+      "qid": "C02",
+      "fetched": 0,
+      "shared": 0,
+      "failed": 0
+     },
+     {
+      "config": "A_fetch_off",
+      "qid": "C03",
+      "fetched": 0,
+      "shared": 0,
+      "failed": 0
+     },
+     {
+      "config": "B_plan_two_step",
+      "qid": "C01",
+      "fetched": 3,
+      "shared": 36,
+      "failed": 0
+     },
+     {
+      "config": "B_plan_two_step",
+      "qid": "C02",
+      "fetched": 3,
+      "shared": 38,
+      "failed": 0
+     },
+     {
+      "config": "B_plan_two_step",
+      "qid": "C03",
+      "fetched": 3,
+      "shared": 36,
+      "failed": 0
+     },
+     {
+      "config": "B_plan_two_step",
+      "qid": "C04",
+      "fetched": 3,
+      "shared": 39,
+      "failed": 0
+     },
+     {
+      "config": "C_default_closed",
+      "qid": "C01",
+      "fetched": 3,
+      "shared": 36,
+      "failed": 0
+     },
+     {
+      "config": "C_default_closed",
+      "qid": "C02",
+      "fetched": 3,
+      "shared": 36,
+      "failed": 0
+     },
+     {
+      "config": "C_default_closed",
+      "qid": "C03",
+      "fetched": 3,
+      "shared": 36,
+      "failed": 0
+     },
+     {
+      "config": "C_default_closed",
+      "qid": "C04",
+      "fetched": 3,
+      "shared": 35,
+      "failed": 0
+     },
+     {
+      "config": "D_closure_on",
+      "qid": "C01",
+      "fetched": 3,
+      "shared": 36,
+      "failed": 0
+     },
+     {
+      "config": "D_closure_on",
+      "qid": "C02",
+      "fetched": 3,
+      "shared": 36,
+      "failed": 0
+     },
+     {
+      "config": "D_closure_on",
+      "qid": "C03",
+      "fetched": 3,
+      "shared": 36,
+      "failed": 0
+     },
+     {
+      "config": "D_closure_on",
+      "qid": "C04",
+      "fetched": 3,
+      "shared": 36,
+      "failed": 0
+     }
+    ]
+   }
+  },
+  {
+   "check": "plan115_plan_coverage_not_regress",
+   "pass": true,
+   "details": {
+    "regress": []
+   }
+  },
+  {
+   "check": "plan115_facet_count_and_length_bounds",
+   "pass": true,
+   "details": {
+    "bad": [],
+    "rows": [
+     {
+      "qid": "C01",
+      "count": 6,
+      "max_len": 28,
+      "over_120": 0,
+      "truncated": 0
+     },
+     {
+      "qid": "C02",
+      "count": 7,
+      "max_len": 35,
+      "over_120": 0,
+      "truncated": 0
+     },
+     {
+      "qid": "C03",
+      "count": 6,
+      "max_len": 37,
+      "over_120": 0,
+      "truncated": 0
+     },
+     {
+      "qid": "C04",
+      "count": 6,
+      "max_len": 35,
+      "over_120": 0,
+      "truncated": 0
+     }
+    ]
+   }
+  },
+  {
+   "check": "plan115_answer_count_not_regress",
+   "pass": true,
+   "details": {
+    "regress": []
+   }
+  },
+  {
+   "check": "plan115_merged_planning_one_call",
+   "pass": true,
+   "details": {
+    "rows": [
+     {
+      "qid": "C01",
+      "plan_source": "merged",
+      "calls": {
+       "plan.merged": 1
+      }
+     },
+     {
+      "qid": "C02",
+      "plan_source": "merged",
+      "calls": {
+       "plan.merged": 1
+      }
+     },
+     {
+      "qid": "C03",
+      "plan_source": "merged",
+      "calls": {
+       "plan.merged": 1
+      }
+     },
+     {
+      "qid": "C04",
+      "plan_source": "merged",
+      "calls": {
+       "plan.merged": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "check": "plan115_all_merged_no_fallback",
+   "pass": true,
+   "details": {
+    "merged": 4,
+    "total": 4
+   }
+  },
+  {
+   "check": "plan117_trigger_recorded",
+   "pass": true,
+   "details": {
+    "triggered": 0,
+    "total": 4,
+    "note": "闭环未被触发时不产生救回率分母，按预注册不下结论"
+   }
+  },
+  {
+   "check": "plan117_answer_coverage_not_regress",
+   "pass": true,
+   "details": {
+    "before": 1.0,
+    "after": 1.0,
+    "rows": [
+     {
+      "qid": "C01",
+      "triggered": false,
+      "reason": null,
+      "delivered": null,
+      "answered_before": null,
+      "answered_after": null,
+      "regressed": null,
+      "kinds": null,
+      "c_facet_counts": {
+       "total": 6,
+       "answered": 6,
+       "missing": 0,
+       "unknown": 0,
+       "evidence_covered": 6,
+       "evidence_missing": 0
+      },
+      "d_facet_counts": {
+       "total": 6,
+       "answered": 6,
+       "missing": 0,
+       "unknown": 0,
+       "evidence_covered": 6,
+       "evidence_missing": 0
+      },
+      "c_answer_coverage": 1.0,
+      "d_answer_coverage": 1.0
+     },
+     {
+      "qid": "C02",
+      "triggered": false,
+      "reason": null,
+      "delivered": null,
+      "answered_before": null,
+      "answered_after": null,
+      "regressed": null,
+      "kinds": null,
+      "c_facet_counts": {
+       "total": 7,
+       "answered": 7,
+       "missing": 0,
+       "unknown": 0,
+       "evidence_covered": 7,
+       "evidence_missing": 0
+      },
+      "d_facet_counts": {
+       "total": 7,
+       "answered": 7,
+       "missing": 0,
+       "unknown": 0,
+       "evidence_covered": 7,
+       "evidence_missing": 0
+      },
+      "c_answer_coverage": 1.0,
+      "d_answer_coverage": 1.0
+     },
+     {
+      "qid": "C03",
+      "triggered": false,
+      "reason": null,
+      "delivered": null,
+      "answered_before": null,
+      "answered_after": null,
+      "regressed": null,
+      "kinds": null,
+      "c_facet_counts": {
+       "total": 6,
+       "answered": 6,
+       "missing": 0,
+       "unknown": 0,
+       "evidence_covered": 6,
+       "evidence_missing": 0
+      },
+      "d_facet_counts": {
+       "total": 6,
+       "answered": 6,
+       "missing": 0,
+       "unknown": 0,
+       "evidence_covered": 6,
+       "evidence_missing": 0
+      },
+      "c_answer_coverage": 1.0,
+      "d_answer_coverage": 1.0
+     },
+     {
+      "qid": "C04",
+      "triggered": false,
+      "reason": null,
+      "delivered": null,
+      "answered_before": null,
+      "answered_after": null,
+      "regressed": null,
+      "kinds": null,
+      "c_facet_counts": {
+       "total": 6,
+       "answered": 6,
+       "missing": 0,
+       "unknown": 0,
+       "evidence_covered": 6,
+       "evidence_missing": 0
+      },
+      "d_facet_counts": {
+       "total": 5,
+       "answered": 5,
+       "missing": 0,
+       "unknown": 0,
+       "evidence_covered": 5,
+       "evidence_missing": 0
+      },
+      "c_answer_coverage": 1.0,
+      "d_answer_coverage": 1.0
+     }
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "sample_note": "用户 2026-12-23 裁定合并验收样本缩减为 15 次（A=3、B/C/D 各 4，均只跑第 1 遍）；原预注册样本量更大，本结果按缩减样本评判，结论中如实写明",
+  "total_runs": 15,
+  "checks": [
+   {
+    "check": "sample_is_15_runs_all_ok",
+    "pass": true,
+    "details": {
+     "total": 15,
+     "missing": [],
+     "bad": []
+    }
+   },
+   {
+    "check": "answer_quotes_all_in_report",
+    "pass": true,
+    "details": {
+     "answered": 92,
+     "exceptions": 0,
+     "rows": []
+    }
+   },
+   {
+    "check": "plan111_rescued_at_least_2_of_3_tasks",
+    "pass": true,
+    "details": {
+     "rescued_questions": 3,
+     "rows": [
+      {
+       "qid": "C01",
+       "before_facets": 6,
+       "before_covered": 0,
+       "after_facets": 6,
+       "after_covered": 6,
+       "rescued": true
+      },
+      {
+       "qid": "C02",
+       "before_facets": 7,
+       "before_covered": 0,
+       "after_facets": 7,
+       "after_covered": 7,
+       "rescued": true
+      },
+      {
+       "qid": "C03",
+       "before_facets": 6,
+       "before_covered": 0,
+       "after_facets": 6,
+       "after_covered": 6,
+       "rescued": true
+      }
+     ],
+     "note": "原预注册 6 题至少 4 题；用户缩减为 3 题样本，按比例至少 2 题"
+    }
+   },
+   {
+    "check": "plan111_no_lost_evidence",
+    "pass": true,
+    "details": {
+     "lost": []
+    }
+   },
+   {
+    "check": "plan111_answer_count_not_regress",
+    "pass": true,
+    "details": {
+     "regress": [],
+     "coverage": [
+      {
+       "qid": "C01",
+       "before_answered": 6,
+       "after_answered": 6,
+       "before_ratio": 1.0,
+       "after_ratio": 1.0
+      },
+      {
+       "qid": "C02",
+       "before_answered": 7,
+       "after_answered": 7,
+       "before_ratio": 1.0,
+       "after_ratio": 1.0
+      },
+      {
+       "qid": "C03",
+       "before_answered": 5,
+       "after_answered": 6,
+       "before_ratio": 0.8333333333333334,
+       "after_ratio": 1.0
+      }
+     ]
+    }
+   },
+   {
+    "check": "plan111_duplicate_context_chunks_zero",
+    "pass": true,
+    "details": {
+     "duplicates": 0,
+     "rows": [
+      {
+       "qid": "C01",
+       "blocks": 3,
+       "duplicates": 0,
+       "detail": []
+      },
+      {
+       "qid": "C02",
+       "blocks": 3,
+       "duplicates": 0,
+       "detail": []
+      },
+      {
+       "qid": "C03",
+       "blocks": 3,
+       "duplicates": 0,
+       "detail": []
+      }
+     ]
+    }
+   },
+   {
+    "check": "plan111_fetch_sharing_actually_used",
+    "pass": true,
+    "details": {
+     "fetch_rows": [
+      {
+       "config": "A_fetch_off",
+       "qid": "C01",
+       "fetched": 0,
+       "shared": 0,
+       "failed": 0
+      },
+      {
+       "config": "A_fetch_off",
+       "qid": "C02",
+       "fetched": 0,
+       "shared": 0,
+       "failed": 0
+      },
+      {
+       "config": "A_fetch_off",
+       "qid": "C03",
+       "fetched": 0,
+       "shared": 0,
+       "failed": 0
+      },
+      {
+       "config": "B_plan_two_step",
+       "qid": "C01",
+       "fetched": 3,
+       "shared": 36,
+       "failed": 0
+      },
+      {
+       "config": "B_plan_two_step",
+       "qid": "C02",
+       "fetched": 3,
+       "shared": 38,
+       "failed": 0
+      },
+      {
+       "config": "B_plan_two_step",
+       "qid": "C03",
+       "fetched": 3,
+       "shared": 36,
+       "failed": 0
+      },
+      {
+       "config": "B_plan_two_step",
+       "qid": "C04",
+       "fetched": 3,
+       "shared": 39,
+       "failed": 0
+      },
+      {
+       "config": "C_default_closed",
+       "qid": "C01",
+       "fetched": 3,
+       "shared": 36,
+       "failed": 0
+      },
+      {
+       "config": "C_default_closed",
+       "qid": "C02",
+       "fetched": 3,
+       "shared": 36,
+       "failed": 0
+      },
+      {
+       "config": "C_default_closed",
+       "qid": "C03",
+       "fetched": 3,
+       "shared": 36,
+       "failed": 0
+      },
+      {
+       "config": "C_default_closed",
+       "qid": "C04",
+       "fetched": 3,
+       "shared": 35,
+       "failed": 0
+      },
+      {
+       "config": "D_closure_on",
+       "qid": "C01",
+       "fetched": 3,
+       "shared": 36,
+       "failed": 0
+      },
+      {
+       "config": "D_closure_on",
+       "qid": "C02",
+       "fetched": 3,
+       "shared": 36,
+       "failed": 0
+      },
+      {
+       "config": "D_closure_on",
+       "qid": "C03",
+       "fetched": 3,
+       "shared": 36,
+       "failed": 0
+      },
+      {
+       "config": "D_closure_on",
+       "qid": "C04",
+       "fetched": 3,
+       "shared": 36,
+       "failed": 0
+      }
+     ]
+    }
+   },
+   {
+    "check": "plan115_plan_coverage_not_regress",
+    "pass": true,
+    "details": {
+     "regress": []
+    }
+   },
+   {
+    "check": "plan115_facet_count_and_length_bounds",
+    "pass": true,
+    "details": {
+     "bad": [],
+     "rows": [
+      {
+       "qid": "C01",
+       "count": 6,
+       "max_len": 28,
+       "over_120": 0,
+       "truncated": 0
+      },
+      {
+       "qid": "C02",
+       "count": 7,
+       "max_len": 35,
+       "over_120": 0,
+       "truncated": 0
+      },
+      {
+       "qid": "C03",
+       "count": 6,
+       "max_len": 37,
+       "over_120": 0,
+       "truncated": 0
+      },
+      {
+       "qid": "C04",
+       "count": 6,
+       "max_len": 35,
+       "over_120": 0,
+       "truncated": 0
+      }
+     ]
+    }
+   },
+   {
+    "check": "plan115_answer_count_not_regress",
+    "pass": true,
+    "details": {
+     "regress": []
+    }
+   },
+   {
+    "check": "plan115_merged_planning_one_call",
+    "pass": true,
+    "details": {
+     "rows": [
+      {
+       "qid": "C01",
+       "plan_source": "merged",
+       "calls": {
+        "plan.merged": 1
+       }
+      },
+      {
+       "qid": "C02",
+       "plan_source": "merged",
+       "calls": {
+        "plan.merged": 1
+       }
+      },
+      {
+       "qid": "C03",
+       "plan_source": "merged",
+       "calls": {
+        "plan.merged": 1
+       }
+      },
+      {
+       "qid": "C04",
+       "plan_source": "merged",
+       "calls": {
+        "plan.merged": 1
+       }
+      }
+     ]
+    }
+   },
+   {
+    "check": "plan115_all_merged_no_fallback",
+    "pass": true,
+    "details": {
+     "merged": 4,
+     "total": 4
+    }
+   },
+   {
+    "check": "plan117_trigger_recorded",
+    "pass": true,
+    "details": {
+     "triggered": 0,
+     "total": 4,
+     "note": "闭环未被触发时不产生救回率分母，按预注册不下结论"
+    }
+   },
+   {
+    "check": "plan117_answer_coverage_not_regress",
+    "pass": true,
+    "details": {
+     "before": 1.0,
+     "after": 1.0,
+     "rows": [
+      {
+       "qid": "C01",
+       "triggered": false,
+       "reason": null,
+       "delivered": null,
+       "answered_before": null,
+       "answered_after": null,
+       "regressed": null,
+       "kinds": null,
+       "c_facet_counts": {
+        "total": 6,
+        "answered": 6,
+        "missing": 0,
+        "unknown": 0,
+        "evidence_covered": 6,
+        "evidence_missing": 0
+       },
+       "d_facet_counts": {
+        "total": 6,
+        "answered": 6,
+        "missing": 0,
+        "unknown": 0,
+        "evidence_covered": 6,
+        "evidence_missing": 0
+       },
+       "c_answer_coverage": 1.0,
+       "d_answer_coverage": 1.0
+      },
+      {
+       "qid": "C02",
+       "triggered": false,
+       "reason": null,
+       "delivered": null,
+       "answered_before": null,
+       "answered_after": null,
+       "regressed": null,
+       "kinds": null,
+       "c_facet_counts": {
+        "total": 7,
+        "answered": 7,
+        "missing": 0,
+        "unknown": 0,
+        "evidence_covered": 7,
+        "evidence_missing": 0
+       },
+       "d_facet_counts": {
+        "total": 7,
+        "answered": 7,
+        "missing": 0,
+        "unknown": 0,
+        "evidence_covered": 7,
+        "evidence_missing": 0
+       },
+       "c_answer_coverage": 1.0,
+       "d_answer_coverage": 1.0
+      },
+      {
+       "qid": "C03",
+       "triggered": false,
+       "reason": null,
+       "delivered": null,
+       "answered_before": null,
+       "answered_after": null,
+       "regressed": null,
+       "kinds": null,
+       "c_facet_counts": {
+        "total": 6,
+        "answered": 6,
+        "missing": 0,
+        "unknown": 0,
+        "evidence_covered": 6,
+        "evidence_missing": 0
+       },
+       "d_facet_counts": {
+        "total": 6,
+        "answered": 6,
+        "missing": 0,
+        "unknown": 0,
+        "evidence_covered": 6,
+        "evidence_missing": 0
+       },
+       "c_answer_coverage": 1.0,
+       "d_answer_coverage": 1.0
+      },
+      {
+       "qid": "C04",
+       "triggered": false,
+       "reason": null,
+       "delivered": null,
+       "answered_before": null,
+       "answered_after": null,
+       "regressed": null,
+       "kinds": null,
+       "c_facet_counts": {
+        "total": 6,
+        "answered": 6,
+        "missing": 0,
+        "unknown": 0,
+        "evidence_covered": 6,
+        "evidence_missing": 0
+       },
+       "d_facet_counts": {
+        "total": 5,
+        "answered": 5,
+        "missing": 0,
+        "unknown": 0,
+        "evidence_covered": 5,
+        "evidence_missing": 0
+       },
+       "c_answer_coverage": 1.0,
+       "d_answer_coverage": 1.0
+      }
+     ]
+    }
+   }
+  ],
+  "plan111": {
+   "qids": [
+    "C01",
+    "C02",
+    "C03"
+   ],
+   "rescue": [
+    {
+     "qid": "C01",
+     "before_facets": 6,
+     "before_covered": 0,
+     "after_facets": 6,
+     "after_covered": 6,
+     "rescued": true
+    },
+    {
+     "qid": "C02",
+     "before_facets": 7,
+     "before_covered": 0,
+     "after_facets": 7,
+     "after_covered": 7,
+     "rescued": true
+    },
+    {
+     "qid": "C03",
+     "before_facets": 6,
+     "before_covered": 0,
+     "after_facets": 6,
+     "after_covered": 6,
+     "rescued": true
+    }
+   ],
+   "lost": [
+    {
+     "qid": "C01",
+     "lost": 0
+    },
+    {
+     "qid": "C02",
+     "lost": 0
+    },
+    {
+     "qid": "C03",
+     "lost": 0
+    }
+   ],
+   "coverage": [
+    {
+     "qid": "C01",
+     "before_answered": 6,
+     "after_answered": 6,
+     "before_ratio": 1.0,
+     "after_ratio": 1.0
+    },
+    {
+     "qid": "C02",
+     "before_answered": 7,
+     "after_answered": 7,
+     "before_ratio": 1.0,
+     "after_ratio": 1.0
+    },
+    {
+     "qid": "C03",
+     "before_answered": 5,
+     "after_answered": 6,
+     "before_ratio": 0.8333333333333334,
+     "after_ratio": 1.0
+    }
+   ],
+   "duplicates": [
+    {
+     "qid": "C01",
+     "blocks": 3,
+     "duplicates": 0,
+     "detail": []
+    },
+    {
+     "qid": "C02",
+     "blocks": 3,
+     "duplicates": 0,
+     "detail": []
+    },
+    {
+     "qid": "C03",
+     "blocks": 3,
+     "duplicates": 0,
+     "detail": []
+    }
+   ],
+   "fetch_rows": [
+    {
+     "config": "A_fetch_off",
+     "qid": "C01",
+     "fetched": 0,
+     "shared": 0,
+     "failed": 0
+    },
+    {
+     "config": "A_fetch_off",
+     "qid": "C02",
+     "fetched": 0,
+     "shared": 0,
+     "failed": 0
+    },
+    {
+     "config": "A_fetch_off",
+     "qid": "C03",
+     "fetched": 0,
+     "shared": 0,
+     "failed": 0
+    },
+    {
+     "config": "B_plan_two_step",
+     "qid": "C01",
+     "fetched": 3,
+     "shared": 36,
+     "failed": 0
+    },
+    {
+     "config": "B_plan_two_step",
+     "qid": "C02",
+     "fetched": 3,
+     "shared": 38,
+     "failed": 0
+    },
+    {
+     "config": "B_plan_two_step",
+     "qid": "C03",
+     "fetched": 3,
+     "shared": 36,
+     "failed": 0
+    },
+    {
+     "config": "B_plan_two_step",
+     "qid": "C04",
+     "fetched": 3,
+     "shared": 39,
+     "failed": 0
+    },
+    {
+     "config": "C_default_closed",
+     "qid": "C01",
+     "fetched": 3,
+     "shared": 36,
+     "failed": 0
+    },
+    {
+     "config": "C_default_closed",
+     "qid": "C02",
+     "fetched": 3,
+     "shared": 36,
+     "failed": 0
+    },
+    {
+     "config": "C_default_closed",
+     "qid": "C03",
+     "fetched": 3,
+     "shared": 36,
+     "failed": 0
+    },
+    {
+     "config": "C_default_closed",
+     "qid": "C04",
+     "fetched": 3,
+     "shared": 35,
+     "failed": 0
+    },
+    {
+     "config": "D_closure_on",
+     "qid": "C01",
+     "fetched": 3,
+     "shared": 36,
+     "failed": 0
+    },
+    {
+     "config": "D_closure_on",
+     "qid": "C02",
+     "fetched": 3,
+     "shared": 36,
+     "failed": 0
+    },
+    {
+     "config": "D_closure_on",
+     "qid": "C03",
+     "fetched": 3,
+     "shared": 36,
+     "failed": 0
+    },
+    {
+     "config": "D_closure_on",
+     "qid": "C04",
+     "fetched": 3,
+     "shared": 36,
+     "failed": 0
+    }
+   ]
+  },
+  "plan115": {
+   "qids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+   ],
+   "coverage_regress": [],
+   "answer_regress": [],
+   "facet_bounds": [
+    {
+     "qid": "C01",
+     "count": 6,
+     "max_len": 28,
+     "over_120": 0,
+     "truncated": 0
+    },
+    {
+     "qid": "C02",
+     "count": 7,
+     "max_len": 35,
+     "over_120": 0,
+     "truncated": 0
+    },
+    {
+     "qid": "C03",
+     "count": 6,
+     "max_len": 37,
+     "over_120": 0,
+     "truncated": 0
+    },
+    {
+     "qid": "C04",
+     "count": 6,
+     "max_len": 35,
+     "over_120": 0,
+     "truncated": 0
+    }
+   ],
+   "calls": [
+    {
+     "qid": "C01",
+     "plan_source": "merged",
+     "calls": {
+      "plan.merged": 1
+     }
+    },
+    {
+     "qid": "C02",
+     "plan_source": "merged",
+     "calls": {
+      "plan.merged": 1
+     }
+    },
+    {
+     "qid": "C03",
+     "plan_source": "merged",
+     "calls": {
+      "plan.merged": 1
+     }
+    },
+    {
+     "qid": "C04",
+     "plan_source": "merged",
+     "calls": {
+      "plan.merged": 1
+     }
+    }
+   ],
+   "wait": [
+    {
+     "qid": "C01",
+     "before_seconds": 31.828,
+     "after_seconds": 32.797,
+     "before_source": "",
+     "after_source": "merged"
+    },
+    {
+     "qid": "C02",
+     "before_seconds": 24.657,
+     "after_seconds": 27.421,
+     "before_source": "",
+     "after_source": "merged"
+    },
+    {
+     "qid": "C03",
+     "before_seconds": 15.906,
+     "after_seconds": 24.719,
+     "before_source": "",
+     "after_source": "merged"
+    },
+    {
+     "qid": "C04",
+     "before_seconds": 16.328,
+     "after_seconds": 17.797,
+     "before_source": "",
+     "after_source": "merged"
+    }
+   ]
+  },
+  "plan117": {
+   "qids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+   ],
+   "triggered": 0,
+   "rows": [
+    {
+     "qid": "C01",
+     "triggered": false,
+     "reason": null,
+     "delivered": null,
+     "answered_before": null,
+     "answered_after": null,
+     "regressed": null,
+     "kinds": null,
+     "c_facet_counts": {
+      "total": 6,
+      "answered": 6,
+      "missing": 0,
+      "unknown": 0,
+      "evidence_covered": 6,
+      "evidence_missing": 0
+     },
+     "d_facet_counts": {
+      "total": 6,
+      "answered": 6,
+      "missing": 0,
+      "unknown": 0,
+      "evidence_covered": 6,
+      "evidence_missing": 0
+     },
+     "c_answer_coverage": 1.0,
+     "d_answer_coverage": 1.0
+    },
+    {
+     "qid": "C02",
+     "triggered": false,
+     "reason": null,
+     "delivered": null,
+     "answered_before": null,
+     "answered_after": null,
+     "regressed": null,
+     "kinds": null,
+     "c_facet_counts": {
+      "total": 7,
+      "answered": 7,
+      "missing": 0,
+      "unknown": 0,
+      "evidence_covered": 7,
+      "evidence_missing": 0
+     },
+     "d_facet_counts": {
+      "total": 7,
+      "answered": 7,
+      "missing": 0,
+      "unknown": 0,
+      "evidence_covered": 7,
+      "evidence_missing": 0
+     },
+     "c_answer_coverage": 1.0,
+     "d_answer_coverage": 1.0
+    },
+    {
+     "qid": "C03",
+     "triggered": false,
+     "reason": null,
+     "delivered": null,
+     "answered_before": null,
+     "answered_after": null,
+     "regressed": null,
+     "kinds": null,
+     "c_facet_counts": {
+      "total": 6,
+      "answered": 6,
+      "missing": 0,
+      "unknown": 0,
+      "evidence_covered": 6,
+      "evidence_missing": 0
+     },
+     "d_facet_counts": {
+      "total": 6,
+      "answered": 6,
+      "missing": 0,
+      "unknown": 0,
+      "evidence_covered": 6,
+      "evidence_missing": 0
+     },
+     "c_answer_coverage": 1.0,
+     "d_answer_coverage": 1.0
+    },
+    {
+     "qid": "C04",
+     "triggered": false,
+     "reason": null,
+     "delivered": null,
+     "answered_before": null,
+     "answered_after": null,
+     "regressed": null,
+     "kinds": null,
+     "c_facet_counts": {
+      "total": 6,
+      "answered": 6,
+      "missing": 0,
+      "unknown": 0,
+      "evidence_covered": 6,
+      "evidence_missing": 0
+     },
+     "d_facet_counts": {
+      "total": 5,
+      "answered": 5,
+      "missing": 0,
+      "unknown": 0,
+      "evidence_covered": 5,
+      "evidence_missing": 0
+     },
+     "c_answer_coverage": 1.0,
+     "d_answer_coverage": 1.0
+    }
+   ]
+  },
+  "quote_check": {
+   "answered": 92,
+   "exceptions": 0
+  }
+ }
+}

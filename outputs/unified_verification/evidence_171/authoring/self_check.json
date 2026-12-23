@@ -1,0 +1,1114 @@
+{
+  "per_question": {
+    "C01": {
+      "shape": "regular",
+      "domain": "历史档案",
+      "dossier_doc_count": 3,
+      "doc_lengths": {
+        "C01-D1": 1365,
+        "C01-D2": 1229,
+        "C01-D3": 1279
+      },
+      "long_docs_ge_1200": 3,
+      "expected_facets_count": 5,
+      "shared_page_facets_entries": 1,
+      "shared_facets_covered": 2,
+      "secondary_paragraph_facets_entries": 2,
+      "secondary_facets_covered": 2,
+      "absent_facets_count": 1,
+      "absent_keyword_hits": {
+        "4": {
+          "工钱": 0,
+          "日结": 0,
+          "按日结算": 0,
+          "日薪": 0
+        }
+      },
+      "shared_checks": [
+        {
+          "doc": "C01-D1",
+          "facet_index": 0,
+          "missing": []
+        },
+        {
+          "doc": "C01-D1",
+          "facet_index": 1,
+          "missing": []
+        }
+      ],
+      "secondary_checks": [
+        {
+          "doc": "C01-D2",
+          "facet_index": 2,
+          "keyword": "周允中",
+          "first_pos": 871,
+          "doc_len": 1229,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C01-D2",
+          "facet_index": 2,
+          "keyword": "轮值监工",
+          "first_pos": 879,
+          "doc_len": 1229,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C01-D2",
+          "facet_index": 2,
+          "keyword": "签押簿",
+          "first_pos": 908,
+          "doc_len": 1229,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C01-D3",
+          "facet_index": 3,
+          "keyword": "三月初五",
+          "first_pos": 641,
+          "doc_len": 1279,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C01-D3",
+          "facet_index": 3,
+          "keyword": "五月廿三",
+          "first_pos": 648,
+          "doc_len": 1279,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C01-D3",
+          "facet_index": 3,
+          "keyword": "七十九日",
+          "first_pos": 658,
+          "doc_len": 1279,
+          "after_35pct": true,
+          "in_other_docs": []
+        }
+      ],
+      "meta_word_hits": {},
+      "external_url_hits": 0
+    },
+    "C02": {
+      "shape": "regular",
+      "domain": "生态环境",
+      "dossier_doc_count": 3,
+      "doc_lengths": {
+        "C02-D1": 1215,
+        "C02-D2": 1213,
+        "C02-D3": 837
+      },
+      "long_docs_ge_1200": 2,
+      "expected_facets_count": 5,
+      "shared_page_facets_entries": 1,
+      "shared_facets_covered": 2,
+      "secondary_paragraph_facets_entries": 2,
+      "secondary_facets_covered": 2,
+      "absent_facets_count": 1,
+      "absent_keyword_hits": {
+        "4": {
+          "环志": 0,
+          "编码规则": 0,
+          "脚环": 0,
+          "旗标": 0
+        }
+      },
+      "shared_checks": [
+        {
+          "doc": "C02-D1",
+          "facet_index": 0,
+          "missing": []
+        },
+        {
+          "doc": "C02-D1",
+          "facet_index": 1,
+          "missing": []
+        }
+      ],
+      "secondary_checks": [
+        {
+          "doc": "C02-D2",
+          "facet_index": 2,
+          "keyword": "阴凉救护箱",
+          "first_pos": 820,
+          "doc_len": 1213,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C02-D2",
+          "facet_index": 2,
+          "keyword": "不得喂食",
+          "first_pos": 861,
+          "doc_len": 1213,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C02-D2",
+          "facet_index": 2,
+          "keyword": "涂抹药物",
+          "first_pos": 872,
+          "doc_len": 1213,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C02-D3",
+          "facet_index": 3,
+          "keyword": "双人核对",
+          "first_pos": 532,
+          "doc_len": 837,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C02-D3",
+          "facet_index": 3,
+          "keyword": "缺失项",
+          "first_pos": 601,
+          "doc_len": 837,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C02-D3",
+          "facet_index": 3,
+          "keyword": "每周汇总",
+          "first_pos": 620,
+          "doc_len": 837,
+          "after_35pct": true,
+          "in_other_docs": []
+        }
+      ],
+      "meta_word_hits": {},
+      "external_url_hits": 0
+    },
+    "C03": {
+      "shape": "regular",
+      "domain": "材料工程",
+      "dossier_doc_count": 3,
+      "doc_lengths": {
+        "C03-D1": 1323,
+        "C03-D2": 1253,
+        "C03-D3": 1251
+      },
+      "long_docs_ge_1200": 3,
+      "expected_facets_count": 5,
+      "shared_page_facets_entries": 1,
+      "shared_facets_covered": 2,
+      "secondary_paragraph_facets_entries": 2,
+      "secondary_facets_covered": 2,
+      "absent_facets_count": 1,
+      "absent_keyword_hits": {
+        "4": {
+          "盐雾": 0,
+          "箱内温度": 0,
+          "喷雾温度": 0
+        }
+      },
+      "shared_checks": [
+        {
+          "doc": "C03-D1",
+          "facet_index": 0,
+          "missing": []
+        },
+        {
+          "doc": "C03-D1",
+          "facet_index": 1,
+          "missing": []
+        }
+      ],
+      "secondary_checks": [
+        {
+          "doc": "C03-D2",
+          "facet_index": 2,
+          "keyword": "涂层起泡",
+          "first_pos": 829,
+          "doc_len": 1253,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C03-D2",
+          "facet_index": 2,
+          "keyword": "锈点",
+          "first_pos": 834,
+          "doc_len": 1253,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C03-D2",
+          "facet_index": 2,
+          "keyword": "干膜厚度",
+          "first_pos": 837,
+          "doc_len": 1253,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C03-D2",
+          "facet_index": 2,
+          "keyword": "划格附着力",
+          "first_pos": 842,
+          "doc_len": 1253,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C03-D2",
+          "facet_index": 2,
+          "keyword": "边缘锈蚀扩展",
+          "first_pos": 848,
+          "doc_len": 1253,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C03-D3",
+          "facet_index": 3,
+          "keyword": "45度角",
+          "first_pos": 765,
+          "doc_len": 1251,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C03-D3",
+          "facet_index": 3,
+          "keyword": "朝南悬挂",
+          "first_pos": 769,
+          "doc_len": 1251,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C03-D3",
+          "facet_index": 3,
+          "keyword": "错位布置",
+          "first_pos": 790,
+          "doc_len": 1251,
+          "after_35pct": true,
+          "in_other_docs": []
+        }
+      ],
+      "meta_word_hits": {},
+      "external_url_hits": 0
+    },
+    "C04": {
+      "shape": "regular",
+      "domain": "天文观测",
+      "dossier_doc_count": 3,
+      "doc_lengths": {
+        "C04-D1": 1210,
+        "C04-D2": 1307,
+        "C04-D3": 1055
+      },
+      "long_docs_ge_1200": 2,
+      "expected_facets_count": 5,
+      "shared_page_facets_entries": 1,
+      "shared_facets_covered": 2,
+      "secondary_paragraph_facets_entries": 2,
+      "secondary_facets_covered": 2,
+      "absent_facets_count": 1,
+      "absent_keyword_hits": {
+        "4": {
+          "空调": 0,
+          "设定温度": 0,
+          "制冷": 0
+        }
+      },
+      "shared_checks": [
+        {
+          "doc": "C04-D1",
+          "facet_index": 0,
+          "missing": []
+        },
+        {
+          "doc": "C04-D1",
+          "facet_index": 1,
+          "missing": []
+        }
+      ],
+      "secondary_checks": [
+        {
+          "doc": "C04-D2",
+          "facet_index": 2,
+          "keyword": "提前十五分钟",
+          "first_pos": 899,
+          "doc_len": 1307,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C04-D2",
+          "facet_index": 2,
+          "keyword": "天窗开合状态",
+          "first_pos": 912,
+          "doc_len": 1307,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C04-D2",
+          "facet_index": 2,
+          "keyword": "圆顶湿度",
+          "first_pos": 919,
+          "doc_len": 1307,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C04-D2",
+          "facet_index": 2,
+          "keyword": "交接簿签字",
+          "first_pos": 937,
+          "doc_len": 1307,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C04-D3",
+          "facet_index": 3,
+          "keyword": "次日上午十点",
+          "first_pos": 636,
+          "doc_len": 1055,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C04-D3",
+          "facet_index": 3,
+          "keyword": "两台离线硬盘",
+          "first_pos": 648,
+          "doc_len": 1055,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C04-D3",
+          "facet_index": 3,
+          "keyword": "抽读核验",
+          "first_pos": 677,
+          "doc_len": 1055,
+          "after_35pct": true,
+          "in_other_docs": []
+        }
+      ],
+      "meta_word_hits": {},
+      "external_url_hits": 0
+    },
+    "C05": {
+      "shape": "regular",
+      "domain": "公共卫生",
+      "dossier_doc_count": 3,
+      "doc_lengths": {
+        "C05-D1": 1371,
+        "C05-D2": 1260,
+        "C05-D3": 972
+      },
+      "long_docs_ge_1200": 2,
+      "expected_facets_count": 5,
+      "shared_page_facets_entries": 1,
+      "shared_facets_covered": 2,
+      "secondary_paragraph_facets_entries": 2,
+      "secondary_facets_covered": 2,
+      "absent_facets_count": 1,
+      "absent_keyword_hits": {
+        "4": {
+          "抗药性": 0,
+          "用药浓度": 0,
+          "药敏": 0,
+          "耐药": 0
+        }
+      },
+      "shared_checks": [
+        {
+          "doc": "C05-D1",
+          "facet_index": 0,
+          "missing": []
+        },
+        {
+          "doc": "C05-D1",
+          "facet_index": 1,
+          "missing": []
+        }
+      ],
+      "secondary_checks": [
+        {
+          "doc": "C05-D2",
+          "facet_index": 2,
+          "keyword": "专用收集桶",
+          "first_pos": 842,
+          "doc_len": 1260,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C05-D2",
+          "facet_index": 2,
+          "keyword": "刷洗容器内壁",
+          "first_pos": 853,
+          "doc_len": 1260,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C05-D2",
+          "facet_index": 2,
+          "keyword": "七天内复检",
+          "first_pos": 872,
+          "doc_len": 1260,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C05-D3",
+          "facet_index": 3,
+          "keyword": "当日下班前",
+          "first_pos": 591,
+          "doc_len": 972,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C05-D3",
+          "facet_index": 3,
+          "keyword": "次工作日中午前",
+          "first_pos": 609,
+          "doc_len": 972,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C05-D3",
+          "facet_index": 3,
+          "keyword": "区疾控中心",
+          "first_pos": 622,
+          "doc_len": 972,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C05-D3",
+          "facet_index": 3,
+          "keyword": "即时电话报告",
+          "first_pos": 636,
+          "doc_len": 972,
+          "after_35pct": true,
+          "in_other_docs": []
+        }
+      ],
+      "meta_word_hits": {},
+      "external_url_hits": 0
+    },
+    "C06": {
+      "shape": "regular",
+      "domain": "农业种植",
+      "dossier_doc_count": 3,
+      "doc_lengths": {
+        "C06-D1": 1291,
+        "C06-D2": 1293,
+        "C06-D3": 1282
+      },
+      "long_docs_ge_1200": 3,
+      "expected_facets_count": 5,
+      "shared_page_facets_entries": 1,
+      "shared_facets_covered": 2,
+      "secondary_paragraph_facets_entries": 2,
+      "secondary_facets_covered": 2,
+      "absent_facets_count": 1,
+      "absent_keyword_hits": {
+        "4": {
+          "基质": 0,
+          "每袋": 0,
+          "装填重量": 0
+        }
+      },
+      "shared_checks": [
+        {
+          "doc": "C06-D1",
+          "facet_index": 0,
+          "missing": []
+        },
+        {
+          "doc": "C06-D1",
+          "facet_index": 1,
+          "missing": []
+        }
+      ],
+      "secondary_checks": [
+        {
+          "doc": "C06-D2",
+          "facet_index": 2,
+          "keyword": "前五至七天",
+          "first_pos": 860,
+          "doc_len": 1293,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C06-D2",
+          "facet_index": 2,
+          "keyword": "两端薄膜通风",
+          "first_pos": 875,
+          "doc_len": 1293,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C06-D2",
+          "facet_index": 2,
+          "keyword": "前两日停止补水",
+          "first_pos": 906,
+          "doc_len": 1293,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C06-D2",
+          "facet_index": 2,
+          "keyword": "叶色转淡",
+          "first_pos": 917,
+          "doc_len": 1293,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C06-D3",
+          "facet_index": 3,
+          "keyword": "宽二十厘米",
+          "first_pos": 824,
+          "doc_len": 1282,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C06-D3",
+          "facet_index": 3,
+          "keyword": "深十五厘米",
+          "first_pos": 830,
+          "doc_len": 1282,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C06-D3",
+          "facet_index": 3,
+          "keyword": "两个排水口",
+          "first_pos": 843,
+          "doc_len": 1282,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C06-D3",
+          "facet_index": 3,
+          "keyword": "防虫网",
+          "first_pos": 850,
+          "doc_len": 1282,
+          "after_35pct": true,
+          "in_other_docs": []
+        }
+      ],
+      "meta_word_hits": {},
+      "external_url_hits": 0
+    },
+    "C07": {
+      "shape": "no_year",
+      "domain": "交通规划",
+      "dossier_doc_count": 3,
+      "doc_lengths": {
+        "C07-D1": 1592,
+        "C07-D2": 1342,
+        "C07-D3": 1086
+      },
+      "long_docs_ge_1200": 2,
+      "expected_facets_count": 5,
+      "shared_page_facets_entries": 1,
+      "shared_facets_covered": 2,
+      "secondary_paragraph_facets_entries": 2,
+      "secondary_facets_covered": 2,
+      "absent_facets_count": 1,
+      "absent_keyword_hits": {
+        "4": {
+          "照度": 0,
+          "勒克斯": 0,
+          "lux": 0,
+          "照明标准": 0,
+          "路灯": 0
+        }
+      },
+      "shared_checks": [
+        {
+          "doc": "C07-D1",
+          "facet_index": 0,
+          "missing": []
+        },
+        {
+          "doc": "C07-D1",
+          "facet_index": 1,
+          "missing": []
+        }
+      ],
+      "secondary_checks": [
+        {
+          "doc": "C07-D2",
+          "facet_index": 2,
+          "keyword": "轨道站点接驳区",
+          "first_pos": 882,
+          "doc_len": 1342,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C07-D2",
+          "facet_index": 2,
+          "keyword": "社区日常停放区",
+          "first_pos": 890,
+          "doc_len": 1342,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C07-D2",
+          "facet_index": 2,
+          "keyword": "景区临时停放区",
+          "first_pos": 898,
+          "doc_len": 1342,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C07-D2",
+          "facet_index": 2,
+          "keyword": "步行两百米",
+          "first_pos": 919,
+          "doc_len": 1342,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C07-D2",
+          "facet_index": 2,
+          "keyword": "移动围栏",
+          "first_pos": 958,
+          "doc_len": 1342,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C07-D3",
+          "facet_index": 3,
+          "keyword": "减速提示带",
+          "first_pos": 646,
+          "doc_len": 1086,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C07-D3",
+          "facet_index": 3,
+          "keyword": "反光道钉",
+          "first_pos": 652,
+          "doc_len": 1086,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C07-D3",
+          "facet_index": 3,
+          "keyword": "让行标志",
+          "first_pos": 657,
+          "doc_len": 1086,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C07-D3",
+          "facet_index": 3,
+          "keyword": "铺装颜色连续",
+          "first_pos": 678,
+          "doc_len": 1086,
+          "after_35pct": true,
+          "in_other_docs": []
+        }
+      ],
+      "meta_word_hits": {},
+      "external_url_hits": 0
+    },
+    "C08": {
+      "shape": "open_ended",
+      "domain": "语言学",
+      "dossier_doc_count": 3,
+      "doc_lengths": {
+        "C08-D1": 1271,
+        "C08-D2": 1313,
+        "C08-D3": 984
+      },
+      "long_docs_ge_1200": 2,
+      "expected_facets_count": 5,
+      "shared_page_facets_entries": 1,
+      "shared_facets_covered": 2,
+      "secondary_paragraph_facets_entries": 2,
+      "secondary_facets_covered": 2,
+      "absent_facets_count": 1,
+      "absent_keyword_hits": {
+        "4": {
+          "总人数": 0,
+          "使用人口": 0,
+          "人数": 0
+        }
+      },
+      "shared_checks": [
+        {
+          "doc": "C08-D1",
+          "facet_index": 0,
+          "missing": []
+        },
+        {
+          "doc": "C08-D1",
+          "facet_index": 1,
+          "missing": []
+        }
+      ],
+      "secondary_checks": [
+        {
+          "doc": "C08-D2",
+          "facet_index": 2,
+          "keyword": "主读与又读",
+          "first_pos": 870,
+          "doc_len": 1313,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C08-D2",
+          "facet_index": 2,
+          "keyword": "提供人编号",
+          "first_pos": 933,
+          "doc_len": 1313,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C08-D2",
+          "facet_index": 2,
+          "keyword": "不作合并",
+          "first_pos": 914,
+          "doc_len": 1313,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C08-D3",
+          "facet_index": 3,
+          "keyword": "按韵母分部",
+          "first_pos": 578,
+          "doc_len": 984,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C08-D3",
+          "facet_index": 3,
+          "keyword": "按声母顺序",
+          "first_pos": 589,
+          "doc_len": 984,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C08-D3",
+          "facet_index": 3,
+          "keyword": "按声调次序",
+          "first_pos": 602,
+          "doc_len": 984,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C08-D3",
+          "facet_index": 3,
+          "keyword": "轻声词",
+          "first_pos": 610,
+          "doc_len": 984,
+          "after_35pct": true,
+          "in_other_docs": []
+        }
+      ],
+      "meta_word_hits": {},
+      "external_url_hits": 0
+    },
+    "C09": {
+      "shape": "english",
+      "domain": "博物馆藏品",
+      "dossier_doc_count": 3,
+      "doc_lengths": {
+        "C09-D1": 4031,
+        "C09-D2": 3934,
+        "C09-D3": 4114
+      },
+      "long_docs_ge_1200": 3,
+      "expected_facets_count": 5,
+      "shared_page_facets_entries": 1,
+      "shared_facets_covered": 2,
+      "secondary_paragraph_facets_entries": 2,
+      "secondary_facets_covered": 2,
+      "absent_facets_count": 1,
+      "absent_keyword_hits": {
+        "4": {
+          "acquisition price": 0,
+          "purchase price": 0,
+          "cost": 0,
+          "price": 0,
+          "acquisition": 0
+        }
+      },
+      "shared_checks": [
+        {
+          "doc": "C09-D1",
+          "facet_index": 0,
+          "missing": []
+        },
+        {
+          "doc": "C09-D1",
+          "facet_index": 1,
+          "missing": []
+        }
+      ],
+      "secondary_checks": [
+        {
+          "doc": "C09-D2",
+          "facet_index": 2,
+          "keyword": "18–20 °C",
+          "first_pos": 2598,
+          "doc_len": 3934,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C09-D2",
+          "facet_index": 2,
+          "keyword": "50–55%",
+          "first_pos": 2634,
+          "doc_len": 3934,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C09-D2",
+          "facet_index": 2,
+          "keyword": "50 lux",
+          "first_pos": 2790,
+          "doc_len": 3934,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C09-D2",
+          "facet_index": 2,
+          "keyword": "UV filtered",
+          "first_pos": 2822,
+          "doc_len": 3934,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C09-D3",
+          "facet_index": 3,
+          "keyword": "five working days",
+          "first_pos": 2739,
+          "doc_len": 4114,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C09-D3",
+          "facet_index": 3,
+          "keyword": "condition report",
+          "first_pos": 2802,
+          "doc_len": 4114,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C09-D3",
+          "facet_index": 3,
+          "keyword": "before-and-after photographs",
+          "first_pos": 2824,
+          "doc_len": 4114,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C09-D3",
+          "facet_index": 3,
+          "keyword": "materials list",
+          "first_pos": 2856,
+          "doc_len": 4114,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C09-D3",
+          "facet_index": 3,
+          "keyword": "object file",
+          "first_pos": 2934,
+          "doc_len": 4114,
+          "after_35pct": true,
+          "in_other_docs": []
+        }
+      ],
+      "meta_word_hits": {},
+      "external_url_hits": 0
+    },
+    "C10": {
+      "shape": "multi_entity",
+      "domain": "能源设施",
+      "dossier_doc_count": 3,
+      "doc_lengths": {
+        "C10-D1": 1335,
+        "C10-D2": 1355,
+        "C10-D3": 1272
+      },
+      "long_docs_ge_1200": 3,
+      "expected_facets_count": 5,
+      "shared_page_facets_entries": 1,
+      "shared_facets_covered": 2,
+      "secondary_paragraph_facets_entries": 2,
+      "secondary_facets_covered": 2,
+      "absent_facets_count": 1,
+      "absent_keyword_hits": {
+        "4": {
+          "年发电量": 0,
+          "发电量目标": 0,
+          "年度发电量目标": 0,
+          "电量目标": 0
+        }
+      },
+      "shared_checks": [
+        {
+          "doc": "C10-D1",
+          "facet_index": 0,
+          "missing": []
+        },
+        {
+          "doc": "C10-D1",
+          "facet_index": 1,
+          "missing": []
+        }
+      ],
+      "secondary_checks": [
+        {
+          "doc": "C10-D2",
+          "facet_index": 2,
+          "keyword": "提前一日",
+          "first_pos": 911,
+          "doc_len": 1355,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C10-D2",
+          "facet_index": 2,
+          "keyword": "潮汐预报",
+          "first_pos": 907,
+          "doc_len": 1355,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C10-D2",
+          "facet_index": 2,
+          "keyword": "调节余量",
+          "first_pos": 937,
+          "doc_len": 1355,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C10-D2",
+          "facet_index": 2,
+          "keyword": "基荷机组",
+          "first_pos": 950,
+          "doc_len": 1355,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C10-D2",
+          "facet_index": 2,
+          "keyword": "按月度计划上报",
+          "first_pos": 954,
+          "doc_len": 1355,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C10-D2",
+          "facet_index": 2,
+          "keyword": "百分之五",
+          "first_pos": 977,
+          "doc_len": 1355,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C10-D3",
+          "facet_index": 3,
+          "keyword": "人工蓄水池",
+          "first_pos": 787,
+          "doc_len": 1272,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C10-D3",
+          "facet_index": 3,
+          "keyword": "闭式循环",
+          "first_pos": 795,
+          "doc_len": 1272,
+          "after_35pct": true,
+          "in_other_docs": []
+        },
+        {
+          "doc": "C10-D3",
+          "facet_index": 3,
+          "keyword": "备用井",
+          "first_pos": 810,
+          "doc_len": 1272,
+          "after_35pct": true,
+          "in_other_docs": []
+        }
+      ],
+      "meta_word_hits": {},
+      "external_url_hits": 0
+    }
+  },
+  "shape_counts": {
+    "regular": 6,
+    "no_year": 1,
+    "open_ended": 1,
+    "english": 1,
+    "multi_entity": 1
+  },
+  "question_count": 10,
+  "total_dossier_files": 30,
+  "checks": {
+    "qid_unique": true,
+    "qid_range_C01_C10": true,
+    "shape_distribution_ok": true,
+    "per_question_rules_ok": true
+  },
+  "errors": [],
+  "all_passed": true,
+  "checked_at": "2026-12-22T00:37:35+08:00"
+}

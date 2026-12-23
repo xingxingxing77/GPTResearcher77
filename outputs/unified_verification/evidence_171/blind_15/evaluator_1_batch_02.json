@@ -1,0 +1,119 @@
+{
+  "evaluator": "evaluator_1",
+  "review_type": "非真人评分（会话内子代理盲评）",
+  "model_self_report": "opencode-go-chat-2/deepseek-v4.1-flash",
+  "scores": [
+    {
+      "anonymous_id": "S009",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 4
+      },
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "工序、石料采运、监工轮值、工期与工钱未载五个要点均答到；把D1专档与D2县志、D3碑阴的来源边界分清，并如实说明工钱按日结算标准三份文本均未记载。未发现资料外事实。行文偏长、末尾“资料未提供”重复引用略冗余，但不影响理解。",
+      "evidence_basis": "报告称“D1摘编主要记桥体形制、桥面石板更换工序、石料采运、勾缝排水和档案保存，未见监工姓名、轮值办法或总工期数字”，与C01-D1原文一致；工期“三月初五开工，五月廿三完工…七十九日…梅雨停工六日”与C01-D3一致；监工“周允中与两名乡董轮值…每三日一轮”与C01-D2一致。"
+    },
+    {
+      "anonymous_id": "S010",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 4
+      },
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "时段（日出后/日落前两小时＋落潮后一小时内开始）、五类行为与五分钟扫描、受伤水鸟现场处置与限时移交、双人核对与每周汇总均覆盖；明确说明三份文本未规定环志编号编码规则并指出“木桩色环”不是环志。工程校准分析属推断而非编造。篇幅较长、表格密集，可读性略受影响。",
+      "evidence_basis": "报告“每次扫描记录五类行为：觅食、栖息、飞行、理羽、警戒。每五分钟扫描一次”与C02-D1一致；“先将其安置在阴凉救护箱内…转送前不得喂食，也不得在伤口涂抹药物”与C02-D2一致；“两名记录员，一人读原始表、一人看屏幕…每周汇总一次”与C02-D3一致；“未出现‘环志’或‘环志编号’字段”有资料依据。"
+    },
+    {
+      "anonymous_id": "S011",
+      "dimensions": {
+        "completeness": 4,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 4,
+        "structure": 4
+      },
+      "total": 4.4,
+      "professional_fit": 4,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "正文对时段、行为、救护、核对汇总和环志规则五问均有据作答，且标明“节选”边界；但文末“未覆盖/未完成方面”又把七问全部标为“已规划但未检索到证据”，与正文结论自相矛盾，削弱了完成度与专业可信度。未发现编造。",
+      "evidence_basis": "正文“浅滩样线还须在落潮后一小时内开始”“每五分钟扫描一次，扫描持续时间不超过一分钟”“核心区内2小时内送到；缓冲区内4小时内送到”“每周汇总一次”等均见C02-D1/D2/D3；矛盾处：文末列“浅滩样线调查在什么时段进行？：已规划但未检索到证据”。"
+    },
+    {
+      "anonymous_id": "S012",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 4
+      },
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "镜面清洗六步、润滑五项控制、夜间交接核对与签字、归档命名校验备份借阅全部答到；对圆顶空调设定温度如实答“资料未记载”并说明现有湿度/露水信息不能替代温度阈值。引用与资料逐项对应，未发现编造。结构清晰但偏冗长。",
+      "evidence_basis": "报告“先干燥氮气吹扫—无水乙醇螺旋擦拭—逐道更换无纺布—侧向光照检查”见C04-D1；“加注量为齿槽的三分之一…严禁与锂基脂混用”见C04-D1；“提前十五分钟到岗，核对天窗、圆顶湿度、观测日志与钥匙”见C04-D2；“次日上午十点前备份到站内两台离线硬盘”见C04-D3；“没有出现圆顶空调、空调设定温度或温度设定值”有据。"
+    },
+    {
+      "anonymous_id": "S013",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 4
+      },
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "表面处理Sa2.5与Rz 30–50微米、底漆面漆8–48小时间隔、年度检查五项、45度朝南悬挂与间距高度、盐雾箱温度未给出均完整准确；对“未给出”明确说明且拒绝用涂装环境参数替代。专业表达贴合腐蚀防护与涂装领域。篇幅偏长、重复表格较多。",
+      "evidence_basis": "报告“喷砂除锈，达到 Sa2.5 级，表面粗糙度控制在 Rz 30–50 微米”“至少 8 小时且不超过 48 小时”“相对湿度大于 85% 时不得涂装，试片表面温度低于露点 3℃ 时也不得施工”见C03-D1；“逐片记录涂层起泡、锈点、干膜厚度、划格附着力与边缘锈蚀扩展长度”见C03-D2；“与水平面成 45 度角朝南悬挂，每排间距不小于 30 厘米”见C03-D3；盐雾温度“所提供资料未给出”有据。"
+    },
+    {
+      "anonymous_id": "S014",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 4,
+        "structure": 4
+      },
+      "total": 4.6,
+      "professional_fit": 4,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "五问均在正文准确作答，引用与三份资料对应，环志规则答复如实否定并保留“节选”边界；但对现场记录未留副本等提出合理改进建议。文末“未覆盖/未完成方面”把已答问题标为“部分回答”，与正文不一致，影响专业观感。",
+      "evidence_basis": "报告“只在日出后两小时和日落前两小时进行…浅滩样线还须在落潮后一小时内开始”“每五分钟扫描一次…先写种类与个体数，再写主要行为”见C02-D1；“先安置在阴凉救护箱内…不得喂食，不得在伤口涂抹药物”见C02-D2；“双人核对…缺失项在备注中注明原因…每周汇总一次”见C02-D3；文末“青芦湿地自然保护区年度水鸟监测方案规定，监测数据录入后如何核对？：部分回答”。"
+    },
+    {
+      "anonymous_id": "S015",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 5
+      },
+      "total": 5.0,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "维护清洗、驱动润滑、夜间交接、数据归档四部分要点齐全且逐条对应资料；圆顶空调设定温度明确答“资料未记载”，并区分湿度指标与温度设定。层次分明、结论清楚，未发现资料外事实或把未答当已答。",
+      "evidence_basis": "报告“先用干燥氮气吹扫镜面浮尘…无纺布蘸少量无水乙醇…从镜面中心向外做螺旋擦拭…光学检测灯沿镜面侧向照射”见C04-D1；“接班人员须提前十五分钟到岗，逐项核对天窗开合状态、圆顶湿度读数、观测日志与钥匙”见C04-D2；“次日上午十点前备份到站内两台离线硬盘…按季度做一次抽读核验”见C04-D3；“提供的三份材料未记载‘圆顶空调’的设定温度”与资料一致。"
+    }
+  ]
+}

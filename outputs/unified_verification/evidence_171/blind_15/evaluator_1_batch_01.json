@@ -1,0 +1,135 @@
+{
+  "evaluator": "evaluator_1",
+  "review_type": "非真人评分（会话内子代理盲评）",
+  "model_self_report": "deepseek-v4.1-flash",
+  "scores": [
+    {
+      "anonymous_id": "S001",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 4
+      },
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "五个子问题全部答到：表面处理Sa2.5与Rz 30–50微米、底漆面漆8–48小时间隔及湿度与露点限制、年度检查五项、45度朝南悬挂与间距错位、盐雾箱温明确说明资料未给出。表格与正文数字一致，引用文档对应正确，无资料外编造。不足是文末“资料未提供”把已答问题的子项（表干判据、评级图等）列为缺口，读者可能误以为主问题未答。",
+      "evidence_basis": "报告：现有资料“没有给出”盐雾试验箱内温度；表格列“喷砂除锈达到 Sa2.5 级”“至少 8 小时且不超过 48 小时”“45 度角朝南悬挂”。"
+    },
+    {
+      "anonymous_id": "S002",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 4
+      },
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "镜面清洗步骤、驱动润滑注意事项、夜间交接规定、数据归档要求均完整作答，且明确圆顶空调设定温度未记载，并区分湿度读数与温度设定。所述细节（氮气斜吹、乙醇螺旋擦、逐道换布、侧光检查、润滑脂加注三分之一、禁混锂基脂、提前十五分钟交接、次日上午十点前双盘备份、季度抽读）均能在资料中对应。篇幅偏长。",
+      "evidence_basis": "报告：“资料没有记载圆顶空调的设定温度”；“加注量为齿槽的三分之一”“严禁将低温合成润滑脂与锂基脂混用”。"
+    },
+    {
+      "anonymous_id": "S003",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 4
+      },
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "工序链、西岭青石场与溪运、监工周允中与两乡董每三日一轮、工期三月初五至五月廿三七十九日含梅雨停工六日、工钱按日结算标准未记载，全部答到。正确区分档案摘编、县志工役卷、碑阴抄本三种来源，未把跨来源内容混称档案正文，也无编造。行文较长，信息密度高。",
+      "evidence_basis": "报告：“监工轮值主要见于《云栖县志·工役卷》摘抄，总工期则主要见于碑阴抄本”；“所给材料中没有任何一处写明石工工钱按日结算的标准”。"
+    },
+    {
+      "anonymous_id": "S004",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 3
+      },
+      "total": 4.6,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "五个子问题均完整准确作答，盐雾箱温说明资料未给出；对干膜厚度测点表述歧义、限值与评级图缺失的指摘合理，无编造。但文末“未覆盖/未完成方面”把正文已充分回答的六个问题全部列为“已规划但未检索到证据”，与正文直接矛盾，损害报告一致性与可读性。",
+      "evidence_basis": "报告正文列“Sa2.5 级”“Rz 30–50 微米”“至少 8 小时且不超过 48 小时”；文末却列“表面处理要达到什么等级？：已规划但未检索到证据”。"
+    },
+    {
+      "anonymous_id": "S005",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 4
+      },
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "调查时段（日出后两小时、日落前两小时并叠加落潮窗口）、五类行为与每五分钟扫描、受伤水鸟稳定—通知—转送流程与禁忌、双人核对与每周汇总、环志编号规则未规定，全部答到。特别区分木桩色环与鸟体环志，并说明方案为节选因此结论限定于所给文本，严谨无编造。篇幅偏长。",
+      "evidence_basis": "报告：“木桩上只涂色环，不写文字……不是水鸟个体环志”；“在所提供的节选文本中未规定”环志编码规则；受伤处置列“不得喂食，不得在伤口涂抹药物”。"
+    },
+    {
+      "anonymous_id": "S006",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 4
+      },
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "工序、采运、监工、总工期、工钱按日结算五个问题均答到，数字（七十九日、停工六日、七十三日）与资料一致并做了一致性核对。正确指出监工与工期不在档案摘编正文，且因缺页两处只作“现存文本未见”的限制性表述。无编造。",
+      "evidence_basis": "报告：“所给档案摘编虽记工序、采运和养护，但未列开工日期、完工日期或总日数”；“七十九日减去六日恰为七十三日”；“所给三种文献均未记载石工工钱”。"
+    },
+    {
+      "anonymous_id": "S007",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 4,
+        "structure": 3
+      },
+      "total": 4.4,
+      "professional_fit": 4,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "正文答案完整准确：工序、西岭青石场溪运、县志载监工每三日一轮、碑阴载七十九日、工钱标准未记载，均与资料吻合，无编造。但尾部“未覆盖/未完成方面”把已答的六个问题列为未检索到证据，且“需要确认的信息”称“公开资料尚未确认”，与正文“三份材料均未写到”口径不一，结构自相矛盾；“公开资料”措辞也不贴合内部档案语境。",
+      "evidence_basis": "报告：“现存三份材料均未写到石工工钱按日结算的标准”；文末却列“监工安排有什么记录？：已规划但未检索到证据”“是否写到石工工钱按日结算的标准？：公开资料尚未确认”。"
+    },
+    {
+      "anonymous_id": "S008",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 5
+      },
+      "total": 5.0,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "五个子问题全部准确作答，表面处理等级、间隔与环境限制、年度检查项目与判定复检、悬挂参数及架体管理、盐雾箱温缺口均交代清楚。明确区分自然暴晒检查与盐雾试验，指出限值与评级图未附，无编造；结构清晰、无自相矛盾的尾段。",
+      "evidence_basis": "报告：“现有资料完全没有涉及涂层盐雾试验，更没有给出盐雾箱箱内温度设定”；“不能把自然暴晒场检查、干膜厚度测量或划格附着力试验等同于盐雾试验”。"
+    }
+  ]
+}

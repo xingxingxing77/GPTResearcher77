@@ -1,0 +1,46 @@
+{
+ "plans": [
+  "111",
+  "115",
+  "117"
+ ],
+ "started_at": "2026-12-23T21:10:50",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-23"
+ },
+ "exam_dir": "E:\\GPT Researcher\\outputs\\unified_verification\\evidence_171\\exam_frozen",
+ "expectations_sha256": "f766c673d8edeadd2c3de2afe00c70cc6cda19e567782e11ff23f9729d686a32",
+ "question_count": 10,
+ "passes": 1,
+ "job_count": 15,
+ "six_for_plan111": [
+  "C01",
+  "C02",
+  "C03"
+ ],
+ "configs": {
+  "A_fetch_off": {
+   "FETCH_SHARING": "off",
+   "PLAN_MERGED_CALL": "true",
+   "ANSWER_GAP_CLOSURE": "false"
+  },
+  "B_plan_two_step": {
+   "FETCH_SHARING": "on",
+   "PLAN_MERGED_CALL": "false",
+   "ANSWER_GAP_CLOSURE": "false"
+  },
+  "C_default_closed": {
+   "FETCH_SHARING": "on",
+   "PLAN_MERGED_CALL": "true",
+   "ANSWER_GAP_CLOSURE": "false"
+  },
+  "D_closure_on": {
+   "FETCH_SHARING": "on",
+   "PLAN_MERGED_CALL": "true",
+   "ANSWER_GAP_CLOSURE": "true"
+  }
+ },
+ "sample_decision": "用户 2026-12-23 裁定缩减为 15 次（A=3: C01-C03；B/C/D 各 4: C01-C04，均第 1 遍）；run_manifest 中 job_count=15"
+}

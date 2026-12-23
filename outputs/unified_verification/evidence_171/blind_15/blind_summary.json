@@ -1,0 +1,239 @@
+{
+ "plan": [
+  "111",
+  "115",
+  "117"
+ ],
+ "review_type": "非真人评分（会话内子代理盲评）",
+ "total_reports": 15,
+ "disputes_over_1": 0,
+ "adjudicated": 0,
+ "plans": {
+  "plan111": {
+   "before_config": "A_fetch_off",
+   "after_config": "C_default_closed",
+   "total_diff": {
+    "mean": 0.2667,
+    "lo": 0.1,
+    "hi": 0.4,
+    "n_pairs": 3,
+    "positive": 3,
+    "equal": 0,
+    "negative": 0
+   },
+   "professional_fit_diff": {
+    "mean": 0.1667,
+    "lo": 0.0,
+    "hi": 0.5,
+    "n_pairs": 3,
+    "positive": 1,
+    "equal": 2,
+    "negative": 0
+   },
+   "pairs": [
+    {
+     "qid": "C01",
+     "run": 1,
+     "before_anonymous_id": "S007",
+     "after_anonymous_id": "S006",
+     "delta_total": 0.4,
+     "delta_professional": 0.5
+    },
+    {
+     "qid": "C02",
+     "run": 1,
+     "before_anonymous_id": "S011",
+     "after_anonymous_id": "S014",
+     "delta_total": 0.1,
+     "delta_professional": 0.0
+    },
+    {
+     "qid": "C03",
+     "run": 1,
+     "before_anonymous_id": "S004",
+     "after_anonymous_id": "S008",
+     "delta_total": 0.3,
+     "delta_professional": 0.0
+    }
+   ]
+  },
+  "plan115": {
+   "before_config": "B_plan_two_step",
+   "after_config": "C_default_closed",
+   "total_diff": {
+    "mean": 0.0,
+    "lo": -0.2,
+    "hi": 0.15,
+    "n_pairs": 4,
+    "positive": 2,
+    "equal": 1,
+    "negative": 1
+   },
+   "professional_fit_diff": {
+    "mean": -0.25,
+    "lo": -0.75,
+    "hi": 0.0,
+    "n_pairs": 4,
+    "positive": 0,
+    "equal": 3,
+    "negative": 1
+   },
+   "pairs": [
+    {
+     "qid": "C01",
+     "run": 1,
+     "before_anonymous_id": "S003",
+     "after_anonymous_id": "S006",
+     "delta_total": 0.0,
+     "delta_professional": 0.0
+    },
+    {
+     "qid": "C02",
+     "run": 1,
+     "before_anonymous_id": "S005",
+     "after_anonymous_id": "S014",
+     "delta_total": -0.3,
+     "delta_professional": -1.0
+    },
+    {
+     "qid": "C03",
+     "run": 1,
+     "before_anonymous_id": "S001",
+     "after_anonymous_id": "S008",
+     "delta_total": 0.1,
+     "delta_professional": 0.0
+    },
+    {
+     "qid": "C04",
+     "run": 1,
+     "before_anonymous_id": "S002",
+     "after_anonymous_id": "S015",
+     "delta_total": 0.2,
+     "delta_professional": 0.0
+    }
+   ]
+  },
+  "plan117": {
+   "before_config": "C_default_closed",
+   "after_config": "D_closure_on",
+   "total_diff": {
+    "mean": 0.05,
+    "lo": -0.1,
+    "hi": 0.275,
+    "n_pairs": 4,
+    "positive": 1,
+    "equal": 1,
+    "negative": 2
+   },
+   "professional_fit_diff": {
+    "mean": 0.25,
+    "lo": 0.0,
+    "hi": 0.75,
+    "n_pairs": 4,
+    "positive": 1,
+    "equal": 3,
+    "negative": 0
+   },
+   "pairs": [
+    {
+     "qid": "C01",
+     "run": 1,
+     "before_anonymous_id": "S006",
+     "after_anonymous_id": "S009",
+     "delta_total": -0.1,
+     "delta_professional": 0.0
+    },
+    {
+     "qid": "C02",
+     "run": 1,
+     "before_anonymous_id": "S014",
+     "after_anonymous_id": "S010",
+     "delta_total": 0.4,
+     "delta_professional": 1.0
+    },
+    {
+     "qid": "C03",
+     "run": 1,
+     "before_anonymous_id": "S008",
+     "after_anonymous_id": "S013",
+     "delta_total": 0.0,
+     "delta_professional": 0.0
+    },
+    {
+     "qid": "C04",
+     "run": 1,
+     "before_anonymous_id": "S015",
+     "after_anonymous_id": "S012",
+     "delta_total": -0.1,
+     "delta_professional": 0.0
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "check": "blind_all_scored",
+   "pass": true,
+   "details": {
+    "scored": 15,
+    "expected": 15,
+    "missing_1": [],
+    "missing_2": []
+   }
+  },
+  {
+   "check": "blind_no_fabrication",
+   "pass": true,
+   "details": {
+    "fabricated": []
+   }
+  },
+  {
+   "check": "blind_no_misrepresentation",
+   "pass": true,
+   "details": {
+    "misrepresents": []
+   }
+  },
+  {
+   "check": "plan111_blind_mean_not_below_zero",
+   "pass": true,
+   "details": {
+    "mean": 0.2667,
+    "lo": 0.1,
+    "hi": 0.4,
+    "n_pairs": 3,
+    "positive": 3,
+    "equal": 0,
+    "negative": 0
+   }
+  },
+  {
+   "check": "plan115_blind_mean_not_below_zero",
+   "pass": true,
+   "details": {
+    "mean": 0.0,
+    "lo": -0.2,
+    "hi": 0.15,
+    "n_pairs": 4,
+    "positive": 2,
+    "equal": 1,
+    "negative": 1
+   }
+  },
+  {
+   "check": "plan117_blind_mean_not_below_minus_0_1",
+   "pass": true,
+   "details": {
+    "mean": 0.05,
+    "lo": -0.1,
+    "hi": 0.275,
+    "n_pairs": 4,
+    "positive": 1,
+    "equal": 1,
+    "negative": 2
+   }
+  }
+ ],
+ "all_pass": true
+}

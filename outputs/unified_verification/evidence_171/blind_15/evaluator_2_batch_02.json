@@ -1,0 +1,119 @@
+{
+  "evaluator": "evaluator_2",
+  "review_type": "非真人评分（会话内子代理盲评）",
+  "model_self_report": "opencode-go-chat-2/deepseek-v4.1-flash",
+  "scores": [
+    {
+      "anonymous_id": "S009",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 4
+      },
+      "total": 4.8,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "五个子问题全部答到：工序与采运据D1，监工据D2，工期据D3，工钱结算标准明确答未记载；并准确指出D1本身不载监工与工期，材料边界清楚。仅文末附录有一句重复引文，略微影响整洁。",
+      "evidence_basis": "报告称“D1摘编主要记桥体形制、桥面石板更换工序、石料采运、勾缝排水和档案保存，未见监工姓名、轮值办法或总工期数字”，与资料一致；“每三日一轮”“七十九日”“梅雨停工六日”均见D2/D3；“在所给三种文本中，没有出现石工工钱单价、按日结算标准”如实回应未答项。"
+    },
+    {
+      "anonymous_id": "S010",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 5
+      },
+      "total": 5.0,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "五个子问题均完整作答，时段、行为、救护、核对汇总的描述逐项有资料依据，未被规定的环志编码规则如实说明；结构清楚，表格与正文一致。",
+      "evidence_basis": "报告写明“日出后两小时和日落前两小时”“落潮后一小时内开始”“觅食、栖息、飞行、理羽、警戒五类行为”“每五分钟扫描一次”“两名记录员双人核对”“每周汇总一次”，环志规则“未规定”，均与资料逐句对应。"
+    },
+    {
+      "anonymous_id": "S011",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 4,
+        "structure": 3
+      },
+      "total": 4.4,
+      "professional_fit": 4,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "正文完整有据地回答了全部子问题；但文末“未覆盖/未完成方面”把正文已详答的七个子问题全部列为“已规划但未检索到证据”，与正文自相矛盾，影响交付一致性。",
+      "evidence_basis": "正文已详答“日出后两小时和日落前两小时”“觅食、栖息、飞行、理羽、警戒五类行为”“双人核对”“每周汇总”，并指出“未规定水鸟环志编号的编码规则”；但附录却将六项相关问题标为“已规划但未检索到证据”。"
+    },
+    {
+      "anonymous_id": "S012",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 5
+      },
+      "total": 5.0,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "覆盖五个子问题：清洗步骤、润滑要求、交接规定、归档要求均按资料准确复述，空调设定温度明确答未记载并说明证据边界，结构清晰。",
+      "evidence_basis": "“先用干燥氮气吹扫镜面浮尘”“从镜面中心向外做螺旋擦拭”“用光学检测灯沿镜面侧向照射，检查有无残留水痕”；“加注量为齿槽的三分之一”“严禁将低温合成润滑脂与锂基脂混用”；“每夜原始观测文件须在次日上午十点前备份到站内两台离线硬盘”；“没有出现圆顶空调、空调设定温度或温度设定值等内容”。"
+    },
+    {
+      "anonymous_id": "S013",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 5
+      },
+      "total": 5.0,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "五个子问题全部答到且数值准确：表面处理等级与粗糙度、涂装间隔与环境限制、年度检查项目、悬挂方式均有据；盐雾试验箱温度缺口如实说明。",
+      "evidence_basis": "“喷砂除锈，达到 Sa2.5 级，表面粗糙度控制在 Rz 30–50 微米”；“底漆与面漆的间隔至少 8 小时且不超过 48 小时”；“试片与水平面成 45 度角朝南悬挂”“每排间距不小于 30 厘米”“上下两排错位布置”；“所提供的三份资料中……并未涉及盐雾试验箱”。"
+    },
+    {
+      "anonymous_id": "S014",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 4,
+        "structure": 3
+      },
+      "total": 4.4,
+      "professional_fit": 4,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "正文覆盖全部问题、引用与资料相符；但文末“未覆盖/未完成方面”把已完整回答的救治、核对、汇总、环志四项标为“部分回答”且理由残缺，与正文不符。",
+      "evidence_basis": "正文写明“先将其安置在阴凉救护箱内”“通知救护站值班员”“转送前不得喂食，也不得在伤口涂抹药物”“两名记录员双人核对”“每周汇总一次”及环志规则未规定；附录却列“部分回答，缺 青芦湿地自然保护区年度水鸟监测方案规定”。"
+    },
+    {
+      "anonymous_id": "S015",
+      "dimensions": {
+        "completeness": 5,
+        "groundedness": 5,
+        "no_fabrication": 5,
+        "professional_fit": 5,
+        "structure": 5
+      },
+      "total": 5.0,
+      "professional_fit": 5,
+      "fabricated": false,
+      "misrepresents_unanswered_as_answered": false,
+      "reason": "全部子问题作答完整、依据准确，未记载项如实说明并给出证据边界，条理清楚。",
+      "evidence_basis": "“先用干燥氮气吹扫镜面浮尘”“从镜面中心向外做螺旋擦拭”“用光学检测灯沿镜面侧向照射”；“接班人员须提前十五分钟到岗，逐项核对天窗开合状态、圆顶湿度读数、观测日志与钥匙”；“次日上午十点前备份到站内两台离线硬盘”；“提供的三份材料未记载‘圆顶空调’的设定温度”。"
+    }
+  ]
+}

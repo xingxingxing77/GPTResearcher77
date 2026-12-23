@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-23",
+ "status": "blocked_by_model_quota",
+ "model": "deepseek-v4.1-flash",
+ "base_url": "https://opencode.ai/zen/go/v1",
+ "error": "HTTP 429 GoUsageLimitError: OpenCode Go usage limit reached (monthly, resets in 13d 15h)",
+ "fallback_ark": "InvalidSubscription / CodingPlan expired; /api/coding 404",
+ "runs_completed": 0,
+ "planned_runs": 72,
+ "preserved_attempt_dir": "attempt_429/"
+}

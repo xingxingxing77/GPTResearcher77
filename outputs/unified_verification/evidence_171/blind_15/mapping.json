@@ -1,0 +1,156 @@
+{
+ "seed": 20261223,
+ "total_items": 15,
+ "batches": [
+  {
+   "file": "E:\\GPT Researcher\\outputs\\unified_verification\\evidence_171\\blind_15\\packets\\batch_01.json",
+   "ids": [
+    "S001",
+    "S002",
+    "S003",
+    "S004",
+    "S005",
+    "S006",
+    "S007",
+    "S008"
+   ],
+   "count": 8
+  },
+  {
+   "file": "E:\\GPT Researcher\\outputs\\unified_verification\\evidence_171\\blind_15\\packets\\batch_02.json",
+   "ids": [
+    "S009",
+    "S010",
+    "S011",
+    "S012",
+    "S013",
+    "S014",
+    "S015"
+   ],
+   "count": 7
+  }
+ ],
+ "items": [
+  {
+   "anonymous_id": "S001",
+   "config": "B_plan_two_step",
+   "qid": "C03",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S002",
+   "config": "B_plan_two_step",
+   "qid": "C04",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S003",
+   "config": "B_plan_two_step",
+   "qid": "C01",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S004",
+   "config": "A_fetch_off",
+   "qid": "C03",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S005",
+   "config": "B_plan_two_step",
+   "qid": "C02",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S006",
+   "config": "C_default_closed",
+   "qid": "C01",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S007",
+   "config": "A_fetch_off",
+   "qid": "C01",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S008",
+   "config": "C_default_closed",
+   "qid": "C03",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S009",
+   "config": "D_closure_on",
+   "qid": "C01",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S010",
+   "config": "D_closure_on",
+   "qid": "C02",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S011",
+   "config": "A_fetch_off",
+   "qid": "C02",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S012",
+   "config": "D_closure_on",
+   "qid": "C04",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S013",
+   "config": "D_closure_on",
+   "qid": "C03",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S014",
+   "config": "C_default_closed",
+   "qid": "C02",
+   "run": 1
+  },
+  {
+   "anonymous_id": "S015",
+   "config": "C_default_closed",
+   "qid": "C04",
+   "run": 1
+  }
+ ],
+ "pair_sets": {
+  "plan111": {
+   "before": "A_fetch_off",
+   "after": "C_default_closed",
+   "qids": [
+    "C01",
+    "C02",
+    "C03"
+   ]
+  },
+  "plan115": {
+   "before": "B_plan_two_step",
+   "after": "C_default_closed",
+   "qids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+   ]
+  },
+  "plan117": {
+   "before": "C_default_closed",
+   "after": "D_closure_on",
+   "qids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+   ]
+  }
+ }
+}

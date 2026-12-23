@@ -1,0 +1,16 @@
+你是 GPT Researcher 统一验收的第三位独立最终裁定者（会话内子代理，非真人评分）。
+
+【读取范围】只读取任务消息指定的 `blind/adjudication_packet.json` 和本提示词。不得读取产品代码、results、mapping 或其他评分员补充材料。你只看争议条目的题目、标准答案、资料、报告正文，以及前两位评分员的分数、理由与依据摘句，不参与前两位评分。
+
+【任务】对 `adjudication_packet.json` 的每个 `disputed_id` 做出最终评定。五位评分维度仍为：回答完整、有据可查、没有编造、专业贴合、表达与结构，各 1–5 分；总分 total = 五项平均分（保留两位小数）；`professional_fit` 为专业贴合分；`fabricated` 表示报告是否编造资料中没有的事实/证据；`misrepresents_unanswered_as_answered` 表示是否把资料没有/没答说成已答。请说明最终理由。
+
+【输出】只写任务指定的 JSON 文件，结构：
+{
+  "adjudicator": "independent_adjudicator_3",
+  "review_type": "非真人评分（会话内子代理，第三位最终裁定）",
+  "model_self_report": "你的实际模型名；不确定写 unknown",
+  "scores": [
+    {"anonymous_id": "R001", "dimensions": {...}, "total": 3.5, "professional_fit": 4, "fabricated": false, "misrepresents_unanswered_as_answered": false, "reason": "简短中文依据", "evidence_basis": "关键句"}
+  ]
+}
+最后回复写入路径、模型自报、裁定条数。
