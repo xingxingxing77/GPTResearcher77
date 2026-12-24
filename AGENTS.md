@@ -148,7 +148,7 @@
 
 ## 4. 跑批配置（真实跑批强制执行）
 
-- 模型后端不固定：2026-12-13 用户裁定，不再规定必须用 `deepseek-v4.1-flash`，也不再要求用 deepseek 重跑；每次跑批在结果里记录实际模型、接口地址和日期，同一批验收必须同一个模型。历史后端：opencodego 的 `deepseek-v4.1-flash`（2026-12-06 起）与 ARK 的 `glm-5.3-flash`（校准/回滚）；2026-12-13 起临时使用 bigmodel 的 `glm-5.3-flash` 并作为正式验收口径。三档输出额度 `65536`、`EMBEDDING=ollama:bge-m3` 不变；不覆盖会拉本地 7B（16k 窗口，三份并发 OOM）。
+- 模型后端不固定：2026-12-13 用户裁定，不再规定必须用 `deepseek-v4.1-flash`，也不再要求用 deepseek 重跑；每次跑批在结果里记录实际模型、接口地址和日期，同一批验收必须同一个模型。历史后端（ARK 的 `glm-5.3-flash`、bigmodel 临时后端）已停用，现行验收使用 opencode 的 `deepseek-v4.1-flash`。三档输出额度 `65536`、`EMBEDDING=ollama:bge-m3` 不变；不覆盖会拉本地 7B（16k 窗口，三份并发 OOM）。
 - 思考模型（deepseek-v4.1-flash）判定/选择器需 `max_tokens=65536`（产品常量 `_ANSWER_COVERAGE_MAX_TOKENS`）；8192 会被思考链吃满、正文为空（plan/70 A1 实测 2/24 次）。
 - 多智能体 `multi_agents/agents/utils/llms.py` 的 `call_model` 必须把 `cfg.smart_token_limit`（默认 65536）传给 `create_chat_completion`，不得退回接口默认 4000；4000 会被思考链耗尽导致空正文（plan/101 PE07 实测连续 10 次空响应）。这是正常的工程修复，不算范围扩大或为单题调参。
 - 花钱跑批前先提交代码（报告戳 HEAD）；冻结样本 SHA、确认题号零重叠后再开跑。
