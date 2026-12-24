@@ -1,0 +1,69 @@
+{
+ "strict": {
+  "k": 254,
+  "n": 304,
+  "rate": 0.8355
+ },
+ "cite_adjusted": {
+  "k": 263,
+  "n": 304,
+  "rate": 0.8651
+ },
+ "length_adjusted": {
+  "k": 260,
+  "n": 304,
+  "rate": 0.8553
+ },
+ "both_adjusted": {
+  "k": 270,
+  "n": 304,
+  "rate": 0.8882
+ },
+ "by_pass": {
+  "pass1": {
+   "strict": {
+    "k": 144,
+    "n": 152,
+    "rate": 0.9474
+   },
+   "cite_adjusted": {
+    "k": 149,
+    "n": 152,
+    "rate": 0.9803
+   },
+   "length_adjusted": {
+    "k": 145,
+    "n": 152,
+    "rate": 0.9539
+   },
+   "both_adjusted": {
+    "k": 150,
+    "n": 152,
+    "rate": 0.9868
+   }
+  },
+  "pass2": {
+   "strict": {
+    "k": 110,
+    "n": 152,
+    "rate": 0.7237
+   },
+   "cite_adjusted": {
+    "k": 114,
+    "n": 152,
+    "rate": 0.75
+   },
+   "length_adjusted": {
+    "k": 115,
+    "n": 152,
+    "rate": 0.7566
+   },
+   "both_adjusted": {
+    "k": 120,
+    "n": 152,
+    "rate": 0.7895
+   }
+  }
+ },
+ "note": "Sensitivity only: adjusted_cite exempts user-statement/user-quote rows and code-confirmation rows, requires literal （来源） on remaining report-fact rows; length_adjusted strips links/separators/markdown symbols/whitespace (visible characters); not the pre-registered criterion."
+}
