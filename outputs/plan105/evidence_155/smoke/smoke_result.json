@@ -1,0 +1,52 @@
+{
+ "session_id": "plan105-s01",
+ "task": "PE02",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-24"
+ },
+ "rows": [
+  {
+   "turn": 1,
+   "status_code": 200,
+   "answer_chars": 54,
+   "metadata": {
+    "task_memory_used": true,
+    "task_memory_status": "used",
+    "short_term_memory_status": "created"
+   },
+   "short_term_memory_status": "created",
+   "error": ""
+  },
+  {
+   "turn": 2,
+   "status_code": 200,
+   "answer_chars": 57,
+   "metadata": {
+    "task_memory_used": true,
+    "task_memory_status": "used",
+    "short_term_memory_status": "used"
+   },
+   "short_term_memory_status": "used",
+   "error": ""
+  },
+  {
+   "turn": 3,
+   "status_code": 200,
+   "answer_chars": 51,
+   "metadata": {
+    "task_memory_used": true,
+    "task_memory_status": "used",
+    "short_term_memory_status": "used"
+   },
+   "short_term_memory_status": "used",
+   "error": ""
+  }
+ ],
+ "abnormal_first_attempt_count": 0,
+ "model_http_call_count": 6,
+ "wall_sec": 31.2,
+ "counted_in_acceptance": false,
+ "ok": true
+}

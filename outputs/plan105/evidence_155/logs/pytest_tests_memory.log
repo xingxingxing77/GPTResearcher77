@@ -4,7 +4,7 @@ rootdir: E:\GPT Researcher
 configfile: pyproject.toml
 plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
-collected 642 items
+collected 647 items
 
 tests\memory\test_coverage_guard.py ......                               [  0%]
 tests\memory\test_deep_research_memory.py .....                          [  1%]
@@ -17,39 +17,40 @@ tests\memory\test_memory_hybrid.py .............                         [ 13%]
 tests\memory\test_memory_integration.py ................                 [ 16%]
 tests\memory\test_memory_judge_passes.py ...                             [ 16%]
 tests\memory\test_memory_selector.py ...........                         [ 18%]
-tests\memory\test_memory_timeouts.py ...                                 [ 19%]
+tests\memory\test_memory_timeouts.py ...                                 [ 18%]
 tests\memory\test_multi_agent_fact_loop.py ............                  [ 20%]
 tests\memory\test_pair_judge.py ..                                       [ 21%]
 tests\memory\test_partial_fallback_single.py ....                        [ 21%]
-tests\memory\test_plan67_scorer.py .....................                 [ 25%]
-tests\memory\test_plan69_acceptance.py ....................              [ 28%]
-tests\memory\test_plan69_scorer.py ................................      [ 33%]
+tests\memory\test_plan67_scorer.py .....................                 [ 24%]
+tests\memory\test_plan69_acceptance.py ....................              [ 27%]
+tests\memory\test_plan69_scorer.py ................................      [ 32%]
 tests\memory\test_plan69_tooling.py ......................               [ 36%]
 tests\memory\test_plan70_scorer.py ....................                  [ 39%]
-tests\memory\test_plan70_tooling.py ......................               [ 43%]
-tests\memory\test_qdrant_store.py ....................                   [ 46%]
-tests\memory\test_retrieval_error_signal.py .....                        [ 47%]
+tests\memory\test_plan70_tooling.py ......................               [ 42%]
+tests\memory\test_qdrant_store.py ....................                   [ 45%]
+tests\memory\test_retrieval_error_signal.py .....                        [ 46%]
 tests\memory\test_score_notation.py ......                               [ 47%]
-tests\memory\test_short_term_memory.py ...............                   [ 50%]
-tests\memory\test_subq_gaps.py .....                                     [ 51%]
-tests\memory\test_working_memory_answer_coverage.py .................... [ 54%]
-........................................................................ [ 65%]
-..........................................................               [ 74%]
+tests\memory\test_short_term_memory.py ...............                   [ 49%]
+tests\memory\test_subq_gaps.py .....                                     [ 50%]
+tests\memory\test_working_memory_answer_coverage.py .................... [ 53%]
+........................................................................ [ 64%]
+..........................................................               [ 73%]
 tests\memory\test_working_memory_declaration_gate.py ..............      [ 76%]
-tests\memory\test_working_memory_multi_agent_task_memory.py ............ [ 78%]
-.......                                                                  [ 79%]
-tests\memory\test_working_memory_plan_coverage.py ...................... [ 83%]
-.                                                                        [ 83%]
-tests\memory\test_working_memory_query_variants.py ......                [ 84%]
+tests\memory\test_working_memory_multi_agent_task_memory.py ............ [ 77%]
+.......                                                                  [ 78%]
+tests\memory\test_working_memory_plan_coverage.py ...................... [ 82%]
+.                                                                        [ 82%]
+tests\memory\test_working_memory_query_variants.py ......                [ 83%]
 tests\memory\test_working_memory_retry.py ....                           [ 84%]
-tests\memory\test_working_memory_semantic_reuse.py ............          [ 86%]
-tests\memory\test_working_memory_session_reuse.py ...................... [ 90%]
-..                                                                       [ 90%]
-tests\memory\test_working_memory_stability.py .............              [ 92%]
-tests\memory\test_working_memory_state.py .....                          [ 93%]
-tests\memory\test_working_memory_task_memory.py ...................      [ 96%]
-tests\memory\test_working_memory_weak_evidence.py ....................   [ 99%]
-tests\memory\test_year_gate_multi_fact.py .....                          [100%]
+tests\memory\test_working_memory_semantic_reuse.py ............          [ 85%]
+tests\memory\test_working_memory_session_reuse.py ...................... [ 89%]
+..                                                                       [ 89%]
+tests\memory\test_working_memory_stability.py .............              [ 91%]
+tests\memory\test_working_memory_state.py .....                          [ 92%]
+tests\memory\test_working_memory_task_memory.py ...................      [ 95%]
+tests\memory\test_working_memory_weak_evidence.py ....................   [ 98%]
+tests\memory\test_year_gate_multi_fact.py .....                          [ 99%]
+tests\memory\test_zero_reason_not_configured.py .....                    [100%]
 
 ============================== warnings summary ===============================
 gpt_researcher\scraper\pymupdf\pymupdf.py:5
@@ -60,11 +61,11 @@ tests/memory/test_episodic_manager.py::test_recall_rerank_scores_decide_order
   E:\GPT Researcher\gpt_researcher\memory\qdrant_store.py:125: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.
     self._client.create_payload_index(
 
-tests/memory/test_working_memory_declaration_gate.py::test_gate_failures_print_only_count_line
-tests/memory/test_working_memory_multi_agent_task_memory.py::test_merge_enforces_byte_cap_and_marks_truncated
-tests/memory/test_working_memory_multi_agent_task_memory.py::test_run_research_task_wires_session_fields_into_task
+tests/memory/test_working_memory_answer_coverage.py::test_parse_failure_and_count_mismatch_only_summary
+tests/memory/test_working_memory_answer_coverage.py::test_prompt_input_is_query_facets_and_body
+tests/memory/test_working_memory_answer_coverage.py::test_skipped_when_report_empty_or_fixed_refusal
   E:\GPT Researcher\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:295: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
     show_warning(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 642 passed, 5 warnings in 8.53s =======================
+======================= 647 passed, 5 warnings in 9.83s =======================

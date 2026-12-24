@@ -9,9 +9,9 @@ collected 1 item
 tests\memory\test_short_term_memory.py .                                 [100%]
 
 ============================== warnings summary ===============================
-tests/memory/test_short_term_memory.py::test_prompt_is_identical_without_state_and_appends_block_with_state
-  E:\GPT Researcher\backend\chat\chat.py:10: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
-    from langchain_community.vectorstores import InMemoryVectorStore
+gpt_researcher\scraper\pymupdf\pymupdf.py:5
+  E:\GPT Researcher\gpt_researcher\scraper\pymupdf\pymupdf.py:5: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.document_loaders import PyMuPDFLoader
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 1 passed, 1 warning in 1.25s =========================
+======================== 1 passed, 1 warning in 1.35s =========================

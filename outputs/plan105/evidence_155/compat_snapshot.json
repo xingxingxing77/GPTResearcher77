@@ -1,0 +1,23 @@
+{
+ "head": "2bf43f2cc252fccd7abdfd8d274ba1ae41a7ab9f",
+ "checked_at": "2026-12-24T20:53:52",
+ "no_state_prompt_sha256": "1e95ebb7f69af16c50508fad46602c0dc09dc85623b7b360f648e2b6e4faae50",
+ "no_state_prompt_chars": 565,
+ "no_state_prompt_tail": "         报告：报告正文\n\n            ",
+ "state_append_is_suffix": true,
+ "state_block_markers": {
+  "【本会话短期记忆】": true,
+  "用户固定要求（每次回答都必须遵守）": true,
+  "用户口述，不是证据": true,
+  "之后用新代号/新说法，不再用旧的": true,
+  "两者并陈，不悄悄覆盖": true,
+  "字数上限按回答全文的字符数计算": true,
+  "逐字标注": true
+ },
+ "task_memory_none_unchanged": true,
+ "gateway_contract": {
+  "module": "gpt_researcher.tools.model_gateway",
+  "purpose": "chat.short_term_state",
+  "tier": "SMART"
+ }
+}
