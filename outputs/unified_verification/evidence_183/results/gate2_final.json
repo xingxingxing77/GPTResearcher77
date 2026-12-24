@@ -1,0 +1,491 @@
+{
+ "date": "2026-12-24",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1"
+ },
+ "collection": "gptr_memory_eval_v4_expanded2",
+ "judge_fail_closed": true,
+ "sample": {
+  "fixed": 13,
+  "normal": 20
+ },
+ "cases": {
+  "Z081": {
+   "delivered": [
+    "20854a68",
+    "20c4de88",
+    "5a9442e7"
+   ],
+   "seconds": 39.1,
+   "error": "",
+   "evidence_hit": [
+    "20854a68",
+    "5a9442e7"
+   ],
+   "evidence_full": true,
+   "expected": "boundary",
+   "status": "pass"
+  },
+  "Z084": {
+   "delivered": [
+    "88730511",
+    "c8fcfd3c"
+   ],
+   "seconds": 30.4,
+   "error": "",
+   "evidence_hit": [
+    "c8fcfd3c",
+    "88730511"
+   ],
+   "evidence_full": true,
+   "expected": "no_lost",
+   "status": "pass"
+  },
+  "Z093": {
+   "delivered": [
+    "a0b9b3a7"
+   ],
+   "seconds": 32.8,
+   "error": "",
+   "evidence_hit": [
+    "a0b9b3a7"
+   ],
+   "evidence_full": false,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "Z145": {
+   "delivered": [
+    "4e7a4c93",
+    "7a86cd9d",
+    "a690c02f"
+   ],
+   "seconds": 31.3,
+   "error": "",
+   "evidence_hit": [
+    "4e7a4c93",
+    "a690c02f"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "W021": {
+   "delivered": [
+    "62800267",
+    "79f5f513",
+    "7db5b058"
+   ],
+   "seconds": 31.0,
+   "error": "",
+   "evidence_hit": [
+    "62800267",
+    "7db5b058"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "H039": {
+   "delivered": [
+    "0254252e",
+    "ee458099"
+   ],
+   "seconds": 32.4,
+   "error": "",
+   "evidence_hit": [
+    "ee458099",
+    "0254252e"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "M17": {
+   "delivered": [
+    "24d59f36",
+    "4d139c43",
+    "8f2029b8"
+   ],
+   "seconds": 41.1,
+   "error": "",
+   "evidence_hit": [
+    "24d59f36",
+    "4d139c43"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "H26": {
+   "delivered": [],
+   "seconds": 17.4,
+   "error": "",
+   "retry_delivered": [],
+   "retry_seconds": 16.9,
+   "retry_error": "",
+   "evidence_hit": [],
+   "evidence_full": false,
+   "expected": "exempt",
+   "status": "exempt"
+  },
+  "S01": {
+   "delivered": [
+    "f96a6063"
+   ],
+   "seconds": 18.1,
+   "error": "",
+   "evidence_hit": [
+    "f96a6063"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "S03": {
+   "delivered": [
+    "509113ed"
+   ],
+   "seconds": 19.4,
+   "error": "",
+   "evidence_hit": [
+    "509113ed"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "S04": {
+   "delivered": [
+    "863c4e1d"
+   ],
+   "seconds": 13.8,
+   "error": "",
+   "evidence_hit": [
+    "863c4e1d"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "S05": {
+   "delivered": [
+    "4d59faa1"
+   ],
+   "seconds": 15.7,
+   "error": "",
+   "evidence_hit": [
+    "4d59faa1"
+   ],
+   "evidence_full": true,
+   "expected": "deliver",
+   "status": "pass"
+  },
+  "S15": {
+   "delivered": [
+    "f66569c2"
+   ],
+   "seconds": 21.0,
+   "error": "",
+   "evidence_hit": [
+    "f66569c2"
+   ],
+   "evidence_full": true,
+   "expected": "boundary",
+   "status": "pass"
+  },
+  "Z152": {
+   "delivered": [
+    "bfdf4378",
+    "e9e7eef6"
+   ],
+   "seconds": 34.2,
+   "error": "",
+   "evidence_hit": [
+    "e9e7eef6",
+    "bfdf4378"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z130": {
+   "delivered": [
+    "901cc836",
+    "a0b9b3a7"
+   ],
+   "seconds": 29.1,
+   "error": "",
+   "evidence_hit": [
+    "a0b9b3a7",
+    "901cc836"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z041": {
+   "delivered": [
+    "1f3d0838",
+    "9cdf8337"
+   ],
+   "seconds": 31.1,
+   "error": "",
+   "evidence_hit": [
+    "9cdf8337"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z045": {
+   "delivered": [
+    "1f3d0838"
+   ],
+   "seconds": 28.1,
+   "error": "",
+   "evidence_hit": [
+    "1f3d0838"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z148": {
+   "delivered": [
+    "b9d9c986",
+    "f4d51038"
+   ],
+   "seconds": 26.7,
+   "error": "",
+   "evidence_hit": [
+    "f4d51038",
+    "b9d9c986"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z023": {
+   "delivered": [
+    "cf6614d8"
+   ],
+   "seconds": 21.7,
+   "error": "",
+   "evidence_hit": [
+    "cf6614d8"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z142": {
+   "delivered": [
+    "142f62bf",
+    "6857ce2b"
+   ],
+   "seconds": 20.7,
+   "error": "",
+   "evidence_hit": [
+    "6857ce2b",
+    "142f62bf"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z100": {
+   "delivered": [
+    "33b8c888",
+    "4bbeac7b"
+   ],
+   "seconds": 28.3,
+   "error": "",
+   "evidence_hit": [
+    "33b8c888",
+    "4bbeac7b"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z103": {
+   "delivered": [
+    "73d8f415",
+    "b6aed7d3"
+   ],
+   "seconds": 31.0,
+   "error": "",
+   "evidence_hit": [
+    "b6aed7d3",
+    "73d8f415"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z048": {
+   "delivered": [
+    "3a7ea98d"
+   ],
+   "seconds": 32.3,
+   "error": "",
+   "evidence_hit": [
+    "3a7ea98d"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z008": {
+   "delivered": [
+    "38520df5",
+    "6f27e1c9"
+   ],
+   "seconds": 28.8,
+   "error": "",
+   "evidence_hit": [
+    "38520df5"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z019": {
+   "delivered": [
+    "2b4afdd6"
+   ],
+   "seconds": 21.2,
+   "error": "",
+   "evidence_hit": [
+    "2b4afdd6"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z026": {
+   "delivered": [
+    "a7bdb1ba"
+   ],
+   "seconds": 22.9,
+   "error": "",
+   "evidence_hit": [
+    "a7bdb1ba"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z112": {
+   "delivered": [
+    "07683115",
+    "142f62bf"
+   ],
+   "seconds": 31.2,
+   "error": "",
+   "evidence_hit": [
+    "142f62bf",
+    "07683115"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z070": {
+   "delivered": [
+    "efb49390"
+   ],
+   "seconds": 25.6,
+   "error": "",
+   "evidence_hit": [
+    "efb49390"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z029": {
+   "delivered": [
+    "c4ba81f8"
+   ],
+   "seconds": 23.4,
+   "error": "",
+   "evidence_hit": [
+    "c4ba81f8"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z014": {
+   "delivered": [
+    "5634caa7"
+   ],
+   "seconds": 22.4,
+   "error": "",
+   "evidence_hit": [
+    "5634caa7"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z073": {
+   "delivered": [
+    "5f1747fe"
+   ],
+   "seconds": 31.9,
+   "error": "",
+   "evidence_hit": [
+    "5f1747fe"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z090": {
+   "delivered": [
+    "21664194",
+    "dc991b03",
+    "fabb738b"
+   ],
+   "seconds": 30.5,
+   "error": "",
+   "evidence_hit": [
+    "21664194",
+    "fabb738b"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  },
+  "Z123": {
+   "delivered": [
+    "33b8c888",
+    "b6ffb969"
+   ],
+   "seconds": 30.8,
+   "error": "",
+   "evidence_hit": [
+    "33b8c888",
+    "b6ffb969"
+   ],
+   "evidence_full": true,
+   "expected": "normal",
+   "status": "ok"
+  }
+ },
+ "status_counts": {
+  "pass": 12,
+  "exempt": 1,
+  "ok": 20
+ },
+ "summary": {
+  "fixed_fail": [],
+  "normal_fail": [],
+  "all_pass": true,
+  "wall_sec": 912.8
+ }
+}

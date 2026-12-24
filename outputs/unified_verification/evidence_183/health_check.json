@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-24T18:41:48",
+ "qdrant": {
+  "ok": true,
+  "status": 200,
+  "collections": 16,
+  "expanded2": 243
+ },
+ "reranker": {
+  "ok": true,
+  "status": 200
+ },
+ "ollama": {
+  "ok": true,
+  "status": 200
+ },
+ "gate_model_probes": {
+  "ark_glm53": {
+   "ok": false,
+   "error": "RuntimeError: 云端判定返回 400"
+  }
+ }
+}
