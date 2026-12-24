@@ -7,3 +7,7 @@
 - 定向测试 `outputs/plan113/evidence_181/targeted_tests_stdout.txt`（同步复制到 `plan114/evidence_182/`）：46 passed / 1 skipped，覆盖 gather_limited、executor、子查询并发、选角色并行与取消、记忆召回重叠、MCP 预热并行、预热复用、抓取共用、渲染去重、loop 对拍、golden 对拍。
 - 限制：对拍基线在 113/114 代码落地后重录（提交 `2e0df37`），本验收证明最终代码稳定与耗时读数，不是逐字节相对改动前；PE02 对照是计划 106 基线（2026-12-21，同模型 deepseek-v4.1-flash），非旧提交重跑。
 - 独立复核：`independent_recheck_113_114.json`。
+
+- 记忆模块测试 `memory_tests_stdout.txt`：647 passed；完整测试 `full_tests_stdout.txt`：1369 passed / 6 failed（6 条为既有环境失败：PDF 缺 WeasyPrint、MCP 2 条异步标记、serper 3 条桩；2 条联网日志测试按既有方式排除），与基线一致、无新增失败。
+
+- 独立复核 `independent_recheck_113_114.json`：**有保留通过**，复算 gate2（12 pass+1 exempt、20 正常 ok）、PE02 两遍时间线（208.375/290.766 秒、模型 4 次）与定向测试 46 passed/1 skipped 一致；保留项为：对拍基线除 `2e0df37` 外另有 `44c37a2` 改过 `role_selection` 两份基线；冻结 HEAD 含 113/114 之后改动；Qdrant 集合数 16（AGENTS 口径 15，主库 243 一致）；两处耗时舍入差；Z093 按 deliver 口径 pass。

@@ -1,0 +1,199 @@
+{
+ "reviewer": "独立复核子代理（只读，未改已有文件）",
+ "date": "2026-12-24",
+ "model_identity": {
+  "gate2_and_pe02_model": {
+   "model": "deepseek-v4.1-flash",
+   "base_url": "https://opencode.ai/zen/go/v1"
+  },
+  "gate2_date": "2026-12-24",
+  "pe02_summary_model": {
+   "model": "deepseek-v4.1-flash",
+   "base_url": "https://opencode.ai/zen/go/v1",
+   "date": "2026-12-24"
+  },
+  "pe02_dates": [
+   "2026-12-24",
+   "2026-12-24"
+  ],
+  "plan106_baseline_model": {
+   "model": "deepseek-v4.1-flash",
+   "base_url": "https://opencode.ai/zen/go/v1",
+   "date": "2026-12-21"
+  },
+  "plan106_baseline_commit": "5e09a9681567fd9e2f9fa10237fd146a5a405cab",
+  "note": "两套验收与旧基线均为 deepseek-v4.1-flash / https://opencode.ai/zen/go/v1；gate2 与 PE02 在同日（2026-12-24）完成，旧基线为 2026-12-21"
+ },
+ "recomputed": {
+  "gate2": {
+   "fixed_count": 13,
+   "fixed_statuses": {
+    "Z081": "pass",
+    "Z084": "pass",
+    "Z093": "pass",
+    "Z145": "pass",
+    "W021": "pass",
+    "H039": "pass",
+    "M17": "pass",
+    "H26": "exempt",
+    "S01": "pass",
+    "S03": "pass",
+    "S04": "pass",
+    "S05": "pass",
+    "S15": "pass"
+   },
+   "fixed_pass": 12,
+   "fixed_exempt": [
+    "H26"
+   ],
+   "h26_has_retry": true,
+   "h26_retry_delivered_empty": true,
+   "normal_count": 20,
+   "normal_all_ok": true,
+   "case_errors": [],
+   "status_counts_declared": {
+    "pass": 12,
+    "exempt": 1,
+    "ok": 20
+   },
+   "status_counts_recomputed": {
+    "pass": 12,
+    "exempt": 1,
+    "ok": 20
+   },
+   "summary_all_pass": true,
+   "required_fields_non_empty": true,
+   "health_check": {
+    "date": "2026-12-24T18:41:48",
+    "qdrant": {
+     "ok": true,
+     "status": 200,
+     "collections": 16,
+     "expanded2": 243
+    },
+    "reranker": {
+     "ok": true,
+     "status": 200
+    },
+    "ollama": {
+     "ok": true,
+     "status": 200
+    },
+    "gate_model_probes": {
+     "ark_glm53": {
+      "ok": false,
+      "error": "RuntimeError: 云端判定返回 400"
+     }
+    }
+   }
+  },
+  "pe02": {
+   "run1": {
+    "summary_total": 208.375,
+    "timeline_total": 208.375,
+    "total_match": true,
+    "step_totals_mismatch": {},
+    "model_calls": 4,
+    "model_seconds_sum": 206.047,
+    "errors": 0,
+    "report_chars": 6316,
+    "wall_sec": 210.4
+   },
+   "run2": {
+    "summary_total": 290.766,
+    "timeline_total": 290.766,
+    "total_match": true,
+    "step_totals_mismatch": {},
+    "model_calls": 4,
+    "model_seconds_sum": 288.688,
+    "errors": 0,
+    "report_chars": 7083,
+    "wall_sec": 291.2
+   },
+   "summary_model_calls_total": [
+    4,
+    4
+   ],
+   "baseline": {
+    "total_seconds": 399.75,
+    "model_calls": 7,
+    "model_seconds": 394.812,
+    "agent_selection_seconds": 21.25,
+    "model": {
+     "model": "deepseek-v4.1-flash",
+     "base_url": "https://opencode.ai/zen/go/v1",
+     "date": "2026-12-21"
+    },
+    "commit": "5e09a9681567fd9e2f9fa10237fd146a5a405cab",
+    "wall_sec": 419.2
+   },
+   "vs_baseline": {
+    "run1": {
+     "total_delta_sec": -191.375,
+     "total_delta_pct": -47.9,
+     "model_calls_delta": -3,
+     "model_seconds_delta": -188.765,
+     "agent_selection_seconds": 0.0,
+     "agent_selection_delta": -21.25
+    },
+    "run2": {
+     "total_delta_sec": -108.984,
+     "total_delta_pct": -27.3,
+     "model_calls_delta": -3,
+     "model_seconds_delta": -106.124,
+     "agent_selection_seconds": 0.0,
+     "agent_selection_delta": -21.25
+    }
+   }
+  },
+  "targeted_tests": {
+   "last_line": "================= 46 passed, 1 skipped, 4 warnings in 20.39s ==================",
+   "collected": 47,
+   "passed": 46,
+   "skipped": 1,
+   "failed": 0,
+   "files_covered": [
+    "tests/test_gather_limited.py",
+    "tests/tools/test_executor.py",
+    "tests/stages/test_sub_query_concurrency.py",
+    "tests/stages/test_parallel_start.py",
+    "tests/stages/test_memory_recall_overlap.py",
+    "tests/stages/test_parallel_mcp_plan.py",
+    "tests/stages/test_warmup_search_reuse.py",
+    "tests/stages/test_shared_fetch_flow.py",
+    "tests/stages/test_render_once.py",
+    "tests/context/test_loop_parity.py",
+    "tests/context/test_golden_parity.py"
+   ],
+   "skip_source": "tests/context/test_loop_parity.py (shared_url 存档场景)"
+  },
+  "notes_limits": {
+   "golden_baseline_commit": "2e0df37 (2026-12-21 23:03:44 +0800)",
+   "last_113_114_impl_commit": "e3aac7e (2026-12-21 21:45:52 +0800)",
+   "all_9_impl_commits_before_baseline": true,
+   "later_fixture_commit": "44c37a2 (2026-12-23 18:32:48 +0800) 改了 role_selection.log.json / role_selection.websocket.json",
+   "plan106_baseline_model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-21"
+   },
+   "plan106_wall_sec": 419.2
+  }
+ },
+ "agreement": {
+  "gate2_13_fixed_and_20_normal": "与记录一致：12 pass + 1 exempt(H26 有重试、重试交付为空) + 20 ok，无 error；model/base_url/date 均非空",
+  "health_check": "qdrant/reranker/ollama 均 ok（qdrant 243 条）；gate_model_probes.ark_glm53 失败属旧探针，不影响 gate 模型",
+  "pe02_summary_vs_timeline": "两遍 total_seconds 一致（208.375/290.766），步骤与模型明细逐项一致；模型调用 4 次，0 错误，报告 6316/7083 字",
+  "pe02_vs_plan106": "总耗时 399.75→208.375/290.766（-47.9%/-27.3%）；模型 7→4 次；agent.selection 21.25→0；模型耗时 394.812→206.047/288.688；与 notes 数字一致",
+  "targeted_tests": "末行 46 passed, 1 skipped；覆盖全部 8 个点名测试文件及另外 3 个（shared_fetch_flow、render_once、golden_parity）；113/114 两份记录字节一致",
+  "notes_limit_claims": "属实：9 个 113/114 实现提交均在 2e0df37 之前，基线在改动后重录；plan106 基线为 2026-12-21 同模型 deepseek-v4.1-flash（提交 5e09a96）"
+ },
+ "issues": [
+  "低：2e0df37 之后仍有 44c37a2（2026-12-23）改动 role_selection 的 log/websocket 两份对拍基线（角色提示词修复）；notes 只说“对拍基线在 2e0df37 重录”，未提这两份文件后续还改过。不影响“重录晚于 113/114”的结论。",
+  "低：notes 里“冻结代码 HEAD db7e781（产品代码最后改动 260794a）”说明冻结版本还包含 113/114 之后的 plan116/117 改动；113/114 纯代码基线未单独重跑，“改动前对照”仅靠 plan106 基线，这一点 notes 已承认，不构成隐瞒。",
+  "低：PE02 摘要中 report.write / report.answer_coverage 的步骤耗时与模型明细之和有 ≤0.25 秒/0.031 秒舍入差（原始 timeline 已有，非摘要新增）。",
+  "低：health_check 记录 Qdrant 集合数 16，而 AGENTS.md 口径为 15；expanded2=243 一致，属环境计数差异，不判不通过。",
+  "提示：13 题中 Z093 的 evidence_full=false 但按判定标准为 pass（expected=deliver 且证据命中）；需按门 2 预期口径理解，不是复核错误。"
+ ],
+ "conclusion": "有保留通过"
+}
