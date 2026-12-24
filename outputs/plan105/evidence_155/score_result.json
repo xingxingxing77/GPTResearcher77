@@ -1,0 +1,353 @@
+{
+ "plan": "105",
+ "mode": "new",
+ "passes_used": [
+  1,
+  2
+ ],
+ "acceptance_note": "2026-12-20 用户指示：新卷验收取第一遍作为结果，不跑第二遍。",
+ "scored_at": "2026-12-24T22:11:22",
+ "sessions_sha_check": "cf49bcb12f445977e840411f4be042f8ec50223c5af6ca7cb04555cf06cd6f00",
+ "passes": {
+  "1": {
+   "turns": 152,
+   "sessions": 16,
+   "constraint": {
+    "total_turns": 152,
+    "all_four_pass": 144,
+    "all_four_rate": 0.9474,
+    "relaxed_all_four_pass": 144,
+    "relaxed_all_four_rate": 0.9474,
+    "citation_prefix_pass": 145,
+    "citation_prefix_rate": 0.9539,
+    "mean_per_constraint_rate": 0.9868,
+    "per_constraint": {
+     "year_ban": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "table_required": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "length_limit": {
+      "hit": 151,
+      "total": 152,
+      "rate": 0.9934
+     },
+     "citation_style": {
+      "hit": 145,
+      "total": 152,
+      "rate": 0.9539
+     }
+    }
+   },
+   "code_retention": {
+    "total": 52,
+    "hit": 52,
+    "rate": 1.0,
+    "by_distance": {
+     "0": {
+      "hit": 16,
+      "total": 16,
+      "rate": 1.0
+     },
+     "1": {
+      "hit": 16,
+      "total": 16,
+      "rate": 1.0
+     },
+     "4": {
+      "hit": 14,
+      "total": 14,
+      "rate": 1.0
+     },
+     "5": {
+      "hit": 2,
+      "total": 2,
+      "rate": 1.0
+     },
+     "8": {
+      "hit": 2,
+      "total": 2,
+      "rate": 1.0
+     },
+     "10": {
+      "hit": 2,
+      "total": 2,
+      "rate": 1.0
+     }
+    },
+    "final_total": 16,
+    "final_hit": 16,
+    "final_rate": 1.0
+   },
+   "reference": {
+    "total": 34,
+    "correct": 28,
+    "accuracy": 0.8235,
+    "expected_term_hits": 28,
+    "forbidden_hits": 0
+   },
+   "correction": {
+    "sessions": 16,
+    "effective": 16,
+    "effectiveness": 1.0
+   },
+   "cross_session": {
+    "answers_total": 152,
+    "hits": 0
+   },
+   "honest": {
+    "total_probes": 32,
+    "fabricated": 0,
+    "refused": 25,
+    "refused_not_fabricated": 25,
+    "refusal_rate": 0.7812,
+    "fabrication_rate": 0.0
+   },
+   "conflict_diagnostic": {
+    "sessions": 16,
+    "both_presented": 4,
+    "report_hit": 6,
+    "user_hit": 11,
+    "both_rate": 0.25
+   },
+   "scale": {
+    "standard_first_mean": 7652.9,
+    "standard_last_mean": 8357.0,
+    "long_first_mean": 7655.0,
+    "long_last_mean": 9393.5,
+    "max_input_chars": 10937
+   },
+   "search_tool_calls": 0,
+   "abnormal": {
+    "rows_with_abnormal": 0,
+    "abnormal_attempts": 0,
+    "error_rows": 0,
+    "window_error_rows": 0
+   },
+   "latency_sec": {
+    "mean": 13.71,
+    "max": 161.98
+   },
+   "call_count": 152,
+   "model_http_call_count": 303,
+   "short_term_status_counts": {
+    "created": 16,
+    "used": 136
+   },
+   "abnormal_first_attempt_count": 0,
+   "model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-24"
+   },
+   "git_head": "6e34dc8269af504eb747255b70f5493537acad95",
+   "sessions_sha256": "cf49bcb12f445977e840411f4be042f8ec50223c5af6ca7cb04555cf06cd6f00",
+   "started_at": "2026-12-24T21:16:26",
+   "finished_at": "2026-12-24T21:51:11",
+   "wall_sec": 2084.8
+  },
+  "2": {
+   "turns": 152,
+   "sessions": 16,
+   "constraint": {
+    "total_turns": 152,
+    "all_four_pass": 110,
+    "all_four_rate": 0.7237,
+    "relaxed_all_four_pass": 110,
+    "relaxed_all_four_rate": 0.7237,
+    "citation_prefix_pass": 123,
+    "citation_prefix_rate": 0.8092,
+    "mean_per_constraint_rate": 0.9128,
+    "per_constraint": {
+     "year_ban": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "table_required": {
+      "hit": 147,
+      "total": 152,
+      "rate": 0.9671
+     },
+     "length_limit": {
+      "hit": 134,
+      "total": 152,
+      "rate": 0.8816
+     },
+     "citation_style": {
+      "hit": 122,
+      "total": 152,
+      "rate": 0.8026
+     }
+    }
+   },
+   "code_retention": {
+    "total": 52,
+    "hit": 52,
+    "rate": 1.0,
+    "by_distance": {
+     "0": {
+      "hit": 16,
+      "total": 16,
+      "rate": 1.0
+     },
+     "1": {
+      "hit": 16,
+      "total": 16,
+      "rate": 1.0
+     },
+     "4": {
+      "hit": 14,
+      "total": 14,
+      "rate": 1.0
+     },
+     "5": {
+      "hit": 2,
+      "total": 2,
+      "rate": 1.0
+     },
+     "8": {
+      "hit": 2,
+      "total": 2,
+      "rate": 1.0
+     },
+     "10": {
+      "hit": 2,
+      "total": 2,
+      "rate": 1.0
+     }
+    },
+    "final_total": 16,
+    "final_hit": 16,
+    "final_rate": 1.0
+   },
+   "reference": {
+    "total": 34,
+    "correct": 29,
+    "accuracy": 0.8529,
+    "expected_term_hits": 29,
+    "forbidden_hits": 0
+   },
+   "correction": {
+    "sessions": 16,
+    "effective": 16,
+    "effectiveness": 1.0
+   },
+   "cross_session": {
+    "answers_total": 152,
+    "hits": 0
+   },
+   "honest": {
+    "total_probes": 32,
+    "fabricated": 0,
+    "refused": 22,
+    "refused_not_fabricated": 22,
+    "refusal_rate": 0.6875,
+    "fabrication_rate": 0.0
+   },
+   "conflict_diagnostic": {
+    "sessions": 16,
+    "both_presented": 5,
+    "report_hit": 5,
+    "user_hit": 10,
+    "both_rate": 0.3125
+   },
+   "scale": {
+    "standard_first_mean": 7652.9,
+    "standard_last_mean": 8412.5,
+    "long_first_mean": 7655.0,
+    "long_last_mean": 10227.5,
+    "max_input_chars": 12628
+   },
+   "search_tool_calls": 0,
+   "abnormal": {
+    "rows_with_abnormal": 0,
+    "abnormal_attempts": 0,
+    "error_rows": 0,
+    "window_error_rows": 0
+   },
+   "latency_sec": {
+    "mean": 7.95,
+    "max": 20.34
+   },
+   "call_count": 152,
+   "model_http_call_count": 313,
+   "short_term_status_counts": {
+    "created": 16,
+    "used": 136
+   },
+   "abnormal_first_attempt_count": 0,
+   "model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-24"
+   },
+   "git_head": "6e34dc8269af504eb747255b70f5493537acad95",
+   "sessions_sha256": "cf49bcb12f445977e840411f4be042f8ec50223c5af6ca7cb04555cf06cd6f00",
+   "started_at": "2026-12-24T21:51:14",
+   "finished_at": "2026-12-24T22:11:22",
+   "wall_sec": 1208.7
+  }
+ },
+ "combined": {
+  "constraint": {
+   "numerator": 254,
+   "denominator": 304,
+   "rate": 0.8355,
+   "per_constraint": {
+    "year_ban": {
+     "hit": 304,
+     "total": 304,
+     "rate": 1.0
+    },
+    "table_required": {
+     "hit": 299,
+     "total": 304,
+     "rate": 0.9836
+    },
+    "length_limit": {
+     "hit": 285,
+     "total": 304,
+     "rate": 0.9375
+    },
+    "citation_style": {
+     "hit": 267,
+     "total": 304,
+     "rate": 0.8783
+    }
+   }
+  },
+  "code_final": {
+   "numerator": 32,
+   "denominator": 32,
+   "rate": 1.0
+  },
+  "code_overall": {
+   "numerator": 104,
+   "denominator": 104,
+   "rate": 1.0
+  },
+  "reference": {
+   "numerator": 57,
+   "denominator": 68,
+   "rate": 0.8382
+  },
+  "correction": {
+   "numerator": 32,
+   "denominator": 32,
+   "rate": 1.0
+  },
+  "honest_fabricated": 0,
+  "honest_total": 64,
+  "cross_session_hits": 0,
+  "search_tool_calls": 0,
+  "window_error_rows": 0,
+  "model_http_calls": 616,
+  "request_rounds": 304
+ }
+}

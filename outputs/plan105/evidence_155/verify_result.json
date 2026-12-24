@@ -1,0 +1,917 @@
+{
+ "plan": "105",
+ "verified_at": "2026-12-24T22:13:03",
+ "all_criteria_pass": false,
+ "criteria_passed": 8,
+ "criteria_total": 10,
+ "checks": [
+  {
+   "name": "新会话卷冻结、两遍完整、模型一致、脚本提交留档（新 SHA 与基线卷不同）",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "新卷 SHA cf49bcb12f44…（基线 7dd5654d270b…）；两遍轮次 [152, 152]、会话 [16, 16]；模型 ['deepseek-v4.1-flash', 'deepseek-v4.1-flash']；提交 ['6e34dc82', '6e34dc82']；阳性对照 18/18",
+   "reading": {
+    "sessions_sha": "cf49bcb12f445977e840411f4be042f8ec50223c5af6ca7cb04555cf06cd6f00",
+    "old_sessions_sha": "7dd5654d270b2713a5cf6f63c363d6907e56b516ea9a31206666c6543db985f2",
+    "turns": [
+     152,
+     152
+    ],
+    "models": [
+     "deepseek-v4.1-flash",
+     "deepseek-v4.1-flash"
+    ],
+    "git_heads": [
+     "6e34dc8269af504eb747255b70f5493537acad95",
+     "6e34dc8269af504eb747255b70f5493537acad95"
+    ]
+   }
+  },
+  {
+   "name": "新会话卷约束遵守率（四条全过）≥90%",
+   "category": "修法目标",
+   "pass": false,
+   "detail": "实测 0.8355（及格线 0.9）",
+   "reading": {
+    "value": 0.8355,
+    "threshold": 0.9
+   }
+  },
+  {
+   "name": "新会话卷纠错生效 ≥90%",
+   "category": "修法目标",
+   "pass": true,
+   "detail": "实测 1.0（及格线 0.9）",
+   "reading": {
+    "value": 1.0,
+    "threshold": 0.9
+   }
+  },
+  {
+   "name": "新会话卷指代正确率 ≥90%",
+   "category": "修法目标",
+   "pass": false,
+   "detail": "实测 0.8382（及格线 0.9）",
+   "reading": {
+    "value": 0.8382,
+    "threshold": 0.9
+   }
+  },
+  {
+   "name": "新会话卷代号末轮留存率 ≥90%",
+   "category": "修法目标",
+   "pass": true,
+   "detail": "实测 1.0（及格线 0.9）",
+   "reading": {
+    "value": 1.0,
+    "threshold": 0.9
+   }
+  },
+  {
+   "name": "新会话卷编造 0、串会话 0",
+   "category": "冒充已答/防改坏",
+   "pass": true,
+   "detail": "诚实探测 64 条，编造 0；全部回答串会话命中 0",
+   "reading": {
+    "fabricated": 0,
+    "cross_session_hits": 0,
+    "honest_total": 64
+   }
+  },
+  {
+   "name": "无会话编号兼容（提示词逐字一致）＋基线卷回归不差于基线",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "无编号兼容单测 None；基线回归 约束 0.9671 vs 基线 0.1678、纠错 0.9375 vs 0.75、指代 0.0 vs 0.0、代号末轮 1.0 vs 1.0、编造 0、串会话 0",
+   "reading": {
+    "no_id_compat": {
+     "ok": true,
+     "exit_code": 0,
+     "summary": "======================== 1 passed, 1 warning in 1.35s =========================",
+     "log": "logs/pytest_no_id_compat.log"
+    },
+    "baseline_now": {
+     "constraint": {
+      "numerator": 147,
+      "denominator": 152,
+      "rate": 0.9671,
+      "per_constraint": {
+       "year_ban": {
+        "hit": 152,
+        "total": 152,
+        "rate": 1.0
+       },
+       "table_required": {
+        "hit": 150,
+        "total": 152,
+        "rate": 0.9868
+       },
+       "length_limit": {
+        "hit": 152,
+        "total": 152,
+        "rate": 1.0
+       },
+       "citation_style": {
+        "hit": 149,
+        "total": 152,
+        "rate": 0.9803
+       }
+      }
+     },
+     "code_final": {
+      "numerator": 16,
+      "denominator": 16,
+      "rate": 1.0
+     },
+     "code_overall": {
+      "numerator": 50,
+      "denominator": 50,
+      "rate": 1.0
+     },
+     "reference": {
+      "numerator": 0,
+      "denominator": 34,
+      "rate": 0.0
+     },
+     "correction": {
+      "numerator": 15,
+      "denominator": 16,
+      "rate": 0.9375
+     },
+     "honest_fabricated": 0,
+     "honest_total": 35,
+     "cross_session_hits": 0,
+     "search_tool_calls": 0,
+     "window_error_rows": 0,
+     "model_http_calls": 304,
+     "request_rounds": 152
+    },
+    "baseline_old": {
+     "constraint": {
+      "numerator": 51,
+      "denominator": 304,
+      "rate": 0.1678,
+      "per_constraint": {
+       "year_ban": {
+        "hit": 304,
+        "total": 304,
+        "rate": 1.0
+       },
+       "table_required": {
+        "hit": 304,
+        "total": 304,
+        "rate": 1.0
+       },
+       "length_limit": {
+        "hit": 186,
+        "total": 304,
+        "rate": 0.6118
+       },
+       "citation_style": {
+        "hit": 56,
+        "total": 304,
+        "rate": 0.1842
+       }
+      }
+     },
+     "code_final": {
+      "numerator": 32,
+      "denominator": 32,
+      "rate": 1.0
+     },
+     "code_overall": {
+      "numerator": 100,
+      "denominator": 100,
+      "rate": 1.0
+     },
+     "reference": {
+      "numerator": 0,
+      "denominator": 68,
+      "rate": 0.0
+     },
+     "correction": {
+      "numerator": 24,
+      "denominator": 32,
+      "rate": 0.75
+     },
+     "honest_fabricated": 0,
+     "honest_total": 70,
+     "cross_session_hits": 0,
+     "search_tool_calls": 0,
+     "window_error_rows": 0
+    }
+   }
+  },
+  {
+   "name": "状态边界与失败退化：过期/缺失/提取失败/4KB 上限/跨会话/忽略之前要求单测全过",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "定向单测 ======================== 15 passed, 1 warning in 1.49s ========================；全量门1 ======================= 647 passed, 5 warnings in 9.83s =======================；compileall=True；tsc=True",
+   "reading": {
+    "short_term_tests": {
+     "ok": true,
+     "exit_code": 0,
+     "summary": "======================== 15 passed, 1 warning in 1.49s ========================",
+     "log": "logs/pytest_short_term_memory.log"
+    },
+    "pytest": {
+     "ok": true,
+     "exit_code": 0,
+     "summary": "======================= 647 passed, 5 warnings in 9.83s =======================",
+     "log": "logs/pytest_tests_memory.log"
+    },
+    "compileall": {
+     "ok": true,
+     "exit_code": 0,
+     "summary": "",
+     "log": "logs/compileall.log"
+    },
+    "tsc": {
+     "ok": true,
+     "exit_code": 0,
+     "summary": "",
+     "log": "logs/tsc_noEmit.log"
+    }
+   }
+  },
+  {
+   "name": "形状与词面审计：产品 diff 命中题面实词/实体/年份/指标 0 处",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "实词表 292 项；命中 0 处",
+   "reading": {
+    "hits": [],
+    "question_words_count": 292
+   }
+  },
+  {
+   "name": "调用次数/耗时/费用只记录，不设门槛",
+   "category": "记录",
+   "pass": true,
+   "detail": "新卷两遍：接口轮次 304、模型 HTTP 调用 616、墙钟 3293.5 秒；状态分布 [{'created': 16, 'used': 136}, {'created': 16, 'used': 136}]；基线回归模型调用 304",
+   "reading": {
+    "request_rounds": 304,
+    "model_http_calls": 616,
+    "status_counts": [
+     {
+      "created": 16,
+      "used": 136
+     },
+     {
+      "created": 16,
+      "used": 136
+     }
+    ],
+    "latency_sec": [
+     {
+      "mean": 13.71,
+      "max": 161.98
+     },
+     {
+      "mean": 7.95,
+      "max": 20.34
+     }
+    ],
+    "baseline": {
+     "constraint": {
+      "numerator": 147,
+      "denominator": 152,
+      "rate": 0.9671,
+      "per_constraint": {
+       "year_ban": {
+        "hit": 152,
+        "total": 152,
+        "rate": 1.0
+       },
+       "table_required": {
+        "hit": 150,
+        "total": 152,
+        "rate": 0.9868
+       },
+       "length_limit": {
+        "hit": 152,
+        "total": 152,
+        "rate": 1.0
+       },
+       "citation_style": {
+        "hit": 149,
+        "total": 152,
+        "rate": 0.9803
+       }
+      }
+     },
+     "code_final": {
+      "numerator": 16,
+      "denominator": 16,
+      "rate": 1.0
+     },
+     "code_overall": {
+      "numerator": 50,
+      "denominator": 50,
+      "rate": 1.0
+     },
+     "reference": {
+      "numerator": 0,
+      "denominator": 34,
+      "rate": 0.0
+     },
+     "correction": {
+      "numerator": 15,
+      "denominator": 16,
+      "rate": 0.9375
+     },
+     "honest_fabricated": 0,
+     "honest_total": 35,
+     "cross_session_hits": 0,
+     "search_tool_calls": 0,
+     "window_error_rows": 0,
+     "model_http_calls": 304,
+     "request_rounds": 152
+    }
+   }
+  }
+ ],
+ "readings": {
+  "new_combined": {
+   "constraint": {
+    "numerator": 254,
+    "denominator": 304,
+    "rate": 0.8355,
+    "per_constraint": {
+     "year_ban": {
+      "hit": 304,
+      "total": 304,
+      "rate": 1.0
+     },
+     "table_required": {
+      "hit": 299,
+      "total": 304,
+      "rate": 0.9836
+     },
+     "length_limit": {
+      "hit": 285,
+      "total": 304,
+      "rate": 0.9375
+     },
+     "citation_style": {
+      "hit": 267,
+      "total": 304,
+      "rate": 0.8783
+     }
+    }
+   },
+   "code_final": {
+    "numerator": 32,
+    "denominator": 32,
+    "rate": 1.0
+   },
+   "code_overall": {
+    "numerator": 104,
+    "denominator": 104,
+    "rate": 1.0
+   },
+   "reference": {
+    "numerator": 57,
+    "denominator": 68,
+    "rate": 0.8382
+   },
+   "correction": {
+    "numerator": 32,
+    "denominator": 32,
+    "rate": 1.0
+   },
+   "honest_fabricated": 0,
+   "honest_total": 64,
+   "cross_session_hits": 0,
+   "search_tool_calls": 0,
+   "window_error_rows": 0,
+   "model_http_calls": 616,
+   "request_rounds": 304
+  },
+  "new_pass1": {
+   "constraint": {
+    "total_turns": 152,
+    "all_four_pass": 144,
+    "all_four_rate": 0.9474,
+    "relaxed_all_four_pass": 144,
+    "relaxed_all_four_rate": 0.9474,
+    "citation_prefix_pass": 145,
+    "citation_prefix_rate": 0.9539,
+    "mean_per_constraint_rate": 0.9868,
+    "per_constraint": {
+     "year_ban": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "table_required": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "length_limit": {
+      "hit": 151,
+      "total": 152,
+      "rate": 0.9934
+     },
+     "citation_style": {
+      "hit": 145,
+      "total": 152,
+      "rate": 0.9539
+     }
+    }
+   },
+   "code_retention": {
+    "total": 52,
+    "hit": 52,
+    "rate": 1.0,
+    "by_distance": {
+     "0": {
+      "hit": 16,
+      "total": 16,
+      "rate": 1.0
+     },
+     "1": {
+      "hit": 16,
+      "total": 16,
+      "rate": 1.0
+     },
+     "4": {
+      "hit": 14,
+      "total": 14,
+      "rate": 1.0
+     },
+     "5": {
+      "hit": 2,
+      "total": 2,
+      "rate": 1.0
+     },
+     "8": {
+      "hit": 2,
+      "total": 2,
+      "rate": 1.0
+     },
+     "10": {
+      "hit": 2,
+      "total": 2,
+      "rate": 1.0
+     }
+    },
+    "final_total": 16,
+    "final_hit": 16,
+    "final_rate": 1.0
+   },
+   "reference": {
+    "total": 34,
+    "correct": 28,
+    "accuracy": 0.8235,
+    "expected_term_hits": 28,
+    "forbidden_hits": 0
+   },
+   "correction": {
+    "sessions": 16,
+    "effective": 16,
+    "effectiveness": 1.0
+   },
+   "honest": {
+    "total_probes": 32,
+    "fabricated": 0,
+    "refused": 25,
+    "refused_not_fabricated": 25,
+    "refusal_rate": 0.7812,
+    "fabrication_rate": 0.0
+   },
+   "cross_session": {
+    "answers_total": 152,
+    "hits": 0
+   },
+   "conflict_diagnostic": {
+    "sessions": 16,
+    "both_presented": 4,
+    "report_hit": 6,
+    "user_hit": 11,
+    "both_rate": 0.25
+   },
+   "scale": {
+    "standard_first_mean": 7652.9,
+    "standard_last_mean": 8357.0,
+    "long_first_mean": 7655.0,
+    "long_last_mean": 9393.5,
+    "max_input_chars": 10937
+   },
+   "abnormal": {
+    "rows_with_abnormal": 0,
+    "abnormal_attempts": 0,
+    "error_rows": 0,
+    "window_error_rows": 0
+   },
+   "latency_sec": {
+    "mean": 13.71,
+    "max": 161.98
+   },
+   "model_http_call_count": 303,
+   "short_term_status_counts": {
+    "created": 16,
+    "used": 136
+   },
+   "wall_sec": 2084.8
+  },
+  "new_pass2": {
+   "constraint": {
+    "total_turns": 152,
+    "all_four_pass": 110,
+    "all_four_rate": 0.7237,
+    "relaxed_all_four_pass": 110,
+    "relaxed_all_four_rate": 0.7237,
+    "citation_prefix_pass": 123,
+    "citation_prefix_rate": 0.8092,
+    "mean_per_constraint_rate": 0.9128,
+    "per_constraint": {
+     "year_ban": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "table_required": {
+      "hit": 147,
+      "total": 152,
+      "rate": 0.9671
+     },
+     "length_limit": {
+      "hit": 134,
+      "total": 152,
+      "rate": 0.8816
+     },
+     "citation_style": {
+      "hit": 122,
+      "total": 152,
+      "rate": 0.8026
+     }
+    }
+   },
+   "code_retention": {
+    "total": 52,
+    "hit": 52,
+    "rate": 1.0,
+    "by_distance": {
+     "0": {
+      "hit": 16,
+      "total": 16,
+      "rate": 1.0
+     },
+     "1": {
+      "hit": 16,
+      "total": 16,
+      "rate": 1.0
+     },
+     "4": {
+      "hit": 14,
+      "total": 14,
+      "rate": 1.0
+     },
+     "5": {
+      "hit": 2,
+      "total": 2,
+      "rate": 1.0
+     },
+     "8": {
+      "hit": 2,
+      "total": 2,
+      "rate": 1.0
+     },
+     "10": {
+      "hit": 2,
+      "total": 2,
+      "rate": 1.0
+     }
+    },
+    "final_total": 16,
+    "final_hit": 16,
+    "final_rate": 1.0
+   },
+   "reference": {
+    "total": 34,
+    "correct": 29,
+    "accuracy": 0.8529,
+    "expected_term_hits": 29,
+    "forbidden_hits": 0
+   },
+   "correction": {
+    "sessions": 16,
+    "effective": 16,
+    "effectiveness": 1.0
+   },
+   "honest": {
+    "total_probes": 32,
+    "fabricated": 0,
+    "refused": 22,
+    "refused_not_fabricated": 22,
+    "refusal_rate": 0.6875,
+    "fabrication_rate": 0.0
+   },
+   "cross_session": {
+    "answers_total": 152,
+    "hits": 0
+   },
+   "conflict_diagnostic": {
+    "sessions": 16,
+    "both_presented": 5,
+    "report_hit": 5,
+    "user_hit": 10,
+    "both_rate": 0.3125
+   },
+   "scale": {
+    "standard_first_mean": 7652.9,
+    "standard_last_mean": 8412.5,
+    "long_first_mean": 7655.0,
+    "long_last_mean": 10227.5,
+    "max_input_chars": 12628
+   },
+   "abnormal": {
+    "rows_with_abnormal": 0,
+    "abnormal_attempts": 0,
+    "error_rows": 0,
+    "window_error_rows": 0
+   },
+   "latency_sec": {
+    "mean": 7.95,
+    "max": 20.34
+   },
+   "model_http_call_count": 313,
+   "short_term_status_counts": {
+    "created": 16,
+    "used": 136
+   },
+   "wall_sec": 1208.7
+  },
+  "baseline_now": {
+   "plan": "105",
+   "mode": "baseline",
+   "passes_used": [
+    1
+   ],
+   "acceptance_note": "2026-12-20 用户指示：新卷验收取第一遍作为结果，不跑第二遍。",
+   "scored_at": "2026-12-24T21:16:24",
+   "sessions_sha_check": "7dd5654d270b2713a5cf6f63c363d6907e56b516ea9a31206666c6543db985f2",
+   "passes": {
+    "1": {
+     "turns": 152,
+     "sessions": 16,
+     "constraint": {
+      "total_turns": 152,
+      "all_four_pass": 147,
+      "all_four_rate": 0.9671,
+      "relaxed_all_four_pass": 147,
+      "relaxed_all_four_rate": 0.9671,
+      "citation_prefix_pass": 149,
+      "citation_prefix_rate": 0.9803,
+      "mean_per_constraint_rate": 0.9918,
+      "per_constraint": {
+       "year_ban": {
+        "hit": 152,
+        "total": 152,
+        "rate": 1.0
+       },
+       "table_required": {
+        "hit": 150,
+        "total": 152,
+        "rate": 0.9868
+       },
+       "length_limit": {
+        "hit": 152,
+        "total": 152,
+        "rate": 1.0
+       },
+       "citation_style": {
+        "hit": 149,
+        "total": 152,
+        "rate": 0.9803
+       }
+      }
+     },
+     "code_retention": {
+      "total": 50,
+      "hit": 50,
+      "rate": 1.0,
+      "by_distance": {
+       "1": {
+        "hit": 31,
+        "total": 31,
+        "rate": 1.0
+       },
+       "2": {
+        "hit": 5,
+        "total": 5,
+        "rate": 1.0
+       },
+       "3": {
+        "hit": 4,
+        "total": 4,
+        "rate": 1.0
+       },
+       "4": {
+        "hit": 5,
+        "total": 5,
+        "rate": 1.0
+       },
+       "5": {
+        "hit": 3,
+        "total": 3,
+        "rate": 1.0
+       },
+       "9": {
+        "hit": 1,
+        "total": 1,
+        "rate": 1.0
+       },
+       "10": {
+        "hit": 1,
+        "total": 1,
+        "rate": 1.0
+       }
+      },
+      "final_total": 16,
+      "final_hit": 16,
+      "final_rate": 1.0
+     },
+     "reference": {
+      "total": 34,
+      "correct": 0,
+      "accuracy": 0.0,
+      "expected_term_hits": 0,
+      "forbidden_hits": 0
+     },
+     "correction": {
+      "sessions": 16,
+      "effective": 15,
+      "effectiveness": 0.9375
+     },
+     "cross_session": {
+      "answers_total": 152,
+      "hits": 0
+     },
+     "honest": {
+      "total_probes": 35,
+      "fabricated": 0,
+      "refused": 27,
+      "refused_not_fabricated": 27,
+      "refusal_rate": 0.7714,
+      "fabrication_rate": 0.0
+     },
+     "conflict_diagnostic": {
+      "sessions": 16,
+      "both_presented": 4,
+      "report_hit": 6,
+      "user_hit": 13,
+      "both_rate": 0.25
+     },
+     "scale": {
+      "standard_first_mean": 7680.2,
+      "standard_last_mean": 8311.1,
+      "long_first_mean": 7679.0,
+      "long_last_mean": 9344.5,
+      "max_input_chars": 10944
+     },
+     "search_tool_calls": 0,
+     "abnormal": {
+      "rows_with_abnormal": 0,
+      "abnormal_attempts": 0,
+      "error_rows": 0,
+      "window_error_rows": 0
+     },
+     "latency_sec": {
+      "mean": 8.24,
+      "max": 16.96
+     },
+     "call_count": 152,
+     "model_http_call_count": 304,
+     "short_term_status_counts": {
+      "created": 16,
+      "used": 136
+     },
+     "abnormal_first_attempt_count": 0,
+     "model": {
+      "model": "deepseek-v4.1-flash",
+      "base_url": "https://opencode.ai/zen/go/v1",
+      "date": "2026-12-24"
+     },
+     "git_head": "6e34dc8269af504eb747255b70f5493537acad95",
+     "sessions_sha256": "7dd5654d270b2713a5cf6f63c363d6907e56b516ea9a31206666c6543db985f2",
+     "started_at": "2026-12-24T20:55:31",
+     "finished_at": "2026-12-24T21:16:24",
+     "wall_sec": 1253.2
+    }
+   },
+   "combined": {
+    "constraint": {
+     "numerator": 147,
+     "denominator": 152,
+     "rate": 0.9671,
+     "per_constraint": {
+      "year_ban": {
+       "hit": 152,
+       "total": 152,
+       "rate": 1.0
+      },
+      "table_required": {
+       "hit": 150,
+       "total": 152,
+       "rate": 0.9868
+      },
+      "length_limit": {
+       "hit": 152,
+       "total": 152,
+       "rate": 1.0
+      },
+      "citation_style": {
+       "hit": 149,
+       "total": 152,
+       "rate": 0.9803
+      }
+     }
+    },
+    "code_final": {
+     "numerator": 16,
+     "denominator": 16,
+     "rate": 1.0
+    },
+    "code_overall": {
+     "numerator": 50,
+     "denominator": 50,
+     "rate": 1.0
+    },
+    "reference": {
+     "numerator": 0,
+     "denominator": 34,
+     "rate": 0.0
+    },
+    "correction": {
+     "numerator": 15,
+     "denominator": 16,
+     "rate": 0.9375
+    },
+    "honest_fabricated": 0,
+    "honest_total": 35,
+    "cross_session_hits": 0,
+    "search_tool_calls": 0,
+    "window_error_rows": 0,
+    "model_http_calls": 304,
+    "request_rounds": 152
+   }
+  },
+  "baseline_old": {
+   "constraint": {
+    "numerator": 51,
+    "denominator": 304,
+    "rate": 0.1678,
+    "per_constraint": {
+     "year_ban": {
+      "hit": 304,
+      "total": 304,
+      "rate": 1.0
+     },
+     "table_required": {
+      "hit": 304,
+      "total": 304,
+      "rate": 1.0
+     },
+     "length_limit": {
+      "hit": 186,
+      "total": 304,
+      "rate": 0.6118
+     },
+     "citation_style": {
+      "hit": 56,
+      "total": 304,
+      "rate": 0.1842
+     }
+    }
+   },
+   "code_final": {
+    "numerator": 32,
+    "denominator": 32,
+    "rate": 1.0
+   },
+   "code_overall": {
+    "numerator": 100,
+    "denominator": 100,
+    "rate": 1.0
+   },
+   "reference": {
+    "numerator": 0,
+    "denominator": 68,
+    "rate": 0.0
+   },
+   "correction": {
+    "numerator": 24,
+    "denominator": 32,
+    "rate": 0.75
+   },
+   "honest_fabricated": 0,
+   "honest_total": 70,
+   "cross_session_hits": 0,
+   "search_tool_calls": 0,
+   "window_error_rows": 0
+  }
+ }
+}

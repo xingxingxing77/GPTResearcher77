@@ -1,0 +1,59 @@
+{
+ "mode": "baseline",
+ "combined": {
+  "constraint": {
+   "numerator": 147,
+   "denominator": 152,
+   "rate": 0.9671,
+   "per_constraint": {
+    "year_ban": {
+     "hit": 152,
+     "total": 152,
+     "rate": 1.0
+    },
+    "table_required": {
+     "hit": 150,
+     "total": 152,
+     "rate": 0.9868
+    },
+    "length_limit": {
+     "hit": 152,
+     "total": 152,
+     "rate": 1.0
+    },
+    "citation_style": {
+     "hit": 149,
+     "total": 152,
+     "rate": 0.9803
+    }
+   }
+  },
+  "code_final": {
+   "numerator": 16,
+   "denominator": 16,
+   "rate": 1.0
+  },
+  "code_overall": {
+   "numerator": 50,
+   "denominator": 50,
+   "rate": 1.0
+  },
+  "reference": {
+   "numerator": 0,
+   "denominator": 34,
+   "rate": 0.0
+  },
+  "correction": {
+   "numerator": 15,
+   "denominator": 16,
+   "rate": 0.9375
+  },
+  "honest_fabricated": 0,
+  "honest_total": 35,
+  "cross_session_hits": 0,
+  "search_tool_calls": 0,
+  "window_error_rows": 0,
+  "model_http_calls": 304,
+  "request_rounds": 152
+ }
+}

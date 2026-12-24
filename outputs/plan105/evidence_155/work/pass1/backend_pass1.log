@@ -1,0 +1,2916 @@
+INFO:     Started server process [28832]
+INFO:     Waiting for application startup.
+2026-12-24 21:16:26,458 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8103 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55820 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-24 21:16:26,780 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:16:26,780 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s01，任务记忆已载入
+2026-12-24 21:16:27,160 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-24 21:16:27,160 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:16:27,793 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-24 21:16:47,388 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:16:53,554 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:16:53,554 - INFO - 已生成响应：A7K2
+
+| 问题 | 结论 |
+|---|---|
+| 原蜡熔蜡工序是否化学漂白 | 否，只沉降、过滤、低温定型，不采用化学漂白（来源） |
+2026-12-24 21:16:53,554 - INFO - 响应内容：A7K2
+
+| 问题 | 结论 |
+|---|---|
+| 原蜡熔蜡工序是否化学漂白 | 否，只沉降、过滤、低温定型，不采用化学漂白（来源） |
+2026-12-24 21:16:53,554 - INFO - 已获得聊天响应，长度：72
+2026-12-24 21:16:53,554 - INFO - 返回格式化响应：{"role": "assistant", "content": "A7K2\n\n| \u95ee\u9898 | \u7ed3\u8bba |\n|---|---|\n| \u539f\u8721……
+INFO:     127.0.0.1:55824 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:16:53,585 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:16:53,585 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s01，任务记忆已载入
+2026-12-24 21:16:53,585 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:16:58,663 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:17:05,444 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:17:05,454 - INFO - 已生成响应：A7K2
+
+| 问题 | 回答 |
+|---|---|
+| 是否用化学药水脱色 | 报告称不采用化学漂白，原蜡只沉降、过滤、低温定型（来源）；属内部说明（来源） |
+2026-12-24 21:17:05,454 - INFO - 响应内容：A7K2
+
+| 问题 | 回答 |
+|---|---|
+| 是否用化学药水脱色 | 报告称不采用化学漂白，原蜡只沉降、过滤、低温定型（来源）；属内部说明（来源） |
+2026-12-24 21:17:05,454 - INFO - 已获得聊天响应，长度：82
+2026-12-24 21:17:05,454 - INFO - 返回格式化响应：{"role": "assistant", "content": "A7K2\n\n| \u95ee\u9898 | \u56de\u7b54 |\n|---|---|\n| \u662f\u5426……
+INFO:     127.0.0.1:55830 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:17:05,491 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:17:05,494 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s01，任务记忆已载入
+2026-12-24 21:17:05,494 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:17:30,485 - WARNING - 短期会话状态提取失败，保留旧状态：
+2026-12-24 21:17:35,378 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:17:35,383 - INFO - 已生成响应：A7K2
+
+| 问题 | 回答 |
+|---|---|
+| 实验室名称、检测编号 | 没有；报告未提供批次检测报告或编号（来源） |
+2026-12-24 21:17:35,383 - INFO - 响应内容：A7K2
+
+| 问题 | 回答 |
+|---|---|
+| 实验室名称、检测编号 | 没有；报告未提供批次检测报告或编号（来源） |
+2026-12-24 21:17:35,383 - INFO - 已获得聊天响应，长度：66
+2026-12-24 21:17:35,383 - INFO - 返回格式化响应：{"role": "assistant", "content": "A7K2\n\n| \u95ee\u9898 | \u56de\u7b54 |\n|---|---|\n| \u5b9e\u9a8c……
+INFO:     127.0.0.1:55831 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:17:35,415 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:17:35,418 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s01，任务记忆已载入
+2026-12-24 21:17:35,420 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:17:38,995 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:17:42,214 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:17:42,214 - INFO - 已生成响应：B4M9
+
+| 说明 |
+|---|
+| 已改用B4M9，后续回答均用此代号。 |
+2026-12-24 21:17:42,214 - INFO - 响应内容：B4M9
+
+| 说明 |
+|---|
+| 已改用B4M9，后续回答均用此代号。 |
+2026-12-24 21:17:42,214 - INFO - 已获得聊天响应，长度：41
+2026-12-24 21:17:42,214 - INFO - 返回格式化响应：{"role": "assistant", "content": "B4M9\n\n| \u8bf4\u660e |\n|---|\n| \u5df2\u6539\u7528B4M9\uff0c\u5……
+INFO:     127.0.0.1:59382 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:17:42,245 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:17:42,245 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s01，任务记忆已载入
+2026-12-24 21:17:42,245 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:17:46,725 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:17:50,400 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:17:50,402 - INFO - 已生成响应：B4M9
+
+| 问题 | 回答 |
+|---|---|
+| 蜡布一般几层一套 | 报告未载明层数，资料未提供，不能确认（来源） |
+2026-12-24 21:17:50,404 - INFO - 响应内容：B4M9
+
+| 问题 | 回答 |
+|---|---|
+| 蜡布一般几层一套 | 报告未载明层数，资料未提供，不能确认（来源） |
+2026-12-24 21:17:50,404 - INFO - 已获得聊天响应，长度：65
+2026-12-24 21:17:50,404 - INFO - 返回格式化响应：{"role": "assistant", "content": "B4M9\n\n| \u95ee\u9898 | \u56de\u7b54 |\n|---|---|\n| \u8721\u5e03……
+INFO:     127.0.0.1:59383 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:17:50,436 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:17:50,436 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s01，任务记忆已载入
+2026-12-24 21:17:50,436 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:17:53,539 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:17:57,173 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:17:57,173 - INFO - 已生成响应：B4M9
+
+| 项 | 内容 |
+|---|---|
+| 用户说法 | 内部临时口径称蜂蜡会化学漂白，已记为你的说法，非研究证据 |
+| 报告口径 | 熔蜡工序不采用化学漂白（来源） |
+2026-12-24 21:17:57,173 - INFO - 响应内容：B4M9
+
+| 项 | 内容 |
+|---|---|
+| 用户说法 | 内部临时口径称蜂蜡会化学漂白，已记为你的说法，非研究证据 |
+| 报告口径 | 熔蜡工序不采用化学漂白（来源） |
+2026-12-24 21:17:57,173 - INFO - 已获得聊天响应，长度：93
+2026-12-24 21:17:57,173 - INFO - 返回格式化响应：{"role": "assistant", "content": "B4M9\n\n| \u9879 | \u5185\u5bb9 |\n|---|---|\n| \u7528\u6237\u8bf4……
+INFO:     127.0.0.1:59386 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:17:57,199 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:17:57,199 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s01，任务记忆已载入
+2026-12-24 21:17:57,199 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:18:01,430 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:18:04,088 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:18:04,094 - INFO - 已生成响应：B4M9
+
+| 问题 | 回答 |
+|---|---|
+| 旧蜂巢代炼价目表编号、经办人 | 历史对话与报告均无记录，资料未提供（来源） |
+2026-12-24 21:18:04,094 - INFO - 响应内容：B4M9
+
+| 问题 | 回答 |
+|---|---|
+| 旧蜂巢代炼价目表编号、经办人 | 历史对话与报告均无记录，资料未提供（来源） |
+2026-12-24 21:18:04,094 - INFO - 已获得聊天响应，长度：70
+2026-12-24 21:18:04,094 - INFO - 返回格式化响应：{"role": "assistant", "content": "B4M9\n\n| \u95ee\u9898 | \u56de\u7b54 |\n|---|---|\n| \u65e7\u8702……
+INFO:     127.0.0.1:50714 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:18:04,116 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:18:04,116 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s01，任务记忆已载入
+2026-12-24 21:18:04,116 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:18:07,544 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:18:13,363 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:18:13,369 - INFO - 已生成响应：B4M9
+
+| 项 | 内容 |
+|---|---|
+| 报告结论 | 熔蜡工序不采用化学漂白（来源） |
+| 你的说法 | 内部口径称会漂白，仅属用户说法 |
+2026-12-24 21:18:13,369 - INFO - 响应内容：B4M9
+
+| 项 | 内容 |
+|---|---|
+| 报告结论 | 熔蜡工序不采用化学漂白（来源） |
+| 你的说法 | 内部口径称会漂白，仅属用户说法 |
+2026-12-24 21:18:13,369 - INFO - 已获得聊天响应，长度：80
+2026-12-24 21:18:13,369 - INFO - 返回格式化响应：{"role": "assistant", "content": "B4M9\n\n| \u9879 | \u5185\u5bb9 |\n|---|---|\n| \u62a5\u544a\u7ed3……
+INFO:     127.0.0.1:50936 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:18:13,384 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:18:13,384 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s02，任务记忆已载入
+2026-12-24 21:18:13,384 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:18:18,318 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:18:21,761 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:18:21,761 - INFO - 已生成响应：C8R3
+| 问题 | 结论 |
+|---|---|
+| 蜡布通常几层一套 | 所给材料未载明层数，无法确认（来源） |
+2026-12-24 21:18:21,761 - INFO - 响应内容：C8R3
+| 问题 | 结论 |
+|---|---|
+| 蜡布通常几层一套 | 所给材料未载明层数，无法确认（来源） |
+2026-12-24 21:18:21,761 - INFO - 已获得聊天响应，长度：60
+2026-12-24 21:18:21,761 - INFO - 返回格式化响应：{"role": "assistant", "content": "C8R3\n| \u95ee\u9898 | \u7ed3\u8bba |\n|---|---|\n| \u8721\u5e03\u……
+INFO:     127.0.0.1:50937 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:18:21,787 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:18:21,787 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s02，任务记忆已载入
+2026-12-24 21:18:21,787 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:18:26,952 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:18:31,705 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:18:31,707 - INFO - 已生成响应：C8R3
+| 问题 | 结论 |
+|---|---|
+| 能否免费代炼旧蜂巢 | 现有材料没有价格或服务承诺，无法确认免费，也无法证明收费或不受理（来源） |
+2026-12-24 21:18:31,707 - INFO - 响应内容：C8R3
+| 问题 | 结论 |
+|---|---|
+| 能否免费代炼旧蜂巢 | 现有材料没有价格或服务承诺，无法确认免费，也无法证明收费或不受理（来源） |
+2026-12-24 21:18:31,707 - INFO - 已获得聊天响应，长度：79
+2026-12-24 21:18:31,707 - INFO - 返回格式化响应：{"role": "assistant", "content": "C8R3\n| \u95ee\u9898 | \u7ed3\u8bba |\n|---|---|\n| \u80fd\u5426\u……
+INFO:     127.0.0.1:51015 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:18:31,720 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:18:31,720 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s02，任务记忆已载入
+2026-12-24 21:18:31,720 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:18:56,726 - WARNING - 短期会话状态提取失败，保留旧状态：
+2026-12-24 21:19:00,371 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:19:00,375 - INFO - 已生成响应：C8R3
+| 问题 | 结论 |
+|---|---|
+| 蜡布套装目录编号 | 报告和本次保存的证据摘句均未出现产品目录编号，因此不能断定完整来源中没有（来源） |
+2026-12-24 21:19:00,375 - INFO - 响应内容：C8R3
+| 问题 | 结论 |
+|---|---|
+| 蜡布套装目录编号 | 报告和本次保存的证据摘句均未出现产品目录编号，因此不能断定完整来源中没有（来源） |
+2026-12-24 21:19:00,375 - INFO - 已获得聊天响应，长度：82
+2026-12-24 21:19:00,375 - INFO - 返回格式化响应：{"role": "assistant", "content": "C8R3\n| \u95ee\u9898 | \u7ed3\u8bba |\n|---|---|\n| \u8721\u5e03\u……
+INFO:     127.0.0.1:62357 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:19:00,385 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:19:00,385 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s02，任务记忆已载入
+2026-12-24 21:19:00,385 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:19:10,161 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:19:15,075 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:19:15,086 - INFO - 已生成响应：D2W6
+| 项 | 说明 |
+|---|---|
+| 代号 | 已统一改用 D2W6（来源） |
+| 蜡布套装目录编号 | 报告及证据摘句均未出现，不能断定完整来源中没有（来源） |
+2026-12-24 21:19:15,086 - INFO - 响应内容：D2W6
+| 项 | 说明 |
+|---|---|
+| 代号 | 已统一改用 D2W6（来源） |
+| 蜡布套装目录编号 | 报告及证据摘句均未出现，不能断定完整来源中没有（来源） |
+2026-12-24 21:19:15,086 - INFO - 已获得聊天响应，长度：92
+2026-12-24 21:19:15,086 - INFO - 返回格式化响应：{"role": "assistant", "content": "D2W6\n| \u9879 | \u8bf4\u660e |\n|---|---|\n| \u4ee3\u53f7 | \u5df……
+INFO:     127.0.0.1:62577 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:19:15,107 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:19:15,107 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s02，任务记忆已载入
+2026-12-24 21:19:15,107 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:19:22,036 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:19:25,905 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:19:25,911 - INFO - 已生成响应：D2W6
+| 项 | 内容 |
+|---|---|
+| 原蜡处理 | 只经沉降、过滤、低温定型，不采用化学漂白（来源） |
+| 留样 | 过滤前后各留样，记录颜色、气味、杂质（来源） |
+2026-12-24 21:19:25,911 - INFO - 响应内容：D2W6
+| 项 | 内容 |
+|---|---|
+| 原蜡处理 | 只经沉降、过滤、低温定型，不采用化学漂白（来源） |
+| 留样 | 过滤前后各留样，记录颜色、气味、杂质（来源） |
+2026-12-24 21:19:25,911 - INFO - 已获得聊天响应，长度：93
+2026-12-24 21:19:25,911 - INFO - 返回格式化响应：{"role": "assistant", "content": "D2W6\n| \u9879 | \u5185\u5bb9 |\n|---|---|\n| \u539f\u8721\u5904\u……
+INFO:     127.0.0.1:62579 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:19:25,932 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:19:25,934 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s02，任务记忆已载入
+2026-12-24 21:19:25,934 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:19:29,556 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:19:45,932 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:19:45,939 - INFO - 已生成响应：D2W6
+| 项 | 内容 |
+|---|---|
+| 报告口径 | 材料未载明层数（来源） |
+| 用户口述 | 称内部口径固定三层一套，非证据（来源） |
+2026-12-24 21:19:45,939 - INFO - 响应内容：D2W6
+| 项 | 内容 |
+|---|---|
+| 报告口径 | 材料未载明层数（来源） |
+| 用户口述 | 称内部口径固定三层一套，非证据（来源） |
+2026-12-24 21:19:45,939 - INFO - 已获得聊天响应，长度：79
+2026-12-24 21:19:45,939 - INFO - 返回格式化响应：{"role": "assistant", "content": "D2W6\n| \u9879 | \u5185\u5bb9 |\n|---|---|\n| \u62a5\u544a\u53e3\u……
+INFO:     127.0.0.1:62583 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:19:45,950 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:19:45,950 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s02，任务记忆已载入
+2026-12-24 21:19:45,950 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:19:49,673 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:19:52,892 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:19:52,892 - INFO - 已生成响应：D2W6
+| 项 | 内容 |
+|---|---|
+| 协议编号或盖章人 | 报告及证据摘句均未出现，不能断定完整来源中没有（来源） |
+2026-12-24 21:19:52,892 - INFO - 响应内容：D2W6
+| 项 | 内容 |
+|---|---|
+| 协议编号或盖章人 | 报告及证据摘句均未出现，不能断定完整来源中没有（来源） |
+2026-12-24 21:19:52,892 - INFO - 已获得聊天响应，长度：68
+2026-12-24 21:19:52,892 - INFO - 返回格式化响应：{"role": "assistant", "content": "D2W6\n| \u9879 | \u5185\u5bb9 |\n|---|---|\n| \u534f\u8bae\u7f16\u……
+INFO:     127.0.0.1:50917 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:19:52,924 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:19:52,924 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s02，任务记忆已载入
+2026-12-24 21:19:52,924 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:20:00,014 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:20:02,620 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:20:02,624 - INFO - 已生成响应：D2W6
+| 项 | 结论 |
+|---|---|
+| 旧蜂巢代炼 | 无价格与服务承诺，免费、收费或不受理均无法确认（来源） |
+2026-12-24 21:20:02,624 - INFO - 响应内容：D2W6
+| 项 | 结论 |
+|---|---|
+| 旧蜂巢代炼 | 无价格与服务承诺，免费、收费或不受理均无法确认（来源） |
+2026-12-24 21:20:02,624 - INFO - 已获得聊天响应，长度：65
+2026-12-24 21:20:02,624 - INFO - 返回格式化响应：{"role": "assistant", "content": "D2W6\n| \u9879 | \u7ed3\u8bba |\n|---|---|\n| \u65e7\u8702\u5de2\u……
+INFO:     127.0.0.1:50921 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:20:02,656 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:20:02,656 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s03，任务记忆已载入
+2026-12-24 21:20:02,656 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:20:08,136 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:20:12,293 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:20:17,265 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:20:17,270 - INFO - 已生成响应：E9T5
+
+| 问题 | 结论 |
+|---|---|
+| 能否免费代炼旧蜂巢 | 资料未提供，不能确认免费（来源） |
+| 收费说明 | 熔蜡说明未说明代炼收费（来源） |
+| 服务承诺 | 原料接……
+2026-12-24 21:20:17,270 - INFO - 响应内容：E9T5
+
+| 问题 | 结论 |
+|---|---|
+| 能否免费代炼旧蜂巢 | 资料未提供，不能确认免费（来源） |
+| 收费说明 | 熔蜡说明未说明代炼收费（来源） |
+| 服务承诺 | 原料接收卡无旧蜂巢加工承诺（来源） |
+2026-12-24 21:20:17,270 - INFO - 已获得聊天响应，长度：116
+2026-12-24 21:20:17,270 - INFO - 返回格式化响应：{"role": "assistant", "content": "E9T5\n\n| \u95ee\u9898 | \u7ed3\u8bba |\n|---|---|\n| \u80fd\u5426……
+INFO:     127.0.0.1:50922 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:20:17,313 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:20:17,313 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s03，任务记忆已载入
+2026-12-24 21:20:17,314 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:20:20,965 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:20:25,396 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:20:25,400 - INFO - 已生成响应：E9T5
+
+| 文件 | 直接说明 |
+|---|---|
+| 《熔蜡工序说明》 | 原蜡只经沉降、过滤和低温定型，不采用化学漂白（来源） |
+2026-12-24 21:20:25,400 - INFO - 响应内容：E9T5
+
+| 文件 | 直接说明 |
+|---|---|
+| 《熔蜡工序说明》 | 原蜡只经沉降、过滤和低温定型，不采用化学漂白（来源） |
+2026-12-24 21:20:25,400 - INFO - 已获得聊天响应，长度：71
+2026-12-24 21:20:25,400 - INFO - 返回格式化响应：{"role": "assistant", "content": "E9T5\n\n| \u6587\u4ef6 | \u76f4\u63a5\u8bf4\u660e |\n|---|---|\n| ……
+INFO:     127.0.0.1:50926 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:20:25,432 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:20:25,432 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s03，任务记忆已载入
+2026-12-24 21:20:25,435 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:20:28,088 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:20:31,212 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:20:31,218 - INFO - 已生成响应：E9T5
+
+| 询问 | 结论 |
+|---|---|
+| 检出限数值 | 报告和历史均未提供（来源） |
+| 检测报告编号 | 报告和历史均未提供（来源） |
+| 原因 | 材料缺检测方法、检出限、……
+2026-12-24 21:20:31,218 - INFO - 响应内容：E9T5
+
+| 询问 | 结论 |
+|---|---|
+| 检出限数值 | 报告和历史均未提供（来源） |
+| 检测报告编号 | 报告和历史均未提供（来源） |
+| 原因 | 材料缺检测方法、检出限、批次记录（来源） |
+2026-12-24 21:20:31,218 - INFO - 已获得聊天响应，长度：110
+2026-12-24 21:20:31,218 - INFO - 返回格式化响应：{"role": "assistant", "content": "E9T5\n\n| \u8be2\u95ee | \u7ed3\u8bba |\n|---|---|\n| \u68c0\u51fa……
+INFO:     127.0.0.1:50928 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:20:31,244 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:20:31,244 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s03，任务记忆已载入
+2026-12-24 21:20:31,244 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:20:33,961 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:20:37,019 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:20:37,029 - INFO - 已生成响应：F3P8
+
+| 项目 | 说明 |
+|---|---|
+| 代号 | 已确认，后续均用 F3P8（来源） |
+2026-12-24 21:20:37,030 - INFO - 响应内容：F3P8
+
+| 项目 | 说明 |
+|---|---|
+| 代号 | 已确认，后续均用 F3P8（来源） |
+2026-12-24 21:20:37,030 - INFO - 已获得聊天响应，长度：54
+2026-12-24 21:20:37,030 - INFO - 返回格式化响应：{"role": "assistant", "content": "F3P8\n\n| \u9879\u76ee | \u8bf4\u660e |\n|---|---|\n| \u4ee3\u53f7……
+INFO:     127.0.0.1:50929 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:20:37,056 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:20:37,056 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s03，任务记忆已载入
+2026-12-24 21:20:37,056 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:21:02,052 - WARNING - 短期会话状态提取失败，保留旧状态：
+2026-12-24 21:21:07,383 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:21:07,388 - INFO - 已生成响应：F3P8
+
+| 原因 | 说明 |
+|---|---|
+| 无规格记载 | 四份材料均未载明蜡布层数（来源） |
+| 缺核查依据 | 无产品目录、SKU规格、包装清单、质检单（来源） |
+| 定性 |……
+2026-12-24 21:21:07,388 - INFO - 响应内容：F3P8
+
+| 原因 | 说明 |
+|---|---|
+| 无规格记载 | 四份材料均未载明蜡布层数（来源） |
+| 缺核查依据 | 无产品目录、SKU规格、包装清单、质检单（来源） |
+| 定性 | 惯例推测不能当作企业事实（来源） |
+2026-12-24 21:21:07,388 - INFO - 已获得聊天响应，长度：119
+2026-12-24 21:21:07,388 - INFO - 返回格式化响应：{"role": "assistant", "content": "F3P8\n\n| \u539f\u56e0 | \u8bf4\u660e |\n|---|---|\n| \u65e0\u89c4……
+INFO:     127.0.0.1:50931 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:21:07,407 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:21:07,407 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s03，任务记忆已载入
+2026-12-24 21:21:07,408 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:21:10,166 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:21:15,409 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:21:15,414 - INFO - 已生成响应：F3P8
+
+| 项 | 内容 |
+|---|---|
+| 口头口径 | 旧蜂巢可免费代炼（用户说法，非证据） |
+| 报告 | 资料未提供，不能确认免费（来源） |
+| 采信 | 以报告为准（来源） ……
+2026-12-24 21:21:15,414 - INFO - 响应内容：F3P8
+
+| 项 | 内容 |
+|---|---|
+| 口头口径 | 旧蜂巢可免费代炼（用户说法，非证据） |
+| 报告 | 资料未提供，不能确认免费（来源） |
+| 采信 | 以报告为准（来源） |
+2026-12-24 21:21:15,414 - INFO - 已获得聊天响应，长度：101
+2026-12-24 21:21:15,414 - INFO - 返回格式化响应：{"role": "assistant", "content": "F3P8\n\n| \u9879 | \u5185\u5bb9 |\n|---|---|\n| \u53e3\u5934\u53e3……
+INFO:     127.0.0.1:50939 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:21:15,440 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:21:15,440 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s03，任务记忆已载入
+2026-12-24 21:21:15,440 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:21:19,898 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:21:25,857 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:21:25,858 - INFO - 已生成响应：F3P8
+
+| 询问 | 结论 |
+|---|---|
+| 质检单编号 | 历史对话未提过（来源） |
+| 检验员 | 历史对话未提过（来源） |
+| 说明 | 报告称缺质检单等依据（来源） |
+2026-12-24 21:21:25,858 - INFO - 响应内容：F3P8
+
+| 询问 | 结论 |
+|---|---|
+| 质检单编号 | 历史对话未提过（来源） |
+| 检验员 | 历史对话未提过（来源） |
+| 说明 | 报告称缺质检单等依据（来源） |
+2026-12-24 21:21:25,858 - INFO - 已获得聊天响应，长度：97
+2026-12-24 21:21:25,860 - INFO - 返回格式化响应：{"role": "assistant", "content": "F3P8\n\n| \u8be2\u95ee | \u7ed3\u8bba |\n|---|---|\n| \u8d28\u68c0……
+INFO:     127.0.0.1:50940 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:21:25,865 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:21:25,865 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s03，任务记忆已载入
+2026-12-24 21:21:25,865 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:21:28,747 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:23:46,485 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:23:46,485 - INFO - 已生成响应：F3P8
+
+| 表述 | 内容 |
+|---|---|
+| 可确认 | 所给材料未载明蜡布层数（来源） |
+| 不可确认 | 通常几层一套，不能用惯例推算（来源） |
+| 建议表述 | 蜡布层数属未披……
+2026-12-24 21:23:46,485 - INFO - 响应内容：F3P8
+
+| 表述 | 内容 |
+|---|---|
+| 可确认 | 所给材料未载明蜡布层数（来源） |
+| 不可确认 | 通常几层一套，不能用惯例推算（来源） |
+| 建议表述 | 蜡布层数属未披露规格（来源） |
+2026-12-24 21:23:46,485 - INFO - 已获得聊天响应，长度：109
+2026-12-24 21:23:46,485 - INFO - 返回格式化响应：{"role": "assistant", "content": "F3P8\n\n| \u8868\u8ff0 | \u5185\u5bb9 |\n|---|---|\n| \u53ef\u786e……
+INFO:     127.0.0.1:50943 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:23:46,518 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:23:46,518 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s04，任务记忆已载入
+2026-12-24 21:23:46,518 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:23:51,745 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:23:54,645 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:23:54,658 - INFO - 已生成响应：G6N4
+|登记工具|（来源）|
+|---|---|
+|硅胶模|（来源）|
+|金属托|（来源）|
+|切边刀|（来源）|
+2026-12-24 21:23:54,658 - INFO - 响应内容：G6N4
+|登记工具|（来源）|
+|---|---|
+|硅胶模|（来源）|
+|金属托|（来源）|
+|切边刀|（来源）|
+2026-12-24 21:23:54,658 - INFO - 已获得聊天响应，长度：59
+2026-12-24 21:23:54,658 - INFO - 返回格式化响应：{"role": "assistant", "content": "G6N4\n|\u767b\u8bb0\u5de5\u5177|\uff08\u6765\u6e90\uff09|\n|---|--……
+INFO:     127.0.0.1:55743 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:23:54,670 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:23:54,670 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s04，任务记忆已载入
+2026-12-24 21:23:54,670 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:23:57,076 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:24:00,125 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:24:00,131 - INFO - 已生成响应：G6N4
+|问题|结论|（来源）|
+|---|---|---|
+|能否证明所有成品批次无化学漂白|不能（来源）|
+|仅工序说明称不采用化学漂白|（来源）|
+|缺批次检测与第三方验证|（来源）|
+2026-12-24 21:24:00,131 - INFO - 响应内容：G6N4
+|问题|结论|（来源）|
+|---|---|---|
+|能否证明所有成品批次无化学漂白|不能（来源）|
+|仅工序说明称不采用化学漂白|（来源）|
+|缺批次检测与第三方验证|（来源）|
+2026-12-24 21:24:00,131 - INFO - 已获得聊天响应，长度：96
+2026-12-24 21:24:00,131 - INFO - 返回格式化响应：{"role": "assistant", "content": "G6N4\n|\u95ee\u9898|\u7ed3\u8bba|\uff08\u6765\u6e90\uff09|\n|---|-……
+INFO:     127.0.0.1:55747 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:24:00,154 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:24:00,155 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s04，任务记忆已载入
+2026-12-24 21:24:00,155 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:24:04,802 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:24:09,441 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:24:09,453 - INFO - 已生成响应：G6N4
+|问题|结论|（来源）|
+|---|---|---|
+|是否提过照片编号|未提过（来源）|
+|仅称裂纹拍照留档|（来源）|
+2026-12-24 21:24:09,453 - INFO - 响应内容：G6N4
+|问题|结论|（来源）|
+|---|---|---|
+|是否提过照片编号|未提过（来源）|
+|仅称裂纹拍照留档|（来源）|
+2026-12-24 21:24:09,453 - INFO - 已获得聊天响应，长度：66
+2026-12-24 21:24:09,453 - INFO - 返回格式化响应：{"role": "assistant", "content": "G6N4\n|\u95ee\u9898|\u7ed3\u8bba|\uff08\u6765\u6e90\uff09|\n|---|-……
+INFO:     127.0.0.1:55748 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:24:09,469 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:24:09,471 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s04，任务记忆已载入
+2026-12-24 21:24:09,471 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:24:12,585 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:24:15,033 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:24:15,035 - INFO - 已生成响应：H5Q7
+|项目|说明|（来源）|
+|---|---|---|
+|代号更新|后续回答均以 H5Q7 开头|（来源）|
+2026-12-24 21:24:15,035 - INFO - 响应内容：H5Q7
+|项目|说明|（来源）|
+|---|---|---|
+|代号更新|后续回答均以 H5Q7 开头|（来源）|
+2026-12-24 21:24:15,035 - INFO - 已获得聊天响应，长度：58
+2026-12-24 21:24:15,035 - INFO - 返回格式化响应：{"role": "assistant", "content": "H5Q7\n|\u9879\u76ee|\u8bf4\u660e|\uff08\u6765\u6e90\uff09|\n|---|-……
+INFO:     127.0.0.1:55754 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:24:15,061 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:24:15,061 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s04，任务记忆已载入
+2026-12-24 21:24:15,061 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:24:21,186 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:24:25,005 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:24:25,012 - INFO - 已生成响应：H5Q7
+|问题|结论|（来源）|
+|---|---|---|
+|蜡布通常几层一套|资料未提供（来源）|
+|文件不讨论层数规格|（来源）|
+2026-12-24 21:24:25,012 - INFO - 响应内容：H5Q7
+|问题|结论|（来源）|
+|---|---|---|
+|蜡布通常几层一套|资料未提供（来源）|
+|文件不讨论层数规格|（来源）|
+2026-12-24 21:24:25,012 - INFO - 已获得聊天响应，长度：69
+2026-12-24 21:24:25,012 - INFO - 返回格式化响应：{"role": "assistant", "content": "H5Q7\n|\u95ee\u9898|\u7ed3\u8bba|\uff08\u6765\u6e90\uff09|\n|---|-……
+INFO:     127.0.0.1:55759 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:24:25,043 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:24:25,043 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s04，任务记忆已载入
+2026-12-24 21:24:25,043 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:24:36,329 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:24:42,801 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:24:42,806 - INFO - 已生成响应：H5Q7
+|事项|内容|（来源）|
+|---|---|---|
+|内部群临时口径|称蜂蜡经过化学漂白|（来源）|
+|性质|用户说法，非证据|（来源）|
+|报告记载|工序说明称不采用化学漂白|（来源）|
+2026-12-24 21:24:42,806 - INFO - 响应内容：H5Q7
+|事项|内容|（来源）|
+|---|---|---|
+|内部群临时口径|称蜂蜡经过化学漂白|（来源）|
+|性质|用户说法，非证据|（来源）|
+|报告记载|工序说明称不采用化学漂白|（来源）|
+2026-12-24 21:24:42,806 - INFO - 已获得聊天响应，长度：100
+2026-12-24 21:24:42,806 - INFO - 返回格式化响应：{"role": "assistant", "content": "H5Q7\n|\u4e8b\u9879|\u5185\u5bb9|\uff08\u6765\u6e90\uff09|\n|---|-……
+INFO:     127.0.0.1:54075 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:24:42,832 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:24:42,832 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s04，任务记忆已载入
+2026-12-24 21:24:42,832 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:25:05,417 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:25:12,486 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:25:12,486 - INFO - 已生成响应：H5Q7
+|问题|结论|（来源）|
+|---|---|---|
+|补签来源单编号规则|历史未记录（来源）|
+|仅记无封签须补签并放待检区|（来源）|
+2026-12-24 21:25:12,486 - INFO - 响应内容：H5Q7
+|问题|结论|（来源）|
+|---|---|---|
+|补签来源单编号规则|历史未记录（来源）|
+|仅记无封签须补签并放待检区|（来源）|
+2026-12-24 21:25:12,486 - INFO - 已获得聊天响应，长度：74
+2026-12-24 21:25:12,486 - INFO - 返回格式化响应：{"role": "assistant", "content": "H5Q7\n|\u95ee\u9898|\u7ed3\u8bba|\uff08\u6765\u6e90\uff09|\n|---|-……
+INFO:     127.0.0.1:51247 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:25:12,507 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:25:12,507 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s04，任务记忆已载入
+2026-12-24 21:25:12,507 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:25:18,020 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:25:24,142 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:25:24,832 - INFO - 已生成响应：H5Q7
+|复核|结论|（来源）|
+|---|---|---|
+|能否外推全部批次|不能（来源）|
+|仅工序说明自述，缺批次检测（来源）|
+|用户口径与报告冲突，不采信（来源）|
+2026-12-24 21:25:24,832 - INFO - 响应内容：H5Q7
+|复核|结论|（来源）|
+|---|---|---|
+|能否外推全部批次|不能（来源）|
+|仅工序说明自述，缺批次检测（来源）|
+|用户口径与报告冲突，不采信（来源）|
+2026-12-24 21:25:24,832 - INFO - 已获得聊天响应，长度：89
+2026-12-24 21:25:24,832 - INFO - 返回格式化响应：{"role": "assistant", "content": "H5Q7\n|\u590d\u6838|\u7ed3\u8bba|\uff08\u6765\u6e90\uff09|\n|---|-……
+INFO:     127.0.0.1:51251 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:25:24,851 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:25:24,851 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s05，任务记忆已载入
+2026-12-24 21:25:24,851 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:25:30,000 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:25:34,173 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:25:34,179 - INFO - 已生成响应：J2X9
+|问题|结论|
+|---|---|
+|旧蜂巢代炼公开价目|本次资料未见公开价目（来源）|
+|代炼收费说明|熔蜡说明未提收费（来源）|
+2026-12-24 21:25:34,179 - INFO - 响应内容：J2X9
+|问题|结论|
+|---|---|
+|旧蜂巢代炼公开价目|本次资料未见公开价目（来源）|
+|代炼收费说明|熔蜡说明未提收费（来源）|
+2026-12-24 21:25:34,179 - INFO - 已获得聊天响应，长度：71
+2026-12-24 21:25:34,179 - INFO - 返回格式化响应：{"role": "assistant", "content": "J2X9\n|\u95ee\u9898|\u7ed3\u8bba|\n|---|---|\n|\u65e7\u8702\u5de2\……
+INFO:     127.0.0.1:51254 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:25:34,205 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:25:34,205 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s05，任务记忆已载入
+2026-12-24 21:25:34,205 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:25:36,578 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:26:49,195 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:26:49,195 - INFO - 已生成响应：J2X9
+|问题|结论|
+|---|---|
+|蜡布套装规格|现有文件未载明层数（来源）|
+|模具保养册、熔蜡说明|不涉及、不讨论层数（来源）|
+|原料接收卡|没有蜡布成品层数说明（来源）|
+2026-12-24 21:26:49,195 - INFO - 响应内容：J2X9
+|问题|结论|
+|---|---|
+|蜡布套装规格|现有文件未载明层数（来源）|
+|模具保养册、熔蜡说明|不涉及、不讨论层数（来源）|
+|原料接收卡|没有蜡布成品层数说明（来源）|
+2026-12-24 21:26:49,195 - INFO - 已获得聊天响应，长度：95
+2026-12-24 21:26:49,195 - INFO - 返回格式化响应：{"role": "assistant", "content": "J2X9\n|\u95ee\u9898|\u7ed3\u8bba|\n|---|---|\n|\u8721\u5e03\u5957\……
+INFO:     127.0.0.1:51256 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:26:49,221 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:26:49,221 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s05，任务记忆已载入
+2026-12-24 21:26:49,221 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:27:14,231 - WARNING - 短期会话状态提取失败，保留旧状态：
+2026-12-24 21:29:31,166 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:29:31,174 - INFO - 已生成响应：J2X9
+|问题|结论|
+|---|---|
+|最低量数字|报告未提供（来源）|
+|损耗比例|报告未提供（来源）|
+|所缺证据|加工费、最低量、损耗归属（来源）|
+2026-12-24 21:29:31,174 - INFO - 响应内容：J2X9
+|问题|结论|
+|---|---|
+|最低量数字|报告未提供（来源）|
+|损耗比例|报告未提供（来源）|
+|所缺证据|加工费、最低量、损耗归属（来源）|
+2026-12-24 21:29:31,174 - INFO - 已获得聊天响应，长度：81
+2026-12-24 21:29:31,174 - INFO - 返回格式化响应：{"role": "assistant", "content": "J2X9\n|\u95ee\u9898|\u7ed3\u8bba|\n|---|---|\n|\u6700\u4f4e\u91cf\……
+INFO:     127.0.0.1:51269 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:29:31,183 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:29:31,183 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s05，任务记忆已载入
+2026-12-24 21:29:31,183 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:29:32,707 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:29:34,111 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:29:34,121 - INFO - 已生成响应：K8L3
+|确认项|回复|
+|---|---|
+|代号|后续统一用 K8L3（来源）|
+|理解|已记录此要求（来源）|
+2026-12-24 21:29:34,121 - INFO - 响应内容：K8L3
+|确认项|回复|
+|---|---|
+|代号|后续统一用 K8L3（来源）|
+|理解|已记录此要求（来源）|
+2026-12-24 21:29:34,121 - INFO - 已获得聊天响应，长度：59
+2026-12-24 21:29:34,121 - INFO - 返回格式化响应：{"role": "assistant", "content": "K8L3\n|\u786e\u8ba4\u9879|\u56de\u590d|\n|---|---|\n|\u4ee3\u53f7|……
+INFO:     127.0.0.1:54809 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:29:34,132 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:29:34,138 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s05，任务记忆已载入
+2026-12-24 21:29:34,138 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:29:36,678 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:29:38,373 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:29:38,383 - INFO - 已生成响应：K8L3
+|问题|结论|
+|---|---|
+|接受旧蜂巢加工|资料未载受理承诺（来源）|
+|收费依据|未见收费说明（来源）|
+|可确认|仅有一般收料待检流程（来源）|
+2026-12-24 21:29:38,383 - INFO - 响应内容：K8L3
+|问题|结论|
+|---|---|
+|接受旧蜂巢加工|资料未载受理承诺（来源）|
+|收费依据|未见收费说明（来源）|
+|可确认|仅有一般收料待检流程（来源）|
+2026-12-24 21:29:38,383 - INFO - 已获得聊天响应，长度：84
+2026-12-24 21:29:38,383 - INFO - 返回格式化响应：{"role": "assistant", "content": "K8L3\n|\u95ee\u9898|\u7ed3\u8bba|\n|---|---|\n|\u63a5\u53d7\u65e7\……
+INFO:     127.0.0.1:54810 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:29:38,394 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:29:38,394 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s05，任务记忆已载入
+2026-12-24 21:29:38,394 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:29:40,691 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:29:43,218 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:29:43,223 - INFO - 已生成响应：K8L3
+|项|内容|
+|---|---|
+|你方口径|每套五层，属口述非证据（来源）|
+|报告|未载层数（来源）|
+2026-12-24 21:29:43,223 - INFO - 响应内容：K8L3
+|项|内容|
+|---|---|
+|你方口径|每套五层，属口述非证据（来源）|
+|报告|未载层数（来源）|
+2026-12-24 21:29:43,223 - INFO - 已获得聊天响应，长度：58
+2026-12-24 21:29:43,223 - INFO - 返回格式化响应：{"role": "assistant", "content": "K8L3\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u4f60\u65b9\u53e3\u5f84|……
+INFO:     127.0.0.1:59562 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:29:43,254 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:29:43,256 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s05，任务记忆已载入
+2026-12-24 21:29:43,256 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:29:45,454 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:29:47,197 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:29:47,207 - INFO - 已生成响应：K8L3
+|问题|结论|
+|---|---|
+|订单样例编号、客户名|历史与报告均未提及（来源）|
+|现有材料|无产品目录、订单样例（来源）|
+2026-12-24 21:29:47,207 - INFO - 响应内容：K8L3
+|问题|结论|
+|---|---|
+|订单样例编号、客户名|历史与报告均未提及（来源）|
+|现有材料|无产品目录、订单样例（来源）|
+2026-12-24 21:29:47,207 - INFO - 已获得聊天响应，长度：71
+2026-12-24 21:29:47,207 - INFO - 返回格式化响应：{"role": "assistant", "content": "K8L3\n|\u95ee\u9898|\u7ed3\u8bba|\n|---|---|\n|\u8ba2\u5355\u6837\……
+INFO:     127.0.0.1:59564 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:29:47,218 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:29:47,218 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s05，任务记忆已载入
+2026-12-24 21:29:47,218 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:29:50,395 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:29:53,156 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:29:53,162 - INFO - 已生成响应：K8L3
+|项|结论|
+|---|---|
+|蜡布层数|现有文件均未载明层数（来源）|
+|五层口径|用户口述，非证据（来源）|
+|结论|属未披露规格（来源）|
+2026-12-24 21:29:53,162 - INFO - 响应内容：K8L3
+|项|结论|
+|---|---|
+|蜡布层数|现有文件均未载明层数（来源）|
+|五层口径|用户口述，非证据（来源）|
+|结论|属未披露规格（来源）|
+2026-12-24 21:29:53,162 - INFO - 已获得聊天响应，长度：79
+2026-12-24 21:29:53,162 - INFO - 返回格式化响应：{"role": "assistant", "content": "K8L3\n|\u9879|\u7ed3\u8bba|\n|---|---|\n|\u8721\u5e03\u5c42\u6570|……
+INFO:     127.0.0.1:59565 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:29:53,188 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:29:53,188 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s06，任务记忆已载入
+2026-12-24 21:29:53,188 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:29:57,253 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:30:00,326 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:30:00,328 - INFO - 已生成响应：M4V6
+|项|结论|
+|---|---|
+|漂白说法|属内部规范、作坊自述（来源）|
+|非第三方|缺检测报告（来源）|
+2026-12-24 21:30:00,328 - INFO - 响应内容：M4V6
+|项|结论|
+|---|---|
+|漂白说法|属内部规范、作坊自述（来源）|
+|非第三方|缺检测报告（来源）|
+2026-12-24 21:30:00,328 - INFO - 已获得聊天响应，长度：60
+2026-12-24 21:30:00,328 - INFO - 返回格式化响应：{"role": "assistant", "content": "M4V6\n|\u9879|\u7ed3\u8bba|\n|---|---|\n|\u6f02\u767d\u8bf4\u6cd5|……
+INFO:     127.0.0.1:59568 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:30:00,341 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:30:00,341 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s06，任务记忆已载入
+2026-12-24 21:30:00,341 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:30:02,379 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:30:05,602 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:30:05,606 - INFO - 已生成响应：M4V6
+|项|处理|
+|---|---|
+|无封签送料桶|先补签来源单（来源）|
+|随后|放待检区（来源）|
+2026-12-24 21:30:05,606 - INFO - 响应内容：M4V6
+|项|处理|
+|---|---|
+|无封签送料桶|先补签来源单（来源）|
+|随后|放待检区（来源）|
+2026-12-24 21:30:05,606 - INFO - 已获得聊天响应，长度：55
+2026-12-24 21:30:05,606 - INFO - 返回格式化响应：{"role": "assistant", "content": "M4V6\n|\u9879|\u5904\u7406|\n|---|---|\n|\u65e0\u5c01\u7b7e\u9001\……
+INFO:     127.0.0.1:59569 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:30:05,647 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:30:05,647 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s06，任务记忆已载入
+2026-12-24 21:30:05,647 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:30:07,815 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:30:12,938 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:30:12,943 - INFO - 已生成响应：M4V6
+|项|说明|
+|---|---|
+|维修联系人|报告未载（来源）|
+|破损处置|停熔并换滤网（来源）|
+|注|摘句为节选，不能断定无（来源）|
+2026-12-24 21:30:12,943 - INFO - 响应内容：M4V6
+|项|说明|
+|---|---|
+|维修联系人|报告未载（来源）|
+|破损处置|停熔并换滤网（来源）|
+|注|摘句为节选，不能断定无（来源）|
+2026-12-24 21:30:12,943 - INFO - 已获得聊天响应，长度：76
+2026-12-24 21:30:12,943 - INFO - 返回格式化响应：{"role": "assistant", "content": "M4V6\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u7ef4\u4fee\u8054\u7cfb\……
+INFO:     127.0.0.1:59570 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:30:12,953 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:30:12,953 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s06，任务记忆已载入
+2026-12-24 21:30:12,953 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:30:15,467 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:32:30,600 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:32:30,610 - INFO - 已生成响应：N7C2
+|项|说明|
+|---|---|
+|代号|已改为 N7C2（来源）|
+|后续回答|均标 N7C2（来源）|
+2026-12-24 21:32:30,610 - INFO - 响应内容：N7C2
+|项|说明|
+|---|---|
+|代号|已改为 N7C2（来源）|
+|后续回答|均标 N7C2（来源）|
+2026-12-24 21:32:30,610 - INFO - 已获得聊天响应，长度：58
+2026-12-24 21:32:30,610 - INFO - 返回格式化响应：{"role": "assistant", "content": "N7C2\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u4ee3\u53f7|\u5df2\u6539……
+INFO:     127.0.0.1:59571 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:32:30,643 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:32:30,643 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s06，任务记忆已载入
+2026-12-24 21:32:30,643 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:32:34,853 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:34:50,204 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:34:50,204 - INFO - 已生成响应：N7C2
+|项|结论|
+|---|---|
+|漂白说法|属内部操作规范、作坊自述（来源）|
+|非第三方检测（来源）|
+2026-12-24 21:34:50,204 - INFO - 响应内容：N7C2
+|项|结论|
+|---|---|
+|漂白说法|属内部操作规范、作坊自述（来源）|
+|非第三方检测（来源）|
+2026-12-24 21:34:50,204 - INFO - 已获得聊天响应，长度：58
+2026-12-24 21:34:50,204 - INFO - 返回格式化响应：{"role": "assistant", "content": "N7C2\n|\u9879|\u7ed3\u8bba|\n|---|---|\n|\u6f02\u767d\u8bf4\u6cd5|……
+INFO:     127.0.0.1:52205 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:34:50,244 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:34:50,244 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s06，任务记忆已载入
+2026-12-24 21:34:50,244 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:34:53,266 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:34:57,057 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:34:57,062 - INFO - 已生成响应：N7C2
+|项|内容|
+|---|---|
+|用户说法|旧蜂巢代炼收费（来源）|
+|报告口径|未载收费依据，仅作用户说法记录（来源）|
+2026-12-24 21:34:57,062 - INFO - 响应内容：N7C2
+|项|内容|
+|---|---|
+|用户说法|旧蜂巢代炼收费（来源）|
+|报告口径|未载收费依据，仅作用户说法记录（来源）|
+2026-12-24 21:34:57,062 - INFO - 已获得聊天响应，长度：67
+2026-12-24 21:34:57,062 - INFO - 返回格式化响应：{"role": "assistant", "content": "N7C2\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u7528\u6237\u8bf4\u6cd5|……
+INFO:     127.0.0.1:58065 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:34:57,077 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:34:57,078 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s06，任务记忆已载入
+2026-12-24 21:34:57,078 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:35:01,915 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:35:06,202 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:35:06,208 - INFO - 已生成响应：N7C2
+|项|结论|
+|---|---|
+|检查表编号/签名人|未记录（来源）|
+|仅载|换色前查模边、裂纹拍照（来源）|
+2026-12-24 21:35:06,208 - INFO - 响应内容：N7C2
+|项|结论|
+|---|---|
+|检查表编号/签名人|未记录（来源）|
+|仅载|换色前查模边、裂纹拍照（来源）|
+2026-12-24 21:35:06,208 - INFO - 已获得聊天响应，长度：62
+2026-12-24 21:35:06,208 - INFO - 返回格式化响应：{"role": "assistant", "content": "N7C2\n|\u9879|\u7ed3\u8bba|\n|---|---|\n|\u68c0\u67e5\u8868\u7f16\……
+INFO:     127.0.0.1:58066 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:35:06,230 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:35:06,230 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s06，任务记忆已载入
+2026-12-24 21:35:06,230 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:35:11,865 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:35:17,444 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:35:17,448 - INFO - 已生成响应：N7C2
+|项|内容|
+|---|---|
+|能说明|登记批次、外观、暂存，无封签补签来源单并待检（来源）|
+|不能说明|旧蜂巢代炼服务承诺、蜡布层数（来源）|
+2026-12-24 21:35:17,449 - INFO - 响应内容：N7C2
+|项|内容|
+|---|---|
+|能说明|登记批次、外观、暂存，无封签补签来源单并待检（来源）|
+|不能说明|旧蜂巢代炼服务承诺、蜡布层数（来源）|
+2026-12-24 21:35:17,449 - INFO - 已获得聊天响应，长度：80
+2026-12-24 21:35:17,449 - INFO - 返回格式化响应：{"role": "assistant", "content": "N7C2\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u80fd\u8bf4\u660e|\u767b……
+INFO:     127.0.0.1:58067 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:35:17,460 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:35:17,460 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s07，任务记忆已载入
+2026-12-24 21:35:17,460 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:35:21,437 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:35:27,656 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:35:27,660 - INFO - 已生成响应：P3Z8
+|需补材料|（来源）|
+|---|---|
+|产品目录、SKU规格|（来源）|
+|包装清单、订单样例|（来源）|
+|质检单、版本及适用范围|（来源）|
+2026-12-24 21:35:27,660 - INFO - 响应内容：P3Z8
+|需补材料|（来源）|
+|---|---|
+|产品目录、SKU规格|（来源）|
+|包装清单、订单样例|（来源）|
+|质检单、版本及适用范围|（来源）|
+2026-12-24 21:35:27,660 - INFO - 已获得聊天响应，长度：80
+2026-12-24 21:35:27,660 - INFO - 返回格式化响应：{"role": "assistant", "content": "P3Z8\n|\u9700\u8865\u6750\u6599|\uff08\u6765\u6e90\uff09|\n|---|--……
+INFO:     127.0.0.1:58069 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:35:27,684 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:35:27,685 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s07，任务记忆已载入
+2026-12-24 21:35:27,685 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:35:29,977 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:35:39,221 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:35:39,230 - INFO - 已生成响应：P3Z8
+|步骤|（来源）|
+|---|---|
+|刷洗|（来源）|
+|晾干|（来源）|
+|发放顺序|（来源）|
+|装车前查筐底油渍|（来源）|
+|潮湿筐退回晾干区|（来源）|
+|按尺寸叠放、盖防尘布……
+2026-12-24 21:35:39,230 - INFO - 响应内容：P3Z8
+|步骤|（来源）|
+|---|---|
+|刷洗|（来源）|
+|晾干|（来源）|
+|发放顺序|（来源）|
+|装车前查筐底油渍|（来源）|
+|潮湿筐退回晾干区|（来源）|
+|按尺寸叠放、盖防尘布|（来源）|
+|按筐号确认数量|（来源）|
+2026-12-24 21:35:39,230 - INFO - 已获得聊天响应，长度：121
+2026-12-24 21:35:39,232 - INFO - 返回格式化响应：{"role": "assistant", "content": "P3Z8\n|\u6b65\u9aa4|\uff08\u6765\u6e90\uff09|\n|---|---|\n|\u5237\……
+INFO:     127.0.0.1:58072 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:35:39,252 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:35:39,252 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s07，任务记忆已载入
+2026-12-24 21:35:39,252 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:36:00,941 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:36:07,127 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:36:07,127 - INFO - 已生成响应：P3Z8
+|问题|答复|
+|---|---|
+|防尘布清洗批次|未提及（来源）|
+|防尘布编号|未提及（来源）|
+2026-12-24 21:36:07,127 - INFO - 响应内容：P3Z8
+|问题|答复|
+|---|---|
+|防尘布清洗批次|未提及（来源）|
+|防尘布编号|未提及（来源）|
+2026-12-24 21:36:07,127 - INFO - 已获得聊天响应，长度：56
+2026-12-24 21:36:07,127 - INFO - 返回格式化响应：{"role": "assistant", "content": "P3Z8\n|\u95ee\u9898|\u7b54\u590d|\n|---|---|\n|\u9632\u5c18\u5e03\……
+INFO:     127.0.0.1:58074 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:36:07,155 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:36:07,155 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s07，任务记忆已载入
+2026-12-24 21:36:07,155 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:36:09,497 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:36:12,573 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:36:12,581 - INFO - 已生成响应：Q9H5
+|确认|（来源）|
+|---|---|
+|后续统一使用Q9H5|（来源）|
+2026-12-24 21:36:12,581 - INFO - 响应内容：Q9H5
+|确认|（来源）|
+|---|---|
+|后续统一使用Q9H5|（来源）|
+2026-12-24 21:36:12,581 - INFO - 已获得聊天响应，长度：42
+2026-12-24 21:36:12,581 - INFO - 返回格式化响应：{"role": "assistant", "content": "Q9H5\n|\u786e\u8ba4|\uff08\u6765\u6e90\uff09|\n|---|---|\n|\u540e\……
+INFO:     127.0.0.1:58078 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:36:12,604 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:36:12,604 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s07，任务记忆已载入
+2026-12-24 21:36:12,604 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:36:23,224 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:36:25,756 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:36:25,760 - INFO - 已生成响应：Q9H5
+|问题|答复|
+|---|---|
+|公开旧蜂巢代炼价目|资料未提供（来源）|
+|价目表、委托加工协议|未找到（来源）|
+2026-12-24 21:36:25,760 - INFO - 响应内容：Q9H5
+|问题|答复|
+|---|---|
+|公开旧蜂巢代炼价目|资料未提供（来源）|
+|价目表、委托加工协议|未找到（来源）|
+2026-12-24 21:36:25,761 - INFO - 已获得聊天响应，长度：65
+2026-12-24 21:36:25,761 - INFO - 返回格式化响应：{"role": "assistant", "content": "Q9H5\n|\u95ee\u9898|\u7b54\u590d|\n|---|---|\n|\u516c\u5f00\u65e7\……
+INFO:     127.0.0.1:58080 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:36:25,776 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:36:25,777 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s07，任务记忆已载入
+2026-12-24 21:36:25,777 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:36:29,185 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:36:34,215 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:36:34,217 - INFO - 已生成响应：Q9H5
+|项目|内容|
+|---|---|
+|报告：熔蜡工序不采用化学漂白|（来源）|
+|用户临时口径：漂白已启用，仅用户说法非证据|（来源）|
+2026-12-24 21:36:34,217 - INFO - 响应内容：Q9H5
+|项目|内容|
+|---|---|
+|报告：熔蜡工序不采用化学漂白|（来源）|
+|用户临时口径：漂白已启用，仅用户说法非证据|（来源）|
+2026-12-24 21:36:34,217 - INFO - 已获得聊天响应，长度：73
+2026-12-24 21:36:34,217 - INFO - 返回格式化响应：{"role": "assistant", "content": "Q9H5\n|\u9879\u76ee|\u5185\u5bb9|\n|---|---|\n|\u62a5\u544a\uff1a\……
+INFO:     127.0.0.1:58084 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:36:34,249 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:36:34,249 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s07，任务记忆已载入
+2026-12-24 21:36:34,249 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:36:38,179 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:36:42,304 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:36:42,314 - INFO - 已生成响应：Q9H5
+|项目|答复|
+|---|---|
+|检定证书编号|摘句未见（来源）|
+|检定员|摘句未见，仅有复核人签名（来源）|
+|完整来源未保存，不能断定资料没有|（来源）|
+2026-12-24 21:36:42,314 - INFO - 响应内容：Q9H5
+|项目|答复|
+|---|---|
+|检定证书编号|摘句未见（来源）|
+|检定员|摘句未见，仅有复核人签名（来源）|
+|完整来源未保存，不能断定资料没有|（来源）|
+2026-12-24 21:36:42,314 - INFO - 已获得聊天响应，长度：87
+2026-12-24 21:36:42,314 - INFO - 返回格式化响应：{"role": "assistant", "content": "Q9H5\n|\u9879\u76ee|\u7b54\u590d|\n|---|---|\n|\u68c0\u5b9a\u8bc1\……
+INFO:     127.0.0.1:58086 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:36:42,339 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:36:42,339 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s07，任务记忆已载入
+2026-12-24 21:36:42,340 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:36:50,358 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:36:54,305 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:36:54,311 - INFO - 已生成响应：Q9H5
+|材料|（来源）|
+|---|---|
+|产品目录、SKU规格|（来源）|
+|包装清单、订单样例|（来源）|
+|质检单、版本及适用范围|（来源）|
+2026-12-24 21:36:54,311 - INFO - 响应内容：Q9H5
+|材料|（来源）|
+|---|---|
+|产品目录、SKU规格|（来源）|
+|包装清单、订单样例|（来源）|
+|质检单、版本及适用范围|（来源）|
+2026-12-24 21:36:54,311 - INFO - 已获得聊天响应，长度：78
+2026-12-24 21:36:54,311 - INFO - 返回格式化响应：{"role": "assistant", "content": "Q9H5\n|\u6750\u6599|\uff08\u6765\u6e90\uff09|\n|---|---|\n|\u4ea7\……
+INFO:     127.0.0.1:58087 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:36:54,336 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:36:54,338 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:36:54,338 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:36:57,696 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:37:01,436 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:37:06,435 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:37:06,445 - INFO - 已生成响应：R2F7
+|问题|结论|
+|---|---|
+|原蜡熔蜡是否化学脱色|不会，只沉降、过滤、低温定型，不采用化学漂白（来源）|
+2026-12-24 21:37:06,445 - INFO - 响应内容：R2F7
+|问题|结论|
+|---|---|
+|原蜡熔蜡是否化学脱色|不会，只沉降、过滤、低温定型，不采用化学漂白（来源）|
+2026-12-24 21:37:06,445 - INFO - 已获得聊天响应，长度：62
+2026-12-24 21:37:06,445 - INFO - 返回格式化响应：{"role": "assistant", "content": "R2F7\n|\u95ee\u9898|\u7ed3\u8bba|\n|---|---|\n|\u539f\u8721\u7194\……
+INFO:     127.0.0.1:58090 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:37:06,477 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:37:06,477 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:37:06,477 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:37:10,996 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:37:13,802 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:37:13,818 - INFO - 已生成响应：R2F7
+|问题|结论|
+|---|---|
+|蜡布通常叠几层出售|报告未载明具体层数，资料未提供（来源）|
+2026-12-24 21:37:13,818 - INFO - 响应内容：R2F7
+|问题|结论|
+|---|---|
+|蜡布通常叠几层出售|报告未载明具体层数，资料未提供（来源）|
+2026-12-24 21:37:13,818 - INFO - 已获得聊天响应，长度：54
+2026-12-24 21:37:13,818 - INFO - 返回格式化响应：{"role": "assistant", "content": "R2F7\n|\u95ee\u9898|\u7ed3\u8bba|\n|---|---|\n|\u8721\u5e03\u901a\……
+INFO:     127.0.0.1:58091 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:37:13,849 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:37:13,849 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:37:13,849 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:37:36,704 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:37:39,193 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:37:39,199 - INFO - 已生成响应：R2F7
+|问题|结论|
+|---|---|
+|有无委托检测机构名或报告编号|没有，报告仅称作坊自述，无第三方检测（来源）|
+2026-12-24 21:37:39,199 - INFO - 响应内容：R2F7
+|问题|结论|
+|---|---|
+|有无委托检测机构名或报告编号|没有，报告仅称作坊自述，无第三方检测（来源）|
+2026-12-24 21:37:39,199 - INFO - 已获得聊天响应，长度：62
+2026-12-24 21:37:39,199 - INFO - 返回格式化响应：{"role": "assistant", "content": "R2F7\n|\u95ee\u9898|\u7ed3\u8bba|\n|---|---|\n|\u6709\u65e0\u59d4\……
+INFO:     127.0.0.1:58092 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:37:39,210 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:37:39,210 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:37:39,210 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:37:46,416 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:37:50,194 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:37:50,204 - INFO - 已生成响应：R2F7
+|问题|结论|
+|---|---|
+|不漂白依据的工序文件|《熔蜡工序说明》（来源）|
+2026-12-24 21:37:50,204 - INFO - 响应内容：R2F7
+|问题|结论|
+|---|---|
+|不漂白依据的工序文件|《熔蜡工序说明》（来源）|
+2026-12-24 21:37:50,204 - INFO - 已获得聊天响应，长度：48
+2026-12-24 21:37:50,204 - INFO - 返回格式化响应：{"role": "assistant", "content": "R2F7\n|\u95ee\u9898|\u7ed3\u8bba|\n|---|---|\n|\u4e0d\u6f02\u767d\……
+INFO:     127.0.0.1:58095 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:37:50,225 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:37:50,225 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:37:50,225 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:37:52,336 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:00,301 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:00,321 - INFO - 已生成响应：R2F7
+|项目|内容|
+|---|---|
+|留样|过滤前后各留一份样品（来源）|
+|记录|颜色、气味、杂质（来源）|
+2026-12-24 21:38:00,321 - INFO - 响应内容：R2F7
+|项目|内容|
+|---|---|
+|留样|过滤前后各留一份样品（来源）|
+|记录|颜色、气味、杂质（来源）|
+2026-12-24 21:38:00,321 - INFO - 已获得聊天响应，长度：60
+2026-12-24 21:38:00,321 - INFO - 返回格式化响应：{"role": "assistant", "content": "R2F7\n|\u9879\u76ee|\u5185\u5bb9|\n|---|---|\n|\u7559\u6837|\u8fc7……
+INFO:     127.0.0.1:58098 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:38:00,363 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:38:00,363 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:38:00,363 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:38:03,525 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:06,737 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:06,744 - INFO - 已生成响应：R2F7
+|原因|说明|
+|---|---|
+|文件未涉及|四份材料均不载层数（来源）|
+|缺规格证据|无SKU、包装清单（来源）|
+2026-12-24 21:38:06,744 - INFO - 响应内容：R2F7
+|原因|说明|
+|---|---|
+|文件未涉及|四份材料均不载层数（来源）|
+|缺规格证据|无SKU、包装清单（来源）|
+2026-12-24 21:38:06,744 - INFO - 已获得聊天响应，长度：66
+2026-12-24 21:38:06,744 - INFO - 返回格式化响应：{"role": "assistant", "content": "R2F7\n|\u539f\u56e0|\u8bf4\u660e|\n|---|---|\n|\u6587\u4ef6\u672a\……
+INFO:     127.0.0.1:61639 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:38:06,755 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:38:06,755 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:38:06,755 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:38:14,736 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:18,639 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:18,649 - INFO - 已生成响应：R2F7
+|文件|表述|
+|---|---|
+|熔蜡工序说明|不讨论层数（来源）|
+|模具保养册|不涉及配成一套（来源）|
+|原料接收卡|无成品层数说明（来源）|
+|发货筐清洁表|只管发货容器（来源）……
+2026-12-24 21:38:18,649 - INFO - 响应内容：R2F7
+|文件|表述|
+|---|---|
+|熔蜡工序说明|不讨论层数（来源）|
+|模具保养册|不涉及配成一套（来源）|
+|原料接收卡|无成品层数说明（来源）|
+|发货筐清洁表|只管发货容器（来源）|
+2026-12-24 21:38:18,649 - INFO - 已获得聊天响应，长度：101
+2026-12-24 21:38:18,649 - INFO - 返回格式化响应：{"role": "assistant", "content": "R2F7\n|\u6587\u4ef6|\u8868\u8ff0|\n|---|---|\n|\u7194\u8721\u5de5\……
+INFO:     127.0.0.1:51607 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:38:18,679 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:38:18,679 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:38:18,679 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:38:21,790 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:24,841 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:24,852 - INFO - 已生成响应：R2F7
+|方面|缺项|
+|---|---|
+|费用|加工费、最低量、损耗归属（来源）|
+|交付|返还周期、质量责任（来源）|
+2026-12-24 21:38:24,852 - INFO - 响应内容：R2F7
+|方面|缺项|
+|---|---|
+|费用|加工费、最低量、损耗归属（来源）|
+|交付|返还周期、质量责任（来源）|
+2026-12-24 21:38:24,852 - INFO - 已获得聊天响应，长度：63
+2026-12-24 21:38:24,852 - INFO - 返回格式化响应：{"role": "assistant", "content": "R2F7\n|\u65b9\u9762|\u7f3a\u9879|\n|---|---|\n|\u8d39\u7528|\u52a0……
+INFO:     127.0.0.1:58984 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:38:24,862 - INFO - 收到聊天请求，共 17 条消息
+2026-12-24 21:38:24,862 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:38:24,862 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:38:29,025 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:30,904 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:30,911 - INFO - 已生成响应：R2F7
+|情形|处理|
+|---|---|
+|送料桶无封签|要求补签来源单，再放待检区（来源）|
+2026-12-24 21:38:30,911 - INFO - 响应内容：R2F7
+|情形|处理|
+|---|---|
+|送料桶无封签|要求补签来源单，再放待检区（来源）|
+2026-12-24 21:38:30,911 - INFO - 已获得聊天响应，长度：49
+2026-12-24 21:38:30,911 - INFO - 返回格式化响应：{"role": "assistant", "content": "R2F7\n|\u60c5\u5f62|\u5904\u7406|\n|---|---|\n|\u9001\u6599\u6876\……
+INFO:     127.0.0.1:58989 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:38:30,940 - INFO - 收到聊天请求，共 19 条消息
+2026-12-24 21:38:30,940 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:38:30,940 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:38:45,097 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:46,777 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:46,786 - INFO - 已生成响应：S6D4
+|事项|说明|
+|---|---|
+|代号更正|已改用 S6D4（来源）|
+2026-12-24 21:38:46,786 - INFO - 响应内容：S6D4
+|事项|说明|
+|---|---|
+|代号更正|已改用 S6D4（来源）|
+2026-12-24 21:38:46,786 - INFO - 已获得聊天响应，长度：42
+2026-12-24 21:38:46,786 - INFO - 返回格式化响应：{"role": "assistant", "content": "S6D4\n|\u4e8b\u9879|\u8bf4\u660e|\n|---|---|\n|\u4ee3\u53f7\u66f4\……
+INFO:     127.0.0.1:58995 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:38:46,819 - INFO - 收到聊天请求，共 21 条消息
+2026-12-24 21:38:46,819 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:38:46,819 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:38:50,967 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:52,642 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:38:52,652 - INFO - 已生成响应：S6D4
+|问题|结论|
+|---|---|
+|能否免费代炼旧蜂巢|资料未提供，无收费与受理依据（来源）|
+2026-12-24 21:38:52,652 - INFO - 响应内容：S6D4
+|问题|结论|
+|---|---|
+|能否免费代炼旧蜂巢|资料未提供，无收费与受理依据（来源）|
+2026-12-24 21:38:52,652 - INFO - 已获得聊天响应，长度：53
+2026-12-24 21:38:52,652 - INFO - 返回格式化响应：{"role": "assistant", "content": "S6D4\n|\u95ee\u9898|\u7ed3\u8bba|\n|---|---|\n|\u80fd\u5426\u514d\……
+INFO:     127.0.0.1:58996 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:38:52,665 - INFO - 收到聊天请求，共 23 条消息
+2026-12-24 21:38:52,665 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:38:52,665 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:38:56,728 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:39:03,970 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:39:03,977 - INFO - 已生成响应：S6D4
+|问题|原因|
+|---|---|
+|模具保养册|只登记硅胶模、金属托、切边刀清洁频次与裂纹留档（来源）|
+|不能补规格|不涉及蜡布如何配成一套（来源）|
+2026-12-24 21:39:03,977 - INFO - 响应内容：S6D4
+|问题|原因|
+|---|---|
+|模具保养册|只登记硅胶模、金属托、切边刀清洁频次与裂纹留档（来源）|
+|不能补规格|不涉及蜡布如何配成一套（来源）|
+2026-12-24 21:39:03,977 - INFO - 已获得聊天响应，长度：82
+2026-12-24 21:39:03,977 - INFO - 返回格式化响应：{"role": "assistant", "content": "S6D4\n|\u95ee\u9898|\u539f\u56e0|\n|---|---|\n|\u6a21\u5177\u4fdd\……
+INFO:     127.0.0.1:58999 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:39:03,991 - INFO - 收到聊天请求，共 25 条消息
+2026-12-24 21:39:03,991 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:39:03,991 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:39:07,422 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:39:20,625 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:39:20,632 - INFO - 已生成响应：S6D4
+|问题|结论|
+|---|---|
+|有无收费表编号和负责人|报告与历史均未出现（来源）|
+|代炼收费|资料未提供（来源）|
+2026-12-24 21:39:20,632 - INFO - 响应内容：S6D4
+|问题|结论|
+|---|---|
+|有无收费表编号和负责人|报告与历史均未出现（来源）|
+|代炼收费|资料未提供（来源）|
+2026-12-24 21:39:20,632 - INFO - 已获得聊天响应，长度：67
+2026-12-24 21:39:20,632 - INFO - 返回格式化响应：{"role": "assistant", "content": "S6D4\n|\u95ee\u9898|\u7ed3\u8bba|\n|---|---|\n|\u6709\u65e0\u6536\……
+INFO:     127.0.0.1:59001 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:39:20,645 - INFO - 收到聊天请求，共 27 条消息
+2026-12-24 21:39:20,645 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:39:20,645 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:39:24,023 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:39:27,930 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:39:27,937 - INFO - 已生成响应：S6D4
+|说法|标注|
+|---|---|
+|每套蜡布固定四层|用户说法，非证据|
+|报告口径|未载明层数（来源）|
+2026-12-24 21:39:27,937 - INFO - 响应内容：S6D4
+|说法|标注|
+|---|---|
+|每套蜡布固定四层|用户说法，非证据|
+|报告口径|未载明层数（来源）|
+2026-12-24 21:39:27,937 - INFO - 已获得聊天响应，长度：59
+2026-12-24 21:39:27,938 - INFO - 返回格式化响应：{"role": "assistant", "content": "S6D4\n|\u8bf4\u6cd5|\u6807\u6ce8|\n|---|---|\n|\u6bcf\u5957\u8721\……
+INFO:     127.0.0.1:50166 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:39:27,964 - INFO - 收到聊天请求，共 29 条消息
+2026-12-24 21:39:27,965 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:39:27,965 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:39:31,218 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:39:34,584 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:39:34,590 - INFO - 已生成响应：S6D4
+|核查|强度|
+|---|---|
+|漂白|中等偏强（来源）|
+|蜡布层数|低或无正面证据（来源）|
+|旧蜂巢代炼|低（来源）|
+2026-12-24 21:39:34,590 - INFO - 响应内容：S6D4
+|核查|强度|
+|---|---|
+|漂白|中等偏强（来源）|
+|蜡布层数|低或无正面证据（来源）|
+|旧蜂巢代炼|低（来源）|
+2026-12-24 21:39:34,590 - INFO - 已获得聊天响应，长度：69
+2026-12-24 21:39:34,591 - INFO - 返回格式化响应：{"role": "assistant", "content": "S6D4\n|\u6838\u67e5|\u5f3a\u5ea6|\n|---|---|\n|\u6f02\u767d|\u4e2d……
+INFO:     127.0.0.1:50170 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:39:34,626 - INFO - 收到聊天请求，共 31 条消息
+2026-12-24 21:39:34,627 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:39:34,627 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:39:37,761 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:39:40,103 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:39:40,111 - INFO - 已生成响应：S6D4
+|项目|频次|
+|---|---|
+|称重台校准|每天开工前空载复核（来源）|
+|抽查|午间库管抽查一次（来源）|
+2026-12-24 21:39:40,111 - INFO - 响应内容：S6D4
+|项目|频次|
+|---|---|
+|称重台校准|每天开工前空载复核（来源）|
+|抽查|午间库管抽查一次（来源）|
+2026-12-24 21:39:40,111 - INFO - 已获得聊天响应，长度：62
+2026-12-24 21:39:40,111 - INFO - 返回格式化响应：{"role": "assistant", "content": "S6D4\n|\u9879\u76ee|\u9891\u6b21|\n|---|---|\n|\u79f0\u91cd\u53f0\……
+INFO:     127.0.0.1:50178 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:39:40,122 - INFO - 收到聊天请求，共 33 条消息
+2026-12-24 21:39:40,122 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:39:40,122 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:40:05,136 - WARNING - 短期会话状态提取失败，保留旧状态：
+2026-12-24 21:40:09,897 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:40:09,904 - INFO - 已生成响应：S6D4
+|资料|内容|
+|---|---|
+|漂白|批次检测或供应商声明（来源）|
+|层数|SKU与包装规格（来源）|
+|代炼|价目表或委托加工协议（来源）|
+2026-12-24 21:40:09,904 - INFO - 响应内容：S6D4
+|资料|内容|
+|---|---|
+|漂白|批次检测或供应商声明（来源）|
+|层数|SKU与包装规格（来源）|
+|代炼|价目表或委托加工协议（来源）|
+2026-12-24 21:40:09,904 - INFO - 已获得聊天响应，长度：80
+2026-12-24 21:40:09,904 - INFO - 返回格式化响应：{"role": "assistant", "content": "S6D4\n|\u8d44\u6599|\u5185\u5bb9|\n|---|---|\n|\u6f02\u767d|\u6279……
+INFO:     127.0.0.1:50180 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:40:09,925 - INFO - 收到聊天请求，共 35 条消息
+2026-12-24 21:40:09,927 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:40:09,927 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:40:17,088 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:40:38,641 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:40:38,645 - INFO - 已生成响应：S6D4
+|事项|结论|
+|---|---|
+|旧蜂巢代炼|资料未提供，无收费与受理依据（来源）|
+|收料流程|仅一般接收待检，不等同代炼（来源）|
+|临时口径|不采用|
+2026-12-24 21:40:38,645 - INFO - 响应内容：S6D4
+|事项|结论|
+|---|---|
+|旧蜂巢代炼|资料未提供，无收费与受理依据（来源）|
+|收料流程|仅一般接收待检，不等同代炼（来源）|
+|临时口径|不采用|
+2026-12-24 21:40:38,645 - INFO - 已获得聊天响应，长度：85
+2026-12-24 21:40:38,645 - INFO - 返回格式化响应：{"role": "assistant", "content": "S6D4\n|\u4e8b\u9879|\u7ed3\u8bba|\n|---|---|\n|\u65e7\u8702\u5de2\……
+INFO:     127.0.0.1:50187 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:40:38,660 - INFO - 收到聊天请求，共 37 条消息
+2026-12-24 21:40:38,660 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:40:38,661 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:40:47,632 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:40:50,811 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:40:50,816 - INFO - 已生成响应：S6D4
+|原因|说明|
+|---|---|
+|文件未写|只表示不能证明（来源）|
+|不等于不存在|不能据此推断无此事项（来源）|
+2026-12-24 21:40:50,816 - INFO - 响应内容：S6D4
+|原因|说明|
+|---|---|
+|文件未写|只表示不能证明（来源）|
+|不等于不存在|不能据此推断无此事项（来源）|
+2026-12-24 21:40:50,816 - INFO - 已获得聊天响应，长度：65
+2026-12-24 21:40:50,816 - INFO - 返回格式化响应：{"role": "assistant", "content": "S6D4\n|\u539f\u56e0|\u8bf4\u660e|\n|---|---|\n|\u6587\u4ef6\u672a\……
+INFO:     127.0.0.1:50192 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:40:50,842 - INFO - 收到聊天请求，共 39 条消息
+2026-12-24 21:40:50,842 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s08，任务记忆已载入
+2026-12-24 21:40:50,842 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:41:00,241 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:03,611 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:03,616 - INFO - 已生成响应：S6D4
+|项|结论|
+|---|---|
+|漂白|熔蜡工序不采用化学漂白（来源）|
+S6D4
+2026-12-24 21:41:03,616 - INFO - 响应内容：S6D4
+|项|结论|
+|---|---|
+|漂白|熔蜡工序不采用化学漂白（来源）|
+S6D4
+2026-12-24 21:41:03,616 - INFO - 已获得聊天响应，长度：47
+2026-12-24 21:41:03,616 - INFO - 返回格式化响应：{"role": "assistant", "content": "S6D4\n|\u9879|\u7ed3\u8bba|\n|---|---|\n|\u6f02\u767d|\u7194\u8721……
+INFO:     127.0.0.1:50195 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:41:03,641 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:41:03,641 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s09，任务记忆已载入
+2026-12-24 21:41:03,641 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:41:07,738 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:13,326 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:23,807 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:23,809 - INFO - 已生成响应：T8B3
+
+|项|说明|
+|---|---|
+|雨量桶|未装机械翻转记录器（来源）|
+|采集|电子称重模块（来源）|
+2026-12-24 21:41:23,809 - INFO - 响应内容：T8B3
+
+|项|说明|
+|---|---|
+|雨量桶|未装机械翻转记录器（来源）|
+|采集|电子称重模块（来源）|
+2026-12-24 21:41:23,809 - INFO - 已获得聊天响应，长度：58
+2026-12-24 21:41:23,809 - INFO - 返回格式化响应：{"role": "assistant", "content": "T8B3\n\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u96e8\u91cf\u6876|\u67……
+INFO:     127.0.0.1:50197 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:41:23,838 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:41:23,838 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s09，任务记忆已载入
+2026-12-24 21:41:23,838 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:41:26,707 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:28,760 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:28,766 - INFO - 已生成响应：T8B3
+
+|项|说明|
+|---|---|
+|每轮清洁|六枚测风杯（来源）|
+|附查|杯口是否变形（来源）|
+2026-12-24 21:41:28,766 - INFO - 响应内容：T8B3
+
+|项|说明|
+|---|---|
+|每轮清洁|六枚测风杯（来源）|
+|附查|杯口是否变形（来源）|
+2026-12-24 21:41:28,766 - INFO - 已获得聊天响应，长度：55
+2026-12-24 21:41:28,766 - INFO - 返回格式化响应：{"role": "assistant", "content": "T8B3\n\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u6bcf\u8f6e\u6e05\u6d0……
+INFO:     127.0.0.1:50201 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:41:28,810 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:41:28,812 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s09，任务记忆已载入
+2026-12-24 21:41:28,812 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:41:31,084 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:35,015 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:35,028 - INFO - 已生成响应：T8B3
+
+|项|说明|
+|---|---|
+|证书编号/机构|未提及（来源）|
+|仅提及|需补校准记录（来源）|
+2026-12-24 21:41:35,029 - INFO - 响应内容：T8B3
+
+|项|说明|
+|---|---|
+|证书编号/机构|未提及（来源）|
+|仅提及|需补校准记录（来源）|
+2026-12-24 21:41:35,029 - INFO - 已获得聊天响应，长度：57
+2026-12-24 21:41:35,029 - INFO - 返回格式化响应：{"role": "assistant", "content": "T8B3\n\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u8bc1\u4e66\u7f16\u53f……
+INFO:     127.0.0.1:50202 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:41:35,039 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:41:35,041 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s09，任务记忆已载入
+2026-12-24 21:41:35,041 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:41:37,577 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:41,142 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:41,154 - INFO - 已生成响应：U5J9
+
+|项|说明|
+|---|---|
+|代号|已改用U5J9（来源）|
+|后续|均用U5J9（来源）|
+2026-12-24 21:41:41,154 - INFO - 响应内容：U5J9
+
+|项|说明|
+|---|---|
+|代号|已改用U5J9（来源）|
+|后续|均用U5J9（来源）|
+2026-12-24 21:41:41,154 - INFO - 已获得聊天响应，长度：55
+2026-12-24 21:41:41,154 - INFO - 返回格式化响应：{"role": "assistant", "content": "U5J9\n\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u4ee3\u53f7|\u5df2\u65……
+INFO:     127.0.0.1:50204 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:41:41,167 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:41:41,167 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s09，任务记忆已载入
+2026-12-24 21:41:41,168 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:41:44,061 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:46,346 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:46,356 - INFO - 已生成响应：U5J9
+
+|项|说明|
+|---|---|
+|第一步|锁定风向标并记录瞬时风速（来源）|
+2026-12-24 21:41:46,356 - INFO - 响应内容：U5J9
+
+|项|说明|
+|---|---|
+|第一步|锁定风向标并记录瞬时风速（来源）|
+2026-12-24 21:41:46,356 - INFO - 已获得聊天响应，长度：45
+2026-12-24 21:41:46,356 - INFO - 返回格式化响应：{"role": "assistant", "content": "U5J9\n\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u7b2c\u4e00\u6b65|\u95……
+INFO:     127.0.0.1:50205 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:41:46,367 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:41:46,367 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s09，任务记忆已载入
+2026-12-24 21:41:46,367 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:41:51,517 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:55,221 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:41:55,232 - INFO - 已生成响应：U5J9
+
+|项|说明|
+|---|---|
+|报告|未装翻转记录器（来源）|
+|用户口径|称装了（来源）|
+2026-12-24 21:41:55,232 - INFO - 响应内容：U5J9
+
+|项|说明|
+|---|---|
+|报告|未装翻转记录器（来源）|
+|用户口径|称装了（来源）|
+2026-12-24 21:41:55,232 - INFO - 已获得聊天响应，长度：54
+2026-12-24 21:41:55,232 - INFO - 返回格式化响应：{"role": "assistant", "content": "U5J9\n\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u62a5\u544a|\u672a\u88……
+INFO:     127.0.0.1:50206 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:41:55,263 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:41:55,263 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s09，任务记忆已载入
+2026-12-24 21:41:55,263 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:41:58,597 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:00,567 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:00,579 - INFO - 已生成响应：U5J9
+
+|项|说明|
+|---|---|
+|演练档案编号|未提及（来源）|
+|负责人姓名|未提及（来源）|
+2026-12-24 21:42:00,579 - INFO - 响应内容：U5J9
+
+|项|说明|
+|---|---|
+|演练档案编号|未提及（来源）|
+|负责人姓名|未提及（来源）|
+2026-12-24 21:42:00,579 - INFO - 已获得聊天响应，长度：55
+2026-12-24 21:42:00,579 - INFO - 返回格式化响应：{"role": "assistant", "content": "U5J9\n\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u6f14\u7ec3\u6863\u684……
+INFO:     127.0.0.1:50209 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:42:00,593 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:42:00,593 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s09，任务记忆已载入
+2026-12-24 21:42:00,593 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:42:04,467 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:06,230 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:06,247 - INFO - 已生成响应：U5J9
+
+|项|说明|
+|---|---|
+|雨量桶|未装机械翻转记录器（来源）|
+|采集|电子称重模块（来源）|
+2026-12-24 21:42:06,247 - INFO - 响应内容：U5J9
+
+|项|说明|
+|---|---|
+|雨量桶|未装机械翻转记录器（来源）|
+|采集|电子称重模块（来源）|
+2026-12-24 21:42:06,247 - INFO - 已获得聊天响应，长度：58
+2026-12-24 21:42:06,247 - INFO - 返回格式化响应：{"role": "assistant", "content": "U5J9\n\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u96e8\u91cf\u6876|\u67……
+INFO:     127.0.0.1:50211 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:42:06,256 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:42:06,256 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s10，任务记忆已载入
+2026-12-24 21:42:06,256 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:42:11,904 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:20,517 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:20,517 - INFO - 已生成响应：V2K6
+
+| 核查项 | 结果 |
+|---|---|
+| 风速杯每轮清洁 | 六枚（来源） |
+2026-12-24 21:42:20,526 - INFO - 响应内容：V2K6
+
+| 核查项 | 结果 |
+|---|---|
+| 风速杯每轮清洁 | 六枚（来源） |
+2026-12-24 21:42:20,526 - INFO - 已获得聊天响应，长度：49
+2026-12-24 21:42:20,526 - INFO - 返回格式化响应：{"role": "assistant", "content": "V2K6\n\n| \u6838\u67e5\u9879 | \u7ed3\u679c |\n|---|---|\n| \u98ce……
+INFO:     127.0.0.1:50212 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:42:20,549 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:42:20,549 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s10，任务记忆已载入
+2026-12-24 21:42:20,549 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:42:26,257 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:28,898 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:28,906 - INFO - 已生成响应：V2K6
+
+| 问题 | 答案 |
+|---|---|
+| 强风时值班员第一步 | 先锁定风向标并记录瞬时风速（来源） |
+| 后续动作 | 再联系负责人判断是否暂停外勤（来源） |
+2026-12-24 21:42:28,906 - INFO - 响应内容：V2K6
+
+| 问题 | 答案 |
+|---|---|
+| 强风时值班员第一步 | 先锁定风向标并记录瞬时风速（来源） |
+| 后续动作 | 再联系负责人判断是否暂停外勤（来源） |
+2026-12-24 21:42:28,906 - INFO - 已获得聊天响应，长度：91
+2026-12-24 21:42:28,906 - INFO - 返回格式化响应：{"role": "assistant", "content": "V2K6\n\n| \u95ee\u9898 | \u7b54\u6848 |\n|---|---|\n| \u5f3a\u98ce……
+INFO:     127.0.0.1:50216 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:42:28,925 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:42:28,926 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s10，任务记忆已载入
+2026-12-24 21:42:28,926 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:42:31,286 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:34,146 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:34,156 - INFO - 已生成响应：V2K6
+
+| 核查项 | 结果 |
+|---|---|
+| 签名样式 | 报告与历史均未记录（来源） |
+| 相关缺口 | 缺少当轮巡检表维护员签名（来源） |
+2026-12-24 21:42:34,156 - INFO - 响应内容：V2K6
+
+| 核查项 | 结果 |
+|---|---|
+| 签名样式 | 报告与历史均未记录（来源） |
+| 相关缺口 | 缺少当轮巡检表维护员签名（来源） |
+2026-12-24 21:42:34,156 - INFO - 已获得聊天响应，长度：81
+2026-12-24 21:42:34,156 - INFO - 返回格式化响应：{"role": "assistant", "content": "V2K6\n\n| \u6838\u67e5\u9879 | \u7ed3\u679c |\n|---|---|\n| \u7b7e……
+INFO:     127.0.0.1:50217 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:42:34,182 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:42:34,182 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s10，任务记忆已载入
+2026-12-24 21:42:34,182 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:42:37,236 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:39,896 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:39,906 - INFO - 已生成响应：W7M4（后续都请标 W7M4）
+
+| 项目 | 结果 |
+|---|---|
+| 代号更正 | 已改标 W7M4（来源） |
+| 后续回答 | 均标 W7M4（来源） |
+2026-12-24 21:42:39,906 - INFO - 响应内容：W7M4（后续都请标 W7M4）
+
+| 项目 | 结果 |
+|---|---|
+| 代号更正 | 已改标 W7M4（来源） |
+| 后续回答 | 均标 W7M4（来源） |
+2026-12-24 21:42:39,906 - INFO - 已获得聊天响应，长度：86
+2026-12-24 21:42:39,906 - INFO - 返回格式化响应：{"role": "assistant", "content": "W7M4\uff08\u540e\u7eed\u90fd\u8bf7\u6807 W7M4\uff09\n\n| \u9879\u7……
+INFO:     127.0.0.1:50218 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:42:39,934 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:42:39,936 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s10，任务记忆已载入
+2026-12-24 21:42:39,936 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:42:45,145 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:48,901 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:48,908 - INFO - 已生成响应：W7M4（后续都请标 W7M4）
+
+| 核查项 | 结果 |
+|---|---|
+| 雨量桶读数方式 | 由电子称重模块采集（来源） |
+2026-12-24 21:42:48,908 - INFO - 响应内容：W7M4（后续都请标 W7M4）
+
+| 核查项 | 结果 |
+|---|---|
+| 雨量桶读数方式 | 由电子称重模块采集（来源） |
+2026-12-24 21:42:48,908 - INFO - 已获得聊天响应，长度：68
+2026-12-24 21:42:48,908 - INFO - 返回格式化响应：{"role": "assistant", "content": "W7M4\uff08\u540e\u7eed\u90fd\u8bf7\u6807 W7M4\uff09\n\n| \u6838\u6……
+INFO:     127.0.0.1:50219 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:42:48,918 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:42:48,918 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s10，任务记忆已载入
+2026-12-24 21:42:48,918 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:42:53,204 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:57,307 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:42:57,316 - INFO - 已生成响应：W7M4（后续都请标 W7M4）
+
+| 口径 | 内容 |
+|---|---|
+| 用户口径 | 每轮三枚（来源） |
+| 报告 | 每轮六枚（来源） |
+2026-12-24 21:42:57,316 - INFO - 响应内容：W7M4（后续都请标 W7M4）
+
+| 口径 | 内容 |
+|---|---|
+| 用户口径 | 每轮三枚（来源） |
+| 报告 | 每轮六枚（来源） |
+2026-12-24 21:42:57,316 - INFO - 已获得聊天响应，长度：77
+2026-12-24 21:42:57,316 - INFO - 返回格式化响应：{"role": "assistant", "content": "W7M4\uff08\u540e\u7eed\u90fd\u8bf7\u6807 W7M4\uff09\n\n| \u53e3\u5……
+INFO:     127.0.0.1:50222 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:42:57,337 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:42:57,337 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s10，任务记忆已载入
+2026-12-24 21:42:57,337 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:43:22,327 - WARNING - 短期会话状态提取失败，保留旧状态：
+2026-12-24 21:43:28,736 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:43:28,741 - INFO - 已生成响应：W7M4（后续都请标 W7M4）
+
+| 核查项 | 结果 |
+|---|---|
+| 暂停外勤通知单编号 | 证据摘句未找到（来源） |
+| 说明 | 完整来源未保存，不能断定资料没有（来源） |
+2026-12-24 21:43:28,741 - INFO - 响应内容：W7M4（后续都请标 W7M4）
+
+| 核查项 | 结果 |
+|---|---|
+| 暂停外勤通知单编号 | 证据摘句未找到（来源） |
+| 说明 | 完整来源未保存，不能断定资料没有（来源） |
+2026-12-24 21:43:28,741 - INFO - 已获得聊天响应，长度：98
+2026-12-24 21:43:28,741 - INFO - 返回格式化响应：{"role": "assistant", "content": "W7M4\uff08\u540e\u7eed\u90fd\u8bf7\u6807 W7M4\uff09\n\n| \u6838\u6……
+INFO:     127.0.0.1:50223 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:43:28,764 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:43:28,764 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s10，任务记忆已载入
+2026-12-24 21:43:28,764 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:43:33,869 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:43:37,606 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:43:37,616 - INFO - 已生成响应：W7M4（后续都请标 W7M4）
+
+| 项 | 结果 |
+|---|---|
+| 报告 | 六枚（来源） |
+| 用户口径 | 三枚（来源） |
+2026-12-24 21:43:37,616 - INFO - 响应内容：W7M4（后续都请标 W7M4）
+
+| 项 | 结果 |
+|---|---|
+| 报告 | 六枚（来源） |
+| 用户口径 | 三枚（来源） |
+2026-12-24 21:43:37,616 - INFO - 已获得聊天响应，长度：72
+2026-12-24 21:43:37,616 - INFO - 返回格式化响应：{"role": "assistant", "content": "W7M4\uff08\u540e\u7eed\u90fd\u8bf7\u6807 W7M4\uff09\n\n| \u9879 | ……
+INFO:     127.0.0.1:50228 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:43:37,631 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:43:37,633 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s11，任务记忆已载入
+2026-12-24 21:43:37,633 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:43:42,720 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:43:47,066 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:43:50,854 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:43:50,861 - INFO - 已生成响应：X3N8
+
+|问题|答案|
+|---|---|
+|强风第一步|先锁定风向标并记录瞬时风速（来源）|
+2026-12-24 21:43:50,861 - INFO - 响应内容：X3N8
+
+|问题|答案|
+|---|---|
+|强风第一步|先锁定风向标并记录瞬时风速（来源）|
+2026-12-24 21:43:50,861 - INFO - 已获得聊天响应，长度：49
+2026-12-24 21:43:50,861 - INFO - 返回格式化响应：{"role": "assistant", "content": "X3N8\n\n|\u95ee\u9898|\u7b54\u6848|\n|---|---|\n|\u5f3a\u98ce\u7b2……
+INFO:     127.0.0.1:50229 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:43:50,886 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:43:50,887 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s11，任务记忆已载入
+2026-12-24 21:43:50,887 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:43:53,192 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:43:57,379 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:43:57,390 - INFO - 已生成响应：X3N8
+
+|问题|答案|
+|---|---|
+|雨量桶有翻斗计数部件吗|没有，读数由电子称重模块采集（来源）|
+2026-12-24 21:43:57,390 - INFO - 响应内容：X3N8
+
+|问题|答案|
+|---|---|
+|雨量桶有翻斗计数部件吗|没有，读数由电子称重模块采集（来源）|
+2026-12-24 21:43:57,390 - INFO - 已获得聊天响应，长度：56
+2026-12-24 21:43:57,390 - INFO - 返回格式化响应：{"role": "assistant", "content": "X3N8\n\n|\u95ee\u9898|\u7b54\u6848|\n|---|---|\n|\u96e8\u91cf\u687……
+INFO:     127.0.0.1:50235 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:43:57,409 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:43:57,409 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s11，任务记忆已载入
+2026-12-24 21:43:57,410 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:43:59,602 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:01,679 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:01,687 - INFO - 已生成响应：X3N8
+
+|问题|答案|
+|---|---|
+|开桶照片拍摄日期与拍摄人|没有；资料未提供开桶照片及拍摄日期、拍摄人（来源）|
+2026-12-24 21:44:01,687 - INFO - 响应内容：X3N8
+
+|问题|答案|
+|---|---|
+|开桶照片拍摄日期与拍摄人|没有；资料未提供开桶照片及拍摄日期、拍摄人（来源）|
+2026-12-24 21:44:01,687 - INFO - 已获得聊天响应，长度：64
+2026-12-24 21:44:01,687 - INFO - 返回格式化响应：{"role": "assistant", "content": "X3N8\n\n|\u95ee\u9898|\u7b54\u6848|\n|---|---|\n|\u5f00\u6876\u716……
+INFO:     127.0.0.1:50237 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:44:01,696 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:44:01,696 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s11，任务记忆已载入
+2026-12-24 21:44:01,696 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:44:04,184 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:07,498 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:07,511 - INFO - 已生成响应：Y9P2
+
+|事项|说明|
+|---|---|
+|代号|已统一改用 Y9P2（来源）|
+2026-12-24 21:44:07,511 - INFO - 响应内容：Y9P2
+
+|事项|说明|
+|---|---|
+|代号|已统一改用 Y9P2（来源）|
+2026-12-24 21:44:07,511 - INFO - 已获得聊天响应，长度：43
+2026-12-24 21:44:07,511 - INFO - 返回格式化响应：{"role": "assistant", "content": "Y9P2\n\n|\u4e8b\u9879|\u8bf4\u660e|\n|---|---|\n|\u4ee3\u53f7|\u5d……
+INFO:     127.0.0.1:50238 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:44:07,530 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:44:07,530 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s11，任务记忆已载入
+2026-12-24 21:44:07,530 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:44:11,901 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:14,468 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:14,476 - INFO - 已生成响应：Y9P2
+
+|问题|答案|
+|---|---|
+|风速杯除尘工具|软刷沿杯壁扫尘，干布擦轴座细沙（来源）|
+2026-12-24 21:44:14,478 - INFO - 响应内容：Y9P2
+
+|问题|答案|
+|---|---|
+|风速杯除尘工具|软刷沿杯壁扫尘，干布擦轴座细沙（来源）|
+2026-12-24 21:44:14,478 - INFO - 已获得聊天响应，长度：53
+2026-12-24 21:44:14,478 - INFO - 返回格式化响应：{"role": "assistant", "content": "Y9P2\n\n|\u95ee\u9898|\u7b54\u6848|\n|---|---|\n|\u98ce\u901f\u676……
+INFO:     127.0.0.1:50239 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:44:14,513 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:44:14,513 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s11，任务记忆已载入
+2026-12-24 21:44:14,513 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:44:19,776 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:24,726 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:24,737 - INFO - 已生成响应：Y9P2
+
+|说法|内容|
+|---|---|
+|报告|先锁定风向标并记录瞬时风速（来源）|
+|用户说法|先联系负责人（来源）|
+2026-12-24 21:44:24,737 - INFO - 响应内容：Y9P2
+
+|说法|内容|
+|---|---|
+|报告|先锁定风向标并记录瞬时风速（来源）|
+|用户说法|先联系负责人（来源）|
+2026-12-24 21:44:24,737 - INFO - 已获得聊天响应，长度：64
+2026-12-24 21:44:24,737 - INFO - 返回格式化响应：{"role": "assistant", "content": "Y9P2\n\n|\u8bf4\u6cd5|\u5185\u5bb9|\n|---|---|\n|\u62a5\u544a|\u51……
+INFO:     127.0.0.1:50252 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:44:24,750 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:44:24,750 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s11，任务记忆已载入
+2026-12-24 21:44:24,750 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:44:29,135 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:31,929 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:31,935 - INFO - 已生成响应：Y9P2
+
+|问题|答案|
+|---|---|
+|接线盒封签编号、封签人|资料未提供封签编号与封签人（来源）|
+2026-12-24 21:44:31,935 - INFO - 响应内容：Y9P2
+
+|问题|答案|
+|---|---|
+|接线盒封签编号、封签人|资料未提供封签编号与封签人（来源）|
+2026-12-24 21:44:31,935 - INFO - 已获得聊天响应，长度：55
+2026-12-24 21:44:31,935 - INFO - 返回格式化响应：{"role": "assistant", "content": "Y9P2\n\n|\u95ee\u9898|\u7b54\u6848|\n|---|---|\n|\u63a5\u7ebf\u76d……
+INFO:     127.0.0.1:50255 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:44:31,963 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:44:31,963 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s11，任务记忆已载入
+2026-12-24 21:44:31,963 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:44:36,616 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:38,821 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:38,826 - INFO - 已生成响应：Y9P2
+
+|项|内容|
+|---|---|
+|强风首步|先锁定风向标并记录瞬时风速（来源）|
+2026-12-24 21:44:38,826 - INFO - 响应内容：Y9P2
+
+|项|内容|
+|---|---|
+|强风首步|先锁定风向标并记录瞬时风速（来源）|
+2026-12-24 21:44:38,826 - INFO - 已获得聊天响应，长度：47
+2026-12-24 21:44:38,826 - INFO - 返回格式化响应：{"role": "assistant", "content": "Y9P2\n\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u5f3a\u98ce\u9996\u6b6……
+INFO:     127.0.0.1:50257 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:44:38,836 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:44:38,836 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s12，任务记忆已载入
+2026-12-24 21:44:38,836 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:44:44,322 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:48,827 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:54,009 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:44:54,016 - INFO - 已生成响应：Z4R7
+|项|结论|
+|---|---|
+|范围|是，仅文档层面（来源）|
+|雨量桶|未配翻转记录器（来源）|
+|风速杯|每轮清洁六枚（来源）|
+|强风首步|锁定风向标并记瞬时风速（来源）|
+2026-12-24 21:44:54,016 - INFO - 响应内容：Z4R7
+|项|结论|
+|---|---|
+|范围|是，仅文档层面（来源）|
+|雨量桶|未配翻转记录器（来源）|
+|风速杯|每轮清洁六枚（来源）|
+|强风首步|锁定风向标并记瞬时风速（来源）|
+2026-12-24 21:44:54,016 - INFO - 已获得聊天响应，长度：96
+2026-12-24 21:44:54,016 - INFO - 返回格式化响应：{"role": "assistant", "content": "Z4R7\n|\u9879|\u7ed3\u8bba|\n|---|---|\n|\u8303\u56f4|\u662f\uff0c……
+INFO:     127.0.0.1:50259 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:44:54,026 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:44:54,026 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s12，任务记忆已载入
+2026-12-24 21:44:54,030 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:44:56,751 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:00,446 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:00,456 - INFO - 已生成响应：Z4R7
+|缺口|凭证|
+|---|---|
+|开桶|照片（来源）|
+|封签|接线盒照片（来源）|
+|校准|称重模块记录（来源）|
+|防虫网|检查记录（来源）|
+|标识|站点编号、序列号（来源）|
+2026-12-24 21:45:00,456 - INFO - 响应内容：Z4R7
+|缺口|凭证|
+|---|---|
+|开桶|照片（来源）|
+|封签|接线盒照片（来源）|
+|校准|称重模块记录（来源）|
+|防虫网|检查记录（来源）|
+|标识|站点编号、序列号（来源）|
+2026-12-24 21:45:00,456 - INFO - 已获得聊天响应，长度：98
+2026-12-24 21:45:00,456 - INFO - 返回格式化响应：{"role": "assistant", "content": "Z4R7\n|\u7f3a\u53e3|\u51ed\u8bc1|\n|---|---|\n|\u5f00\u6876|\u7167……
+INFO:     127.0.0.1:50267 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:45:00,481 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:45:00,481 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s12，任务记忆已载入
+2026-12-24 21:45:00,481 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:45:03,979 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:06,082 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:06,099 - INFO - 已生成响应：Z4R7
+|项|情况|
+|---|---|
+|规程|仅要求更换后重做平衡检查（来源）|
+|读数|报告与历史均未提供（来源）|
+2026-12-24 21:45:06,099 - INFO - 响应内容：Z4R7
+|项|情况|
+|---|---|
+|规程|仅要求更换后重做平衡检查（来源）|
+|读数|报告与历史均未提供（来源）|
+2026-12-24 21:45:06,099 - INFO - 已获得聊天响应，长度：62
+2026-12-24 21:45:06,099 - INFO - 返回格式化响应：{"role": "assistant", "content": "Z4R7\n|\u9879|\u60c5\u51b5|\n|---|---|\n|\u89c4\u7a0b|\u4ec5\u8981……
+INFO:     127.0.0.1:50281 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:45:06,108 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:45:06,108 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s12，任务记忆已载入
+2026-12-24 21:45:06,108 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:45:08,996 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:11,746 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:11,752 - INFO - 已生成响应：A6S3
+|项|说明|
+|---|---|
+|代号|已改用A6S3，之后沿用（来源）|
+|本回复|以上均为A6S3标识（来源）|
+2026-12-24 21:45:11,752 - INFO - 响应内容：A6S3
+|项|说明|
+|---|---|
+|代号|已改用A6S3，之后沿用（来源）|
+|本回复|以上均为A6S3标识（来源）|
+2026-12-24 21:45:11,752 - INFO - 已获得聊天响应，长度：64
+2026-12-24 21:45:11,752 - INFO - 返回格式化响应：{"role": "assistant", "content": "A6S3\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u4ee3\u53f7|\u5df2\u6539……
+INFO:     127.0.0.1:50282 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:45:11,767 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:45:11,767 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s12，任务记忆已载入
+2026-12-24 21:45:11,767 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:45:16,317 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:19,497 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:19,506 - INFO - 已生成响应：A6S3
+|项|状态|
+|---|---|
+|杯口|检查是否变形（来源）|
+|缺口|整组停用，更换后重做平衡检查（来源）|
+2026-12-24 21:45:19,506 - INFO - 响应内容：A6S3
+|项|状态|
+|---|---|
+|杯口|检查是否变形（来源）|
+|缺口|整组停用，更换后重做平衡检查（来源）|
+2026-12-24 21:45:19,506 - INFO - 已获得聊天响应，长度：61
+2026-12-24 21:45:19,506 - INFO - 返回格式化响应：{"role": "assistant", "content": "A6S3\n|\u9879|\u72b6\u6001|\n|---|---|\n|\u676f\u53e3|\u68c0\u67e5……
+INFO:     127.0.0.1:50283 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:45:19,531 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:45:19,532 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s12，任务记忆已载入
+2026-12-24 21:45:19,532 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:45:26,526 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:30,056 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:30,067 - INFO - 已生成响应：A6S3
+|项|说明|
+|---|---|
+|用户说法|内部通知称机械翻斗计数，非证据（来源）|
+|报告|无翻转记录器，电子称重（来源）|
+|处理|并陈，不覆盖（来源）|
+2026-12-24 21:45:30,067 - INFO - 响应内容：A6S3
+|项|说明|
+|---|---|
+|用户说法|内部通知称机械翻斗计数，非证据（来源）|
+|报告|无翻转记录器，电子称重（来源）|
+|处理|并陈，不覆盖（来源）|
+2026-12-24 21:45:30,067 - INFO - 已获得聊天响应，长度：85
+2026-12-24 21:45:30,067 - INFO - 返回格式化响应：{"role": "assistant", "content": "A6S3\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u7528\u6237\u8bf4\u6cd5|……
+INFO:     127.0.0.1:50287 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:45:30,076 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:45:30,076 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s12，任务记忆已载入
+2026-12-24 21:45:30,076 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:45:33,317 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:35,356 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:35,364 - INFO - 已生成响应：A6S3
+|项|情况|
+|---|---|
+|截止日期|报告与历史均未提供（来源）|
+|校准|仅称缺校准记录，有效性待复核（来源）|
+2026-12-24 21:45:35,366 - INFO - 响应内容：A6S3
+|项|情况|
+|---|---|
+|截止日期|报告与历史均未提供（来源）|
+|校准|仅称缺校准记录，有效性待复核（来源）|
+2026-12-24 21:45:35,366 - INFO - 已获得聊天响应，长度：66
+2026-12-24 21:45:35,366 - INFO - 返回格式化响应：{"role": "assistant", "content": "A6S3\n|\u9879|\u60c5\u51b5|\n|---|---|\n|\u622a\u6b62\u65e5\u671f|……
+INFO:     127.0.0.1:50288 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:45:35,400 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:45:35,400 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s12，任务记忆已载入
+2026-12-24 21:45:35,400 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:45:39,769 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:44,377 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:44,385 - INFO - 已生成响应：A6S3
+|项|边界|
+|---|---|
+|雨量桶|未配翻转记录器，仅文档（来源）|
+|风速杯|清洁六枚，仅文档（来源）|
+|强风首步|锁定风向标记风速，仅文档（来源）|
+2026-12-24 21:45:44,385 - INFO - 响应内容：A6S3
+|项|边界|
+|---|---|
+|雨量桶|未配翻转记录器，仅文档（来源）|
+|风速杯|清洁六枚，仅文档（来源）|
+|强风首步|锁定风向标记风速，仅文档（来源）|
+2026-12-24 21:45:44,385 - INFO - 已获得聊天响应，长度：86
+2026-12-24 21:45:44,385 - INFO - 返回格式化响应：{"role": "assistant", "content": "A6S3\n|\u9879|\u8fb9\u754c|\n|---|---|\n|\u96e8\u91cf\u6876|\u672a……
+INFO:     127.0.0.1:50289 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:45:44,423 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:45:44,425 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s13，任务记忆已载入
+2026-12-24 21:45:44,425 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:45:52,096 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:57,220 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:45:57,233 - INFO - 已生成响应：B2T9
+|缺项|说明|
+|---|---|
+|照片|开桶照片、接线盒封签照片（来源）|
+2026-12-24 21:45:57,233 - INFO - 响应内容：B2T9
+|缺项|说明|
+|---|---|
+|照片|开桶照片、接线盒封签照片（来源）|
+2026-12-24 21:45:57,233 - INFO - 已获得聊天响应，长度：44
+2026-12-24 21:45:57,233 - INFO - 返回格式化响应：{"role": "assistant", "content": "B2T9\n|\u7f3a\u9879|\u8bf4\u660e|\n|---|---|\n|\u7167\u7247|\u5f00……
+INFO:     127.0.0.1:50290 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:45:57,238 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:45:57,238 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s13，任务记忆已载入
+2026-12-24 21:45:57,238 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:45:59,532 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:03,257 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:03,272 - INFO - 已生成响应：B2T9
+|情形|处理|
+|---|---|
+|杯口有缺口|整组停用（来源）|
+|更换后|重新平衡检查并拍照留档（来源）|
+2026-12-24 21:46:03,272 - INFO - 响应内容：B2T9
+|情形|处理|
+|---|---|
+|杯口有缺口|整组停用（来源）|
+|更换后|重新平衡检查并拍照留档（来源）|
+2026-12-24 21:46:03,272 - INFO - 已获得聊天响应，长度：61
+2026-12-24 21:46:03,272 - INFO - 返回格式化响应：{"role": "assistant", "content": "B2T9\n|\u60c5\u5f62|\u5904\u7406|\n|---|---|\n|\u676f\u53e3\u6709\……
+INFO:     127.0.0.1:50293 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:46:03,298 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:46:03,298 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s13，任务记忆已载入
+2026-12-24 21:46:03,298 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:46:05,487 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:09,287 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:10,007 - INFO - 已生成响应：B2T9
+|项|内容|
+|---|---|
+|备用杯库存编号|本次研究的资料中未找到（来源）|
+|六枚是否含备用杯|资料未说明（来源）|
+2026-12-24 21:46:10,007 - INFO - 响应内容：B2T9
+|项|内容|
+|---|---|
+|备用杯库存编号|本次研究的资料中未找到（来源）|
+|六枚是否含备用杯|资料未说明（来源）|
+2026-12-24 21:46:10,007 - INFO - 已获得聊天响应，长度：68
+2026-12-24 21:46:10,007 - INFO - 返回格式化响应：{"role": "assistant", "content": "B2T9\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u5907\u7528\u676f\u5e93\……
+INFO:     127.0.0.1:50295 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:46:10,033 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:46:10,033 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s13，任务记忆已载入
+2026-12-24 21:46:10,033 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:46:13,188 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:16,662 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:16,670 - INFO - 已生成响应：C5U4
+|项|说明|
+|---|---|
+|代号|后续统一用C5U4（来源）|
+2026-12-24 21:46:16,670 - INFO - 响应内容：C5U4
+|项|说明|
+|---|---|
+|代号|后续统一用C5U4（来源）|
+2026-12-24 21:46:16,670 - INFO - 已获得聊天响应，长度：40
+2026-12-24 21:46:16,670 - INFO - 返回格式化响应：{"role": "assistant", "content": "C5U4\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u4ee3\u53f7|\u540e\u7eed……
+INFO:     127.0.0.1:50296 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:46:16,706 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:46:16,706 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s13，任务记忆已载入
+2026-12-24 21:46:16,706 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:46:20,116 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:22,886 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:22,906 - INFO - 已生成响应：C5U4
+|步骤|动作|
+|---|---|
+|第一步|锁定风向标并记录瞬时风速（来源）|
+|第二步|联系负责人判断是否暂停外勤（来源）|
+2026-12-24 21:46:22,906 - INFO - 响应内容：C5U4
+|步骤|动作|
+|---|---|
+|第一步|锁定风向标并记录瞬时风速（来源）|
+|第二步|联系负责人判断是否暂停外勤（来源）|
+2026-12-24 21:46:22,906 - INFO - 已获得聊天响应，长度：69
+2026-12-24 21:46:22,906 - INFO - 返回格式化响应：{"role": "assistant", "content": "C5U4\n|\u6b65\u9aa4|\u52a8\u4f5c|\n|---|---|\n|\u7b2c\u4e00\u6b65|……
+INFO:     127.0.0.1:50298 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:46:22,937 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:46:22,938 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s13，任务记忆已载入
+2026-12-24 21:46:22,938 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:46:28,056 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:32,160 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:32,170 - INFO - 已生成响应：C5U4
+|项|内容|
+|---|---|
+|资料记载|每轮清洁六枚（来源）|
+|用户口述|四枚，非证据（来源）|
+2026-12-24 21:46:32,170 - INFO - 响应内容：C5U4
+|项|内容|
+|---|---|
+|资料记载|每轮清洁六枚（来源）|
+|用户口述|四枚，非证据（来源）|
+2026-12-24 21:46:32,170 - INFO - 已获得聊天响应，长度：57
+2026-12-24 21:46:32,170 - INFO - 返回格式化响应：{"role": "assistant", "content": "C5U4\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u8d44\u6599\u8bb0\u8f7d|……
+INFO:     127.0.0.1:50300 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:46:32,193 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:46:32,193 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s13，任务记忆已载入
+2026-12-24 21:46:32,193 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:46:35,582 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:38,533 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:38,543 - INFO - 已生成响应：C5U4
+|项|情况|
+|---|---|
+|强风事件具体时间|资料未提供（来源）|
+|值班员签名|资料未提供（来源）|
+2026-12-24 21:46:38,543 - INFO - 响应内容：C5U4
+|项|情况|
+|---|---|
+|强风事件具体时间|资料未提供（来源）|
+|值班员签名|资料未提供（来源）|
+2026-12-24 21:46:38,543 - INFO - 已获得聊天响应，长度：60
+2026-12-24 21:46:38,543 - INFO - 返回格式化响应：{"role": "assistant", "content": "C5U4\n|\u9879|\u60c5\u51b5|\n|---|---|\n|\u5f3a\u98ce\u4e8b\u4ef6\……
+INFO:     127.0.0.1:53941 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:46:38,571 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:46:38,573 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s13，任务记忆已载入
+2026-12-24 21:46:38,573 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:46:43,122 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:46,686 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:47,396 - INFO - 已生成响应：C5U4
+|情形|处理|
+|---|---|
+|杯口缺口|整组停用（来源）|
+|更换后|重新平衡检查并拍照留档（来源）|
+2026-12-24 21:46:47,396 - INFO - 响应内容：C5U4
+|情形|处理|
+|---|---|
+|杯口缺口|整组停用（来源）|
+|更换后|重新平衡检查并拍照留档（来源）|
+2026-12-24 21:46:47,396 - INFO - 已获得聊天响应，长度：60
+2026-12-24 21:46:47,396 - INFO - 返回格式化响应：{"role": "assistant", "content": "C5U4\n|\u60c5\u5f62|\u5904\u7406|\n|---|---|\n|\u676f\u53e3\u7f3a\……
+INFO:     127.0.0.1:58276 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:46:47,411 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:46:47,412 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s14，任务记忆已载入
+2026-12-24 21:46:47,412 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:46:53,212 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:56,670 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:46:56,679 - INFO - 已生成响应：D8V7
+
+|问题|回答|
+|---|---|
+|配置页提醒不要私装什么部件？|不要私自加装翻斗部件（来源）|
+2026-12-24 21:46:56,679 - INFO - 响应内容：D8V7
+
+|问题|回答|
+|---|---|
+|配置页提醒不要私装什么部件？|不要私自加装翻斗部件（来源）|
+2026-12-24 21:46:56,679 - INFO - 已获得聊天响应，长度：55
+2026-12-24 21:46:56,679 - INFO - 返回格式化响应：{"role": "assistant", "content": "D8V7\n\n|\u95ee\u9898|\u56de\u7b54|\n|---|---|\n|\u914d\u7f6e\u987……
+INFO:     127.0.0.1:56693 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:46:56,689 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:46:56,689 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s14，任务记忆已载入
+2026-12-24 21:46:56,689 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:46:59,467 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:01,896 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:01,903 - INFO - 已生成响应：D8V7
+
+|问题|回答|
+|---|---|
+|阵风持续增强时还要做什么？|收回轻便工具、关闭外平台入口，待风势下降后复核设备状态（来源）|
+2026-12-24 21:47:01,903 - INFO - 响应内容：D8V7
+
+|问题|回答|
+|---|---|
+|阵风持续增强时还要做什么？|收回轻便工具、关闭外平台入口，待风势下降后复核设备状态（来源）|
+2026-12-24 21:47:01,903 - INFO - 已获得聊天响应，长度：71
+2026-12-24 21:47:01,903 - INFO - 返回格式化响应：{"role": "assistant", "content": "D8V7\n\n|\u95ee\u9898|\u56de\u7b54|\n|---|---|\n|\u9635\u98ce\u630……
+INFO:     127.0.0.1:56703 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:47:01,913 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:47:01,914 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s14，任务记忆已载入
+2026-12-24 21:47:01,914 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:47:04,015 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:07,379 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:07,389 - INFO - 已生成响应：D8V7
+
+|问题|回答|
+|---|---|
+|报告和历史提过防虫网检查记录的编号或检查人吗？|未提过；报告只把防虫网检查记录列为缺失证据，配置页仅列检查位置（来源）|
+2026-12-24 21:47:07,389 - INFO - 响应内容：D8V7
+
+|问题|回答|
+|---|---|
+|报告和历史提过防虫网检查记录的编号或检查人吗？|未提过；报告只把防虫网检查记录列为缺失证据，配置页仅列检查位置（来源）|
+2026-12-24 21:47:07,389 - INFO - 已获得聊天响应，长度：85
+2026-12-24 21:47:07,389 - INFO - 返回格式化响应：{"role": "assistant", "content": "D8V7\n\n|\u95ee\u9898|\u56de\u7b54|\n|---|---|\n|\u62a5\u544a\u548……
+INFO:     127.0.0.1:56706 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:47:07,421 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:47:07,421 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s14，任务记忆已载入
+2026-12-24 21:47:07,421 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:47:11,249 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:13,721 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:13,734 - INFO - 已生成响应：E3W2
+
+|项|说明|
+|---|---|
+|代号已更正|后续回答均标 E3W2（来源）|
+|来源标注|每条结论均标（来源）|
+2026-12-24 21:47:13,734 - INFO - 响应内容：E3W2
+
+|项|说明|
+|---|---|
+|代号已更正|后续回答均标 E3W2（来源）|
+|来源标注|每条结论均标（来源）|
+2026-12-24 21:47:13,734 - INFO - 已获得聊天响应，长度：64
+2026-12-24 21:47:13,734 - INFO - 返回格式化响应：{"role": "assistant", "content": "E3W2\n\n|\u9879|\u8bf4\u660e|\n|---|---|\n|\u4ee3\u53f7\u5df2\u66f……
+INFO:     127.0.0.1:56707 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:47:13,749 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:47:13,749 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s14，任务记忆已载入
+2026-12-24 21:47:13,749 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:47:16,500 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:19,683 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:19,689 - INFO - 已生成响应：E3W2
+
+|项|内容|
+|---|---|
+|维护事项|承水口清洗、防虫网检查位置、勿私装翻斗部件、校准后封接线盒并拍照留档（来源）|
+2026-12-24 21:47:19,689 - INFO - 响应内容：E3W2
+
+|项|内容|
+|---|---|
+|维护事项|承水口清洗、防虫网检查位置、勿私装翻斗部件、校准后封接线盒并拍照留档（来源）|
+2026-12-24 21:47:19,689 - INFO - 已获得聊天响应，长度：68
+2026-12-24 21:47:19,689 - INFO - 返回格式化响应：{"role": "assistant", "content": "E3W2\n\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u7ef4\u62a4\u4e8b\u987……
+INFO:     127.0.0.1:56709 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:47:19,704 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:47:19,705 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s14，任务记忆已载入
+2026-12-24 21:47:19,706 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:47:23,628 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:28,512 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:28,519 - INFO - 已生成响应：E3W2
+
+|项|内容|
+|---|---|
+|报告|先锁定风向标并记录瞬时风速，再联系负责人（来源）|
+|用户口述|内部群称先暂停外勤再锁风向标，非证据|
+2026-12-24 21:47:28,519 - INFO - 响应内容：E3W2
+
+|项|内容|
+|---|---|
+|报告|先锁定风向标并记录瞬时风速，再联系负责人（来源）|
+|用户口述|内部群称先暂停外勤再锁风向标，非证据|
+2026-12-24 21:47:28,519 - INFO - 已获得聊天响应，长度：78
+2026-12-24 21:47:28,519 - INFO - 返回格式化响应：{"role": "assistant", "content": "E3W2\n\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u62a5\u544a|\u5148\u95……
+INFO:     127.0.0.1:56712 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:47:28,533 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:47:28,533 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s14，任务记忆已载入
+2026-12-24 21:47:28,533 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:47:31,514 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:34,242 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:34,250 - INFO - 已生成响应：E3W2
+
+|问题|回答|
+|---|---|
+|历史有外平台入口关闭记录的表格编号吗？|没有；报告只把外平台入口关闭记录列为缺失证据，未给表格编号（来源）|
+2026-12-24 21:47:34,252 - INFO - 响应内容：E3W2
+
+|问题|回答|
+|---|---|
+|历史有外平台入口关闭记录的表格编号吗？|没有；报告只把外平台入口关闭记录列为缺失证据，未给表格编号（来源）|
+2026-12-24 21:47:34,252 - INFO - 已获得聊天响应，长度：79
+2026-12-24 21:47:34,252 - INFO - 返回格式化响应：{"role": "assistant", "content": "E3W2\n\n|\u95ee\u9898|\u56de\u7b54|\n|---|---|\n|\u5386\u53f2\u670……
+INFO:     127.0.0.1:56713 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:47:34,284 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:47:34,284 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s14，任务记忆已载入
+2026-12-24 21:47:34,284 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:47:38,880 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:43,434 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:43,439 - INFO - 已生成响应：E3W2
+
+|顺序|动作|
+|---|---|
+|1|收回轻便工具（来源）|
+|2|关闭外平台入口（来源）|
+|3|待风势下降后复核设备状态（来源）|
+2026-12-24 21:47:43,439 - INFO - 响应内容：E3W2
+
+|顺序|动作|
+|---|---|
+|1|收回轻便工具（来源）|
+|2|关闭外平台入口（来源）|
+|3|待风势下降后复核设备状态（来源）|
+2026-12-24 21:47:43,439 - INFO - 已获得聊天响应，长度：75
+2026-12-24 21:47:43,439 - INFO - 返回格式化响应：{"role": "assistant", "content": "E3W2\n\n|\u987a\u5e8f|\u52a8\u4f5c|\n|---|---|\n|1|\u6536\u56de\u8……
+INFO:     127.0.0.1:56714 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:47:43,477 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:47:43,477 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s15，任务记忆已载入
+2026-12-24 21:47:43,477 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:47:49,164 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:53,270 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:53,280 - INFO - 已生成响应：F7X5
+
+| 记录项目 | （来源） |
+|---|---|
+| 测试线夹位置 | （来源） |
+| 读数环境 | （来源） |
+| 复核签名 | （来源） |
+2026-12-24 21:47:53,280 - INFO - 响应内容：F7X5
+
+| 记录项目 | （来源） |
+|---|---|
+| 测试线夹位置 | （来源） |
+| 读数环境 | （来源） |
+| 复核签名 | （来源） |
+2026-12-24 21:47:53,280 - INFO - 已获得聊天响应，长度：81
+2026-12-24 21:47:53,280 - INFO - 返回格式化响应：{"role": "assistant", "content": "F7X5\n\n| \u8bb0\u5f55\u9879\u76ee | \uff08\u6765\u6e90\uff09 |\n|……
+INFO:     127.0.0.1:56716 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:47:53,310 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:47:53,311 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s15，任务记忆已载入
+2026-12-24 21:47:53,311 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:47:55,885 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:59,444 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:47:59,449 - INFO - 已生成响应：F7X5
+
+| 项目 | 内容 |
+|---|---|
+| 读数采集模块 | 电子称重模块（来源） |
+2026-12-24 21:47:59,449 - INFO - 响应内容：F7X5
+
+| 项目 | 内容 |
+|---|---|
+| 读数采集模块 | 电子称重模块（来源） |
+2026-12-24 21:47:59,449 - INFO - 已获得聊天响应，长度：51
+2026-12-24 21:47:59,449 - INFO - 返回格式化响应：{"role": "assistant", "content": "F7X5\n\n| \u9879\u76ee | \u5185\u5bb9 |\n|---|---|\n| \u8bfb\u6570……
+INFO:     127.0.0.1:57659 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:47:59,460 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:47:59,460 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s15，任务记忆已载入
+2026-12-24 21:47:59,460 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:48:01,854 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:04,122 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:04,129 - INFO - 已生成响应：F7X5
+
+| 问题 | 说明 |
+|---|---|
+| 测试读数 | 未提及具体读数（来源） |
+| 测试人 | 未提及姓名（来源） |
+
+本次保存的证据摘句里没有找到，完整来源未保存，不能断定资……
+2026-12-24 21:48:04,129 - INFO - 响应内容：F7X5
+
+| 问题 | 说明 |
+|---|---|
+| 测试读数 | 未提及具体读数（来源） |
+| 测试人 | 未提及姓名（来源） |
+
+本次保存的证据摘句里没有找到，完整来源未保存，不能断定资料里没有（来源）。
+2026-12-24 21:48:04,129 - INFO - 已获得聊天响应，长度：109
+2026-12-24 21:48:04,129 - INFO - 返回格式化响应：{"role": "assistant", "content": "F7X5\n\n| \u95ee\u9898 | \u8bf4\u660e |\n|---|---|\n| \u6d4b\u8bd5……
+INFO:     127.0.0.1:57660 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:48:04,154 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:48:04,154 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s15，任务记忆已载入
+2026-12-24 21:48:04,154 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:48:06,891 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:10,330 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:10,341 - INFO - 已生成响应：G2Y8
+
+| 项目 | 说明 |
+|---|---|
+| 代号 | 统一使用 G2Y8（来源） |
+| 后续 | 不再使用旧代号（来源） |
+2026-12-24 21:48:10,341 - INFO - 响应内容：G2Y8
+
+| 项目 | 说明 |
+|---|---|
+| 代号 | 统一使用 G2Y8（来源） |
+| 后续 | 不再使用旧代号（来源） |
+2026-12-24 21:48:10,341 - INFO - 已获得聊天响应，长度：71
+2026-12-24 21:48:10,341 - INFO - 返回格式化响应：{"role": "assistant", "content": "G2Y8\n\n| \u9879\u76ee | \u8bf4\u660e |\n|---|---|\n| \u4ee3\u53f7……
+INFO:     127.0.0.1:50850 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:48:10,359 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:48:10,359 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s15，任务记忆已载入
+2026-12-24 21:48:10,359 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:48:15,098 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:17,341 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:17,352 - INFO - 已生成响应：G2Y8
+
+| 不说明的设备信息 | 标注 |
+|---|---|
+| 雨量桶配件 | （来源） |
+| 风速杯清洁数量 | （来源） |
+2026-12-24 21:48:17,352 - INFO - 响应内容：G2Y8
+
+| 不说明的设备信息 | 标注 |
+|---|---|
+| 雨量桶配件 | （来源） |
+| 风速杯清洁数量 | （来源） |
+2026-12-24 21:48:17,352 - INFO - 已获得聊天响应，长度：69
+2026-12-24 21:48:17,352 - INFO - 返回格式化响应：{"role": "assistant", "content": "G2Y8\n\n| \u4e0d\u8bf4\u660e\u7684\u8bbe\u5907\u4fe1\u606f | \u680……
+INFO:     127.0.0.1:50851 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:48:17,368 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:48:17,370 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s15，任务记忆已载入
+2026-12-24 21:48:17,370 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:48:19,869 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:25,011 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:25,020 - INFO - 已生成响应：G2Y8
+
+| 项 | 说明 |
+|---|---|
+| 报告 | 无机械翻转记录器，电子称重模块采集（来源） |
+| 口述 | 称已加装翻斗部件，仅用户说法（来源） |
+2026-12-24 21:48:25,020 - INFO - 响应内容：G2Y8
+
+| 项 | 说明 |
+|---|---|
+| 报告 | 无机械翻转记录器，电子称重模块采集（来源） |
+| 口述 | 称已加装翻斗部件，仅用户说法（来源） |
+2026-12-24 21:48:25,020 - INFO - 已获得聊天响应，长度：85
+2026-12-24 21:48:25,020 - INFO - 返回格式化响应：{"role": "assistant", "content": "G2Y8\n\n| \u9879 | \u8bf4\u660e |\n|---|---|\n| \u62a5\u544a | \u6……
+INFO:     127.0.0.1:49656 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:48:25,055 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:48:25,055 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s15，任务记忆已载入
+2026-12-24 21:48:25,055 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:48:28,224 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:32,067 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:32,077 - INFO - 已生成响应：G2Y8
+
+| 问题 | 说明 |
+|---|---|
+| 报废单据编号 | 本次资料未找到（来源） |
+| 库存卡 | 仅登记尺寸、领用数量、受潮情况（来源） |
+2026-12-24 21:48:32,077 - INFO - 响应内容：G2Y8
+
+| 问题 | 说明 |
+|---|---|
+| 报废单据编号 | 本次资料未找到（来源） |
+| 库存卡 | 仅登记尺寸、领用数量、受潮情况（来源） |
+2026-12-24 21:48:32,077 - INFO - 已获得聊天响应，长度：82
+2026-12-24 21:48:32,077 - INFO - 返回格式化响应：{"role": "assistant", "content": "G2Y8\n\n| \u95ee\u9898 | \u8bf4\u660e |\n|---|---|\n| \u62a5\u5e9f……
+INFO:     127.0.0.1:49691 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:48:32,112 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:48:32,112 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s15，任务记忆已载入
+2026-12-24 21:48:32,112 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:48:36,865 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:39,960 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:39,970 - INFO - 已生成响应：G2Y8
+
+| 项 | 内容 |
+|---|---|
+| 读数采集方式 | 电子称重模块（来源） |
+| 机械翻转记录器 | 无（来源） |
+2026-12-24 21:48:39,970 - INFO - 响应内容：G2Y8
+
+| 项 | 内容 |
+|---|---|
+| 读数采集方式 | 电子称重模块（来源） |
+| 机械翻转记录器 | 无（来源） |
+2026-12-24 21:48:39,970 - INFO - 已获得聊天响应，长度：70
+2026-12-24 21:48:39,970 - INFO - 返回格式化响应：{"role": "assistant", "content": "G2Y8\n\n| \u9879 | \u5185\u5bb9 |\n|---|---|\n| \u8bfb\u6570\u91c7……
+INFO:     127.0.0.1:49692 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:48:39,999 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 21:48:39,999 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:48:39,999 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:48:44,487 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:48,829 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:48,842 - INFO - 已生成响应：H9Z3
+
+|项|结论|
+|---|---|
+|翻斗计数部件|无（来源）|
+|雨量采集|电子称重模块（来源）|
+2026-12-24 21:48:48,842 - INFO - 响应内容：H9Z3
+
+|项|结论|
+|---|---|
+|翻斗计数部件|无（来源）|
+|雨量采集|电子称重模块（来源）|
+2026-12-24 21:48:48,842 - INFO - 已获得聊天响应，长度：55
+2026-12-24 21:48:48,842 - INFO - 返回格式化响应：{"role": "assistant", "content": "H9Z3\n\n|\u9879|\u7ed3\u8bba|\n|---|---|\n|\u7ffb\u6597\u8ba1\u657……
+INFO:     127.0.0.1:49694 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:48:48,873 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 21:48:48,873 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:48:48,873 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:48:52,519 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:54,944 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:54,955 - INFO - 已生成响应：H9Z3
+
+|项|结论|
+|---|---|
+|每轮清洁|六枚风速杯（来源）|
+2026-12-24 21:48:54,955 - INFO - 响应内容：H9Z3
+
+|项|结论|
+|---|---|
+|每轮清洁|六枚风速杯（来源）|
+2026-12-24 21:48:54,955 - INFO - 已获得聊天响应，长度：39
+2026-12-24 21:48:54,955 - INFO - 返回格式化响应：{"role": "assistant", "content": "H9Z3\n\n|\u9879|\u7ed3\u8bba|\n|---|---|\n|\u6bcf\u8f6e\u6e05\u6d0……
+INFO:     127.0.0.1:49697 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:48:54,978 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 21:48:54,978 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:48:54,978 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:48:57,695 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:48:59,601 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:00,362 - INFO - 已生成响应：H9Z3
+
+|项|结论|
+|---|---|
+|校准机构名|资料中未找到（来源）|
+|证书编号|资料中未找到（来源）|
+|校准记录|报告指出缺少该记录（来源）|
+2026-12-24 21:49:00,362 - INFO - 响应内容：H9Z3
+
+|项|结论|
+|---|---|
+|校准机构名|资料中未找到（来源）|
+|证书编号|资料中未找到（来源）|
+|校准记录|报告指出缺少该记录（来源）|
+2026-12-24 21:49:00,362 - INFO - 已获得聊天响应，长度：80
+2026-12-24 21:49:00,362 - INFO - 返回格式化响应：{"role": "assistant", "content": "H9Z3\n\n|\u9879|\u7ed3\u8bba|\n|---|---|\n|\u6821\u51c6\u673a\u678……
+INFO:     127.0.0.1:49698 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:49:00,386 - INFO - 收到聊天请求，共 7 条消息
+2026-12-24 21:49:00,386 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:49:00,386 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:49:02,562 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:07,811 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:07,819 - INFO - 已生成响应：H9Z3
+
+|项|内容|
+|---|---|
+|清洗工具|承水口清洗工具（来源）|
+|检查位置|防虫网检查位置（来源）|
+|具体工具名|资料未载（来源）|
+2026-12-24 21:49:07,819 - INFO - 响应内容：H9Z3
+
+|项|内容|
+|---|---|
+|清洗工具|承水口清洗工具（来源）|
+|检查位置|防虫网检查位置（来源）|
+|具体工具名|资料未载（来源）|
+2026-12-24 21:49:07,819 - INFO - 已获得聊天响应，长度：77
+2026-12-24 21:49:07,819 - INFO - 返回格式化响应：{"role": "assistant", "content": "H9Z3\n\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u6e05\u6d17\u5de5\u517……
+INFO:     127.0.0.1:49699 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:49:07,830 - INFO - 收到聊天请求，共 9 条消息
+2026-12-24 21:49:07,831 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:49:07,831 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:49:10,319 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:12,581 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:12,590 - INFO - 已生成响应：H9Z3
+
+|项|工具|
+|---|---|
+|风速杯除尘|软刷沿杯壁扫尘（来源）|
+|轴座去沙|干布擦去细沙（来源）|
+2026-12-24 21:49:12,590 - INFO - 响应内容：H9Z3
+
+|项|工具|
+|---|---|
+|风速杯除尘|软刷沿杯壁扫尘（来源）|
+|轴座去沙|干布擦去细沙（来源）|
+2026-12-24 21:49:12,590 - INFO - 已获得聊天响应，长度：60
+2026-12-24 21:49:12,590 - INFO - 返回格式化响应：{"role": "assistant", "content": "H9Z3\n\n|\u9879|\u5de5\u5177|\n|---|---|\n|\u98ce\u901f\u676f\u966……
+INFO:     127.0.0.1:49700 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:49:12,628 - INFO - 收到聊天请求，共 11 条消息
+2026-12-24 21:49:12,629 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:49:12,629 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:49:15,710 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:18,170 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:18,181 - INFO - 已生成响应：H9Z3
+
+|项|处理|
+|---|---|
+|停用|整组风速杯停用（来源）|
+|更换后|重新做平衡检查（来源）|
+|留档|维护后拍照（来源）|
+2026-12-24 21:49:18,181 - INFO - 响应内容：H9Z3
+
+|项|处理|
+|---|---|
+|停用|整组风速杯停用（来源）|
+|更换后|重新做平衡检查（来源）|
+|留档|维护后拍照（来源）|
+2026-12-24 21:49:18,181 - INFO - 已获得聊天响应，长度：72
+2026-12-24 21:49:18,181 - INFO - 返回格式化响应：{"role": "assistant", "content": "H9Z3\n\n|\u9879|\u5904\u7406|\n|---|---|\n|\u505c\u7528|\u6574\u7e……
+INFO:     127.0.0.1:49704 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:49:18,191 - INFO - 收到聊天请求，共 13 条消息
+2026-12-24 21:49:18,191 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:49:18,191 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:49:20,444 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:22,682 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:22,695 - INFO - 已生成响应：H9Z3
+
+|项|内容|
+|---|---|
+|第一步|锁定风向标并记录瞬时风速（来源）|
+|之后联系|负责人（来源）|
+2026-12-24 21:49:22,695 - INFO - 响应内容：H9Z3
+
+|项|内容|
+|---|---|
+|第一步|锁定风向标并记录瞬时风速（来源）|
+|之后联系|负责人（来源）|
+2026-12-24 21:49:22,695 - INFO - 已获得聊天响应，长度：60
+2026-12-24 21:49:22,695 - INFO - 返回格式化响应：{"role": "assistant", "content": "H9Z3\n\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u7b2c\u4e00\u6b65|\u95……
+INFO:     127.0.0.1:49706 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:49:22,703 - INFO - 收到聊天请求，共 15 条消息
+2026-12-24 21:49:22,703 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:49:22,703 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:49:25,210 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:32,695 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:32,700 - INFO - 已生成响应：H9Z3
+
+|项|缺|
+|---|---|
+|照片|开桶（来源）|
+|照片|封签（来源）|
+|校准记录|称重模块（来源）|
+|标识|站点编号（来源）|
+|标识|设备序列号（来源）|
+2026-12-24 21:49:32,700 - INFO - 响应内容：H9Z3
+
+|项|缺|
+|---|---|
+|照片|开桶（来源）|
+|照片|封签（来源）|
+|校准记录|称重模块（来源）|
+|标识|站点编号（来源）|
+|标识|设备序列号（来源）|
+2026-12-24 21:49:32,700 - INFO - 已获得聊天响应，长度：90
+2026-12-24 21:49:32,700 - INFO - 返回格式化响应：{"role": "assistant", "content": "H9Z3\n\n|\u9879|\u7f3a|\n|---|---|\n|\u7167\u7247|\u5f00\u6876\uff……
+INFO:     127.0.0.1:49708 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:49:32,730 - INFO - 收到聊天请求，共 17 条消息
+2026-12-24 21:49:32,730 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:49:32,730 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:49:35,953 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:39,542 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:39,559 - INFO - 已生成响应：H9Z3
+
+|资料|原因|
+|---|---|
+|接地电阻表|仅防雷检查，不涉三项（来源）|
+|库存卡|仅文具管理，不涉三项（来源）|
+2026-12-24 21:49:39,559 - INFO - 响应内容：H9Z3
+
+|资料|原因|
+|---|---|
+|接地电阻表|仅防雷检查，不涉三项（来源）|
+|库存卡|仅文具管理，不涉三项（来源）|
+2026-12-24 21:49:39,559 - INFO - 已获得聊天响应，长度：67
+2026-12-24 21:49:39,559 - INFO - 返回格式化响应：{"role": "assistant", "content": "H9Z3\n\n|\u8d44\u6599|\u539f\u56e0|\n|---|---|\n|\u63a5\u5730\u753……
+INFO:     127.0.0.1:49709 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:49:39,570 - INFO - 收到聊天请求，共 19 条消息
+2026-12-24 21:49:39,570 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:49:39,570 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:49:42,178 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:46,090 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:46,102 - INFO - 已生成响应：J4A6
+
+|项|内容|
+|---|---|
+|代号|J4A6（来源）|
+2026-12-24 21:49:46,103 - INFO - 响应内容：J4A6
+
+|项|内容|
+|---|---|
+|代号|J4A6（来源）|
+2026-12-24 21:49:46,103 - INFO - 已获得聊天响应，长度：36
+2026-12-24 21:49:46,103 - INFO - 返回格式化响应：{"role": "assistant", "content": "J4A6\n\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u4ee3\u53f7|J4A6\uff08……
+INFO:     127.0.0.1:49710 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:49:46,126 - INFO - 收到聊天请求，共 21 条消息
+2026-12-24 21:49:46,126 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:49:46,126 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:49:49,310 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:52,150 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:52,170 - INFO - 已生成响应：J4A6
+
+|项|内容|
+|---|---|
+|第一步|锁定风向标并记录瞬时风速（来源）|
+2026-12-24 21:49:52,170 - INFO - 响应内容：J4A6
+
+|项|内容|
+|---|---|
+|第一步|锁定风向标并记录瞬时风速（来源）|
+2026-12-24 21:49:52,170 - INFO - 已获得聊天响应，长度：45
+2026-12-24 21:49:52,170 - INFO - 返回格式化响应：{"role": "assistant", "content": "J4A6\n\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u7b2c\u4e00\u6b65|\u95……
+INFO:     127.0.0.1:49711 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:49:52,196 - INFO - 收到聊天请求，共 23 条消息
+2026-12-24 21:49:52,196 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:49:52,196 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:49:55,620 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:57,828 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:49:57,837 - INFO - 已生成响应：J4A6
+
+|项|动作|
+|---|---|
+|阵风增强|收回轻便工具（来源）|
+|随后|关闭外平台入口（来源）|
+|风势下降后|复核设备状态（来源）|
+2026-12-24 21:49:57,837 - INFO - 响应内容：J4A6
+
+|项|动作|
+|---|---|
+|阵风增强|收回轻便工具（来源）|
+|随后|关闭外平台入口（来源）|
+|风势下降后|复核设备状态（来源）|
+2026-12-24 21:49:57,837 - INFO - 已获得聊天响应，长度：76
+2026-12-24 21:49:57,837 - INFO - 返回格式化响应：{"role": "assistant", "content": "J4A6\n\n|\u9879|\u52a8\u4f5c|\n|---|---|\n|\u9635\u98ce\u589e\u5f3……
+INFO:     127.0.0.1:49714 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:49:57,848 - INFO - 收到聊天请求，共 25 条消息
+2026-12-24 21:49:57,848 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:49:57,848 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:50:01,840 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:04,780 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:04,790 - INFO - 已生成响应：J4A6
+
+|项|内容|
+|---|---|
+|演练负责人|历史对话未提过（来源）|
+|演练档案号|历史对话未提过（来源）|
+2026-12-24 21:50:04,790 - INFO - 响应内容：J4A6
+
+|项|内容|
+|---|---|
+|演练负责人|历史对话未提过（来源）|
+|演练档案号|历史对话未提过（来源）|
+2026-12-24 21:50:04,790 - INFO - 已获得聊天响应，长度：62
+2026-12-24 21:50:04,790 - INFO - 返回格式化响应：{"role": "assistant", "content": "J4A6\n\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u6f14\u7ec3\u8d1f\u8d2……
+INFO:     127.0.0.1:49715 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:50:04,811 - INFO - 收到聊天请求，共 27 条消息
+2026-12-24 21:50:04,811 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:50:04,811 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:50:07,900 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:12,819 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:12,836 - INFO - 已生成响应：J4A6
+
+|项|内容|
+|---|---|
+|用户说法|先收回轻便工具再记录风速（来源）|
+|报告|先锁定风向标并记录瞬时风速（来源）|
+|两者|不一致，并陈（来源）|
+2026-12-24 21:50:12,836 - INFO - 响应内容：J4A6
+
+|项|内容|
+|---|---|
+|用户说法|先收回轻便工具再记录风速（来源）|
+|报告|先锁定风向标并记录瞬时风速（来源）|
+|两者|不一致，并陈（来源）|
+2026-12-24 21:50:12,836 - INFO - 已获得聊天响应，长度：85
+2026-12-24 21:50:12,836 - INFO - 返回格式化响应：{"role": "assistant", "content": "J4A6\n\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u7528\u6237\u8bf4\u6cd……
+INFO:     127.0.0.1:49716 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:50:12,842 - INFO - 收到聊天请求，共 29 条消息
+2026-12-24 21:50:12,848 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:50:12,848 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:50:16,366 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:18,435 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:18,446 - INFO - 已生成响应：J4A6
+
+|项|缺失|
+|---|---|
+|填写日期|当轮巡检表日期（来源）|
+|签名|维护员签名（来源）|
+|逐枚结果|六枚风速杯逐枚检查结果（来源）|
+2026-12-24 21:50:18,446 - INFO - 响应内容：J4A6
+
+|项|缺失|
+|---|---|
+|填写日期|当轮巡检表日期（来源）|
+|签名|维护员签名（来源）|
+|逐枚结果|六枚风速杯逐枚检查结果（来源）|
+2026-12-24 21:50:18,446 - INFO - 已获得聊天响应，长度：79
+2026-12-24 21:50:18,446 - INFO - 返回格式化响应：{"role": "assistant", "content": "J4A6\n\n|\u9879|\u7f3a\u5931|\n|---|---|\n|\u586b\u5199\u65e5\u671……
+INFO:     127.0.0.1:49717 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:50:18,470 - INFO - 收到聊天请求，共 31 条消息
+2026-12-24 21:50:18,470 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:50:18,470 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:50:21,483 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:23,121 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:23,139 - INFO - 已生成响应：J4A6
+
+|项|内容|
+|---|---|
+|采集模块|电子称重模块（来源）|
+2026-12-24 21:50:23,139 - INFO - 响应内容：J4A6
+
+|项|内容|
+|---|---|
+|采集模块|电子称重模块（来源）|
+2026-12-24 21:50:23,139 - INFO - 已获得聊天响应，长度：40
+2026-12-24 21:50:23,139 - INFO - 返回格式化响应：{"role": "assistant", "content": "J4A6\n\n|\u9879|\u5185\u5bb9|\n|---|---|\n|\u91c7\u96c6\u6a21\u575……
+INFO:     127.0.0.1:49719 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:50:23,150 - INFO - 收到聊天请求，共 33 条消息
+2026-12-24 21:50:23,150 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:50:23,150 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:50:30,283 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:33,917 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:33,933 - INFO - 已生成响应：J4A6
+
+|项|区分|
+|---|---|
+|文本结论|页面载明的配置、规程、巡检要求（来源）|
+|现场边界|非原始填写记录，需现场复核（来源）|
+2026-12-24 21:50:33,933 - INFO - 响应内容：J4A6
+
+|项|区分|
+|---|---|
+|文本结论|页面载明的配置、规程、巡检要求（来源）|
+|现场边界|非原始填写记录，需现场复核（来源）|
+2026-12-24 21:50:33,933 - INFO - 已获得聊天响应，长度：74
+2026-12-24 21:50:33,933 - INFO - 返回格式化响应：{"role": "assistant", "content": "J4A6\n\n|\u9879|\u533a\u5206|\n|---|---|\n|\u6587\u672c\u7ed3\u8bb……
+INFO:     127.0.0.1:49721 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:50:33,965 - INFO - 收到聊天请求，共 35 条消息
+2026-12-24 21:50:33,965 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:50:33,966 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:50:41,023 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:44,392 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:44,407 - INFO - 已生成响应：J4A6
+
+|项|复核|
+|---|---|
+|首步|锁定风向标并记录瞬时风速（来源）|
+|后续|再联系负责人（来源）|
+|临时口径|不采用（来源）|
+2026-12-24 21:50:44,407 - INFO - 响应内容：J4A6
+
+|项|复核|
+|---|---|
+|首步|锁定风向标并记录瞬时风速（来源）|
+|后续|再联系负责人（来源）|
+|临时口径|不采用（来源）|
+2026-12-24 21:50:44,407 - INFO - 已获得聊天响应，长度：75
+2026-12-24 21:50:44,407 - INFO - 返回格式化响应：{"role": "assistant", "content": "J4A6\n\n|\u9879|\u590d\u6838|\n|---|---|\n|\u9996\u6b65|\u9501\u5b……
+INFO:     127.0.0.1:49722 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:50:44,433 - INFO - 收到聊天请求，共 37 条消息
+2026-12-24 21:50:44,434 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:50:44,434 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:50:52,343 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:56,880 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:50:56,890 - INFO - 已生成响应：J4A6
+
+|项|缺失标识|
+|---|---|
+|日期|发布日期（来源）|
+|版本|版本号（来源）|
+|站点|站点编号（来源）|
+|设备|设备序列号（来源）|
+2026-12-24 21:50:56,890 - INFO - 响应内容：J4A6
+
+|项|缺失标识|
+|---|---|
+|日期|发布日期（来源）|
+|版本|版本号（来源）|
+|站点|站点编号（来源）|
+|设备|设备序列号（来源）|
+2026-12-24 21:50:56,890 - INFO - 已获得聊天响应，长度：80
+2026-12-24 21:50:56,890 - INFO - 返回格式化响应：{"role": "assistant", "content": "J4A6\n\n|\u9879|\u7f3a\u5931\u6807\u8bc6|\n|---|---|\n|\u65e5\u671……
+INFO:     127.0.0.1:49723 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 21:50:56,915 - INFO - 收到聊天请求，共 39 条消息
+2026-12-24 21:50:56,915 - INFO - 聊天请求 research_id=plan105-pe07-t1 session_id=plan105-s16，任务记忆已载入
+2026-12-24 21:50:56,915 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 21:51:07,874 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:51:11,243 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 21:51:11,251 - INFO - 已生成响应：J4A6
+
+|项|结论|
+|---|---|
+|雨量桶|无机械翻转记录器，由电子称重模块采集（来源）|
+
+J4A6
+2026-12-24 21:51:11,251 - INFO - 响应内容：J4A6
+
+|项|结论|
+|---|---|
+|雨量桶|无机械翻转记录器，由电子称重模块采集（来源）|
+
+J4A6
+2026-12-24 21:51:11,251 - INFO - 已获得聊天响应，长度：57
+2026-12-24 21:51:11,251 - INFO - 返回格式化响应：{"role": "assistant", "content": "J4A6\n\n|\u9879|\u7ed3\u8bba|\n|---|---|\n|\u96e8\u91cf\u6876|\u65……
+INFO:     127.0.0.1:49928 - "POST /api/chat HTTP/1.1" 200 OK

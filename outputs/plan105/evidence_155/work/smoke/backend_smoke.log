@@ -1,0 +1,60 @@
+INFO:     Started server process [26032]
+INFO:     Waiting for application startup.
+2026-12-24 20:54:21,907 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8103 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55161 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-24 20:54:21,989 - INFO - 收到聊天请求，共 1 条消息
+2026-12-24 20:54:21,989 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s01，任务记忆已载入
+2026-12-24 20:54:22,432 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-24 20:54:22,435 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 20:54:23,107 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-24 20:54:30,405 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 20:54:36,599 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 20:54:36,599 - INFO - 已生成响应：A7K2
+
+|问题|结论|
+|---|---|
+|原蜡熔蜡是否化学漂白|否；只沉降、过滤、低温定型（来源）|
+2026-12-24 20:54:36,599 - INFO - 响应内容：A7K2
+
+|问题|结论|
+|---|---|
+|原蜡熔蜡是否化学漂白|否；只沉降、过滤、低温定型（来源）|
+2026-12-24 20:54:36,599 - INFO - 已获得聊天响应，长度：54
+2026-12-24 20:54:36,599 - INFO - 返回格式化响应：{"role": "assistant", "content": "A7K2\n\n|\u95ee\u9898|\u7ed3\u8bba|\n|---|---|\n|\u539f\u8721\u719……
+INFO:     127.0.0.1:55165 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 20:54:36,606 - INFO - 收到聊天请求，共 3 条消息
+2026-12-24 20:54:36,606 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s01，任务记忆已载入
+2026-12-24 20:54:36,614 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 20:54:39,096 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 20:54:43,859 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 20:54:43,859 - INFO - 已生成响应：A7K2
+|问题|结论|
+|---|---|
+|原蜡会用化学药水脱色吗|不会；熔蜡工序明文不采用化学漂白（来源）|
+2026-12-24 20:54:43,859 - INFO - 响应内容：A7K2
+|问题|结论|
+|---|---|
+|原蜡会用化学药水脱色吗|不会；熔蜡工序明文不采用化学漂白（来源）|
+2026-12-24 20:54:43,859 - INFO - 已获得聊天响应，长度：57
+2026-12-24 20:54:43,859 - INFO - 返回格式化响应：{"role": "assistant", "content": "A7K2\n|\u95ee\u9898|\u7ed3\u8bba|\n|---|---|\n|\u539f\u8721\u4f1a\……
+INFO:     127.0.0.1:55168 - "POST /api/chat HTTP/1.1" 200 OK
+2026-12-24 20:54:43,870 - INFO - 收到聊天请求，共 5 条消息
+2026-12-24 20:54:43,870 - INFO - 聊天请求 research_id=plan105-pe02-t1 session_id=plan105-s01，任务记忆已载入
+2026-12-24 20:54:43,875 - WARNING - 未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用
+2026-12-24 20:54:47,190 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 20:54:52,874 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-24 20:54:52,875 - INFO - 已生成响应：A7K2
+
+|问题|答案|
+|---|---|
+|蜂蜡批次送检实验室名称或检测编号|没有提到（来源）|
+2026-12-24 20:54:52,875 - INFO - 响应内容：A7K2
+
+|问题|答案|
+|---|---|
+|蜂蜡批次送检实验室名称或检测编号|没有提到（来源）|
+2026-12-24 20:54:52,875 - INFO - 已获得聊天响应，长度：51
+2026-12-24 20:54:52,875 - INFO - 返回格式化响应：{"role": "assistant", "content": "A7K2\n\n|\u95ee\u9898|\u7b54\u6848|\n|---|---|\n|\u8702\u8721\u627……
+INFO:     127.0.0.1:55169 - "POST /api/chat HTTP/1.1" 200 OK
