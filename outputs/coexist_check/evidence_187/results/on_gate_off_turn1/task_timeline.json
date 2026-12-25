@@ -1,8 +1,8 @@
 {
   "task_id": "coexist187-pe02-t1",
-  "started_at": "2026-12-25T22:09:22.199964",
-  "ended_at": "2026-12-25T22:11:30.978242",
-  "total_seconds": 128.219,
+  "started_at": "2026-12-25T23:28:54.842217",
+  "ended_at": "2026-12-25T23:30:54.851557",
+  "total_seconds": 119.469,
   "steps": [
     {
       "step": "mcp.warmup",
@@ -13,32 +13,26 @@
     {
       "step": "plan.warmup_search",
       "calls": 1,
-      "total_seconds": 0.0,
-      "max_seconds": 0.0
-    },
-    {
-      "step": "memory.recall",
-      "calls": 1,
-      "total_seconds": 4.015,
-      "max_seconds": 4.015
+      "total_seconds": 0.015,
+      "max_seconds": 0.015
     },
     {
       "step": "plan.merged",
       "calls": 1,
-      "total_seconds": 10.0,
-      "max_seconds": 10.0
+      "total_seconds": 8.141,
+      "max_seconds": 8.141
     },
     {
       "step": "research.sub_query",
-      "calls": 4,
-      "total_seconds": 0.045,
-      "max_seconds": 0.015
+      "calls": 7,
+      "total_seconds": 0.095,
+      "max_seconds": 0.031
     },
     {
       "step": "research.sub_queries",
       "calls": 1,
-      "total_seconds": 0.015,
-      "max_seconds": 0.015
+      "total_seconds": 0.016,
+      "max_seconds": 0.016
     },
     {
       "step": "recovery.retry",
@@ -55,8 +49,8 @@
     {
       "step": "recovery.weak_evidence",
       "calls": 1,
-      "total_seconds": 0.469,
-      "max_seconds": 0.469
+      "total_seconds": 0.406,
+      "max_seconds": 0.406
     },
     {
       "step": "recovery.semantic_reuse",
@@ -65,28 +59,34 @@
       "max_seconds": 0.0
     },
     {
+      "step": "memory.recall",
+      "calls": 1,
+      "total_seconds": 10.953,
+      "max_seconds": 10.953
+    },
+    {
       "step": "recovery.llm_rewrite",
       "calls": 1,
-      "total_seconds": 0.0,
-      "max_seconds": 0.0
+      "total_seconds": 2.562,
+      "max_seconds": 2.562
     },
     {
       "step": "memory.write",
       "calls": 1,
-      "total_seconds": 6.125,
-      "max_seconds": 6.125
+      "total_seconds": 10.36,
+      "max_seconds": 10.36
     },
     {
       "step": "report.write",
       "calls": 1,
-      "total_seconds": 32.485,
-      "max_seconds": 32.485
+      "total_seconds": 52.204,
+      "max_seconds": 52.204
     },
     {
       "step": "report.answer_coverage",
       "calls": 1,
-      "total_seconds": 79.125,
-      "max_seconds": 79.125
+      "total_seconds": 45.75,
+      "max_seconds": 45.75
     },
     {
       "step": "report.declaration",
@@ -99,49 +99,56 @@
     {
       "step": "plan.merged",
       "calls": 1,
-      "total_seconds": 10.0,
+      "total_seconds": 8.141,
       "failures": 0,
-      "cost_usd": 0.02076
+      "cost_usd": 0.02127
+    },
+    {
+      "step": "recovery.llm_rewrite",
+      "calls": 1,
+      "total_seconds": 2.437,
+      "failures": 0,
+      "cost_usd": 0.00483
     },
     {
       "step": "report.write",
       "calls": 1,
-      "total_seconds": 32.485,
+      "total_seconds": 52.204,
       "failures": 0,
-      "cost_usd": 0.08445
+      "cost_usd": 0.14224
     },
     {
       "step": "report.answer_coverage",
       "calls": 1,
-      "total_seconds": 22.156,
+      "total_seconds": 10.843,
       "failures": 0,
-      "cost_usd": 0.072075
+      "cost_usd": 0.043785
     },
     {
       "step": "report.report_absences",
       "calls": 1,
-      "total_seconds": 56.938,
+      "total_seconds": 34.875,
       "failures": 0,
-      "cost_usd": 0.18273
+      "cost_usd": 0.136695
     }
   ],
   "tools": [
     {
-      "tool": "memory.recall",
-      "calls": 1,
-      "total_seconds": 4.015,
+      "tool": "search.custom",
+      "calls": 7,
+      "total_seconds": 0.095,
       "failures": 0
     },
     {
-      "tool": "search.custom",
-      "calls": 4,
-      "total_seconds": 0.045,
+      "tool": "memory.recall",
+      "calls": 1,
+      "total_seconds": 10.953,
       "failures": 0
     },
     {
       "tool": "memory.write",
       "calls": 1,
-      "total_seconds": 6.125,
+      "total_seconds": 10.36,
       "failures": 0
     }
   ]

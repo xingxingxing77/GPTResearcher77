@@ -29,7 +29,7 @@ from .tools.model_gateway import ModelGateway, ModelTier
 from .llm_provider import GenericLLMProvider
 from .memory import Memory
 from .memory.episodic import EpisodicMemoryManager, summarize_run
-from .memory.gate_llm import make_anthropic_gate_call
+from .memory.gate_llm import build_memory_gate_call, make_anthropic_gate_call
 from .memory.qdrant_store import QdrantEpisodicStore
 from .memory.rerank_client import RerankClient
 from .prompts import get_prompt_family
@@ -292,13 +292,7 @@ class GPTResearcher:
                     judge_passes=int(getattr(self.cfg, "memory_judge_passes", 1)),
                     multifact_coverage=bool(getattr(self.cfg, "memory_multifact_coverage", False)),
                     combination_check=bool(getattr(self.cfg, "memory_combination_check", False)),
-                    llm_gate_call=(
-                        make_anthropic_gate_call(
-                            model=getattr(self.cfg, "memory_llm_gate_model", None)
-                        )
-                        if getattr(self.cfg, "memory_llm_gate_provider", "") == "ark-anthropic"
-                        else None
-                    ),
+                    llm_gate_call=build_memory_gate_call(self.cfg),
                     gate_cfg=self.cfg,
                     cost_callback=self.add_memory_cost_tokens,
                     freeze_usage=bool(getattr(self.cfg, "memory_freeze_usage", False)),

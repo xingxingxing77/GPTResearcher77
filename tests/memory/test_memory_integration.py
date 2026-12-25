@@ -329,3 +329,26 @@ def test_prefix_memory_injects_gap_note_with_docs():
     assert prefixed.startswith("来源：https://memory.example/1")
     assert "记忆缺口" in prefixed
     assert "context" in prefixed
+
+
+def test_prefix_memory_skips_memory_block_when_url_already_in_context():
+    """同开检查回归：记忆摘要指向的地址已在本轮上下文里时，不再重复注入同地址记忆块。"""
+    conductor = ResearchConductor(FakeResearcher())
+    conductor._memory_docs = [memory_doc("https://web.example/1")]
+    text = "来源：https://web.example/1\n标题：网页\n内容：网页内容\n"
+
+    prefixed = conductor._prefix_memory(text)
+
+    assert "[记忆]" not in prefixed
+    assert prefixed == text
+
+
+def test_prefix_memory_keeps_memory_block_when_url_is_new():
+    conductor = ResearchConductor(FakeResearcher())
+    conductor._memory_docs = [memory_doc("https://memory.example/1")]
+    text = "来源：https://web.example/1\n标题：网页\n内容：网页内容\n"
+
+    prefixed = conductor._prefix_memory(text)
+
+    assert "[记忆]" in prefixed
+    assert prefixed.startswith("来源：https://memory.example/1")

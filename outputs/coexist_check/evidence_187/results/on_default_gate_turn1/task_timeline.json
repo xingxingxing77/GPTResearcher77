@@ -1,8 +1,8 @@
 {
   "task_id": "coexist187-pe02-t1",
-  "started_at": "2026-12-25T22:13:44.547655",
-  "ended_at": "2026-12-25T22:16:37.312177",
-  "total_seconds": 172.094,
+  "started_at": "2026-12-25T23:33:28.846191",
+  "ended_at": "2026-12-25T23:35:50.536168",
+  "total_seconds": 141.203,
   "steps": [
     {
       "step": "mcp.warmup",
@@ -13,26 +13,20 @@
     {
       "step": "plan.warmup_search",
       "calls": 1,
-      "total_seconds": 0.0,
-      "max_seconds": 0.0
-    },
-    {
-      "step": "memory.recall",
-      "calls": 1,
-      "total_seconds": 7.328,
-      "max_seconds": 7.328
+      "total_seconds": 0.016,
+      "max_seconds": 0.016
     },
     {
       "step": "plan.merged",
       "calls": 1,
-      "total_seconds": 9.953,
-      "max_seconds": 9.953
+      "total_seconds": 11.875,
+      "max_seconds": 11.875
     },
     {
       "step": "research.sub_query",
       "calls": 4,
-      "total_seconds": 0.016,
-      "max_seconds": 0.016
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
     },
     {
       "step": "research.sub_queries",
@@ -55,8 +49,8 @@
     {
       "step": "recovery.weak_evidence",
       "calls": 1,
-      "total_seconds": 0.281,
-      "max_seconds": 0.281
+      "total_seconds": 0.437,
+      "max_seconds": 0.437
     },
     {
       "step": "recovery.semantic_reuse",
@@ -71,22 +65,28 @@
       "max_seconds": 0.0
     },
     {
+      "step": "memory.recall",
+      "calls": 1,
+      "total_seconds": 31.922,
+      "max_seconds": 31.922
+    },
+    {
       "step": "memory.write",
       "calls": 1,
-      "total_seconds": 11.797,
-      "max_seconds": 11.797
+      "total_seconds": 7.562,
+      "max_seconds": 7.562
     },
     {
       "step": "report.write",
       "calls": 1,
-      "total_seconds": 52.734,
-      "max_seconds": 52.734
+      "total_seconds": 40.938,
+      "max_seconds": 40.938
     },
     {
       "step": "report.answer_coverage",
       "calls": 1,
-      "total_seconds": 97.313,
-      "max_seconds": 97.313
+      "total_seconds": 60.765,
+      "max_seconds": 60.765
     },
     {
       "step": "report.declaration",
@@ -99,49 +99,49 @@
     {
       "step": "plan.merged",
       "calls": 1,
-      "total_seconds": 9.953,
+      "total_seconds": 11.875,
       "failures": 0,
       "cost_usd": 0.020745
     },
     {
       "step": "report.write",
       "calls": 1,
-      "total_seconds": 52.547,
+      "total_seconds": 40.938,
       "failures": 0,
-      "cost_usd": 0.146575
+      "cost_usd": 0.11225
     },
     {
       "step": "report.answer_coverage",
       "calls": 1,
-      "total_seconds": 27.688,
+      "total_seconds": 17.578,
       "failures": 0,
-      "cost_usd": 0.098145
+      "cost_usd": 0.054745
     },
     {
       "step": "report.report_absences",
       "calls": 1,
-      "total_seconds": 69.609,
+      "total_seconds": 43.187,
       "failures": 0,
-      "cost_usd": 0.22809
+      "cost_usd": 0.14557
     }
   ],
   "tools": [
     {
-      "tool": "memory.recall",
-      "calls": 1,
-      "total_seconds": 7.328,
+      "tool": "search.custom",
+      "calls": 4,
+      "total_seconds": 0.0,
       "failures": 0
     },
     {
-      "tool": "search.custom",
-      "calls": 4,
-      "total_seconds": 0.016,
+      "tool": "memory.recall",
+      "calls": 1,
+      "total_seconds": 31.922,
       "failures": 0
     },
     {
       "tool": "memory.write",
       "calls": 1,
-      "total_seconds": 11.797,
+      "total_seconds": 7.562,
       "failures": 0
     }
   ]

@@ -1,131 +1,72 @@
-INFO:     Started server process [24964]
+INFO:     Started server process [4636]
 INFO:     Waiting for application startup.
-2026-12-25 22:11:34,853 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+2026-12-25 23:30:57,804 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://127.0.0.1:8100 (Press CTRL+C to quit)
-INFO:     127.0.0.1:62465 - "GET /healthz HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62468 - "WebSocket /ws" [accepted]
+INFO:     127.0.0.1:55012 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55015 - "WebSocket /ws" [accepted]
 INFO:     connection open
-2026-12-25 22:11:35,487 - INFO - 收到 WebSocket 消息：start {"task": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？", "rep……
-2026-12-25 22:11:35,487 - INFO - 正在处理 start 命令
-2026-12-25 22:11:36,105 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
-2026-12-25 22:11:36,332 - research - INFO - 开始研究查询：槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？
-2026-12-25 22:11:36,332 - research - INFO - 启用的检索器：['custom']
-2026-12-25 22:11:36,332 - INFO - 🔍 正在启动研究任务：“槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？”……
-2026-12-25 22:11:36,332 - INFO - 默认智能体
-2026-12-25 22:11:36,338 - research - INFO - 使用所有已配置的检索器进行网络搜索
-2026-12-25 22:11:36,338 - research - INFO - 开始网络搜索，查询：槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？
-2026-12-25 22:11:36,338 - INFO - 🌐 正在浏览网络，以进一步了解任务：槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？……
-2026-12-25 22:11:36,343 - research - INFO - 已获得初始搜索结果：3 条
-2026-12-25 22:11:36,344 - INFO - 🤔 正在规划研究策略与子任务……
-2026-12-25 22:11:36,610 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
-2026-12-25 22:11:36,763 - INFO - HTTP Request: GET https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
-2026-12-25 22:11:37,295 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
-2026-12-25 22:11:38,205 - INFO - HTTP Request: GET https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/exists "HTTP/1.1 200 OK"
-2026-12-25 22:11:38,346 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
-2026-12-25 22:11:38,501 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
-2026-12-25 22:11:38,658 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
-2026-12-25 22:11:38,804 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
-2026-12-25 22:11:38,950 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
-2026-12-25 22:11:39,084 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
-2026-12-25 22:11:39,309 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/query "HTTP/1.1 200 OK"
-2026-12-25 22:11:39,428 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/scroll "HTTP/1.1 200 OK"
+2026-12-25 23:30:58,834 - INFO - 收到 WebSocket 消息：start {"task": "槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？", "rep……
+2026-12-25 23:30:58,834 - INFO - 正在处理 start 命令
+2026-12-25 23:30:59,631 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-25 23:30:59,885 - research - INFO - 开始研究查询：槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？
+2026-12-25 23:30:59,885 - research - INFO - 启用的检索器：['custom']
+2026-12-25 23:30:59,885 - INFO - 🔍 正在启动研究任务：“槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？”……
+2026-12-25 23:30:59,885 - INFO - 默认智能体
+2026-12-25 23:30:59,885 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-25 23:30:59,885 - research - INFO - 开始网络搜索，查询：槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？
+2026-12-25 23:30:59,885 - INFO - 🌐 正在浏览网络，以进一步了解任务：槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？……
+2026-12-25 23:30:59,894 - research - INFO - 已获得初始搜索结果：3 条
+2026-12-25 23:30:59,894 - INFO - 🤔 正在规划研究策略与子任务……
+2026-12-25 23:30:59,920 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-25 23:31:00,259 - INFO - HTTP Request: GET https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-25 23:31:01,074 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-25 23:31:02,295 - INFO - HTTP Request: GET https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/exists "HTTP/1.1 200 OK"
+2026-12-25 23:31:02,434 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
+2026-12-25 23:31:02,556 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
+2026-12-25 23:31:02,696 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
+2026-12-25 23:31:02,829 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
+2026-12-25 23:31:02,966 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
+2026-12-25 23:31:03,092 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
+2026-12-25 23:31:03,352 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/query "HTTP/1.1 200 OK"
+2026-12-25 23:31:03,455 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/scroll "HTTP/1.1 200 OK"
 Building prefix dict from the default dictionary ...
-2026-12-25 22:11:39,428 - DEBUG - Building prefix dict from the default dictionary ...
+2026-12-25 23:31:03,460 - DEBUG - Building prefix dict from the default dictionary ...
 Loading model from cache C:\Users\LUBIYUE\AppData\Local\Temp\jieba.cache
-2026-12-25 22:11:39,428 - DEBUG - Loading model from cache C:\Users\LUBIYUE\AppData\Local\Temp\jieba.cache
-Loading model cost 0.611 seconds.
-2026-12-25 22:11:40,039 - DEBUG - Loading model cost 0.611 seconds.
+2026-12-25 23:31:03,462 - DEBUG - Loading model from cache C:\Users\LUBIYUE\AppData\Local\Temp\jieba.cache
+Loading model cost 0.659 seconds.
+2026-12-25 23:31:04,119 - DEBUG - Loading model cost 0.659 seconds.
 Prefix dict has been built successfully.
-2026-12-25 22:11:40,039 - DEBUG - Prefix dict has been built successfully.
-2026-12-25 22:11:42,015 - INFO - HTTP Request: POST http://127.0.0.1:8081/rerank "HTTP/1.1 200 OK"
-2026-12-25 22:11:42,395 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/scroll "HTTP/1.1 200 OK"
-2026-12-25 22:11:42,522 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/payload?wait=true "HTTP/1.1 200 OK"
-2026-12-25 22:11:42,652 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/scroll "HTTP/1.1 200 OK"
-2026-12-25 22:11:42,724 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
-2026-12-25 22:11:42,728 - research - INFO - 合并规划完成，用时 6.4s：方面 2，子查询 3，补充 0
-2026-12-25 22:11:42,728 - research - INFO - 已生成子查询：['槐栈蜂蜡作坊的蜂蜡在熔蜡工序中是否会经过化学漂白？', '蜡布通常几层配成一套？', '槐栈蜂蜡作坊的蜂蜡是否经过化学漂白以及蜡布通常几层一套？']
-2026-12-25 22:11:42,734 - INFO - 🗂️ 我将基于以下查询开展研究：['槐栈蜂蜡作坊的蜂蜡在熔蜡工序中是否会经过化学漂白？', '蜡布通常几层配成一套？', '槐栈蜂蜡作坊的蜂蜡是否经过化学漂白以及蜡布通常几层一套？', '槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？']……
-2026-12-25 22:11:42,769 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/payload?wait=true "HTTP/1.1 200 OK"
-2026-12-25 22:11:42,951 - INFO - HTTP Request: POST https://ark.cn-beijing.volces.com/api/coding/v1/messages "HTTP/1.1 400 Bad Request"
-2026-12-25 22:11:42,952 - research - WARNING - 记忆查询分解失败：云端判定返回 400
-2026-12-25 22:11:43,041 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
-2026-12-25 22:11:45,067 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
-2026-12-25 22:11:45,317 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
-2026-12-25 22:11:45,604 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
-2026-12-25 22:11:46,519 - INFO - 
-🔍 正在研究：“槐栈蜂蜡作坊的蜂蜡在熔蜡工序中是否会经过化学漂白？”……
-2026-12-25 22:11:46,534 - INFO - 🤔 正在多个来源中检索相关信息……
-
-2026-12-25 22:11:46,534 - INFO - 🌐 正在抓取 0 个 URL 的内容……
-2026-12-25 22:11:46,534 - INFO - 📄 已抓取 0 个页面的内容
-2026-12-25 22:11:46,534 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
-2026-12-25 22:11:46,534 - INFO - 🌐 抓取完成
-2026-12-25 22:11:46,534 - research - INFO - 抓取数据大小：3
-2026-12-25 22:11:46,534 - research - INFO - “槐栈蜂蜡作坊的蜂蜡在熔蜡工序中是否会经过化学漂白？”的合并上下文：582 字符
-2026-12-25 22:11:46,534 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
-2026-12-25 22:11:46,849 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
-2026-12-25 22:11:46,851 - INFO - 
-🔍 正在研究：“蜡布通常几层配成一套？”……
-2026-12-25 22:11:46,866 - INFO - 🤔 正在多个来源中检索相关信息……
-
-2026-12-25 22:11:46,866 - INFO - 🌐 正在抓取 0 个 URL 的内容……
-2026-12-25 22:11:46,866 - INFO - 📄 已抓取 0 个页面的内容
-2026-12-25 22:11:46,866 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
-2026-12-25 22:11:46,866 - INFO - 🌐 抓取完成
-2026-12-25 22:11:46,866 - research - INFO - 抓取数据大小：3
-2026-12-25 22:11:46,866 - research - INFO - “蜡布通常几层配成一套？”的合并上下文：197 字符
-2026-12-25 22:11:46,866 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
-2026-12-25 22:11:46,911 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
-2026-12-25 22:11:46,913 - INFO - 
-🔍 正在研究：“蜡布通常几层配成一套？”……
-2026-12-25 22:11:46,928 - INFO - 🤔 正在多个来源中检索相关信息……
-
-2026-12-25 22:11:46,928 - INFO - 🌐 正在抓取 0 个 URL 的内容……
-2026-12-25 22:11:46,928 - INFO - 📄 已抓取 0 个页面的内容
-2026-12-25 22:11:46,928 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
-2026-12-25 22:11:46,928 - INFO - 🌐 抓取完成
-2026-12-25 22:11:46,928 - research - INFO - 抓取数据大小：3
-2026-12-25 22:11:46,928 - research - INFO - “蜡布通常几层配成一套？”的片段已在前面拼入
-2026-12-25 22:11:46,928 - INFO - 
-🔍 正在研究：“蜡布通常几层配成一套？”……
-2026-12-25 22:11:46,942 - INFO - 🤔 正在多个来源中检索相关信息……
-
-2026-12-25 22:11:46,942 - INFO - 🌐 正在抓取 0 个 URL 的内容……
-2026-12-25 22:11:46,942 - INFO - 📄 已抓取 0 个页面的内容
-2026-12-25 22:11:46,942 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
-2026-12-25 22:11:46,942 - INFO - 🌐 抓取完成
-2026-12-25 22:11:46,942 - research - INFO - 抓取数据大小：3
-2026-12-25 22:11:46,942 - research - INFO - “蜡布通常几层配成一套？”的合并上下文：186 字符
-2026-12-25 22:11:46,942 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
-2026-12-25 22:11:46,994 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
-2026-12-25 22:11:46,997 - INFO - 
-🔍 正在研究：“槐栈蜂蜡作坊的蜂蜡是否经过化学漂白以及蜡布通常几层一套？”……
-2026-12-25 22:11:47,002 - INFO - 🤔 正在多个来源中检索相关信息……
-
-2026-12-25 22:11:47,002 - INFO - 🌐 正在抓取 0 个 URL 的内容……
-2026-12-25 22:11:47,002 - INFO - 📄 已抓取 0 个页面的内容
-2026-12-25 22:11:47,002 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
-2026-12-25 22:11:47,002 - INFO - 🌐 抓取完成
-2026-12-25 22:11:47,002 - research - INFO - 抓取数据大小：3
-2026-12-25 22:11:47,002 - research - INFO - “槐栈蜂蜡作坊的蜂蜡是否经过化学漂白以及蜡布通常几层一套？”的片段已在前面拼入
-2026-12-25 22:11:47,004 - research - INFO - 已从 4 个子查询收集上下文
-2026-12-25 22:11:47,004 - research - INFO - 合并后的上下文大小：582
-2026-12-25 22:11:51,327 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
-2026-12-25 22:11:51,558 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
-2026-12-25 22:11:51,903 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/scroll "HTTP/1.1 200 OK"
-2026-12-25 22:11:52,018 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points "HTTP/1.1 200 OK"
-2026-12-25 22:11:52,243 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points?wait=true "HTTP/1.1 200 OK"
-2026-12-25 22:11:52,345 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points "HTTP/1.1 200 OK"
-2026-12-25 22:11:52,352 - INFO - 研究步骤已完成。
-💸 研究总费用：$0.02397
-2026-12-25 22:11:52,358 - research - INFO - 研究完成。上下文大小：1588
-2026-12-25 22:11:52,358 - INFO - ✍️ 正在为《槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？》撰写报告……
-2026-12-25 22:11:54,143 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
-2026-12-25 22:12:36,981 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
-2026-12-25 22:13:03,557 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
-2026-12-25 22:13:03,845 - research - INFO - 答案覆盖检查耗时 7.6s：方面 2，已答 2，未答 0，未能核对 0，slot 非法 0；事实 2，已答 2，未答 0，未确认 0，无事实方面 0；报告明说事项 11
-2026-12-25 22:13:03,845 - INFO - 📝 已完成《槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？》的报告撰写
+2026-12-25 23:31:04,119 - DEBUG - Prefix dict has been built successfully.
+2026-12-25 23:31:05,371 - INFO - HTTP Request: POST http://127.0.0.1:8081/rerank "HTTP/1.1 200 OK"
+2026-12-25 23:31:05,738 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/scroll "HTTP/1.1 200 OK"
+2026-12-25 23:31:05,841 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-12-25 23:31:05,965 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/scroll "HTTP/1.1 200 OK"
+2026-12-25 23:31:06,069 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-12-25 23:31:07,658 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-25 23:31:07,665 - research - INFO - 合并规划完成，用时 7.8s：方面 2，子查询 3，补充 0
+2026-12-25 23:31:07,665 - research - INFO - 已生成子查询：['槐栈蜂蜡作坊的蜂蜡在熔蜡工序中是否会经过化学漂白', '槐栈蜂蜡作坊的蜡布通常几层一套', '槐栈蜂蜡作坊的蜂蜡是否采用化学漂白以及蜡布套装通常有几层']
+2026-12-25 23:31:07,665 - INFO - 🗂️ 我将基于以下查询开展研究：['槐栈蜂蜡作坊的蜂蜡在熔蜡工序中是否会经过化学漂白', '槐栈蜂蜡作坊的蜡布通常几层一套', '槐栈蜂蜡作坊的蜂蜡是否采用化学漂白以及蜡布套装通常有几层', '槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？']……
+2026-12-25 23:31:08,039 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-25 23:31:08,045 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-25 23:31:08,045 - research - INFO - 合并后的上下文大小：904
+2026-12-25 23:31:08,425 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-25 23:31:13,875 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-25 23:31:31,504 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-25 23:31:31,710 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-25 23:31:32,056 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/scroll "HTTP/1.1 200 OK"
+2026-12-25 23:31:32,163 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points "HTTP/1.1 200 OK"
+2026-12-25 23:31:32,383 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points?wait=true "HTTP/1.1 200 OK"
+2026-12-25 23:31:32,488 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points "HTTP/1.1 200 OK"
+2026-12-25 23:31:32,494 - INFO - 研究步骤已完成。
+💸 研究总费用：$0.018805
+2026-12-25 23:31:32,496 - research - INFO - 研究完成。上下文大小：1289
+2026-12-25 23:31:32,496 - INFO - ✍️ 正在为《槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？》撰写报告……
+2026-12-25 23:31:34,408 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-25 23:32:24,911 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-25 23:33:10,157 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-25 23:33:10,166 - research - INFO - 答案覆盖检查耗时 11.1s：方面 2，已答 2，未答 0，未能核对 0，slot 非法 0；事实 2，已答 2，未答 0，未确认 0，无事实方面 0；报告明说事项 8
+2026-12-25 23:33:10,166 - INFO - 📝 已完成《槐栈蜂蜡作坊的蜂蜡会经过化学漂白吗？蜡布通常几层一套？》的报告撰写
 
 -----
 
@@ -136,9 +77,9 @@ https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting
 -----
 
 主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
-已使用 PyMuPDF 兜底写入 PDF：outputs/task_1798207895_4f8080a570.pdf
-报告已写入 outputs/task_1798207895_4f8080a570.docx
-2026-12-25 22:13:04,597 - ERROR - WebSocket 出错：(1000, '')
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1798212658_4f8080a570.pdf
+报告已写入 outputs/task_1798212658_4f8080a570.docx
+2026-12-25 23:33:10,925 - ERROR - WebSocket 出错：(1000, '')
 Traceback (most recent call last):
   File "E:\GPT Researcher\backend\server\server_utils.py", line 494, in handle_websocket_communication
     data = await websocket.receive_text()

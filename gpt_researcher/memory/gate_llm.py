@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
-"""记忆门控判定模型客户端（云端，Anthropic 协议）。
+"""记忆门控判定模型客户端（Anthropic 协议 / OpenAI 兼容 OpenCode Go）。
 
-供 EpisodicMemoryManager 的 LLM 可答性判定使用：与 Ark（火山方舟）等
-Anthropic 协议兼容端点通信，key 从环境变量读取，不写进代码与日志。
+供 EpisodicMemoryManager 的 LLM 可答性判定使用。2026-12-25 起默认走当前
+在用的 OpenCode Go 订阅（OPENCODE_BASE_URL / OPENCODE_API_KEY /
+OPENCODE_MODEL，OpenAI 兼容接口，需带 x-opencode-session 头）；保留
+ARK Anthropic 协议客户端作回滚与历史对照。key 从环境变量读取，不写进代码与日志。
 """
 
 from __future__ import annotations
@@ -13,7 +15,156 @@ from typing import Any, Awaitable, Callable
 
 import httpx
 
-__all__ = ["make_anthropic_gate_call"]
+__all__ = ["make_anthropic_gate_call", "make_opencode_gate_call", "build_memory_gate_call"]
+
+
+def _extract_text(payload: dict[str, Any]) -> str:
+    """从 Anthropic 或 OpenAI 兼容响应里取正文。"""
+    content = payload.get("content")
+    if isinstance(content, list):
+        return "".join(
+            block.get("text", "")
+            for block in content
+            if isinstance(block, dict) and block.get("type") == "text"
+        )
+    choices = payload.get("choices")
+    if isinstance(choices, list) and choices:
+        message = choices[0].get("message") or {}
+        return str(message.get("content") or "")
+    return ""
+
+
+def _usage_tokens(payload: dict[str, Any]) -> float:
+    usage = payload.get("usage") or {}
+    if not isinstance(usage, dict):
+        return 0.0
+    return float(
+        usage.get("input_tokens", usage.get("prompt_tokens", 0)) or 0
+    ) + float(
+        usage.get("output_tokens", usage.get("completion_tokens", 0)) or 0
+    )
+
+
+def make_opencode_gate_call(
+    *,
+    api_base: str | None = None,
+    api_key_env: str = "OPENCODE_API_KEY",
+    model: str | None = None,
+    timeout_seconds: float = 300.0,
+) -> Callable[..., Awaitable[str]]:
+    """OpenAI 兼容 OpenCode Go 判定客户端（2026-12-25 起产品默认判定后端）。
+
+    环境变量：OPENCODE_API_KEY（必须）、OPENCODE_BASE_URL、OPENCODE_MODEL。
+    请求必须带 x-opencode-session 头（缺失会被网关 400 MissingSessionID）。
+    输出额度按思考模型口径抬到 65536；空文本与 max_tokens 截断各重试一次。
+    """
+
+    bound_model = model
+
+    async def gate_call(
+        *,
+        messages: list[dict[str, str]],
+        model: str | None = None,
+        llm_provider: str | None = None,
+        temperature: float = 0.0,
+        max_tokens: int = 512,
+        llm_kwargs: dict[str, Any] | None = None,
+        cost_callback: Callable[[float], None] | None = None,
+        **_extra: Any,
+    ) -> str:
+        key = os.environ.get(api_key_env, "")
+        if not key:
+            raise RuntimeError(f"缺少环境变量 {api_key_env}，云端判定不可用")
+        base = (api_base or os.environ.get("OPENCODE_BASE_URL", "")).rstrip("/")
+        if not base:
+            raise RuntimeError("缺少 OPENCODE_BASE_URL，云端判定不可用")
+        target_model = (
+            bound_model
+            or os.environ.get("OPENCODE_MODEL", "")
+            or model
+            or "deepseek-v4.1-flash"
+        )
+        chat = [
+            {"role": m.get("role", "user"), "content": str(m.get("content", ""))}
+            for m in (messages or [])
+            if isinstance(m, dict)
+        ]
+        quota = max(int(max_tokens or 0) * 4, 65536)
+        headers = {
+            "Authorization": f"Bearer {key}",
+            "Content-Type": "application/json",
+            "x-opencode-session": "gpt-researcher-memory-gate",
+            "User-Agent": "gpt-researcher/memory-gate",
+        }
+        network_retried = False
+        empty_retried = False
+        response: httpx.Response | None = None
+        text = ""
+        for _attempt in range(3):
+            body = {
+                "model": target_model,
+                "messages": chat,
+                "temperature": temperature,
+                "max_tokens": quota,
+            }
+            try:
+                async with httpx.AsyncClient(
+                    timeout=timeout_seconds, trust_env=False
+                ) as client:
+                    response = await client.post(
+                        f"{base}/chat/completions", headers=headers, json=body
+                    )
+            except httpx.HTTPError:
+                if network_retried:
+                    raise
+                network_retried = True
+                await asyncio.sleep(3)
+                continue
+            if response.status_code in (429, 500, 502, 503, 504) and not network_retried:
+                network_retried = True
+                await asyncio.sleep(3)
+                continue
+            if response.status_code == 200:
+                data = response.json()
+                text = _extract_text(data)
+                if cost_callback is not None:
+                    tokens = _usage_tokens(data)
+                    if tokens:
+                        cost_callback(tokens)
+                finish = ""
+                choices = data.get("choices") if isinstance(data, dict) else None
+                if isinstance(choices, list) and choices:
+                    finish = str(choices[0].get("finish_reason") or "")
+                if (not text.strip() or finish == "length") and not empty_retried:
+                    empty_retried = True
+                    quota = min(quota * 2, 131072)
+                    await asyncio.sleep(1)
+                    continue
+            break
+        if response is None or response.status_code != 200:
+            status = getattr(response, "status_code", "network_error")
+            raise RuntimeError(f"云端判定返回 {status}")
+        if not text.strip():
+            raise RuntimeError("云端判定返回空文本")
+        return text
+
+    return gate_call
+
+
+def build_memory_gate_call(cfg: Any) -> Callable[..., Awaitable[str]] | None:
+    """按配置构造判定客户端；默认（opencode）走 OpenCode Go。
+
+    - provider 为 "ark-anthropic"：旧 ARK Anthropic 客户端（历史回滚用）；
+    - 其余（默认 "opencode"，或空）：OpenCode Go 客户端；
+    - provider 为 "local" 或 "none"：不接云端判定（回退默认调用）。
+    """
+    provider = str(getattr(cfg, "memory_llm_gate_provider", "") or "").strip().lower()
+    model = getattr(cfg, "memory_llm_gate_model", None) or None
+    if provider == "ark-anthropic":
+        return make_anthropic_gate_call(model=model)
+    if provider in ("local", "none", "off", "disabled"):
+        return None
+    return make_opencode_gate_call(model=model)
 
 
 def make_anthropic_gate_call(

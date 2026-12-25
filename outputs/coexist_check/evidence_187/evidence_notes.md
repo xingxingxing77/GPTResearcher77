@@ -57,3 +57,28 @@
 - 三处衔接中，① 旧摘要会被报告当引用来源（但未进任务记忆证据台账）；② 复用与长期记忆摘要同 URL 重复（FO-1）、复用来源标注在最终上下文缺失（FO-2）、补查把复用跳过的检索拉回来（FO-3）；③ 共用服务无失败、无明显拖慢。
 - FO-1–FO-3 属于通用机制缺陷（不是单题现象），是否修按用户指示另立方案；本轮未改这些行为。
 - 证据：`outputs/coexist_check/evidence_187/results/{off_turn1,on_gate_off_turn1,on_gate_off_turn2,on_default_gate_turn1}/`（含 `run.json`、`report.md`、`context.txt`、`snapshot.json`、`task_log.json`、`task_timeline.json`）；历史失败/污染尝试在 `results/attempt1_crash/`、`attempt2_pre_fix/`、`attempt3_dirty_workdir/` 只读保留。
+
+---
+
+## 5. 2026-12-25 第二轮修复（衔接问题二 + 判定层切换到 OpenCode Go）
+
+用户追问三处衔接问题并指出判定层默认仍挂已过期的 ARK。查实后修复如下（均与具体题目无关，已补回归测试）：
+
+1. **判定层默认后端仍是已过期的 ARK**：`MEMORY_LLM_GATE_PROVIDER` 默认 `ark-anthropic`（key 走 `ARK_API_KEY`，订阅已过期 → 每次 400 → 判定失败拒绝交付）。修法：默认改为 `opencode`，新增 `make_opencode_gate_call()` 走 `OPENCODE_BASE_URL`/`OPENCODE_API_KEY`/`OPENCODE_MODEL`（OpenAI 兼容，带 `x-opencode-session` 头、输出额度 65536），`build_memory_gate_call(cfg)` 按配置选后端；旧 ARK 客户端保留作回滚。默认判定组复验：日志中 ARK 调用 0 次、opencode 11 次，上下文正常出现 `[记忆]` 块。
+2. **同 URL 重复（FO-1）**：长期记忆摘要挂在本轮已复用来源同一 URL 上，导致上下文同一地址出现两次。修法：`_prefix_memory` 在注入记忆块前检查摘要 URL 是否已出现在本次上下文，已在则跳过该块。
+3. **复用来源 `[复用 · 上一轮]` 标注丢失 + 补查抵消跳过检索（FO-2/FO-3）**：根因是弱证据切片 `chunk_evidence_text` 把以 `#` 开头的整行删掉，而快照/复用来源的标题与正文压在同一行，正文被整段删光，只剩“（复用自上一轮…）”说明行，相似度 0.28 < 0.65 被判弱证据 → 触发有界改写并重新检索 5 次，复用上下文被覆盖、`[复用]` 标注丢失。修法：切片只去行首 `#` 标记、保留该行文字（不再整行删除）。
+
+修复后复验（`results/` 下四组为修复后读数）：
+
+| 组 | 耗时（秒） | 上下文块 | 记忆块 | 复用块 | 同 URL 重复 |
+|---|---:|---:|---:|---:|---|
+| 长期记忆关 | 148.7 | 3 | 0 | 0 | 0 |
+| 长期记忆开（判定关闭）第一轮 | 120.7 | 4 | 1 | 0 | 0 |
+| 长期记忆开（判定关闭）同会话第二轮 | 132.1 | 4 | 1 | 3（均带 `[复用 · 上一轮 2026-12-25]`） | 0 |
+| 长期记忆开（默认判定，OpenCode） | 142.5 | 4 | 1 | 0 | 0 |
+
+第二轮复用元数据：`enabled=true`、唯一来源 3、跳过检索 4、去重 9、冲突 0；弱证据检出 0/4、有界改写 0 触发、检索调用 0；子查询全部 `done`、无 `zero_reason`。
+
+测试：`pytest tests/memory tests/tools tests/events tests/stages -q` → 871 passed、1 条偶发计时失败（`test_executor_measures_seconds_and_keeps_result`，单独重跑通过，与本轮无关）。
+
+历史读数（修复前）仍保留在 `results/attempt1_crash/`、`attempt2_pre_fix/`、`attempt3_dirty_workdir/` 供对照，只读不改。

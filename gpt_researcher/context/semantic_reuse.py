@@ -72,10 +72,12 @@ def chunk_evidence_text(
 ) -> list[str]:
     """把证据正文按句切片，每片不超过 chunk_chars，最多 max_chunks 片。
 
-    去掉 markdown 标题行后按句号/分号/换行切句，每句单独成片，
-    避免同一片中一个否定句把整篇证据的其他肯定句一起判成否定。
+    去掉 markdown 标题标记（只去行首的 # 号，保留该行文字）后按句号/分号/
+    换行切句，每句单独成片，避免同一片中一个否定句把整篇证据的其他肯定句
+    一起判成否定。旧实现整行删除以 # 开头的行——正文与标题压在同一行的来源
+    （如快照摘句、复用来源）会被整段删光，只剩来源说明，被误判为弱证据。
     """
-    raw = re.sub(r"(?m)^\s*#+.*$", " ", str(text or ""))
+    raw = re.sub(r"(?m)^\s*#+\s*", "", str(text or ""))
     normalized = re.sub(r"\s+", " ", raw).strip()
     if not normalized:
         return []

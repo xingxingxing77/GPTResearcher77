@@ -607,7 +607,11 @@ class ResearchConductor:
         self._memory_docs = added or documents
 
     def _prefix_memory(self, data):
-        """把记忆块放在最终上下文之前；记忆缺失的子问题以"缺口说明"提示，避免编造。"""
+        """把记忆块放在最终上下文之前；记忆缺失的子问题以"缺口说明"提示，避免编造。
+
+        同 URL 去重：记忆摘要所依据的来源地址已经出现在本次上下文里时，不再重复
+        注入该记忆块（来源正文已在场，避免同一地址在上下文出现两次）。
+        """
         gap_note = ""
         if self._memory_gaps:
             items = "；".join(str(g)[:120] for g in self._memory_gaps[:5])
@@ -620,12 +624,25 @@ class ResearchConductor:
             )
         if not self._memory_docs and not gap_note:
             return data
+        data_text = ""
+        if isinstance(data, list):
+            data_text = "\n".join(str(item) for item in data)
+        elif isinstance(data, str):
+            data_text = data
+        memory_docs = []
+        for doc in self._memory_docs:
+            doc_url = str(getattr(doc, "url", "") or "").strip()
+            if doc_url and f"来源：{doc_url}" in data_text:
+                continue
+            memory_docs.append(doc)
         parts = []
-        if self._memory_docs:
-            parts.append(format_context_items(self._memory_docs))
+        if memory_docs:
+            parts.append(format_context_items(memory_docs))
         if gap_note:
             parts.append(gap_note)
         memory_text = "\n\n".join(parts)
+        if not memory_text:
+            return data
         if isinstance(data, list):
             return [memory_text, *data]
         if isinstance(data, str):

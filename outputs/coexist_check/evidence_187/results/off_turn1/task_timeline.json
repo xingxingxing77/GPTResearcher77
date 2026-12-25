@@ -1,8 +1,8 @@
 {
   "task_id": "coexist187-pe02-t1",
-  "started_at": "2026-12-25T22:06:49.816443",
-  "ended_at": "2026-12-25T22:09:16.831007",
-  "total_seconds": 146.437,
+  "started_at": "2026-12-25T23:26:22.568411",
+  "ended_at": "2026-12-25T23:28:50.319121",
+  "total_seconds": 147.234,
   "steps": [
     {
       "step": "mcp.warmup",
@@ -13,26 +13,26 @@
     {
       "step": "plan.warmup_search",
       "calls": 1,
-      "total_seconds": 0.015,
-      "max_seconds": 0.015
+      "total_seconds": 0.016,
+      "max_seconds": 0.016
     },
     {
       "step": "plan.merged",
       "calls": 1,
-      "total_seconds": 11.61,
-      "max_seconds": 11.61
+      "total_seconds": 11.718,
+      "max_seconds": 11.718
     },
     {
       "step": "research.sub_query",
-      "calls": 4,
-      "total_seconds": 0.045,
-      "max_seconds": 0.015
+      "calls": 7,
+      "total_seconds": 0.142,
+      "max_seconds": 0.032
     },
     {
       "step": "research.sub_queries",
       "calls": 1,
-      "total_seconds": 0.015,
-      "max_seconds": 0.015
+      "total_seconds": 0.016,
+      "max_seconds": 0.016
     },
     {
       "step": "recovery.retry",
@@ -49,8 +49,8 @@
     {
       "step": "recovery.weak_evidence",
       "calls": 1,
-      "total_seconds": 0.422,
-      "max_seconds": 0.422
+      "total_seconds": 0.781,
+      "max_seconds": 0.781
     },
     {
       "step": "recovery.semantic_reuse",
@@ -61,20 +61,20 @@
     {
       "step": "recovery.llm_rewrite",
       "calls": 1,
-      "total_seconds": 0.0,
-      "max_seconds": 0.0
+      "total_seconds": 2.563,
+      "max_seconds": 2.563
     },
     {
       "step": "report.write",
       "calls": 1,
-      "total_seconds": 39.328,
-      "max_seconds": 39.328
+      "total_seconds": 68.688,
+      "max_seconds": 68.688
     },
     {
       "step": "report.answer_coverage",
       "calls": 1,
-      "total_seconds": 95.047,
-      "max_seconds": 95.047
+      "total_seconds": 63.422,
+      "max_seconds": 63.422
     },
     {
       "step": "report.declaration",
@@ -87,37 +87,44 @@
     {
       "step": "plan.merged",
       "calls": 1,
-      "total_seconds": 11.61,
+      "total_seconds": 11.718,
       "failures": 0,
-      "cost_usd": 0.031125
+      "cost_usd": 0.030915
+    },
+    {
+      "step": "recovery.llm_rewrite",
+      "calls": 1,
+      "total_seconds": 2.469,
+      "failures": 0,
+      "cost_usd": 0.00501
     },
     {
       "step": "report.write",
       "calls": 1,
-      "total_seconds": 39.14,
+      "total_seconds": 68.438,
       "failures": 0,
-      "cost_usd": 0.108445
+      "cost_usd": 0.217165
     },
     {
       "step": "report.answer_coverage",
       "calls": 1,
-      "total_seconds": 39.125,
+      "total_seconds": 32.125,
       "failures": 0,
-      "cost_usd": 0.112105
+      "cost_usd": 0.11335
     },
     {
       "step": "report.report_absences",
       "calls": 1,
-      "total_seconds": 55.907,
+      "total_seconds": 31.266,
       "failures": 0,
-      "cost_usd": 0.176065
+      "cost_usd": 0.13153
     }
   ],
   "tools": [
     {
       "tool": "search.custom",
-      "calls": 4,
-      "total_seconds": 0.045,
+      "calls": 7,
+      "total_seconds": 0.11,
       "failures": 0
     }
   ]

@@ -138,3 +138,89 @@ async def test_cost_callback_counts_retried_empty_call():
         cost_callback=costs.append,
     )
     assert costs == [15.0, 17.0]
+
+
+# ---------- 判定层改用 OpenCode Go 订阅（2026-12-25） ----------
+
+
+class FakeChatResponse:
+    def __init__(self, status_code=200, payload=None):
+        self.status_code = status_code
+        self._payload = payload or {}
+        self.text = ""
+
+    def json(self):
+        return self._payload
+
+
+class FakeChatClient:
+    calls: list[dict] = []
+    script: list = []
+
+    def __init__(self, *args, **kwargs):
+        pass
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *exc):
+        return False
+
+    async def post(self, url, headers=None, json=None):
+        FakeChatClient.calls.append({"url": url, "headers": dict(headers or {}), "json": dict(json or {})})
+        item = FakeChatClient.script.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+
+@pytest.fixture
+def opencode_env(monkeypatch):
+    FakeChatClient.calls = []
+    FakeChatClient.script = []
+    monkeypatch.setattr(gate_llm.httpx, "AsyncClient", FakeChatClient)
+
+    async def _no_sleep(_seconds):
+        return None
+
+    monkeypatch.setattr(gate_llm.asyncio, "sleep", _no_sleep)
+    monkeypatch.setenv("OPENCODE_BASE_URL", "https://opencode.ai/zen/go/v1")
+    monkeypatch.setenv("OPENCODE_API_KEY", "oc-test")
+    monkeypatch.setenv("OPENCODE_MODEL", "deepseek-v4.1-flash")
+
+
+@pytest.mark.asyncio
+async def test_opencode_gate_call_sends_session_header_and_large_quota(opencode_env):
+    FakeChatClient.script = [
+        FakeChatResponse(
+            200,
+            {
+                "choices": [{"message": {"content": "[0, 2]"}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+            },
+        )
+    ]
+    call = gate_llm.make_opencode_gate_call()
+    out = await call(
+        messages=[{"role": "user", "content": "q"}], model="ignored", max_tokens=120
+    )
+    assert out == "[0, 2]"
+    sent = FakeChatClient.calls[0]
+    assert sent["url"] == "https://opencode.ai/zen/go/v1/chat/completions"
+    assert sent["headers"]["Authorization"] == "Bearer oc-test"
+    assert sent["headers"]["x-opencode-session"]
+    assert sent["json"]["model"] == "deepseek-v4.1-flash"
+    assert sent["json"]["max_tokens"] >= 65536
+
+
+@pytest.mark.asyncio
+async def test_build_memory_gate_call_uses_opencode_by_default(opencode_env):
+    from types import SimpleNamespace
+
+    cfg = SimpleNamespace(memory_llm_gate_provider="opencode", memory_llm_gate_model="")
+    call = gate_llm.build_memory_gate_call(cfg)
+    assert call is not None
+    FakeChatClient.script = [
+        FakeChatResponse(200, {"choices": [{"message": {"content": "[]"}}]})
+    ]
+    assert await call(messages=[{"role": "user", "content": "q"}], model="x") == "[]"

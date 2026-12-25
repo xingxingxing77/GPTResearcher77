@@ -79,9 +79,9 @@ DEFAULT_CONFIG: BaseConfig = {
     # 门控级年份一致性与 LLM 可答性判定（2026-11-07 用户授权补充，作用于重排后交付前）
     "MEMORY_YEAR_GATE": True,
     "MEMORY_LLM_GATE": True,
-    # 判定模型：ark-anthropic=云端 Anthropic 协议端点（key 走 ARK_API_KEY）；local=走 FAST_LLM
-    "MEMORY_LLM_GATE_PROVIDER": "ark-anthropic",
-    "MEMORY_LLM_GATE_MODEL": "glm-5.3-flash",
+    # 判定模型：opencode=OpenCode Go 订阅（OPENCODE_*，默认）；ark-anthropic=旧 ARK（过期，回滚用）；local/none=不走云端判定
+    "MEMORY_LLM_GATE_PROVIDER": "opencode",
+    "MEMORY_LLM_GATE_MODEL": "",
     # 多记忆返回（plan/19，2026-11-14）：默认开启。交付词元预算 800 时 90 条记忆库的
     # 记忆块词元中位 452（最大 984），两条中位块合计约 900 装不下——大多数查询实际只交付 1 条。
     # 开启后按前 N 条（TOP_K，允许 2–3）+ 更大词元预算交付多条记忆，由回答模型自己合成。

@@ -300,3 +300,10 @@ def test_conductor_semantic_reuse_gap_cap() -> None:
     assert len(meta["recovered"]) == SEMANTIC_REUSE_MAX_GAPS
     assert entries[-1].zero_reason == "no_evidence"
     assert results[-1] == ""
+
+
+def test_chunk_evidence_text_keeps_single_line_markdown_heading_body() -> None:
+    """同开检查回归：单行 "# 标题 正文" 不能整行被删，否则正文全丢、被误判弱证据。"""
+    text = "（复用自上一轮研究 r1，抓取日期 2026-12-25）\n# 某记录 正文事实：不采用化学漂白。"
+    chunks = chunk_evidence_text(text)
+    assert any("正文事实：不采用化学漂白" in c for c in chunks)
