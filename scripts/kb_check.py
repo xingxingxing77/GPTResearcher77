@@ -2,11 +2,12 @@
 """知识库与任务栏结构自检（2026-12-25 起）。
 
 检查：
-1. 方案/Plan/ 下有 README 与六份主题文档 + 指标文档；
+1. 方案/知识库/ 下有 README 与六份主题文档 + 指标文档；
 2. 方案/任务栏/ 只有 00-当前任务栏.md 一份 Markdown；
 3. 旧分阶段计划目录已删除；
 4. 知识库、任务栏、方案 README 里的相对 Markdown 链接存在；
-5. 关键文档没有未收口的旧状态字样（待批准/执行中/未推送/草案待批准）。
+5. 关键文档没有未收口的旧状态字样（待批准/执行中/未推送/草案待批准）；
+6. 旧目录名 `方案/Plan` 不再作为活动目录存在（历史原文仍在提交 `7546866`）。
 
 退出码 0 全部通过；1 有失败项。
 """
@@ -17,10 +18,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PLAN = ROOT / "方案" / "Plan"
+KB = ROOT / "方案" / "知识库"
 TASKBAR = ROOT / "方案" / "任务栏"
 
-REQUIRED_PLAN_FILES = [
+REQUIRED_KB_FILES = [
     "README.md",
     "01-规矩与禁做清单.md",
     "02-重大决策与架构演变.md",
@@ -31,7 +32,7 @@ REQUIRED_PLAN_FILES = [
     "07-指标文档.md",
 ]
 
-OLD_PLAN_DIRS = [
+OLD_KB_DIRS = [
     "01-中文化与上下文重构",
     "02-长期情景记忆与混合检索",
     "03-检索判定与评测体系",
@@ -48,28 +49,31 @@ LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 
 
 def check_structure(errors: list[str]) -> None:
-    for name in REQUIRED_PLAN_FILES:
-        if not (PLAN / name).is_file():
-            errors.append(f"缺少知识库文件: 方案/Plan/{name}")
+    for name in REQUIRED_KB_FILES:
+        if not (KB / name).is_file():
+            errors.append(f"缺少知识库文件: 方案/知识库/{name}")
 
     taskbars = sorted(p.name for p in TASKBAR.glob("*.md"))
     if taskbars != ["00-当前任务栏.md"]:
         errors.append(f"方案/任务栏/ 只应保留 00-当前任务栏.md，实际: {taskbars}")
 
-    for dirname in OLD_PLAN_DIRS:
-        if (PLAN / dirname).exists():
-            errors.append(f"旧分阶段计划目录仍存在: 方案/Plan/{dirname}")
+    for dirname in OLD_KB_DIRS:
+        if (KB / dirname).exists():
+            errors.append(f"旧分阶段计划目录仍存在: 方案/知识库/{dirname}")
 
-    plan_docs = sorted(p.name for p in PLAN.glob("*.md"))
-    if len(plan_docs) != len(REQUIRED_PLAN_FILES):
+    if (ROOT / "方案" / "Plan").exists():
+        errors.append("旧目录名 方案/Plan 仍存在，应只使用 方案/知识库")
+
+    kb_docs = sorted(p.name for p in KB.glob("*.md"))
+    if len(kb_docs) != len(REQUIRED_KB_FILES):
         errors.append(
-            f"方案/Plan/ 只应保留 {len(REQUIRED_PLAN_FILES)} 份文档，实际 {len(plan_docs)} 份: {plan_docs}"
+            f"方案/知识库/ 只应保留 {len(REQUIRED_KB_FILES)} 份文档，实际 {len(kb_docs)} 份: {kb_docs}"
         )
 
 
 def check_links(errors: list[str]) -> None:
     targets = [
-        PLAN / name for name in REQUIRED_PLAN_FILES
+        KB / name for name in REQUIRED_KB_FILES
     ] + [TASKBAR / "00-当前任务栏.md", ROOT / "方案" / "README.md"]
     for path in targets:
         if not path.is_file():
@@ -112,7 +116,7 @@ def main() -> int:
             print(f"- {item}")
         return 1
     print("KB_CHECK_OK")
-    print(f"plan_docs={len(REQUIRED_PLAN_FILES)} taskbar=00-当前任务栏.md")
+    print(f"kb_docs={len(REQUIRED_KB_FILES)} taskbar=00-当前任务栏.md")
     return 0
 
 
