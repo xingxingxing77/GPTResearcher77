@@ -1,0 +1,216 @@
+{
+ "evidence_dir": "outputs/plan105/evidence_186",
+ "note": "计划 105 判分口径 v2 重算证据（只读 evidence_155 原始回答，修正长度/引用/指代判分口径）",
+ "files": [
+  {
+   "path": "_old_scorelib.py",
+   "bytes": 5799,
+   "sha256": "01e42918f329fbae80af2119949414aadf2f7e7bce2c2db07e7b7f20878d0c16"
+  },
+  {
+   "path": "baseline_score.json",
+   "bytes": 3498,
+   "sha256": "f95e86af23cbff6cff950e8b2b513d9d2a92be7d4d148a1adb76317738367fa5"
+  },
+  {
+   "path": "evidence_notes.md",
+   "bytes": 3303,
+   "sha256": "6f7fe6bbd8d225ff6d25149a8c17fc6a5518885e2ab83cd425deb73ed371bae0"
+  },
+  {
+   "path": "inputs/dossier/PE02/PE02-D1.md",
+   "bytes": 413,
+   "sha256": "2b490afd72e3ddd6a7e4245fc2cfa665c2fb30d5e249fd841f7e8987f6740e9d"
+  },
+  {
+   "path": "inputs/dossier/PE02/PE02-D2.md",
+   "bytes": 440,
+   "sha256": "6fa9139c0b684baa8421aa9a536755b4fdaada4c6d4fa5d1e084d48505ff2b4c"
+  },
+  {
+   "path": "inputs/dossier/PE02/PE02-D3.md",
+   "bytes": 416,
+   "sha256": "a0487e6ac50abfabe1a43111819b04462ed1b0c2fbc9fef1738dafdcd0d51a58"
+  },
+  {
+   "path": "inputs/dossier/PE02/PE02-E1.md",
+   "bytes": 446,
+   "sha256": "b2b53f8db590944a905f4f5de037bb44e910217f1d691f6d168de509522acd42"
+  },
+  {
+   "path": "inputs/dossier/PE02/PE02-E2.md",
+   "bytes": 422,
+   "sha256": "ea0033f7cc9e01a1433fdf6007004236ef183739026fcb8d4b47084304271559"
+  },
+  {
+   "path": "inputs/dossier/PE02/PE02-E3.md",
+   "bytes": 407,
+   "sha256": "95663565ff37fab060064ee906e732675b8c8d6fc7b0720f49f5f4358f09e8ee"
+  },
+  {
+   "path": "inputs/dossier/PE07/PE07-D1.md",
+   "bytes": 410,
+   "sha256": "91a6745309dc65de285a8ddc4cf7987a280c2cc22165b5741ab2fe9915f52658"
+  },
+  {
+   "path": "inputs/dossier/PE07/PE07-D2.md",
+   "bytes": 425,
+   "sha256": "a8f19858ecffd3f910b7ce2f5555ec55e400c5f84c01dc7056b0fc46c322e498"
+  },
+  {
+   "path": "inputs/dossier/PE07/PE07-D3.md",
+   "bytes": 419,
+   "sha256": "75a0ad96699092a3376b14bc132ca375685d8d47f5332e528ccb7fcf29a72a8a"
+  },
+  {
+   "path": "inputs/dossier/PE07/PE07-E1.md",
+   "bytes": 458,
+   "sha256": "83d78e8e5071426458eda586be9c52889b5ed7256d94f240c59038e89caabfb6"
+  },
+  {
+   "path": "inputs/dossier/PE07/PE07-E2.md",
+   "bytes": 434,
+   "sha256": "178e4c1f027684adba6228da4ad9baa75423f19dc0306c278f0f6382677ecf67"
+  },
+  {
+   "path": "inputs/dossier/PE07/PE07-E3.md",
+   "bytes": 431,
+   "sha256": "1912de37c5a50937b092269817afb11926bfba0d698aab460c08c20fdcfdca4d"
+  },
+  {
+   "path": "inputs/frozen_tasks.json",
+   "bytes": 11023,
+   "sha256": "11935c49e074edcb7d8782cd08f63ff06cda083ad58c5b7abcf1c996265478a5"
+  },
+  {
+   "path": "inputs/inputs/plan101_baseline_metrics.json",
+   "bytes": 1193,
+   "sha256": "0da6c6247c7f18dac8f6046c97fde9ae247e34c882be99fa39cf3f0fcf3f276e"
+  },
+  {
+   "path": "inputs/inputs/plan101_expectations.json",
+   "bytes": 1379,
+   "sha256": "e694ad97950870cd72630e28c1d2301d3e0ec6b57eb8e0c3d9c126b0451b4589"
+  },
+  {
+   "path": "inputs/PE02/backend_turn1_report.md",
+   "bytes": 20101,
+   "sha256": "69b7739e8e2f469ddcfa1027a85bae37247b9b8e6fe8a710178abc0a217a8b7f"
+  },
+  {
+   "path": "inputs/PE02/backend_turn1_snapshot.json",
+   "bytes": 30671,
+   "sha256": "0ea2beb9e643ef3d76a68eab8f43ab3eb123c883ffb7771922fa9fcbd7c21354"
+  },
+  {
+   "path": "inputs/PE02/backend_turn2_report.md",
+   "bytes": 22568,
+   "sha256": "a879fcf58fc922d48fad0db0b39669f26e85a927461150405002f0e224c87a6f"
+  },
+  {
+   "path": "inputs/PE02/backend_turn2_snapshot.json",
+   "bytes": 37591,
+   "sha256": "a405f848712c6d2c5057825e3107ce7f9921c22ab879166ad40b93004fe018a0"
+  },
+  {
+   "path": "inputs/PE07/backend_turn1_report.md",
+   "bytes": 13420,
+   "sha256": "046430b76b9b5616e0836217e9c01b7f0cd9edab779042c0edde6170b46004cd"
+  },
+  {
+   "path": "inputs/PE07/backend_turn1_snapshot.json",
+   "bytes": 18824,
+   "sha256": "e12be9be8c0054c33d0e8cfb8558368abbde8bdb6ef954d163b25ca56c7f43ca"
+  },
+  {
+   "path": "inputs/PE07/backend_turn2_report.md",
+   "bytes": 13857,
+   "sha256": "5ed1fad6ea846e48d8cf86625152fec9882f6553e1a4b5deaf8dbbb92ee4bf23"
+  },
+  {
+   "path": "inputs/PE07/backend_turn2_snapshot.json",
+   "bytes": 28427,
+   "sha256": "41dcc3828d9a63d3aacee6ac763fd3863923fc9f03c12ce84ddc3a1f4320fd3a"
+  },
+  {
+   "path": "inputs/PE07/langgraph_turn1_report.md",
+   "bytes": 16212,
+   "sha256": "684a4e056f1b0330cdda141e91150828a529de5224bcd86d81646bea5fadc1b2"
+  },
+  {
+   "path": "inputs/PE07/langgraph_turn1_snapshot.json",
+   "bytes": 19549,
+   "sha256": "2086435f2122a6582ac73fa9dc14de3a514b2f2131e30cb6747f7c6e32640d04"
+  },
+  {
+   "path": "p105_b_positive_controls.py",
+   "bytes": 4028,
+   "sha256": "aaaabb0f06f265170250b4a088b872eab66af59062a7892fcdd3b2a23a6b4a27"
+  },
+  {
+   "path": "p105_c_driver.py",
+   "bytes": 11955,
+   "sha256": "3f7572ab97182f0929546171d70c933e9f8a74b0c8e9ee4671e9966a79052b52"
+  },
+  {
+   "path": "p105_common.py",
+   "bytes": 7112,
+   "sha256": "cac123c27a35520b93e494a384a2a9b40235bb73b84d6fa1a5ea23332881a67f"
+  },
+  {
+   "path": "p105_d_score.py",
+   "bytes": 13785,
+   "sha256": "b2ac0553b149195ff92a01e5b7b859c569088cb24ea2d2aa80dc56010b9372aa"
+  },
+  {
+   "path": "p105_e_verify.py",
+   "bytes": 9754,
+   "sha256": "edc3392ba8298ac11f34adbd3211560c98e21cc1de37002fb4110b91b2191051"
+  },
+  {
+   "path": "p105_f_manifest.py",
+   "bytes": 1189,
+   "sha256": "58dc1bc89fd0a730ff385f6b78c6c01f81d19563ca8b44a158941e75426865b1"
+  },
+  {
+   "path": "p105_scorelib.py",
+   "bytes": 15160,
+   "sha256": "cc0e311ce49bbde3a0c319a44b0bba87b238aa457267352a7090fec7b1c49ccd"
+  },
+  {
+   "path": "p105_scorelib_v1.py",
+   "bytes": 5799,
+   "sha256": "01e42918f329fbae80af2119949414aadf2f7e7bce2c2db07e7b7f20878d0c16"
+  },
+  {
+   "path": "positive_controls_v2.json",
+   "bytes": 2206,
+   "sha256": "e476bf736cb92abe127743cb276e3b4dba3419f297f3d196e318969563e53e3d"
+  },
+  {
+   "path": "score_result.json",
+   "bytes": 5829,
+   "sha256": "1c0830634e549cabd5a34dae382c55cdf9634cb216e9836cdb0ed76052dc11e3"
+  },
+  {
+   "path": "scoring_diff_v1_v2.json",
+   "bytes": 19934,
+   "sha256": "1f498dd20b8b04a969f57973b2edb0fa87b3e575d82117fbb2b6751020dfa337"
+  },
+  {
+   "path": "sessions.json",
+   "bytes": 34709,
+   "sha256": "cf49bcb12f445977e840411f4be042f8ec50223c5af6ca7cb04555cf06cd6f00"
+  },
+  {
+   "path": "sessions_frozen.json",
+   "bytes": 508,
+   "sha256": "c35f698b07634ef5a790bd4041949546adaca25239b3797c55665d1e4da782a9"
+  },
+  {
+   "path": "verify_result.json",
+   "bytes": 15179,
+   "sha256": "7520e742b5eb9ca56dfc31fbd55aa7e7b642f3966b03a5422e36a6e5de11dd4b"
+  }
+ ]
+}

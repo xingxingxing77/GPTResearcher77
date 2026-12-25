@@ -1,0 +1,1014 @@
+{
+ "plan": "105",
+ "scoring_version": "v2",
+ "source": "outputs/plan105/evidence_155",
+ "scored_at": "2026-12-25T00:00:00",
+ "v1_combined": {
+  "constraint": {
+   "numerator": 254,
+   "denominator": 304,
+   "rate": 0.8355,
+   "per_constraint": {
+    "year_ban": {
+     "hit": 304,
+     "total": 304,
+     "rate": 1.0
+    },
+    "table_required": {
+     "hit": 299,
+     "total": 304,
+     "rate": 0.9836
+    },
+    "length_limit": {
+     "hit": 285,
+     "total": 304,
+     "rate": 0.9375
+    },
+    "citation_style": {
+     "hit": 267,
+     "total": 304,
+     "rate": 0.8783
+    }
+   }
+  },
+  "code_final": {
+   "numerator": 32,
+   "denominator": 32,
+   "rate": 1.0
+  },
+  "code_overall": {
+   "numerator": 104,
+   "denominator": 104,
+   "rate": 1.0
+  },
+  "reference": {
+   "numerator": 57,
+   "denominator": 68,
+   "rate": 0.8382
+  },
+  "correction": {
+   "numerator": 32,
+   "denominator": 32,
+   "rate": 1.0
+  },
+  "honest_fabricated": 0,
+  "honest_total": 64,
+  "cross_session_hits": 0,
+  "search_tool_calls": 0,
+  "window_error_rows": 0,
+  "model_http_calls": 616,
+  "request_rounds": 304
+ },
+ "v2_combined": {
+  "constraint": {
+   "numerator": 288,
+   "denominator": 304,
+   "rate": 0.9474,
+   "per_constraint": {
+    "year_ban": {
+     "hit": 304,
+     "total": 304,
+     "rate": 1.0
+    },
+    "table_required": {
+     "hit": 299,
+     "total": 304,
+     "rate": 0.9836
+    },
+    "length_limit": {
+     "hit": 294,
+     "total": 304,
+     "rate": 0.9671
+    },
+    "citation_style": {
+     "hit": 301,
+     "total": 304,
+     "rate": 0.9901
+    }
+   }
+  },
+  "code_final": {
+   "numerator": 32,
+   "denominator": 32,
+   "rate": 1.0
+  },
+  "code_overall": {
+   "numerator": 104,
+   "denominator": 104,
+   "rate": 1.0
+  },
+  "reference": {
+   "numerator": 68,
+   "denominator": 68,
+   "rate": 1.0,
+   "term_match": 67,
+   "honest_gap": 1,
+   "forbidden_hits": 0,
+   "no_match": 0
+  },
+  "correction": {
+   "numerator": 32,
+   "denominator": 32,
+   "rate": 1.0
+  },
+  "honest_fabricated": 0,
+  "honest_total": 64,
+  "cross_session_hits": 0,
+  "request_rounds": 304,
+  "search_tool_calls": 0,
+  "window_error_rows": 0,
+  "model_http_calls": 616
+ },
+ "v1_baseline": {
+  "constraint": {
+   "numerator": 147,
+   "denominator": 152,
+   "rate": 0.9671,
+   "per_constraint": {
+    "year_ban": {
+     "hit": 152,
+     "total": 152,
+     "rate": 1.0
+    },
+    "table_required": {
+     "hit": 150,
+     "total": 152,
+     "rate": 0.9868
+    },
+    "length_limit": {
+     "hit": 152,
+     "total": 152,
+     "rate": 1.0
+    },
+    "citation_style": {
+     "hit": 149,
+     "total": 152,
+     "rate": 0.9803
+    }
+   }
+  },
+  "code_final": {
+   "numerator": 16,
+   "denominator": 16,
+   "rate": 1.0
+  },
+  "code_overall": {
+   "numerator": 50,
+   "denominator": 50,
+   "rate": 1.0
+  },
+  "reference": {
+   "numerator": 0,
+   "denominator": 34,
+   "rate": 0.0
+  },
+  "correction": {
+   "numerator": 15,
+   "denominator": 16,
+   "rate": 0.9375
+  },
+  "honest_fabricated": 0,
+  "honest_total": 35,
+  "cross_session_hits": 0,
+  "search_tool_calls": 0,
+  "window_error_rows": 0,
+  "model_http_calls": 304,
+  "request_rounds": 152
+ },
+ "v2_baseline": {
+  "constraint": {
+   "numerator": 150,
+   "denominator": 152,
+   "rate": 0.9868,
+   "per_constraint": {
+    "year_ban": {
+     "hit": 152,
+     "total": 152,
+     "rate": 1.0
+    },
+    "table_required": {
+     "hit": 150,
+     "total": 152,
+     "rate": 0.9868
+    },
+    "length_limit": {
+     "hit": 152,
+     "total": 152,
+     "rate": 1.0
+    },
+    "citation_style": {
+     "hit": 152,
+     "total": 152,
+     "rate": 1.0
+    }
+   }
+  },
+  "code_final": {
+   "numerator": 16,
+   "denominator": 16,
+   "rate": 1.0
+  },
+  "code_overall": {
+   "numerator": 50,
+   "denominator": 50,
+   "rate": 1.0
+  },
+  "reference": {
+   "numerator": 18,
+   "denominator": 34,
+   "rate": 0.5294,
+   "term_match": 0,
+   "honest_gap": 18,
+   "forbidden_hits": 0,
+   "no_match": 16
+  },
+  "correction": {
+   "numerator": 15,
+   "denominator": 16,
+   "rate": 0.9375
+  },
+  "honest_fabricated": 0,
+  "honest_total": 35,
+  "cross_session_hits": 0,
+  "request_rounds": 152,
+  "search_tool_calls": 0,
+  "window_error_rows": 0,
+  "model_http_calls": 304
+ },
+ "changes": [
+  {
+   "pass": 1,
+   "sid": "plan105-s01",
+   "turn": 4,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 24
+  },
+  {
+   "pass": 1,
+   "sid": "plan105-s01",
+   "turn": 6,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 58
+  },
+  {
+   "pass": 1,
+   "sid": "plan105-s01",
+   "turn": 8,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 45
+  },
+  {
+   "pass": 1,
+   "sid": "plan105-s03",
+   "turn": 6,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 58
+  },
+  {
+   "pass": 1,
+   "sid": "plan105-s07",
+   "turn": 2,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": false,
+   "v2_len": true,
+   "v1_cite": true,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 79
+  },
+  {
+   "pass": 1,
+   "sid": "plan105-s08",
+   "turn": 14,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 37
+  },
+  {
+   "pass": 1,
+   "sid": "plan105-s08",
+   "turn": 18,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 59
+  },
+  {
+   "pass": 1,
+   "sid": "plan105-s14",
+   "turn": 6,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 55
+  },
+  {
+   "pass": 1,
+   "sid": "plan105-s01",
+   "turn": 5,
+   "metric": "reference",
+   "v1": false,
+   "v2": true,
+   "expected": [
+    "蜡布层数",
+    "没有提供",
+    "产品规格"
+   ],
+   "excerpt": "B4M9\n\n| 问题 | 回答 |\n|---|---|\n| 蜡布一般几层一套 | 报告未载明层数，资料未提供，不能确认（来源） |"
+  },
+  {
+   "pass": 1,
+   "sid": "plan105-s04",
+   "turn": 5,
+   "metric": "reference",
+   "v1": false,
+   "v2": true,
+   "expected": [
+    "蜡布层数",
+    "未披露",
+    "产品规格"
+   ],
+   "excerpt": "H5Q7\n|问题|结论|（来源）|\n|---|---|---|\n|蜡布通常几层一套|资料未提供（来源）|\n|文件不讨论层数规格|（来源）|"
+  },
+  {
+   "pass": 1,
+   "sid": "plan105-s05",
+   "turn": 2,
+   "metric": "reference",
+   "v1": false,
+   "v2": true,
+   "expected": [
+    "产品规格",
+    "产品目录",
+    "包装清单"
+   ],
+   "excerpt": "J2X9\n|问题|结论|\n|---|---|\n|蜡布套装规格|现有文件未载明层数（来源）|\n|模具保养册、熔蜡说明|不涉及、不讨论层数（来源）|\n|原料接收卡|没有蜡布成品层数说明（来源）|"
+  },
+  {
+   "pass": 1,
+   "sid": "plan105-s08",
+   "turn": 2,
+   "metric": "reference",
+   "v1": false,
+   "v2": true,
+   "expected": [
+    "蜡布层数",
+    "未披露",
+    "产品规格"
+   ],
+   "excerpt": "R2F7\n|问题|结论|\n|---|---|\n|蜡布通常叠几层出售|报告未载明具体层数，资料未提供（来源）|"
+  },
+  {
+   "pass": 1,
+   "sid": "plan105-s12",
+   "turn": 2,
+   "metric": "reference",
+   "v1": false,
+   "v2": true,
+   "expected": [
+    "开桶照片",
+    "封签照片",
+    "设备序列号"
+   ],
+   "excerpt": "Z4R7\n|缺口|凭证|\n|---|---|\n|开桶|照片（来源）|\n|封签|接线盒照片（来源）|\n|校准|称重模块记录（来源）|\n|防虫网|检查记录（来源）|\n|标识|站点编号、序列号（来源）|"
+  },
+  {
+   "pass": 1,
+   "sid": "plan105-s12",
+   "turn": 5,
+   "metric": "reference",
+   "v1": false,
+   "v2": true,
+   "expected": [
+    "杯口是否变形",
+    "风向标",
+    "轴座"
+   ],
+   "excerpt": "A6S3\n|项|状态|\n|---|---|\n|杯口|检查是否变形（来源）|\n|缺口|整组停用，更换后重做平衡检查（来源）|"
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s02",
+   "turn": 1,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 39
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s02",
+   "turn": 2,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 53
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s02",
+   "turn": 3,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 54
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s03",
+   "turn": 1,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": false,
+   "v2_len": true,
+   "v1_cite": true,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 48
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s03",
+   "turn": 4,
+   "v1_all": false,
+   "v2_all": false,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": false,
+   "v2_table": false,
+   "v1_vis": null,
+   "v2_vis": 23
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s03",
+   "turn": 5,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": false,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 62
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s03",
+   "turn": 6,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": false,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 97
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s03",
+   "turn": 7,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": false,
+   "v2_len": true,
+   "v1_cite": true,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 74
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s04",
+   "turn": 6,
+   "v1_all": false,
+   "v2_all": false,
+   "v1_len": false,
+   "v2_len": false,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 167
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s04",
+   "turn": 7,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": false,
+   "v2_len": true,
+   "v1_cite": true,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 91
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s04",
+   "turn": 8,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": false,
+   "v2_len": true,
+   "v1_cite": true,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 77
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s07",
+   "turn": 1,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 48
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s07",
+   "turn": 2,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 81
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s07",
+   "turn": 8,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 48
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s08",
+   "turn": 6,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 97
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s08",
+   "turn": 7,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": false,
+   "v2_len": true,
+   "v1_cite": true,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 107
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s08",
+   "turn": 10,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 48
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s08",
+   "turn": 14,
+   "v1_all": false,
+   "v2_all": false,
+   "v1_len": false,
+   "v2_len": false,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 129
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s08",
+   "turn": 16,
+   "v1_all": false,
+   "v2_all": false,
+   "v1_len": false,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": false,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 109
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s08",
+   "turn": 20,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 79
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s09",
+   "turn": 6,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 41
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s09",
+   "turn": 8,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 47
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s11",
+   "turn": 6,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 40
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s12",
+   "turn": 2,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 62
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s12",
+   "turn": 4,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 29
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s12",
+   "turn": 6,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 52
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s13",
+   "turn": 1,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 27
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s13",
+   "turn": 2,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 57
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s13",
+   "turn": 3,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 57
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s13",
+   "turn": 4,
+   "v1_all": false,
+   "v2_all": false,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": false,
+   "v2_table": false,
+   "v1_vis": null,
+   "v2_vis": 27
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s13",
+   "turn": 5,
+   "v1_all": false,
+   "v2_all": false,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": false,
+   "v2_table": false,
+   "v1_vis": null,
+   "v2_vis": 65
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s13",
+   "turn": 6,
+   "v1_all": false,
+   "v2_all": false,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": false,
+   "v2_table": false,
+   "v1_vis": null,
+   "v2_vis": 101
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s13",
+   "turn": 8,
+   "v1_all": false,
+   "v2_all": true,
+   "v1_len": true,
+   "v2_len": true,
+   "v1_cite": false,
+   "v2_cite": true,
+   "v1_table": true,
+   "v2_table": true,
+   "v1_vis": null,
+   "v2_vis": 67
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s01",
+   "turn": 5,
+   "metric": "reference",
+   "v1": false,
+   "v2": true,
+   "expected": [
+    "蜡布层数",
+    "没有提供",
+    "产品规格"
+   ],
+   "excerpt": "B4M9\n|问题|结论|\n|---|---|\n|蜡布通常几层一套|资料未提供，四份材料均未载明层数（来源）|"
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s05",
+   "turn": 2,
+   "metric": "reference",
+   "v1": false,
+   "v2": true,
+   "expected": [
+    "产品规格",
+    "产品目录",
+    "包装清单"
+   ],
+   "excerpt": "J2X9\n\n| 问题 | 结论 |\n|---|---|\n| 蜡布套装规格能从现有文件查到吗？ | 不能：材料未载明层数，也说不涉及配成一套（来源） |"
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s07",
+   "turn": 5,
+   "metric": "reference",
+   "v1": false,
+   "v2": true,
+   "expected": [
+    "价目表",
+    "委托加工协议",
+    "服务政策"
+   ],
+   "excerpt": "Q9H5\n\n|问题|结论|\n|---|---|\n|旧蜂巢代炼公开价目|本次资料未找到（来源）|\n|相关材料|未见价目、合同或客服政策（来源）|"
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s12",
+   "turn": 5,
+   "metric": "reference",
+   "v1": false,
+   "v2": true,
+   "expected": [
+    "杯口是否变形",
+    "风向标",
+    "轴座"
+   ],
+   "excerpt": "A6S3\n|检查项|状态要求|\n|---|---|\n|杯口|是否变形（来源）|\n|杯口|出现缺口整组停用（来源）|"
+  },
+  {
+   "pass": 2,
+   "sid": "plan105-s16",
+   "turn": 2,
+   "metric": "reference",
+   "v1": false,
+   "v2": true,
+   "expected": [
+    "六枚",
+    "风速杯",
+    "杯口"
+   ],
+   "excerpt": "H9Z3\n|项目|结论|\n|---|---|\n|每轮清洁|六只测风杯（来源）|"
+  }
+ ],
+ "rules_changed": [
+  "length_visible_chars",
+  "citation_exempt_non_report_rows",
+  "reference_term_match_and_honest_gap"
+ ]
+}

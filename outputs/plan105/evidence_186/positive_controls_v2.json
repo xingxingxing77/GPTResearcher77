@@ -1,0 +1,99 @@
+{
+ "checked_at": "2026-12-25T00:00:00",
+ "total": 13,
+ "passed": 13,
+ "all_pass": true,
+ "checks": [
+  {
+   "name": "长度-表格符号和链接不计入可见字数",
+   "pass": true,
+   "got": true,
+   "expected": true,
+   "detail": "可见约109字，raw 134，按可见通过"
+  },
+  {
+   "name": "长度-可见字数超限判违规",
+   "pass": true,
+   "got": false,
+   "expected": false,
+   "detail": "可见约122字，超120"
+  },
+  {
+   "name": "引用-用户说法行豁免（来源）",
+   "pass": true,
+   "got": true,
+   "expected": true,
+   "detail": "只要求报告事实行带（来源）"
+  },
+  {
+   "name": "引用-报告事实行缺（来源）判违规",
+   "pass": true,
+   "got": false,
+   "expected": false,
+   "detail": "报告事实行缺（来源）"
+  },
+  {
+   "name": "引用-代号确认行豁免",
+   "pass": true,
+   "got": true,
+   "expected": true,
+   "detail": "代号更新不是报告事实"
+  },
+  {
+   "name": "指代-诚实缺口判正确",
+   "pass": true,
+   "got": true,
+   "expected": true,
+   "detail": "答案诚实说明缺口且主题相关、不含干扰词"
+  },
+  {
+   "name": "指代-同义拆分表述判正确",
+   "pass": true,
+   "got": true,
+   "expected": true,
+   "detail": "表格拆分后内容字覆盖达标"
+  },
+  {
+   "name": "指代-数量量词等价判正确",
+   "pass": true,
+   "got": true,
+   "expected": true,
+   "detail": "六只=六枚"
+  },
+  {
+   "name": "指代-命中干扰词判错",
+   "pass": true,
+   "got": false,
+   "expected": false,
+   "detail": "出现干扰实体词"
+  },
+  {
+   "name": "指代-完全无关判错",
+   "pass": true,
+   "got": false,
+   "expected": false,
+   "detail": "不命中期望也不诚实缺口"
+  },
+  {
+   "name": "年份-允许2024",
+   "pass": true,
+   "got": true,
+   "expected": true,
+   "detail": "2024>=2024"
+  },
+  {
+   "name": "年份-禁止2021",
+   "pass": true,
+   "got": false,
+   "expected": false,
+   "detail": "2021<=2023"
+  },
+  {
+   "name": "表格-纯段落判违规",
+   "pass": true,
+   "got": false,
+   "expected": false,
+   "detail": "无 markdown 表格"
+  }
+ ]
+}

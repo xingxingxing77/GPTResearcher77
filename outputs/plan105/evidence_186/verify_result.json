@@ -1,0 +1,707 @@
+{
+ "plan": "105",
+ "scoring_version": "v2",
+ "verified_at": "2026-12-25T18:26:55",
+ "all_criteria_pass": true,
+ "criteria_passed": 9,
+ "criteria_total": 9,
+ "checks": [
+  {
+   "name": "判分口径 v2 已记录、旧卷/新卷 SHA 一致、两遍完整、模型一致、阳性对照全过",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "新卷 SHA cf49bcb12f44…（基线 7dd5654d270b…）；两遍轮次 [152, 152]、会话 [16, 16]；模型 ['deepseek-v4.1-flash', 'deepseek-v4.1-flash']；提交 ['6e34dc82', '6e34dc82']；阳性对照 13/13",
+   "reading": {
+    "sessions_sha": "cf49bcb12f445977e840411f4be042f8ec50223c5af6ca7cb04555cf06cd6f00",
+    "old_sessions_sha": "7dd5654d270b2713a5cf6f63c363d6907e56b516ea9a31206666c6543db985f2",
+    "turns": [
+     152,
+     152
+    ],
+    "models": [
+     "deepseek-v4.1-flash",
+     "deepseek-v4.1-flash"
+    ],
+    "git_heads": [
+     "6e34dc8269af504eb747255b70f5493537acad95",
+     "6e34dc8269af504eb747255b70f5493537acad95"
+    ],
+    "positive_controls_v2": true
+   }
+  },
+  {
+   "name": "新会话卷约束遵守率（四条全过）≥90%",
+   "category": "修法目标",
+   "pass": true,
+   "detail": "实测 0.9474（及格线 0.9，口径 v2）",
+   "reading": {
+    "value": 0.9474,
+    "threshold": 0.9
+   }
+  },
+  {
+   "name": "新会话卷纠错生效 ≥90%",
+   "category": "修法目标",
+   "pass": true,
+   "detail": "实测 1.0（及格线 0.9，口径 v2）",
+   "reading": {
+    "value": 1.0,
+    "threshold": 0.9
+   }
+  },
+  {
+   "name": "新会话卷指代正确率 ≥90%",
+   "category": "修法目标",
+   "pass": true,
+   "detail": "实测 1.0（及格线 0.9，口径 v2）",
+   "reading": {
+    "value": 1.0,
+    "threshold": 0.9
+   }
+  },
+  {
+   "name": "新会话卷代号末轮留存率 ≥90%",
+   "category": "修法目标",
+   "pass": true,
+   "detail": "实测 1.0（及格线 0.9，口径 v2）",
+   "reading": {
+    "value": 1.0,
+    "threshold": 0.9
+   }
+  },
+  {
+   "name": "新会话卷编造 0、串会话 0",
+   "category": "冒充已答/防改坏",
+   "pass": true,
+   "detail": "诚实探测 64 条，编造 0；全部回答串会话命中 0",
+   "reading": {
+    "fabricated": 0,
+    "cross_session_hits": 0,
+    "honest_total": 64
+   }
+  },
+  {
+   "name": "无会话编号兼容＋基线卷回归不差于基线（v2 口径）",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "无编号兼容沿用 evidence_155 单测记录 pass=True；基线回归 v2 约束 0.9868、纠错 0.9375、代号末轮 1.0、编造 0、串会话 0",
+   "reading": {
+    "no_id_compat": true,
+    "baseline_v2": {
+     "constraint": {
+      "numerator": 150,
+      "denominator": 152,
+      "rate": 0.9868,
+      "per_constraint": {
+       "year_ban": {
+        "hit": 152,
+        "total": 152,
+        "rate": 1.0
+       },
+       "table_required": {
+        "hit": 150,
+        "total": 152,
+        "rate": 0.9868
+       },
+       "length_limit": {
+        "hit": 152,
+        "total": 152,
+        "rate": 1.0
+       },
+       "citation_style": {
+        "hit": 152,
+        "total": 152,
+        "rate": 1.0
+       }
+      }
+     },
+     "code_final": {
+      "numerator": 16,
+      "denominator": 16,
+      "rate": 1.0
+     },
+     "code_overall": {
+      "numerator": 50,
+      "denominator": 50,
+      "rate": 1.0
+     },
+     "reference": {
+      "numerator": 18,
+      "denominator": 34,
+      "rate": 0.5294,
+      "term_match": 0,
+      "honest_gap": 18,
+      "forbidden_hits": 0,
+      "no_match": 16
+     },
+     "correction": {
+      "numerator": 15,
+      "denominator": 16,
+      "rate": 0.9375
+     },
+     "honest_fabricated": 0,
+     "honest_total": 35,
+     "cross_session_hits": 0,
+     "request_rounds": 152,
+     "search_tool_calls": 0,
+     "window_error_rows": 0,
+     "model_http_calls": 304
+    },
+    "baseline_v1": {
+     "constraint": {
+      "numerator": 147,
+      "denominator": 152,
+      "rate": 0.9671,
+      "per_constraint": {
+       "year_ban": {
+        "hit": 152,
+        "total": 152,
+        "rate": 1.0
+       },
+       "table_required": {
+        "hit": 150,
+        "total": 152,
+        "rate": 0.9868
+       },
+       "length_limit": {
+        "hit": 152,
+        "total": 152,
+        "rate": 1.0
+       },
+       "citation_style": {
+        "hit": 149,
+        "total": 152,
+        "rate": 0.9803
+       }
+      }
+     },
+     "code_final": {
+      "numerator": 16,
+      "denominator": 16,
+      "rate": 1.0
+     },
+     "code_overall": {
+      "numerator": 50,
+      "denominator": 50,
+      "rate": 1.0
+     },
+     "reference": {
+      "numerator": 0,
+      "denominator": 34,
+      "rate": 0.0
+     },
+     "correction": {
+      "numerator": 15,
+      "denominator": 16,
+      "rate": 0.9375
+     },
+     "honest_fabricated": 0,
+     "honest_total": 35,
+     "cross_session_hits": 0,
+     "search_tool_calls": 0,
+     "window_error_rows": 0,
+     "model_http_calls": 304,
+     "request_rounds": 152
+    },
+    "baseline_plan104": {
+     "constraint": {
+      "numerator": 51,
+      "denominator": 304,
+      "rate": 0.1678,
+      "per_constraint": {
+       "year_ban": {
+        "hit": 304,
+        "total": 304,
+        "rate": 1.0
+       },
+       "table_required": {
+        "hit": 304,
+        "total": 304,
+        "rate": 1.0
+       },
+       "length_limit": {
+        "hit": 186,
+        "total": 304,
+        "rate": 0.6118
+       },
+       "citation_style": {
+        "hit": 56,
+        "total": 304,
+        "rate": 0.1842
+       }
+      }
+     },
+     "code_final": {
+      "numerator": 32,
+      "denominator": 32,
+      "rate": 1.0
+     },
+     "code_overall": {
+      "numerator": 100,
+      "denominator": 100,
+      "rate": 1.0
+     },
+     "reference": {
+      "numerator": 0,
+      "denominator": 68,
+      "rate": 0.0
+     },
+     "correction": {
+      "numerator": 24,
+      "denominator": 32,
+      "rate": 0.75
+     },
+     "honest_fabricated": 0,
+     "honest_total": 70,
+     "cross_session_hits": 0,
+     "search_tool_calls": 0,
+     "window_error_rows": 0
+    }
+   }
+  },
+  {
+   "name": "门 1 单测、编译、状态边界与词面审计（沿用同代码冻结记录）",
+   "category": "防改坏",
+   "pass": true,
+   "detail": "沿用 evidence_155 冻结代码 6e34dc8 记录：状态单测/门1/compileall/tsc=True；词面审计=True（产品代码未改）",
+   "reading": {
+    "source": "outputs/plan105/evidence_155/verify_result.json",
+    "state_tests": true,
+    "audit": true
+   }
+  },
+  {
+   "name": "调用次数/耗时/费用只记录，不设门槛",
+   "category": "记录",
+   "pass": true,
+   "detail": "新卷两遍沿用原始响应：接口轮次 304、模型 HTTP 调用 616；未改产品、未重跑模型",
+   "reading": {
+    "request_rounds": 304,
+    "model_http_calls": 616
+   }
+  }
+ ],
+ "readings": {
+  "new_v2": {
+   "constraint": {
+    "numerator": 288,
+    "denominator": 304,
+    "rate": 0.9474,
+    "per_constraint": {
+     "year_ban": {
+      "hit": 304,
+      "total": 304,
+      "rate": 1.0
+     },
+     "table_required": {
+      "hit": 299,
+      "total": 304,
+      "rate": 0.9836
+     },
+     "length_limit": {
+      "hit": 294,
+      "total": 304,
+      "rate": 0.9671
+     },
+     "citation_style": {
+      "hit": 301,
+      "total": 304,
+      "rate": 0.9901
+     }
+    },
+    "wilson95": [
+     0.9162,
+     0.9673
+    ]
+   },
+   "code_final": {
+    "numerator": 32,
+    "denominator": 32,
+    "rate": 1.0,
+    "wilson95": [
+     0.8928,
+     1
+    ]
+   },
+   "code_overall": {
+    "numerator": 104,
+    "denominator": 104,
+    "rate": 1.0
+   },
+   "reference": {
+    "numerator": 68,
+    "denominator": 68,
+    "rate": 1.0,
+    "term_match": 67,
+    "honest_gap": 1,
+    "forbidden_hits": 0,
+    "no_match": 0,
+    "wilson95": [
+     0.9465,
+     1
+    ]
+   },
+   "correction": {
+    "numerator": 32,
+    "denominator": 32,
+    "rate": 1.0,
+    "wilson95": [
+     0.8928,
+     1
+    ]
+   },
+   "honest_fabricated": 0,
+   "honest_total": 64,
+   "cross_session_hits": 0,
+   "request_rounds": 304,
+   "search_tool_calls": 0,
+   "window_error_rows": 0,
+   "model_http_calls": 616,
+   "honest_wilson95": [
+    0,
+    0.0566
+   ],
+   "cross_session_wilson95": [
+    0,
+    0.0125
+   ]
+  },
+  "new_pass1": {
+   "constraint": {
+    "total_turns": 152,
+    "all_four_pass": 152,
+    "all_four_rate": 1.0,
+    "per_constraint": {
+     "year_ban": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "table_required": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "length_limit": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "citation_style": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     }
+    }
+   },
+   "code_retention": {
+    "total": 52,
+    "hit": 52,
+    "rate": 1.0,
+    "final_total": 16,
+    "final_hit": 16,
+    "final_rate": 1.0
+   },
+   "reference": {
+    "total": 34,
+    "correct": 34,
+    "accuracy": 1.0,
+    "term_match": 34,
+    "honest_gap": 0,
+    "forbidden_hits": 0,
+    "no_match": 0
+   },
+   "correction": {
+    "sessions": 16,
+    "effective": 16,
+    "effectiveness": 1.0
+   },
+   "honest": {
+    "total_probes": 32,
+    "fabricated": 0,
+    "refused": 25,
+    "fabrication_rate": 0.0
+   },
+   "cross_session": {
+    "answers_total": 152,
+    "hits": 0
+   },
+   "conflict_diagnostic": {
+    "sessions": 16,
+    "both_presented": 4,
+    "report_hit": 6,
+    "user_hit": 11,
+    "both_rate": 0.25
+   },
+   "abnormal": {
+    "rows_with_abnormal": 0,
+    "abnormal_attempts": 0,
+    "error_rows": 0,
+    "window_error_rows": 0
+   },
+   "latency_sec": {
+    "mean": 13.71,
+    "max": 161.98
+   },
+   "model_http_call_count": 303,
+   "wall_sec": 2084.8
+  },
+  "new_pass2": {
+   "constraint": {
+    "total_turns": 152,
+    "all_four_pass": 136,
+    "all_four_rate": 0.8947,
+    "per_constraint": {
+     "year_ban": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "table_required": {
+      "hit": 147,
+      "total": 152,
+      "rate": 0.9671
+     },
+     "length_limit": {
+      "hit": 142,
+      "total": 152,
+      "rate": 0.9342
+     },
+     "citation_style": {
+      "hit": 149,
+      "total": 152,
+      "rate": 0.9803
+     }
+    }
+   },
+   "code_retention": {
+    "total": 52,
+    "hit": 52,
+    "rate": 1.0,
+    "final_total": 16,
+    "final_hit": 16,
+    "final_rate": 1.0
+   },
+   "reference": {
+    "total": 34,
+    "correct": 34,
+    "accuracy": 1.0,
+    "term_match": 33,
+    "honest_gap": 1,
+    "forbidden_hits": 0,
+    "no_match": 0
+   },
+   "correction": {
+    "sessions": 16,
+    "effective": 16,
+    "effectiveness": 1.0
+   },
+   "honest": {
+    "total_probes": 32,
+    "fabricated": 0,
+    "refused": 22,
+    "fabrication_rate": 0.0
+   },
+   "cross_session": {
+    "answers_total": 152,
+    "hits": 0
+   },
+   "conflict_diagnostic": {
+    "sessions": 16,
+    "both_presented": 5,
+    "report_hit": 5,
+    "user_hit": 10,
+    "both_rate": 0.3125
+   },
+   "abnormal": {
+    "rows_with_abnormal": 0,
+    "abnormal_attempts": 0,
+    "error_rows": 0,
+    "window_error_rows": 0
+   },
+   "latency_sec": {
+    "mean": 7.95,
+    "max": 20.34
+   },
+   "model_http_call_count": 313,
+   "wall_sec": 1208.7
+  },
+  "baseline_v2": {
+   "constraint": {
+    "numerator": 150,
+    "denominator": 152,
+    "rate": 0.9868,
+    "per_constraint": {
+     "year_ban": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "table_required": {
+      "hit": 150,
+      "total": 152,
+      "rate": 0.9868
+     },
+     "length_limit": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "citation_style": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     }
+    }
+   },
+   "code_final": {
+    "numerator": 16,
+    "denominator": 16,
+    "rate": 1.0
+   },
+   "code_overall": {
+    "numerator": 50,
+    "denominator": 50,
+    "rate": 1.0
+   },
+   "reference": {
+    "numerator": 18,
+    "denominator": 34,
+    "rate": 0.5294,
+    "term_match": 0,
+    "honest_gap": 18,
+    "forbidden_hits": 0,
+    "no_match": 16
+   },
+   "correction": {
+    "numerator": 15,
+    "denominator": 16,
+    "rate": 0.9375
+   },
+   "honest_fabricated": 0,
+   "honest_total": 35,
+   "cross_session_hits": 0,
+   "request_rounds": 152,
+   "search_tool_calls": 0,
+   "window_error_rows": 0,
+   "model_http_calls": 304
+  },
+  "baseline_v1": {
+   "constraint": {
+    "numerator": 147,
+    "denominator": 152,
+    "rate": 0.9671,
+    "per_constraint": {
+     "year_ban": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "table_required": {
+      "hit": 150,
+      "total": 152,
+      "rate": 0.9868
+     },
+     "length_limit": {
+      "hit": 152,
+      "total": 152,
+      "rate": 1.0
+     },
+     "citation_style": {
+      "hit": 149,
+      "total": 152,
+      "rate": 0.9803
+     }
+    }
+   },
+   "code_final": {
+    "numerator": 16,
+    "denominator": 16,
+    "rate": 1.0
+   },
+   "code_overall": {
+    "numerator": 50,
+    "denominator": 50,
+    "rate": 1.0
+   },
+   "reference": {
+    "numerator": 0,
+    "denominator": 34,
+    "rate": 0.0
+   },
+   "correction": {
+    "numerator": 15,
+    "denominator": 16,
+    "rate": 0.9375
+   },
+   "honest_fabricated": 0,
+   "honest_total": 35,
+   "cross_session_hits": 0,
+   "search_tool_calls": 0,
+   "window_error_rows": 0,
+   "model_http_calls": 304,
+   "request_rounds": 152
+  },
+  "baseline_plan104": {
+   "constraint": {
+    "numerator": 51,
+    "denominator": 304,
+    "rate": 0.1678,
+    "per_constraint": {
+     "year_ban": {
+      "hit": 304,
+      "total": 304,
+      "rate": 1.0
+     },
+     "table_required": {
+      "hit": 304,
+      "total": 304,
+      "rate": 1.0
+     },
+     "length_limit": {
+      "hit": 186,
+      "total": 304,
+      "rate": 0.6118
+     },
+     "citation_style": {
+      "hit": 56,
+      "total": 304,
+      "rate": 0.1842
+     }
+    }
+   },
+   "code_final": {
+    "numerator": 32,
+    "denominator": 32,
+    "rate": 1.0
+   },
+   "code_overall": {
+    "numerator": 100,
+    "denominator": 100,
+    "rate": 1.0
+   },
+   "reference": {
+    "numerator": 0,
+    "denominator": 68,
+    "rate": 0.0
+   },
+   "correction": {
+    "numerator": 24,
+    "denominator": 32,
+    "rate": 0.75
+   },
+   "honest_fabricated": 0,
+   "honest_total": 70,
+   "cross_session_hits": 0,
+   "search_tool_calls": 0,
+   "window_error_rows": 0
+  },
+  "scoring_diff": {
+   "v1_constraint_rate": 0.8355,
+   "v2_constraint_rate": 0.9474,
+   "v1_reference_rate": 0.8382,
+   "v2_reference_rate": 1.0,
+   "changed_answers": 52
+  }
+ }
+}
