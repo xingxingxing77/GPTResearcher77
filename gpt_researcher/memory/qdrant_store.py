@@ -529,3 +529,5 @@ class QdrantEpisodicStore:
                     wait=True,
                 )
             return total
+
+# CI 第三层触发验证：无功能改动的注释行（验证后删除该分支）
