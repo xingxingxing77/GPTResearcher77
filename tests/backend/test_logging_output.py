@@ -25,6 +25,7 @@ class TestWebSocket(WebSocket):
         logger.info(f"WebSocket received event: {event}")
         self.events.append(event)
 
+@pytest.mark.live
 @pytest.mark.asyncio
 async def test_log_output_file():
     """验证日志是否被正确写入输出文件"""

@@ -1,0 +1,438 @@
+# 四层持续集成（只做 CI：静态检查、单元测试、核心集成测试、完整集成测试）。
+# 第一层 静态与编译检查 / 第二层 单元测试 / 第三层 核心集成测试 / 第四层 完整集成测试。
+# 改动范围与是否触发第四层由 .github/scripts/ci-changes.sh 判定；
+# 合并门禁只有一个检查名 ci-gate（always() 汇总，成功或跳过算通过，失败或取消算失败）。
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+    inputs:
+      full_integration:
+        description: "是否运行第四层完整集成测试"
+        required: false
+        default: true
+        type: boolean
+  schedule:
+    - cron: "0 18 * * 0" # 北京时间周一 02:00（UTC 周日 18:00）
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHON_VERSION: "3.11"
+  # 锁文件里的 undici 8.12.3 要求 Node >= 22.19（用到 createZstdDecompress）；
+  # 本机开发是 Node 22，CI 必须与之一致，否则 next build 预渲染失败。
+  NODE_VERSION: "22"
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  # ---------- 触发判定 ----------
+  changes:
+    name: 判定改动范围与层级
+    runs-on: ubuntu-latest
+    outputs:
+      memory: ${{ steps.calc.outputs.memory }}
+      pipeline: ${{ steps.calc.outputs.pipeline }}
+      multiagent: ${{ steps.calc.outputs.multiagent }}
+      backend: ${{ steps.calc.outputs.backend }}
+      full: ${{ steps.calc.outputs.full }}
+      base: ${{ steps.calc.outputs.base }}
+      scan: ${{ steps.calc.outputs.scan }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 计算改动
+        id: calc
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          REF: ${{ github.ref }}
+          DISPATCH_FULL: ${{ github.event.inputs.full_integration || 'true' }}
+          PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: bash .github/scripts/ci-changes.sh
+
+  # ---------- 第一层：静态与编译检查（每次推送、每个合并请求） ----------
+  layer1-static:
+    name: 第一层 · 静态与编译检查
+    needs: changes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 密钥扫描（只扫本次改动新增行）
+        if: needs.changes.outputs.scan == 'diff'
+        run: bash .github/scripts/ci-gitleaks.sh "${{ needs.changes.outputs.base }}"
+      - name: 密钥扫描（全量历史）
+        if: needs.changes.outputs.scan == 'full'
+        run: bash .github/scripts/ci-gitleaks.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - name: Python 编译检查（主代码、测试代码与脚本）
+        run: |
+          python -m compileall -q \
+            gpt_researcher backend multi_agents deep_agents evals scripts tests \
+            main.py cli.py setup.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: JavaScript 语法检查
+        run: |
+          set -euo pipefail
+          git -c core.quotepath=false ls-files '*.js' | grep -v '^outputs/' | while IFS= read -r f; do
+            node --check "$f" || { echo "语法检查失败: $f"; exit 1; }
+          done
+      - name: 依赖漏洞扫描（先只报告，不阻断）
+        continue-on-error: true
+        run: |
+          python -m pip install --quiet pip-audit
+          python -m pip_audit -r requirements.txt || echo "依赖漏洞扫描发现存量告警（本次不阻断，详见日志）"
+
+  # ---------- 第二层：单元测试（每次推送、每个合并请求，不启动容器） ----------
+  layer2-unit-python:
+    name: 第二层 · 后端单元测试与打包验证
+    needs: [changes, layer1-static]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - name: 安装依赖
+        run: python -m pip install -r requirements-ci.txt
+      - name: 全量单元测试（排除联网与容器集成测试）
+        run: python -m pytest tests -m "not live and not integration" --ignore=tests/manual -q
+      - name: 打包验证（wheel + sdist）
+        run: python -m build --outdir dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gpt-researcher-dist
+          path: dist/
+          retention-days: 7
+
+  layer2-unit-frontend:
+    name: 第二层 · 前端检查、单测与构建
+    needs: [changes, layer1-static]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/nextjs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/nextjs/package-lock.json
+      - name: 固定版本安装依赖
+        run: npm ci --legacy-peer-deps
+      - name: TypeScript 编译检查
+        run: npx tsc --noEmit
+      - name: 代码检查（ESLint）
+        run: npm run lint
+      - name: 前端单元测试
+        run: npm run test:unit
+      - name: 生产构建验证
+        run: npm run build
+
+  # ---------- 第三层：核心集成测试（仅改到对应模块或共享文件） ----------
+  layer3-memory-core:
+    name: 第三层 · 记忆模块核心集成测试
+    needs: [changes, layer2-unit-python]
+    if: needs.changes.outputs.memory == 'true' && needs.changes.outputs.full != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - name: 安装依赖
+        run: python -m pip install -r requirements-ci.txt
+      - name: 预拉取测试镜像
+        run: docker pull qdrant/qdrant:v1.19.0
+      - name: 记忆模块核心集成测试（Testcontainers 自起 Qdrant）
+        run: >-
+          python -m pytest -q
+          tests/integration/test_qdrant_episodic_store_it.py
+          tests/memory/test_episodic_manager.py
+          tests/memory/test_memory_integration.py
+
+  layer3-pipeline-core:
+    name: 第三层 · 主流程核心集成测试
+    needs: [changes, layer2-unit-python]
+    if: needs.changes.outputs.pipeline == 'true' && needs.changes.outputs.full != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - name: 安装依赖
+        run: python -m pip install -r requirements-ci.txt
+      - name: 主流程核心集成测试
+        run: >-
+          python -m pytest -q
+          tests/context/test_golden_parity.py
+          tests/context/test_loop_parity.py
+          tests/stages/test_answer_gap_closure_flow.py
+          tests/stages/test_shared_fetch_flow.py
+          tests/tools/test_tool_loop.py
+          tests/working_memory/test_working_memory_session_reuse.py
+
+  layer3-multiagent-core:
+    name: 第三层 · 多智能体核心集成测试
+    needs: [changes, layer2-unit-python]
+    if: needs.changes.outputs.multiagent == 'true' && needs.changes.outputs.full != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - name: 安装依赖
+        run: python -m pip install -r requirements-ci.txt
+      - name: 多智能体核心集成测试
+        run: >-
+          python -m pytest -q
+          tests/multi_agents/test_ma_parity.py
+          tests/multi_agents/test_multi_agent_fact_loop.py
+          tests/multi_agents/test_multi_agents_workflow_smoke.py
+
+  layer3-backend-core:
+    name: 第三层 · 后端接口核心集成测试
+    needs: [changes, layer2-unit-python]
+    if: needs.changes.outputs.backend == 'true' && needs.changes.outputs.full != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - name: 安装依赖
+        run: python -m pip install -r requirements-ci.txt
+      - name: 后端接口核心集成测试
+        run: >-
+          python -m pytest -q
+          tests/integration/test_backend_api_it.py
+          tests/backend/test_chat_single_search.py
+          tests/backend/test_short_term_memory.py
+
+  # ---------- 第四层：完整集成测试（受控触发，各模块各占一台临时机器） ----------
+  layer4-memory-full:
+    name: 第四层 · 记忆模块完整集成测试
+    needs: [changes, layer2-unit-python]
+    if: needs.changes.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - name: 安装依赖
+        run: python -m pip install -r requirements-ci.txt
+      - name: 预拉取测试镜像
+        run: docker pull qdrant/qdrant:v1.19.0
+      - name: 记忆模块完整测试（含真实 Qdrant 容器集成）
+        run: >-
+          python -m pytest -q
+          tests/memory
+          tests/integration/test_qdrant_episodic_store_it.py
+          -m "not live"
+
+  layer4-pipeline-full:
+    name: 第四层 · 主流程完整集成测试
+    needs: [changes, layer2-unit-python]
+    if: needs.changes.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - name: 安装依赖
+        run: python -m pip install -r requirements-ci.txt
+      - name: 主流程模块完整测试
+        run: >-
+          python -m pytest -q
+          tests/context
+          tests/stages
+          tests/tools
+          tests/working_memory
+          tests/agent
+          tests/actions
+          tests/retrievers
+          tests/scraper
+          tests/eval_scorers
+          tests/config
+          tests/document
+          tests/events
+          tests/llm_provider
+          tests/utils
+          tests/mcp
+          -m "not live"
+
+  layer4-multiagent-full:
+    name: 第四层 · 多智能体完整集成测试
+    needs: [changes, layer2-unit-python]
+    if: needs.changes.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - name: 安装依赖
+        run: python -m pip install -r requirements-ci.txt
+      - name: 多智能体模块完整测试
+        run: python -m pytest -q tests/multi_agents -m "not live"
+
+  layer4-backend-full:
+    name: 第四层 · 后端完整集成测试
+    needs: [changes, layer2-unit-python]
+    if: needs.changes.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - name: 安装依赖
+        run: python -m pip install -r requirements-ci.txt
+      - name: 后端模块完整测试（含接口主链路集成）
+        run: >-
+          python -m pytest -q
+          tests/backend
+          tests/integration/test_backend_api_it.py
+          -m "not live"
+
+  # ---------- 合并门禁：分支保护唯一要求通过的检查 ----------
+  ci-gate:
+    name: ci-gate
+    if: always()
+    needs:
+      - changes
+      - layer1-static
+      - layer2-unit-python
+      - layer2-unit-frontend
+      - layer3-memory-core
+      - layer3-pipeline-core
+      - layer3-multiagent-core
+      - layer3-backend-core
+      - layer4-memory-full
+      - layer4-pipeline-full
+      - layer4-multiagent-full
+      - layer4-backend-full
+    runs-on: ubuntu-latest
+    steps:
+      - name: 汇总各层结果
+        run: |
+          echo "changes=${{ needs.changes.result }}"
+          echo "layer1=${{ needs.layer1-static.result }}"
+          echo "layer2-python=${{ needs.layer2-unit-python.result }}"
+          echo "layer2-frontend=${{ needs.layer2-unit-frontend.result }}"
+          echo "layer3-memory=${{ needs.layer3-memory-core.result }}"
+          echo "layer3-pipeline=${{ needs.layer3-pipeline-core.result }}"
+          echo "layer3-multiagent=${{ needs.layer3-multiagent-core.result }}"
+          echo "layer3-backend=${{ needs.layer3-backend-core.result }}"
+          echo "layer4-memory=${{ needs.layer4-memory-full.result }}"
+          echo "layer4-pipeline=${{ needs.layer4-pipeline-full.result }}"
+          echo "layer4-multiagent=${{ needs.layer4-multiagent-full.result }}"
+          echo "layer4-backend=${{ needs.layer4-backend-full.result }}"
+          for r in \
+            "${{ needs.changes.result }}" \
+            "${{ needs.layer1-static.result }}" \
+            "${{ needs.layer2-unit-python.result }}" \
+            "${{ needs.layer2-unit-frontend.result }}" \
+            "${{ needs.layer3-memory-core.result }}" \
+            "${{ needs.layer3-pipeline-core.result }}" \
+            "${{ needs.layer3-multiagent-core.result }}" \
+            "${{ needs.layer3-backend-core.result }}" \
+            "${{ needs.layer4-memory-full.result }}" \
+            "${{ needs.layer4-pipeline-full.result }}" \
+            "${{ needs.layer4-multiagent-full.result }}" \
+            "${{ needs.layer4-backend-full.result }}"; do
+            if [ "$r" != "success" ] && [ "$r" != "skipped" ]; then
+              echo "::error::CI 门禁失败，存在未通过或取消的层级状态：$r"
+              exit 1
+            fi
+          done
+          echo "CI 门禁通过"

@@ -1,0 +1,7 @@
+# CI 测试依赖（在 requirements.txt 基础上补充测试与容器工具）。
+# 安装：pip install -r requirements-ci.txt
+-r requirements.txt
+pytest>=8.0
+pytest-asyncio>=0.24
+testcontainers>=4.16
+build>=1.2
