@@ -170,3 +170,37 @@ async def test_run_many_honors_concurrency_limit_and_keeps_order():
     out = await ToolExecutor(bus).run_many(jobs, ctx=make_ctx(bus), concurrency=2)
     assert stats["max"] == 2
     assert [r.raw for r in out] == list(range(6))
+
+
+@pytest.mark.asyncio
+async def test_executor_event_args_are_json_serializable_for_object_args():
+    """同开检查回归：memory.write 的参数是 RunSnapshot 等对象，事件数据必须可 JSON 序列化。"""
+    import json
+
+    from gpt_researcher.memory.models import RunSnapshot
+
+    class _Echo:
+        name = "memory.write"
+        kind = ToolKind.MEMORY
+        caps = Caps()
+
+        async def run(self, call, ctx):
+            return ToolResult(status=ToolStatus.OK)
+
+    bus = EventBus()
+    seen = []
+    bus.attach(ListSink(seen))
+    snapshot = RunSnapshot(
+        run_id="r1",
+        query="q",
+        sub_queries=["s1"],
+        context_text="x" * 5000,
+        source_urls=["http://example.invalid/a"],
+    )
+    await ToolExecutor(bus).run(
+        _Echo(), ToolCall(tool="memory.write", args={"snapshot": snapshot}), ctx=make_ctx(bus)
+    )
+    call_event = next(e for e in seen if e.kind is EventKind.TOOL_CALL)
+    dumped = json.dumps(call_event.data, ensure_ascii=False)
+    assert "RunSnapshot" not in dumped or isinstance(call_event.data["args"]["snapshot"], (dict, str))
+    assert len(dumped) < 4000

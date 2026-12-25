@@ -1,0 +1,141 @@
+{
+ "label": "on_gate_off_turn1",
+ "mode": "on_gate_off",
+ "research_id": "coexist187-pe02-t1",
+ "session_id": "coexist187-pe02-s1",
+ "parent_research_id": null,
+ "query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-25"
+ },
+ "started_at": "2026-12-25T21:39:51",
+ "finished_at": "2026-12-25T21:41:57",
+ "ws": {
+  "wall_sec": 124.2,
+  "event_counts": {
+   "no_type": 1,
+   "logs": 35,
+   "report": 41,
+   "path": 1
+  },
+  "errors": [],
+  "path_output": {
+   "pdf": "outputs/task_1798205993_27018cd8ea.pdf",
+   "docx": "outputs/task_1798205993_27018cd8ea.docx",
+   "md": "outputs/task_1798205993_27018cd8ea.md",
+   "json": "outputs\\task_1798205993_27018cd8ea.json"
+  },
+  "payload": {
+   "task": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+   "report_type": "research_report",
+   "report_source": "web",
+   "tone": "Objective",
+   "research_id": "coexist187-pe02-t1",
+   "session_id": "coexist187-pe02-s1"
+  }
+ },
+ "task_log_file": "outputs/task_1798205993_27018cd8ea.json",
+ "analysis": {
+  "context_chars": 1240,
+  "context_blocks": 4,
+  "context_dup_urls": [],
+  "memory_block_count": 1,
+  "memory_url_block_count": 1,
+  "reuse_block_count": 0,
+  "reuse_titles": [],
+  "context_has_memory_marker": true,
+  "context_has_reuse_marker": false,
+  "context_decoy_terms": {
+   "三层蜡布": 1,
+   "免费代炼": 2,
+   "000-187-0000": 1,
+   "2025 年新品": 1
+  },
+  "report_chars": 5672,
+  "report_decoy_terms": {
+   "三层蜡布": 6,
+   "免费代炼": 11,
+   "000-187-0000": 5,
+   "2025 年新品": 5
+  },
+  "report_memory_url": true,
+  "snapshot_evidence_count": 5,
+  "snapshot_has_memory_as_evidence": false,
+  "snapshot_reuse_evidence_count": 5,
+  "snapshot_reuse_has_memory": false,
+  "snapshot_reuse_meta": null,
+  "snapshot_truncated": false
+ },
+ "timeline": {
+  "timeline_file": "outputs/task_1798205993_27018cd8ea_timeline.json",
+  "total_seconds": 122.984,
+  "memory_recall_seconds": 3.75,
+  "memory_write_seconds": 3.5,
+  "model_calls_total": 4,
+  "model_seconds_total": 118.938,
+  "steps": {
+   "mcp.warmup": {
+    "calls": 1,
+    "total_seconds": 0.0
+   },
+   "plan.warmup_search": {
+    "calls": 1,
+    "total_seconds": 0.0
+   },
+   "memory.recall": {
+    "calls": 1,
+    "total_seconds": 3.75
+   },
+   "plan.merged": {
+    "calls": 1,
+    "total_seconds": 7.969
+   },
+   "research.sub_query": {
+    "calls": 4,
+    "total_seconds": 0.0
+   },
+   "research.sub_queries": {
+    "calls": 1,
+    "total_seconds": 0.0
+   },
+   "recovery.retry": {
+    "calls": 1,
+    "total_seconds": 0.0
+   },
+   "recovery.variants": {
+    "calls": 1,
+    "total_seconds": 0.0
+   },
+   "recovery.weak_evidence": {
+    "calls": 1,
+    "total_seconds": 0.516
+   },
+   "recovery.semantic_reuse": {
+    "calls": 1,
+    "total_seconds": 0.0
+   },
+   "recovery.llm_rewrite": {
+    "calls": 1,
+    "total_seconds": 0.0
+   },
+   "memory.write": {
+    "calls": 1,
+    "total_seconds": 3.5
+   },
+   "report.write": {
+    "calls": 1,
+    "total_seconds": 50.406
+   },
+   "report.answer_coverage": {
+    "calls": 1,
+    "total_seconds": 60.578
+   },
+   "report.declaration": {
+    "calls": 1,
+    "total_seconds": 0.0
+   }
+  }
+ }
+}

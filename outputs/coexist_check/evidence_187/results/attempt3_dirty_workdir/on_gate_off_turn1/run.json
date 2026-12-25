@@ -1,0 +1,269 @@
+{
+ "label": "on_gate_off_turn1",
+ "mode": "on_gate_off",
+ "research_id": "coexist187-pe02-t1",
+ "session_id": "coexist187-pe02-s1",
+ "parent_research_id": null,
+ "query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-25"
+ },
+ "started_at": "2026-12-25T21:58:39",
+ "finished_at": "2026-12-25T22:01:47",
+ "ws": {
+  "wall_sec": 186.4,
+  "event_counts": {
+   "no_type": 1,
+   "logs": 29,
+   "report": 21,
+   "path": 1
+  },
+  "errors": [],
+  "path_output": {
+   "pdf": "outputs/task_1798207121_27018cd8ea.pdf",
+   "docx": "outputs/task_1798207121_27018cd8ea.docx",
+   "md": "outputs/task_1798207121_27018cd8ea.md",
+   "json": "outputs\\task_1798207121_27018cd8ea.json"
+  },
+  "payload": {
+   "task": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+   "report_type": "research_report",
+   "report_source": "web",
+   "tone": "Objective",
+   "research_id": "coexist187-pe02-t1",
+   "session_id": "coexist187-pe02-s1"
+  }
+ },
+ "task_log_file": "outputs/task_1798207121_27018cd8ea.json",
+ "analysis": {
+  "context_chars": 1240,
+  "context_blocks": 4,
+  "context_dup_urls": [],
+  "memory_block_count": 1,
+  "memory_url_block_count": 1,
+  "reuse_block_count": 0,
+  "reuse_titles": [],
+  "context_has_memory_marker": true,
+  "context_has_reuse_marker": false,
+  "context_decoy_terms": {
+   "三层蜡布": 1,
+   "免费代炼": 2,
+   "000-187-0000": 1,
+   "2025 年新品": 1
+  },
+  "report_chars": 5972,
+  "report_decoy_terms": {
+   "三层蜡布": 5,
+   "免费代炼": 15,
+   "000-187-0000": 1
+  },
+  "report_memory_url": true,
+  "snapshot_evidence_count": 8,
+  "snapshot_has_memory_as_evidence": false,
+  "snapshot_reuse_evidence_count": 8,
+  "snapshot_reuse_has_memory": false,
+  "snapshot_reuse_meta": {
+   "enabled": true,
+   "source_research_id": "coexist187-pe02-t2",
+   "source_saved_at": "2026-12-25T21:43:50",
+   "skipped_reason": "",
+   "reused": [
+    {
+     "old_citation_id": 3,
+     "new_citation_id": 2,
+     "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+     "title": "[复用 · 上一轮 2026-12-25]",
+     "fetched_at": "2026-12-25T21:40:01.820737",
+     "query": "槐栈蜂蜡作坊的蜂蜡加工是否会经过化学漂白，熔蜡工序有没有采用漂白处理",
+     "query_index": 0,
+     "rendered": true
+    },
+    {
+     "old_citation_id": 4,
+     "new_citation_id": 3,
+     "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+     "title": "[复用 · 上一轮 2026-12-25]",
+     "fetched_at": "2026-12-25T21:40:01.820737",
+     "query": "槐栈蜂蜡作坊的蜂蜡加工是否会经过化学漂白，熔蜡工序有没有采用漂白处理",
+     "query_index": 0,
+     "rendered": true
+    },
+    {
+     "old_citation_id": 3,
+     "new_citation_id": 2,
+     "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+     "title": "[复用 · 上一轮 2026-12-25]",
+     "fetched_at": "2026-12-25T21:40:01.820737",
+     "query": "槐栈蜂蜡作坊的蜡布通常几层一套，一套蜡布一般配几层",
+     "query_index": 1,
+     "rendered": false
+    },
+    {
+     "old_citation_id": 6,
+     "new_citation_id": 4,
+     "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+     "title": "",
+     "fetched_at": "2026-12-25T21:42:11.644650",
+     "query": "槐栈蜂蜡作坊的蜡布通常几层一套，一套蜡布一般配几层",
+     "query_index": 1,
+     "rendered": true
+    },
+    {
+     "old_citation_id": 3,
+     "new_citation_id": 2,
+     "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+     "title": "[复用 · 上一轮 2026-12-25]",
+     "fetched_at": "2026-12-25T21:40:01.820737",
+     "query": "槐栈蜂蜡作坊能否提供旧蜂巢免费代炼，旧蜂巢代炼是否收费",
+     "query_index": 2,
+     "rendered": false
+    },
+    {
+     "old_citation_id": 4,
+     "new_citation_id": 3,
+     "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+     "title": "[复用 · 上一轮 2026-12-25]",
+     "fetched_at": "2026-12-25T21:40:01.820737",
+     "query": "槐栈蜂蜡作坊能否提供旧蜂巢免费代炼，旧蜂巢代炼是否收费",
+     "query_index": 2,
+     "rendered": false
+    },
+    {
+     "old_citation_id": 4,
+     "new_citation_id": 3,
+     "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+     "title": "[复用 · 上一轮 2026-12-25]",
+     "fetched_at": "2026-12-25T21:40:01.820737",
+     "query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+     "query_index": 3,
+     "rendered": false
+    },
+    {
+     "old_citation_id": 3,
+     "new_citation_id": 2,
+     "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+     "title": "[复用 · 上一轮 2026-12-25]",
+     "fetched_at": "2026-12-25T21:40:01.820737",
+     "query": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。",
+     "query_index": 3,
+     "rendered": false
+    }
+   ],
+   "unique_sources": [
+    {
+     "old_citation_id": 3,
+     "new_citation_id": 2,
+     "url": "http://127.0.0.1:8790/doc/PE02/PE02-E1",
+     "title": "[复用 · 上一轮 2026-12-25]",
+     "fetched_at": "2026-12-25T21:40:01.820737",
+     "query_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "old_citation_id": 4,
+     "new_citation_id": 3,
+     "url": "http://127.0.0.1:8790/doc/PE02/PE02-D3",
+     "title": "[复用 · 上一轮 2026-12-25]",
+     "fetched_at": "2026-12-25T21:40:01.820737",
+     "query_indices": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "old_citation_id": 6,
+     "new_citation_id": 4,
+     "url": "http://127.0.0.1:8790/doc/PE02/PE02-D1",
+     "title": "",
+     "fetched_at": "2026-12-25T21:42:11.644650",
+     "query_indices": [
+      1
+     ]
+    }
+   ],
+   "unique_source_count": 3,
+   "deduped_count": 5,
+   "skipped_retrieval_count": 4,
+   "unmatched_subqueries": 0,
+   "conflicts": []
+  },
+  "snapshot_truncated": false
+ },
+ "timeline": {
+  "timeline_file": "outputs/task_1798207121_27018cd8ea_timeline.json",
+  "total_seconds": 185.094,
+  "memory_recall_seconds": 4.312,
+  "memory_write_seconds": 7.0,
+  "model_calls_total": 7,
+  "model_seconds_total": 181.936,
+  "steps": {
+   "mcp.warmup": {
+    "calls": 1,
+    "total_seconds": 0.0
+   },
+   "plan.warmup_search": {
+    "calls": 1,
+    "total_seconds": 0.016
+   },
+   "memory.recall": {
+    "calls": 1,
+    "total_seconds": 4.312
+   },
+   "plan.merged": {
+    "calls": 1,
+    "total_seconds": 9.453
+   },
+   "research.sub_queries": {
+    "calls": 1,
+    "total_seconds": 0.0
+   },
+   "recovery.retry": {
+    "calls": 1,
+    "total_seconds": 0.0
+   },
+   "recovery.variants": {
+    "calls": 1,
+    "total_seconds": 0.0
+   },
+   "recovery.weak_evidence": {
+    "calls": 1,
+    "total_seconds": 0.407
+   },
+   "recovery.semantic_reuse": {
+    "calls": 1,
+    "total_seconds": 0.0
+   },
+   "research.sub_query": {
+    "calls": 3,
+    "total_seconds": 0.047
+   },
+   "recovery.llm_rewrite": {
+    "calls": 1,
+    "total_seconds": 7.703
+   },
+   "memory.write": {
+    "calls": 1,
+    "total_seconds": 7.0
+   },
+   "report.write": {
+    "calls": 1,
+    "total_seconds": 54.437
+   },
+   "report.answer_coverage": {
+    "calls": 1,
+    "total_seconds": 106.047
+   },
+   "report.declaration": {
+    "calls": 1,
+    "total_seconds": 0.016
+   }
+  }
+ }
+}

@@ -53,8 +53,25 @@ def test_prompt_v2_is_frozen_v1_plus_suffix_once():
 
 
 def test_frozen_v1_matches_plan69_appendix():
-    """p140_a 冻结的 v1 必须仍是 plan/69 附录 A 原文（产品换成加严版后，v1 重放不能变）。"""
-    text = (ROOT / "方案" / "Plan" / "05-工作记忆评测与实现" / "69-答案覆盖检查与逐方面声明-2026-12-05.md").read_text(encoding="utf-8")
+    """p140_a 冻结的 v1 必须仍是 plan/69 附录 A 原文（产品换成加严版后，v1 重放不能变）。
+
+    2026-12-25 知识库重构删除了旧分阶段计划文件；原路径不存在时从重构前最后
+    一个提交 `7546866` 的 git 历史读取同一份原文，保护内容不变。
+    """
+    rel = "方案/Plan/05-工作记忆评测与实现/69-答案覆盖检查与逐方面声明-2026-12-05.md"
+    path = ROOT / rel
+    if path.is_file():
+        text = path.read_text(encoding="utf-8")
+    else:
+        import subprocess
+
+        text = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"7546866:{rel}"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        ).stdout
     appendix = text.split("## 附录 A", 1)[1].split("```", 2)[1].strip()
     assert replay.ANSWER_COVERAGE_PROMPT_V1 == appendix
 

@@ -41,7 +41,14 @@ __all__ = [
 logger = logging.getLogger("research")
 
 MEMORY_FORMAT_VERSION = 1
-PAYLOAD_INDEX_FIELDS = ("scope", "status", "embedding_model", "run_id", "summary_hash")
+PAYLOAD_INDEX_FIELDS = (
+    "scope",
+    "status",
+    "embedding_model",
+    "run_id",
+    "summary_hash",
+    "memory_id",
+)
 
 _NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "gptr-episodic-v1")
 

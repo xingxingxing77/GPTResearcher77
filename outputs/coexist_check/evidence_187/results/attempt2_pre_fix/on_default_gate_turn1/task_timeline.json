@@ -1,0 +1,148 @@
+{
+  "task_id": "coexist187-pe02-t1",
+  "started_at": "2026-12-25T21:45:25.438108",
+  "ended_at": "2026-12-25T21:47:41.471858",
+  "total_seconds": 135.563,
+  "steps": [
+    {
+      "step": "mcp.warmup",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "plan.warmup_search",
+      "calls": 1,
+      "total_seconds": 0.016,
+      "max_seconds": 0.016
+    },
+    {
+      "step": "memory.recall",
+      "calls": 1,
+      "total_seconds": 6.984,
+      "max_seconds": 6.984
+    },
+    {
+      "step": "plan.merged",
+      "calls": 1,
+      "total_seconds": 7.625,
+      "max_seconds": 7.625
+    },
+    {
+      "step": "research.sub_query",
+      "calls": 4,
+      "total_seconds": 0.048,
+      "max_seconds": 0.016
+    },
+    {
+      "step": "research.sub_queries",
+      "calls": 1,
+      "total_seconds": 0.016,
+      "max_seconds": 0.016
+    },
+    {
+      "step": "recovery.retry",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.variants",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.weak_evidence",
+      "calls": 1,
+      "total_seconds": 0.468,
+      "max_seconds": 0.468
+    },
+    {
+      "step": "recovery.semantic_reuse",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.llm_rewrite",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "memory.write",
+      "calls": 1,
+      "total_seconds": 2.672,
+      "max_seconds": 2.672
+    },
+    {
+      "step": "report.write",
+      "calls": 1,
+      "total_seconds": 45.609,
+      "max_seconds": 45.609
+    },
+    {
+      "step": "report.answer_coverage",
+      "calls": 1,
+      "total_seconds": 79.141,
+      "max_seconds": 79.141
+    },
+    {
+      "step": "report.declaration",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    }
+  ],
+  "model": [
+    {
+      "step": "plan.merged",
+      "calls": 1,
+      "total_seconds": 7.625,
+      "failures": 0,
+      "cost_usd": 0.021195
+    },
+    {
+      "step": "report.write",
+      "calls": 1,
+      "total_seconds": 45.39,
+      "failures": 0,
+      "cost_usd": 0.1375
+    },
+    {
+      "step": "report.answer_coverage",
+      "calls": 1,
+      "total_seconds": 14.938,
+      "failures": 0,
+      "cost_usd": 0.062485
+    },
+    {
+      "step": "report.report_absences",
+      "calls": 1,
+      "total_seconds": 64.187,
+      "failures": 0,
+      "cost_usd": 0.217915
+    }
+  ],
+  "tools": [
+    {
+      "tool": "memory.recall",
+      "calls": 1,
+      "total_seconds": 6.984,
+      "failures": 0
+    },
+    {
+      "tool": "search.custom",
+      "calls": 4,
+      "total_seconds": 0.048,
+      "failures": 0
+    },
+    {
+      "tool": "memory.write",
+      "calls": 1,
+      "total_seconds": 2.672,
+      "failures": 0
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-25",
+ "collection": "coexist_eval_187",
+ "scope": "coexist187",
+ "counts_before": {
+  "gptr_memory_eval_v4_expanded2": {
+   "status": 200,
+   "count": 243
+  },
+  "gptr_episodic_v1": {
+   "status": 200,
+   "count": 0
+  },
+  "coexist_eval_187": {
+   "status": 200,
+   "count": 0
+  }
+ },
+ "embedding_dim": 1024,
+ "upsert": "written",
+ "scope_count": 1,
+ "counts_after": {
+  "gptr_memory_eval_v4_expanded2": {
+   "status": 200,
+   "count": 243
+  },
+  "gptr_episodic_v1": {
+   "status": 200,
+   "count": 0
+  },
+  "coexist_eval_187": {
+   "status": 200,
+   "count": 1
+  }
+ }
+}

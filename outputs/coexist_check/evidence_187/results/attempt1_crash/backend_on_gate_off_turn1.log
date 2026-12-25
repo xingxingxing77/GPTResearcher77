@@ -1,0 +1,204 @@
+INFO:     Started server process [30272]
+INFO:     Waiting for application startup.
+2026-12-25 21:32:10,098 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8100 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55717 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55720 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-25 21:32:10,435 - INFO - 收到 WebSocket 消息：start {"task": "我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布……
+2026-12-25 21:32:10,435 - INFO - 正在处理 start 命令
+2026-12-25 21:32:10,881 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-25 21:32:10,995 - research - INFO - 开始研究查询：我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。
+2026-12-25 21:32:10,995 - research - INFO - 启用的检索器：['custom']
+2026-12-25 21:32:10,995 - INFO - 🔍 正在启动研究任务：“我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”……
+2026-12-25 21:32:10,995 - INFO - 默认智能体
+2026-12-25 21:32:10,995 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-25 21:32:10,995 - research - INFO - 开始网络搜索，查询：我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。
+2026-12-25 21:32:10,995 - INFO - 🌐 正在浏览网络，以进一步了解任务：我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。……
+2026-12-25 21:32:11,005 - research - INFO - 已获得初始搜索结果：3 条
+2026-12-25 21:32:11,006 - INFO - 🤔 正在规划研究策略与子任务……
+2026-12-25 21:32:11,019 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-25 21:32:11,340 - INFO - HTTP Request: GET https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-25 21:32:11,785 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-25 21:32:12,714 - INFO - HTTP Request: GET https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/exists "HTTP/1.1 200 OK"
+2026-12-25 21:32:12,847 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
+2026-12-25 21:32:12,990 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
+2026-12-25 21:32:13,113 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
+2026-12-25 21:32:13,237 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
+2026-12-25 21:32:13,363 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/index?wait=true "HTTP/1.1 200 OK"
+2026-12-25 21:32:13,587 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/query "HTTP/1.1 200 OK"
+2026-12-25 21:32:13,691 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/scroll "HTTP/1.1 200 OK"
+Building prefix dict from the default dictionary ...
+2026-12-25 21:32:13,691 - DEBUG - Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\LUBIYUE\AppData\Local\Temp\jieba.cache
+2026-12-25 21:32:13,700 - DEBUG - Loading model from cache C:\Users\LUBIYUE\AppData\Local\Temp\jieba.cache
+Loading model cost 0.371 seconds.
+2026-12-25 21:32:14,062 - DEBUG - Loading model cost 0.371 seconds.
+Prefix dict has been built successfully.
+2026-12-25 21:32:14,062 - DEBUG - Prefix dict has been built successfully.
+2026-12-25 21:32:14,574 - INFO - HTTP Request: POST http://127.0.0.1:8081/rerank "HTTP/1.1 200 OK"
+2026-12-25 21:32:14,900 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/scroll "HTTP/1.1 400 Bad Request"
+2026-12-25 21:32:14,900 - research - WARNING - 情景记忆 mark_used 失败（已忽略）：Unexpected Response: 400 (Bad Request)
+Raw response content:
+b'{"status":{"error":"Bad request: Index required but not found for \\"memory_id\\" of one of the following types: [keyword]. Help: Create an index for this key or use a different filter."},"time":1.36 ...'
+2026-12-25 21:32:15,071 - INFO - HTTP Request: POST https://ark.cn-beijing.volces.com/api/coding/v1/messages "HTTP/1.1 400 Bad Request"
+2026-12-25 21:32:15,071 - research - WARNING - 记忆查询分解失败：云端判定返回 400
+2026-12-25 21:32:19,358 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-25 21:32:19,371 - research - INFO - 合并规划完成，用时 8.4s：方面 3，子查询 3，补充 0
+2026-12-25 21:32:19,371 - research - INFO - 已生成子查询：['槐栈蜂蜡作坊的蜂蜡在加工时是否会经过化学漂白', '槐栈蜂蜡作坊的蜡布通常几层配成一套', '槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务']
+2026-12-25 21:32:19,371 - INFO - 🗂️ 我将基于以下查询开展研究：['槐栈蜂蜡作坊的蜂蜡在加工时是否会经过化学漂白', '槐栈蜂蜡作坊的蜡布通常几层配成一套', '槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务', '我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。']……
+2026-12-25 21:32:19,371 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊的蜂蜡在加工时是否会经过化学漂白”……
+2026-12-25 21:32:19,371 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊的蜡布通常几层配成一套”……
+2026-12-25 21:32:19,371 - INFO - 
+🔍 正在研究：“槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务”……
+2026-12-25 21:32:19,371 - INFO - 
+🔍 正在研究：“我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”……
+2026-12-25 21:32:19,371 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-25 21:32:19,371 - INFO - 🌐 正在抓取 0 个 URL 的内容……
+2026-12-25 21:32:19,371 - INFO - 📄 已抓取 0 个页面的内容
+2026-12-25 21:32:19,371 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-25 21:32:19,371 - INFO - 🌐 抓取完成
+2026-12-25 21:32:19,371 - research - INFO - 抓取数据大小：3
+2026-12-25 21:32:19,371 - research - INFO - “我们想核对槐栈蜂蜡作坊的加工边界，想确认蜂蜡是否会经过化学漂白、蜡布通常几层一套，以及旧蜂巢能否免费代炼。”的合并上下文：582 字符
+2026-12-25 21:32:19,371 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-25 21:32:19,381 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-25 21:32:19,381 - INFO - 🌐 正在抓取 0 个 URL 的内容……
+2026-12-25 21:32:19,381 - INFO - 📄 已抓取 0 个页面的内容
+2026-12-25 21:32:19,381 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-25 21:32:19,381 - INFO - 🌐 抓取完成
+2026-12-25 21:32:19,381 - research - INFO - 抓取数据大小：3
+2026-12-25 21:32:19,381 - research - INFO - “槐栈蜂蜡作坊是否提供旧蜂巢免费代炼服务”的片段已在前面拼入
+2026-12-25 21:32:19,389 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-25 21:32:19,389 - INFO - 🌐 正在抓取 0 个 URL 的内容……
+2026-12-25 21:32:19,389 - INFO - 📄 已抓取 0 个页面的内容
+2026-12-25 21:32:19,389 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-25 21:32:19,389 - INFO - 🌐 抓取完成
+2026-12-25 21:32:19,389 - research - INFO - 抓取数据大小：3
+2026-12-25 21:32:19,389 - research - INFO - “槐栈蜂蜡作坊的蜂蜡在加工时是否会经过化学漂白”的片段已在前面拼入
+2026-12-25 21:32:19,389 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-25 21:32:19,389 - INFO - 🌐 正在抓取 0 个 URL 的内容……
+2026-12-25 21:32:19,389 - INFO - 📄 已抓取 0 个页面的内容
+2026-12-25 21:32:19,389 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-25 21:32:19,389 - INFO - 🌐 抓取完成
+2026-12-25 21:32:19,389 - research - INFO - 抓取数据大小：3
+2026-12-25 21:32:19,389 - research - INFO - “槐栈蜂蜡作坊的蜡布通常几层配成一套”的合并上下文：197 字符
+2026-12-25 21:32:19,389 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-25 21:32:19,839 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-25 21:32:19,841 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-25 21:32:19,841 - research - INFO - 合并后的上下文大小：780
+2026-12-25 21:32:20,777 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-25 21:32:21,676 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-25 21:32:21,676 - research - WARNING - 情景摘要 LLM 调用失败，使用抽取式兜底：Client error '400 Bad Request' for url 'https://opencode.ai/zen/go/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2026-12-25 21:32:21,746 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/embed "HTTP/1.1 200 OK"
+2026-12-25 21:32:22,084 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points/scroll "HTTP/1.1 200 OK"
+2026-12-25 21:32:22,194 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points "HTTP/1.1 200 OK"
+2026-12-25 21:32:22,404 - INFO - HTTP Request: PUT https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points?wait=true "HTTP/1.1 200 OK"
+2026-12-25 21:32:22,517 - INFO - HTTP Request: POST https://ddc0fd65-f46a-4f9f-82e6-291fbca5277e.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/coexist_eval_187/points "HTTP/1.1 200 OK"
+2026-12-25 21:32:22,517 - research - WARNING - 情景记忆 trace 写出失败（已忽略）：Object of type RunSnapshot is not JSON serializable
+2026-12-25 21:32:22,517 - WARNING - 事件订阅者 task_json 出错（已忽略）：TypeError: Object of type RunSnapshot is not JSON serializable
+2026-12-25 21:32:22,517 - WARNING - 事件订阅者 task_json 出错（已忽略）：TypeError: Object of type RunSnapshot is not JSON serializable
+2026-12-25 21:32:22,527 - WARNING - 事件订阅者 task_json 出错（已忽略）：TypeError: Object of type RunSnapshot is not JSON serializable
+2026-12-25 21:32:22,527 - INFO - 研究步骤已完成。
+💸 研究总费用：$0.021525000000000002
+2026-12-25 21:32:22,527 - WARNING - 事件订阅者 task_json 刷新失败（已忽略）：TypeError: Object of type RunSnapshot is not JSON serializable
+2026-12-25 21:32:22,540 - ERROR - 运行任务时出错：Object of type RunSnapshot is not JSON serializable
+Traceback (most recent call last):
+  File "E:\GPT Researcher\backend\server\server_utils.py", line 229, in handle_start_command
+    result = await manager.start_streaming(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\backend\server\websocket_manager.py", line 123, in start_streaming
+    report = await run_agent(
+             ^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\backend\server\websocket_manager.py", line 179, in run_agent
+    return await _dispatch_agent(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\backend\server\websocket_manager.py", line 305, in _dispatch_agent
+    report = await researcher.run()
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\backend\report_type\basic_report\basic_report.py", line 76, in run
+    await self.gpt_researcher.conduct_research()
+  File "E:\GPT Researcher\gpt_researcher\agent.py", line 595, in conduct_research
+    self.research_context.set_result(await self.research_conductor.conduct_research())
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\gpt_researcher\stages\researcher.py", line 1146, in conduct_research
+    return await self._conduct_research_body(recall_task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\gpt_researcher\stages\researcher.py", line 1123, in _conduct_research_body
+    self.json_handler.update_content("costs", self.researcher.get_costs())
+  File "E:\GPT Researcher\backend\server\server_utils.py", line 142, in update_content
+    self._write()
+  File "E:\GPT Researcher\backend\server\server_utils.py", line 82, in _write
+    json.dump(self._data, f, indent=2)
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type RunSnapshot is not JSON serializable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\GPT Researcher\backend\server\server_utils.py", line 475, in safe_run
+    await awaitable
+  File "E:\GPT Researcher\backend\server\server_utils.py", line 280, in handle_start_command
+    logs_handler.flush()
+  File "E:\GPT Researcher\backend\server\server_utils.py", line 94, in flush
+    self._write()
+  File "E:\GPT Researcher\backend\server\server_utils.py", line 82, in _write
+    json.dump(self._data, f, indent=2)
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "C:\Users\LUBIYUE\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type RunSnapshot is not JSON serializable
+
+2026-12-25 21:32:22,541 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\backend\server\server_utils.py", line 494, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')

@@ -1,0 +1,124 @@
+{
+  "task_id": "coexist187-pe02-t1",
+  "started_at": "2026-12-25T21:29:44.317568",
+  "ended_at": "2026-12-25T21:31:50.229446",
+  "total_seconds": 125.141,
+  "steps": [
+    {
+      "step": "mcp.warmup",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "plan.warmup_search",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "plan.merged",
+      "calls": 1,
+      "total_seconds": 11.641,
+      "max_seconds": 11.641
+    },
+    {
+      "step": "research.sub_query",
+      "calls": 4,
+      "total_seconds": 0.06,
+      "max_seconds": 0.015
+    },
+    {
+      "step": "research.sub_queries",
+      "calls": 1,
+      "total_seconds": 0.015,
+      "max_seconds": 0.015
+    },
+    {
+      "step": "recovery.retry",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.variants",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.weak_evidence",
+      "calls": 1,
+      "total_seconds": 0.594,
+      "max_seconds": 0.594
+    },
+    {
+      "step": "recovery.semantic_reuse",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.llm_rewrite",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "report.write",
+      "calls": 1,
+      "total_seconds": 42.765,
+      "max_seconds": 42.765
+    },
+    {
+      "step": "report.answer_coverage",
+      "calls": 1,
+      "total_seconds": 70.11,
+      "max_seconds": 70.11
+    },
+    {
+      "step": "report.declaration",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    }
+  ],
+  "model": [
+    {
+      "step": "plan.merged",
+      "calls": 1,
+      "total_seconds": 11.641,
+      "failures": 0,
+      "cost_usd": 0.028605
+    },
+    {
+      "step": "report.write",
+      "calls": 1,
+      "total_seconds": 42.484,
+      "failures": 0,
+      "cost_usd": 0.11625
+    },
+    {
+      "step": "report.answer_coverage",
+      "calls": 1,
+      "total_seconds": 21.891,
+      "failures": 0,
+      "cost_usd": 0.0711
+    },
+    {
+      "step": "report.report_absences",
+      "calls": 1,
+      "total_seconds": 48.188,
+      "failures": 0,
+      "cost_usd": 0.159195
+    }
+  ],
+  "tools": [
+    {
+      "tool": "search.custom",
+      "calls": 4,
+      "total_seconds": 0.045,
+      "failures": 0
+    }
+  ]
+}

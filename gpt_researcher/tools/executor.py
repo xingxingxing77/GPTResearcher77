@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import dataclasses
 import time
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Any, Sequence
@@ -116,6 +117,41 @@ class RunContext:
         )
 
 
+def _json_safe(value: Any, *, max_str: int = 200, depth: int = 4) -> Any:
+    """把工具调用参数转成可 JSON 序列化的小摘要，供事件与任务日志落盘。
+
+    memory.write 等工具的参数是 RunSnapshot 等对象；直接放进事件会让日志
+    json.dump 抛 TypeError，中断整次研究。只保留可读摘要，长文本截断。
+    """
+    if value is None or isinstance(value, (bool, int, float)):
+        return value
+    if isinstance(value, str):
+        if len(value) <= max_str:
+            return value
+        return value[:max_str] + f"…(+{len(value) - max_str})"
+    if depth <= 0:
+        return f"<{type(value).__name__}>"
+    if isinstance(value, dict):
+        items = list(value.items())[:50]
+        return {
+            str(key): _json_safe(item, max_str=max_str, depth=depth - 1)
+            for key, item in items
+        }
+    if isinstance(value, (list, tuple, set)):
+        return [
+            _json_safe(item, max_str=max_str, depth=depth - 1)
+            for item in list(value)[:50]
+        ]
+    if dataclasses.is_dataclass(value) and not isinstance(value, type):
+        try:
+            return _json_safe(
+                dataclasses.asdict(value), max_str=max_str, depth=depth - 1
+            )
+        except Exception:  # noqa: BLE001
+            return f"<{type(value).__name__}>"
+    return f"<{type(value).__name__}>"
+
+
 class ToolExecutor:
     """所有工具调用的统一出口：发 tool.call / tool.result 事件，永不抛出。"""
 
@@ -132,7 +168,11 @@ class ToolExecutor:
         bus.emit(
             EventKind.TOOL_CALL,
             name,
-            data={"tool": name, "kind": getattr(tool.kind, "value", str(tool.kind)), "args": dict(call.args or {})},
+            data={
+                "tool": name,
+                "kind": getattr(tool.kind, "value", str(tool.kind)),
+                "args": _json_safe(dict(call.args or {})),
+            },
         )
         started = time.monotonic()
         try:

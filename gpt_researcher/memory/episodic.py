@@ -447,6 +447,16 @@ async def _async_openai_chat(**kwargs: Any) -> str:
         max_tokens = max(max_tokens, 65536)
     payload = {"model": model, "messages": messages,
                "temperature": temperature, "max_tokens": max_tokens}
+    # 摘要快速路径直接走 httpx，默认不带网关要求的自定义请求头（如 x-opencode-session）；
+    # 继承 llm_kwargs.default_headers，缺头会被网关 400 打回、摘要退化成抽取式兜底。
+    request_headers = {"Authorization": f"Bearer {key}"}
+    llm_kwargs = kwargs.get("llm_kwargs") or {}
+    if isinstance(llm_kwargs, dict):
+        default_headers = llm_kwargs.get("default_headers")
+        if isinstance(default_headers, dict):
+            request_headers.update(
+                {str(k): str(v) for k, v in default_headers.items() if k and v is not None}
+            )
     last_exc: Exception | None = None
     timeout = httpx.Timeout(SUMMARY_TIMEOUT_SECONDS, connect=30.0)
     async with httpx.AsyncClient(timeout=timeout, trust_env=False) as client:
@@ -454,7 +464,7 @@ async def _async_openai_chat(**kwargs: Any) -> str:
             try:
                 r = await client.post(
                     f"{base}/chat/completions",
-                    headers={"Authorization": f"Bearer {key}"},
+                    headers=request_headers,
                     json=payload,
                 )
                 if r.status_code in (429, 500, 502, 503, 504) and attempt == 0:

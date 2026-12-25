@@ -689,3 +689,75 @@ async def test_old_record_ages_out_of_dense_threshold(store):
 
     # 余弦 0.8 × 新鲜度(180 天 ≈ 0.606) ≈ 0.485 ≥ 0.45 → 仍可达
     assert result.memory_ids == ["m1"]
+
+
+@pytest.mark.asyncio
+async def test_summary_fast_path_sends_configured_default_headers(monkeypatch):
+    """同开检查回归：摘要快速路径必须带上 llm_kwargs.default_headers（如 x-opencode-session）。"""
+    import json as _json
+
+    from gpt_researcher.memory import episodic as episodic_mod
+
+    captured = {}
+
+    class FakeResponse:
+        status_code = 200
+
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"choices": [{"message": {"content": "摘要正文"}}]}
+
+    class FakeClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+        async def post(self, url, headers=None, json=None, **kwargs):
+            captured["headers"] = dict(headers or {})
+            captured["json"] = json
+            return FakeResponse()
+
+    import httpx as _httpx
+    monkeypatch.setattr(_httpx, "AsyncClient", FakeClient)
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://example.invalid/v1")
+    monkeypatch.setenv("OPENAI_API_KEY", "k")
+    cfg = SimpleNamespace(
+        fast_llm_model="m",
+        fast_llm_provider="openai",
+        llm_kwargs={"default_headers": {"x-opencode-session": "gpt-researcher-test"}},
+    )
+    result = await summarize_run(_snapshot(), cfg=cfg)
+    assert result == "摘要正文"
+    assert captured["headers"].get("x-opencode-session") == "gpt-researcher-test"
+
+
+def test_payload_index_fields_cover_memory_id_filter():
+    """同开检查回归：mark_used / get_by_memory_id 按 memory_id 过滤，必需有该载荷索引。"""
+    from gpt_researcher.memory.qdrant_store import PAYLOAD_INDEX_FIELDS
+
+    assert "memory_id" in PAYLOAD_INDEX_FIELDS
+
+
+def test_store_creates_memory_id_payload_index(monkeypatch):
+    """新集合首次使用时必须把 memory_id 建为 keyword 索引，否则 mark_used 报 400。"""
+    from gpt_researcher.memory.qdrant_store import QdrantEpisodicStore
+
+    created = []
+
+    class FakeClient:
+        def collection_exists(self, name):
+            return True
+
+        def create_payload_index(self, *, collection_name, field_name, field_schema):
+            created.append((collection_name, field_name))
+
+    store = QdrantEpisodicStore(collection_name="c1", client=FakeClient())
+    store._ensure_collection()
+    assert ("c1", "memory_id") in created

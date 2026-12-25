@@ -1,0 +1,109 @@
+{
+  "task_id": "coexist187-pe02-t2",
+  "started_at": "2026-12-25T21:32:24.836669",
+  "ended_at": "2026-12-25T21:32:36.788021",
+  "total_seconds": 11.375,
+  "steps": [
+    {
+      "step": "mcp.warmup",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "plan.warmup_search",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "memory.recall",
+      "calls": 1,
+      "total_seconds": 5.282,
+      "max_seconds": 5.282
+    },
+    {
+      "step": "plan.merged",
+      "calls": 1,
+      "total_seconds": 8.141,
+      "max_seconds": 8.141
+    },
+    {
+      "step": "research.sub_query",
+      "calls": 4,
+      "total_seconds": 0.048,
+      "max_seconds": 0.016
+    },
+    {
+      "step": "research.sub_queries",
+      "calls": 1,
+      "total_seconds": 0.016,
+      "max_seconds": 0.016
+    },
+    {
+      "step": "recovery.retry",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.variants",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.weak_evidence",
+      "calls": 1,
+      "total_seconds": 0.468,
+      "max_seconds": 0.468
+    },
+    {
+      "step": "recovery.semantic_reuse",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "recovery.llm_rewrite",
+      "calls": 1,
+      "total_seconds": 0.0,
+      "max_seconds": 0.0
+    },
+    {
+      "step": "memory.write",
+      "calls": 1,
+      "total_seconds": 2.75,
+      "max_seconds": 2.75
+    }
+  ],
+  "model": [
+    {
+      "step": "plan.merged",
+      "calls": 1,
+      "total_seconds": 8.141,
+      "failures": 0,
+      "cost_usd": 0.02176
+    }
+  ],
+  "tools": [
+    {
+      "tool": "memory.recall",
+      "calls": 1,
+      "total_seconds": 5.282,
+      "failures": 0
+    },
+    {
+      "tool": "search.custom",
+      "calls": 4,
+      "total_seconds": 0.048,
+      "failures": 0
+    },
+    {
+      "tool": "memory.write",
+      "calls": 1,
+      "total_seconds": 2.75,
+      "failures": 0
+    }
+  ]
+}
