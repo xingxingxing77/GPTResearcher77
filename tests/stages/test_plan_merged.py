@@ -6,11 +6,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from gpt_researcher.context.model import FacetStatus
+from gpt_researcher.context.context_model import FacetStatus
 from gpt_researcher.context.research_context import ResearchContext
 from gpt_researcher.events import EventBus
-from gpt_researcher.stages import researcher as researcher_mod
-from gpt_researcher.stages.researcher import ResearchConductor
+from gpt_researcher.stages import research_conductor as researcher_mod
+from gpt_researcher.stages.research_conductor import ResearchConductor
 from gpt_researcher.tools.model_gateway import ModelGateway, ModelOutcome
 
 

@@ -7,7 +7,7 @@ import json
 import pytest
 from qdrant_client import QdrantClient
 
-from gpt_researcher.memory.episodic import EpisodicMemoryManager
+from gpt_researcher.memory.episodic_memory import EpisodicMemoryManager
 from gpt_researcher.memory.qdrant_store import QdrantEpisodicStore
 
 from test_episodic_manager import FakeEmbeddings, FakeRerank, make_record, upsert_with_lexical

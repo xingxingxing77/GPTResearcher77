@@ -9,9 +9,9 @@
 - 分支 `dev`；不擅自 push，用户明确要求时才推送到远端。
 - 主库 = 云端 Qdrant 集合 `gptr_memory_eval_v4_expanded2`（243 条）；试点库 `expanded3`（255 条）不参与主库基线。
 - 测试/脚本必须用仓库 `.venv/Scripts/python.exe`（全局 Python 缺 `json_repair`）；`NO_PROXY=localhost,127.0.0.1,::1`（不带方括号）。
-- 评测脚本在 `outputs/memory_eval_v4/scripts/`（git add -f）；冻结数据在 `outputs/memory_eval_v4/frozen/`（v8 考卷 300 题，SHA `23204d17…`）。关键指标读数统一在 `方案/知识库/07-指标文档.md`，原始读数与证据在 `outputs/plan*/evidence_*/`。本文和历史文档里的 `plan/XX`、`报告 XX` 仍指原编号；历史报告与知识库重构前的分阶段计划原文都用 `git show 7546866:<旧路径>` 查（2026-12-25 重构前的最后一个提交，先用 `git ls-tree -r --name-only 7546866 方案/评测指标数据` 或 `方案/Plan` 找路径）。
+- 评测脚本在 `outputs/评测资产/长期情景记忆/v4/scripts/`（git add -f）；冻结数据在 `outputs/评测资产/长期情景记忆/v4/frozen/`（v8 考卷 300 题，SHA `23204d17…`）。关键指标读数统一在 `方案/知识库/07-指标文档.md`，原始读数与证据在 `outputs/plan*/evidence_*/`。本文和历史文档里的 `plan/XX`、`报告 XX` 仍指原编号；历史报告与知识库重构前的分阶段计划原文都用 `git show 7546866:<旧路径>` 查（2026-12-25 重构前的最后一个提交，先用 `git ls-tree -r --name-only 7546866 方案/评测指标数据` 或 `方案/Plan` 找路径）。
 - 服务：云端 Qdrant（`.env` 的 `MEMORY_QDRANT_URL`+`QDRANT_API_KEY`，本地容器 `gptr-qdrant` 为冷备份回滚点）；重排器 `reranker/start_native.bat`（8081，healthz 200 才算就绪；Git Bash 经 `cmd start` 拉起会丢 `RERANK_MODEL_DIR`，需 PowerShell 显式传环境变量）；Ollama（11434）。服务空闲会退出，跑批前必查。
-- 云端 Qdrant 闲置风险（用户 2026-12-24 提示）：免费档超过 7 天不使用会清空所有集合；长期停跑前必须保活或做全量本地备份。工具：`scripts/qdrant_keepalive.py`（只读一次，写 `outputs/qdrant_backup/keepalive.log`）、`scripts/qdrant_backup.py backup|verify|restore`；已建 Windows 计划任务 `GptrQdrantKeepalive`（每 2 天 09:00）与 `GptrQdrantBackup`（每周日 09:30）；备份目录 `outputs/qdrant_backup/<时间戳>/`（含集合配置、全部点、manifest 摘要）。
+- 云端 Qdrant 闲置风险（用户 2026-12-24 提示）：免费档超过 7 天不使用会清空所有集合；长期停跑前必须保活或做全量本地备份。工具：`scripts/qdrant_keepalive.py`（只读一次，写 `outputs/备份保活/qdrant_backup/keepalive.log`）、`scripts/qdrant_backup.py backup|verify|restore`；已建 Windows 计划任务 `GptrQdrantKeepalive`（每 2 天 09:00）与 `GptrQdrantBackup`（每周日 09:30）；备份目录 `outputs/备份保活/qdrant_backup/<时间戳>/`（含集合配置、全部点、manifest 摘要）。
 
 ## 0.1 方案目录与阅读顺序（2026-12-07 起）
 
@@ -41,7 +41,7 @@
 - 通用 skill 的“需求确认单”和“方案”并入 `方案/知识库/` 知识库对应主题文档（重大更改同时写预注册），不另建 `docs/specs/`。
 - 方案跑前冻结；运行后结果写任务栏和证据目录（常规不另写验收报告，按 §8 例外才写 ≤1 页短报告）；不用同一个文件从需求改到验收。
 - **及格线要写明依据（2026-12-13 用户裁定）**：预注册每条及格线后面写清“依据：模型、对号标准、报告编号、实测值”。验收用的模型或对号标准和依据不同时，先在同一个模型、同一套对号标准下跑一遍改动前的代码，用这次读数当“改动前水平”，不照搬旧模型的线。
-- **对号必须可复现（2026-12-13 用户裁定）**：对号（判断考卷标准小问题对应产品拆出的哪条小问题）的提示词原文、输入、两位对号员的原始输出、模型自报都要存进当轮证据目录；缺任何一项，这次对号读数不能当任何结论的依据。对号标准文字沿用 `outputs/plan83/evidence_127/mapping/mapping_prompt.txt`；要改它，按“改及格标准”先请示用户。
+- **对号必须可复现（2026-12-13 用户裁定）**：对号（判断考卷标准小问题对应产品拆出的哪条小问题）的提示词原文、输入、两位对号员的原始输出、模型自报都要存进当轮证据目录；缺任何一项，这次对号读数不能当任何结论的依据。对号标准文字沿用 `outputs/验收证据/plan83/evidence_127/mapping/mapping_prompt.txt`；要改它，按“改及格标准”先请示用户。
 - **停止条件按失败出在哪一步处理（2026-12-13 用户裁定）**：
   - 修法目标那一条不过，或把“没答”说成“答了”（冒充已答）：撤销这一轮的产品改动。
   - 防改坏的检查不过：先看失败出在这一轮改过的步骤，还是没改的步骤。出在没改的步骤、并且同一批跑的改动前代码也有同样的失败：不撤销，记为已知问题，另开一轮处理。出在改过的步骤，或改动前代码没有这个失败：撤销。
@@ -61,9 +61,19 @@
 
 ## 0.4 证据目录写法（2026-12-11 起）
 
-- 一轮验收一个编号目录（如 `outputs/plan80/evidence_120/`），目录内自带脚本、样本定义、请求与原始响应、判据输出，以及 `MANIFEST.json`（路径、字节、指纹）。
+- 一轮验收一个编号目录（如 `outputs/验收证据/plan80/evidence_120/`），目录内自带脚本、样本定义、请求与原始响应、判据输出，以及 `MANIFEST.json`（路径、字节、指纹）。
 - 已完成的证据目录只读；要修脚本或样本定义，另建新编号目录，并在新目录里记录新旧指纹和“旧目录未改动”的校验结果。
 - 不许原地改旧证据来让读数通过；结论写进报告，不回头改旧证据。
+
+## 0.4.1 文件目录归属与命名规范（2026-12-26 起）
+
+- **命名分两套**：代码包与测试（`gpt_researcher/`、`backend/`、`multi_agents/`、`tests/`、`frontend/`、`scripts/`、`docs/`）用英文目录/文件名，名字直接说明用途；`outputs/` 与 `方案/` 用中文目录名。
+- **新功能、新模块、新测试必须放进对应主题目录**，不允许随手放到任意包或根目录：
+  - 研究主流程进 `gpt_researcher/stages/`，账本与上下文进 `gpt_researcher/context/`，工具与适配器进 `gpt_researcher/tools/`，长期情景记忆进 `gpt_researcher/memory/`，检索/抓取分别进 `retrievers/`、`scraper/`，事件进 `events/`，模型入口进 `llm_provider/`，通用件进 `utils/`；新增目录必须先在 `方案/知识库/05-当前架构与数据流.md` 的目录结构里登记。
+  - 测试按被测主题进 `tests/<主题>/`：`tests/memory/` 只测长期记忆包，`tests/working_memory/` 测工作记忆功能，`tests/eval_scorers/` 放评测打分脚本测试，其他按 `tests/stages`、`tests/tools`、`tests/context`、`tests/retrievers`、`tests/scraper`、`tests/backend`、`tests/multi_agents` 等对应目录；手工运行器进 `tests/manual/`。
+- **旧实现隔离**：核实无产品引用的旧代码进对应包的 `legacy/`（如 `multi_agents/legacy/`、`backend/legacy/`），只进不出；不把旧实现与新实现同名混放。
+- **outputs 结构**：`验收证据/`（按 planNN/evidence_NNN）、`考卷/`（按考察能力：长期情景记忆、工作记忆、短期对话记忆）、`评测资产/`、`统一验证/`、`验收交接/`、`备份保活/`、`运行产物/`、`基准测试/`、`归档/`；新验收证据按编号写入 `outputs/验收证据/planNN/evidence_NNN/`。考卷只读、逐字节不改，改位置前后按 SHA-256 校验。历史证据目录只读，旧路径可按 `方案/索引与归档/目录迁移对照表.md` 查新位置。
+- **每类目录有 README**：新增主题目录时补一份 README 说明装什么、从哪来、怎么查。
 
 
 ## 0.5 工作方式约束（防偏离，优先于本文其他条款）
@@ -103,7 +113,7 @@
 
 - **默认动作是门 1 + 门 2。** 门 3 和盲评是低频工具，不是例行公事。
 - 禁止为普通参数改动跑门 3；禁止同一组参数重复多轮盲评（复验需用户明确指令）。
-- **按线选阶梯**：长期记忆检索线（召回、判定池、重排）走本表门 1/门 2/门 3；工作记忆答案覆盖线（`writer.py` 的信息位契约、声明门、答案覆盖检查）走计划 80 第 5 节的五层快速失败阶梯——11 个定向测试文件 → 完整 `tests/memory` → 9 条必过样本 → 21 条固定样本 → 12 单元主流程。两条线不混用及格标准；测试分层与协作规则已并入本文件 §0.2、§0.3，不另设文档。
+- **按线选阶梯**：长期记忆检索线（召回、判定池、重排）走本表门 1/门 2/门 3；工作记忆答案覆盖线（`report_writer.py` 的信息位契约、声明门、答案覆盖检查）走计划 80 第 5 节的五层快速失败阶梯——11 个定向测试文件 → 完整 `tests/memory` → 9 条必过样本 → 21 条固定样本 → 12 单元主流程。两条线不混用及格标准；测试分层与协作规则已并入本文件 §0.2、§0.3，不另设文档。
 
 ## 2. 门 2 固定失败题集（只增不减）
 

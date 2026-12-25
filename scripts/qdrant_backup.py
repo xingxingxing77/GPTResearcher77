@@ -2,7 +2,7 @@
 """云端 Qdrant 全量备份 / 校验 / 恢复（防免费档闲置 7 天清空集合）。
 
 用法（仓库 .venv Python）：
-  python scripts/qdrant_backup.py backup            # 导出全部集合到 outputs/qdrant_backup/<时间戳>/
+  python scripts/qdrant_backup.py backup            # 导出全部集合到 outputs/备份保活/qdrant_backup/<时间戳>/
   python scripts/qdrant_backup.py verify <目录>      # 对照云端核对备份是否完整（只读）
   python scripts/qdrant_backup.py restore <目录> --yes # 往当前 .env 指向的集群恢复（集群须为空或缺集合）
 
@@ -25,7 +25,7 @@ from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 BASE_URL = (os.environ.get("MEMORY_QDRANT_URL") or "").rstrip("/")
 API_KEY = os.environ.get("QDRANT_API_KEY") or None
-BACKUP_ROOT = ROOT / "outputs" / "qdrant_backup"
+BACKUP_ROOT = ROOT / "outputs" / "备份保活" / "qdrant_backup"
 PAGE = 100
 
 

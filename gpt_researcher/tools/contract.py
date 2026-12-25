@@ -8,7 +8,7 @@ from enum import Enum
 from typing import Any, Protocol
 from uuid import uuid4
 
-from ..context.model import Origin, SourceDocument
+from ..context.context_model import Origin, SourceDocument
 
 logger = logging.getLogger(__name__)
 

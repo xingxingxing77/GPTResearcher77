@@ -10,7 +10,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 from gpt_researcher.retrieval.multi_source import MultiSourceOrchestrator
-from gpt_researcher.stages.researcher import ResearchConductor
+from gpt_researcher.stages.research_conductor import ResearchConductor
 
 
 class TavilySearch:

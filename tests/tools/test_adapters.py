@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from gpt_researcher.context.model import Origin
+from gpt_researcher.context.context_model import Origin
 from gpt_researcher.tools.adapters.fetch import FetchTool
 from gpt_researcher.tools.adapters.memory import MemoryRecallTool, MemoryWriteTool
 from gpt_researcher.tools.adapters.search import SearchTool
@@ -150,7 +150,7 @@ async def test_fetch_tool_calls_browse_urls():
 
 @pytest.mark.asyncio
 async def test_memory_tools():
-    from gpt_researcher.context.model import SourceDocument
+    from gpt_researcher.context.context_model import SourceDocument
 
     docs = [SourceDocument(url="m://1", title="记忆", content="内容", origin=Origin.MEMORY)]
     seen = []

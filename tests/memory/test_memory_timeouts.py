@@ -10,13 +10,13 @@ from types import SimpleNamespace
 import pytest
 from qdrant_client import QdrantClient
 
-from gpt_researcher.memory import episodic
-from gpt_researcher.memory.episodic import (
+from gpt_researcher.memory import episodic_memory as episodic
+from gpt_researcher.memory.episodic_memory import (
     EpisodicMemoryManager,
     RunSnapshot,
     summarize_run,
 )
-from gpt_researcher.memory.lexical import build_lexical_data
+from gpt_researcher.memory.lexical_profile import build_lexical_data
 from gpt_researcher.memory.qdrant_store import QdrantEpisodicStore
 from gpt_researcher.memory.rerank_client import RerankClient
 

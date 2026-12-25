@@ -5,7 +5,7 @@
 （content/url/title/query/source_type），不做文本合流——
 合流与排序归 context 选择链（契约 C25）。
 
-移动自 gpt_researcher/stages/researcher.py（M5-1，行为逐字迁移）。
+移动自 gpt_researcher/stages/research_conductor.py（M5-1，行为逐字迁移）。
 """
 
 from __future__ import annotations

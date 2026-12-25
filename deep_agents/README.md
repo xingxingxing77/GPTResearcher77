@@ -197,4 +197,4 @@ Requirements: `OPENAI_API_KEY` and `TAVILY_API_KEY` env vars, plus the installs 
 - **Hybrid private-docs**: `python deep_agents/hybrid_benchmark.py` - the document corpus ships in `benchmark_data/internal_docs/` (regenerable with `benchmark_data/build_corpus.py`).
 - **Report head-to-head**: `python deep_agents/report_benchmark.py`.
 
-Raw artifacts for every published run (per-checkpoint grades, judge verdicts, full reports and official pipeline outputs) are tracked in [`benchmark_results/`](benchmark_results/).
+Raw artifacts for every published run (per-checkpoint grades, judge verdicts, full reports and official pipeline outputs) are tracked in [`outputs/基准测试/深度智能体/benchmark_results/`](outputs/基准测试/深度智能体/benchmark_results/).

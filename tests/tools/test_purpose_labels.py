@@ -18,14 +18,14 @@ from gpt_researcher.actions.report_generation import (
     write_conclusion,
     write_report_introduction,
 )
-from gpt_researcher.context.model import FacetStatus
+from gpt_researcher.context.context_model import FacetStatus
 from gpt_researcher.context.research_context import ResearchContext
 from gpt_researcher.events import EventBus, EventKind, bind_event_bus, reset_event_bus
 from gpt_researcher.mcp.tool_selector import MCPToolSelector
-from gpt_researcher.stages import writer as writer_mod
+from gpt_researcher.stages import report_writer as writer_mod
 from gpt_researcher.stages.deep_research import DeepResearchSkill
 from gpt_researcher.stages.image_generator import ImageGenerator
-from gpt_researcher.stages.researcher import ResearchConductor
+from gpt_researcher.stages.research_conductor import ResearchConductor
 from gpt_researcher.tools import model_gateway
 from gpt_researcher.tools.model_gateway import ModelGateway, ModelOutcome, ModelTier
 from gpt_researcher.utils.enum import Tone

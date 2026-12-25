@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from gpt_researcher.memory.episodic import (
+from gpt_researcher.memory.episodic_memory import (
     _coverage_selected_allowed,
     _looks_relationship,
 )

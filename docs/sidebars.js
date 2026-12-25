@@ -114,7 +114,7 @@
       collapsible: true,
       collapsed: true,
       items: [
-        'gpt-researcher/multi_agents/ag2',
+        'gpt-researcher/multi_agents/legacy/ag2',
         'gpt-researcher/multi_agents/langgraph',
         'gpt-researcher/multi_agents/deepagents',
         ]

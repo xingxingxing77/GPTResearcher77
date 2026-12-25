@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from gpt_researcher.context.model import SubQueryStatus
+from gpt_researcher.context.context_model import SubQueryStatus
 from gpt_researcher.events import new_event_bus
 from gpt_researcher.stages.recovery import RecoveryContext, WorkingMemorySettings
 

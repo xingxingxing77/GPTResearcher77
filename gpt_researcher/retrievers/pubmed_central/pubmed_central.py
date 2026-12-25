@@ -149,7 +149,7 @@ class PubMedCentralSearch(ErrorSignalMixin):
         self._reset_outcome()
         # 步骤 1：搜索文章 ID。始终返回列表（绝不为 None）：
         # 调用方如 actions.query_processing.get_search_results 声明为
-        # -> List[Dict]，stages.researcher 也会执行 len(search_results)，
+        # -> List[Dict]，stages.research_conductor 也会执行 len(search_results)，
         # 对 None 会抛 TypeError。
         article_ids = self._search_articles(max_results)
         if article_ids is None:

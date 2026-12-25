@@ -8,8 +8,8 @@
 （原 ContextManager / SourceCurator 已收编为 context.selectors）。
 """
 
-from .researcher import ResearchConductor
-from .writer import ReportGenerator
+from .research_conductor import ResearchConductor
+from .report_writer import ReportGenerator
 from .browser import BrowserManager
 from .image_generator import ImageGenerator
 

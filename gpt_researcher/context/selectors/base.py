@@ -12,7 +12,7 @@ import logging
 from dataclasses import dataclass, field
 from typing import Protocol, Sequence
 
-from ..model import Purpose, SourceDocument
+from ..context_model import Purpose, SourceDocument
 
 logger = logging.getLogger("research")
 

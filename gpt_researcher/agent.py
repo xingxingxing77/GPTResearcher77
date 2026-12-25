@@ -28,7 +28,7 @@ from .tools.executor import RunContext, ToolExecutor
 from .tools.model_gateway import ModelGateway, ModelTier
 from .llm_provider import GenericLLMProvider
 from .memory import Memory
-from .memory.episodic import EpisodicMemoryManager, summarize_run
+from .memory.episodic_memory import EpisodicMemoryManager, summarize_run
 from .memory.gate_llm import build_memory_gate_call, make_anthropic_gate_call
 from .memory.qdrant_store import QdrantEpisodicStore
 from .memory.rerank_client import RerankClient
@@ -39,8 +39,8 @@ from .stages.deep_research import DeepResearchSkill
 from .stages.fetch_coordinator import FetchCoordinator, fetch_sharing_enabled
 from .stages.image_generator import ImageGenerator
 from .stages.recovery import WorkingMemorySettings
-from .stages.researcher import ResearchConductor, research_parallel_enabled
-from .stages.writer import ReportGenerator
+from .stages.research_conductor import ResearchConductor, research_parallel_enabled
+from .stages.report_writer import ReportGenerator
 from .utils.enum import ReportSource, ReportType, Tone
 from .utils.logging_config import get_task_json_handler
 from .vector_store import VectorStoreWrapper

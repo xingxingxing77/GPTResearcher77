@@ -26,8 +26,8 @@ from typing import Any
 from qdrant_client import QdrantClient
 from qdrant_client.http import models as rest
 
-from .models import EpisodicMemoryRecord
-from .lexical import LexicalData
+from .memory_models import EpisodicMemoryRecord
+from .lexical_profile import LexicalData
 
 __all__ = [
     "AmbiguousWriteError",

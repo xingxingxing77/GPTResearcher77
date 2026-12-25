@@ -8,9 +8,9 @@ from types import SimpleNamespace
 import pytest
 from qdrant_client import QdrantClient
 
-from gpt_researcher.memory.episodic import EpisodicMemoryManager
-from gpt_researcher.memory.lexical import build_lexical_data
-from gpt_researcher.memory.models import EpisodicMemoryRecord
+from gpt_researcher.memory.episodic_memory import EpisodicMemoryManager
+from gpt_researcher.memory.lexical_profile import build_lexical_data
+from gpt_researcher.memory.memory_models import EpisodicMemoryRecord
 from gpt_researcher.memory.qdrant_store import QdrantEpisodicStore
 
 NOW = datetime.now(timezone.utc)

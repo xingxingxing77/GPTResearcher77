@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 from typing import Sequence
 
-from ..model import Purpose
+from ..context_model import Purpose
 from .base import DropRecord, ScoredDocument, SelectionResult
 
 __all__ = ["DedupeSelector"]

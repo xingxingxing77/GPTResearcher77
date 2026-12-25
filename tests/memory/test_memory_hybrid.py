@@ -8,9 +8,9 @@ import math
 import httpx
 import pytest
 
-from gpt_researcher.memory.bm25 import BM25Index, bm25_query_terms
-from gpt_researcher.memory.fusion import rrf_fuse
-from gpt_researcher.memory.lexical import LexicalData
+from gpt_researcher.memory.bm25_scorer import BM25Index, bm25_query_terms
+from gpt_researcher.memory.rank_fusion import rrf_fuse
+from gpt_researcher.memory.lexical_profile import LexicalData
 from gpt_researcher.memory.rerank_client import RerankClient, RerankInvalidError
 
 

@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from gpt_researcher.context.model import Origin, Purpose, SourceDocument
+from gpt_researcher.context.context_model import Origin, Purpose, SourceDocument
 from gpt_researcher.context.research_context import ResearchContext
-from gpt_researcher.memory.episodic import RecallResult, WriteResult
-from gpt_researcher.stages.researcher import ResearchConductor
+from gpt_researcher.memory.episodic_memory import RecallResult, WriteResult
+from gpt_researcher.stages.research_conductor import ResearchConductor
 
 
 class FakeMemoryManager:

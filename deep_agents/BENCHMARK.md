@@ -160,11 +160,11 @@ is large and consistent (7/10 per-task wins).
 ## Raw results
 
 Following the repo's [`evals/`](../evals) convention, the run artifacts
-behind every table above are tracked in `benchmark_results/`:
+behind every table above are tracked in `outputs/基准测试/深度智能体/benchmark_results/`:
 
 | Table | Artifact |
 |---|---|
-| DeepResearch Bench RACE + FACT | `benchmark_results/drb/<agent>_race_result.txt` and `<agent>_fact_result.txt` (official pipeline output) |
-| Hybrid private-docs (3 runs) | `benchmark_results/hybrid_2026-07-05_*.json` (per-checkpoint grades, full reports) |
-| SimpleQA parity | `benchmark_results/simpleqa_2026-07-04_14-*.json` |
-| Report head-to-head (n=8) | `benchmark_results/reports_2026-07-04_14-33-21_n8.json` (per-topic verdicts, full reports) |
+| DeepResearch Bench RACE + FACT | `outputs/基准测试/深度智能体/benchmark_results/drb/<agent>_race_result.txt` and `<agent>_fact_result.txt` (official pipeline output) |
+| Hybrid private-docs (3 runs) | `outputs/基准测试/深度智能体/benchmark_results/hybrid_2026-07-05_*.json` (per-checkpoint grades, full reports) |
+| SimpleQA parity | `outputs/基准测试/深度智能体/benchmark_results/simpleqa_2026-07-04_14-*.json` |
+| Report head-to-head (n=8) | `outputs/基准测试/深度智能体/benchmark_results/reports_2026-07-04_14-33-21_n8.json` (per-topic verdicts, full reports) |

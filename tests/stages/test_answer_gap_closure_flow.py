@@ -7,12 +7,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from gpt_researcher.context.model import EvidenceRef, FacetStatus, SubQueryStatus
+from gpt_researcher.context.context_model import EvidenceRef, FacetStatus, SubQueryStatus
 from gpt_researcher.context.research_context import ResearchContext
 from gpt_researcher.events import EventBus
-from gpt_researcher.stages import closure as closure_mod
-from gpt_researcher.stages import writer as writer_mod
-from gpt_researcher.stages.closure import close_answer_gaps
+from gpt_researcher.stages import answer_gap_closure as closure_mod
+from gpt_researcher.stages import report_writer as writer_mod
+from gpt_researcher.stages.answer_gap_closure import close_answer_gaps
 
 
 class _FakeWS:

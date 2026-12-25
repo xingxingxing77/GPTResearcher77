@@ -22,8 +22,8 @@ from golden_harness import (  # noqa: E402
     reset_loop_fakes,
 )
 
-from gpt_researcher.context.model import Origin, SourceDocument  # noqa: E402
-from gpt_researcher.stages.researcher import _chunk_key  # noqa: E402
+from gpt_researcher.context.context_model import Origin, SourceDocument  # noqa: E402
+from gpt_researcher.stages.research_conductor import _chunk_key  # noqa: E402
 
 
 def test_chunk_key_ignores_irrelevant_fields():

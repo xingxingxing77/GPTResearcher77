@@ -7,8 +7,8 @@ from datetime import datetime, timezone
 import pytest
 from qdrant_client import QdrantClient
 
-from gpt_researcher.memory.episodic import EpisodicMemoryRecord
-from gpt_researcher.memory.lexical import build_lexical_data
+from gpt_researcher.memory.episodic_memory import EpisodicMemoryRecord
+from gpt_researcher.memory.lexical_profile import build_lexical_data
 from gpt_researcher.memory.qdrant_store import (
     AmbiguousWriteError,
     QdrantEpisodicStore,

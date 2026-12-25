@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from gpt_researcher.context.model import Origin, Purpose, SourceDocument
+from gpt_researcher.context.context_model import Origin, Purpose, SourceDocument
 from gpt_researcher.context.research_context import ContextDeps, ResearchContext
 
 

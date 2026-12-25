@@ -43,7 +43,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 load_dotenv()
 
-DOCS_DIR = Path(__file__).parent / "benchmark_data" / "internal_docs"
+DOCS_DIR = Path(__file__).parent.parent / "outputs" / "基准测试" / "深度智能体" / "benchmark_data" / "internal_docs"
 os.environ["DOC_PATH"] = str(DOCS_DIR)
 
 from langchain_openai import ChatOpenAI
@@ -59,7 +59,7 @@ from deep_agents.benchmark import (
 from deep_agents.report_benchmark import write_report
 from deep_agents.recency_benchmark import grade_report
 
-RESULTS_DIR = Path(__file__).parent / "benchmark_results"
+RESULTS_DIR = Path(__file__).parent.parent / "outputs" / "基准测试" / "深度智能体" / "benchmark_results"
 
 FILES_GUIDE = """
 

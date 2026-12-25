@@ -1,1 +1,1 @@
-from .embeddings import Memory
+from .embedding_providers import Memory

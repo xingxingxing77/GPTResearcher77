@@ -11,7 +11,7 @@ import re
 from datetime import datetime
 from typing import Any, Iterable
 
-from .model import Origin, SourceDocument
+from .context_model import Origin, SourceDocument
 
 SESSION_REUSE_MIN_OVERLAP = 2
 SESSION_REUSE_MAX_CANDIDATES = 3

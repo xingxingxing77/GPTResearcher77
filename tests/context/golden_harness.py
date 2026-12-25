@@ -250,7 +250,7 @@ def build_web_researcher(
 
     monkeypatch.setattr("gpt_researcher.agent.Memory", FakeMemory)
     monkeypatch.setattr(
-        "gpt_researcher.stages.researcher.plan_research_outline", fake_plan_research_outline
+        "gpt_researcher.stages.research_conductor.plan_research_outline", fake_plan_research_outline
     )
     researcher = GPTResearcher(
         query=ORIGINAL_QUERY,
@@ -276,7 +276,7 @@ def build_vectorstore_researcher(monkeypatch: pytest.MonkeyPatch):
 
     monkeypatch.setattr("gpt_researcher.agent.Memory", FakeMemory)
     monkeypatch.setattr(
-        "gpt_researcher.stages.researcher.plan_research_outline", fake_plan_research_outline
+        "gpt_researcher.stages.research_conductor.plan_research_outline", fake_plan_research_outline
     )
     researcher = GPTResearcher(
         query=ORIGINAL_QUERY,
@@ -494,7 +494,7 @@ def reset_loop_fakes() -> None:
 
 
 def make_memory_documents() -> list[Any]:
-    from gpt_researcher.context.model import Origin, SourceDocument
+    from gpt_researcher.context.context_model import Origin, SourceDocument
 
     return [
         SourceDocument(

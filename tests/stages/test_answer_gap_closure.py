@@ -4,15 +4,15 @@ from __future__ import annotations
 
 import pytest
 
-from gpt_researcher.context.model import FacetStatus, SubQueryStatus
+from gpt_researcher.context.context_model import FacetStatus, SubQueryStatus
 from gpt_researcher.context.research_context import ResearchContext
-from gpt_researcher.stages.closure import (
+from gpt_researcher.stages.answer_gap_closure import (
     KIND_RESEARCH_THEN_REWRITE,
     KIND_REWRITE_ONLY,
     KIND_SKIP,
     plan_closure,
 )
-from gpt_researcher.stages.writer import _no_source_refusal
+from gpt_researcher.stages.report_writer import _no_source_refusal
 
 
 def _make_ctx(facets, sub_queries=None, *, source="llm", measured=True, query="测试任务"):

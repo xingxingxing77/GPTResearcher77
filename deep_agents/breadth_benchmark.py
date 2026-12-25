@@ -37,7 +37,7 @@ from deep_agents.benchmark import build_baseline_agent, build_gptr_agent
 from deep_agents.report_benchmark import URL_PATTERN, write_report
 from deep_agents.recency_benchmark import grade_report
 
-RESULTS_DIR = Path(__file__).parent / "benchmark_results"
+RESULTS_DIR = Path(__file__).parent.parent / "outputs" / "基准测试" / "深度智能体" / "benchmark_results"
 
 # 事实于 2026-07-04 从官方来源核实。
 TASKS = [

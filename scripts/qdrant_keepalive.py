@@ -2,7 +2,7 @@
 """云端 Qdrant 保活：发一次只读请求，避免免费档闲置 7 天被清空集合。
 
 用法：python scripts/qdrant_keepalive.py
-结果追加到 outputs/qdrant_backup/keepalive.log（只记时间/集合数/主库点数，不记密钥）。
+结果追加到 outputs/备份保活/qdrant_backup/keepalive.log（只记时间/集合数/主库点数，不记密钥）。
 """
 import os
 import sys
@@ -18,7 +18,7 @@ from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 BASE_URL = (os.environ.get("MEMORY_QDRANT_URL") or "").rstrip("/")
 API_KEY = os.environ.get("QDRANT_API_KEY") or None
-LOG = ROOT / "outputs" / "qdrant_backup" / "keepalive.log"
+LOG = ROOT / "outputs" / "备份保活" / "qdrant_backup" / "keepalive.log"
 MAIN = "gptr_memory_eval_v4_expanded2"
 
 

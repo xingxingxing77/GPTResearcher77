@@ -116,7 +116,7 @@ async def test_multi_agent_researcher_skips_role_selection(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_write_report_receives_default_role_when_switch_off(monkeypatch):
-    from gpt_researcher.stages import writer as writer_mod
+    from gpt_researcher.stages import report_writer as writer_mod
 
     monkeypatch.setattr("gpt_researcher.agent.choose_agent", _unexpected_choice)
     researcher = _make_researcher(monkeypatch, role_selection="off")
@@ -138,7 +138,7 @@ async def test_write_report_receives_default_role_when_switch_off(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_write_report_receives_custom_role_when_passed(monkeypatch):
-    from gpt_researcher.stages import writer as writer_mod
+    from gpt_researcher.stages import report_writer as writer_mod
 
     monkeypatch.setattr("gpt_researcher.agent.choose_agent", _unexpected_choice)
     researcher = _make_researcher(monkeypatch, role_selection="off", agent="自定义智能体", role="自定义角色文字")

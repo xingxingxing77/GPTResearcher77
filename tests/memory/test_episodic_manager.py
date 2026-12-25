@@ -14,7 +14,7 @@ from types import SimpleNamespace
 import pytest
 from qdrant_client import QdrantClient
 
-from gpt_researcher.memory.episodic import (
+from gpt_researcher.memory.episodic_memory import (
     EpisodicMemoryManager,
     EpisodicMemoryRecord,
     RunSnapshot,
@@ -133,7 +133,7 @@ def make_manager(
 
 
 def upsert_with_lexical(store: QdrantEpisodicStore, record):
-    from gpt_researcher.memory.lexical import build_lexical_data
+    from gpt_researcher.memory.lexical_profile import build_lexical_data
 
     store.upsert(record, build_lexical_data(record.query, record.summary))
 
@@ -249,7 +249,7 @@ async def test_recall_limits_to_top_k(store):
 @pytest.mark.asyncio
 async def test_recall_truncates_to_token_budget(store, monkeypatch):
     monkeypatch.setattr(
-        "gpt_researcher.memory.episodic.RECALL_TOKEN_BUDGET", 200
+        "gpt_researcher.memory.episodic_memory.RECALL_TOKEN_BUDGET", 200
     )
     upsert_with_lexical(store, make_record("m1", summary="长" * 2000))
 
@@ -460,7 +460,7 @@ async def test_recall_store_failure_returns_empty_and_traces(store):
 
 @pytest.mark.asyncio
 async def test_recall_lexical_profile_mismatch_degrades(store):
-    from gpt_researcher.memory.lexical import LexicalData
+    from gpt_researcher.memory.lexical_profile import LexicalData
 
     upsert_with_lexical(
         store,
@@ -696,7 +696,7 @@ async def test_summary_fast_path_sends_configured_default_headers(monkeypatch):
     """同开检查回归：摘要快速路径必须带上 llm_kwargs.default_headers（如 x-opencode-session）。"""
     import json as _json
 
-    from gpt_researcher.memory import episodic as episodic_mod
+    from gpt_researcher.memory import episodic_memory as episodic_mod
 
     captured = {}
 

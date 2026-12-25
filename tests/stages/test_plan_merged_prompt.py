@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from gpt_researcher.stages.researcher import (
+from gpt_researcher.stages.research_conductor import (
     _FACET_RULES,
     _PLAN_COVERAGE_PROMPT,
     build_plan_merged_prompt,

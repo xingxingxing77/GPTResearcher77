@@ -24,8 +24,8 @@ from langchain_core.documents import Document
 from langchain_core.retrievers import BaseRetriever
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from ..model import Origin, Purpose, SourceDocument
-from ..retriever import _MAX_CONTENT_CHARS
+from ..context_model import Origin, Purpose, SourceDocument
+from ...retrieval.context_retriever import _MAX_CONTENT_CHARS
 from .base import DropRecord, ScoredDocument, SelectionResult
 
 logger = logging.getLogger("research")
@@ -114,7 +114,7 @@ class RelevanceSelector:
         # 慢路径：与旧 ContextCompressor.async_get_context 对齐
         if self.cost_callback is not None:
             from ...utils.costs import estimate_embedding_cost
-            from ...memory.embeddings import OPENAI_EMBEDDING_MODEL
+            from ...memory.embedding_providers import OPENAI_EMBEDDING_MODEL
 
             self.cost_callback(
                 estimate_embedding_cost(model=OPENAI_EMBEDDING_MODEL, docs=[

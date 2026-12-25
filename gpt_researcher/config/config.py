@@ -235,7 +235,7 @@ class Config:
     @staticmethod
     def parse_embedding(embedding_str: str | None) -> tuple[str | None, str | None]:
         """将嵌入字符串解析为 (embedding_provider, embedding_model)。"""
-        from gpt_researcher.memory.embeddings import _SUPPORTED_PROVIDERS
+        from gpt_researcher.memory.embedding_providers import _SUPPORTED_PROVIDERS
 
         if embedding_str is None:
             return None, None

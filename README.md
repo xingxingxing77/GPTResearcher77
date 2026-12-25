@@ -270,7 +270,7 @@ By using multi-agent frameworks, the research process can be significantly impro
 
 An average run generates a 5-6 page research report in multiple formats such as PDF, Docx and Markdown.
 
-Check it out [here](https://github.com/xingxingxing77/GPTResearcher77/tree/master/multi_agents) or head over to our documentation for [LangGraph](https://docs.example.com/docs/gpt-researcher/multi_agents/langgraph) and [AG2](https://docs.example.com/docs/gpt-researcher/multi_agents/ag2) for more information.
+Check it out [here](https://github.com/xingxingxing77/GPTResearcher77/tree/master/multi_agents) or head over to our documentation for [LangGraph](https://docs.example.com/docs/gpt-researcher/multi_agents/langgraph) and [AG2](https://docs.example.com/docs/gpt-researcher/multi_agents/legacy/ag2) for more information.
 
 ## 🔍 Observability
 

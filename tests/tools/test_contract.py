@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from gpt_researcher.context.model import Origin
+from gpt_researcher.context.context_model import Origin
 from gpt_researcher.tools.contract import is_full_content_hit, normalize_hit
 
 

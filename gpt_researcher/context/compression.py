@@ -25,11 +25,11 @@ from langchain_classic.retrievers.document_compressors import (
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from ..memory.embeddings import OPENAI_EMBEDDING_MODEL
+from ..memory.embedding_providers import OPENAI_EMBEDDING_MODEL
 from ..prompts import PromptFamily
 from ..utils.costs import estimate_embedding_cost
 from ..vector_store import VectorStoreWrapper
-from .retriever import SearchAPIRetriever, SectionRetriever
+from ..retrieval.context_retriever import SearchAPIRetriever, SectionRetriever
 
 
 class VectorstoreCompressor:

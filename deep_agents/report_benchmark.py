@@ -42,7 +42,7 @@ from langchain_openai import ChatOpenAI
 
 from deep_agents.benchmark import build_baseline_agent, build_gptr_agent, message_text
 
-RESULTS_DIR = Path(__file__).parent / "benchmark_results"
+RESULTS_DIR = Path(__file__).parent.parent / "outputs" / "基准测试" / "深度智能体" / "benchmark_results"
 
 # 多样化研究主题：值得深入研究并附引用的分析型问题，
 # 而不是一句话就能回答的问题。

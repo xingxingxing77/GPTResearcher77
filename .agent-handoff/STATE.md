@@ -17,7 +17,7 @@ status: active
 
 - 本卡第 1 节及以后是 2026-12-01 前的快照，只作历史查阅；当前进度**只看** `方案/任务栏/00-当前任务栏.md`。
 - 当前任务：阶段 11（计划 80，统一信息位契约修复）。产品冻结在 `e5b251c`；固定 11 文件 `209/209`、完整 `tests/memory` `445/445`。
-- 第一阶至第四阶全部通过：第二阶 9/9、第三阶 21/21、第四阶 12 单元主流程 12/12（悄悄漏答 0、未确认 0、0 报错、60 次调用模型身份一致）。本轮花费 `$3.996095`，实际账单 unknown。报告 120；证据 `outputs/plan80/evidence_120/`、`evidence_121/`、`evidence_122/`、`evidence_123/`。阶段 11 已关闭。
+- 第一阶至第四阶全部通过：第二阶 9/9、第三阶 21/21、第四阶 12 单元主流程 12/12（悄悄漏答 0、未确认 0、0 报错、60 次调用模型身份一致）。本轮花费 `$3.996095`，实际账单 unknown。报告 120；证据 `outputs/验收证据/plan80/evidence_120/`、`evidence_121/`、`evidence_122/`、`evidence_123/`。阶段 11 已关闭。
 - 角色变化：不再设独立技术负责人，ZCode 主代理接手方案与技术裁决；改产品行为、改及格标准、换考题、扩大范围前请示用户。规则见 `AGENTS.md` 的“角色与决策”“证据目录写法”两节。
 - 环境：云端 Qdrant 正常（15 集合、expanded2=243）；重排器 8081 与 Ollama 11434 当前未启动，跑主流程前要先起来。未 push。
 
@@ -111,7 +111,7 @@ status: active
 - 重排器 8081、Ollama 11434 均未运行（空闲退出，端口无监听）；本轮未跑批，未拉起。
 - 门 1：`pytest tests/memory` **158 全绿**。报告 88/旧卡"163"为误记：plan/57 前 153（150 defs + 3 参数化），加 5 个年门测试后 158，git 历史中从未出现 163；AGENTS §1 已改 158。
 - 门 2 固定集按 AGENTS §2 枚举实为 **23 条目**（4+3+4+1+10+1），`gate2_fixed_set_after_plan57.json` 23 案例 = 22 通过 + 1 豁免（H26）；交接简报中的"24"应为口径误差。
-- 报告 89 数据指针省略了前缀：实际在 `outputs/memory_eval_v4/frozen/work/rescore_full{,_report83_baseline}/` 与 `.../rescore_subagent_eval/`。抽查 `computed_subagent.json`（600 条评分；双 0.9125/单 0.9075/部分 0.8283/无关 0.8687；编造 0）与 `answers.json`（300 条）均与报告一致。
+- 报告 89 数据指针省略了前缀：实际在 `outputs/评测资产/长期情景记忆/v4/frozen/work/rescore_full{,_report83_baseline}/` 与 `.../rescore_subagent_eval/`。抽查 `computed_subagent.json`（600 条评分；双 0.9125/单 0.9075/部分 0.8283/无关 0.8687；编造 0）与 `answers.json`（300 条）均与报告一致。
 - v8 考卷 SHA 复核：`frozen/work/frozen_set_v8.json` = `23204d17…`，与 manifest 一致。
 - AGENTS §3.1 健康检查口径已同步为"15 集合、expanded2=243"。
 
@@ -149,7 +149,7 @@ status: active
 ## 16. 2026-12-03 接替轮：工作记忆长任务/多轮基线（plan/60，报告 91）
 
 - 用户指令：先补长任务/多轮评测，不改产品，再汇总开发；方案经审批后执行（pilot 后经同意把长任务卷从 6 篇证据文档调为 9 篇）。
-- 长任务卷：`outputs/wm_eval_long/frozen/`（LT001/LT002，2 任务/24 文档，SHA `e08c1c88…`），9 要点/9 证据/3 干扰；部分失败卷排除 E7。
+- 长任务卷：`outputs/评测资产/工作记忆/长任务卷/frozen/`（LT001/LT002，2 任务/24 文档，SHA `e08c1c88…`），9 要点/9 证据/3 干扰；部分失败卷排除 E7。
 - 多轮：复用 WM001/WM003/WM010，3 题 × 3 轮；第 2 轮排除 E1、第 3 轮排除 E1+E2；每轮新实例、不传上一轮报告。
 - 跑批：25 跑全部正常（长任务 6 + 补跑 1、多轮 18），零异常；并行：多轮 3 单元、长任务 2 单元，日志按 run_id 隔离。
 - 读数（报告 91）：长任务两遍主数据 S1 48/54、S2=S3=S4 38/54；16 个缺口 15 个声明、1 个静默漏、编造 0；LT001_v2 三遍 S4 8/6/8。多轮 12 个目标：诚实声明 10、间接推导 2（MT002 t2 由 E2 倒推）、无依据 0、静默漏 0、跨轮复用 0；跨轮重复检索 37.5%–42.9%。
@@ -161,7 +161,7 @@ status: active
 ## 17. 2026-12-03 工作记忆 P0：状态机 + 证据台账（plan/61，报告 92）
 
 - 用户确认：P0 只记账、不承诺提分；验收线"成绩不降、状态可读"；12 跑子集；默认开关关闭；P1 补查前必须先区分"检索真故障 vs 无资料"。
-- 代码：`context/model.py`（SubQueryStatus attempts/fail_reason/zero_reason、EvidenceRef、TaskState.evidence）、`context/research_context.py`（begin/finish/link/gap）、`stages/researcher.py`（`_process_sub_query` 接线）、`config/variables/{base,default}.py`（`WORKING_MEMORY_LEDGER` 默认 False）。
+- 代码：`context/context_model.py`（SubQueryStatus attempts/fail_reason/zero_reason、EvidenceRef、TaskState.evidence）、`context/research_context.py`（begin/finish/link/gap）、`stages/research_conductor.py`（`_process_sub_query` 接线）、`config/variables/{base,default}.py`（`WORKING_MEMORY_LEDGER` 默认 False）。
 - 测试：`tests/memory/test_working_memory_state.py` 5 个；门 1 **163 passed**。
 - 验收（12 跑子集）：48 子查询 **0 pending、48 done、evidence_refs 100%、台账 48 条、引用缺失 0、错误 0**；长任务 22/27（91 同子集 19/27，未降）、静默 0、编造 0；多轮机器 1 条静默经人工复核为判分器漏判的诚实声明，真实静默 0、无依据 0、复用 0；成本 $3.213（基线 $3.218）、墙钟中位数 +4.1%。
 - 工装：p130_c/p131_b/p131_d 加 `--working-memory` 与 `--out-root`；新增 `p132_a_p0_state_audit.py`。
@@ -171,7 +171,7 @@ status: active
 ## 18. 2026-12-03 P1 前置门：检索失败信号透出（plan/62，报告 93）
 
 - 用户决策：工作记忆默认开关 **开启**（`WORKING_MEMORY_LEDGER=True`），开关只作回滚（env false）；先解决"HTTP 500 被吞"再谈 P1。
-- 代码：`CustomRetriever` 加 `error_signal/last_error`（500/超时/JSON 失败记录后仍返回 []，不抛不重试）；`stages/researcher.py` 用 ContextVar 收集检索错误；`SubQueryStatus.retrieval_errors`；`zero_reason` 区分 `retrieval_error/no_evidence/unknown/processing_error`。
+- 代码：`CustomRetriever` 加 `error_signal/last_error`（500/超时/JSON 失败记录后仍返回 []，不抛不重试）；`stages/research_conductor.py` 用 ContextVar 收集检索错误；`SubQueryStatus.retrieval_errors`；`zero_reason` 区分 `retrieval_error/no_evidence/unknown/processing_error`。
 - 验收（3 跑，$0.309）：V3 全 500 → 4/4 `retrieval_error`、`retrieval_errors=HTTP500`、报告 125 字诚实拒答；200 空结果 → 4/4 `no_evidence`、无错误；正常 LT001 → 4/4 证据引用、`zero_reason` 空、S1–S4 8/9、静默 0、编造 0。
 - 门 1：**168 passed**（163 + 5 个信号/判定测试）。
 - 工装：`p130_b` 加 `empty_all_subquery`；`p130_c` 加 `empty` 场景与 `retrieval_errors` 采集；`p132_a` 统计检索错误。
@@ -207,7 +207,7 @@ status: active
 - 留出卷 LT003/LT004：S1 **17/18 → 18/18**，S4 **11/18 → 13/18（+2）**，静默 2 → 0，编造 0；但 2 跑成本 +35.0%、单跑墙钟最大 +47.7%（含一次 120s 流式卡顿），预算结论以主集为准。
 - 正常单轮 WM001/3/4：S1/S4 全 5/5（P2 同单元基线 5/5），补充 0，编造 0；成本 $0.8592（-10.7%）。首轮并行时 WM001 覆盖检查 30s 超时，改 60s 后顺序重跑账本 1.0。
 - 故障分诊：覆盖检查调用 11 次，解析失败 0，30s 版本超时 1（9.1%，低于 20% 停止线）；LT002 第 2 遍 LLM 查出 4 个未覆盖方面却给 0 条补充，规则兜底补 2 条后 S1 9/9。
-- 门 1：**186 passed**。产物：报告 96、commit `7605a97`/`616b17e`/`06093ae`/`eba9d9a`、tag `memory-wm-plan-coverage-r1`；数据 `outputs/wm_eval_long/work/pc_main6` 等。
+- 门 1：**186 passed**。产物：报告 96、commit `7605a97`/`616b17e`/`06093ae`/`eba9d9a`、tag `memory-wm-plan-coverage-r1`；数据 `outputs/评测资产/工作记忆/长任务卷/work/pc_main6` 等。
 - 下一步：按 plan/66 做 L2/L3 检索缺口（weak_evidence、证据语义复用、有界 LLM 改写）；先造卷采基线，不碰主库。
 
 ## 22. 2026-12-04 计划覆盖 r2：形状无关兜底 + 账本三态 + 未覆盖声明（plan/65 r2，报告 97）
@@ -229,7 +229,7 @@ status: active
 - 工程噪声：覆盖检查 60s 超时 1A on 4/12、1B on 3/4（并行 4 泳道），on 臂只有 1A 8/12、1B 1/4 真正跑 LLM 检查；fallback 补 8+2 个方面、10/10 找回（task_state 字段）。配对差是混合路径，不能代表覆盖检查完整效果。
 - 声明精确率：1A 宏观 0.635/微观 3/17、1B 2/2；事实级代理噪声，不能当产品结论。
 - 判定：Phase 1 不判产品通过；按 §7.1 **不扩全量**。下一步先修工装（覆盖检查降并发或超时 120s、open_ended 检索/S2、p134 补 20 条人工 fixtures + parametric_leak + 方面级声明匹配），再二选一：A 重跑 pilot（约 $8–9）或 B 直接写 Phase 2 预注册。Phase 2 未启动、需用户批准。
-- 产物：报告 `量化评测/98-plan67-Phase1诊断-2026-12-04.md`；数据 `outputs/wm_eval_shapes_v2/work/{p67a,computed_p67a}`、`outputs/wm_eval_domains/work/{p67b,computed_p67b}`；判分器 `p134_a_compute_plan67.py`。
+- 产物：报告 `量化评测/98-plan67-Phase1诊断-2026-12-04.md`；数据 `outputs/评测资产/工作记忆/形状卷/v2/work/{p67a,computed_p67a}`、`outputs/评测资产/工作记忆/领域卷/work/{p67b,computed_p67b}`；判分器 `p134_a_compute_plan67.py`。
 
 ## 24. 2026-12-04 plan/67 Phase 1 pilot 复跑（方案 A，报告 99）
 
@@ -240,7 +240,7 @@ status: active
 - 机制静默 **18**（1A 11 + 1B 7）：no_financial 5、open_ended 4、no_year 2、technology DM107 F1/F2/F3 ×2 状态 6；SV203 F1 4 跑 3 静默。诚实未命中 0；parametric_leak 0。
 - 声明账本 **两阶段零产出**：32 跑 0 条事实级/方面级声明；缺失方面 78，方面声明覆盖率 0；fallback 报告只有总括句。报告 98 的声明指标（0.635/1.0）因"无小节退回全文"缺陷作废。
 - 判定：Phase 1 只出诊断、不判产品通过、不扩全量、不打 tag。下一步需用户裁决：①写"覆盖检查 60s 适配"产品预注册；②写 Phase 2 预注册（答案覆盖 + 方面级声明 + 证据支持），首批探针 SV203 F1、DM107 F1/F2/F3。Phase 2 未启动。
-- 产物：报告 `量化评测/99-plan67-Phase1复跑-2026-12-04.md`；数据 `outputs/wm_eval_shapes_v2/work/{p67a_r2,computed_p67a_r2}`、`outputs/wm_eval_domains/work/{p67b_r2,computed_p67b_r2}`；批跑 `p135_a`、审计 `p135_b`、判分器 `p134_a`。
+- 产物：报告 `量化评测/99-plan67-Phase1复跑-2026-12-04.md`；数据 `outputs/评测资产/工作记忆/形状卷/v2/work/{p67a_r2,computed_p67a_r2}`、`outputs/评测资产/工作记忆/领域卷/work/{p67b_r2,computed_p67b_r2}`；批跑 `p135_a`、审计 `p135_b`、判分器 `p134_a`。
 - **已核实（仓库/现场）**：报告 99 数字与提交 `9635dce`/`ab73cc1`；卷 SHA 未变（shape `a4120fc3…`、domain `a523fff5…`）；门 1 **216 passed**；产品代码内容零改动（`git diff --numstat` 为空，仅行尾 stat 变化）；资料袋 8766、Ollama 11434 运行中；holdout 未跑。
 - **未核实/未知**：1A 的 `task_state` 因早于 `p135 --working-memory` 修正未落盘，覆盖来源由日志审计恢复（`coverage_audit.json`）；语义抽检（20 条盲评）未做；open_ended 根因归为“行业级题面 vs 公司内部事实”，未做产品层修复验证；1B 只有 1 题/领域，领域结论只作诊断。
 - **立即下一步（用户尚未选定，不得先改产品）**：让用户二选一——A 写 `plan/68` 覆盖检查 60s 适配预注册（思考模型尾部延迟，60s→120s 或异步不阻塞）；B 写 Phase 2 预注册（答案覆盖 + 方面级声明 + 证据支持，首批探针 SV203 F1、DM107 F1/F2/F3）。完成判据：选定方向并产出预注册（背景真值/改法/验收判据/回滚），经用户批准后才动产品。停止条件：用户未选定、或发现卷/代码/读数与报告 99 不一致。
@@ -249,13 +249,13 @@ status: active
 ## 25. 2026-12-04 plan/68 覆盖检查 120s 适配验收通过（报告 100，tag `memory-wm-coverage-timeout-r1`）
 
 - 用户裁决：先做 60s 超时适配（方案 A）、方式选 120s；plan/68 v2（`e22f2da`）按用户评审修 6 项后批准执行。主判据按"真实缺口"计数：补跑成功算 0、补跑仍超时/未补跑算 1、≥2 不过；护栏门 1/成本 ≤$5/p95 ≤415s/机制静默 ≤11。
-- 产品改动（`0446f34`，已落默认）：`researcher.py` 新增 `_PLAN_COVERAGE_TIMEOUT_S = 120`；异形夹具单测 4 组（无年份/无指标/开放式/多实体）证明形状无关；门 1 **217 passed**。
+- 产品改动（`0446f34`，已落默认）：`research_conductor.py` 新增 `_PLAN_COVERAGE_TIMEOUT_S = 120`；异形夹具单测 4 组（无年份/无指标/开放式/多实体）证明形状无关；门 1 **217 passed**。
 - 验收（16 个 on 单元，卷 SHA 未变）：真实缺口 **1 ≤ 1** ✓（SV203 on p1 熔断约束未补跑，按规则记缺口——余 $0.357 只够一次补跑，选了信息量更大的 SV201，其补跑 67.6s 成功计 0）；成本 **$4.9668 ≤ $5**；p95 **365.7s ≤ 415s**（未替换原始最大 446.6s 同报）；机制静默 **5 ≤ 11**；泄漏 0；声明仍 0（Phase 2 范围）。
 - 直接效果：120s 救回 4 个 >60s 的检查（DM105 103.3s、SV209 p1 71.7s、SV203 p2 65.2s、SV201 补跑 67.6s）；报告 99 的 4 个超时单元救回 3 个。ARK 覆盖检查耗时逐日漂移大（99 当日最长 41.5s → 本轮 103.3s）。
 - 诊断（只记不判）：验收集 S4 51/88、静默 5（DM107 on 2 条仍在）；无 off 配对、单跑单日，不作能力结论。
 - 报告 99 S1 勘误（§5）：原始数据与合计行 26/24 一致，§2 逐行表 5 处笔误（off no_year 6/open 0/vague 6；on no_year 3/vague 7）；判分器未改。
 - 观察项：SV203 on p1 连续两轮验收超时（真实耗时 >120s），Phase 2 验收设计须按 `measured=False` 口径预登记该单元。
-- 产物：报告 `量化评测/100-plan68超时120s验收-2026-12-04.md`；数据 `outputs/wm_eval_shapes_v2/work/{p68a_on,p68a_on_retry,computed_*}`、`outputs/wm_eval_domains/work/{p68b_on,computed_p68b_on}`；提交 `4326e6b`＋tag。
+- 产物：报告 `量化评测/100-plan68超时120s验收-2026-12-04.md`；数据 `outputs/评测资产/工作记忆/形状卷/v2/work/{p68a_on,p68a_on_retry,computed_*}`、`outputs/评测资产/工作记忆/领域卷/work/{p68b_on,computed_p68b_on}`；提交 `4326e6b`＋tag。
 - 服务：Ollama 11434 保持运行；资料袋 8766 跑完已停；云端 Qdrant 未动（本线不依赖）。
 - **下一步（待用户指令）**：plan/67 Phase 2 预注册（答案覆盖＋方面级声明＋证据支持；探针 SV203 F1、DM107 F1/F2）——需用户批准后才动产品。
 - 环境事故记录：本轮一次提交中断写坏 `.git/refs/heads/dev`（空白）与 `.git/index`（坏签名）；按 git-repo-recovery 技能以 reflog SHA 重写 ref＋`git read-tree HEAD` 重建索引，fsck 干净，工作区零丢失。
@@ -264,32 +264,32 @@ status: active
 
 - plan/69（答案覆盖检查＋逐方面声明，Phase 2 第一步）用户自写并批准：v2 原样存档 `8b04180`、AGENTS 造卷模型裁定 `b3465fa`、v3 修订 `1d16dd2`。v3 要点：真值五条＋争议由确定性规则/用户裁决（删"按对产品不利计"）、门线按裁决后真值计数、原句校验统一写法后降单方面 unknown、账本存摘句、未能核对 ≤2、判答上限 180 秒、判分器记法统一（11 对单位表）、裁决不盲披露。
 - 校准重放门第 1 轮（prompt v1 未改）：21 跑 67 方面；原口径 a 6/6 不过——经用户复核 6 例全是钥匙尺假漏答（记法/短名/换说法）＋错绑（报告 101 `e716682`＋勘误 `cd7789d`）。双评估员盲判 66 共识方面模型全一致。
-- 用户裁决 6 项：#1–#5 已答、#6 没答（`outputs/plan69/adjudications.json`）；裁决包 `adjudication_pack.md`（不含模型判断）。判分器记法统一后重判五组：变化 5 条全为 DM107 兆帕→MPa，其余逐项相同；门 1 **223 passed**（新增 `test_score_notation.py` 6 条）。按 v3 重判四线**全过**：a 0、b 0、c 1.0、d 0（报告 102，`gate_rejudge.json`）。确实没答 7＝模型判未答 7，完全重合。
+- 用户裁决 6 项：#1–#5 已答、#6 没答（`outputs/验收证据/plan69/adjudications.json`）；裁决包 `adjudication_pack.md`（不含模型判断）。判分器记法统一后重判五组：变化 5 条全为 DM107 兆帕→MPa，其余逐项相同；门 1 **223 passed**（新增 `test_score_notation.py` 6 条）。按 v3 重判四线**全过**：a 0、b 0、c 1.0、d 0（报告 102，`gate_rejudge.json`）。确实没答 7＝模型判未答 7，完全重合。
 - 工装新脚本：`p136_a`（重放）、`p136_c`（摘句补采）、`p136_d`（门线合并）、`p136_e`（裁决包）、`p137_a`（v3 重判）、`p137_b`（记法变化表）。**约束：以后调模型的工装脚本必须挂成本回调并把原始返回落盘**（第 1 轮未挂导致成本只有估算、摘句原文无法复核——已记报告 101 勘误）。
-- 停点：校准门通过后已按用户指令完成 §5.2 造新卷：**形状卷 v3 已冻结**（`outputs/wm_eval_shapes_v3/frozen/`，SV301–SV312 共 12 题 61 事实，`tasks.json` SHA `9cc7aff1…`；87 文件含 manifest 指纹表）；造卷=会话内子代理 general-purpose（模型逐字自报 GLM-5.3-Flash，manifest.model_self_report 存档），核对脚本 p138_b/c/d（格式含 files_read 门、实体零重复 7 目录、probe 预检 61/61）＋独立审卷子代理 12/12 全过；工装 `p138_a…p138_e` 已提交（`25ce93a`）。当前停点：**等用户点头后做剩余判分器升级（§2.3 第 1 项 a/b/c＋p136_b 盲判包＋p135_a 新卷阶段）与产品代码（§2.1）**。产品代码未动。
+- 停点：校准门通过后已按用户指令完成 §5.2 造新卷：**形状卷 v3 已冻结**（`outputs/评测资产/工作记忆/形状卷/v3/frozen/`，SV301–SV312 共 12 题 61 事实，`tasks.json` SHA `9cc7aff1…`；87 文件含 manifest 指纹表）；造卷=会话内子代理 general-purpose（模型逐字自报 GLM-5.3-Flash，manifest.model_self_report 存档），核对脚本 p138_b/c/d（格式含 files_read 门、实体零重复 7 目录、probe 预检 61/61）＋独立审卷子代理 12/12 全过；工装 `p138_a…p138_e` 已提交（`25ce93a`）。当前停点：**等用户点头后做剩余判分器升级（§2.3 第 1 项 a/b/c＋p136_b 盲判包＋p135_a 新卷阶段）与产品代码（§2.1）**。产品代码未动。
 - 服务：Ollama 11434 运行中；资料袋 8766 已停。
 
 ## 27. 2026-12-05 plan/69 第一段完成（判分器升级＋产品代码，代码冻结），停在放行点
 
 - 用户指令：造卷确认；分两段走。第一段（不花钱）：判分器升级三项＋夹具、门 1 全绿、旧数据同数复核；产品代码（含 180 秒常量）＋异形夹具单测＋题面实词反查；顺手补三处；提交后停下汇报。第二段**等用户看过再放行**：健康检查、24 个单元、评估员盲判、报告 103。
 - 提交：产品 **`ee2103d`**、工装 **`d478beb`**、文档回填为本节所在的提交。门 1 **290 passed**（223＋67：判分器夹具 29、产品夹具 25、工装接线 13）。**代码已冻结**：验收期间再改产品代码，该轮读数作废。
-- 产品（`ee2103d`）：`stages/writer.py` 在报告正文生成后、追加声明前做一次核对（提示词 v1＝校准版，有测试钉住；等待上限 180 秒；超时/空文本/解析失败/条数或编号对不上 → 账本记 fallback、报告末尾只加一句总括、不拒绝交付；原句对不上只把该方面记 unknown）；`context/model.py`、`context/research_context.py` 加方面级 `answer_status/answer_quote` 与任务级 `answer_coverage_*`，声明小节按方面顺序加“报告未回答”“未能确认报告是否回答”两类行；配置 `WORKING_MEMORY_ANSWER_COVERAGE` 验收期默认 false。
+- 产品（`ee2103d`）：`stages/report_writer.py` 在报告正文生成后、追加声明前做一次核对（提示词 v1＝校准版，有测试钉住；等待上限 180 秒；超时/空文本/解析失败/条数或编号对不上 → 账本记 fallback、报告末尾只加一句总括、不拒绝交付；原句对不上只把该方面记 unknown）；`context/context_model.py`、`context/research_context.py` 加方面级 `answer_status/answer_quote` 与任务级 `answer_coverage_*`，声明小节按方面顺序加“报告未回答”“未能确认报告是否回答”两类行；配置 `WORKING_MEMORY_ANSWER_COVERAGE` 验收期默认 false。
 - 判分器 `p134_a`：答案类判定（报告命中、错上下文、编造）只看去掉声明小节的正文；方面级记账（账本 × 真值五条 × 裁决；`--ratings`、`--ratings-key`、`--adjudications`）；声明小节泄露检查。旧数据同数复核（`p139_b`）：五组 **49 跑 269 条事实，0 条变化**。局限：旧数据里没有“答案别名出现在声明小节”的真实样本，该路径只有夹具证明。
 - 配套工装（`d478beb`）：`p130_c` 把账本新字段落盘，考卷指纹校验兼容 `tasks_sha256` 与 `tasks_json_sha256`（卷 v3 清单用后者，不改则 24 个跑启动即报错）；`p135_a` 加 69A 阶段（24 单元 `P69A_<题号>_on/off`，两组都开计划覆盖，只由开/关切换答案覆盖检查）；`p136_b` 盲判包（只有方面原文与去掉声明小节的正文，代号 B01…，对应关系另存）；`p139_a` 提交前审计。
-- 规则①补充（“且两位评估员不都判没答”，用户裁定）：`p137_a` 重算（无模型调用），四线不变（a 0、b 0、c 1.0、d 0；已答 60、没答 7、争议 0）；结果 `outputs/plan69/gate_rejudge_rule1.json`，原文件不动。
+- 规则①补充（“且两位评估员不都判没答”，用户裁定）：`p137_a` 重算（无模型调用），四线不变（a 0、b 0、c 1.0、d 0；已答 60、没答 7、争议 0）；结果 `outputs/验收证据/plan69/gate_rejudge_rule1.json`，原文件不动。
 - **勘误**：造卷时的“实体零重复 7 目录”依据不完整——领域卷与留出卷各读出 0 个实体（`p138_c` 旧版只认平铺清单、文件存在就不读任务文件、留出卷任务文件名不同），实际只比了 5 个目录。已修复重核：卷 v3 **52 个**（比原记录多 2 个，只在任务文件里）对 7 目录 146 个，**重合 0**，结论不变（`check_entities_v3_recheck.json`，已记 plan/69 §6 与报告 102 §6）。
-- 提交前审计（`outputs/plan69/leak_audit_v3.json`，范围 `8ae21d8..HEAD`）：8 份考卷 198 个实体反查产品代码新增 289 行，实体 0、代码与提示词里的年份 0、指标词 0、指代词 0；注释里的年份 1 处（裁决日期）。
-- 造卷模型证据：`outputs/plan69/model_evidence_v3.json`（ZCode 日志：当日 5 个子代理会话全部 providerId `e7e546f8-4793-4503-8016-0445e2d018af`、modelId `GLM-5.3-Flash`、`https://ark.cn-beijing.volces.com/api/coding`；身份靠时间对应）。
+- 提交前审计（`outputs/验收证据/plan69/leak_audit_v3.json`，范围 `8ae21d8..HEAD`）：8 份考卷 198 个实体反查产品代码新增 289 行，实体 0、代码与提示词里的年份 0、指标词 0、指代词 0；注释里的年份 1 处（裁决日期）。
+- 造卷模型证据：`outputs/验收证据/plan69/model_evidence_v3.json`（ZCode 日志：当日 5 个子代理会话全部 providerId `e7e546f8-4793-4503-8016-0445e2d018af`、modelId `GLM-5.3-Flash`、`https://ark.cn-beijing.volces.com/api/coding`；身份靠时间对应）。
 - **立即下一步（须用户放行，不得先跑）**：①健康检查（资料袋 8766 加载新卷 v3、Ollama 11434、ARK 连通）；②`p135_a --phase 69A` 跑 24 个单元（2 泳道），补跑与分诊；③`p136_b` 出盲判包 → 两位会话内子代理盲判（开跑前核模型自报，非 glm-5.3-flash 即停；同时不超过 3 个）→ 争议交用户裁决；④`p134_a --ratings … --ratings-key … --adjudications …` 判分；⑤报告 103；全过 → 改默认开启并打 tag `memory-wm-answer-coverage-r1`，否则回滚。
 - 放行前用户应知的三个影响面：(a) 详细报告模式（子主题报告）走同一个写报告入口，默认开启后每个子主题报告也会各核对一次，本轮验收不覆盖该模式；(b) 原句校验里的“空白折叠”实现为去掉全部空白；(c) 开关验收期默认 false，与 AGENTS §5“不做默认关闭的开关”的差别是 plan/69 §2.1 第 7 条明文规定的（要有关闭组做对照），验收通过的那次提交改为默认 true。
-- 本轮服务与花费：未启动任何服务、未调模型，花费 0。工作区另有一处用户原有未提交改动 `outputs/wm_eval/work/server.jsonl`，未触碰。
+- 本轮服务与花费：未启动任何服务、未调模型，花费 0。工作区另有一处用户原有未提交改动 `outputs/评测资产/工作记忆/标准卷/work/server.jsonl`，未触碰。
 
 ## 28. 2026-12-05 plan/69 第二段验收完成——部分达标，不采纳（报告 103）
 
-- 用户放行后按序执行：健康检查（本线口径三项：资料袋 8766、Ollama 11434、ARK 连通；另查云端库 15 集合/243 条）→ 69A 首批 24 单元（12/12 开启组核对全部完成，$7.6897）→ 盲判 97 方面（争议 0）→ 首遍对表：判据 5 不过（未能确认 4>2）、成本护栏不过（+24.9%>15%）、信息量 1<5 → 按 §3.6 自动加跑 69B 第 2 遍 12 单元（12/12 正常，$4.5929，开跑前补工装 `190a056`：69B 阶段 P69B 前缀＋第 2 遍独立标签＋判据 4/5 只看第 1 遍）→ 第 2 遍盲判 49 方面，争议 4 个 → **用户裁决**（SV302 方面4/6 没答、SV305 方面2/SV310 方面2 已答；`outputs/plan69/acceptance/pass2/adjudications.json`）→ `p139_c final`。
+- 用户放行后按序执行：健康检查（本线口径三项：资料袋 8766、Ollama 11434、ARK 连通；另查云端库 15 集合/243 条）→ 69A 首批 24 单元（12/12 开启组核对全部完成，$7.6897）→ 盲判 97 方面（争议 0）→ 首遍对表：判据 5 不过（未能确认 4>2）、成本护栏不过（+24.9%>15%）、信息量 1<5 → 按 §3.6 自动加跑 69B 第 2 遍 12 单元（12/12 正常，$4.5929，开跑前补工装 `190a056`：69B 阶段 P69B 前缀＋第 2 遍独立标签＋判据 4/5 只看第 1 遍）→ 第 2 遍盲判 49 方面，争议 4 个 → **用户裁决**（SV302 方面4/6 没答、SV305 方面2/SV310 方面2 已答；`outputs/验收证据/plan69/acceptance/pass2/adjudications.json`）→ `p139_c final`。
 - **最终读数（裁决后）**：判据 1–4 过（悄悄漏答 0、声明准确率 1.0＝4 条声明全确实没答、核对未完成 0、泄露 0）；判据 5 **不过**（未能确认 4>2，只看第 1 遍；第 2 遍另有 7 个，全部误降级，SV306 一份报告 4 方面全中招）；信息量 **4<5 不足**；护栏成本 **+24.87%>15% 不过**（只看第 1 遍配对；跑单只记总花费、核对调用未单独计量，读数拆不开研究跑波动）；其余护栏过。全轮花费 $12.2827（封顶 $19 未触）。
 - **结论＝部分达标 → 不采纳**：开关保持默认 false（`WORKING_MEMORY_ANSWER_COVERAGE=False`），不打 tag，产品代码不回退（保留为默认关闭的能力）。报告 `量化评测/103-plan69答案覆盖检查验收-2026-12-05.md`。
-- 评估员模型披露（证据 `outputs/plan69/evaluator_model_evidence_acceptance.json`）：两遍 12 个评估员子代理里，第 1 遍 8 个＋第 2 遍前 3 片为会话配置 GLM-5.4（`account:zai-start-plan`），第 2 遍第 4 片（20:24 启动）变为 ARK GLM-5.3-Flash——乙跨两模型；主代理指定不了，发现后问用户未获答复，按"继续做、显眼披露"处理；争议已全部由用户裁决。
+- 评估员模型披露（证据 `outputs/验收证据/plan69/evaluator_model_evidence_acceptance.json`）：两遍 12 个评估员子代理里，第 1 遍 8 个＋第 2 遍前 3 片为会话配置 GLM-5.4（`account:zai-start-plan`），第 2 遍第 4 片（20:24 启动）变为 ARK GLM-5.3-Flash——乙跨两模型；主代理指定不了，发现后问用户未获答复，按"继续做、显眼披露"处理；争议已全部由用户裁决。
 - 查清的机制缺口（下一轮输入，报告 103 §13）：①原句核对两遍误降级 11 例（调用全正常、评估员全判已答；摘句未留存无法归因）→ 修法：摘句留存进账本＋复核统一写法＋二次独立核对后再降级；②核对调用未单独记账 → 成本护栏可测；③第 2 遍声明小节泄露 2 处（SV303 F3、SV304 F1）→ 查声明行生成路径；④信息量 4<5 → 是否并入更大规模复验由用户定；⑤下一轮换新卷新 SHA 重新预注册，开跑前用探针子代理钉死评估员模型。
-- 数据：`outputs/wm_eval_shapes_v3/work/{p69a,p69a_pass2}/`、`outputs/plan69/acceptance{,_pass2}/`、`outputs/plan69/evaluator_model_evidence_acceptance.json`。提交：数据与文档一个提交（号见聊天汇报）；产品 `ee2103d`；工装至 `190a056`。
-- 服务收尾：Ollama 11434 与资料袋 8766 跑完已停；云端 Qdrant 未动。工作区用户原有未提交改动 `outputs/wm_eval/work/server.jsonl` 未触碰、未入库。
+- 数据：`outputs/评测资产/工作记忆/形状卷/v3/work/{p69a,p69a_pass2}/`、`outputs/验收证据/plan69/acceptance{,_pass2}/`、`outputs/验收证据/plan69/evaluator_model_evidence_acceptance.json`。提交：数据与文档一个提交（号见聊天汇报）；产品 `ee2103d`；工装至 `190a056`。
+- 服务收尾：Ollama 11434 与资料袋 8766 跑完已停；云端 Qdrant 未动。工作区用户原有未提交改动 `outputs/评测资产/工作记忆/标准卷/work/server.jsonl` 未触碰、未入库。

@@ -8,9 +8,9 @@ from types import SimpleNamespace
 import pytest
 from qdrant_client import QdrantClient
 
-from gpt_researcher.memory.episodic import EpisodicMemoryManager
-from gpt_researcher.memory.lexical import build_lexical_data
-from gpt_researcher.memory.models import EpisodicMemoryRecord
+from gpt_researcher.memory.episodic_memory import EpisodicMemoryManager
+from gpt_researcher.memory.lexical_profile import build_lexical_data
+from gpt_researcher.memory.memory_models import EpisodicMemoryRecord
 from gpt_researcher.memory.qdrant_store import QdrantEpisodicStore
 
 NOW = datetime.now(timezone.utc)
@@ -126,7 +126,7 @@ async def test_release_on_matching_year_still_delivered(store):
 
 def test_default_follows_module_constant(monkeypatch):
     """默认开关取模块常量（验收期关，判据全过后落默认开）；env 显式值优先。"""
-    from gpt_researcher.memory.episodic import YEAR_GATE_MULTI_FACT_RELEASE
+    from gpt_researcher.memory.episodic_memory import YEAR_GATE_MULTI_FACT_RELEASE
 
     monkeypatch.delenv("MEMORY_YEAR_GATE_RELEASE", raising=False)
     store = QdrantEpisodicStore(

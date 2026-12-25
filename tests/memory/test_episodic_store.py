@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from gpt_researcher.memory.episodic import EpisodicMemoryRecord, EpisodicMemoryStore
+from gpt_researcher.memory.episodic_memory import EpisodicMemoryRecord, EpisodicMemoryStore
 
 
 CREATED_AT = datetime(2026, 11, 4, 8, 0, tzinfo=timezone.utc)

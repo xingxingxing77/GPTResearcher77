@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Callable, Iterable
 
-from .model import (
+from .context_model import (
     Assembly,
     EvidenceRef,
     FacetStatus,
@@ -87,7 +87,7 @@ def _join_display_quotes(quotes: list[str]) -> str:
 def _drop_facet_duplicate_labels(facet_text: str, labels: list[str]) -> list[str]:
     """plan/89：括号列表里去掉与方面原文完全相同的标签（写法统一后比对）。"""
     try:
-        from ..stages.writer import _normalize_quote_text as normalize
+        from ..stages.report_writer import _normalize_quote_text as normalize
     except Exception:  # pragma: no cover —— 理论兜底，正常路径都从 writer 导入
         normalize = lambda value: re.sub(r"\s+", "", value or "")  # noqa: E731
     target = normalize(facet_text or "")
@@ -1038,7 +1038,7 @@ class ResearchContext:
         if piece in text:
             return piece
         try:
-            from ..stages.writer import _normalize_quote_text as normalize
+            from ..stages.report_writer import _normalize_quote_text as normalize
         except Exception:
             return piece
         target = normalize(piece)
@@ -1229,7 +1229,7 @@ class ResearchContext:
         被省略的展示项用“等共 N 项 / 等共 N 句 / 另有 N 个方面”如实计数。
         只印方面原文、事实标签、固定措辞和上游已逐字校验过的报告原句；没有这类方面时整节不出现。
         """
-        from ..stages.writer import _normalize_quote_text as normalize_quote
+        from ..stages.report_writer import _normalize_quote_text as normalize_quote
 
         lines: list[str] = []
         for facet in self._state.facets:

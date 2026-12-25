@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import pytest
 
 from gpt_researcher.events import EventBus
-from gpt_researcher.stages.researcher import ResearchConductor
+from gpt_researcher.stages.research_conductor import ResearchConductor
 from gpt_researcher.tools.executor import RunContext
 
 

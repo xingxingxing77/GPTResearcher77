@@ -7,12 +7,12 @@ from types import SimpleNamespace
 import pytest
 from qdrant_client import QdrantClient
 
-from gpt_researcher.memory.episodic import (
+from gpt_researcher.memory.episodic_memory import (
     EpisodicMemoryManager,
     _llm_answerability_judge_single,
 )
-from gpt_researcher.memory.lexical import build_lexical_data
-from gpt_researcher.memory.models import EpisodicMemoryRecord
+from gpt_researcher.memory.lexical_profile import build_lexical_data
+from gpt_researcher.memory.memory_models import EpisodicMemoryRecord
 from gpt_researcher.memory.qdrant_store import QdrantEpisodicStore
 
 from datetime import datetime, timezone
@@ -129,7 +129,7 @@ async def test_single_judge_multi_fact_rule_injected():
         captured["user"] = kwargs["messages"][1]["content"]
         return '{"answerable": true}'
 
-    from gpt_researcher.memory.episodic import _llm_answerability_judge_single
+    from gpt_researcher.memory.episodic_memory import _llm_answerability_judge_single
 
     await _llm_answerability_judge_single(
         "问题 A？问题 B？", "card text", cfg=GATE_CFG, multi_fact=True, llm_call=call,

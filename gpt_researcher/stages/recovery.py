@@ -11,7 +11,7 @@ import time
 from dataclasses import dataclass
 from typing import Protocol, Sequence
 
-from ..context.model import SubQueryStatus
+from ..context.context_model import SubQueryStatus
 from ..context.selectors import DEFAULT_WEB_MAX_RESULTS, format_context_items
 from ..context.semantic_reuse import (
     SEMANTIC_REUSE_EVIDENCE_CHARS,
@@ -320,7 +320,7 @@ class QueryVariantStage:
 
 def _legacy_researcher():
     """取已加载的 researcher 模块：兼容测试对模块级常量的 monkeypatch。"""
-    from . import researcher as researcher_module
+    from . import research_conductor as researcher_module
 
     return researcher_module
 

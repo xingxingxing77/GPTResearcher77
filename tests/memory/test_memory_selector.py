@@ -7,7 +7,7 @@ import json
 import pytest
 from qdrant_client import QdrantClient
 
-from gpt_researcher.memory.episodic import EpisodicMemoryManager
+from gpt_researcher.memory.episodic_memory import EpisodicMemoryManager
 from gpt_researcher.memory.qdrant_store import QdrantEpisodicStore
 
 from test_episodic_manager import FakeEmbeddings, FakeRerank, make_record, upsert_with_lexical
@@ -257,7 +257,7 @@ async def test_partial_fallback_skips_relationship_query(store):
 
 
 def test_looks_partial_cues():
-    from gpt_researcher.memory.episodic import _looks_partial
+    from gpt_researcher.memory.episodic_memory import _looks_partial
 
     assert _looks_partial("香港稳定币最低资本是多少，储备比例要求多少？")
     assert _looks_partial("公开资料能查到哪些？")

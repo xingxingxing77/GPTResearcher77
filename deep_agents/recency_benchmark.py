@@ -40,7 +40,7 @@ from langchain_openai import ChatOpenAI
 from deep_agents.benchmark import build_baseline_agent, build_gptr_agent, message_text
 from deep_agents.report_benchmark import URL_PATTERN, write_report
 
-RESULTS_DIR = Path(__file__).parent / "benchmark_results"
+RESULTS_DIR = Path(__file__).parent.parent / "outputs" / "基准测试" / "深度智能体" / "benchmark_results"
 
 # 事实于 2026-07-04 从官方来源核实。每个检查点都是报告
 # 应陈述的事实；WRONG 表示报告与其矛盾。

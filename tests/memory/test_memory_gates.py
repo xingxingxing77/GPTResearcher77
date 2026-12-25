@@ -8,9 +8,9 @@ from types import SimpleNamespace
 import pytest
 from qdrant_client import QdrantClient
 
-from gpt_researcher.memory.episodic import EpisodicMemoryManager, _looks_prior_reference
-from gpt_researcher.memory.lexical import build_lexical_data
-from gpt_researcher.memory.models import EpisodicMemoryRecord
+from gpt_researcher.memory.episodic_memory import EpisodicMemoryManager, _looks_prior_reference
+from gpt_researcher.memory.lexical_profile import build_lexical_data
+from gpt_researcher.memory.memory_models import EpisodicMemoryRecord
 from gpt_researcher.memory.qdrant_store import QdrantEpisodicStore
 
 NOW = datetime.now(timezone.utc)
@@ -202,7 +202,7 @@ async def test_llm_gate_fail_closed_on_timeout(store, monkeypatch):
     """plan/31：判定超时（非解析失败）→ fail-closed 空返回。"""
     import asyncio
 
-    from gpt_researcher.memory import episodic
+    from gpt_researcher.memory import episodic_memory as episodic
 
     seed(store, make_record("m1", "储能", "新型储能装机规模"))
 
