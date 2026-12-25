@@ -39,16 +39,6 @@ The agent produces detailed, factual, and unbiased research reports with citatio
   <img src="https://github.com/user-attachments/assets/ac2ec55f-b487-4b3f-ae6f-b8743ad296e4" alt="Demo video" width="800" target="_blank" />
 </a>
 
-## Install as Claude Skill
-
-Extend Claude's deep research capabilities by installing GPT Researcher as a [Claude Skill](https://skills.sh/xingxingxing77/GPTResearcher77/gpt-researcher):
-
-```bash
-npx skills add xingxingxing77/GPTResearcher77
-```
-
-Once installed, Claude can leverage GPT Researcher's deep research capabilities directly within your conversations.
-
 ## Architecture
 
 The core idea is to utilize 'planner' and 'execution' agents. The planner generates research questions, while the execution agents gather relevant information. The publisher then aggregates all findings into a comprehensive report.
