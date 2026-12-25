@@ -7,7 +7,7 @@
 3. 旧分阶段计划目录已删除；
 4. 知识库、任务栏、方案 README 里的相对 Markdown 链接存在；
 5. 关键文档没有未收口的旧状态字样（待批准/执行中/未推送/草案待批准）；
-6. 旧目录名 `方案/Plan` 不再作为活动目录存在（历史原文仍在提交 `7546866`）。
+6. 旧目录名 `方案/Plan` 与旧报告目录 `方案/评测指标数据` 不再作为活动目录存在（历史原文仍在提交 `7546866`）。
 
 退出码 0 全部通过；1 有失败项。
 """
@@ -63,6 +63,8 @@ def check_structure(errors: list[str]) -> None:
 
     if (ROOT / "方案" / "Plan").exists():
         errors.append("旧目录名 方案/Plan 仍存在，应只使用 方案/知识库")
+    if (ROOT / "方案" / "评测指标数据").exists():
+        errors.append("旧报告目录 方案/评测指标数据 仍存在（2026-12-25 已删除）")
 
     kb_docs = sorted(p.name for p in KB.glob("*.md"))
     if len(kb_docs) != len(REQUIRED_KB_FILES):
