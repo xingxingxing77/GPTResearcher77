@@ -12,6 +12,7 @@ sys.path.append(str(project_root))
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+@pytest.mark.live
 @pytest.mark.asyncio
 async def test_researcher_logging():  # Renamed function to be more specific
     """

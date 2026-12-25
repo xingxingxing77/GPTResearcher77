@@ -57,6 +57,10 @@ addopts = "-v"
 testpaths = ["tests"]
 python_files = "test_*.py"
 asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "live: 需要真实外网/模型密钥的联网测试；CI 默认用 -m 'not live' 排除",
+    "integration: 需要 Docker/Testcontainers 真实中间件的集成测试",
+]
 
 [tool.uv.sources]
 gpt-researcher = { workspace = true }

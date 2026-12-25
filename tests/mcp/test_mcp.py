@@ -92,6 +92,8 @@ def setup_environment():
     print("✅ All required environment variables are set")
     return True
 
+@pytest.mark.live
+@pytest.mark.asyncio
 async def test_web_search_mcp():
     """Test MCP integration with web search (Tavily) for news and general topics."""
     print("\n🌐 Testing Web Search MCP Integration")
@@ -154,6 +156,8 @@ async def test_web_search_mcp():
         logger.exception("Web search MCP test error:")
         return False
 
+@pytest.mark.live
+@pytest.mark.asyncio
 async def test_github_mcp():
     """Test MCP integration with GitHub for code-related queries."""
     print("\n🐙 Testing GitHub MCP Integration")

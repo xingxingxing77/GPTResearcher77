@@ -1,0 +1,22 @@
+# gitleaks 配置：继承默认规则，只豁免仓库里已知的历史样本/验收证据夹具。
+# 这些文件是测试数据与历史证据（含占位密钥/示例密钥字符串），不是真实凭据；
+# 新提交仍然按默认规则扫描新增行。
+title = "gpt-researcher gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Historical evaluation evidence and sample datasets (read-only fixtures, not real credentials)"
+paths = [
+  '''outputs/.*/evidence_170/work/langgraph_env\.env''',
+  '''outputs/.*/evidence_125/p125_p_diagnose_compare\.py''',
+  '''outputs/.*/scripts/p67_derive_t_chain\.py''',
+  '''outputs/plan118/evidence_170/work/langgraph_env\.env''',
+  '''outputs/plan81/evidence_125/p125_p_diagnose_compare\.py''',
+  '''outputs/memory_eval_v4/scripts/p67_derive_t_chain\.py''',
+  '''evals/simple_evals/problems/Simple QA Test Set\.csv''',
+  '''evals/simple_evals/logs/SimpleQA Eval 100 Problems 2-22-25\.txt''',
+  '''terraform/main\.tf''',
+  '''frontend/nextjs/\.next/.*''',
+]

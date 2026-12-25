@@ -6,7 +6,7 @@
 
 ## 0. 项目基本盘
 
-- 分支 `dev`；不擅自 push，用户明确要求时才推送到远端。
+- 分支 `dev`；GitHub 推送规则（2026-12-26 起）：功能分支可 `git commit`、`git push`、开合并请求；`dev` 与 `main` 为受保护分支，禁止直接推送（含强推）与删除，只能经合并请求且 CI 门禁 `ci-gate` 全绿后进入。
 - 主库 = 云端 Qdrant 集合 `gptr_memory_eval_v4_expanded2`（243 条）；试点库 `expanded3`（255 条）不参与主库基线。
 - 测试/脚本必须用仓库 `.venv/Scripts/python.exe`（全局 Python 缺 `json_repair`）；`NO_PROXY=localhost,127.0.0.1,::1`（不带方括号）。
 - 评测脚本在 `outputs/评测资产/长期情景记忆/v4/scripts/`（git add -f）；冻结数据在 `outputs/评测资产/长期情景记忆/v4/frozen/`（v8 考卷 300 题，SHA `23204d17…`）。关键指标读数统一在 `方案/知识库/07-指标文档.md`，原始读数与证据在 `outputs/plan*/evidence_*/`。本文和历史文档里的 `plan/XX`、`报告 XX` 仍指原编号；历史报告与知识库重构前的分阶段计划原文都用 `git show 7546866:<旧路径>` 查（2026-12-25 重构前的最后一个提交，先用 `git ls-tree -r --name-only 7546866 方案/评测指标数据` 或 `方案/Plan` 找路径）。
@@ -31,7 +31,7 @@
 
 ## 0.2 superpowers 在本项目的用法（2026-12-16 起；dev-flow 已废除）
 
-- 调用已装在本仓 `.zcode/skills/` 的 superpowers 等通用开发 skill 时，本节和 `00-当前任务栏` 优先于 skill 默认流程；冲突以本文件和任务栏为准（用户指令仍最高）。`using-git-worktrees` 与 `finishing-a-development-branch` 已停用：不建 worktree、不合并/推送/删分支；分支保持 `dev`，禁止 push。
+- 调用已装在本仓 `.zcode/skills/` 的 superpowers 等通用开发 skill 时，本节和 `00-当前任务栏` 优先于 skill 默认流程；冲突以本文件和任务栏为准（用户指令仍最高）。`using-git-worktrees` 与 `finishing-a-development-branch` 已停用：不建 worktree、不合并/推送/删分支；分支保持 `dev`。GitHub 推送按上方 2026-12-26 规则：功能分支可推送并开合并请求，`dev`/`main` 只经合并请求与 CI 门禁进入。
 - `brainstorming` / `writing-plans` 只围绕当前任务栏已授权的方向做需求澄清和计划，不自行开新方向；重大更改的需求确认与方案并入 `方案/知识库/` 的知识库或预注册，并同步 `方案/任务栏/00-当前任务栏.md`，⛔ 不写 `docs/superpowers/specs/` 或 `docs/superpowers/plans/`；简单修改和小问题按 2026-12-25 裁定在会话分析确认后直接执行。
 - 计划获批后可用 `executing-plans` / `subagent-driven-development` 执行，但技能里“不中途请示、自行裁决继续”的默认在此让位：遇到改产品行为、改及格标准、换考题、扩验收范围、花钱跑批或预注册未覆盖的决策，先停下请示；遵守 §0.5 一轮一主题与偏离熔断。
 - 门 1（`tests/memory` 单元测试）可用 `test-driven-development`（先写失败测试再实现）；门 2、门 3、盲评、对号、独立复核和评估员裁定链仍按本文件 §1–§6 执行，不被 TDD 或代码审查替代。测试按改动面分层：先跑改动文件与邻近模块测试，再跑行为回归固定样本，集成与完整模块测试只在跨模块或提交复核时跑；任何一层硬失败立即停。
@@ -229,7 +229,7 @@
 - 禁止把自产题面里的词/句式（含"这家公司/该企业"等指代词）硬编码为产品规则、词表、分支或提示词示例。
 - 禁止用同一套自产卷既暴露问题又验收通过；修复后必须换新卷/新 SHA。
 - 禁止用全局 Python 跑测试。
-- 禁止擅自 push（用户明确要求时才推送）；禁止动其他仓库。
+- 禁止擅自 push `dev`/`main`（`dev`/`main` 只能经合并请求与 CI 门禁进入）；功能分支可推送并开合并请求；禁止动其他仓库。
 - 禁止跳过错误行补跑与分诊就出全量读数。
 - 禁止把 AI 子代理评分、自产题、影子流量冒充真人基线。
 - 禁止再提"真实用户/线上流量"需求或缺口：用户已裁定本项目没有真实用户（2026-11-23），任何清单、报告、汇报不再列入。
