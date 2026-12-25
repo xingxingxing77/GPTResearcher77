@@ -29,7 +29,9 @@ concurrency:
 
 env:
   PYTHON_VERSION: "3.11"
-  NODE_VERSION: "20"
+  # 锁文件里的 undici 8.12.3 要求 Node >= 22.19（用到 createZstdDecompress）；
+  # 本机开发是 Node 22，CI 必须与之一致，否则 next build 预渲染失败。
+  NODE_VERSION: "22"
   PYTHONIOENCODING: utf-8
 
 jobs:
