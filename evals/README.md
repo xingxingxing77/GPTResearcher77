@@ -2,6 +2,8 @@
 
 This directory contains evaluation tools and frameworks for assessing the performance of GPT-Researcher across different research tasks.
 
+> **Status (2026-12-26): read-only history.** Do not add new evaluation scripts here. New evaluation scripts and data go under `outputs/评测资产/` (see `方案/知识库/08-代码文件放置与命名规则.md`).
+
 ## Simple Evaluations (`simple_evals/`)
 
 The `simple_evals` directory contains a straightforward evaluation framework adapted from [OpenAI's simple-evals system](https://github.com/openai/simple-evals), specifically designed to measure short-form factuality in large language models. Our implementation is based on OpenAI's [SimpleQA evaluation methodology](https://github.com/openai/simple-evals/blob/main/simpleqa_eval.py), following their zero-shot, chain-of-thought approach while adapting it for GPT-Researcher's specific use case.
