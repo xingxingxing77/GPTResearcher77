@@ -38,7 +38,7 @@ ROOT_FILES = {
     "AGENTS.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "ISSUE_BACKLOG.md",
     "LICENSE", "citation.cff",
     ".env.example", ".mcp.json", ".python-version", ".gitignore", ".dockerignore",
-    ".gitleaks.toml", ".cursorignore", ".cursorrules", "CURSOR_RULES.md",
+    ".gitleaks.toml", ".cursorignore",
 }
 # §2.1 顶层目录（规则里列出的 + 本地工具目录）
 ROOT_DIRS = {

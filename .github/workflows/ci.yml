@@ -90,6 +90,15 @@ jobs:
           python -m compileall -q \
             gpt_researcher backend multi_agents deep_agents evals scripts tests \
             main.py cli.py setup.py
+      - name: 注释同步检查（数字/默认值/编号引用/改代码同改注释）
+        env:
+          COMMENT_SYNC_BASE: ${{ needs.changes.outputs.base }}
+        run: |
+          if [ -n "$COMMENT_SYNC_BASE" ]; then
+            python scripts/check_comment_sync.py --base "$COMMENT_SYNC_BASE"
+          else
+            python scripts/check_comment_sync.py
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
