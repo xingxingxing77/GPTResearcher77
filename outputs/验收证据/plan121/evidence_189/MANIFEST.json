@@ -92,6 +92,11 @@
    "sha256": "5d066802776d82fef3eb095b897ae06fc7995cfaa2b4b2016050b326beace19c"
   },
   {
+   "path": "baseline/comment_sync_final.log",
+   "bytes": 139,
+   "sha256": "df145284ac370b80dfbc4c0401493c8b9acbd7c9bb905bff42e50a89c0171774"
+  },
+  {
    "path": "baseline/compile.log",
    "bytes": 15,
    "sha256": "b69804925d0e821ef3572c381be05438ec5df0c36c2438b5ec81921b61d6a815"
@@ -102,9 +107,69 @@
    "sha256": "dad5f4dfa5f728a3db3c4ab05a3f94e1649ecec5f42e73e77f1ebb901d2b0ae9"
   },
   {
+   "path": "baseline/pytest_final.log",
+   "bytes": 17361,
+   "sha256": "338fea90fa25925a55718904b72cd048fe41a81f328eb324e73c862ae7608cb2"
+  },
+  {
+   "path": "baseline/structure_after.json",
+   "bytes": 76553,
+   "sha256": "a1248fc4d3dce714f8d446dfc53b18305aaa47c9a6b7d4c632d4f81026a20ae2"
+  },
+  {
+   "path": "baseline/structure_batch1.json",
+   "bytes": 76553,
+   "sha256": "8772de480fbb9265378b41e6d4c7291606f53d2bffa7cd53ef559172ac40e66d"
+  },
+  {
    "path": "baseline/structure_before.json",
    "bytes": 76218,
    "sha256": "f6baace54e5437cd51adfcd29c78a5f9ef8abe00dc4b0e7c81dbaf767147d577"
+  },
+  {
+   "path": "baseline/structure_diff.json",
+   "bytes": 360,
+   "sha256": "4de2e0c2c1a4c544c79fc13b178595795f84b8ca08f9fffe316b943c5159c093"
+  },
+  {
+   "path": "baseline/structure_final.json",
+   "bytes": 76553,
+   "sha256": "71e88dacacecc7963efc4f2938052e217344750296f626672c4e4804eb1522ef"
+  },
+  {
+   "path": "batch_lists/batch1.txt",
+   "bytes": 800,
+   "sha256": "c0eac6dbd3a0b2299053a613d85edb1b78577effe77e9259ae61b8ade09b6a9d"
+  },
+  {
+   "path": "batch_lists/batch2.txt",
+   "bytes": 385,
+   "sha256": "3bc15fc91903dc4d5bdb83a9653bff8464e64bdd9eda4e41da99aabd024ba9ac"
+  },
+  {
+   "path": "batch_lists/batch3.txt",
+   "bytes": 351,
+   "sha256": "d4f7d0e3cf8d23a5c72adbb035b06d87e3605f8c278035c838879f590fb72186"
+  },
+  {
+   "path": "batch_lists/batch4.txt",
+   "bytes": 5078,
+   "sha256": "0153239da2061c4f961fcd56f33700733f4eec093997b5059b84f3baba0cf83e"
+  },
+  {
+   "path": "batch_lists/batch5.txt",
+   "bytes": 2047,
+   "sha256": "81ef4831488044ecdb6c7821918679806697e975c3ea2eb1637919b21e183ac4"
+  },
+  {
+   "path": "batch_lists/batch6.txt",
+   "bytes": 480,
+   "sha256": "28a3b5aae7b4c992dfbccebc80c50462608e35f11d91d052a851fe3469aee9b3"
+  },
+  {
+   "path": "batch_lists/batch7.txt",
+   "bytes": 7484,
+   "sha256": "ee4de2cdf655d4e613bb99dfa411ef4dd3b853aed95106cfad0d0cd23f68d84e"
   },
   {
    "path": "inventory/runtime_deps.json",
@@ -187,6 +252,11 @@
    "sha256": "f1a1b0661607744708da4daaa78b73337ffd75aef29df5da7007419fe6ea5e79"
   },
   {
+   "path": "README.md",
+   "bytes": 2110,
+   "sha256": "4962dd6de6dcf78fe70a4ad39bc27fe3a8c988852a83ad5700f2c1fc58739f27"
+  },
+  {
    "path": "scripts/make_manifest.py",
    "bytes": 781,
    "sha256": "00d5280130afa97a36a7a526b6f745dcd5faa70b7d69df7594e98ee19fdf632a"
@@ -205,7 +275,12 @@
    "path": "scripts/snapshot_structure.py",
    "bytes": 2813,
    "sha256": "7900e77c308d35d60ef29f7e2bfbb661d45f43c2b7830da535493864540e56f2"
+  },
+  {
+   "path": "scripts/trim_comments.py",
+   "bytes": 7000,
+   "sha256": "e33909a56e3c110a36cc04ef103551944b5301002fb63ca6c32f24c04ac46e5d"
   }
  ],
- "count": 41
+ "count": 56
 }
