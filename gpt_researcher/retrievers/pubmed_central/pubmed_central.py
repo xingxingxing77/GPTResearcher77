@@ -93,26 +93,21 @@ class PubMedCentralSearch(ErrorSignalMixin):
             response = requests.get(self.base_fetch_url, params=fetch_params)
             response.raise_for_status()
             
-            # 解析 XML 内容
             try:
                 root = ET.fromstring(response.text)
                 
-                # 提取标题
                 title = root.find('.//article-title')
                 title_text = title.text if title is not None else ""
                 
-                # 提取摘要
                 abstract = root.find('.//abstract')
                 abstract_text = " ".join(abstract.itertext()) if abstract is not None else ""
                 
-                # 提取正文
                 body = root.find('.//body')
                 body_text = " ".join(body.itertext()) if body is not None else ""
                 
                 # 合并全部文本内容
                 full_content = f"Title: {title_text}\n\nAbstract: {abstract_text}\n\nBody: {body_text}"
                 
-                # 构建 URL
                 if self.db_type == "pmc" or article_id.startswith("PMC"):
                     url = f"https://www.ncbi.nlm.nih.gov/pmc/articles/{article_id}/"
                 else:

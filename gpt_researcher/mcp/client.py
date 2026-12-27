@@ -48,10 +48,8 @@ class MCPClientManager:
         server_configs = {}
         
         for i, config in enumerate(self.mcp_configs):
-            # 生成服务器名称
             server_name = config.get("name", f"mcp_server_{i+1}")
             
-            # 构建服务器配置
             server_config = {}
             
             # 若提供了 URL，则自动识别传输类型
@@ -79,12 +77,10 @@ class MCPClientManager:
                 if connection_headers and isinstance(connection_headers, dict):
                     server_config["headers"] = connection_headers
             
-            # 处理 stdio 传输配置
             if server_config.get("transport") == "stdio":
                 if config.get("command"):
                     server_config["command"] = config["command"]
                     
-                    # 处理 server_args
                     server_args = config.get("args", [])
                     if isinstance(server_args, str):
                         server_args = server_args.split()
@@ -157,7 +153,6 @@ class MCPClientManager:
                 except Exception as e:
                     logger.error(f"清理 MCP 客户端时出错：{e}")
                 finally:
-                    # 始终清理引用
                     self._client = None
 
     async def get_all_tools(self) -> List:

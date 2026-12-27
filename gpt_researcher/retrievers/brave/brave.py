@@ -1,6 +1,4 @@
-# Brave 搜索检索器
 
-# 依赖库
 import logging
 import os
 

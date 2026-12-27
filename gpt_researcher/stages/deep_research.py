@@ -456,7 +456,6 @@ class DeepResearchSkill:
         if on_progress:
             on_progress(progress)
 
-        # 生成搜索查询
         events.progress("deep_research", f"🔎 正在生成 {breadth} 条搜索查询……")
         serp_queries = await self.generate_search_queries(query, num_queries=breadth)
         events.progress(
@@ -499,7 +498,6 @@ class DeepResearchSkill:
                     # 嵌套研究者不读写长期记忆；顶层由 DeepResearchSkill.run 负责
                     researcher._memory_is_sub_research = True
 
-                    # 执行研究
                     context = await researcher.conduct_research()
 
                     # 获取结果与已访问 URL
@@ -512,7 +510,6 @@ class DeepResearchSkill:
                         context=context
                     )
 
-                    # 更新进度
                     progress.completed_queries += 1
                     progress.current_breadth += 1
                     if on_progress:
@@ -540,7 +537,6 @@ class DeepResearchSkill:
         results = await asyncio.gather(*tasks)
         results = [r for r in results if r is not None]
 
-        # 根据成功的查询数更新广度进度
         progress.current_breadth = len(results)
         if on_progress:
             on_progress(progress)
@@ -603,7 +599,6 @@ class DeepResearchSkill:
                 if deeper_results.get('sources'):
                     all_sources.extend(deeper_results['sources'])
 
-        # 更新类级统计
         self.context.extend(all_context)
         self.research_sources.extend(all_sources)
 
@@ -675,7 +670,6 @@ class DeepResearchSkill:
             else:
                 context_with_citations.append(learning.text)
 
-        # 加入所有研究上下文
         if results.get('context'):
             context_with_citations.extend(results['context'])
 
@@ -708,7 +702,6 @@ class DeepResearchSkill:
         )
         # 已访问 URL：嵌套研究者与父实例共享同一个 set 对象（原地更新），无需再赋值
 
-        # 设置研究来源
         if results.get('sources'):
             self.researcher.research_sources = results['sources']
 

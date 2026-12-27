@@ -251,7 +251,6 @@ class ResearchContext:
             f"未能从 {kwargs.get('llm_provider')} API 获取响应"
         )
 
-    # ------------------------------------------------------------------ 写回
 
     def observe(
         self,
@@ -365,7 +364,6 @@ class ResearchContext:
             by_text[entry.text] = entry
         return by_text
 
-    # ------------------------------------------------------------ 计划覆盖（plan/65）
 
     def set_facets(self, facets: Iterable[FacetStatus]) -> None:
         """写入原查询的必需方面账本。"""
@@ -533,7 +531,6 @@ class ResearchContext:
         st.supplement_variant_attempted = variant_tried
         st.supplement_empty = empty_n
 
-    # ------------------------------------------------------------ 答案覆盖（plan/69）
 
     def record_answer_coverage_meta(
         self, *, source: str, measured: bool, seconds: float, error: str,
@@ -1352,7 +1349,6 @@ class ResearchContext:
             ]
         return lines
 
-    # ------------------------------------------------------------ 工作记忆台账
 
     def begin_sub_query(self, text: str) -> SubQueryStatus | None:
         """置 running 并累计尝试次数（plan/61 P0）。"""
@@ -1470,7 +1466,6 @@ class ResearchContext:
     def replace_from(self, value: str | list | None) -> None:
         self.set_result(value)
 
-    # ------------------------------------------------------------------ 装配
 
     async def recall(
         self,
@@ -1603,7 +1598,6 @@ class ResearchContext:
             return source_data
         return await self._trust.curate(query, source_data, max_results)
 
-    # ------------------------------------------------------------------ 读出
 
     @property
     def context_value(self) -> str | list[str]:
@@ -1631,7 +1625,6 @@ class ResearchContext:
         """结构化任务状态（契约 C5）。"""
         return self._state
 
-    # ------------------------------------------------------------------ 内部
 
     def _trace(self, event: str, payload: dict) -> None:
         """检索 trace（契约 C26）：trace_sink 存在时发放事件，异常不外抛。"""

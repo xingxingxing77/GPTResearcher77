@@ -1,6 +1,4 @@
-# Google Serper 检索器
 
-# 依赖库
 import os
 import requests
 import json
@@ -78,10 +76,8 @@ class SerperSearch(ErrorSignalMixin):
             'Content-Type': 'application/json'
         }
 
-        # 构建搜索参数
         query_with_filters = self.query
 
-        # 使用 Google 搜索语法排除站点
         if self.exclude_sites:
             for site in self.exclude_sites:
                 query_with_filters += f" -site:{site}"

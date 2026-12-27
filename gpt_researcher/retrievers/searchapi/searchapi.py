@@ -1,6 +1,4 @@
-# SearchApi 检索器
 
-# 依赖库
 import os
 import requests
 import logging
@@ -71,7 +69,6 @@ class SearchApiSearch(ErrorSignalMixin):
             results = search_results.get("organic_results") or []
             results_processed = 0
             for result in results:
-                # 跳过 youtube 结果
                 if "youtube.com" in result["link"]:
                     continue
                 if results_processed >= max_results:

@@ -14,7 +14,6 @@ try:
     HAS_MCP_ADAPTERS = True
     logger.debug("langchain-mcp-adapters 可用")
     
-    # 导入检索器
     from .retriever import MCPRetriever
     __all__ = ["MCPRetriever"]
     logger.debug("MCPRetriever 导入成功")
@@ -26,7 +25,6 @@ except ImportError as e:
     MCPRetriever = None
     __all__ = []
 except Exception as e:
-    # 捕获其他可能发生的异常
     logger.error(f"导入 MCPRetriever 时发生未预期错误：{e}")
     MCPRetriever = None
     __all__ = [] 

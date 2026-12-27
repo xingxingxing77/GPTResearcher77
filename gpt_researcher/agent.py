@@ -195,7 +195,6 @@ class GPTResearcher:
         self.log_handler = log_handler
         self.prompt_family = get_prompt_family(prompt_family or self.cfg.prompt_family, self.cfg)
 
-        # 处理传入的 MCP 配置
         self.mcp_configs = mcp_configs
         if mcp_configs:
             self._process_mcp_configs(mcp_configs)
@@ -334,7 +333,6 @@ class GPTResearcher:
         self.encoding = kwargs.get('encoding', 'utf-8')
         self.kwargs.pop('encoding', None)  # 从 kwargs 中移除 encoding，避免传给 LLM 调用
 
-        # 初始化各组件
         self.research_conductor: ResearchConductor = ResearchConductor(self)
         self.report_generator: ReportGenerator = ReportGenerator(self)
         self.scraper_manager: BrowserManager = BrowserManager(self)
@@ -359,12 +357,10 @@ class GPTResearcher:
         # 处理 MCP 策略配置，并兼容旧参数
         self.mcp_strategy = self._resolve_mcp_strategy(mcp_strategy, mcp_max_iterations)
 
-    # ------------------------------------------------------------------
     # context 兼容桥（M1）：
     #   读 = 账本的对外文本视图（类型/内容与旧实现逐字节一致，契约 C4）
     #   写 = 转入账本 set_result()（外部库用户仍可直接赋值，契约 C7）
     # 本仓内部代码禁止再经 setter 赋值，应调用 research_context.set_result()。
-    # ------------------------------------------------------------------
     @property
     def context(self):
         """累计的研究上下文（str 或 list，与研究路径相关）。"""
@@ -560,7 +556,6 @@ class GPTResearcher:
             "role": self.role
         })
 
-        # 深度研究单独处理
         if self.report_type == ReportType.DeepResearch.value and self.deep_researcher:
             self._current_step = "deep_research"
             return await self._handle_deep_research(on_progress)
@@ -680,7 +675,6 @@ class GPTResearcher:
             "research_type": "deep_research"
         })
 
-        # 返回研究上下文
         return self.context
 
     async def write_report(
@@ -885,7 +879,6 @@ class GPTResearcher:
             max_results
         )
 
-    # 工具方法
     def get_research_images(self, top_k: int = 10) -> list[dict[str, Any]]:
         """获取研究过程中收集的前若干张图片。
 

@@ -18,7 +18,6 @@ try:
     HAS_MCP_ADAPTERS = True
     logger.debug("langchain-mcp-adapters 可用")
     
-    # 导入核心 MCP 组件
     from .client import MCPClientManager
     from .tool_selector import MCPToolSelector
     from .research import MCPResearchSkill

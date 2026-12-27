@@ -1,6 +1,4 @@
-# BoCha 搜索检索器
 
-# 依赖库
 import os
 import requests
 import json

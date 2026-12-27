@@ -47,7 +47,6 @@ from server.error_messages import friendly_error
 
 # MongoDB 服务已移除——不再需要数据库持久化
 
-# 配置日志
 logger = logging.getLogger(__name__)
 
 # 不覆盖父级 logger 设置
@@ -56,7 +55,6 @@ logger.propagate = True
 # 关闭 uvicorn reload 日志
 logging.getLogger("uvicorn.supervisors.ChangeReload").setLevel(logging.WARNING)
 
-# 数据模型
 
 
 class ResearchRequest(BaseModel):
@@ -114,13 +112,10 @@ async def lifespan(app: FastAPI):
     
     logger.info("GPT Researcher API 已就绪——本地模式（无数据库持久化）")
     yield
-    # 关闭
     logger.info("研究 API 正在关闭")
 
-# 应用初始化
 app = FastAPI(lifespan=lifespan)
 
-# 配置 CORS 允许的来源
 allowed_origins_env = os.getenv("CORS_ALLOW_ORIGINS")
 ALLOWED_ORIGINS = (
     [o.strip() for o in allowed_origins_env.split(",") if o.strip()]
@@ -133,7 +128,6 @@ ALLOWED_ORIGINS = (
 
 # 标准 JSON 响应——无需自定义 MongoDB 编码
 
-# 添加 CORS 中间件
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -148,11 +142,9 @@ app.add_middleware(
 # 获取前端目录的绝对路径
 frontend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend"))
 
-# 挂载静态目录
 app.mount("/static", StaticFiles(directory=os.path.join(frontend_dir, "static")), name="static")
 app.mount("/site", StaticFiles(directory=frontend_dir), name="site")
 
-# WebSocket 管理器
 manager = WebSocketManager()
 
 _report_store_path = Path(os.getenv('REPORT_STORE_PATH', os.path.join('data', 'reports.json')))
@@ -160,16 +152,13 @@ _report_store_path = Path(os.getenv('REPORT_STORE_PATH', os.path.join('data', 'r
 _report_store_path.parent.mkdir(parents=True, exist_ok=True)
 report_store = ReportStore(_report_store_path)
 
-# 常量
 DOC_PATH = os.getenv("DOC_PATH", "./my-docs")
 
-# 启动事件
 
 
 # 生命周期事件已由上方的 lifespan 上下文管理器处理
 
 
-# 路由
 @app.get("/healthz")
 async def healthz():
     """容器存活检查：只检查进程自身状态，不发起付费网络请求。
@@ -500,7 +489,6 @@ async def websocket_endpoint(websocket: WebSocket):
         logger.info(f"WebSocket 已断开，代码 {e.code}，原因：“{e.reason}”")
         await manager.disconnect(websocket)
     except Exception as e:
-        # 更通用的异常处理
         logger.error(f"WebSocket 发生未预期错误：{str(e)}")
         await manager.disconnect(websocket)
 

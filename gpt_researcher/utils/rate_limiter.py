@@ -83,7 +83,6 @@ class GlobalRateLimiter:
         self.last_request_time = 0.0
 
 
-# 单例实例
 _global_rate_limiter = GlobalRateLimiter()
 
 

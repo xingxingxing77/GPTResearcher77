@@ -1,6 +1,4 @@
-# Bing 搜索检索器
 
-# 依赖库
 import os
 import requests
 import json
@@ -80,7 +78,6 @@ class BingSearch(ErrorSignalMixin):
         print("正在用查询 {0} 搜索……".format(self.query))
         """适用于使用 Bing API 的通用互联网搜索查询。"""
 
-        # 搜索查询
         url = "https://api.bing.microsoft.com/v7.0/search"
 
         headers = {
@@ -119,7 +116,6 @@ class BingSearch(ErrorSignalMixin):
         search_response = []
         for result in results:
             url = result.get("url", "")
-            # 跳过 youtube 结果
             if "youtube.com" in url:
                 continue
             search_response.append({

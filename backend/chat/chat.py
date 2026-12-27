@@ -21,8 +21,6 @@ from .short_term_memory import (
     prepare_short_term_state,
 )
 
-# 配置日志
-# 获取 logger 实例
 logger = logging.getLogger(__name__)
 
 logging.basicConfig(
@@ -343,7 +341,6 @@ class ChatAgentWithMemory:
     def quick_search(self, query):
         """使用 Tavily 执行网络搜索以获取最新信息"""
         try:
-            # 检查 Tavily 客户端是否可用
             if self.tavily_client is None:
                 logger.warning(f"Tavily 客户端不可用，跳过网络搜索：{query}")
                 self.search_metadata = {
@@ -459,7 +456,6 @@ class ChatAgentWithMemory:
                     logger.warning("空响应重试失败：%s", exc)
             return response, []
 
-        # 使用工具函数创建搜索工具
         search_tool = create_search_tool(self.quick_search)
         self._captured_search_results = []
         

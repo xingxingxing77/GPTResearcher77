@@ -297,7 +297,6 @@ def create_custom_tool(
     )
 
 
-# 常见工具模式的工具函数
 def get_available_providers_with_tools() -> List[str]:
     """
     获取支持工具调用的 LLM 提供商列表。

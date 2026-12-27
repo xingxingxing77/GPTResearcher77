@@ -29,7 +29,6 @@ from .server_utils import CustomLogsHandler
 logger = logging.getLogger(__name__)
 
 class WebSocketManager:
-    """管理 websocket"""
 
     def __init__(self):
         """初始化 WebSocketManager 类。"""
@@ -91,7 +90,6 @@ class WebSocketManager:
                         if websocket in self.sender_tasks:
                             del self.sender_tasks[websocket]
                 
-                # 清理消息队列
                 if websocket in self.message_queues:
                     del self.message_queues[websocket]
                 
@@ -102,7 +100,6 @@ class WebSocketManager:
                     logger.info(f"WebSocket 已关闭：{e}")
         except Exception as e:
             logger.error(f"断开 WebSocket 时出错：{e}")
-            # 仍尽量关闭连接
             try:
                 await websocket.close()
             except Exception:
@@ -242,7 +239,6 @@ async def _dispatch_agent(task, report_type, report_source, source_urls, documen
             "output": f"🔧 已启用 MCP，策略为“{mcp_strategy}”，共 {len(mcp_configs)} 个服务器"
         })
 
-    # 根据报告类型初始化研究者
     # report_type 全程只做字符串比较，未知值会静默落入摘要报告分支，这里留一行日志便于排查
     if report_type not in {t.value for t in ReportType}:
         logger.warning("未知的 report_type=%r，按摘要报告处理", report_type)

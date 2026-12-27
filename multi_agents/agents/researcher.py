@@ -42,7 +42,6 @@ class ResearchAgent:
     ) -> tuple[str, dict | None]:
         """plan/99：创建 GPTResearcher 并返回报告与本次任务记忆快照（只读导出）。"""
         identity = identity if isinstance(identity, dict) else {}
-        # 初始化研究者
         # 每次研究都创建一个全新的实例，每个实例对应一个子主题，通过实例将子主题的状态隔离，防止子主题之间的内容相互污染
         # 每个子主题中会拆多个子查询进行并发查询，最后会全部回写
         researcher = GPTResearcher(query=query,
@@ -56,7 +55,6 @@ class ResearchAgent:
                                    session_reuse=identity.get("session_reuse"))
         # 针对给定查询执行研究
         await researcher.conduct_research()
-        # 撰写报告
         report = await researcher.write_report()
 
         snapshot = None

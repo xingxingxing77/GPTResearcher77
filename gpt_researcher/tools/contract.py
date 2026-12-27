@@ -173,7 +173,6 @@ def normalize_tool_payload(tool_name: str, result: Any) -> list[dict]:
                         }
                         search_results.append(search_result)
                     else:
-                        # 用通用标题构造一条搜索结果
                         search_result = {
                             "title": f"Result from {tool_name}",
                             "href": f"mcp://{tool_name}/{i}",

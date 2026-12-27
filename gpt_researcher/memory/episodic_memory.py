@@ -1263,7 +1263,6 @@ class EpisodicMemoryManager:
         )
         return top_k, budget
 
-    # ---------- 召回 ----------
 
     async def _judge_single_pass(
         self, query: str, judge_pairs: list[tuple[str, str]],
@@ -2056,7 +2055,6 @@ class EpisodicMemoryManager:
             started,
         )
 
-    # ---------- 写入 ----------
 
     async def write_run(self, snapshot: RunSnapshot) -> WriteResult:
         """把一次顶层研究写成一条情景记忆；任何失败都返回结果，不抛异常。"""
@@ -2182,7 +2180,6 @@ class EpisodicMemoryManager:
             started,
         )
 
-    # ---------- 观测 ----------
 
     def _write_finish(
         self, result: WriteResult, snapshot: RunSnapshot, started: float

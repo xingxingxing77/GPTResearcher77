@@ -137,11 +137,9 @@ class Scraper:
                 Scraper = self.get_scraper(link)
                 scraper = Scraper(link, session)
 
-                # 获取抓取器名称
                 scraper_name = scraper.__class__.__name__
                 self.logger.info(f"\n=== Using {scraper_name} ===")
 
-                # 获取内容
                 if hasattr(scraper, "scrape_async"):
                     content, image_urls, title = await scraper.scrape_async()
                 else:

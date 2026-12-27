@@ -95,7 +95,6 @@ def setup_research_logging():
     # 为日志文件生成时间戳
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     
-    # 创建日志文件路径
     log_file = logs_dir / f"research_{timestamp}.log"
     json_file = logs_dir / f"research_{timestamp}.json"
     
@@ -111,7 +110,6 @@ def setup_research_logging():
     # 清除已有 handler，避免重复
     research_logger.handlers.clear()
     
-    # 添加文件 handler
     research_logger.addHandler(file_handler)
     
     # 添加用于控制台输出的 stream handler

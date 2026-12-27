@@ -48,7 +48,6 @@ class WorkerPool:
         self.executor = ThreadPoolExecutor(max_workers=max_workers)
         self.semaphore = asyncio.Semaphore(max_workers)
 
-        # 配置全局限流器
         # 所有 WorkerPool 共用同一个限流器实例
         global_limiter = get_global_rate_limiter()
         global_limiter.configure(rate_limit_delay)

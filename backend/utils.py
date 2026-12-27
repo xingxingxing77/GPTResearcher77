@@ -10,7 +10,6 @@ async def write_to_file(filename: str, text: str) -> None:
         filename (str): 要写入的文件名。
         text (str): 要写入的文本。
     """
-    # 确保文本是字符串
     if not isinstance(text, str):
         text = str(text)
 

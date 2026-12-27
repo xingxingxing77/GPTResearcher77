@@ -143,7 +143,6 @@ class CRWRetriever(ErrorSignalMixin):
         """
         self._reset_outcome()
         try:
-            # 搜索查询
             results = self._search(self.query, max_results=max_results)
             sources = results.get("data") or []
             if not sources:

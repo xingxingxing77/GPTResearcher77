@@ -32,7 +32,6 @@ from .task_memory_store import (
     save_task_memory_snapshot,
 )
 
-# 导入聊天智能体
 try:
     import sys
     backend_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -148,7 +147,6 @@ class Researcher:
         self.report_type = report_type
         # 为本次研究任务生成唯一 ID
         self.research_id = f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{hash(query)}"
-        # 使用研究 ID 初始化日志处理器
         self.logs_handler = CustomLogsHandler(None, self.research_id)
         self.researcher = GPTResearcher(
             query=query,
@@ -161,7 +159,6 @@ class Researcher:
         await self.researcher.conduct_research()
         report = await self.researcher.write_report()
         
-        # 生成文件
         sanitized_filename = sanitize_filename(f"task_{int(time.time())}_{self.query}")
         file_paths = await generate_report_files(report, sanitized_filename)
         
@@ -210,7 +207,6 @@ async def handle_start_command(websocket, data: str, manager):
     # 创建带 websocket 与 task 的日志处理器
     logs_handler = CustomLogsHandler(websocket, task)
     try:
-        # 用查询初始化日志内容
         await logs_handler.send_json({
             "query": task,
             "sources": [],
@@ -338,7 +334,6 @@ async def handle_chat_command(websocket, data: str):
         )
         chat_agent.conversation_id = conversation_id
         
-        # 处理聊天
         response_content, tool_calls_metadata = await chat_agent.chat(messages, websocket)
         
         metadata = {}

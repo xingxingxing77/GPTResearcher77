@@ -45,7 +45,6 @@ class BeautifulSoupScraper:
 
             image_urls = get_relevant_images(soup, self.link)
 
-            # 使用工具函数提取标题
             title = extract_title(soup)
 
             return content, image_urls, title

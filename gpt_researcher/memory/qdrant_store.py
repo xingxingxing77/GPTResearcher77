@@ -112,7 +112,6 @@ class QdrantEpisodicStore:
         self._vector_size = vector_size
         self._ready = False
 
-    # ---------- 集合与索引 ----------
 
     def _ensure_collection(self) -> None:
         """懒建集合：初始化不联网（记忆依赖失败不影响后端存活），
@@ -136,7 +135,6 @@ class QdrantEpisodicStore:
             )
         self._ready = True
 
-    # ---------- 写入 ----------
 
     @staticmethod
     def _validate_vector(record: EpisodicMemoryRecord) -> None:
@@ -264,7 +262,6 @@ class QdrantEpisodicStore:
                 ) from exc
             return "written"
 
-    # ---------- 读取 ----------
 
     def _get_point(self, point_id: str) -> rest.Record | None:
         points = self._client.retrieve(
@@ -462,7 +459,6 @@ class QdrantEpisodicStore:
         )
         return hits
 
-    # ---------- 使用计数与删除 ----------
 
     def mark_used(self, ids: list[str]) -> None:
         """命中后更新最近使用时间与次数；以明确目标值幂等写入。"""

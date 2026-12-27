@@ -133,7 +133,6 @@ DEFAULT_CONFIG: BaseConfig = {
     "LLM_KWARGS": {},
     "EMBEDDING_KWARGS": {},
     "VERBOSE": False,
-    # 深度研究相关设置
     "DEEP_RESEARCH_BREADTH": 3,
     "DEEP_RESEARCH_DEPTH": 2,
     "DEEP_RESEARCH_CONCURRENCY": 4,
@@ -148,7 +147,6 @@ DEFAULT_CONFIG: BaseConfig = {
     # plan117：答案缺口闭环；开发期默认 false，验收前按计划切 true。
     "ANSWER_GAP_CLOSURE": True,
     
-    # MCP 检索器相关设置
     "MCP_SERVERS": [],  # 预定义的 MCP 服务器配置列表
     "MCP_AUTO_TOOL_SELECTION": True,  # 是否为查询自动选择最合适的工具
     "MCP_ALLOWED_ROOT_PATHS": [],  # 本地文件访问允许的根路径列表

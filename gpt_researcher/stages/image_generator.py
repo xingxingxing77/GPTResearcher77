@@ -174,7 +174,6 @@ class ImageGenerator:
         Returns:
             包含 title、prompt 和 section_hint 的图片概念字典列表。
         """
-        # 上下文过长时进行截断
         max_context_length = 6000
         truncated_context = context[:max_context_length] if len(context) > max_context_length else context
         
@@ -231,7 +230,6 @@ class ImageGenerator:
                 )
                 return []
 
-            # 解析 JSON 响应
             response = outcome.text.strip()
             # 若存在 markdown 代码块则去掉
             if response.startswith("```"):
@@ -282,7 +280,6 @@ class ImageGenerator:
             logger.warning("报告中没有可供图片分析的章节")
             return []
         
-        # 用 LLM 选出最适合配图的章节
         try:
             analysis_prompt = self._build_analysis_prompt(query, sections)
             
@@ -308,7 +305,6 @@ class ImageGenerator:
                 return []
             response = outcome.text
 
-            # 解析响应
             image_suggestions = self._parse_analysis_response(response, sections)
             return image_suggestions[:self.max_images]
             
@@ -336,7 +332,6 @@ class ImageGenerator:
             header_match = re.match(r'^(#{2,3})\s+(.+)$', line)
             
             if header_match:
-                # 保存上一章节
                 if current_section:
                     sections.append({
                         "header": current_section,
@@ -345,7 +340,6 @@ class ImageGenerator:
                         "end_line": i - 1,
                     })
                 
-                # 开始新章节
                 current_section = header_match.group(2)
                 current_content = []
                 section_start = i
@@ -439,7 +433,6 @@ class ImageGenerator:
             data = json.loads(json_match.group())
             suggestions = data.get("suggestions", [])
             
-            # 用章节数据补充信息
             enriched = []
             for s in suggestions:
                 section_num = s.get("section_number", 0) - 1  # Convert to 0-indexed
@@ -487,7 +480,6 @@ class ImageGenerator:
             "image_generation_start", "🎨 正在分析报告，寻找图片生成机会……"
         )
 
-        # 分析报告中的配图机会
         suggestions = await self.analyze_report_for_images(report, query)
         
         if not suggestions:
@@ -572,7 +564,6 @@ class ImageGenerator:
         """
         lines = report.split('\n')
         
-        # 建立章节标题到图片的映射
         section_to_image = {}
         for img, sug in zip(images, suggestions):
             section_to_image[sug["section_header"]] = img
@@ -629,7 +620,6 @@ class ImageGenerator:
             report = re.sub(r'\[IMAGE:\s*[^\]]+\]', '', report)
             return report, []
         
-        # 查找所有图片占位符
         placeholder_pattern = r'\[IMAGE:\s*([^\]]+)\]'
         placeholders = list(re.finditer(placeholder_pattern, report))
         
@@ -701,7 +691,6 @@ class ImageGenerator:
                     f"⚠️ 生成失败：{str(e)[:80]}",
                 )
 
-        # 应用所有替换
         modified_report = report
         for original, replacement in replacements:
             modified_report = modified_report.replace(original, replacement, 1)

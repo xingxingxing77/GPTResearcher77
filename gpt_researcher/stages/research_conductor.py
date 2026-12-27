@@ -943,9 +943,7 @@ class ResearchConductor:
                 cfg=self.researcher.cfg,
                 parent_query=self.researcher.parent_query,
                 report_type=self.researcher.report_type,
-                # 调用花费记账
                 cost_callback=self.researcher.add_costs,
-                # 检索器类名列表
                 retriever_names=retriever_names,  # Pass retriever names for MCP optimization
                 **self.researcher.kwargs
             )
@@ -1090,12 +1088,10 @@ class ResearchConductor:
         # 智能体/角色选择只由 GPTResearcher.conduct_research 负责（含 _log_event 埋点），
         # 本方法经其调用，进入时必然已就绪——不再重复 choose_agent 分支（M5 清理）
 
-        # 检查是否配置了 MCP 检索器
         has_mcp_retriever = any(is_mcp_retriever(r) for r in self.researcher.retrievers)
         if has_mcp_retriever:
             self.logger.info("已配置 MCP 检索器，将用于标准研究流程")
 
-        # 根据来源类型执行研究
         if self.researcher.source_urls:
             self.logger.info("使用提供的来源 URL")
             research_data = await self._get_context_by_urls(self.researcher.source_urls)
@@ -1243,7 +1239,6 @@ class ResearchConductor:
         )
         return format_context_items(assembly.items, top_n=DEFAULT_WEB_MAX_RESULTS)
 
-    # 其他方法可参照此方式补充日志……
 
     """
     面向用户自带向量库的来源路径：先调用 plan_research 生成子查询，并（非子主题报告时）

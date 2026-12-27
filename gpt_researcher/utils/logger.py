@@ -11,12 +11,10 @@ TRACE_LOG_LEVEL = 5
 def get_formatted_logger():
     """返回一个已配置格式的 logger。"""
     logger = logging.getLogger("scraper")
-    # 设置日志级别
     logger.setLevel(logging.INFO)
 
     # 检查是否已有 handler，避免重复添加
     if not logger.handlers:
-        # 创建 handler
         handler = logging.StreamHandler()
 
         # 使用 DefaultFormatter 创建格式化器

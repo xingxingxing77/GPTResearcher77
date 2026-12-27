@@ -73,13 +73,11 @@ class MCPRetriever(ErrorSignalMixin):
         self.mcp_configs = self._get_mcp_configs()
         self.cfg = self._get_config()
         
-        # 初始化各模块化组件
         self.client_manager = MCPClientManager(self.mcp_configs)
         self.tool_selector = MCPToolSelector(self.cfg, self.researcher)
         self.mcp_researcher = MCPResearchSkill(self.cfg, self.researcher)
         self.streamer = MCPStreamer(self.websocket, events=getattr(self.researcher, "events", None))
         
-        # 初始化缓存
         self._all_tools_cache = None
         
         # 记录初始化信息
@@ -126,7 +124,6 @@ class MCPRetriever(ErrorSignalMixin):
             List[Dict[str, str]]: 搜索结果。
         """
         self._reset_outcome()
-        # 检查是否有服务器配置
         if not self.mcp_configs:
             error_msg = "没有可用的 MCP 服务器配置。请向 GPTResearcher 传入 mcp_configs 参数。"
             logger.error(error_msg)
@@ -158,7 +155,6 @@ class MCPRetriever(ErrorSignalMixin):
             await self.streamer.stream_stage_start("阶段 3", "使用选中的工具开展研究")
             results = await self.mcp_researcher.conduct_research_with_tools(self.query, selected_tools)
             
-            # 限制结果数量
             if len(results) > max_results:
                 logger.info(f"将 {len(results)} 条 MCP 结果限制为 {max_results} 条")
                 results = results[:max_results]
@@ -215,7 +211,6 @@ class MCPRetriever(ErrorSignalMixin):
             List[Dict[str, str]]: 搜索结果。
         """
         self._reset_outcome()
-        # 检查是否有服务器配置
         if not self.mcp_configs:
             error_msg = "没有可用的 MCP 服务器配置。请向 GPTResearcher 传入 mcp_configs 参数。"
             logger.error(error_msg)

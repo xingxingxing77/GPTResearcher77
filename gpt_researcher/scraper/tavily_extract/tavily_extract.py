@@ -48,10 +48,8 @@ class TavilyExtract:
             # 传给 tavily_client 的只有一个链接，因此结果中只有一条记录。
             content = response['results'][0]['raw_content']
 
-            # 使用工具函数获取相关图片
             image_urls = get_relevant_images(soup, self.link)
 
-            # 使用工具函数提取标题
             title = extract_title(soup)
 
             return content, image_urls, title

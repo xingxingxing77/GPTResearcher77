@@ -91,7 +91,6 @@ class MCPToolSelector:
         from ..prompts import PromptFamily
         from ..tools.model_gateway import ModelTier
         
-        # 构造智能工具选择的提示词
         prompt = PromptFamily.generate_mcp_tool_selection_prompt(query, tools_info, max_tools)
 
         try:

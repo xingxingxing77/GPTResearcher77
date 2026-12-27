@@ -15,7 +15,6 @@ class ResearchState(TypedDict):
     human_feedback: str           # human 节点产出的人工反馈（本轮，无反馈时为 None）
     human_feedback_history: Annotated[List[str], operator.add]  # 历次人工反馈累加，供 planner 记住全部意见
     plan_revision_count: int      # 规划修订次数计数器
-    # 报告布局
     title: str                    # 报告标题
     headers: dict                 # 报告分节标题映射
     date: str                     # 报告日期

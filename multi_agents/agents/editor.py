@@ -46,7 +46,6 @@ class EditorAgent:
         :param research_state: 包含研究状态信息的字典
         :return: 包含标题、日期与规划章节的字典
         """
-        # 获取初次研究的长文本
         initial_research = research_state.get("initial_research")
         task = research_state.get("task")
         include_human_feedback = task.get("include_human_feedback")

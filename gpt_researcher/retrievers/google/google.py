@@ -1,6 +1,4 @@
-# Tavily API 检索器
 
-# 依赖库
 import os
 import requests
 import json
@@ -70,7 +68,6 @@ class GoogleSearch(ErrorSignalMixin):
         Returns:
 
         """
-        # 获取 API key
         api_key = os.environ.get("GOOGLE_API_KEY")
         if not api_key:
             raise RetrieverNotConfigured("google", "GOOGLE_API_KEY")
@@ -82,7 +79,6 @@ class GoogleSearch(ErrorSignalMixin):
         Returns:
 
         """
-        # 获取 API key
         api_key = os.environ.get("GOOGLE_CX_KEY")
         if not api_key:
             raise RetrieverNotConfigured("google", "GOOGLE_CX_KEY")

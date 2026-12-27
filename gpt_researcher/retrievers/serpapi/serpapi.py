@@ -1,6 +1,4 @@
-# SerpApi 检索器
 
-# 依赖库
 import os
 import requests
 import logging
@@ -118,7 +116,6 @@ class SerpApiSearch(ErrorSignalMixin):
                 # 而不是输出 href=None 的条目。
                 if not link:
                     continue
-                # 跳过 youtube 结果
                 if "youtube.com" in link:
                     continue
                 search_result = {

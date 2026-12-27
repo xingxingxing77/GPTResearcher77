@@ -64,7 +64,6 @@ class PromptFamily:
         """
         self.cfg = config
 
-    # MCP 专用提示词
     @staticmethod
     def generate_mcp_tool_selection_prompt(query: str, tools_info: List[Dict], max_tools: int = 3) -> str:
         """
@@ -146,7 +145,6 @@ class PromptFamily:
 
 请开展充分研究并给出发现。请有策略地使用工具，以收集最相关、最全面的信息。"""
 
-    # 图片生成提示词
     @staticmethod
     def generate_image_analysis_prompt(
         query: str,
@@ -583,9 +581,7 @@ class PromptFamily:
         """将本地网页文档与从互联网抓取的上下文合并"""
         return f"本地文档上下文：{docs_context}\n\n网络来源上下文：{web_context}"
 
-    ################################################################################################
 
-    # 详细报告提示词
 
     @staticmethod
     def generate_subtopics_prompt() -> str:
@@ -853,7 +849,6 @@ class Granite33PromptFamily(PromptFamily):
 
 ## 工厂函数 ######################################################################
 
-# 各类提示词生成器函数的签名说明
 PROMPT_GENERATOR = Callable[
     [
         str,        # question

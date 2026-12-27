@@ -224,3 +224,60 @@ RERANK_TIMEOUT_SECONDS = 120.0
     errs = checker.check_diff(base, FakeIndex())
     assert any(e["rule"] == "code_changed_comment_stale" and "RERANK_TIMEOUT_SECONDS" in e["message"]
                for e in errs), errs
+
+
+# ---- main() 端到端：基线豁免放行、新增违规报错、--base 模式退出码 ----
+
+def _make_main_env(tmp_path, monkeypatch, files_texts, baseline_entries=None):
+    root = tmp_path / "repo"
+    root.mkdir()
+    for rel, text in files_texts.items():
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    baseline = tmp_path / "baseline.json"
+    import json
+    baseline.write_text(json.dumps({"entries": sorted(baseline_entries or [])}), encoding="utf-8")
+    monkeypatch.setattr(checker, "ROOT", root)
+    monkeypatch.setattr(checker, "BASELINE", baseline)
+    monkeypatch.setattr(checker, "current_files", lambda: sorted(files_texts))
+    monkeypatch.setattr(checker, "Index", lambda _root: FakeIndex())
+    return root
+
+
+def test_main_exempts_baseline_entries(tmp_path, monkeypatch):
+    src = "# 超时上限：20 秒\nRERANK_TIMEOUT_SECONDS = 60.0\n"
+    v = checker.check_static("gpt_researcher/demo.py", src, FakeIndex())[0]
+    fp = checker.norm_fp(v["file"], v["rule"], str(v.get("text") or v.get("message") or ""))
+    _make_main_env(tmp_path, monkeypatch, {"gpt_researcher/demo.py": src}, [fp])
+    monkeypatch.setattr(sys, "argv", ["check_comment_sync.py"])
+    assert checker.main() == 0
+
+
+def test_main_reports_new_violation_exit_1(tmp_path, monkeypatch):
+    src = "# 超时上限：20 秒\nRERANK_TIMEOUT_SECONDS = 60.0\n"
+    _make_main_env(tmp_path, monkeypatch, {"gpt_researcher/demo.py": src}, [])
+    monkeypatch.setattr(sys, "argv", ["check_comment_sync.py"])
+    assert checker.main() == 1
+
+
+def test_main_clean_repo_exit_0(tmp_path, monkeypatch):
+    src = "# 超时上限：60 秒\nRERANK_TIMEOUT_SECONDS = 60.0\n"
+    _make_main_env(tmp_path, monkeypatch, {"gpt_researcher/demo.py": src}, [])
+    monkeypatch.setattr(sys, "argv", ["check_comment_sync.py"])
+    assert checker.main() == 0
+
+
+def test_func_map_distinguishes_same_method_in_different_classes():
+    import ast
+    src = '''class A:
+    def run(self):
+        return 1
+
+class B:
+    def run(self):
+        return 2
+'''
+    m = checker._func_map(ast.parse(src), src.splitlines())
+    assert "A.run" in m and "B.run" in m
+    assert m["A.run"]["code"] != m["B.run"]["code"]

@@ -163,7 +163,6 @@ class BrowserScraper:
             self.driver.add_cookie({'name': cookie.name, 'value': cookie.value, 'domain': cookie.domain})
 
     def _cleanup_cookie_file(self):
-        """删除 cookie 文件"""
         cookie_file = Path(self.cookie_filename)
         if cookie_file.exists():
             try:
@@ -174,7 +173,6 @@ class BrowserScraper:
             print("没有可删除的 cookie 文件。")
 
     def _generate_random_string(self, length):
-        """生成指定长度的随机字符串"""
         return "".join(random.choices(string.ascii_letters + string.digits, k=length))
 
     def _get_domain(self):
@@ -248,7 +246,6 @@ class BrowserScraper:
             last_height = new_height
 
     def _scroll_to_percentage(self, ratio: float) -> None:
-        """滚动到页面的指定百分比位置"""
         if ratio < 0 or ratio > 1:
             raise ValueError("百分比应在 0 到 1 之间")
         self.driver.execute_script(f"window.scrollTo(0, document.body.scrollHeight * {ratio});")

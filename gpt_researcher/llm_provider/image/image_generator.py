@@ -63,7 +63,6 @@ class ImageGeneratorProvider:
         self.output_dir = Path(output_dir)
         self._client = None
         
-        # 判断模型类型
         self._is_imagen = any(m in self.model_name.lower() for m in ['imagen'])
         
         if not self.api_key:
@@ -119,7 +118,6 @@ class ImageGeneratorProvider:
             from PIL import Image
             import io
             
-            # 打开图片
             img = Image.open(io.BytesIO(image_bytes))
             width, height = img.size
             
@@ -131,11 +129,9 @@ class ImageGeneratorProvider:
             # 宽度不变，降低高度
             new_height = int(width / target_ratio)
             
-            # 垂直居中裁切
             top = (height - new_height) // 2
             bottom = top + new_height
             
-            # 裁切图片
             cropped = img.crop((0, top, width, bottom))
             
             # 保存为字节
@@ -251,7 +247,6 @@ AVOID:
         self._ensure_client()
         output_path = self._ensure_output_dir(research_id)
         
-        # 构建带风格要求的增强提示词
         logger.info(f"正在构建图片提示词，风格：{style}")
         full_prompt = self._build_enhanced_prompt(prompt, context, style)
         logger.debug(f"完整提示词（前 500 字符）：{full_prompt[:500]}")
@@ -299,11 +294,9 @@ AVOID:
                 if response.candidates and response.candidates[0].content.parts:
                     for part in response.candidates[0].content.parts:
                         if hasattr(part, 'inline_data') and part.inline_data:
-                            # 找到图片数据
                             image_data = part.inline_data.data
                             mime_type = getattr(part.inline_data, 'mime_type', 'image/png')
                             
-                            # 确定文件扩展名
                             ext = 'png' if 'png' in mime_type else 'jpg'
                             filename = self._generate_image_filename(original_prompt, i)
                             filepath = output_path / filename
@@ -377,7 +370,6 @@ AVOID:
                     filename = self._generate_image_filename(full_prompt, i)
                     filepath = output_path / filename
                     
-                    # 提取图片字节
                     if hasattr(gen_image, 'image') and hasattr(gen_image.image, 'image_bytes'):
                         image_bytes = gen_image.image.image_bytes
                     elif hasattr(gen_image, 'image_bytes'):
@@ -412,7 +404,6 @@ AVOID:
         """基于提示词生成无障碍 alt 文本。"""
         # 清理并截断作为 alt 文本
         clean_prompt = prompt.replace('\n', ' ').strip()
-        # 只取核心主题
         if len(clean_prompt) > 120:
             clean_prompt = clean_prompt[:117] + "..."
         return f"插图：{clean_prompt}"

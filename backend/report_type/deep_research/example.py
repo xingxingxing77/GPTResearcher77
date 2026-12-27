@@ -14,7 +14,6 @@ from gpt_researcher.utils.enum import ReportType, ReportSource, Tone
 
 logger = logging.getLogger(__name__)
 
-# 模型常量
 GPT4_MODEL = "gpt-4o"  # For standard tasks
 O3_MINI_MODEL = "o3-mini"  # For reasoning tasks
 LLM_PROVIDER = "openai"
@@ -178,7 +177,6 @@ class DeepResearch:
         visited_urls: Set[str] = None,
         on_progress = None
     ) -> Dict[str, Any]:
-        """执行深度迭代研究"""
         if learnings is None:
             learnings = []
         if citations is None:
@@ -191,7 +189,6 @@ class DeepResearch:
         if on_progress:
             on_progress(progress)
 
-        # 生成搜索查询
         serp_queries = await self.generate_serp_queries(query, num_queries=breadth)
         progress.total_queries = len(serp_queries)
 
@@ -220,20 +217,16 @@ class DeepResearch:
                         headers=self.headers
                     )
 
-                    # 执行研究
                     await researcher.conduct_research()
 
-                    # 获取结果
                     context = researcher.context
                     visited = set(researcher.visited_urls)
 
-                    # 处理结果
                     results = await self.process_serp_result(
                         query=serp_query['query'],
                         context=context
                     )
 
-                    # 更新进度
                     progress.completed_queries += 1
                     if on_progress:
                         on_progress(progress)
@@ -255,7 +248,6 @@ class DeepResearch:
         results = await asyncio.gather(*tasks)
         results = [r for r in results if r is not None]  # Filter out failed queries
 
-        # 汇总所有结果
         for result in results:
             all_learnings.extend(result['learnings'])
             all_visited_urls.update(set(result['visited_urls']))
@@ -272,7 +264,6 @@ class DeepResearch:
                 Follow-up questions: {' '.join(result['followUpQuestions'])}
                 """
 
-                # 递归研究
                 deeper_results = await self.deep_research(
                     query=next_query,
                     breadth=new_breadth,
@@ -295,7 +286,6 @@ class DeepResearch:
 
     async def run(self, on_progress=None) -> str:
         """执行深度研究流程并生成最终报告"""
-        # 获取初始反馈
         follow_up_questions = await self.generate_feedback(self.query)
 
         # 收集回答（实际场景中通常来自用户交互）
@@ -309,7 +299,6 @@ class DeepResearch:
         {qa_pairs}
         """
 
-        # 执行深度研究
         results = await self.deep_research(
             query=combined_query,
             breadth=self.breadth,
@@ -317,7 +306,6 @@ class DeepResearch:
             on_progress=on_progress
         )
 
-        # 生成最终报告
         researcher = GPTResearcher(
             query=self.query,
             report_type=ReportType.DetailedReport.value,
@@ -328,7 +316,6 @@ class DeepResearch:
             headers=self.headers
         )
 
-        # 准备带引用的上下文
         context_with_citations = []
         for learning in results['learnings']:
             citation = results['citations'].get(learning, '')
@@ -341,6 +328,5 @@ class DeepResearch:
         researcher.research_context.set_result("\n".join(context_with_citations))
         researcher.visited_urls = set(results['visited_urls'])
 
-        # 生成报告
         report = await researcher.write_report()
         return report

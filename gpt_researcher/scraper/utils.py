@@ -27,7 +27,6 @@ def get_relevant_images(soup: BeautifulSoup, url: str) -> list:
                 # 检查是否含相关 class
                 if any(cls in img.get('class', []) for cls in ['header', 'featured', 'hero', 'thumbnail', 'main', 'content']):
                     score = 4  # 较高分数
-                # 检查尺寸属性
                 elif img.get('width') and img.get('height'):
                     width = parse_dimension(img['width'])
                     height = parse_dimension(img['height'])
@@ -84,7 +83,6 @@ def get_image_hash(image_url: str) -> str:
     try:
         parsed_url = urlparse(image_url)
         
-        # 提取文件名
         filename = parsed_url.path.split('/')[-1]
         
         # 提取关键查询参数（如 CDN 图片使用的 'url'）
@@ -94,7 +92,6 @@ def get_image_hash(image_url: str) -> str:
         # 合并文件名与关键参数
         image_identifier = filename + ''.join(essential_params)
         
-        # 计算哈希
         return hashlib.md5(image_identifier.encode()).hexdigest()
     except Exception as e:
         logging.error(f"计算图片 {image_url} 的哈希时出错：{e}")
@@ -119,7 +116,6 @@ def clean_soup(soup: BeautifulSoup) -> BeautifulSoup:
 
     disallowed_class_set = {"nav", "menu", "sidebar", "footer"}
 
-    # 清理带特定 class 的标签
     def does_tag_have_disallowed_class(elem) -> bool:
         if not isinstance(elem, bs4.Tag):
             return False
@@ -137,6 +133,5 @@ def clean_soup(soup: BeautifulSoup) -> BeautifulSoup:
 def get_text_from_soup(soup: BeautifulSoup) -> str:
     """从 soup 中提取相关文本，并做额外过滤"""
     text = soup.get_text(strip=True, separator="\n")
-    # 移除多余空白
     text = re.sub(r"\s{2,}", " ", text)
     return text

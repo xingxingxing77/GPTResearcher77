@@ -38,7 +38,6 @@ class MultiSourceOrchestrator:
         # 记录 MCP 查询次数，用于平衡模式
         self._mcp_query_count = 0
 
-    # ------------------------------------------------------------- 检索器分组
 
     @staticmethod
     def split_retrievers(retrievers: list) -> tuple[list, list]:
@@ -73,7 +72,6 @@ class MultiSourceOrchestrator:
 
         return all(isinstance(c, dict) and _is_tavily_mcp(c) for c in configs)
 
-    # ----------------------------------------------------------------- 策略
 
     def get_strategy(self) -> str:
         """MCP 策略：实例级 > 配置级 > 默认 "fast"。
@@ -160,7 +158,6 @@ class MultiSourceOrchestrator:
         )
         return await self.run_for_queries([sub_query], mcp_retrievers)
 
-    # ------------------------------------------------------------- 执行与归一
 
     async def run_for_queries(self, queries: list, mcp_retrievers: list) -> list[dict]:
         """对一组查询执行 MCP 研究，返回归一化的结构化条目（契约 C25）。"""

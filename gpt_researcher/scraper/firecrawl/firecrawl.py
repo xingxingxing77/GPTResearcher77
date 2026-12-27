@@ -51,7 +51,6 @@ class FireCrawl:
             # 已修复：将 scrape_url() 改为 scrape()，以匹配 FireCrawl SDK v4.6.0+
             response = self.firecrawl.scrape(url=self.link, formats=["markdown"])
 
-            # 检查页面是否抓取成功
             # 已修复：直接访问 metadata 属性（而不是按字典键访问）
             if response.metadata and response.metadata.error:
                 print("抓取失败！：" + str(response.metadata.error))
@@ -71,7 +70,6 @@ class FireCrawl:
                 response_bs.content, "lxml", from_encoding=response_bs.encoding
             )
 
-            # 使用工具函数获取相关图片
             image_urls = get_relevant_images(soup, self.link)
 
             return content, image_urls, title

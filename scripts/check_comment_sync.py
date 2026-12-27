@@ -328,25 +328,44 @@ def check_diff(base: str, index: Index) -> list[dict]:
     return violations
 
 
-def _func_map(tree: ast.AST, lines: list[str]) -> dict[str, dict]:
-    out = {}
+def _strip_docstrings(tree: ast.AST) -> ast.AST:
     for node in ast.walk(tree):
-        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            continue
-        doc = ast.get_docstring(node) or ""
-        binary = ast.dump(node, include_attributes=False, annotate_fields=True)
-        sha = hashlib.sha1(binary.encode("utf-8")).hexdigest()
-        start = node.lineno
-        # 向上看属主（类名）
-        qual = node.name
-        # 紧邻上方 # 注释
-        attached = []
-        j = start - 2
-        while j >= 0 and lines[j].strip().startswith("#"):
-            attached.append(lines[j].strip())
-            j -= 1
-        out[qual] = {"doc": doc, "attached": "\n".join(reversed(attached)), "code_sha": sha,
-                     "lineno": start, "code": binary}
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.body:
+            first = node.body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant)                     and isinstance(first.value.value, str):
+                node.body = node.body[1:] or [ast.Pass()]
+    return tree
+
+
+def _func_map(tree: ast.AST, lines: list[str]) -> dict[str, dict]:
+    """按“类.方法 / 外层函数.内层函数”限定名建索引，避免不同类同名方法互相覆盖。"""
+    out: dict[str, dict] = {}
+
+    def visit(node: ast.AST, prefix: str) -> None:
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                qual = prefix + child.name
+                doc = ast.get_docstring(child) or ""
+                # 代码哈希先去掉文档字符串：只改注释/文档字符串不算“代码改了”
+                import copy as _copy
+                binary = ast.dump(_strip_docstrings(_copy.deepcopy(child)),
+                                  include_attributes=False, annotate_fields=True)
+                sha = hashlib.sha1(binary.encode("utf-8")).hexdigest()
+                start = child.lineno
+                attached = []
+                j = start - 2
+                while j >= 0 and lines[j].strip().startswith("#"):
+                    attached.append(lines[j].strip())
+                    j -= 1
+                out[qual] = {"doc": doc, "attached": "\n".join(reversed(attached)),
+                             "code_sha": sha, "lineno": start, "code": binary}
+                visit(child, qual + ".")
+            elif isinstance(child, ast.ClassDef):
+                visit(child, prefix + child.name + ".")
+            else:
+                visit(child, prefix)
+
+    visit(tree, "")
     return out
 
 
