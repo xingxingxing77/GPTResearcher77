@@ -695,10 +695,11 @@ class DeepResearchSkill:
         ))
 
         memory_free = self.researcher.research_context.text_view()
-        if conductor._memory_docs:
-            self.researcher.research_context.set_result(
-                conductor._prefix_memory(memory_free)
-            )
+        prefixed = conductor._prefix_memory(memory_free)
+        # 2026-12-27：与普通研究路径一致，本轮网页/文档证据做一次相关度排行。
+        final_context_text = await conductor._rank_evidence_relevance(prefixed)
+        if final_context_text != memory_free:
+            self.researcher.research_context.set_result(final_context_text)
         await conductor._write_episodic_memory(
             memory_free,
             source_urls=_collect_deep_research_urls(

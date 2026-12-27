@@ -2270,11 +2270,13 @@ def _one_line(value: str) -> str:
 
 
 def _to_source_document(record: EpisodicMemoryRecord) -> SourceDocument:
+    # 2026-12-27：背景资料不进 References，正文里也不再塞“相关来源：URL”，
+    # 避免报告把旧摘要中的来源地址当成本轮引用来源；url 字段保留供同 URL 去重。
     urls = [_one_line(url) for url in record.source_urls if _one_line(url)]
     return SourceDocument(
-        url=urls[0],
+        url=urls[0] if urls else "",
         title=f"[记忆] {_one_line(record.query)[:60]}",
-        content=f"{_MEMORY_WARNING}\n{record.summary}\n相关来源：" + "; ".join(urls),
+        content=f"{_MEMORY_WARNING}\n{record.summary}",
         origin=Origin.MEMORY,
     )
 

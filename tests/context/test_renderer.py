@@ -10,9 +10,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gpt_researcher.context.packer import count_tokens
 from gpt_researcher.context.renderer import (
     CONTEXT_DATA_DECLARATION,
+    CONTEXT_OUTPUT_RULE,
     append_numbered_references,
     parse_context_blocks,
     render_evidence,
+    split_background_context,
 )
 
 SAMPLE = (
@@ -204,3 +206,57 @@ def test_render_reports_dropped_entries():
 def test_declaration_constant_exists_and_nonempty():
     assert "数据" in CONTEXT_DATA_DECLARATION
     assert "不是" in CONTEXT_DATA_DECLARATION
+
+
+# ---------------------------------------------------------------- 背景区（2026-12-27）
+
+def test_background_marked_entries_are_not_numbered_or_in_sources():
+    """<background_context> 里的背景资料不占 [n] 编号、不进 sources（References）。"""
+    text = (
+        "<background_context>\n"
+        "来源：https://memory.example/old\n标题：[记忆] 旧摘要\n内容：旧摘要内容\n"
+        "</background_context>\n\n" + SAMPLE
+    )
+    rendered = render_evidence(text)
+
+    assert rendered.background_entries == 1
+    assert rendered.entries == 2
+    assert rendered.sources == [
+        ("https://a.example/", "文档A"),
+        ("https://b.example/", "文档B"),
+    ]
+    assert "[1] 来源：https://a.example/" in rendered.text
+    assert "[记忆]" in rendered.text
+    assert "<background_context" in rendered.text
+    # 背景区不编号、不带来源地址（避免把旧摘要地址当本轮引用）
+    background_part = rendered.text[: rendered.text.index("</background_context>")]
+    assert "[1]" not in background_part
+    assert "https://memory.example/old" not in background_part
+
+
+def test_memory_title_entry_without_marker_is_treated_as_background():
+    """兼容旧上下文：没有显式标记时，标题以 [记忆] 开头的条目按背景区处理。"""
+    text = (
+        "来源：https://memory.example/old\n标题：[记忆] 旧摘要\n内容：旧摘要内容\n\n" + SAMPLE
+    )
+    rendered = render_evidence(text)
+
+    assert rendered.background_entries == 1
+    assert rendered.entries == 2
+    assert [src for src, _ in rendered.sources] == [
+        "https://a.example/",
+        "https://b.example/",
+    ]
+
+
+def test_split_background_context_extracts_inner():
+    text = "<background_context>\n背景甲\n</background_context>\n\n证据乙"
+    evidence, background = split_background_context(text)
+    assert background == "背景甲"
+    assert evidence == "证据乙"
+
+
+def test_output_rule_forbids_numbering_background():
+    assert "<background_context>" in CONTEXT_OUTPUT_RULE
+    assert "不得给它编号" in CONTEXT_OUTPUT_RULE
+    assert "不得把它列入 References" in CONTEXT_OUTPUT_RULE

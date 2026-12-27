@@ -24,6 +24,11 @@ from ..actions.query_processing import (
     plan_research_outline,
 )
 from ..context.context_model import FacetStatus, Origin, Purpose, SourceDocument
+from ..context.evidence_relevance import (
+    evidence_relevance_enabled,
+    rank_context_text,
+)
+from ..context.renderer import BACKGROUND_CLOSE, BACKGROUND_OPEN
 from ..events import EventKind, get_event_bus_for
 from ..tools.adapters.memory import MemoryRecallTool, MemoryWriteTool
 from ..tools.adapters.search import SearchTool, outcome_signal_mode
@@ -607,7 +612,11 @@ class ResearchConductor:
         self._memory_docs = added or documents
 
     def _prefix_memory(self, data):
-        """把记忆块放在最终上下文之前；记忆缺失的子问题以"缺口说明"提示，避免编造。
+        """把历史背景资料放到最终上下文之前的背景区（不编号、不进 References）。
+
+        2026-12-27：长期记忆摘要与资料缺口说明统一包进 <background_context> 背景区，
+        渲染层把它们单独渲染、不占 [n] 编号、不进 sources/References；正文只能把它
+        当作背景线索提及。措辞改为中性的“历史背景资料”，不把内部说法写进报告。
 
         同 URL 去重：记忆摘要所依据的来源地址已经出现在本次上下文里时，不再重复
         注入该记忆块（来源正文已在场，避免同一地址在上下文出现两次）。
@@ -616,9 +625,9 @@ class ResearchConductor:
         if self._memory_gaps:
             items = "；".join(str(g)[:120] for g in self._memory_gaps[:5])
             gap_note = (
-                "记忆缺口：长期记忆中没有以下问题的可用信息："
+                "资料缺口：以下方面没有可用的历史背景资料："
                 f"{items}。\n"
-                "回答要求：1) 开头先用一行说明本次能回答哪些部分、哪些部分记忆中没有；"
+                "回答要求：1) 开头先用一行说明本次能回答哪些部分、哪些方面资料中没有；"
                 "2) 对缺失部分给出建议的查证方向（应查哪类官方来源或口径），"
                 "但不要编造具体事实。"
             )
@@ -640,14 +649,61 @@ class ResearchConductor:
             parts.append(format_context_items(memory_docs))
         if gap_note:
             parts.append(gap_note)
-        memory_text = "\n\n".join(parts)
-        if not memory_text:
+        memory_inner = "\n\n".join(parts)
+        if not memory_inner:
             return data
+        # 2026-12-27：背景区包标记；渲染层据此把它移出证据区、不编号、不进 References。
+        memory_text = (
+            f"{BACKGROUND_OPEN}\n{memory_inner}\n{BACKGROUND_CLOSE}"
+        )
         if isinstance(data, list):
             return [memory_text, *data]
         if isinstance(data, str):
             return f"{memory_text}\n\n{data}" if data else memory_text
         return data
+
+    async def _rank_evidence_relevance(self, context_text: str) -> str:
+        """2026-12-27：本轮网页/文档证据做一次相关度排行（重排分高到低 + 最低纳入标准）。
+
+        只作用于证据区：背景区（<background_context>）保留在最前、不参与排行；
+        排序/剔除台账写进任务日志 context.evidence_relevance；耗时走 span 只记录。
+        开关 EVIDENCE_RELEVANCE=off 回滚；无重排客户端或解析不干净时原样返回。
+        失败回退原序、不剔除，保证不误删证据。
+        """
+        if not evidence_relevance_enabled(getattr(self.researcher, "cfg", None)):
+            return context_text
+        rerank = getattr(self.researcher, "evidence_rerank", None)
+        if rerank is None:
+            rerank = getattr(
+                getattr(self.researcher, "episodic_memory", None), "rerank", None
+            )
+        if rerank is None:
+            return context_text
+        try:
+            async with self._events().span(
+                "context.evidence_relevance", parent=self._span_parent()
+            ):
+                new_text, outcome = await rank_context_text(
+                    context_text, self.researcher.query, rerank
+                )
+        except Exception as exc:  # noqa: BLE001 —— 排行失败不得影响研究交付
+            self.logger.warning("证据相关度排行异常，保持原序：%s", exc)
+            return context_text
+        payload = {
+            "source": outcome.source,
+            "seconds": outcome.seconds,
+            "kept": len(outcome.kept),
+            "dropped": outcome.dropped,
+            "scores": outcome.scores,
+            "error": outcome.error,
+        }
+        handler = self.json_handler
+        if handler is not None:
+            try:
+                handler.log_event("context.evidence_relevance", payload)
+            except Exception:
+                pass
+        return new_text
 
     async def _write_episodic_memory(
         self, context_text: str, source_urls: list[str] | None = None
@@ -1126,10 +1182,12 @@ class ResearchConductor:
             await recall_task
             recall_task = None
         memory_free = self.researcher.research_context.text_view()
-        if self._memory_docs:
-            self.researcher.research_context.set_result(
-                self._prefix_memory(memory_free)
-            )
+        final_context = self._prefix_memory(memory_free)
+        # 2026-12-27：本轮检索到的网页/文档做一次相关度排行（重排分高到低 + 最低纳入
+        # 标准），只影响证据区，背景区保留在最前；失败回退原序不剔除。
+        final_context = await self._rank_evidence_relevance(final_context)
+        if final_context != memory_free:
+            self.researcher.research_context.set_result(final_context)
         await self._write_episodic_memory(memory_free)
 
         events.progress(

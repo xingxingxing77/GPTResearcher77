@@ -137,11 +137,13 @@ def test_prefix_memory_string_and_list():
     prefixed = conductor._prefix_memory(text)
     list_prefixed = conductor._prefix_memory(["a", "b"])
 
-    assert prefixed.startswith("来源：https://memory.example/1")
+    # 2026-12-27：记忆块包进背景区（<background_context>），不占编号、不进 References
+    assert prefixed.startswith("<background_context>")
+    assert "<background_context>\n来源：https://memory.example/1" in prefixed
     assert "[记忆]" in prefixed
     assert text in prefixed
     assert isinstance(list_prefixed, list)
-    assert list_prefixed[0].startswith("来源：https://memory.example/1")
+    assert list_prefixed[0].startswith("<background_context>")
     assert list_prefixed[1:] == ["a", "b"]
 
 
@@ -315,8 +317,9 @@ def test_prefix_memory_injects_gap_note_without_docs():
     conductor._memory_gaps = ["最低资本是多少", "储备比例要求多少"]
 
     prefixed = conductor._prefix_memory("x")
-    assert "记忆缺口" in prefixed
+    assert "资料缺口" in prefixed
     assert "最低资本是多少" in prefixed
+    assert "<background_context>" in prefixed
     assert prefixed.endswith("x")
 
 
@@ -326,8 +329,8 @@ def test_prefix_memory_injects_gap_note_with_docs():
     conductor._memory_gaps = ["储备比例要求多少"]
 
     prefixed = conductor._prefix_memory("context")
-    assert prefixed.startswith("来源：https://memory.example/1")
-    assert "记忆缺口" in prefixed
+    assert prefixed.startswith("<background_context>\n来源：https://memory.example/1")
+    assert "资料缺口" in prefixed
     assert "context" in prefixed
 
 
@@ -351,4 +354,4 @@ def test_prefix_memory_keeps_memory_block_when_url_is_new():
     prefixed = conductor._prefix_memory(text)
 
     assert "[记忆]" in prefixed
-    assert prefixed.startswith("来源：https://memory.example/1")
+    assert prefixed.startswith("<background_context>\n来源：https://memory.example/1")

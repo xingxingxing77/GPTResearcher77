@@ -320,6 +320,16 @@ class GPTResearcher:
                         pass
                 self.episodic_memory = None
 
+        # 2026-12-27：本轮网页/文档证据的相关度排行用独立重排客户端（不依赖长期记忆开关）。
+        try:
+            self.evidence_rerank = RerankClient(
+                base_url=getattr(
+                    self.cfg, "memory_rerank_url", "http://127.0.0.1:8081"
+                )
+            )
+        except Exception:
+            self.evidence_rerank = None
+
         # 默认编码设为 utf-8
         self.encoding = kwargs.get('encoding', 'utf-8')
         self.kwargs.pop('encoding', None)  # 从 kwargs 中移除 encoding，避免传给 LLM 调用

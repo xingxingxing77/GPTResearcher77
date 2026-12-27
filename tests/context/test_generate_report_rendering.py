@@ -174,3 +174,46 @@ async def test_generate_report_appends_numbered_references(monkeypatch):
     assert "正文引用 [1]。" in report
     assert "## References" in report
     assert "[1] 来源一 - https://src.example/" in report
+
+
+@pytest.mark.asyncio
+async def test_generate_report_does_not_list_memory_background_in_references(monkeypatch):
+    """背景区（长期记忆旧摘要）不进 References，也不占 [n] 编号（2026-12-27）。"""
+    captured = {}
+
+    class _Provider:
+        async def get_chat_response(self, messages, stream, websocket=None, **kwargs):
+            captured["messages"] = messages
+            return "# 报告\n\n正文只引用本轮来源 [1]，旧摘要只作背景提及。\n"
+
+    monkeypatch.setattr(
+        "gpt_researcher.tools.model_gateway.get_llm",
+        lambda provider, **kwargs: _Provider(),
+    )
+
+    context_text = (
+        "<background_context>\n"
+        "来源：https://example.invalid/old-summary\n"
+        "标题：[记忆] 旧研究摘要\n内容：旧摘要里的历史线索\n"
+        "</background_context>\n\n"
+        "来源：http://127.0.0.1:8790/doc/E1\n标题：本轮资料\n内容：本轮证据正文\n"
+    )
+    report = await generate_report(
+        query="测试查询",
+        context=context_text,
+        agent_role_prompt="研究员角色",
+        report_type="research_report",
+        tone=Tone.Objective,
+        report_source="web",
+        websocket=None,
+        cfg=_Cfg(),
+    )
+
+    assert "## References" in report
+    assert "[1] 本轮资料 - http://127.0.0.1:8790/doc/E1" in report
+    assert "example.invalid/old-summary" not in report
+    user_content = captured["messages"][1]["content"]
+    assert "<background_context" in user_content
+    # 证据区从 1 开始编号，旧摘要不进编号
+    assert "[1] 来源：http://127.0.0.1:8790/doc/E1" in user_content
+    assert "[1] 来源：https://example.invalid/old-summary" not in user_content

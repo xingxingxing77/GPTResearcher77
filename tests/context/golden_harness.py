@@ -264,6 +264,9 @@ def build_web_researcher(
     )
     researcher.retrievers = [FakeRetriever]
     monkeypatch.setattr(researcher.scraper_manager, "browse_urls", fake_browse_urls)
+    # 2026-12-27：对拍夹具不连本机重排服务；证据相关度排行回退原序（不改变上下文）。
+    # 重排排序与剔除行为由 tests/context/test_evidence_relevance.py 单独测试。
+    monkeypatch.setenv("EVIDENCE_RELEVANCE", "off")
     return researcher
 
 
@@ -289,6 +292,7 @@ def build_vectorstore_researcher(monkeypatch: pytest.MonkeyPatch):
         vector_store=FakeVectorStore(VECTORSTORE_DOCS),
     )
     researcher.vector_store = VectorStoreWrapper(FakeVectorStore(VECTORSTORE_DOCS))
+    monkeypatch.setenv("EVIDENCE_RELEVANCE", "off")
     return researcher
 
 

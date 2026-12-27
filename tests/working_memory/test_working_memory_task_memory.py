@@ -614,3 +614,46 @@ def test_websocket_start_saves_task_memory_with_research_id(monkeypatch, tmp_pat
         assert any(item.get("type") == "path" for item in ws.sent)
 
     asyncio.run(run())
+
+
+# ---------------------------------------------------------------- 2026-12-27：快照引句去地址
+
+
+def test_snapshot_cleans_urls_from_quotes_without_touching_ledger() -> None:
+    """任务记忆快照的引句不带来源地址；账本原句保持原样（只读事实不改）。"""
+    raw_quote = (
+        "旧摘要只记录了一款2025年三层蜡布套装（[1](https://example.invalid/old-summary)）；"
+        "长期记忆和本轮文档均未提供通常层数。"
+    )
+    rc = ResearchContext(core_query="测试研究问题")
+    rc.set_facets(
+        [FacetStatus(facet_id=1, text="蜡布通常几层一套", covered_by=[1], status="covered")]
+    )
+    rc.record_facet_answers(
+        [
+            {
+                "status": "answered",
+                "quote": raw_quote,
+                "slots": [
+                    _slot("蜡布层数", "met", quote=raw_quote, kind="absence"),
+                ],
+                "report_absences": [{"item": "蜡布层数", "quote": raw_quote}],
+                "slots_valid": True,
+            }
+        ]
+    )
+    rc.record_answer_coverage_meta(source="llm", measured=True, seconds=1.0, error="")
+
+    snapshot = rc.export_task_memory(research_id="r-clean")
+    payload = json.dumps(snapshot, ensure_ascii=False)
+
+    assert "example.invalid" not in payload
+    assert "https://" not in payload
+    assert snapshot["facets"][0]["slots"][0]["quote"] == (
+        "旧摘要只记录了一款2025年三层蜡布套装（[1]）；长期记忆和本轮文档均未提供通常层数。"
+    )
+    assert snapshot["facets"][0]["report_absences"][0]["quote"] == (
+        "旧摘要只记录了一款2025年三层蜡布套装（[1]）；长期记忆和本轮文档均未提供通常层数。"
+    )
+    # 账本里的原句不被快照清理改动
+    assert rc.state.facets[0].slots[0]["quote"] == raw_quote

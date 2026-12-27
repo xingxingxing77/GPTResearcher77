@@ -54,6 +54,20 @@ _QUOTE_OTHER_LINK_RE = re.compile(r"\[[^\]]*\]\([^)]*\)")
 _QUOTE_MARKUP_RE = re.compile(r"[*_`>#]+")
 _QUOTE_EMPTY_PAREN_RE = re.compile(r"\(\s*[,;，；、]?\s*\)")
 _QUOTE_DANGLING_RE = re.compile(r"([,;，；、])\s*([)）])")
+_QUOTE_BARE_URL_RE = re.compile(r"https?://[^\s()（）<>\"'，。；;、]+")
+
+
+def _snapshot_clean_quote(text: str) -> str:
+    """2026-12-27：任务记忆快照里的引句去掉来源地址。
+
+    报告原句里夹带的旧摘要地址、markdown 链接、裸 URL 都从快照引句剔除；
+    账本里的原句保持原样（只读事实不改）。
+    """
+    cleaned = _clean_quote_for_display(text)
+    cleaned = _QUOTE_BARE_URL_RE.sub("", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    cleaned = cleaned.replace("()", "").replace("（）", "")
+    return cleaned.strip(" ,;，；、")
 
 
 def _clean_quote_for_display(text: str) -> str:
@@ -796,7 +810,10 @@ class ResearchContext:
                         "label": _snapshot_clip(slot.get("slot"), _TASK_MEMORY_TEXT_CHARS),
                         "state": str(slot.get("state") or ""),
                         "kind": str(slot.get("kind") or ""),
-                        "quote": _snapshot_clip(slot.get("quote"), _TASK_MEMORY_QUOTE_CHARS),
+                        "quote": _snapshot_clip(
+                            _snapshot_clean_quote(slot.get("quote")),
+                            _TASK_MEMORY_QUOTE_CHARS,
+                        ),
                     }
                 )
             raw_absences = facet.report_absences or []
@@ -805,7 +822,10 @@ class ResearchContext:
             absences_snapshot = [
                 {
                     "item": _snapshot_clip(entry.get("item"), _TASK_MEMORY_TEXT_CHARS),
-                    "quote": _snapshot_clip(entry.get("quote"), _TASK_MEMORY_QUOTE_CHARS),
+                    "quote": _snapshot_clip(
+                        _snapshot_clean_quote(entry.get("quote")),
+                        _TASK_MEMORY_QUOTE_CHARS,
+                    ),
                 }
                 for entry in raw_absences[:_TASK_MEMORY_MAX_ABSENCES]
                 if isinstance(entry, dict)
@@ -818,7 +838,8 @@ class ResearchContext:
                     "evidence_status": facet.evidence_status,
                     "answer_status": facet.answer_status,
                     "answer_quote": _snapshot_clip(
-                        facet.answer_quote, _TASK_MEMORY_QUOTE_CHARS
+                        _snapshot_clean_quote(facet.answer_quote),
+                        _TASK_MEMORY_QUOTE_CHARS,
                     ),
                     "slots": slots_snapshot,
                     "report_absences": absences_snapshot,
