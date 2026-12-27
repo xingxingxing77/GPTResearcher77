@@ -1,0 +1,2454 @@
+# 运行期依赖与注释盘点（只读）
+
+- 文档字符串/源码读取类命中：0 条（产品 0，测试 0，脚本 0）
+- 直接读源码文本命中：2437 条
+- 工具指令注释：913 条
+- 带知识关键词的注释候选：1226 条
+
+## 文档字符串/源码读取命中
+
+
+## 直接读源码文本命中
+
+- [product] `backend/server/report_store.py:19` (source_read) data = json.loads(self._path.read_text(encoding="utf-8"))
+- [product] `backend/server/task_memory_store.py:83` (source_read) data = json.loads(self._path.read_text(encoding="utf-8"))
+- [scripts] `outputs/基准测试/深度智能体/benchmark_data/build_corpus.py:346` (source_read) src = {p.name: p.read_text(encoding="utf-8") for p in SRC.glob("*.md")}
+- [scripts] `outputs/统一验证/同开检查/evidence_187/p187_common.py:186` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/同开检查/evidence_187/p187_common.py:200` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/同开检查/evidence_187/p187_common.py:273` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/统一验证/同开检查/evidence_187/p187_common.py:381` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/统一验证/同开检查/evidence_187/p187_common.py:388` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/统一验证/同开检查/evidence_187/p187_common.py:395` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/统一验证/同开检查/evidence_187/p187_run.py:42` (source_read) data = json.loads(FROZEN_TASKS.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/同开检查/evidence_187/p187_run.py:50` (source_read) data = json.loads(PLAN101.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/同开检查/evidence_187/p187_run.py:177` (source_read) tl = json.loads(tl_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/同开检查/evidence_187/p187_run.py:256` (source_read) task_log = json.loads(task_log_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/同开检查/evidence_187/p187_run.py:270` (source_read) store = json.loads((work / "task_memory.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/同开检查/evidence_188/p188_common.py:186` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/同开检查/evidence_188/p188_common.py:200` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/同开检查/evidence_188/p188_common.py:273` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/统一验证/同开检查/evidence_188/p188_common.py:381` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/统一验证/同开检查/evidence_188/p188_common.py:388` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/统一验证/同开检查/evidence_188/p188_common.py:395` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/统一验证/同开检查/evidence_188/p188_run.py:42` (source_read) data = json.loads(FROZEN_TASKS.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/同开检查/evidence_188/p188_run.py:50` (source_read) data = json.loads(PLAN101.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/同开检查/evidence_188/p188_run.py:180` (source_read) tl = json.loads(tl_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/同开检查/evidence_188/p188_run.py:259` (source_read) task_log = json.loads(task_log_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/同开检查/evidence_188/p188_run.py:273` (source_read) store = json.loads((work / "task_memory.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/audit_words.py:16` (source_read) wordlist = json.loads((HERE / "exam_frozen" / "wordlist.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/build_blind_15.py:18` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/build_blind_15.py:43` (source_read) dossier_docs.append({"name": doc_path.name, "text": doc_path.read_text(encoding="utf-8")})
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/build_blind_exam.py:18` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/build_blind_exam.py:52` (source_read) dossier_docs.append({"name": doc_path.name, "text": doc_path.read_text(encoding="utf-8")})
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/collect_blind_exam.py:17` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/exam_common.py:232` (source_read) result = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/finalize_blind_exam.py:17` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/run_case_worker.py:199` (source_read) args = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/run_exam.py:96` (source_read) exp = json.loads(exp_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/run_exam.py:103` (source_read) model_identity = json.loads(model_identity_file.read_text(encoding="utf-8")).get("model") or model_identity
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/run_exam.py:177` (source_read) candidate = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/run_remaining_15.py:27` (source_read) exp = json.loads((FROZEN / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/run_remaining_15.py:47` (source_read) existing = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/verify_exam.py:17` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_171/scripts/verify_exam_15.py:17` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_183/p183_gate2_final.py:49` (source_read) data = json.loads((W / name).read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_183/p183_gate2_final.py:57` (source_read) hard = json.loads((W / "hard_product_answers.json").read_text(encoding="utf-8"))["H26"]
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_183/p183_pe02_timeline.py:74` (source_read) tasks = json.loads(FROZEN_TASKS.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_183/p183_pe02_timeline.py:146` (source_read) timeline = json.loads(latest.read_text(encoding="utf-8"))
+- [scripts] `outputs/统一验证/跨阶段验证/evidence_183/p183_probe_gate.py:17` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/工作记忆/拆分卷/v6/scripts/check_draft.py:400` (source_read) return json.loads(path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/评测资产/工作记忆/拆分卷/v6/scripts/check_draft.py:442` (source_read) old_text = "\n".join(path.read_text(encoding="utf-8", errors="ignore") for path in files)
+- [scripts] `outputs/评测资产/工作记忆/拆分卷/v6/scripts/check_manifest.py:152` (source_read) data = json.loads(path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/评测资产/工作记忆/拆分卷/v6/scripts/check_manifest.py:198` (source_read) manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/评测资产/工作记忆/拆分卷/v6/scripts/freeze_exam.py:66` (source_read) return json.loads(path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/评测资产/工作记忆/拆分卷/v6/scripts/selftest_check_draft.py:274` (source_read) json.loads((clean / "check_static.json").read_text(encoding="utf-8")).get("draft_tasks_sha256")
+- [scripts] `outputs/评测资产/工作记忆/拆分卷/v6/scripts/selftest_check_draft.py:284` (source_read) report = json.loads((draft / "check_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/工作记忆/部分覆盖卷/v1/scripts/check_draft.py:37` (source_read) tasks_doc = json.loads((draft / 'tasks.json').read_text(encoding='utf-8'))
+- [scripts] `outputs/评测资产/工作记忆/部分覆盖卷/v1/scripts/check_draft.py:38` (source_read) manifest = json.loads((draft / 'manifest.json').read_text(encoding='utf-8'))
+- [scripts] `outputs/评测资产/工作记忆/部分覆盖卷/v1/scripts/check_draft.py:39` (source_read) entities = json.loads((draft / 'entities.json').read_text(encoding='utf-8'))
+- [scripts] `outputs/评测资产/工作记忆/部分覆盖卷/v1/scripts/check_draft.py:40` (source_read) blacklist = set(json.loads((spec / 'entity_blacklist.json').read_text(encoding='utf-8')))
+- [scripts] `outputs/评测资产/工作记忆/部分覆盖卷/v1/scripts/check_draft.py:99` (source_read) text = doc_path.read_text(encoding='utf-8', errors='replace')
+- [scripts] `outputs/评测资产/工作记忆/部分覆盖卷/v1/scripts/check_draft.py:129` (source_read) ev_texts.append(p.read_text(encoding='utf-8', errors='replace'))
+- [scripts] `outputs/评测资产/工作记忆/部分覆盖卷/v1/scripts/check_draft.py:142` (source_read) text = p.read_text(encoding='utf-8', errors='replace')
+- [scripts] `outputs/评测资产/工作记忆/部分覆盖卷/v1/scripts/freeze.py:43` (source_read) source_manifest = json.loads((frozen / 'manifest.json').read_text(encoding='utf-8'))
+- [scripts] `outputs/评测资产/工作记忆/部分覆盖卷/v5r2/scripts/check_draft.py:67` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/工作记忆/部分覆盖卷/v5r2/scripts/check_draft.py:481` (source_read) path.read_text(encoding="utf-8", errors="ignore") for path in old_files
+- [scripts] `outputs/评测资产/工作记忆/部分覆盖卷/v5r2/scripts/freeze_exam.py:31` (source_read) return json.loads(path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_extract_facts.py:50` (source_read) full = json.loads((DEV_DIR / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_extract_facts.py:54` (source_read) done = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseE_gates.py:40` (source_read) full = json.loads((DEV_DIR / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseE_gates.py:99` (source_read) scores = json.loads((DEV_DIR / score_file).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseE_gates.py:183` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseFG_facts.py:43` (source_read) return json.loads(out.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseFG_facts.py:233` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseFG_facts.py:234` (source_read) cache = json.loads((DEV_DIR / "scan_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseFG_facts.py:235` (source_read) facts = json.loads((DEV_DIR / "key_facts.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseFG_facts.py:236` (source_read) full = json.loads((DEV_DIR / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseH_cloud.py:44` (source_read) for line in (REPO_ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseH_cloud.py:106` (source_read) full = json.loads((DEV_DIR / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseH_cloud.py:119` (source_read) scores = json.loads((DEV_DIR / score_file).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseH_cloud.py:197` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseI_sweep.py:36` (source_read) for line in (REPO_ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseI_sweep.py:58` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseI_sweep.py:59` (source_read) cache = json.loads((DEV_DIR / "scan_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseI_sweep.py:60` (source_read) full = json.loads((DEV_DIR / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_phaseI_sweep.py:63` (source_read) scores = json.loads((DEV_DIR / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_scan_phaseAB.py:53` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_scan_phaseAB.py:173` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_scan_phaseAB.py:174` (source_read) matrix = json.loads((DEV_DIR / "theme_matrix_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_scan_phaseAB.py:212` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_scan_phaseC.py:38` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_scan_phaseC.py:39` (source_read) cache = json.loads((DEV_DIR / "scan_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_scan_phaseC.py:42` (source_read) for m in json.loads((DEV_DIR / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_scan_phaseD.py:29` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_scan_phaseD.py:30` (source_read) cache = json.loads((DEV_DIR / "scan_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_scan_phaseD.py:31` (source_read) matrix = json.loads((DEV_DIR / "theme_matrix_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/d6_scan_phaseD.py:33` (source_read) arm: json.loads((DEV_DIR / f"rerank_scores_{arm}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p100_a_lm_value.py:31` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p100_b_build_blind.py:23` (source_read) a = json.loads((OUT / f"pair{p}_A.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p100_b_build_blind.py:28` (source_read) b = json.loads((OUT / f"pair{p}_B_{arm}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p101_a_normal_year20_recall.py:56` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p101_a_normal_year20_recall.py:77` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p101_a_normal_year20_recall.py:136` (source_read) done = json.loads(OUT.read_text(encoding="utf-8")).get("results", {})
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p101_b_z081_gate_probe.py:29` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p101_b_z081_gate_probe.py:32` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p101_c_z081_gate_timing.py:44` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p101_c_z081_gate_timing.py:47` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p101_d_z081_judge_raw.py:41` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p101_d_z081_judge_raw.py:44` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p101_d_z081_judge_raw.py:100` (source_read) cap = json.loads(PROMPT_FILE.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p102_a_v8_direct_regression_expanded2.py:32` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p102_a_v8_direct_regression_expanded2.py:35` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p102_a_v8_direct_regression_expanded2.py:67` (source_read) done = json.loads(OUT.read_text(encoding="utf-8")).get("results", {})
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p103_a_write_reliability.py:29` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p104_b_v8_direct_regression_expanded2_after5.py:32` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p104_b_v8_direct_regression_expanded2_after5.py:35` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p104_b_v8_direct_regression_expanded2_after5.py:67` (source_read) done = json.loads(OUT.read_text(encoding="utf-8")).get("results", {})
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p105_a_limits_a_verify.py:37` (source_read) pre = json.loads((W / "normal_year20_recall_expanded2.json").read_text(encoding="utf-8"))["results"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p105_a_limits_a_verify.py:40` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p105_b_five_questions_recall.py:41` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p105_c_s05_s15_nojudge_probe.py:39` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p106_a_migrate_to_cloud.py:31` (source_read) cred_text = CRED_FILE.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p107_a_cloud_switch_verify.py:34` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p107_a_cloud_switch_verify.py:42` (source_read) after5 = json.loads((W / "v8_direct_regression_expanded2_after5.json").read_text(encoding="utf-8"))["results"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p107_a_cloud_switch_verify.py:43` (source_read) five = json.loads((W / "five_questions_after_merge.json").read_text(encoding="utf-8"))["results"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p108_a_rerank60_verify.py:36` (source_read) limits_a = json.loads((W / "limits_a_verify.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p108_a_rerank60_verify.py:39` (source_read) pre = json.loads((W / "v8_direct_regression_expanded2.json").read_text(encoding="utf-8"))["results"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p108_a_rerank60_verify.py:43` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p108_b2_v3_max_tokens.py:26` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p108_b2_v3_max_tokens.py:32` (source_read) cap = json.loads(PROMPT_FILE.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p108_b_z081_variants.py:26` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p108_b_z081_variants.py:32` (source_read) cap = json.loads(PROMPT_FILE.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p109_a_gate2_fixed_set.py:37` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p109_a_gate2_fixed_set.py:44` (source_read) data = json.loads((W / name).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p109_a_gate2_fixed_set.py:52` (source_read) hard = json.loads((W / "hard_product_answers.json").read_text(encoding="utf-8"))["H26"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p109_b_gate_quota_dist.py:40` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p109_b_gate_quota_dist.py:50` (source_read) data = json.loads((W / name).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p109_b_gate_quota_dist.py:58` (source_read) hard = json.loads((W / "hard_product_answers.json").read_text(encoding="utf-8"))["H26"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p109_c_release_diff_probe.py:31` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p109_c_release_diff_probe.py:36` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p109_d_irrelevant80_check.py:31` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p109_d_irrelevant80_check.py:36` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p110_a_misrecall_rootcause.py:32` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p110_a_misrecall_rootcause.py:45` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p111_a_gate_single_verify.py:35` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p111_a_gate_single_verify.py:42` (source_read) data = json.loads((W / name).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p111_a_gate_single_verify.py:50` (source_read) hard = json.loads((W / "hard_product_answers.json").read_text(encoding="utf-8"))["H26"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p112_a_h26_gaps_probe.py:31` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p112_a_h26_gaps_probe.py:36` (source_read) hard = json.loads((W / "hard_product_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p113_a_smoke_default_on.py:28` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p114_a_smoke_memory_timing.py:27` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p115_a_rescore_package.py:39` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p115_a_rescore_package.py:50` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v8_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p115_a_rescore_package.py:54` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p115_a_rescore_package.py:127` (source_read) answers = json.loads((PKG / "answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p115_b_compute_rescore.py:20` (source_read) ratings = json.loads(ratings_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p115_b_compute_rescore.py:21` (source_read) key = json.loads((PKG / "key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p115_b_compute_rescore.py:22` (source_read) blind = json.loads((PKG / "blind.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p116_a_strategy_matrix.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p116_a_strategy_matrix.py:59` (source_read) d = json.loads((W / name).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p116_a_strategy_matrix.py:67` (source_read) hard = json.loads((W / "hard_product_answers.json").read_text(encoding="utf-8"))["H26"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p116_a_strategy_matrix.py:414` (source_read) pool = json.loads(POOL.read_text(encoding="utf-8"))["cases"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p116_a_strategy_matrix.py:420` (source_read) prev = json.loads(OUT.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p116_a_strategy_matrix.py:467` (source_read) pool = json.loads(POOL.read_text(encoding="utf-8"))["cases"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p116_a_strategy_matrix.py:468` (source_read) res = json.loads(OUT.read_text(encoding="utf-8"))["results"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p117_a_recheck_timing.py:31` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p117_a_recheck_timing.py:65` (source_read) pool = json.loads((W / "frozen_pool_plan50.json").read_text(encoding="utf-8"))["cases"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p118_a_full_rescore.py:38` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p118_a_full_rescore.py:48` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v8_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p118_a_full_rescore.py:52` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p118_a_full_rescore.py:117` (source_read) answers = json.loads((PKG / "answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p118_b_compute_full.py:14` (source_read) key = json.loads((PKG / "key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p118_b_compute_full.py:15` (source_read) answers = json.loads((PKG / "answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p118_b_compute_full.py:20` (source_read) ratings.update(json.loads(p.read_text(encoding="utf-8")))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p119_b_compute_gap_ab.py:15` (source_read) key = json.loads((PKG / "key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p119_b_compute_gap_ab.py:20` (source_read) ratings.update(json.loads(p.read_text(encoding="utf-8")))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p120_a_offline_gap_ab.py:36` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p120_a_offline_gap_ab.py:46` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p120_a_offline_gap_ab.py:140` (source_read) answers = json.loads((PKG / "answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p121_a_dual_card_funnel.py:39` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p121_a_dual_card_funnel.py:56` (source_read) v8 = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p122_a_judge_why.py:28` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p122_a_judge_why.py:49` (source_read) v8 = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p123_a_dual_card_ab.py:32` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p123_a_dual_card_ab.py:53` (source_read) v8 = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p124_a_dual160_funnel.py:63` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p124_a_dual160_funnel.py:68` (source_read) after5 = json.loads((W / "v8_direct_regression_expanded2_after5.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p124_a_dual160_funnel.py:74` (source_read) v8 = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p124_a_dual160_funnel.py:378` (source_read) out = json.loads(OUT.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p125_a_gate2_fixed_set_plan57.py:37` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p125_a_gate2_fixed_set_plan57.py:44` (source_read) data = json.loads((W / name).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p125_a_gate2_fixed_set_plan57.py:52` (source_read) hard = json.loads((W / "hard_product_answers.json").read_text(encoding="utf-8"))["H26"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p125_b_irrelevant80_plan57.py:33` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p125_b_irrelevant80_plan57.py:38` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p126_a_z255_release_ab_probe.py:16` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p126_a_z255_release_ab_probe.py:19` (source_read) v8 = {q["id"]: q for q in json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/work/frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_a_full_scorer.py:27` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_a_full_scorer.py:34` (source_read) PROMPT = (PKG / "score_prompt.md").read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_a_full_scorer.py:35` (source_read) BLIND = json.loads((PKG / "blind.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_b_rerun_fault_rows.py:39` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_b_rerun_fault_rows.py:48` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_b_rerun_fault_rows.py:117` (source_read) answers = json.loads((PKG / "answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_c_rescore_old_same_evaluator.py:28` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_c_rescore_old_same_evaluator.py:34` (source_read) PROMPT = (PKG / "score_prompt.md").read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_c_rescore_old_same_evaluator.py:35` (source_read) KEY = json.loads((OLD / "key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_c_rescore_old_same_evaluator.py:36` (source_read) ANS = json.loads((OLD / "answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_c_rescore_old_same_evaluator.py:37` (source_read) NEWKEY = json.loads((PKG / "key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_c_rescore_old_same_evaluator.py:38` (source_read) v8 = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/work/frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_d_build_subagent_eval.py:16` (source_read) new = json.loads((W / "rescore_full/answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_d_build_subagent_eval.py:17` (source_read) old = json.loads((W / "rescore_full_report83_baseline/answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_e_compute_subagent_eval.py:14` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_e_compute_subagent_eval.py:16` (source_read) mapping = json.loads((D / "blind_map.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p127_e_compute_subagent_eval.py:20` (source_read) ratings.update(json.loads((D / f"ratings_chunk_{i:02d}.json").read_text(encoding="utf-8")))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p130_b_wm_dossier_server.py:48` (source_read) payload = json.loads((frozen_dir / "tasks.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p130_b_wm_dossier_server.py:56` (source_read) docs[doc_id] = p.read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p130_c_wm_runner.py:127` (source_read) manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p130_c_wm_runner.py:254` (source_read) lines = path.read_text(encoding="utf-8").splitlines()
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p130_d_wm_compute.py:267` (source_read) payload = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p130_d_wm_compute.py:377` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p130_d_wm_compute.py:378` (source_read) report = (d / "report.md").read_text(encoding="utf-8") if (d / "report.md").exists() else ""
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p130_d_wm_compute.py:382` (source_read) rows = [json.loads(x) for x in slice_path.read_text(encoding="utf-8").splitlines() if x.strip()]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p130_e_wm_batch.py:113` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p131_b_multiturn_batch.py:91` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p131_b_multiturn_batch.py:124` (source_read) config = json.loads(CONFIG.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p131_c_compute_long.py:28` (source_read) payload = json.loads((frozen / "tasks.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p131_c_compute_long.py:33` (source_read) meta = json.loads((run_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p131_c_compute_long.py:34` (source_read) report = (run_dir / "report.md").read_text(encoding="utf-8") if (run_dir / "report.md").exists() else ""
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p131_c_compute_long.py:38` (source_read) rows = [json.loads(x) for x in slice_path.read_text(encoding="utf-8").splitlines() if x.strip()]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p131_c_compute_long.py:116` (source_read) config = json.loads(MT_CONFIG.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p131_d_long_batch.py:95` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p132_a_p0_state_audit.py:28` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p134_a_compute_plan67.py:643` (source_read) code_to_unit = json.loads(Path(key_path).read_text(encoding="utf-8")).get("code_to_unit") or {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p134_a_compute_plan67.py:647` (source_read) data = json.loads(Path(path).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p134_a_compute_plan67.py:669` (source_read) data = json.loads(Path(path).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p134_a_compute_plan67.py:704` (source_read) tasks = {t["task_id"]: t for t in json.loads((frozen / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p134_a_compute_plan67.py:708` (source_read) raw = json.loads(entities_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p134_a_compute_plan67.py:721` (source_read) meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p134_a_compute_plan67.py:725` (source_read) report = (d / "report.md").read_text(encoding="utf-8") if (d / "report.md").exists() else ""
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p134_a_compute_plan67.py:728` (source_read) rows = [json.loads(x) for x in (d / "server_slice.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p135_a_plan67_batch.py:300` (source_read) return json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p135_b_coverage_audit.py:29` (source_read) text = log.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_a_plan69_replay.py:151` (source_read) tasks = {t["task_id"]: t for t in json.loads((frozen_dir / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_a_plan69_replay.py:152` (source_read) summary = json.loads((computed_dir / "plan67_summary.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_a_plan69_replay.py:155` (source_read) meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_a_plan69_replay.py:164` (source_read) report_body = strip_declaration((d / "report.md").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_b_plan69_blind_pkg.py:72` (source_read) meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_b_plan69_blind_pkg.py:74` (source_read) report = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_c_quote_probe.py:28` (source_read) rep = json.loads((ROOT / "outputs/验收证据/plan69/replay_r1/replay_rows.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_c_quote_probe.py:36` (source_read) meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_c_quote_probe.py:38` (source_read) report_body = P.strip_declaration((d / "report.md").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_d_gate_join.py:25` (source_read) rep = json.loads((OUT / "replay_r1/replay_rows.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_d_gate_join.py:26` (source_read) ra = json.loads((OUT / "ratings_A.json").read_text(encoding="utf-8"))["ratings"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_d_gate_join.py:27` (source_read) rb = json.loads((OUT / "ratings_B.json").read_text(encoding="utf-8"))["ratings"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_e_build_adjudication_pack.py:55` (source_read) data = json.loads((OUT / f"ratings_{tag}.json").read_text(encoding="utf-8"))["ratings"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_e_build_adjudication_pack.py:75` (source_read) meta = json.loads((WORK_DIRS[group] / unit / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_e_build_adjudication_pack.py:78` (source_read) tasks = {t["task_id"]: t for t in json.loads((FROZEN_DIRS[group] / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_e_build_adjudication_pack.py:80` (source_read) summary = json.loads((COMPUTED_DIRS[group] / "plan67_summary.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p136_e_build_adjudication_pack.py:126` (source_read) DECL_RE.sub("", (WORK_DIRS[group] / unit / "report.md").read_text(encoding="utf-8")).rstrip(),
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p137_a_gate_rejudge.py:41` (source_read) rep = json.loads((OUT / "replay_r1/replay_rows.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p137_a_gate_rejudge.py:42` (source_read) adj = json.loads((OUT / "adjudications.json").read_text(encoding="utf-8"))["items"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p137_a_gate_rejudge.py:48` (source_read) s = json.loads(p.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p137_a_gate_rejudge.py:59` (source_read) data = json.loads((OUT / f"ratings_{tag}.json").read_text(encoding="utf-8"))["ratings"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p137_b_notation_diff.py:47` (source_read) old = json.loads((ROOT / old_dir / "plan67_summary.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p137_b_notation_diff.py:48` (source_read) new = json.loads((ROOT / new_dir / "plan67_summary.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p137_b_notation_diff.py:50` (source_read) (FROZEN_DIRS[old_dir] / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p138_a_export_schema.py:34` (source_read) src = json.loads((ROOT / "outputs/评测资产/工作记忆/形状卷/v2/frozen/tasks.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p138_b_check_format.py:41` (source_read) manifest = json.loads((DRAFT / "manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p138_b_check_format.py:48` (source_read) tasks = json.loads((DRAFT / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p138_b_check_format.py:82` (source_read) texts = {p.stem: p.read_text(encoding="utf-8") for p in ev + ds}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p138_c_check_entities.py:61` (source_read) _collect_strings(json.loads(ej.read_text(encoding="utf-8")), from_lists)
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p138_c_check_entities.py:69` (source_read) payload = json.loads(tj.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p138_c_check_entities.py:119` (source_read) ej = json.loads(ej_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p138_d_probe_check.py:58` (source_read) tasks = json.loads((DRAFT / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p138_e_freeze_v3.py:30` (source_read) draft_manifest = json.loads((DRAFT / "manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_a_audit_product_diff.py:82` (source_read) for n, text in enumerate((ROOT / rel).read_text(encoding="utf-8").splitlines(), start=1):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_a_audit_product_diff.py:89` (source_read) source = (ROOT / rel).read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_b_rescore_diff.py:83` (source_read) for t in json.loads((work.parent.parent / "frozen" / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_b_rescore_diff.py:85` (source_read) before = json.loads((Path(args.before) / name / "plan67_runs.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_b_rescore_diff.py:86` (source_read) after = json.loads((Path(args.after) / name / "plan67_runs.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_b_rescore_diff.py:98` (source_read) report = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_c_plan69_acceptance.py:52` (source_read) raw = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_c_plan69_acceptance.py:64` (source_read) data = json.loads(Path(path).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_c_plan69_acceptance.py:80` (source_read) return json.loads(Path(path).read_text(encoding="utf-8")).get("code_to_unit") or {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_c_plan69_acceptance.py:90` (source_read) meta = json.loads((unit_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_c_plan69_acceptance.py:92` (source_read) report = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_c_plan69_acceptance.py:95` (source_read) [json.loads(x) for x in slice_path.read_text(encoding="utf-8").splitlines() if x.strip()]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_c_plan69_acceptance.py:144` (source_read) tasks = {t["task_id"]: t for t in json.loads((frozen / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_c_plan69_acceptance.py:149` (source_read) meta = json.loads((unit_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_c_plan69_acceptance.py:315` (source_read) summary = json.loads((d / "plan67_summary.json").read_text(encoding="utf-8"))["total"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p139_c_plan69_acceptance.py:442` (source_read) tasks = {t["task_id"]: t for t in json.loads((frozen / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_a_plan70_replay.py:194` (source_read) tasks = {t["task_id"]: t for t in json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_a_plan70_replay.py:198` (source_read) raw = json.loads(ents_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_a_plan70_replay.py:226` (source_read) meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_a_plan70_replay.py:236` (source_read) report = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_a_plan70_replay.py:240` (source_read) rows = [json.loads(x) for x in slice_path.read_text(encoding="utf-8").splitlines() if x.strip()]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_a_plan70_replay.py:677` (source_read) saved = json.loads(Path(args.rows).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_b_plan70_asked_pkg.py:72` (source_read) meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_b_plan70_asked_pkg.py:98` (source_read) meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:43` (source_read) raw = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:58` (source_read) data = json.loads(Path(path).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:82` (source_read) code_to_unit = json.loads(Path(key).read_text(encoding="utf-8")).get("code_to_unit") or {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:100` (source_read) meta = json.loads((unit_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:102` (source_read) report = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:105` (source_read) [json.loads(x) for x in slice_path.read_text(encoding="utf-8").splitlines() if x.strip()]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:160` (source_read) tasks = {t["task_id"]: t for t in json.loads((frozen / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:165` (source_read) meta = json.loads((unit_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:582` (source_read) tasks = {t["task_id"]: t for t in json.loads((frozen / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:586` (source_read) meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:591` (source_read) report = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:676` (source_read) gate_rows = json.loads(Path(args.gate_rows).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:678` (source_read) leaked = json.loads(Path(args.leaked_indices).read_text(encoding="utf-8"))["leaked"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p140_c_plan70_acceptance.py:737` (source_read) tasks = {t["task_id"]: t for t in json.loads((frozen / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p141_a_freeze_v4.py:37` (source_read) return json.loads(Path(path).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p142_a_facet_source_precheck.py:80` (source_read) meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p142_a_facet_source_precheck.py:142` (source_read) saved = json.loads(Path(args.recompute).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p145_a_plan72_rejudge.py:95` (source_read) json.loads((frozen / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p145_a_plan72_rejudge.py:151` (source_read) json.loads((PLAN70["frozen"] / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p145_a_plan72_rejudge.py:156` (source_read) json.loads((PLAN71["frozen"] / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p145_a_plan72_rejudge.py:276` (source_read) baseline = json.loads(Path(args.baseline).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_a_plan76_packages.py:13` (source_read) tasks_doc = json.loads((frozen / 'tasks.json').read_text(encoding='utf-8'))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_a_plan76_packages.py:28` (source_read) meta = json.loads((d / 'meta.json').read_text(encoding='utf-8'))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_a_plan76_packages.py:89` (source_read) 'frozen_sha256': json.loads((frozen / 'manifest.json').read_text(encoding='utf-8'))['tasks_sha256'],
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_a_plan76_packages.py:97` (source_read) report = (d / 'report.md').read_text(encoding='utf-8', errors='replace')
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_b_plan76_compute.py:12` (source_read) tasks = {t['task_id']: t for t in json.loads((frozen / 'tasks.json').read_text(encoding='utf-8'))['tasks']}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_b_plan76_compute.py:31` (source_read) d = json.loads(p.read_text(encoding='utf-8'))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_b_plan76_compute.py:40` (source_read) d = json.loads(p.read_text(encoding='utf-8'))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_b_plan76_compute.py:48` (source_read) m = json.loads((d / 'meta.json').read_text(encoding='utf-8'))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_b_plan76_compute.py:62` (source_read) key = json.loads((acc / blind_key).read_text(encoding='utf-8'))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_b_plan76_compute.py:63` (source_read) mkey = json.loads((acc / mapping_key).read_text(encoding='utf-8'))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_b_plan76_compute.py:79` (source_read) report = (d / 'report.md').read_text(encoding='utf-8', errors='replace')
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_c_plan76_replay_pkg.py:7` (source_read) fixtures = json.loads((root / 'outputs/评测资产/工作记忆/部分覆盖卷/v1' / 'replay_fixtures' / 'fixtures.json').read_text(encoding='utf-8'))['fixtures']
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_d_plan76_replay.py:19` (source_read) for line in (root / '.env').read_text(encoding='utf-8', errors='replace').splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_d_plan76_replay.py:46` (source_read) .read_text(encoding='utf-8'))['fixtures']
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_e_plan76_replay_compute.py:10` (source_read) results = {r['fixture_id']: r for r in json.loads((rep / 'replay_results.json').read_text(encoding='utf-8'))['results']}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p146_e_plan76_replay_compute.py:17` (source_read) d = json.loads(p.read_text(encoding='utf-8'))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_b_full_rescan.py:50` (source_read) for line in (REPO_ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_b_full_rescan.py:124` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_b_full_rescan.py:125` (source_read) scores = json.loads((DEV_DIR / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_b_full_rescan.py:126` (source_read) full = json.loads((DEV_DIR / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_b_full_rescan.py:131` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_b_full_rescan.py:134` (source_read) e2 = json.loads(E2_BATCH_CACHE.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_b_full_rescan.py:249` (source_read) old = json.loads((DEV_DIR / "phaseI_threshold_x_cloud.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_c_precision_variants.py:65` (source_read) for line in (REPO_ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_c_precision_variants.py:155` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_c_precision_variants.py:156` (source_read) cards = json.loads((DEV_DIR / "e1_rewrite_cards.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_c_precision_variants.py:157` (source_read) scores = json.loads((DEV_DIR / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_c_precision_variants.py:158` (source_read) full = json.loads((DEV_DIR / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_c_precision_variants.py:174` (source_read) prompt_cache = json.loads(PROMPT_CACHE.read_text(encoding="utf-8")) if PROMPT_CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_c_precision_variants.py:217` (source_read) cards_cache = json.loads(CARDS_CACHE.read_text(encoding="utf-8")) if CARDS_CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_c_precision_variants.py:259` (source_read) baseline_cache = json.loads(BASELINE_CACHE.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_a_bad_triage.py:20` (source_read) dev = json.loads((DEV / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_a_bad_triage.py:21` (source_read) scores = json.loads((DEV / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_a_bad_triage.py:22` (source_read) mft = json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_a_bad_triage.py:25` (source_read) base = json.loads((DEV / "p18_b_judge_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_a_bad_triage.py:26` (source_read) corpus = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v3/corpus_v3.json").read_text(encoding="utf-8"))["corpus"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_analyze.py:21` (source_read) dev = json.loads((DEV / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_analyze.py:22` (source_read) scores = json.loads((DEV / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_analyze.py:23` (source_read) mft = json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_analyze.py:25` (source_read) base_cache = json.loads((DEV / "p18_b_judge_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_analyze.py:26` (source_read) ft_cache = json.loads((DEV / f"p18_d_cache_fulltext_{CAP}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_baseline_audit.py:22` (source_read) base_cache = json.loads((DEV / "p18_b_judge_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_baseline_audit.py:23` (source_read) dev = json.loads((DEV / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_baseline_audit.py:24` (source_read) scores = json.loads((DEV / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_baseline_audit.py:25` (source_read) mft = json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_build_fulltext.py:97` (source_read) manifest = {r["url"]: r for r in json.loads((ROOT / ".tmp/pages_manifest.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_build_fulltext.py:98` (source_read) corpus = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v3/corpus_v3.json").read_text(encoding="utf-8"))["corpus"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_build_fulltext.py:99` (source_read) dev = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/dev/dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_build_fulltext.py:100` (source_read) scores = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/dev/rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_build_fulltext.py:104` (source_read) mft = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/dev/memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_build_fulltext.py:125` (source_read) body = (ROOT / row["path"]).read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_build_handoff.py:22` (source_read) dev = json.loads((DEV / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_build_handoff.py:23` (source_read) scores = json.loads((DEV / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_build_handoff.py:24` (source_read) mft = json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_build_handoff.py:27` (source_read) base = json.loads((DEV / "p18_b_judge_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_build_handoff.py:28` (source_read) cards = json.loads((DEV / "e1_rewrite_cards.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_build_handoff.py:29` (source_read) corpus = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v3/corpus_v3.json").read_text(encoding="utf-8"))["corpus"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_fulltext.py:53` (source_read) for line in (REPO_ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_fulltext.py:198` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_fulltext.py:199` (source_read) scores = json.loads((DEV_DIR / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_fulltext.py:200` (source_read) mft = json.loads((DEV_DIR / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_fulltext.py:202` (source_read) fulltext = json.loads(MEMORY_TEXTS.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_fulltext.py:232` (source_read) cache = json.loads(FULLTEXT_CACHE.read_text(encoding="utf-8")) if FULLTEXT_CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_fulltext.py:304` (source_read) baseline_cache = json.loads(BASELINE_CACHE.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_reconcile.py:18` (source_read) dev = json.loads((DEV / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_reconcile.py:19` (source_read) scores = json.loads((DEV / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_reconcile.py:20` (source_read) mft = json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_reconcile.py:22` (source_read) base = json.loads((DEV / "p18_b_judge_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_reconcile.py:23` (source_read) ft = json.loads((DEV / f"p18_d_cache_fulltext_{CAP}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_reconcile.py:24` (source_read) run_meta = json.loads((DEV / f"p18_d_fulltext_{CAP}.json").read_text(encoding="utf-8"))["meta"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_reconcile.py:25` (source_read) base_meta = json.loads((DEV / "p18_b_full_rescan.json").read_text(encoding="utf-8"))["meta"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_d_reconcile.py:28` (source_read) corpus = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v3/corpus_v3.json").read_text(encoding="utf-8"))["corpus"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e1_rewrite.py:60` (source_read) for line in (REPO_ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e1_rewrite.py:133` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e2_judge_ab.py:49` (source_read) for line in (REPO_ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e2_judge_ab.py:198` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e2_judge_ab.py:199` (source_read) cards = json.loads((DEV_DIR / "e1_rewrite_cards.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e2_judge_ab.py:200` (source_read) scores = json.loads((DEV_DIR / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e2_judge_ab.py:201` (source_read) full = json.loads((DEV_DIR / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e2_judge_ab.py:208` (source_read) batch_cache = json.loads(BATCH_CACHE.read_text(encoding="utf-8")) if BATCH_CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e2_judge_ab.py:209` (source_read) peritem_cache = json.loads(PERITEM_CACHE.read_text(encoding="utf-8")) if PERITEM_CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e2_pool_probe.py:17` (source_read) dev = json.loads((DEV_DIR / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e2_pool_probe.py:18` (source_read) cards = json.loads((DEV_DIR / "e1_rewrite_cards.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e2_pool_probe.py:19` (source_read) scores = json.loads((DEV_DIR / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e2_pool_probe.py:20` (source_read) full = json.loads((DEV_DIR / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e_relabel_recompute.py:18` (source_read) dev = json.loads((DEV / "dev_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e_relabel_recompute.py:19` (source_read) scores = json.loads((DEV / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e_relabel_recompute.py:20` (source_read) mft = json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e_relabel_recompute.py:22` (source_read) base_cache = json.loads((DEV / "p18_b_judge_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e_relabel_recompute.py:23` (source_read) ft_cache = json.loads((DEV / "p18_d_cache_fulltext_2400.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_e_relabel_recompute.py:24` (source_read) adj = json.loads((DEV / "handoff/adjudication_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_f_oracle_checklist.py:42` (source_read) dev = json.loads((DEV / "dev_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_f_oracle_checklist.py:43` (source_read) scores = json.loads((DEV / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_f_oracle_checklist.py:44` (source_read) mft = json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_f_oracle_checklist.py:46` (source_read) base_cache = json.loads((DEV / "p18_b_judge_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_f_oracle_checklist.py:47` (source_read) checklists = json.loads((DEV / "handoff/oracle_checklists.json").read_text(encoding="utf-8"))["checklists"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_f_oracle_checklist.py:48` (source_read) sample_qids = [r["qid"] for r in json.loads((DEV / "handoff/oracle_input_v2.json").read_text(encoding="utf-8"))["rows"]]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_f_oracle_checklist.py:56` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_f_oracle_checklist.py:207` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_g_build_enrich_input.py:14` (source_read) memories = json.loads((HAND / "holdout_pack/memories.json").read_text(encoding="utf-8"))["memories"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_g_build_enrich_input.py:16` (source_read) (ROOT / "outputs/评测资产/长期情景记忆/v3/corpus_v3.json").read_text(encoding="utf-8"))["corpus"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_g_build_enrich_input.py:18` (source_read) (DEV / "source_pages_manifest.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_g_enrich_replay.py:46` (source_read) dev = json.loads((DEV / "dev_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_g_enrich_replay.py:47` (source_read) scores = json.loads((DEV / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_g_enrich_replay.py:48` (source_read) mft = json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_g_enrich_replay.py:50` (source_read) base_cache = json.loads((DEV / "p18_b_judge_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_g_enrich_replay.py:51` (source_read) ck_cache = json.loads((DEV / "p18_f_oracle_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_g_enrich_replay.py:52` (source_read) checklists = json.loads((DEV / "handoff/oracle_checklists.json").read_text(encoding="utf-8"))["checklists"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_g_enrich_replay.py:53` (source_read) enriched = json.loads((DEV / "handoff/enriched_memories.json").read_text(encoding="utf-8"))["records"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_g_enrich_replay.py:55` (source_read) sample_qids = [r["qid"] for r in json.loads((DEV / "handoff/oracle_input_v2.json").read_text(encoding="utf-8"))["rows"]]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_g_enrich_replay.py:64` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_g_enrich_replay.py:218` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_i_build_utility_package.py:24` (source_read) dev = json.loads((DEV / "dev_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_i_build_utility_package.py:25` (source_read) scores = json.loads((DEV / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_i_build_utility_package.py:26` (source_read) mft = json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_i_build_utility_package.py:29` (source_read) base = json.loads((DEV / "p18_b_judge_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_i_build_utility_package.py:30` (source_read) checklists = json.loads((DEV / "handoff/oracle_checklists.json").read_text(encoding="utf-8"))["checklists"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_i_build_utility_package.py:31` (source_read) adj = json.loads((DEV / "handoff/adjudication_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_i_build_utility_package.py:32` (source_read) sample_qids = [r["qid"] for r in json.loads((DEV / "handoff/oracle_input_v2.json").read_text(encoding="utf-8"))["rows"]]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_i_build_utility_package.py:36` (source_read) corpus = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v3/corpus_v3.json").read_text(encoding="utf-8"))["corpus"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_j_compute_graded.py:7` (source_read) key = {r["entry_id"]: r for r in json.loads((DEV / "p18_i_utility_key.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_j_compute_graded.py:8` (source_read) r1 = {r["entry_id"]: r for r in json.loads((DEV / "handoff/utility_scores_rater1.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_j_compute_graded.py:9` (source_read) r2 = {r["entry_id"]: r for r in json.loads((DEV / "handoff/utility_scores_rater2.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_j_compute_graded.py:10` (source_read) fin = {r["entry_id"]: r for r in json.loads((DEV / "handoff/utility_scores_final.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_k_build_enriched_scoring.py:12` (source_read) inp = json.loads((DEV / "handoff/utility_scoring_input.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_k_build_enriched_scoring.py:13` (source_read) key = json.loads((DEV / "p18_i_utility_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_k_build_enriched_scoring.py:15` (source_read) json.loads((DEV / "handoff/enriched_memories.json").read_text(encoding="utf-8"))["records"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_k_build_enriched_scoring.py:17` (source_read) json.loads((DEV / "handoff/utility_scores_final.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_l_build_union_scoring.py:16` (source_read) dev = json.loads((DEV / "dev_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_l_build_union_scoring.py:17` (source_read) scores = json.loads((DEV / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_l_build_union_scoring.py:18` (source_read) mft = json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_l_build_union_scoring.py:20` (source_read) base = json.loads((DEV / "p18_b_judge_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_l_build_union_scoring.py:21` (source_read) hcache = json.loads((DEV / "p18_h_enrich_only_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_l_build_union_scoring.py:22` (source_read) checklists = json.loads((DEV / "handoff/oracle_checklists.json").read_text(encoding="utf-8"))["checklists"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_l_build_union_scoring.py:24` (source_read) json.loads((DEV / "handoff/enriched_memories.json").read_text(encoding="utf-8"))["records"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_l_build_union_scoring.py:25` (source_read) sample = [r["qid"] for r in json.loads((DEV / "handoff/oracle_input_v2.json").read_text(encoding="utf-8"))["rows"]]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_l_build_union_scoring.py:68` (source_read) "rubric": json.loads((DEV / "handoff/utility_scoring_input.json").read_text(encoding="utf-8"))["rubric"],
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_n_build_full200_scoring.py:17` (source_read) dev = json.loads((DEV / "dev_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_n_build_full200_scoring.py:18` (source_read) scores = json.loads((DEV / "rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_n_build_full200_scoring.py:19` (source_read) mft = json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_n_build_full200_scoring.py:21` (source_read) base = json.loads((DEV / "p18_b_judge_cache.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_o_validate_full200_scores.py:24` (source_read) return json.loads(Path(path).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_p_finalize_full200.py:23` (source_read) LOAD = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_q_empty_funnel.py:18` (source_read) LOAD = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_r_build_empty225_package.py:15` (source_read) LOAD = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_r_finalize_empty225.py:20` (source_read) LOAD = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_s_partial_return_simulation.py:25` (source_read) LOAD = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_t_build_selector_input.py:14` (source_read) LOAD = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_t_evaluate_fallback.py:10` (source_read) LOAD = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_t_evaluate_selector.py:11` (source_read) LOAD = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_t_majority_vote.py:10` (source_read) LOAD = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_t_run_selector.py:19` (source_read) INPUT = json.loads((DEV / "p18_t_selector_input.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p18_t_run_selector.py:52` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p24_u_build_rescore60_package.py:16` (source_read) LOAD = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p24_v_build_rater2_package.py:14` (source_read) LOAD = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p24_w_merge_and_adjudicate.py:10` (source_read) LOAD = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p24_x_finalize_rescore.py:15` (source_read) LOAD = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_a_seal_frozen_set.py:14` (source_read) draft = json.loads((WORK / "frozen_set_draft.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_a_seal_frozen_set.py:15` (source_read) bank = json.loads((WORK / "memory_bank_for_generator.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_b_frozen_retrieval.py:37` (source_read) frozen = json.loads((FROZEN / "frozen_set_v1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_b_frozen_retrieval.py:42` (source_read) expect = json.loads((FROZEN / "frozen_set_v1_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_b_frozen_retrieval.py:94` (source_read) (ROOT / "outputs/评测资产/长期情景记忆/v4/dev/memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_c_frozen_judge.py:32` (source_read) frozen = json.loads((FROZEN / "frozen_set_v1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_c_frozen_judge.py:33` (source_read) scores = json.loads((WORK / "frozen_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_c_frozen_judge.py:35` (source_read) (ROOT / "outputs/评测资产/长期情景记忆/v4/dev/memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_c_frozen_judge.py:43` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_c_frozen_judge.py:135` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_d_frozen_selector.py:40` (source_read) frozen = json.loads((FROZEN / "frozen_set_v1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_d_frozen_selector.py:42` (source_read) scores = json.loads((WORK / "frozen_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_d_frozen_selector.py:43` (source_read) judge = json.loads((WORK / "frozen_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_d_frozen_selector.py:45` (source_read) (ROOT / "outputs/评测资产/长期情景记忆/v4/dev/memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_d_frozen_selector.py:72` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_e_frozen_scorecard.py:21` (source_read) frozen = json.loads((FROZEN / "frozen_set_v1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_e_frozen_scorecard.py:23` (source_read) scores = json.loads((WORK / "frozen_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_e_frozen_scorecard.py:24` (source_read) judge = json.loads((WORK / "frozen_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_e_frozen_scorecard.py:25` (source_read) s3 = json.loads((WORK / "frozen_s3_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_e_frozen_scorecard.py:27` (source_read) (DEV / "memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_e_frozen_scorecard.py:28` (source_read) rubric = json.loads((HANDOFF / "utility_scoring_full200_input.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_f_frozen_rater2.py:16` (source_read) inp = json.loads((HANDOFF / "utility_scoring_frozen_input.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_f_frozen_rater2.py:18` (source_read) rater1 = json.loads((HANDOFF / "utility_scores_frozen_rater1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_g_frozen_merge_adjudicate.py:16` (source_read) inp = json.loads((HANDOFF / "utility_scoring_frozen_input.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_g_frozen_merge_adjudicate.py:18` (source_read) rater1 = {r["entry_id"]: r for r in json.loads((HANDOFF / "utility_scores_frozen_rater1.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_g_frozen_merge_adjudicate.py:19` (source_read) r2key = json.loads((WORK / "frozen_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_g_frozen_merge_adjudicate.py:21` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((HANDOFF / "utility_scores_frozen_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_h_frozen_finalize.py:20` (source_read) manifest = json.loads((FROZEN / "frozen_set_v1_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_h_frozen_finalize.py:24` (source_read) frozen = json.loads((FROZEN / "frozen_set_v1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_h_frozen_finalize.py:26` (source_read) returns = json.loads((WORK / "frozen_s3_returns.json").read_text(encoding="utf-8"))["returns"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_h_frozen_finalize.py:27` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_scoring_key.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_h_frozen_finalize.py:28` (source_read) rater1 = {r["entry_id"]: r for r in json.loads((HANDOFF / "utility_scores_frozen_rater1.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_h_frozen_finalize.py:29` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads((WORK / "frozen_adjudication_key.json").read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_h_frozen_finalize.py:30` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads((HANDOFF / "adjudication_result_frozen.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p25_h_frozen_finalize.py:109` (source_read) judge = json.loads((WORK / "frozen_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_a_build_enriched_collection.py:35` (source_read) json.loads((DEV / "handoff/enriched_memories.json").read_text(encoding="utf-8"))["records"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_a_build_enriched_collection.py:37` (source_read) json.loads((DEV / "p24_fix_work/enrich_drafts.json").read_text(encoding="utf-8"))["records"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_b_dev138_retrieval.py:32` (source_read) dev = json.loads((DEV / "dev_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_b_dev138_retrieval.py:76` (source_read) (DEV / "memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_b_dev138_retrieval.py:78` (source_read) enriched = json.loads((DEV / "p24_fix_work/reference_fixes.json").read_text(encoding="utf-8"))  # 占位防漏读
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_b_dev138_retrieval.py:79` (source_read) p26texts = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/work/p26_enriched_texts.json").read_text(encoding="utf-8"))["texts"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_c_dev138_judge.py:30` (source_read) dev = json.loads((DEV / "dev_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_c_dev138_judge.py:33` (source_read) scores = json.loads((DEV / "p26_enriched_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_c_dev138_judge.py:35` (source_read) (DEV / "memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_c_dev138_judge.py:36` (source_read) p26texts = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/work/p26_enriched_texts.json").read_text(encoding="utf-8"))["texts"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_c_dev138_judge.py:48` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_c_dev138_judge.py:162` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_d2_selector_concurrent.py:39` (source_read) inp = json.loads((DEV / "p26_enriched_selector_input.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_d2_selector_concurrent.py:41` (source_read) key = json.loads((DEV / "p26_enriched_selector_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_d2_selector_concurrent.py:48` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_d_dev138_selector.py:37` (source_read) dev = json.loads((DEV / "dev_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_d_dev138_selector.py:39` (source_read) scores = json.loads((DEV / "p26_enriched_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_d_dev138_selector.py:40` (source_read) judge = json.loads((DEV / "p26_enriched_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_d_dev138_selector.py:42` (source_read) (DEV / "memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_d_dev138_selector.py:43` (source_read) p26texts = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/work/p26_enriched_texts.json").read_text(encoding="utf-8"))["texts"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_d_dev138_selector.py:76` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_d_dev138_selector.py:149` (source_read) done = {k["qid"] for k in json.loads((DEV / "p26_enriched_selector_key.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_d_dev138_selector.py:158` (source_read) old_key = json.loads(key_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_d_dev138_selector.py:200` (source_read) for r in json.loads(fname.read_text(encoding="utf-8"))["rows"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_e_assemble_and_delta.py:19` (source_read) dev = json.loads((DEV / "dev_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_e_assemble_and_delta.py:21` (source_read) scores = json.loads((DEV / "p26_enriched_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_e_assemble_and_delta.py:22` (source_read) judge = json.loads((DEV / "p26_enriched_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_e_assemble_and_delta.py:23` (source_read) s3 = json.loads((DEV / "p26_enriched_s3_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_e_assemble_and_delta.py:26` (source_read) (DEV / "memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_e_assemble_and_delta.py:27` (source_read) p26texts = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/work/p26_enriched_texts.json").read_text(encoding="utf-8"))["texts"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_e_assemble_and_delta.py:34` (source_read) fixes = json.loads((DEV / "p24_fix_work/reference_fixes.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_e_assemble_and_delta.py:36` (source_read) rubric = json.loads((HANDOFF / "utility_scoring_full200_input.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_e_assemble_and_delta.py:40` (source_read) for r in json.loads((DEV / "p24_empty225_final_scores_after_fix.json").read_text(encoding="utf-8"))["rows"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_e_assemble_and_delta.py:42` (source_read) for r in json.loads((DEV / "p18_p_full200_final_scores.json").read_text(encoding="utf-8"))["rows"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_f_build_rater2_package.py:16` (source_read) inp = json.loads((HANDOFF / "utility_scoring_p26_input.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_f_build_rater2_package.py:19` (source_read) (HANDOFF / "utility_scores_p26_rater1.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_g_merge_and_adjudicate.py:15` (source_read) inp = json.loads((HANDOFF / "utility_scoring_p26_input.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_g_merge_and_adjudicate.py:18` (source_read) (HANDOFF / "utility_scores_p26_rater1.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_g_merge_and_adjudicate.py:19` (source_read) r2key = json.loads((DEV / "p26_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_g_merge_and_adjudicate.py:22` (source_read) (HANDOFF / "utility_scores_p26_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_h_finalize_scorecard.py:20` (source_read) dev = json.loads((DEV / "dev_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_h_finalize_scorecard.py:26` (source_read) returns = json.loads((DEV / "p26_enriched_s3_returns.json").read_text(encoding="utf-8"))["returns"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_h_finalize_scorecard.py:28` (source_read) (DEV / "p26_enriched_judge_result.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_h_finalize_scorecard.py:30` (source_read) (DEV / "p26_enriched_s3_result.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_h_finalize_scorecard.py:31` (source_read) key = {k["entry_id"]: k for k in json.loads((DEV / "p26_scoring_key.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_h_finalize_scorecard.py:32` (source_read) final31 = {r["entry_id"]: r for r in json.loads((DEV / "p26_final_scores.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_h_finalize_scorecard.py:36` (source_read) for r in json.loads((DEV / "p24_empty225_final_scores_after_fix.json").read_text(encoding="utf-8"))["rows"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_h_finalize_scorecard.py:38` (source_read) for r in json.loads((DEV / "p18_p_full200_final_scores.json").read_text(encoding="utf-8"))["rows"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_h_finalize_scorecard.py:41` (source_read) p26texts = json.loads((WORK / "p26_enriched_texts.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_h_finalize_scorecard.py:83` (source_read) for r in json.loads((DEV / "p18_p_full200_final_scores.json").read_text(encoding="utf-8"))["rows"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_h_finalize_scorecard.py:85` (source_read) base_detail = json.loads((DEV / "p24_s3_fixed12_detail.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_i_finalize_scores.py:14` (source_read) key = json.loads((DEV / "p26_scoring_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_i_finalize_scores.py:17` (source_read) (HANDOFF / "utility_scores_p26_rater1.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_i_finalize_scores.py:18` (source_read) r2key = json.loads((DEV / "p26_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_i_finalize_scores.py:21` (source_read) (HANDOFF / "utility_scores_p26_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_i_finalize_scores.py:22` (source_read) merge = json.loads((DEV / "p26_merge_status.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_i_finalize_scores.py:24` (source_read) (DEV / "p26_adjudication_key.json").read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p26_i_finalize_scores.py:26` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads(adj_path.read_text(encoding="utf-8"))} if adj_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p27_build_diagnosis.py:20` (source_read) raw = json.loads((DEV / "p27_below075_raw.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p27_build_diagnosis.py:22` (source_read) for r in json.loads((DEV / "p24_empty225_final_scores_after_fix.json").read_text(encoding="utf-8"))["rows"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p27_build_diagnosis.py:24` (source_read) for r in json.loads((DEV / "p18_p_full200_final_scores.json").read_text(encoding="utf-8"))["rows"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p27_search_sources.py:9` (source_read) man = json.loads((DEV / "source_pages_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p27_search_sources.py:41` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p28_a_selector_calibration.py:41` (source_read) inp = json.loads((DEV / "p18_t_selector_input.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p28_a_selector_calibration.py:43` (source_read) key = json.loads((DEV / "p18_t_selector_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p28_a_selector_calibration.py:46` (source_read) for r in json.loads((DEV / "p24_empty225_final_scores_after_fix.json").read_text(encoding="utf-8"))["rows"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p28_a_selector_calibration.py:48` (source_read) baseline = json.loads((DEV / "p24_s3_fixed12_detail.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p28_a_selector_calibration.py:63` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_a_frozen_v2_retrieval.py:37` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_a_frozen_v2_retrieval.py:42` (source_read) expect = json.loads((FROZEN / "frozen_set_v2_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_a_frozen_v2_retrieval.py:94` (source_read) (ROOT / "outputs/评测资产/长期情景记忆/v4/dev/memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_b_frozen_v2_judge.py:32` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_b_frozen_v2_judge.py:33` (source_read) scores = json.loads((WORK / "frozen_v2_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_b_frozen_v2_judge.py:35` (source_read) (ROOT / "outputs/评测资产/长期情景记忆/v4/dev/memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_b_frozen_v2_judge.py:43` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_b_frozen_v2_judge.py:135` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_c_frozen_v2_selector_concurrent.py:41` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_c_frozen_v2_selector_concurrent.py:43` (source_read) scores = json.loads((WORK / "frozen_v2_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_c_frozen_v2_selector_concurrent.py:44` (source_read) judge = json.loads((WORK / "frozen_v2_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_c_frozen_v2_selector_concurrent.py:46` (source_read) (ROOT / "outputs/评测资产/长期情景记忆/v4/dev/memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_c_frozen_v2_selector_concurrent.py:78` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_d_frozen_v2_scorecard.py:21` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_d_frozen_v2_scorecard.py:23` (source_read) scores = json.loads((WORK / "frozen_v2_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_d_frozen_v2_scorecard.py:24` (source_read) judge = json.loads((WORK / "frozen_v2_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_d_frozen_v2_scorecard.py:25` (source_read) s3 = json.loads((WORK / "frozen_v2_s3_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_d_frozen_v2_scorecard.py:27` (source_read) (DEV / "memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_d_frozen_v2_scorecard.py:28` (source_read) rubric = json.loads((HANDOFF / "utility_scoring_full200_input.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_e_frozen_v2_rater2.py:16` (source_read) inp = json.loads((HANDOFF / "utility_scoring_frozen_v2_input.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_e_frozen_v2_rater2.py:18` (source_read) rater1 = json.loads((HANDOFF / "utility_scores_frozen_v2_rater1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_f_frozen_v2_merge_adjudicate.py:16` (source_read) inp = json.loads((HANDOFF / "utility_scoring_frozen_v2_input.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_f_frozen_v2_merge_adjudicate.py:18` (source_read) rater1 = {r["entry_id"]: r for r in json.loads((HANDOFF / "utility_scores_frozen_v2_rater1.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_f_frozen_v2_merge_adjudicate.py:19` (source_read) r2key = json.loads((WORK / "frozen_v2_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_f_frozen_v2_merge_adjudicate.py:21` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((HANDOFF / "utility_scores_frozen_v2_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_g_frozen_v2_finalize.py:20` (source_read) manifest = json.loads((FROZEN / "frozen_set_v2_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_g_frozen_v2_finalize.py:24` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_g_frozen_v2_finalize.py:26` (source_read) returns = json.loads((WORK / "frozen_v2_s3_returns.json").read_text(encoding="utf-8"))["returns"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_g_frozen_v2_finalize.py:27` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_v2_scoring_key.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_g_frozen_v2_finalize.py:28` (source_read) rater1 = {r["entry_id"]: r for r in json.loads((HANDOFF / "utility_scores_frozen_v2_rater1.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_g_frozen_v2_finalize.py:29` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads((WORK / "frozen_v2_adjudication_key.json").read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_g_frozen_v2_finalize.py:30` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads((HANDOFF / "adjudication_result_frozen_v2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p29_g_frozen_v2_finalize.py:109` (source_read) judge = json.loads((WORK / "frozen_v2_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a2_write_side_consolidation.py:51` (source_read) man = json.loads((DEV / "source_pages_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a2_write_side_consolidation.py:65` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a2_write_side_consolidation.py:94` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a2_write_side_consolidation.py:105` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a3_write_side_case_retry.py:43` (source_read) man = json.loads((DEV / "source_pages_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a3_write_side_case_retry.py:56` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a3_write_side_case_retry.py:69` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a4_write_side_batched.py:56` (source_read) man = json.loads((DEV / "source_pages_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a4_write_side_batched.py:78` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a4_write_side_batched.py:105` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a4_write_side_batched.py:116` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a5_write_side_local.py:50` (source_read) man = json.loads((DEV / "source_pages_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a5_write_side_local.py:72` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a5_write_side_local.py:99` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a5_write_side_local.py:161` (source_read) print("[done]", json.loads((WORK / "write_side_local.json").read_text(encoding="utf-8"))["meta"])
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a6_write_side_extractive.py:50` (source_read) man = json.loads((DEV / "source_pages_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a6_write_side_extractive.py:73` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a6_write_side_extractive.py:100` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a6_write_side_extractive.py:196` (source_read) print("[done]", json.loads((WORK / "write_side_extractive.json").read_text(encoding="utf-8"))["meta"])
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a8_write_side_qualitative_all.py:56` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a_write_side_consolidation.py:48` (source_read) man = json.loads((DEV / "source_pages_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a_write_side_consolidation.py:62` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_a_write_side_consolidation.py:74` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_b_build_consolidated_collection.py:32` (source_read) cons = json.loads((WORK / "write_side_batched.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_c_frozen_v2_cons_retrieval.py:37` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_c_frozen_v2_cons_retrieval.py:42` (source_read) expect = json.loads((FROZEN / "frozen_set_v2_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_c_frozen_v2_cons_retrieval.py:94` (source_read) (WORK / "write_side_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_d_frozen_v2_cons_judge.py:32` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_d_frozen_v2_cons_judge.py:33` (source_read) scores = json.loads((WORK / "frozen_v2_cons_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_d_frozen_v2_cons_judge.py:35` (source_read) (WORK / "write_side_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_d_frozen_v2_cons_judge.py:43` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_d_frozen_v2_cons_judge.py:135` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_e_frozen_v2_cons_selector.py:41` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_e_frozen_v2_cons_selector.py:43` (source_read) scores = json.loads((WORK / "frozen_v2_cons_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_e_frozen_v2_cons_selector.py:44` (source_read) judge = json.loads((WORK / "frozen_v2_cons_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_e_frozen_v2_cons_selector.py:46` (source_read) (WORK / "write_side_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_e_frozen_v2_cons_selector.py:78` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_f_frozen_v2_cons_scorecard.py:21` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_f_frozen_v2_cons_scorecard.py:23` (source_read) scores = json.loads((WORK / "frozen_v2_cons_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_f_frozen_v2_cons_scorecard.py:24` (source_read) judge = json.loads((WORK / "frozen_v2_cons_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_f_frozen_v2_cons_scorecard.py:25` (source_read) s3 = json.loads((WORK / "frozen_v2_cons_s3_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_f_frozen_v2_cons_scorecard.py:27` (source_read) (DEV / "memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_f_frozen_v2_cons_scorecard.py:29` (source_read) (WORK / "write_side_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p30_f_frozen_v2_cons_scorecard.py:30` (source_read) rubric = json.loads((HANDOFF / "utility_scoring_full200_input.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_a_prepare_enriched_summary.py:13` (source_read) mem = json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_a_prepare_enriched_summary.py:14` (source_read) enr = json.loads((WORK / "p26_enriched_texts.json").read_text(encoding="utf-8"))["texts"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_b_frozen_v2_enr_retrieval.py:37` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_b_frozen_v2_enr_retrieval.py:42` (source_read) expect = json.loads((FROZEN / "frozen_set_v2_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_b_frozen_v2_enr_retrieval.py:94` (source_read) (WORK / "write_side_enriched_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_c_frozen_v2_enr_judge.py:32` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_c_frozen_v2_enr_judge.py:33` (source_read) scores = json.loads((WORK / "frozen_v2_enr_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_c_frozen_v2_enr_judge.py:35` (source_read) (WORK / "write_side_enriched_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_c_frozen_v2_enr_judge.py:43` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_c_frozen_v2_enr_judge.py:135` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_d_frozen_v2_enr_selector.py:41` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_d_frozen_v2_enr_selector.py:43` (source_read) scores = json.loads((WORK / "frozen_v2_enr_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_d_frozen_v2_enr_selector.py:44` (source_read) judge = json.loads((WORK / "frozen_v2_enr_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_d_frozen_v2_enr_selector.py:46` (source_read) (WORK / "write_side_enriched_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_d_frozen_v2_enr_selector.py:78` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_e_frozen_v2_enr_scorecard.py:21` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_e_frozen_v2_enr_scorecard.py:23` (source_read) scores = json.loads((WORK / "frozen_v2_enr_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_e_frozen_v2_enr_scorecard.py:24` (source_read) judge = json.loads((WORK / "frozen_v2_enr_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_e_frozen_v2_enr_scorecard.py:25` (source_read) s3 = json.loads((WORK / "frozen_v2_enr_s3_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_e_frozen_v2_enr_scorecard.py:27` (source_read) (DEV / "memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_e_frozen_v2_enr_scorecard.py:29` (source_read) (WORK / "write_side_enriched_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_e_frozen_v2_enr_scorecard.py:30` (source_read) rubric = json.loads((HANDOFF / "utility_scoring_full200_input.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_f_prepare_extra_scores.py:24` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_f_prepare_extra_scores.py:26` (source_read) returns = json.loads((WORK / "frozen_v2_enr_s3_returns.json").read_text(encoding="utf-8"))["returns"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_f_prepare_extra_scores.py:27` (source_read) key = json.loads((WORK / "frozen_v2_enr_scoring_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_f_prepare_extra_scores.py:28` (source_read) base_final = json.loads((WORK / "frozen_v2_final_scores.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_f_prepare_extra_scores.py:30` (source_read) original = {m["memory_id"]: m["summary"] for m in json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_f_prepare_extra_scores.py:31` (source_read) enriched = {m["memory_id"]: m["summary"] for m in json.loads((WORK / "write_side_enriched_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_f_prepare_extra_scores.py:32` (source_read) enriched_ids = {m["memory_id"] for m in json.loads((WORK / "write_side_enriched_summary.json").read_text(encoding="utf-8")) if m["enriched"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_f_prepare_extra_scores.py:75` (source_read) "rubric": json.loads((HANDOFF / "utility_scoring_frozen_v2_input.json").read_text(encoding="utf-8"))["rubric"],
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_g_combine_ab.py:21` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_g_combine_ab.py:24` (source_read) enr_summary = json.loads((WORK / "write_side_enriched_summary.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_g_combine_ab.py:26` (source_read) base_final = json.loads((WORK / "frozen_v2_final_scores.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_g_combine_ab.py:28` (source_read) base_returns = json.loads((WORK / "frozen_v2_s3_returns.json").read_text(encoding="utf-8"))["returns"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_g_combine_ab.py:29` (source_read) enr_returns = json.loads((WORK / "frozen_v2_enr_s3_returns.json").read_text(encoding="utf-8"))["returns"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_g_combine_ab.py:30` (source_read) extra_key = json.loads((WORK / "frozen_v2_enr_extra_key.json").read_text(encoding="utf-8"))["mapping"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p31_g_combine_ab.py:32` (source_read) (HANDOFF / "utility_scores_frozen_v2_enr_extra.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_a_build_source_graph.py:30` (source_read) mem = {m["memory_id"]: m["summary"] for m in json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_a_build_source_graph.py:37` (source_read) man = json.loads((DEV / "source_pages_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_b_crossmem_extract.py:71` (source_read) graph = json.loads((WORK / "source_graph.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_b_crossmem_extract.py:101` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_c_window_extract.py:50` (source_read) graph = json.loads((WORK / "source_graph.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_c_window_extract.py:82` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_test_extract_cloud.py:31` (source_read) graph = json.loads((ex.WORK / "source_graph.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_test_extract_cloud.py:45` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_test_extract_cloud.py:57` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_test_extract_cloud2.py:17` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_test_extract_cloud2.py:36` (source_read) graph = json.loads((WORK / "source_graph.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_test_extract_cloud2.py:54` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_test_windows.py:10` (source_read) graph = json.loads((WORK / "source_graph.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p32_test_windows.py:27` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p33_a_query_intent_selector.py:81` (source_read) graph = json.loads((WORK / "source_graph.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p33_a_query_intent_selector.py:99` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p33_b_salience_factsheet.py:88` (source_read) graph = json.loads((WORK / "source_graph.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p33_b_salience_factsheet.py:112` (source_read) text = fp.read_text(encoding="utf-8", errors="ignore")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p33_d_build_crossmem_collection.py:32` (source_read) cons = json.loads((WORK / "write_side_salience.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_a_crossmem_retrieval.py:37` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_a_crossmem_retrieval.py:42` (source_read) expect = json.loads((FROZEN / "frozen_set_v2_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_a_crossmem_retrieval.py:94` (source_read) (WORK / "write_side_crossmem_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_b_crossmem_judge.py:32` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_b_crossmem_judge.py:33` (source_read) scores = json.loads((WORK / "frozen_v2_cm_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_b_crossmem_judge.py:35` (source_read) (WORK / "write_side_crossmem_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_b_crossmem_judge.py:43` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_b_crossmem_judge.py:135` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_c_crossmem_selector.py:41` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_c_crossmem_selector.py:43` (source_read) scores = json.loads((WORK / "frozen_v2_cm_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_c_crossmem_selector.py:44` (source_read) judge = json.loads((WORK / "frozen_v2_cm_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_c_crossmem_selector.py:46` (source_read) (WORK / "write_side_crossmem_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_c_crossmem_selector.py:78` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_d_crossmem_scorecard.py:21` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_d_crossmem_scorecard.py:23` (source_read) scores = json.loads((WORK / "frozen_v2_cm_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_d_crossmem_scorecard.py:24` (source_read) judge = json.loads((WORK / "frozen_v2_cm_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_d_crossmem_scorecard.py:25` (source_read) s3 = json.loads((WORK / "frozen_v2_cm_s3_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_d_crossmem_scorecard.py:27` (source_read) (DEV / "memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_d_crossmem_scorecard.py:29` (source_read) (WORK / "write_side_crossmem_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_d_crossmem_scorecard.py:30` (source_read) rubric = json.loads((HANDOFF / "utility_scoring_full200_input.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_e_joint_package.py:23` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_e_joint_package.py:25` (source_read) original = {m["memory_id"]: m["summary"] for m in json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_e_joint_package.py:26` (source_read) cm = {m["memory_id"]: m["summary"] for m in json.loads((WORK / "write_side_crossmem_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_e_joint_package.py:27` (source_read) base_returns = json.loads((WORK / "frozen_v2_s3_returns.json").read_text(encoding="utf-8"))["returns"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_e_joint_package.py:28` (source_read) cm_returns = json.loads((WORK / "frozen_v2_cm_s3_returns.json").read_text(encoding="utf-8"))["returns"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_e_joint_package.py:29` (source_read) base_final = json.loads((WORK / "frozen_v2_final_scores.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_e_joint_package.py:31` (source_read) rubric = json.loads((HANDOFF / "utility_scoring_frozen_v2_input.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_f_joint_finalize.py:24` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_f_joint_finalize.py:27` (source_read) original = {m["memory_id"]: m["summary"] for m in json.loads((DEV / "memory_full_text.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_f_joint_finalize.py:28` (source_read) cm = {m["memory_id"]: m["summary"] for m in json.loads((WORK / "write_side_crossmem_summary.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_f_joint_finalize.py:29` (source_read) key = json.loads((WORK / "frozen_v2_joint_key.json").read_text(encoding="utf-8"))["mapping"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_f_joint_finalize.py:30` (source_read) r1 = {r["entry_id"]: r for r in json.loads((HANDOFF / "utility_scores_frozen_v2_joint_rater1.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_f_joint_finalize.py:34` (source_read) r2map = {m["review_id"]: m["entry_id"] for m in json.loads(r2key_path.read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_f_joint_finalize.py:37` (source_read) r2 = {r2map[x["review_id"]]: x for x in json.loads(r2path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_f_joint_finalize.py:41` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads((WORK / "frozen_v2_joint_adjudication_key.json").read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_f_joint_finalize.py:42` (source_read) adj = {adjmap[x["case_id"]]: x for x in json.loads(adjpath.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_f_joint_finalize.py:58` (source_read) base_returns = json.loads((WORK / "frozen_v2_s3_returns.json").read_text(encoding="utf-8"))["returns"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_f_joint_finalize.py:59` (source_read) cm_returns = json.loads((WORK / "frozen_v2_cm_s3_returns.json").read_text(encoding="utf-8"))["returns"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_g_joint_rater2.py:16` (source_read) inp = json.loads((HANDOFF / "utility_scoring_frozen_v2_joint_input.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_g_joint_rater2.py:18` (source_read) rater1 = json.loads((HANDOFF / "utility_scores_frozen_v2_joint_rater1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_h_joint_merge.py:16` (source_read) inp = json.loads((HANDOFF / "utility_scoring_frozen_v2_joint_input.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_h_joint_merge.py:18` (source_read) rater1 = {r["entry_id"]: r for r in json.loads((HANDOFF / "utility_scores_frozen_v2_joint_rater1.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_h_joint_merge.py:19` (source_read) r2key = json.loads((WORK / "frozen_v2_joint_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p34_h_joint_merge.py:21` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((HANDOFF / "utility_scores_frozen_v2_joint_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p35_a_dev_candidate_rating.py:38` (source_read) inp = json.loads((DEV / "p18_t_selector_input.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p35_a_dev_candidate_rating.py:40` (source_read) key = json.loads((DEV / "p18_t_selector_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p35_a_dev_candidate_rating.py:42` (source_read) (DEV / "p24_empty225_final_scores_after_fix.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p35_a_dev_candidate_rating.py:47` (source_read) baseline = json.loads((DEV / "p24_s3_fixed12_detail.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p35_a_dev_candidate_rating.py:52` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_a_build_data_gap_checklist.py:46` (source_read) policies = json.loads((ROOT / ".cursorrules").read_text(encoding="utf-8", errors="ignore")) if False else None
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_a_build_data_gap_checklist.py:47` (source_read) dev = json.loads((DEV / "dev_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_a_build_data_gap_checklist.py:49` (source_read) diag = json.loads((DEV / "p27_gap_diagnosis.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_a_build_data_gap_checklist.py:51` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_a_build_data_gap_checklist.py:56` (source_read) manifest = json.loads((DEV / "source_pages_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_b_source_probe.py:59` (source_read) data = json.loads((DEV / "p36_gap_checklist.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_b_source_probe.py:60` (source_read) manifest = json.loads((DEV / "source_pages_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_b_source_probe.py:72` (source_read) page_cache[path] = fp.read_text(encoding="utf-8", errors="ignore") if fp.exists() else ""
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_c_deep_probe.py:53` (source_read) data = json.loads((DEV / "p36_gap_checklist.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_c_deep_probe.py:56` (source_read) for m in json.loads((DEV / "source_pages_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_c_deep_probe.py:64` (source_read) text_cache[path] = fp.read_text(encoding="utf-8", errors="ignore") if fp.exists() else ""
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_d_classify.py:148` (source_read) data = json.loads((DEV / "p36_gap_checklist.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_f_probe_treatment.py:51` (source_read) dev = json.loads((DEV / "dev_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p36_f_probe_treatment.py:55` (source_read) frozen = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p37_a_fetch_gap_sources.py:95` (source_read) for row in json.loads(MANIFEST.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p37_c_probe_expanded.py:44` (source_read) d = json.loads((FROZEN / "frozen_set_v2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p37_d_judge_expanded.py:24` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p37_d_judge_expanded.py:60` (source_read) probe = json.loads((OUT / "probe_report.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p37_e_validate_frozen_v3.py:15` (source_read) v3 = json.loads((WORK / "frozen_set_v3.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p37_e_validate_frozen_v3.py:16` (source_read) bank = json.loads((WORK / "memory_bank_for_generator_v3.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p37_e_validate_frozen_v3.py:55` (source_read) other = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_a_frozen_v3_retrieval.py:42` (source_read) v3 = json.loads((WORK / "frozen_set_v3.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_a_frozen_v3_retrieval.py:45` (source_read) expect = json.loads((FROZEN / "frozen_set_v3_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_a_frozen_v3_retrieval.py:60` (source_read) cache = json.loads(cache_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_a_frozen_v3_retrieval.py:95` (source_read) results = json.loads(partial_path.read_text(encoding="utf-8")) if partial_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_b_frozen_v3_judge.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v3.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_b_frozen_v3_judge.py:34` (source_read) scores = json.loads((WORK / "frozen_v3_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_b_frozen_v3_judge.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_b_frozen_v3_judge.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_c_frozen_v3_selector.py:44` (source_read) v3 = json.loads((WORK / "frozen_set_v3.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_c_frozen_v3_selector.py:46` (source_read) scores = json.loads((WORK / "frozen_v3_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_c_frozen_v3_selector.py:47` (source_read) judge = json.loads((WORK / "frozen_v3_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_c_frozen_v3_selector.py:78` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_d_frozen_v3_scorecard_package.py:22` (source_read) v3 = json.loads((WORK / "frozen_set_v3.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_d_frozen_v3_scorecard_package.py:24` (source_read) scores = json.loads((WORK / "frozen_v3_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_d_frozen_v3_scorecard_package.py:25` (source_read) judge = json.loads((WORK / "frozen_v3_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_d_frozen_v3_scorecard_package.py:26` (source_read) s3 = json.loads((WORK / "frozen_v3_s3_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_d_frozen_v3_scorecard_package.py:31` (source_read) rubric = json.loads((HANDOFF / "utility_scoring_full200_input.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_e_frozen_v3_finalize.py:19` (source_read) manifest = json.loads((FROZEN / "frozen_set_v3_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_e_frozen_v3_finalize.py:23` (source_read) v3 = json.loads((WORK / "frozen_set_v3.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_e_frozen_v3_finalize.py:24` (source_read) returns = json.loads((WORK / "frozen_v3_s3_returns.json").read_text(encoding="utf-8"))["returns"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_e_frozen_v3_finalize.py:25` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_v3_scoring_key.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_e_frozen_v3_finalize.py:27` (source_read) rater1 = {r["entry_id"]: r for r in json.loads(rater1_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_e_frozen_v3_finalize.py:32` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads(adjmap_path.read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_e_frozen_v3_finalize.py:33` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads(adj_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p38_e_frozen_v3_finalize.py:105` (source_read) judge = json.loads((WORK / "frozen_v3_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_a_build_thematic_memories.py:101` (source_read) d = json.loads(p.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_a_build_thematic_memories.py:111` (source_read) d = json.loads(p.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_c_validate_frozen_v4.py:9` (source_read) v4 = json.loads((WORK / "frozen_set_v4.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_c_validate_frozen_v4.py:10` (source_read) bank = json.loads((WORK / "memory_bank_for_generator_v4.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_c_validate_frozen_v4.py:31` (source_read) other = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_d_frozen_v4_retrieval.py:42` (source_read) v3 = json.loads((WORK / "frozen_set_v4.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_d_frozen_v4_retrieval.py:45` (source_read) expect = json.loads((FROZEN / "frozen_set_v4_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_d_frozen_v4_retrieval.py:60` (source_read) cache = json.loads(cache_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_d_frozen_v4_retrieval.py:95` (source_read) results = json.loads(partial_path.read_text(encoding="utf-8")) if partial_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_e_frozen_v4_judge.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v4.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_e_frozen_v4_judge.py:34` (source_read) scores = json.loads((WORK / "frozen_v4_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_e_frozen_v4_judge.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_e_frozen_v4_judge.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_f_frozen_v4_selector.py:44` (source_read) v3 = json.loads((WORK / "frozen_set_v4.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_f_frozen_v4_selector.py:46` (source_read) scores = json.loads((WORK / "frozen_v4_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_f_frozen_v4_selector.py:47` (source_read) judge = json.loads((WORK / "frozen_v4_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_f_frozen_v4_selector.py:78` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_g_frozen_v4_scorecard_package.py:22` (source_read) v3 = json.loads((WORK / "frozen_set_v4.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_g_frozen_v4_scorecard_package.py:24` (source_read) scores = json.loads((WORK / "frozen_v4_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_g_frozen_v4_scorecard_package.py:25` (source_read) judge = json.loads((WORK / "frozen_v4_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_g_frozen_v4_scorecard_package.py:26` (source_read) s3 = json.loads((WORK / "frozen_v4_s3_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_g_frozen_v4_scorecard_package.py:31` (source_read) rubric = json.loads((HANDOFF / "utility_scoring_full200_input.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_h_frozen_v4_finalize.py:19` (source_read) manifest = json.loads((FROZEN / "frozen_set_v4_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_h_frozen_v4_finalize.py:23` (source_read) v3 = json.loads((WORK / "frozen_set_v4.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_h_frozen_v4_finalize.py:24` (source_read) returns = json.loads((WORK / "frozen_v4_s3_returns.json").read_text(encoding="utf-8"))["returns"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_h_frozen_v4_finalize.py:25` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_v4_scoring_key.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_h_frozen_v4_finalize.py:27` (source_read) rater1 = {r["entry_id"]: r for r in json.loads(rater1_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_h_frozen_v4_finalize.py:32` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads(adjmap_path.read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_h_frozen_v4_finalize.py:33` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads(adj_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p39_h_frozen_v4_finalize.py:106` (source_read) judge = json.loads((WORK / "frozen_v4_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p40_a_multimem_synthesis.py:22` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p40_a_multimem_synthesis.py:27` (source_read) v4 = json.loads((W / "frozen_set_v4.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p40_a_multimem_synthesis.py:28` (source_read) scores = json.loads((W / "frozen_v4_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p40_b_build_multimem_scoring.py:13` (source_read) v4 = json.loads((W / "frozen_set_v4.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p40_b_build_multimem_scoring.py:19` (source_read) ans = json.loads(answers_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p40_c_multimem_oracle.py:15` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p40_c_multimem_oracle.py:19` (source_read) v4 = json.loads((W / "frozen_set_v4.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_a_frozen_v5_retrieval.py:42` (source_read) v3 = json.loads((WORK / "frozen_set_v5.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_a_frozen_v5_retrieval.py:45` (source_read) expect = json.loads((FROZEN / "frozen_set_v5_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_a_frozen_v5_retrieval.py:60` (source_read) cache = json.loads(cache_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_a_frozen_v5_retrieval.py:95` (source_read) results = json.loads(partial_path.read_text(encoding="utf-8")) if partial_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_b_frozen_v5_judge.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v5.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_b_frozen_v5_judge.py:34` (source_read) scores = json.loads((WORK / "frozen_v5_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_b_frozen_v5_judge.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_b_frozen_v5_judge.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_c_frozen_v5_deliver.py:49` (source_read) v5 = json.loads((WORK / "frozen_set_v5.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_c_frozen_v5_deliver.py:51` (source_read) scores = json.loads((WORK / "frozen_v5_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_c_frozen_v5_deliver.py:52` (source_read) judge = json.loads((WORK / "frozen_v5_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_c_frozen_v5_deliver.py:60` (source_read) expect = json.loads((FROZEN / "frozen_set_v5_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_c_frozen_v5_deliver.py:110` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_d_frozen_v5_answers.py:30` (source_read) v5 = json.loads((WORK / "frozen_set_v5.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_d_frozen_v5_answers.py:32` (source_read) deliver = json.loads((WORK / "frozen_v5_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_d_frozen_v5_answers.py:41` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v5_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_d_frozen_v5_answers.py:49` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_d_frozen_v5_answers.py:102` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_e_frozen_v5_package.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_v5.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_e_frozen_v5_package.py:30` (source_read) answers = json.loads((WORK / "frozen_v5_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_e_frozen_v5_package.py:38` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v5_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_f_frozen_v5_rater2.py:20` (source_read) pkg_parts = [json.loads((HANDOFF / f"v5_answers_scoring_part{p}.json").read_text(encoding="utf-8")) for p in (1, 2)]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_f_frozen_v5_rater2.py:26` (source_read) for r in json.loads((HANDOFF / f"v5_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_g_frozen_v5_adjudicate.py:22` (source_read) for e in json.loads((HANDOFF / f"v5_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_g_frozen_v5_adjudicate.py:26` (source_read) for r in json.loads((HANDOFF / f"v5_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_g_frozen_v5_adjudicate.py:28` (source_read) r2key = json.loads((WORK / "frozen_v5_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_g_frozen_v5_adjudicate.py:30` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((HANDOFF / "v5_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_h_frozen_v5_scorecard.py:24` (source_read) manifest = json.loads((FROZEN / "frozen_set_v5_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_h_frozen_v5_scorecard.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_v5.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_h_frozen_v5_scorecard.py:30` (source_read) deliver = json.loads((WORK / "frozen_v5_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_h_frozen_v5_scorecard.py:31` (source_read) answers = json.loads((WORK / "frozen_v5_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_h_frozen_v5_scorecard.py:32` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_v5_scoring_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_h_frozen_v5_scorecard.py:36` (source_read) for r in json.loads((HANDOFF / f"v5_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_h_frozen_v5_scorecard.py:42` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads(adjmap_path.read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_h_frozen_v5_scorecard.py:43` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads(adj_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_h_frozen_v5_scorecard.py:48` (source_read) r2key = json.loads(r2key_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p41_h_frozen_v5_scorecard.py:71` (source_read) for r in json.loads(r2_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_a_frozen_v5_judge_b1.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v5.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_a_frozen_v5_judge_b1.py:34` (source_read) scores = json.loads((WORK / "frozen_v5_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_a_frozen_v5_judge_b1.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_a_frozen_v5_judge_b1.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_b_frozen_v5_variant_deliver.py:23` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v5_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_b_frozen_v5_variant_deliver.py:26` (source_read) v5 = json.loads((WORK / "frozen_set_v5.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_b_frozen_v5_variant_deliver.py:28` (source_read) scores = json.loads((WORK / "frozen_v5_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_b_frozen_v5_variant_deliver.py:29` (source_read) judge_a = json.loads((WORK / "frozen_v5_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_b_frozen_v5_variant_deliver.py:30` (source_read) judge_b1 = json.loads((WORK / "frozen_v5_judge_result_b1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_b_frozen_v5_variant_deliver.py:31` (source_read) judge_b3 = json.loads((WORK / "frozen_v5_judge_result_b3.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_c_frozen_v5_variant_answers.py:30` (source_read) v5 = json.loads((WORK / "frozen_set_v5.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_c_frozen_v5_variant_answers.py:32` (source_read) vd = json.loads((WORK / "frozen_v5_variant_deliver.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_c_frozen_v5_variant_answers.py:34` (source_read) base_answers = json.loads((WORK / "frozen_v5_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_c_frozen_v5_variant_answers.py:45` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_c_frozen_v5_variant_answers.py:84` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_d_frozen_v5_variant_package.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_v5.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_d_frozen_v5_variant_package.py:30` (source_read) vd = json.loads((WORK / "frozen_v5_variant_deliver.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_d_frozen_v5_variant_package.py:31` (source_read) va = json.loads((WORK / "frozen_v5_variant_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_d_frozen_v5_variant_package.py:39` (source_read) assert sha == json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v5_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_e_frozen_v5_judge_b3.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v5.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_e_frozen_v5_judge_b3.py:34` (source_read) scores = json.loads((WORK / "frozen_v5_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_e_frozen_v5_judge_b3.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_e_frozen_v5_judge_b3.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_f_frozen_v5_variant_decision.py:15` (source_read) key = json.loads((WORK / "frozen_v5_variant_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_f_frozen_v5_variant_decision.py:19` (source_read) for r in json.loads((HANDOFF / f"v5_variant_scores_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p42_f_frozen_v5_variant_decision.py:29` (source_read) v5 = json.loads((WORK / "frozen_set_v5.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_a_frozen_v6_retrieval.py:42` (source_read) v3 = json.loads((WORK / "frozen_set_v6.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_a_frozen_v6_retrieval.py:45` (source_read) expect = json.loads((FROZEN / "frozen_set_v6_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_a_frozen_v6_retrieval.py:60` (source_read) cache = json.loads(cache_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_a_frozen_v6_retrieval.py:95` (source_read) results = json.loads(partial_path.read_text(encoding="utf-8")) if partial_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_b_frozen_v6_judge.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v6.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_b_frozen_v6_judge.py:34` (source_read) scores = json.loads((WORK / "frozen_v6_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_b_frozen_v6_judge.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_b_frozen_v6_judge.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_c_frozen_v6_deliver.py:49` (source_read) v5 = json.loads((WORK / "frozen_set_v6.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_c_frozen_v6_deliver.py:51` (source_read) scores = json.loads((WORK / "frozen_v6_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_c_frozen_v6_deliver.py:52` (source_read) judge = json.loads((WORK / "frozen_v6_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_c_frozen_v6_deliver.py:60` (source_read) expect = json.loads((FROZEN / "frozen_set_v6_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_c_frozen_v6_deliver.py:110` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_d_frozen_v6_answers.py:30` (source_read) v5 = json.loads((WORK / "frozen_set_v6.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_d_frozen_v6_answers.py:32` (source_read) deliver = json.loads((WORK / "frozen_v6_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_d_frozen_v6_answers.py:41` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v6_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_d_frozen_v6_answers.py:49` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_d_frozen_v6_answers.py:102` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_e_frozen_v6_package.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_v6.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_e_frozen_v6_package.py:30` (source_read) answers = json.loads((WORK / "frozen_v6_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_e_frozen_v6_package.py:38` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v6_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_f_frozen_v6_rater2.py:20` (source_read) pkg_parts = [json.loads((HANDOFF / f"v6_answers_scoring_part{p}.json").read_text(encoding="utf-8")) for p in (1, 2)]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_f_frozen_v6_rater2.py:26` (source_read) for r in json.loads((HANDOFF / f"v6_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_g_frozen_v6_adjudicate.py:22` (source_read) for e in json.loads((HANDOFF / f"v6_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_g_frozen_v6_adjudicate.py:26` (source_read) for r in json.loads((HANDOFF / f"v6_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_g_frozen_v6_adjudicate.py:28` (source_read) r2key = json.loads((WORK / "frozen_v6_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_g_frozen_v6_adjudicate.py:30` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((HANDOFF / "v6_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_h_frozen_v6_scorecard.py:24` (source_read) manifest = json.loads((FROZEN / "frozen_set_v6_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_h_frozen_v6_scorecard.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_v6.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_h_frozen_v6_scorecard.py:30` (source_read) deliver = json.loads((WORK / "frozen_v6_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_h_frozen_v6_scorecard.py:31` (source_read) answers = json.loads((WORK / "frozen_v6_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_h_frozen_v6_scorecard.py:32` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_v6_scoring_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_h_frozen_v6_scorecard.py:36` (source_read) for r in json.loads((HANDOFF / f"v6_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_h_frozen_v6_scorecard.py:42` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads(adjmap_path.read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_h_frozen_v6_scorecard.py:43` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads(adj_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_h_frozen_v6_scorecard.py:48` (source_read) r2key = json.loads(r2key_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p43_h_frozen_v6_scorecard.py:71` (source_read) for r in json.loads(r2_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p44_a_product_smoke.py:29` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p44_a_product_smoke.py:89` (source_read) v6 = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/work/frozen_set_v6.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p44_b_product_holdout_check.py:29` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p44_b_product_holdout_check.py:89` (source_read) v6 = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/work/frozen_set_v6.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p44_c_selector_probe.py:40` (source_read) v6 = json.loads((WORK / "frozen_set_v6.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p44_c_selector_probe.py:42` (source_read) scores = json.loads((WORK / "frozen_v6_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p44_c_selector_probe.py:43` (source_read) judge = json.loads((WORK / "frozen_v6_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p44_c_selector_probe.py:63` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p45_a_judge_noise.py:36` (source_read) v6 = json.loads((WORK / "frozen_set_v6.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p45_a_judge_noise.py:38` (source_read) scores = json.loads((WORK / "frozen_v6_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p45_a_judge_noise.py:39` (source_read) eval_judge = json.loads((WORK / "frozen_v6_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p45_a_judge_noise.py:49` (source_read) assert sha == json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v6_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p45_a_judge_noise.py:87` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p45_a_judge_noise.py:232` (source_read) eval_deliver = json.loads((WORK / "frozen_v6_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p46_a_build_v7_memories.py:64` (source_read) arr = json.loads(f.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_a_frozen_v7_retrieval.py:42` (source_read) v3 = json.loads((WORK / "frozen_set_v7.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_a_frozen_v7_retrieval.py:45` (source_read) expect = json.loads((FROZEN / "frozen_set_v7_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_a_frozen_v7_retrieval.py:60` (source_read) cache = json.loads(cache_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_a_frozen_v7_retrieval.py:95` (source_read) results = json.loads(partial_path.read_text(encoding="utf-8")) if partial_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_b_frozen_v7_judge.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v7.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_b_frozen_v7_judge.py:34` (source_read) scores = json.loads((WORK / "frozen_v7_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_b_frozen_v7_judge.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_b_frozen_v7_judge.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_c_frozen_v7_deliver.py:49` (source_read) v5 = json.loads((WORK / "frozen_set_v7.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_c_frozen_v7_deliver.py:51` (source_read) scores = json.loads((WORK / "frozen_v7_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_c_frozen_v7_deliver.py:52` (source_read) judge = json.loads((WORK / "frozen_v7_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_c_frozen_v7_deliver.py:60` (source_read) expect = json.loads((FROZEN / "frozen_set_v7_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_c_frozen_v7_deliver.py:110` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_d_frozen_v7_answers.py:30` (source_read) v5 = json.loads((WORK / "frozen_set_v7.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_d_frozen_v7_answers.py:32` (source_read) deliver = json.loads((WORK / "frozen_v7_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_d_frozen_v7_answers.py:41` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v7_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_d_frozen_v7_answers.py:49` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_d_frozen_v7_answers.py:102` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_e_frozen_v7_package.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_v7.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_e_frozen_v7_package.py:30` (source_read) answers = json.loads((WORK / "frozen_v7_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_e_frozen_v7_package.py:38` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v7_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_f_frozen_v7_rater2.py:20` (source_read) pkg_parts = [json.loads((HANDOFF / f"v7_answers_scoring_part{p}.json").read_text(encoding="utf-8")) for p in (1, 2)]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_f_frozen_v7_rater2.py:26` (source_read) for r in json.loads((HANDOFF / f"v7_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_g_frozen_v7_adjudicate.py:22` (source_read) for e in json.loads((HANDOFF / f"v7_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_g_frozen_v7_adjudicate.py:26` (source_read) for r in json.loads((HANDOFF / f"v7_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_g_frozen_v7_adjudicate.py:28` (source_read) r2key = json.loads((WORK / "frozen_v7_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_g_frozen_v7_adjudicate.py:30` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((HANDOFF / "v7_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_h_frozen_v7_scorecard.py:24` (source_read) manifest = json.loads((FROZEN / "frozen_set_v7_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_h_frozen_v7_scorecard.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_v7.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_h_frozen_v7_scorecard.py:30` (source_read) deliver = json.loads((WORK / "frozen_v7_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_h_frozen_v7_scorecard.py:31` (source_read) answers = json.loads((WORK / "frozen_v7_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_h_frozen_v7_scorecard.py:32` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_v7_scoring_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_h_frozen_v7_scorecard.py:36` (source_read) for r in json.loads((HANDOFF / f"v7_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_h_frozen_v7_scorecard.py:42` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads(adjmap_path.read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_h_frozen_v7_scorecard.py:43` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads(adj_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_h_frozen_v7_scorecard.py:48` (source_read) r2key = json.loads(r2key_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p48_h_frozen_v7_scorecard.py:71` (source_read) for r in json.loads(r2_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p49_a_e2e_smoke.py:21` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p49_a_e2e_smoke.py:102` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))["queries"] if out_path.exists() else []
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_a_w1_generate.py:44` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_a_w1_generate.py:54` (source_read) prompt_text = PROMPT.read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_a_w1_generate.py:55` (source_read) bank_text = BANK.read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_b_w1_validate_seal.py:30` (source_read) bank = json.loads(BANK.read_text(encoding="utf-8"))["memories"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_b_w1_validate_seal.py:63` (source_read) d = json.loads(p.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_b_w1_validate_seal.py:80` (source_read) raw_records[batch] = json.loads((WORK / f"w1_raw_batch{batch}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_b_w1_validate_seal.py:106` (source_read) for q in json.loads(rf.read_text(encoding="utf-8"))["queries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_d_derive_chain_scripts.py:23` (source_read) 'ANSWERABLE_PARTIAL = set(json.loads((WORK / "frozen_w1_partial_grouping.json").read_text(encoding="utf-8"))["answerable"])\n'
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_d_derive_chain_scripts.py:51` (source_read) text = src.read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_e_w1_partial_grouping.py:37` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_e_w1_partial_grouping.py:52` (source_read) w1 = json.loads((WORK / "frozen_set_w1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_e_w1_partial_grouping.py:54` (source_read) manifest = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_w1_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_f_w1_replace_flagged.py:66` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_f_w1_replace_flagged.py:80` (source_read) d = json.loads(p.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_f_w1_replace_flagged.py:89` (source_read) raw = json.loads((WORK / f"w1_raw_batch{b}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_f_w1_replace_flagged.py:159` (source_read) parent = (WORK / f"generation_prompt_w1_batch{b}.md").read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_g_w1_replace_freq.py:56` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_g_w1_replace_freq.py:66` (source_read) bank = json.loads(BANK.read_text(encoding="utf-8"))["memories"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_g_w1_replace_freq.py:71` (source_read) raw = json.loads((WORK / f"w1_raw_batch{b}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_g_w1_replace_freq.py:76` (source_read) for q in json.loads(f.read_text(encoding="utf-8"))["queries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_g_w1_replace_freq.py:147` (source_read) parent = (WORK / f"generation_prompt_w1_batch{b}.md").read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_h_w1_replace_distinct.py:55` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_h_w1_replace_distinct.py:65` (source_read) bank = json.loads(BANK.read_text(encoding="utf-8"))["memories"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_h_w1_replace_distinct.py:71` (source_read) raw = json.loads((WORK / f"w1_raw_batch{b}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_h_w1_replace_distinct.py:77` (source_read) for q in json.loads(f.read_text(encoding="utf-8"))["queries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p50_h_w1_replace_distinct.py:154` (source_read) parent = (WORK / f"generation_prompt_w1_batch{b}.md").read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_a_frozen_v7r_retrieval.py:42` (source_read) v3 = json.loads((WORK / "frozen_set_v7.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_a_frozen_v7r_retrieval.py:45` (source_read) expect = json.loads((FROZEN / "frozen_set_v7_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_a_frozen_v7r_retrieval.py:60` (source_read) cache = json.loads(cache_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_a_frozen_v7r_retrieval.py:95` (source_read) results = json.loads(partial_path.read_text(encoding="utf-8")) if partial_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_b_frozen_v7r_judge.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v7.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_b_frozen_v7r_judge.py:34` (source_read) scores = json.loads((WORK / "frozen_v7r_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_b_frozen_v7r_judge.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_b_frozen_v7r_judge.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_c_frozen_v7r_deliver.py:49` (source_read) v5 = json.loads((WORK / "frozen_set_v7.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_c_frozen_v7r_deliver.py:51` (source_read) scores = json.loads((WORK / "frozen_v7r_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_c_frozen_v7r_deliver.py:52` (source_read) judge = json.loads((WORK / "frozen_v7r_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_c_frozen_v7r_deliver.py:60` (source_read) expect = json.loads((FROZEN / "frozen_set_v7_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_c_frozen_v7r_deliver.py:110` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_d_frozen_v7r_answers.py:30` (source_read) v5 = json.loads((WORK / "frozen_set_v7.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_d_frozen_v7r_answers.py:32` (source_read) deliver = json.loads((WORK / "frozen_v7r_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_d_frozen_v7r_answers.py:41` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v7_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_d_frozen_v7r_answers.py:49` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_d_frozen_v7r_answers.py:102` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_e_frozen_v7r_package.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_v7.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_e_frozen_v7r_package.py:30` (source_read) answers = json.loads((WORK / "frozen_v7r_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_e_frozen_v7r_package.py:38` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v7_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_f_frozen_v7r_rater2.py:20` (source_read) pkg_parts = [json.loads((HANDOFF / f"v7r_answers_scoring_part{p}.json").read_text(encoding="utf-8")) for p in (1, 2)]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_f_frozen_v7r_rater2.py:26` (source_read) for r in json.loads((HANDOFF / f"v7r_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_g_frozen_v7r_adjudicate.py:22` (source_read) for e in json.loads((HANDOFF / f"v7r_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_g_frozen_v7r_adjudicate.py:26` (source_read) for r in json.loads((HANDOFF / f"v7r_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_g_frozen_v7r_adjudicate.py:28` (source_read) r2key = json.loads((WORK / "frozen_v7r_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_g_frozen_v7r_adjudicate.py:30` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((HANDOFF / "v7r_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_h_frozen_v7r_scorecard.py:24` (source_read) manifest = json.loads((FROZEN / "frozen_set_v7_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_h_frozen_v7r_scorecard.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_v7.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_h_frozen_v7r_scorecard.py:30` (source_read) deliver = json.loads((WORK / "frozen_v7r_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_h_frozen_v7r_scorecard.py:31` (source_read) answers = json.loads((WORK / "frozen_v7r_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_h_frozen_v7r_scorecard.py:32` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_v7r_scoring_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_h_frozen_v7r_scorecard.py:36` (source_read) for r in json.loads((HANDOFF / f"v7r_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_h_frozen_v7r_scorecard.py:42` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads(adjmap_path.read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_h_frozen_v7r_scorecard.py:43` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads(adj_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_h_frozen_v7r_scorecard.py:48` (source_read) r2key = json.loads(r2key_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p51_h_frozen_v7r_scorecard.py:71` (source_read) for r in json.loads(r2_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_a_frozen_w1_retrieval.py:42` (source_read) v3 = json.loads((WORK / "frozen_set_w1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_a_frozen_w1_retrieval.py:45` (source_read) expect = json.loads((FROZEN / "frozen_set_w1_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_a_frozen_w1_retrieval.py:60` (source_read) cache = json.loads(cache_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_a_frozen_w1_retrieval.py:95` (source_read) results = json.loads(partial_path.read_text(encoding="utf-8")) if partial_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_b_frozen_w1_judge.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_w1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_b_frozen_w1_judge.py:34` (source_read) scores = json.loads((WORK / "frozen_w1_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_b_frozen_w1_judge.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_b_frozen_w1_judge.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_c_frozen_w1_deliver.py:49` (source_read) v5 = json.loads((WORK / "frozen_set_w1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_c_frozen_w1_deliver.py:51` (source_read) scores = json.loads((WORK / "frozen_w1_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_c_frozen_w1_deliver.py:52` (source_read) judge = json.loads((WORK / "frozen_w1_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_c_frozen_w1_deliver.py:60` (source_read) expect = json.loads((FROZEN / "frozen_set_w1_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_c_frozen_w1_deliver.py:110` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_d_frozen_w1_answers.py:30` (source_read) v5 = json.loads((WORK / "frozen_set_w1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_d_frozen_w1_answers.py:32` (source_read) deliver = json.loads((WORK / "frozen_w1_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_d_frozen_w1_answers.py:41` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_w1_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_d_frozen_w1_answers.py:49` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_d_frozen_w1_answers.py:102` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_e_frozen_w1_package.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_w1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_e_frozen_w1_package.py:30` (source_read) answers = json.loads((WORK / "frozen_w1_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_e_frozen_w1_package.py:38` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_w1_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_f_frozen_w1_rater2.py:20` (source_read) pkg_parts = [json.loads((HANDOFF / f"w1_answers_scoring_part{p}.json").read_text(encoding="utf-8")) for p in (1, 2)]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_f_frozen_w1_rater2.py:26` (source_read) for r in json.loads((HANDOFF / f"w1_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_g_frozen_w1_adjudicate.py:22` (source_read) for e in json.loads((HANDOFF / f"w1_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_g_frozen_w1_adjudicate.py:26` (source_read) for r in json.loads((HANDOFF / f"w1_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_g_frozen_w1_adjudicate.py:28` (source_read) r2key = json.loads((WORK / "frozen_w1_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_g_frozen_w1_adjudicate.py:30` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((HANDOFF / "w1_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_h_frozen_w1_scorecard.py:24` (source_read) manifest = json.loads((FROZEN / "frozen_set_w1_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_h_frozen_w1_scorecard.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_w1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_h_frozen_w1_scorecard.py:30` (source_read) deliver = json.loads((WORK / "frozen_w1_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_h_frozen_w1_scorecard.py:31` (source_read) answers = json.loads((WORK / "frozen_w1_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_h_frozen_w1_scorecard.py:32` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_w1_scoring_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_h_frozen_w1_scorecard.py:36` (source_read) for r in json.loads((HANDOFF / f"w1_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_h_frozen_w1_scorecard.py:42` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads(adjmap_path.read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_h_frozen_w1_scorecard.py:43` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads(adj_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_h_frozen_w1_scorecard.py:48` (source_read) r2key = json.loads(r2key_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_h_frozen_w1_scorecard.py:52` (source_read) ANSWERABLE_PARTIAL = set(json.loads((WORK / "frozen_w1_partial_grouping.json").read_text(encoding="utf-8"))["answerable"])
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p52_h_frozen_w1_scorecard.py:72` (source_read) for r in json.loads(r2_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p53_a_blind_rater.py:37` (source_read) pkg = json.loads(IN_PKG.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p53_a_blind_rater.py:50` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p53_a_blind_rater.py:62` (source_read) cache = json.loads(CACHE_PATH.read_text(encoding="utf-8")) if CACHE_PATH.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p54_a_compare.py:24` (source_read) cards[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_a_frozen_v8_retrieval.py:42` (source_read) v3 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_a_frozen_v8_retrieval.py:45` (source_read) expect = json.loads((FROZEN / "frozen_set_v8_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_a_frozen_v8_retrieval.py:60` (source_read) cache = json.loads(cache_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_a_frozen_v8_retrieval.py:95` (source_read) results = json.loads(partial_path.read_text(encoding="utf-8")) if partial_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_b_frozen_v8_judge.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_b_frozen_v8_judge.py:34` (source_read) scores = json.loads((WORK / "frozen_v8_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_b_frozen_v8_judge.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_b_frozen_v8_judge.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_c_frozen_v8_deliver.py:49` (source_read) v5 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_c_frozen_v8_deliver.py:51` (source_read) scores = json.loads((WORK / "frozen_v8_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_c_frozen_v8_deliver.py:52` (source_read) judge = json.loads((WORK / "frozen_v8_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_c_frozen_v8_deliver.py:60` (source_read) expect = json.loads((FROZEN / "frozen_set_v8_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_c_frozen_v8_deliver.py:110` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_d_frozen_v8_answers.py:30` (source_read) v5 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_d_frozen_v8_answers.py:32` (source_read) deliver = json.loads((WORK / "frozen_v8_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_d_frozen_v8_answers.py:41` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v8_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_d_frozen_v8_answers.py:49` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_d_frozen_v8_answers.py:102` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_e_frozen_v8_package.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_e_frozen_v8_package.py:30` (source_read) answers = json.loads((WORK / "frozen_v8_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_e_frozen_v8_package.py:38` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v8_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_f_frozen_v8_rater2.py:20` (source_read) pkg_parts = [json.loads((HANDOFF / f"v8_answers_scoring_part{p}.json").read_text(encoding="utf-8")) for p in (1, 2)]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_f_frozen_v8_rater2.py:26` (source_read) for r in json.loads((HANDOFF / f"v8_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_g_frozen_v8_adjudicate.py:22` (source_read) for e in json.loads((HANDOFF / f"v8_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_g_frozen_v8_adjudicate.py:26` (source_read) for r in json.loads((HANDOFF / f"v8_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_g_frozen_v8_adjudicate.py:28` (source_read) r2key = json.loads((WORK / "frozen_v8_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_g_frozen_v8_adjudicate.py:30` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((HANDOFF / "v8_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_h_frozen_v8_scorecard.py:24` (source_read) manifest = json.loads((FROZEN / "frozen_set_v8_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_h_frozen_v8_scorecard.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_h_frozen_v8_scorecard.py:30` (source_read) deliver = json.loads((WORK / "frozen_v8_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_h_frozen_v8_scorecard.py:31` (source_read) answers = json.loads((WORK / "frozen_v8_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_h_frozen_v8_scorecard.py:32` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_v8_scoring_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_h_frozen_v8_scorecard.py:36` (source_read) for r in json.loads((HANDOFF / f"v8_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_h_frozen_v8_scorecard.py:42` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads(adjmap_path.read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_h_frozen_v8_scorecard.py:43` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads(adj_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_h_frozen_v8_scorecard.py:48` (source_read) r2key = json.loads(r2key_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_h_frozen_v8_scorecard.py:52` (source_read) ANSWERABLE_PARTIAL = set(json.loads((WORK / "frozen_w8_partial_grouping.json").read_text(encoding="utf-8"))["answerable"])
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p56_h_frozen_v8_scorecard.py:72` (source_read) for r in json.loads(r2_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p58_a_compare_v8.py:23` (source_read) cards[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_a_build_v8_memories.py:79` (source_read) arr = json.loads(f.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_b_build_v8_allocation.py:109` (source_read) d = json.loads(p.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_c_v8_generate.py:32` (source_read) alloc = json.loads(ALLOC.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_c_v8_generate.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_c_v8_generate.py:56` (source_read) bank_text = BANK.read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_c_v8_generate.py:57` (source_read) avoid = json.loads(AVOID.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_c_v8_generate.py:100` (source_read) data = json.loads(raw.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_d_v8_validate_seal.py:29` (source_read) alloc = json.loads(ALLOC.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_d_v8_validate_seal.py:30` (source_read) bank_ids = {m["memory_id"] for m in json.loads(BANK.read_text(encoding="utf-8"))["memories"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_d_v8_validate_seal.py:69` (source_read) for q in json.loads(p.read_text(encoding="utf-8"))["queries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_d_v8_validate_seal.py:86` (source_read) data = extract_json(json.loads(rf.read_text(encoding="utf-8")).get("response_text", ""))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_d_v8_validate_seal.py:104` (source_read) data = extract_json(rf.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_e_v8_partial_grouping.py:39` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_e_v8_partial_grouping.py:54` (source_read) v8 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_e_v8_partial_grouping.py:56` (source_read) manifest = json.loads((FROZEN / "frozen_set_v8_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_e_v8_partial_grouping.py:108` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_g_v8_replace.py:37` (source_read) alloc = json.loads(ALLOC.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_g_v8_replace.py:38` (source_read) bank = json.loads(BANK.read_text(encoding="utf-8"))["memories"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_g_v8_replace.py:40` (source_read) probs = json.loads(PROBLEMS.read_text(encoding="utf-8"))["problems"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_g_v8_replace.py:48` (source_read) text = json.loads(p.read_text(encoding="utf-8")).get("response_text", "")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_g_v8_replace.py:88` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_h_conflict_check.py:41` (source_read) build = json.loads(BUILD.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_i_derive_v8_chain.py:48` (source_read) 'ANSWERABLE_PARTIAL = set(json.loads((WORK / "frozen_w8_partial_grouping.json").read_text(encoding="utf-8"))["answerable"])\n'
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_i_derive_v8_chain.py:54` (source_read) text = src.read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_j_verify_quotes.py:84` (source_read) items = json.loads(f.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p59_m_merge_split.py:24` (source_read) raw = json.loads((WORK / f"w8_raw_{part}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_a_confirm_m_questions.py:37` (source_read) draft = json.loads(DRAFT.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_a_confirm_m_questions.py:38` (source_read) bank = json.loads(BANK.read_text(encoding="utf-8"))["memories"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_a_confirm_m_questions.py:50` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_b_confirm_missing.py:27` (source_read) draft = json.loads(DRAFT.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_b_confirm_missing.py:28` (source_read) bank = json.loads(BANK.read_text(encoding="utf-8"))["memories"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_b_confirm_missing.py:36` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_b_confirm_missing.py:114` (source_read) doc = json.loads(OUT.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_b_confirm_missing.py:121` (source_read) rep = json.loads(REPORT.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_c_build_m_frozen.py:26` (source_read) doc = json.loads(SRC.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_c_build_m_frozen.py:74` (source_read) for q in json.loads(p.read_text(encoding="utf-8"))["queries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_d_m_partial_grouping.py:39` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_d_m_partial_grouping.py:54` (source_read) v8 = json.loads((WORK / "frozen_set_m.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_d_m_partial_grouping.py:56` (source_read) manifest = json.loads((FROZEN / "frozen_set_m_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_d_m_partial_grouping.py:108` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p60_e_derive_m_chain.py:34` (source_read) text = src.read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_a_frozen_m_retrieval.py:42` (source_read) v3 = json.loads((WORK / "frozen_set_m.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_a_frozen_m_retrieval.py:45` (source_read) expect = json.loads((FROZEN / "frozen_set_m_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_a_frozen_m_retrieval.py:60` (source_read) cache = json.loads(cache_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_a_frozen_m_retrieval.py:95` (source_read) results = json.loads(partial_path.read_text(encoding="utf-8")) if partial_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_b_frozen_m_judge.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_m.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_b_frozen_m_judge.py:34` (source_read) scores = json.loads((WORK / "frozen_m_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_b_frozen_m_judge.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_b_frozen_m_judge.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_c_frozen_m_deliver.py:49` (source_read) v5 = json.loads((WORK / "frozen_set_m.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_c_frozen_m_deliver.py:51` (source_read) scores = json.loads((WORK / "frozen_m_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_c_frozen_m_deliver.py:52` (source_read) judge = json.loads((WORK / "frozen_m_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_c_frozen_m_deliver.py:60` (source_read) expect = json.loads((FROZEN / "frozen_set_m_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_c_frozen_m_deliver.py:110` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_d_frozen_m_answers.py:30` (source_read) v5 = json.loads((WORK / "frozen_set_m.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_d_frozen_m_answers.py:32` (source_read) deliver = json.loads((WORK / "frozen_m_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_d_frozen_m_answers.py:41` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_m_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_d_frozen_m_answers.py:49` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_d_frozen_m_answers.py:102` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_e_frozen_m_package.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_m.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_e_frozen_m_package.py:30` (source_read) answers = json.loads((WORK / "frozen_m_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_e_frozen_m_package.py:38` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_m_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_f_frozen_m_rater2.py:20` (source_read) pkg_parts = [json.loads((HANDOFF / f"m_answers_scoring_part{p}.json").read_text(encoding="utf-8")) for p in (1, 2)]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_f_frozen_m_rater2.py:26` (source_read) for r in json.loads((HANDOFF / f"m_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_g_frozen_m_adjudicate.py:22` (source_read) for e in json.loads((HANDOFF / f"m_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_g_frozen_m_adjudicate.py:26` (source_read) for r in json.loads((HANDOFF / f"m_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_g_frozen_m_adjudicate.py:28` (source_read) r2key = json.loads((WORK / "frozen_m_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_g_frozen_m_adjudicate.py:30` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((HANDOFF / "m_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_h_frozen_m_scorecard.py:24` (source_read) manifest = json.loads((FROZEN / "frozen_set_m_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_h_frozen_m_scorecard.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_m.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_h_frozen_m_scorecard.py:30` (source_read) deliver = json.loads((WORK / "frozen_m_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_h_frozen_m_scorecard.py:31` (source_read) answers = json.loads((WORK / "frozen_m_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_h_frozen_m_scorecard.py:32` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_m_scoring_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_h_frozen_m_scorecard.py:36` (source_read) for r in json.loads((HANDOFF / f"m_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_h_frozen_m_scorecard.py:42` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads(adjmap_path.read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_h_frozen_m_scorecard.py:43` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads(adj_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_h_frozen_m_scorecard.py:48` (source_read) r2key = json.loads(r2key_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_h_frozen_m_scorecard.py:52` (source_read) ANSWERABLE_PARTIAL = set(json.loads((WORK / "frozen_m_partial_grouping.json").read_text(encoding="utf-8"))["answerable"])
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p61_h_frozen_m_scorecard.py:72` (source_read) for r in json.loads(r2_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_b_judge_t28.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_b_judge_t28.py:34` (source_read) scores = json.loads((WORK / "frozen_v8_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_b_judge_t28.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_b_judge_t28.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_c_compare_judges.py:19` (source_read) v = {q["id"]: q for q in json.loads(SET.read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_c_compare_judges.py:23` (source_read) return {r["qid"]: r for r in json.loads(path.read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_e_judge_cap12_focus.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_e_judge_cap12_focus.py:34` (source_read) scores = json.loads((WORK / "frozen_v8_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_e_judge_cap12_focus.py:35` (source_read) base = {r["qid"]: r for r in json.loads((WORK / "frozen_v8_judge_result.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_e_judge_cap12_focus.py:45` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_e_judge_cap12_focus.py:118` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_f_judge_pair28_focus.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_f_judge_pair28_focus.py:34` (source_read) scores = json.loads((WORK / "frozen_v8_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_f_judge_pair28_focus.py:35` (source_read) base = {r["qid"]: r for r in json.loads((WORK / "frozen_v8_judge_result.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_f_judge_pair28_focus.py:45` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_f_judge_pair28_focus.py:119` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_g_judge_t_full.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_g_judge_t_full.py:34` (source_read) scores = json.loads((WORK / "frozen_v8_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_g_judge_t_full.py:35` (source_read) base = {r["qid"]: r for r in json.loads((WORK / "frozen_v8_judge_result.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_g_judge_t_full.py:45` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p62_g_judge_t_full.py:119` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p63_b_judge_relation.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p63_b_judge_relation.py:34` (source_read) scores = json.loads((WORK / "frozen_v8_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p63_b_judge_relation.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p63_b_judge_relation.py:156` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p63_c_compare_variants.py:15` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p63_c_compare_variants.py:24` (source_read) return {r["qid"]: r for r in json.loads(p.read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p64_a_core_missing.py:28` (source_read) v = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p64_a_core_missing.py:29` (source_read) group = json.loads((W / "frozen_w8_partial_grouping.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p64_a_core_missing.py:38` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p64_a_core_missing.py:96` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p64_b_cap_scorecard.py:14` (source_read) finals = json.loads((W / "frozen_v8_final_scores.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p64_b_cap_scorecard.py:15` (source_read) group = json.loads((W / "frozen_w8_partial_grouping.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p64_b_cap_scorecard.py:16` (source_read) core = set(json.loads((W / "frozen_v8_core_missing.json").read_text(encoding="utf-8"))["core"])
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p64_b_cap_scorecard.py:17` (source_read) official = json.loads((W / "frozen_v8_scorecard.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p65_a_pair28_smoke.py:24` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p65_a_pair28_smoke.py:25` (source_read) scores = json.loads((W / "frozen_v8_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p65_a_pair28_smoke.py:26` (source_read) pair = json.loads((W / "frozen_v8_judge_pair28_focus.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p65_a_pair28_smoke.py:34` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p66_a_meta_check.py:28` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p66_a_meta_check.py:29` (source_read) t1 = json.loads((W / "frozen_v8_judge_pair28_focus.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p66_a_meta_check.py:39` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p66_a_meta_check.py:104` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p66_b_merge_treatment.py:15` (source_read) t1 = json.loads((W / "frozen_v8_judge_t.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p66_b_merge_treatment.py:16` (source_read) meta = json.loads((W / "frozen_v8_judge_meta_focus.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p66_b_merge_treatment.py:17` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_c_t_deliver.py:49` (source_read) v5 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_c_t_deliver.py:51` (source_read) scores = json.loads((WORK / "frozen_v8_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_c_t_deliver.py:52` (source_read) judge = json.loads((WORK / "frozen_v8_judge_t_final.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_c_t_deliver.py:60` (source_read) expect = json.loads((FROZEN / "frozen_set_v8_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_c_t_deliver.py:110` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_d_t_answers.py:30` (source_read) v5 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_d_t_answers.py:32` (source_read) deliver = json.loads((WORK / "frozen_v8_t_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_d_t_answers.py:41` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v8_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_d_t_answers.py:49` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_d_t_answers.py:102` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_derive_t_chain.py:34` (source_read) text = src.read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_e_t_package.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_e_t_package.py:30` (source_read) answers = json.loads((WORK / "frozen_v8_t_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_e_t_package.py:38` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_v8_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_f_t_rater2.py:20` (source_read) pkg_parts = [json.loads((HANDOFF / f"v8_t_answers_scoring_part{p}.json").read_text(encoding="utf-8")) for p in (1, 2)]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_f_t_rater2.py:26` (source_read) for r in json.loads((HANDOFF / f"v8_t_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_g_t_adjudicate.py:22` (source_read) for e in json.loads((HANDOFF / f"v8_t_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_g_t_adjudicate.py:26` (source_read) for r in json.loads((HANDOFF / f"v8_t_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_g_t_adjudicate.py:28` (source_read) r2key = json.loads((WORK / "frozen_v8_t_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_g_t_adjudicate.py:30` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((HANDOFF / "v8_t_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_h_t_scorecard.py:24` (source_read) manifest = json.loads((FROZEN / "frozen_set_v8_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_h_t_scorecard.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_h_t_scorecard.py:30` (source_read) deliver = json.loads((WORK / "frozen_v8_t_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_h_t_scorecard.py:31` (source_read) answers = json.loads((WORK / "frozen_v8_t_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_h_t_scorecard.py:32` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_v8_t_scoring_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_h_t_scorecard.py:36` (source_read) for r in json.loads((HANDOFF / f"v8_t_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_h_t_scorecard.py:42` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads(adjmap_path.read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_h_t_scorecard.py:43` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads(adj_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_h_t_scorecard.py:48` (source_read) r2key = json.loads(r2key_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_h_t_scorecard.py:52` (source_read) ANSWERABLE_PARTIAL = set(json.loads((WORK / "frozen_w8_partial_grouping.json").read_text(encoding="utf-8"))["answerable"])
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p67_h_t_scorecard.py:72` (source_read) for r in json.loads(r2_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p68_a_compare_t.py:17` (source_read) return json.loads((W / name).read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_a_build_joint_package.py:25` (source_read) v = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_a_build_joint_package.py:27` (source_read) ctrl = json.loads((W / "frozen_v8_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_a_build_joint_package.py:28` (source_read) treat = json.loads((W / "frozen_v8_t_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_a_build_joint_package.py:59` (source_read) for e in json.loads((H / f"w1_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_a_build_joint_package.py:61` (source_read) w1_key = {k["entry_id"]: k for k in json.loads((W / "frozen_w1_scoring_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_a_build_joint_package.py:62` (source_read) w1_scores = {r["qid"]: r["final_score"] for r in json.loads((W / "frozen_w1_final_scores.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_b_build_joint_rater2.py:18` (source_read) for e in json.loads((H / f"v8_joint_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_b_build_joint_rater2.py:20` (source_read) key = {k["entry_id"]: k for k in json.loads((W / "v8_joint_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_b_build_joint_rater2.py:23` (source_read) for r in json.loads((H / f"v8_joint_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_b_build_joint_rater2.py:56` (source_read) "rubric": json.loads((W / "v8_joint_key.json").read_text(encoding="utf-8"))["rubric"],
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_c_build_joint_adjudication.py:17` (source_read) for e in json.loads((H / f"v8_joint_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_c_build_joint_adjudication.py:21` (source_read) for r in json.loads((H / f"v8_joint_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_c_build_joint_adjudication.py:23` (source_read) r2key = json.loads((W / "v8_joint_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_c_build_joint_adjudication.py:25` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((H / "v8_joint_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_c_build_joint_adjudication.py:26` (source_read) rubric = json.loads((W / "v8_joint_key.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_d_joint_scorecard.py:19` (source_read) key = json.loads((W / "v8_joint_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_d_joint_scorecard.py:23` (source_read) for r in json.loads((H / f"v8_joint_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_d_joint_scorecard.py:25` (source_read) r2key = json.loads((W / "v8_joint_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_d_joint_scorecard.py:27` (source_read) r2 = {r2map[r["review_id"]]: r for r in json.loads((H / "v8_joint_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_d_joint_scorecard.py:28` (source_read) adjkey = json.loads((W / "v8_joint_adjudication_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_d_joint_scorecard.py:30` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads((H / "v8_joint_adjudication_result.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_d_joint_scorecard.py:40` (source_read) group = json.loads((W / "frozen_w8_partial_grouping.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p69_d_joint_scorecard.py:42` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_a_multifact_selector_test.py:28` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_a_multifact_selector_test.py:29` (source_read) j = {r["qid"]: r for r in json.loads((W / "frozen_v8_judge_t_final.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_a_multifact_selector_test.py:37` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_b_multifact_all_doubles.py:23` (source_read) QIDS = [q["id"] for q in v["queries"] if q["label"] == "direct_double"] if False else [q["id"] for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"] if q["label"] == "
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_b_multifact_all_doubles.py:28` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_b_multifact_all_doubles.py:29` (source_read) j = {r["qid"]: r for r in json.loads((W / "frozen_v8_judge_t_final.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_b_multifact_all_doubles.py:37` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_c_changed_answers.py:22` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_c_changed_answers.py:23` (source_read) sel = json.loads((W / "v8_multifact_selector_doubles.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_c_changed_answers.py:24` (source_read) deliver = json.loads((W / "frozen_v8_t_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_c_changed_answers.py:25` (source_read) old_answers = json.loads((W / "frozen_v8_t_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_c_changed_answers.py:43` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_c_changed_answers.py:79` (source_read) for e in json.loads((H / f"w1_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_c_changed_answers.py:81` (source_read) jkey = json.loads((W / "v8_joint_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p70_c_changed_answers.py:86` (source_read) for e in json.loads((H / f"v8_joint_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_a_build_t2.py:17` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_a_build_t2.py:18` (source_read) old_deliver = json.loads((W / "frozen_v8_t_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_a_build_t2.py:19` (source_read) old_answers = json.loads((W / "frozen_v8_t_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_a_build_t2.py:20` (source_read) selector = json.loads((W / "v8_multifact_selector_doubles.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_a_build_t2.py:21` (source_read) changed = {c["qid"]: c for c in json.loads((W / "v8_multifact_changed_answers.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_a_build_t2.py:22` (source_read) scores = json.loads((W / "frozen_v8_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_a_joint2_build_joint_package.py:25` (source_read) v = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_a_joint2_build_joint_package.py:27` (source_read) ctrl = json.loads((W / "frozen_v8_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_a_joint2_build_joint_package.py:28` (source_read) treat = json.loads((W / "frozen_v8_t2_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_a_joint2_build_joint_package.py:59` (source_read) for e in json.loads((H / f"w1_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_a_joint2_build_joint_package.py:61` (source_read) w1_key = {k["entry_id"]: k for k in json.loads((W / "frozen_w1_scoring_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_a_joint2_build_joint_package.py:62` (source_read) w1_scores = {r["qid"]: r["final_score"] for r in json.loads((W / "frozen_w1_final_scores.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_b_joint2_build_joint_rater2.py:18` (source_read) for e in json.loads((H / f"v8_joint2_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_b_joint2_build_joint_rater2.py:20` (source_read) key = {k["entry_id"]: k for k in json.loads((W / "v8_joint2_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_b_joint2_build_joint_rater2.py:23` (source_read) for r in json.loads((H / f"v8_joint2_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_b_joint2_build_joint_rater2.py:56` (source_read) "rubric": json.loads((W / "v8_joint2_key.json").read_text(encoding="utf-8"))["rubric"],
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_c_joint2_build_joint_adjudication.py:17` (source_read) for e in json.loads((H / f"v8_joint2_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_c_joint2_build_joint_adjudication.py:21` (source_read) for r in json.loads((H / f"v8_joint2_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_c_joint2_build_joint_adjudication.py:23` (source_read) r2key = json.loads((W / "v8_joint2_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_c_joint2_build_joint_adjudication.py:25` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((H / "v8_joint2_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_c_joint2_build_joint_adjudication.py:26` (source_read) rubric = json.loads((W / "v8_joint2_key.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_d_joint2_joint_scorecard.py:19` (source_read) key = json.loads((W / "v8_joint2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_d_joint2_joint_scorecard.py:23` (source_read) for r in json.loads((H / f"v8_joint2_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_d_joint2_joint_scorecard.py:25` (source_read) r2key = json.loads((W / "v8_joint2_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_d_joint2_joint_scorecard.py:27` (source_read) r2 = {r2map[r["review_id"]]: r for r in json.loads((H / "v8_joint2_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_d_joint2_joint_scorecard.py:28` (source_read) adjkey = json.loads((W / "v8_joint2_adjudication_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_d_joint2_joint_scorecard.py:30` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads((H / "v8_joint2_adjudication_result.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_d_joint2_joint_scorecard.py:40` (source_read) group = json.loads((W / "frozen_w8_partial_grouping.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p71_d_joint2_joint_scorecard.py:42` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_a_extra_anchors.py:18` (source_read) for e in json.loads((H / f"w1_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_a_extra_anchors.py:20` (source_read) key = {k["entry_id"]: k for k in json.loads((W / "frozen_w1_scoring_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_a_extra_anchors.py:21` (source_read) scores = {r["qid"]: r["final_score"] for r in json.loads((W / "frozen_w1_final_scores.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_a_extra_anchors.py:22` (source_read) used = {k["qid"] for k in json.loads((W / "v8_joint2_key.json").read_text(encoding="utf-8"))["key"] if k["arm"] == "anchor"}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_a_extra_anchors.py:43` (source_read) rubric = json.loads((W / "v8_joint2_key.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_b_pool_selector.py:23` (source_read) QIDS = [q["id"] for q in v["queries"] if q["label"] == "direct_double"] if False else [q["id"] for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"] if q["label"] == "
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_b_pool_selector.py:28` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_b_pool_selector.py:29` (source_read) j = {r["qid"]: r for r in json.loads((W / "frozen_v8_judge_t_final.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_b_pool_selector.py:37` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_c_union_selector.py:13` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_c_union_selector.py:14` (source_read) t2 = json.loads((W / "frozen_v8_t2_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_c_union_selector.py:15` (source_read) pool = json.loads((W / "v8_pool_selector_doubles.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_c_union_selector.py:16` (source_read) scores = json.loads((W / "frozen_v8_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_d_z093_union.py:19` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_d_z093_union.py:20` (source_read) t2 = json.loads((W / "frozen_v8_t2_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_d_z093_union.py:21` (source_read) union = json.loads((W / "v8_pool_union_selector_doubles.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_d_z093_union.py:32` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_d_z093_union.py:62` (source_read) jkey = json.loads((W / "v8_joint2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p72_d_z093_union.py:65` (source_read) for e in json.loads((H / f"v8_joint2_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p73_a_build_q_frozen.py:24` (source_read) doc = json.loads(SRC.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p73_a_build_q_frozen.py:71` (source_read) for q in json.loads(p.read_text(encoding="utf-8"))["queries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p73_b_q_partial_grouping.py:39` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p73_b_q_partial_grouping.py:54` (source_read) v8 = json.loads((WORK / "frozen_set_q.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p73_b_q_partial_grouping.py:56` (source_read) manifest = json.loads((FROZEN / "frozen_set_q_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p73_b_q_partial_grouping.py:108` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_a_frozen_q_retrieval.py:42` (source_read) v3 = json.loads((WORK / "frozen_set_q.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_a_frozen_q_retrieval.py:45` (source_read) expect = json.loads((FROZEN / "frozen_set_q_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_a_frozen_q_retrieval.py:60` (source_read) cache = json.loads(cache_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_a_frozen_q_retrieval.py:95` (source_read) results = json.loads(partial_path.read_text(encoding="utf-8")) if partial_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_b_frozen_q_judge.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_q.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_b_frozen_q_judge.py:34` (source_read) scores = json.loads((WORK / "frozen_q_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_b_frozen_q_judge.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_b_frozen_q_judge.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_c_frozen_q_deliver.py:49` (source_read) v5 = json.loads((WORK / "frozen_set_q.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_c_frozen_q_deliver.py:51` (source_read) scores = json.loads((WORK / "frozen_q_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_c_frozen_q_deliver.py:52` (source_read) judge = json.loads((WORK / "frozen_q_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_c_frozen_q_deliver.py:60` (source_read) expect = json.loads((FROZEN / "frozen_set_q_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_c_frozen_q_deliver.py:110` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_d_frozen_q_answers.py:30` (source_read) v5 = json.loads((WORK / "frozen_set_q.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_d_frozen_q_answers.py:32` (source_read) deliver = json.loads((WORK / "frozen_q_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_d_frozen_q_answers.py:41` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_q_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_d_frozen_q_answers.py:49` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_d_frozen_q_answers.py:102` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_e_frozen_q_package.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_q.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_e_frozen_q_package.py:30` (source_read) answers = json.loads((WORK / "frozen_q_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_e_frozen_q_package.py:38` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_q_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_f_frozen_q_rater2.py:20` (source_read) pkg_parts = [json.loads((HANDOFF / f"q_answers_scoring_part{p}.json").read_text(encoding="utf-8")) for p in (1, 2)]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_f_frozen_q_rater2.py:26` (source_read) for r in json.loads((HANDOFF / f"q_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_g_frozen_q_adjudicate.py:22` (source_read) for e in json.loads((HANDOFF / f"q_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_g_frozen_q_adjudicate.py:26` (source_read) for r in json.loads((HANDOFF / f"q_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_g_frozen_q_adjudicate.py:28` (source_read) r2key = json.loads((WORK / "frozen_q_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_g_frozen_q_adjudicate.py:30` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((HANDOFF / "q_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_h_frozen_q_scorecard.py:24` (source_read) manifest = json.loads((FROZEN / "frozen_set_q_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_h_frozen_q_scorecard.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_q.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_h_frozen_q_scorecard.py:30` (source_read) deliver = json.loads((WORK / "frozen_q_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_h_frozen_q_scorecard.py:31` (source_read) answers = json.loads((WORK / "frozen_q_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_h_frozen_q_scorecard.py:32` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_q_scoring_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_h_frozen_q_scorecard.py:36` (source_read) for r in json.loads((HANDOFF / f"q_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_h_frozen_q_scorecard.py:42` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads(adjmap_path.read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_h_frozen_q_scorecard.py:43` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads(adj_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_h_frozen_q_scorecard.py:48` (source_read) r2key = json.loads(r2key_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_h_frozen_q_scorecard.py:52` (source_read) ANSWERABLE_PARTIAL = set(json.loads((WORK / "frozen_q_partial_grouping.json").read_text(encoding="utf-8"))["answerable"])
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p74_h_frozen_q_scorecard.py:72` (source_read) for r in json.loads(r2_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_a_build_t3.py:10` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_a_build_t3.py:11` (source_read) t2d = json.loads((W / "frozen_v8_t2_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_a_build_t3.py:12` (source_read) t2a = json.loads((W / "frozen_v8_t2_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_a_build_t3.py:13` (source_read) union = json.loads((W / "v8_pool_union_selector_doubles.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_a_build_t3.py:14` (source_read) z = json.loads((W / "v8_z093_union_answer.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_a_build_t3.py:15` (source_read) scores = json.loads((W / "frozen_v8_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_b_build_joint3_package.py:20` (source_read) v = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_b_build_joint3_package.py:22` (source_read) ctrl = json.loads((W / "frozen_v8_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_b_build_joint3_package.py:23` (source_read) treat = json.loads((W / "frozen_v8_t3_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_b_build_joint3_package.py:28` (source_read) rubric = json.loads((W / "v8_joint2_key.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_b_build_joint3_package.py:43` (source_read) j2key = json.loads((W / "v8_joint2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_b_build_joint3_package.py:46` (source_read) for e in json.loads((H / f"v8_joint2_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_b_build_joint3_package.py:53` (source_read) extra = json.loads((H / "v8_calib_extra.json").read_text(encoding="utf-8"))["entries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p75_b_build_joint3_package.py:54` (source_read) extra_key = {k["entry_id"]: k for k in json.loads((W / "v8_calib_extra_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_a_joint3_rater2.py:18` (source_read) for e in json.loads((H / f"v8_joint3_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_a_joint3_rater2.py:20` (source_read) key = {k["entry_id"]: k for k in json.loads((W / "v8_joint3_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_a_joint3_rater2.py:23` (source_read) for r in json.loads((H / f"v8_joint3_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_a_joint3_rater2.py:56` (source_read) "rubric": json.loads((W / "v8_joint3_key.json").read_text(encoding="utf-8"))["rubric"],
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_b_joint3_adjudicate.py:17` (source_read) for e in json.loads((H / f"v8_joint3_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_b_joint3_adjudicate.py:21` (source_read) for r in json.loads((H / f"v8_joint3_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_b_joint3_adjudicate.py:23` (source_read) r2key = json.loads((W / "v8_joint3_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_b_joint3_adjudicate.py:25` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((H / "v8_joint3_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_b_joint3_adjudicate.py:26` (source_read) rubric = json.loads((W / "v8_joint3_key.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_c_joint3_scorecard.py:19` (source_read) key = json.loads((W / "v8_joint3_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_c_joint3_scorecard.py:23` (source_read) for r in json.loads((H / f"v8_joint3_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_c_joint3_scorecard.py:25` (source_read) r2key = json.loads((W / "v8_joint3_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_c_joint3_scorecard.py:27` (source_read) r2 = {r2map[r["review_id"]]: r for r in json.loads((H / "v8_joint3_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_c_joint3_scorecard.py:28` (source_read) adjkey = json.loads((W / "v8_joint3_adjudication_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_c_joint3_scorecard.py:30` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads((H / "v8_joint3_adjudication_result.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_c_joint3_scorecard.py:40` (source_read) group = json.loads((W / "frozen_w8_partial_grouping.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p76_c_joint3_scorecard.py:42` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p77_a_confirm_q_questions.py:37` (source_read) draft = json.loads(DRAFT.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p77_a_confirm_q_questions.py:38` (source_read) bank = json.loads(BANK.read_text(encoding="utf-8"))["memories"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p77_a_confirm_q_questions.py:50` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p77_b_m17_two_stage.py:24` (source_read) v = {q["id"]: q for q in json.loads((W / "frozen_set_m.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p77_b_m17_two_stage.py:25` (source_read) j = {r["qid"]: r for r in json.loads((W / "frozen_m_judge_result.json").read_text(encoding="utf-8"))["rows"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p77_b_m17_two_stage.py:26` (source_read) old = json.loads((W / "frozen_m_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p77_b_m17_two_stage.py:42` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p77_b_m17_two_stage.py:80` (source_read) jkey = json.loads((W / "v8_joint2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p77_b_m17_two_stage.py:83` (source_read) for e in json.loads((H / f"v8_joint2_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p78_a_build_q2_frozen.py:24` (source_read) doc = json.loads(SRC.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p78_a_build_q2_frozen.py:71` (source_read) for q in json.loads(p.read_text(encoding="utf-8"))["queries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p78_b_q2_partial_grouping.py:39` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p78_b_q2_partial_grouping.py:54` (source_read) v8 = json.loads((WORK / "frozen_set_q2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p78_b_q2_partial_grouping.py:56` (source_read) manifest = json.loads((FROZEN / "frozen_set_q2_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p78_b_q2_partial_grouping.py:108` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_a_frozen_q2_retrieval.py:42` (source_read) v3 = json.loads((WORK / "frozen_set_q2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_a_frozen_q2_retrieval.py:45` (source_read) expect = json.loads((FROZEN / "frozen_set_q2_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_a_frozen_q2_retrieval.py:60` (source_read) cache = json.loads(cache_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_a_frozen_q2_retrieval.py:95` (source_read) results = json.loads(partial_path.read_text(encoding="utf-8")) if partial_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_b_frozen_q2_judge.py:33` (source_read) v3 = json.loads((WORK / "frozen_set_q2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_b_frozen_q2_judge.py:34` (source_read) scores = json.loads((WORK / "frozen_r_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_b_frozen_q2_judge.py:46` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_b_frozen_q2_judge.py:154` (source_read) cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_c_frozen_q2_deliver.py:49` (source_read) v5 = json.loads((WORK / "frozen_set_q2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_c_frozen_q2_deliver.py:51` (source_read) scores = json.loads((WORK / "frozen_r_rerank_scores_k20_10.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_c_frozen_q2_deliver.py:52` (source_read) judge = json.loads((WORK / "frozen_r_judge_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_c_frozen_q2_deliver.py:60` (source_read) expect = json.loads((FROZEN / "frozen_set_q2_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_c_frozen_q2_deliver.py:110` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_d_frozen_q2_answers.py:30` (source_read) v5 = json.loads((WORK / "frozen_set_q2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_d_frozen_q2_answers.py:32` (source_read) deliver = json.loads((WORK / "frozen_r_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_d_frozen_q2_answers.py:41` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_q2_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_d_frozen_q2_answers.py:49` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_d_frozen_q2_answers.py:102` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_e_frozen_q2_package.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_q2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_e_frozen_q2_package.py:30` (source_read) answers = json.loads((WORK / "frozen_r_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_e_frozen_q2_package.py:38` (source_read) expect = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/frozen/frozen_set_q2_manifest.json").read_text(encoding="utf-8"))["sha256"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_f_frozen_q2_rater2.py:20` (source_read) pkg_parts = [json.loads((HANDOFF / f"r_answers_scoring_part{p}.json").read_text(encoding="utf-8")) for p in (1, 2)]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_f_frozen_q2_rater2.py:26` (source_read) for r in json.loads((HANDOFF / f"r_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_g_frozen_q2_adjudicate.py:22` (source_read) for e in json.loads((HANDOFF / f"r_answers_scoring_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_g_frozen_q2_adjudicate.py:26` (source_read) for r in json.loads((HANDOFF / f"r_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_g_frozen_q2_adjudicate.py:28` (source_read) r2key = json.loads((WORK / "frozen_r_rater2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_g_frozen_q2_adjudicate.py:30` (source_read) rater2 = {r2map[r["review_id"]]: r for r in json.loads((HANDOFF / "r_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_h_frozen_q2_scorecard.py:24` (source_read) manifest = json.loads((FROZEN / "frozen_set_q2_manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_h_frozen_q2_scorecard.py:28` (source_read) v5 = json.loads((WORK / "frozen_set_q2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_h_frozen_q2_scorecard.py:30` (source_read) deliver = json.loads((WORK / "frozen_r_s3_deliver.json").read_text(encoding="utf-8"))["rows"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_h_frozen_q2_scorecard.py:31` (source_read) answers = json.loads((WORK / "frozen_r_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_h_frozen_q2_scorecard.py:32` (source_read) key = {k["entry_id"]: k for k in json.loads((WORK / "frozen_r_scoring_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_h_frozen_q2_scorecard.py:36` (source_read) for r in json.loads((HANDOFF / f"r_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_h_frozen_q2_scorecard.py:42` (source_read) adjmap = {m["case_id"]: m["entry_id"] for m in json.loads(adjmap_path.read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_h_frozen_q2_scorecard.py:43` (source_read) adj = {adjmap[r["case_id"]]: r for r in json.loads(adj_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_h_frozen_q2_scorecard.py:48` (source_read) r2key = json.loads(r2key_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_h_frozen_q2_scorecard.py:52` (source_read) ANSWERABLE_PARTIAL = set(json.loads((WORK / "frozen_r_partial_grouping.json").read_text(encoding="utf-8"))["answerable"])
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p79_h_frozen_q2_scorecard.py:72` (source_read) for r in json.loads(r2_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p80_a_w1v7r_coverage.py:37` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p80_a_w1v7r_coverage.py:91` (source_read) v = {q["id"]: q for q in json.loads((W / setf).read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p80_a_w1v7r_coverage.py:93` (source_read) scores = json.loads((W / rankf).read_text(encoding="utf-8"))[qid]["scores"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p80_a_w1v7r_coverage.py:99` (source_read) old = json.loads((W / ansf).read_text(encoding="utf-8"))[qid]["answer"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p80_a_w1v7r_coverage.py:107` (source_read) jkey = json.loads((W / "v8_joint2_key.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p80_a_w1v7r_coverage.py:110` (source_read) for e in json.loads((H / f"v8_joint2_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_a_hard_product_chain.py:35` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_a_hard_product_chain.py:40` (source_read) doc = json.loads(HARD.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_a_hard_product_chain.py:114` (source_read) rubric = json.loads((W / "v8_joint2_key.json").read_text(encoding="utf-8"))["rubric"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_b_hard_rater2.py:13` (source_read) for e in json.loads((H / f"hard_product_pkg_part{p}.json").read_text(encoding="utf-8"))["entries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_b_hard_rater2.py:15` (source_read) key = {k["entry_id"]: k for k in json.loads((W / "hard_product_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_b_hard_rater2.py:18` (source_read) for r in json.loads((H / f"hard_product_scores_rater1_part{p}.json").read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_b_hard_rater2.py:43` (source_read) "rubric": json.loads((W / "v8_joint2_key.json").read_text(encoding="utf-8"))["rubric"],
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_c_hard_adjudicate.py:9` (source_read) for e in json.loads((H/f"hard_product_pkg_part{p}.json").read_text(encoding="utf-8"))["entries"]: entries[e["entry_id"]]=e
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_c_hard_adjudicate.py:12` (source_read) for r in json.loads((H/f"hard_product_scores_rater1_part{p}.json").read_text(encoding="utf-8")): r1[r["entry_id"]]=r
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_c_hard_adjudicate.py:13` (source_read) k=json.loads((W/"hard_product_rater2_key.json").read_text(encoding="utf-8")); mp={m["review_id"]:m["entry_id"] for m in k["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_c_hard_adjudicate.py:14` (source_read) r2={mp[r["review_id"]]:r for r in json.loads((H/"hard_product_scores_rater2.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_c_hard_adjudicate.py:21` (source_read) (H/"hard_product_adjudication_input.json").write_text(json.dumps({"note":"难题集产品链分歧裁定包","rubric":json.loads((W/"v8_joint2_key.json").read_text(encoding="utf-8"))["rubric"],"entries":rows},ensure_ascii=
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_d_hard_scorecard.py:7` (source_read) v={q["id"]:q for q in json.loads(Path("E:/GPT Researcher/outputs/评测资产/长期情景记忆/v4/hard_questions/难题目-2026-11-16.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_d_hard_scorecard.py:8` (source_read) ans=json.loads((W/"hard_product_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_d_hard_scorecard.py:9` (source_read) key={k["entry_id"]:k for k in json.loads((W/"hard_product_key.json").read_text(encoding="utf-8"))["key"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_d_hard_scorecard.py:12` (source_read) for r in json.loads((H/f"hard_product_scores_rater1_part{p}.json").read_text(encoding="utf-8")): r1[r["entry_id"]]=r
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_d_hard_scorecard.py:13` (source_read) adjk={m["case_id"]:m["entry_id"] for m in json.loads((W/"hard_product_adjudication_key.json").read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p81_d_hard_scorecard.py:14` (source_read) adj={adjk[r["case_id"]]:r for r in json.loads((H/"hard_product_adjudication_result.json").read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p82_a_meta_strict_test.py:13` (source_read) for line in (ROOT/".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_a_blind_map.py:39` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_a_blind_map.py:44` (source_read) doc = json.loads(SET.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_a_blind_map.py:232` (source_read) existing = json.loads(OUT.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_b_blind_product_chain.py:34` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_b_blind_product_chain.py:39` (source_read) doc = json.loads(SET.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_b_blind_product_chain.py:112` (source_read) existing = json.loads(OUT.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_c_blind_package.py:32` (source_read) doc = json.loads(SET.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_c_blind_package.py:34` (source_read) mapping = {m["id"]: m for m in json.loads((WORK / "blind_set_mapping.json").read_text(encoding="utf-8"))["items"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_c_blind_package.py:35` (source_read) answers = {a["id"]: a for a in json.loads((WORK / "blind_product_answers.json").read_text(encoding="utf-8"))["items"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_d_blind_scorecard.py:35` (source_read) key_rows = json.loads((HANDOFF / "独立盲出题-答案对照键.json").read_text(encoding="utf-8"))["key"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_d_blind_scorecard.py:41` (source_read) r1 = {r["entry_id"]: r for r in json.loads(r1_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_d_blind_scorecard.py:47` (source_read) (HANDOFF / "独立盲出题-评分包-rater2对照键.json").read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_d_blind_scorecard.py:48` (source_read) for r in json.loads(r2_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_d_blind_scorecard.py:54` (source_read) for r in json.loads(adj_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_d_blind_scorecard.py:89` (source_read) audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p83_d_blind_scorecard.py:91` (source_read) (WORK / "blind_product_answers.json").read_text(encoding="utf-8"))["items"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p84_a_build_partial_block.py:13` (source_read) hard = json.loads((O / "hard_questions/难题目-2026-11-16.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p84_a_build_partial_block.py:15` (source_read) blind = json.loads((O / "human_questions/独立盲出题-2026-11-18.json").read_text(encoding="utf-8"))["questions"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p84_a_build_partial_block.py:17` (source_read) v5 = json.loads((W / "frozen_set_q.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p84_a_build_partial_block.py:19` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p84_b_partial_fallback_eval.py:38` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p84_b_partial_fallback_eval.py:43` (source_read) block = json.loads(BLOCK.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p84_b_partial_fallback_eval.py:155` (source_read) state = json.loads(OUT.read_text(encoding="utf-8")).get("results", state)
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p84_c_partial_fallback_scorecard.py:12` (source_read) block = json.loads((W / "partial_fallback_block.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p84_c_partial_fallback_scorecard.py:13` (source_read) evald = json.loads((W / "partial_fallback_eval.json").read_text(encoding="utf-8"))["results"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p84_d_timeout_live_check.py:29` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p84_e_l2_guard_check.py:25` (source_read) hard = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/hard_questions/难题目-2026-11-16.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p84_e_l2_guard_check.py:28` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p85_b_expanded3_rerun.py:42` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_a_map_p4.py:39` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_a_map_p4.py:44` (source_read) doc = json.loads(SET.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_a_map_p4.py:232` (source_read) existing = json.loads(OUT.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_b_p4_product_chain.py:34` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_b_p4_product_chain.py:39` (source_read) doc = json.loads(SET.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_b_p4_product_chain.py:114` (source_read) existing = json.loads(OUT.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_c_p4_package.py:32` (source_read) doc = json.loads(SET.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_c_p4_package.py:34` (source_read) mapping = {m["id"]: m for m in json.loads((WORK / "p4_mapping.json").read_text(encoding="utf-8"))["items"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_c_p4_package.py:35` (source_read) answers = {a["id"]: a for a in json.loads((WORK / "p4_answers.json").read_text(encoding="utf-8"))["items"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_d_p4_scorecard.py:35` (source_read) key_rows = json.loads((HANDOFF / "真人题第二批-答案对照键.json").read_text(encoding="utf-8"))["key"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_d_p4_scorecard.py:41` (source_read) r1 = {r["entry_id"]: r for r in json.loads(r1_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_d_p4_scorecard.py:47` (source_read) (HANDOFF / "真人题第二批-评分包-rater2对照键.json").read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_d_p4_scorecard.py:48` (source_read) for r in json.loads(r2_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_d_p4_scorecard.py:54` (source_read) for r in json.loads(adj_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_d_p4_scorecard.py:89` (source_read) audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p86_d_p4_scorecard.py:91` (source_read) (WORK / "p4_answers.json").read_text(encoding="utf-8"))["items"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p87_b_expanded3_batch2_rerun.py:26` (source_read) hard = {q["id"]: q for q in json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/hard_questions/难题目-2026-11-16.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p87_b_expanded3_batch2_rerun.py:27` (source_read) blind = {q["id"]: q for q in json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/human_questions/独立盲出题-2026-11-18.json").read_text(encoding="utf-8"))["questions"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p87_b_expanded3_batch2_rerun.py:28` (source_read) p4 = {q["id"]: q for q in json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/human_questions/真人题-第二批-2026-11-18.json").read_text(encoding="utf-8"))["questions"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p87_b_expanded3_batch2_rerun.py:40` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p88_a_expanded3_regression.py:26` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p88_a_expanded3_regression.py:27` (source_read) hard = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/hard_questions/难题目-2026-11-16.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p88_a_expanded3_regression.py:31` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p88_a_expanded3_regression.py:63` (source_read) done = json.loads(OUT.read_text(encoding="utf-8")).get("results", {})
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p89_a_newmem_gate_check.py:27` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p89_a_newmem_gate_check.py:28` (source_read) hard = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/hard_questions/难题目-2026-11-16.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p89_b_batch3_rerun.py:26` (source_read) p4 = {q["id"]: q for q in json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/human_questions/真人题-第二批-2026-11-18.json").read_text(encoding="utf-8"))["questions"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p89_b_batch3_rerun.py:33` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p89_c_newmem_rerank_check.py:29` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p89_c_newmem_rerank_check.py:30` (source_read) hard = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/hard_questions/难题目-2026-11-16.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p89_c_newmem_rerank_check.py:33` (source_read) gate = json.loads(GATE.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p89_d_newmem_fullchain_check.py:27` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p89_d_newmem_fullchain_check.py:28` (source_read) hard = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/hard_questions/难题目-2026-11-16.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p89_d_newmem_fullchain_check.py:31` (source_read) rerank = json.loads((W / "expanded3_newmem_gate_check.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p89_d_newmem_fullchain_check.py:32` (source_read) done = set(json.loads((W / "expanded3_regression.json").read_text(encoding="utf-8")).get("results", {}))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p89_d_newmem_fullchain_check.py:35` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p90_b_batch4_rerun.py:26` (source_read) p4 = {q["id"]: q for q in json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/human_questions/真人题-第二批-2026-11-18.json").read_text(encoding="utf-8"))["questions"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p90_b_batch4_rerun.py:33` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p90_c_newmem_gate_check_batch4.py:27` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p90_c_newmem_gate_check_batch4.py:28` (source_read) hard = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/hard_questions/难题目-2026-11-16.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p90_d_l2_batch4_check.py:25` (source_read) hard = {q["id"]: q for q in json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/hard_questions/难题目-2026-11-16.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p90_d_l2_batch4_check.py:29` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p90_e_batch4_fullchain_check.py:27` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p90_e_batch4_fullchain_check.py:28` (source_read) hard = json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/hard_questions/难题目-2026-11-16.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p90_e_batch4_fullchain_check.py:31` (source_read) rerank = json.loads((W / "expanded3_newmem_gate_check_batch4.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p90_e_batch4_fullchain_check.py:35` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p91_b_h26_consolidated_rerun.py:26` (source_read) hard = {q["id"]: q for q in json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/hard_questions/难题目-2026-11-16.json").read_text(encoding="utf-8"))["queries"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p91_b_h26_consolidated_rerun.py:27` (source_read) blind = {q["id"]: q for q in json.loads((ROOT / "outputs/评测资产/长期情景记忆/v4/human_questions/独立盲出题-2026-11-18.json").read_text(encoding="utf-8"))["questions"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p91_b_h26_consolidated_rerun.py:38` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p91_c_e2e_smoke_expanded3.py:21` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p91_c_e2e_smoke_expanded3.py:103` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))["queries"] if out_path.exists() else []
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p92_a_real_shadow.py:21` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p92_a_real_shadow.py:117` (source_read) results = json.loads(out_path.read_text(encoding="utf-8"))["queries"] if out_path.exists() else []
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p92_b_v8_direct_regression.py:27` (source_read) v8 = json.loads((W / "frozen_set_v8.json").read_text(encoding="utf-8"))["queries"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p92_b_v8_direct_regression.py:30` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p92_b_v8_direct_regression.py:62` (source_read) done = json.loads(OUT.read_text(encoding="utf-8")).get("results", {})
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p93_a_prod_write_read_loop.py:17` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_a_map_p3.py:39` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_a_map_p3.py:44` (source_read) doc = json.loads(SET.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_a_map_p3.py:232` (source_read) existing = json.loads(OUT.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_b_p3_product_chain.py:34` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_b_p3_product_chain.py:39` (source_read) doc = json.loads(SET.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_b_p3_product_chain.py:114` (source_read) existing = json.loads(OUT.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_c_p3_package.py:32` (source_read) doc = json.loads(SET.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_c_p3_package.py:34` (source_read) mapping = {m["id"]: m for m in json.loads((WORK / "p3_mapping.json").read_text(encoding="utf-8"))["items"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_c_p3_package.py:35` (source_read) answers = {a["id"]: a for a in json.loads((WORK / "p3_answers.json").read_text(encoding="utf-8"))["items"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_d_p3_scorecard.py:35` (source_read) key_rows = json.loads((HANDOFF / "真人题第三批-答案对照键.json").read_text(encoding="utf-8"))["key"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_d_p3_scorecard.py:41` (source_read) r1 = {r["entry_id"]: r for r in json.loads(r1_path.read_text(encoding="utf-8"))}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_d_p3_scorecard.py:47` (source_read) (HANDOFF / "真人题第三批-评分包-rater2对照键.json").read_text(encoding="utf-8"))["mapping"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_d_p3_scorecard.py:48` (source_read) for r in json.loads(r2_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_d_p3_scorecard.py:54` (source_read) for r in json.loads(adj_path.read_text(encoding="utf-8")):
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_d_p3_scorecard.py:89` (source_read) audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p94_d_p3_scorecard.py:91` (source_read) (WORK / "p3_answers.json").read_text(encoding="utf-8"))["items"]}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p95_a_prod_traffic_shadow.py:25` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p95_a_prod_traffic_shadow.py:232` (source_read) existing = json.loads(part_path.read_text(encoding="utf-8"))["queries"] if part_path.exists() else []
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p95_b_cleanup_traffic.py:17` (source_read) baseline = set(map(str, json.loads(BASELINE.read_text(encoding="utf-8"))["point_ids"]))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p95_c_summarize_traffic.py:26` (source_read) for r in json.loads(p.read_text(encoding="utf-8"))["queries"]:
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p95_c_summarize_traffic.py:78` (source_read) cleanup = json.loads(cp.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p96_a_write_summary_fix.py:20` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p96_a_write_summary_fix.py:83` (source_read) report = task["report"].read_text(encoding="utf-8")
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p96_a_write_summary_fix.py:148` (source_read) context_text=task["report"].read_text(encoding="utf-8"),
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p96_b_stage_a_recall.py:16` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p96_b_stage_a_recall.py:70` (source_read) gens = json.loads((OUT / "summary_fix.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p96_b_stage_a_recall.py:87` (source_read) context_text=task["report"].read_text(encoding="utf-8"),
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p97_a_p3p4_expanded3.py:35` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p97_a_p3p4_expanded3.py:49` (source_read) mapping = json.loads(mp.read_text(encoding="utf-8"))["items"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p97_a_p3p4_expanded3.py:50` (source_read) scorecard = json.loads(sp.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p97_a_p3p4_expanded3.py:119` (source_read) done = {x["key"]: x for x in json.loads(OUT.read_text(encoding="utf-8")).get("items", [])}
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p97_b_build_blind_package.py:19` (source_read) items = json.loads((W / "p97_expanded3_answers.json").read_text(encoding="utf-8"))["items"]
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p99_a_selector_3pass.py:41` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p99_a_selector_3pass.py:46` (source_read) block = json.loads(BLOCK.read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p99_a_selector_3pass.py:138` (source_read) state = json.loads(OUT.read_text(encoding="utf-8")).get("results", state)
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p99_b_build_rescue_package.py:19` (source_read) ref = json.loads((H / "受控兜底救回4条-评分包.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/评测资产/长期情景记忆/v4/scripts/p99_b_build_rescue_package.py:20` (source_read) res = json.loads((W / "selector_3pass_eval.json").read_text(encoding="utf-8"))["results"]["treatment"]
+- [scripts] `outputs/验收证据/plan100/evidence_144/p144_c_multiturn_e2e.py:203` (source_read) return candidate.read_text(encoding="utf-8", errors="replace") if candidate.is_file() else ""
+- [scripts] `outputs/验收证据/plan100/evidence_144/p144_c_multiturn_e2e.py:213` (source_read) return json.loads(candidate.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan100/evidence_144/p144_c_multiturn_e2e.py:280` (source_read) len(dossier_log_path.read_text(encoding="utf-8").splitlines())
+- [scripts] `outputs/验收证据/plan100/evidence_144/p144_c_multiturn_e2e.py:294` (source_read) dossier_log_path.read_text(encoding="utf-8") if dossier_log_path.is_file() else ""
+- [scripts] `outputs/验收证据/plan100/evidence_144/p144_c_multiturn_e2e.py:315` (source_read) snapshots = json.loads(store_path.read_text(encoding="utf-8")) if store_path.is_file() else {}
+- [scripts] `outputs/验收证据/plan100/evidence_144/p144_c_multiturn_e2e.py:377` (source_read) multi = json.loads((code_root / "outputs" / "wm_eval_long" / "multiturn.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan100/evidence_144/p144_c_multiturn_e2e.py:378` (source_read) expectations = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan100/evidence_144/p144_e_verify.py:18` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan100/evidence_144/p144_e_verify.py:76` (source_read) summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.is_file() else {}
+- [scripts] `outputs/验收证据/plan100/evidence_144/p144_e_verify.py:106` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
+- [scripts] `outputs/验收证据/plan100/evidence_144/p144_e_verify.py:127` (source_read) snapshot = json.loads(snap_path.read_text(encoding="utf-8")) if snap_path.is_file() else None
+- [scripts] `outputs/验收证据/plan100/evidence_144/p144_e_verify.py:147` (source_read) report = report_path.read_text(encoding="utf-8") if report_path.is_file() else ""
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_c_e2e_backend_multi_agent.py:34` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_c_e2e_backend_multi_agent.py:105` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_c_e2e_backend_multi_agent.py:276` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_c_e2e_backend_multi_agent.py:325` (source_read) data = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_c_e2e_backend_multi_agent.py:357` (source_read) return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_d_e2e_langgraph.py:36` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_d_e2e_langgraph.py:341` (source_read) template = json.loads((ROOT / "multi_agents" / "task.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_d_e2e_langgraph.py:446` (source_read) return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_e_verify.py:15` (source_read) def read_text(name: str) -> str:
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_e_verify.py:17` (source_read) return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_e_verify.py:25` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_e_verify.py:78` (source_read) gate1 = read_text("gate1_stdout.txt")
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_e_verify.py:86` (source_read) related = read_text("backend_related_tests_stdout.txt")
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_e_verify.py:94` (source_read) front = read_text("frontend_unit_stdout.txt")
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_e_verify.py:102` (source_read) tsc = read_text("tsc_stdout.txt")
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_e_verify.py:104` (source_read) compileall_text = read_text("compileall_stdout.txt")
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_e_verify.py:106` (source_read) audit_text = read_text("audit_stdout.txt")
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_e_verify.py:133` (source_read) log = read_text(f"{task}/work/backend.log")
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_h_ordinary_smoke.py:31` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_h_ordinary_smoke.py:175` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan101/evidence_150/p150_h_ordinary_smoke.py:217` (source_read) store = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan101/evidence_151/p151_verify_under_user_ruling.py:23` (source_read) return json.loads((OLD / name).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/authoring/build_expectations.py:36` (source_read) def read_text(path: Path) -> str:
+- [scripts] `outputs/验收证据/plan102/evidence_152/authoring/build_expectations.py:37` (source_read) return path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan102/evidence_152/authoring/build_expectations.py:43` (source_read) out[path.relative_to(BASE).as_posix()] = read_text(path)
+- [scripts] `outputs/验收证据/plan102/evidence_152/authoring/build_expectations.py:50` (source_read) data = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/authoring/build_expectations.py:60` (source_read) p02_report = read_text(TASK_REPORTS["PE02"])
+- [scripts] `outputs/验收证据/plan102/evidence_152/authoring/build_expectations.py:61` (source_read) p07_report = read_text(TASK_REPORTS["PE07"])
+- [scripts] `outputs/验收证据/plan102/evidence_152/authoring/build_expectations.py:64` (source_read) ma_report = read_text(CHANNEL_REPORTS["multi_agent"])
+- [scripts] `outputs/验收证据/plan102/evidence_152/authoring/build_expectations.py:65` (source_read) lg_report = read_text(CHANNEL_REPORTS["langgraph"])
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_a_prepare_inputs.py:58` (source_read) (EVIDENCE_150 / "PE07" / "langgraph_turn1_final_state.json").read_text(
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_a_prepare_inputs.py:85` (source_read) frozen_tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_b2_freeze_expectations.py:18` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_b2_freeze_expectations.py:57` (source_read) p.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_b2_freeze_expectations.py:64` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_b2_freeze_expectations.py:65` (source_read) snapshot = (HERE / block["snapshot"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_b2_freeze_expectations.py:85` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_b2_freeze_expectations.py:86` (source_read) snapshot = (HERE / block["snapshot"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_b_followup_compare.py:24` (source_read) data = json.loads(EXPECTATIONS.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_b_followup_compare.py:47` (source_read) snap = json.loads((HERE / task_block["snapshot"]).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_b_followup_compare.py:105` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_b_followup_compare.py:126` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_b_followup_compare.py:148` (source_read) report = (HERE / source_task["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_c_reuse_compare.py:28` (source_read) snap = json.loads((HERE / block["snapshot"]).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_c_reuse_compare.py:105` (source_read) snap = json.loads((work / "task_memory.json").read_text(encoding="utf-8")).get(t2_id)
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_c_reuse_compare.py:148` (source_read) exp = json.loads(EXPECTATIONS.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_c_reuse_compare.py:149` (source_read) plan101 = json.loads(PLAN101_EXPECTATIONS.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_common.py:186` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_common.py:200` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_common.py:273` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_common.py:381` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_common.py:388` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_common.py:395` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_d2_adjudication_prepare.py:13` (source_read) packet = json.loads((BLIND / "blind_review_packet.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_d2_adjudication_prepare.py:14` (source_read) e1 = json.loads((BLIND / "evaluator_1.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_d2_adjudication_prepare.py:15` (source_read) e2 = json.loads((BLIND / "evaluator_2.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_d_blind_prepare.py:19` (source_read) snap = json.loads(snapshot_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_d_blind_prepare.py:39` (source_read) "report": (INPUTS / "PE02" / "backend_turn1_report.md").read_text(encoding="utf-8"),
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_d_blind_prepare.py:43` (source_read) "report": (INPUTS / "PE07" / "backend_turn1_report.md").read_text(encoding="utf-8"),
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_d_blind_prepare.py:47` (source_read) "report": (INPUTS / "PE07" / "langgraph_turn1_report.md").read_text(encoding="utf-8"),
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_d_blind_prepare.py:55` (source_read) answers_doc = json.loads((RESULTS / "followup_answers.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_e_verify.py:19` (source_read) return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_smoke.py:17` (source_read) exp = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_smoke.py:21` (source_read) snap = json.loads((HERE / task["snapshot"]).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan102/evidence_152/p152_smoke.py:37` (source_read) report = (HERE / task["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_b_freeze_expectations.py:37` (source_read) def read_text(path: Path) -> str:
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_b_freeze_expectations.py:38` (source_read) return path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_b_freeze_expectations.py:47` (source_read) exp = json.loads(read_text(AUTHOR))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_b_freeze_expectations.py:53` (source_read) reports[task] = read_text(HERE / "inputs" / task / "backend_turn1_report.md")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_b_freeze_expectations.py:82` (source_read) orig_snap = json.loads(read_text(HERE / "inputs" / task / "backend_turn1_snapshot.json"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_b_freeze_expectations.py:95` (source_read) snap = json.loads(read_text(snap_path))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_b_freeze_expectations.py:103` (source_read) dossier_text = read_text(dossier_path)
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_b_freeze_expectations.py:178` (source_read) if val and norm(val) in norm("".join(read_text(p) for p in (HERE / "inputs" / "dossier" / task).glob("*.md"))):
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_b_freeze_expectations.py:186` (source_read) own_dump = reports[task] + read_text(HERE / "inputs" / task / "backend_turn1_snapshot.json")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_b_freeze_expectations.py:187` (source_read) other_dump = reports[other] + read_text(HERE / "inputs" / other / "backend_turn1_snapshot.json")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_b_freeze_expectations.py:221` (source_read) if norm(term) in norm(read_text(HERE / "inputs" / "PE07" / "langgraph_turn1_report.md")):
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_b_freeze_expectations.py:226` (source_read) snap = json.loads(read_text(HERE / rel))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_c2_rerun_evidence_item.py:22` (source_read) exp = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_c2_rerun_evidence_item.py:39` (source_read) snap = json.loads((HERE / snap_rel).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_c2_rerun_evidence_item.py:58` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_c_followup_run.py:31` (source_read) return json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_c_followup_run.py:35` (source_read) return json.loads((EVIDENCE_152 / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_c_followup_run.py:55` (source_read) snap = json.loads(snap_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_c_followup_run.py:137` (source_read) report_text = report_path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_c_followup_run.py:164` (source_read) report_text = (HERE / report_path).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_common.py:169` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_common.py:183` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_common.py:275` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_common.py:282` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_common.py:298` (source_read) return (HERE / "inputs" / task / name).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_common.py:388` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_d_faults.py:26` (source_read) return json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_d_faults.py:30` (source_read) return json.loads((EVIDENCE_152 / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_d_faults.py:106` (source_read) for line in path.read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_d_faults.py:131` (source_read) pe02_report = (HERE / "inputs" / "PE02" / "backend_turn1_report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_d_faults.py:132` (source_read) pe07_report = (HERE / "inputs" / "PE07" / "backend_turn1_report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_d_faults.py:203` (source_read) backup_contents = {name: (work / name).read_text(encoding="utf-8", errors="replace")[:60] for name in backups}
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_d_faults.py:205` (source_read) new_store = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_d_faults.py:433` (source_read) frozen_tasks = json.loads((HERE / "inputs" / "frozen_tasks.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_d_faults.py:448` (source_read) log_text = (work / "fault_write_failure.log").read_text(encoding="utf-8", errors="replace") if (work / "fault_write_failure.log").is_file() else ""
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_d_faults.py:485` (source_read) store_after = json.loads((work / "task_memory.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_e_dialogue.py:21` (source_read) exp = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_e_dialogue.py:49` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_f_channels.py:18` (source_read) exp = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_f_channels.py:19` (source_read) exp102 = json.loads((EVIDENCE_152 / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_f_channels.py:31` (source_read) snap = json.loads((HERE / snap_name).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_f_channels.py:38` (source_read) snap = json.loads((HERE / snap_paths[channel]).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_f_channels.py:59` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_f_channels.py:129` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_g2_adjudication_prepare.py:23` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_g3_supplement_prepare.py:16` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_g4_adjudication_supplement_prepare.py:23` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_g_blind_prepare.py:20` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_h_verify.py:27` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan103/evidence_153/p153_h_verify.py:562` (source_read) gate1_text = gate1_path.read_text(encoding="utf-8", errors="replace") if gate1_path.is_file() else ""
+- [scripts] `outputs/验收证据/plan104/evidence_154/authoring/_validate_sessions.py:23` (source_read) reports = {t: p.read_text(encoding="utf-8") for t, p in report_paths.items()}
+- [scripts] `outputs/验收证据/plan104/evidence_154/authoring/_validate_sessions.py:24` (source_read) snapshots = {t: p.read_text(encoding="utf-8") for t, p in snapshot_paths.items()}
+- [scripts] `outputs/验收证据/plan104/evidence_154/authoring/_validate_sessions.py:27` (source_read) dossiers[task] = "\n".join(p.read_text(encoding="utf-8") for p in paths)
+- [scripts] `outputs/验收证据/plan104/evidence_154/authoring/_validate_sessions.py:29` (source_read) data = json.loads(SESSIONS_PATH.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan104/evidence_154/authoring/_validate_sessions.py:270` (source_read) frozen = (INPUTS / "frozen_tasks.json").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan104/evidence_154/p154_b_freeze_sessions.py:31` (source_read) data = json.loads(AUTHOR.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan104/evidence_154/p154_b_freeze_sessions.py:33` (source_read) reports = {t: (INPUTS / t / "backend_turn1_report.md").read_text(encoding="utf-8") for t in ("PE02", "PE07")}
+- [scripts] `outputs/验收证据/plan104/evidence_154/p154_b_freeze_sessions.py:34` (source_read) snaps = {t: (INPUTS / t / "backend_turn1_snapshot.json").read_text(encoding="utf-8") for t in ("PE02", "PE07")}
+- [scripts] `outputs/验收证据/plan104/evidence_154/p154_b_freeze_sessions.py:38` (source_read) p.read_text(encoding="utf-8") for p in sorted((INPUTS / "dossier" / t).glob("*.md"))
+- [scripts] `outputs/验收证据/plan104/evidence_154/p154_common.py:147` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan104/evidence_154/p154_common.py:219` (source_read) return (HERE / "inputs" / task / "backend_turn1_report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan104/evidence_154/p154_d_score.py:17` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan104/evidence_154/p154_e_verify.py:13` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan105/evidence_155/authoring/_validate_sessions.py:39` (source_read) def read_text(path: Path) -> str:
+- [scripts] `outputs/验收证据/plan105/evidence_155/authoring/_validate_sessions.py:40` (source_read) return path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan105/evidence_155/authoring/_validate_sessions.py:48` (source_read) report = read_text(meta["report"])
+- [scripts] `outputs/验收证据/plan105/evidence_155/authoring/_validate_sessions.py:52` (source_read) dossier_text = "\n".join(read_text(p) for p in dossiers)
+- [scripts] `outputs/验收证据/plan105/evidence_155/authoring/_validate_sessions.py:57` (source_read) source_blobs[f"{task}/snapshot"] = read_text(meta["snapshot"])
+- [scripts] `outputs/验收证据/plan105/evidence_155/authoring/_validate_sessions.py:59` (source_read) source_blobs["frozen_tasks"] = read_text(frozen)
+- [scripts] `outputs/验收证据/plan105/evidence_155/authoring/_validate_sessions.py:61` (source_read) source_blobs[f"inputs/{p.name}"] = read_text(p)
+- [scripts] `outputs/验收证据/plan105/evidence_155/authoring/_validate_sessions.py:73` (source_read) data = json.loads(read_text(SESSIONS_PATH))
+- [scripts] `outputs/验收证据/plan105/evidence_155/p105_b_freeze_sessions.py:31` (source_read) data = json.loads(AUTHOR.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan105/evidence_155/p105_b_freeze_sessions.py:33` (source_read) reports = {t: (INPUTS / t / "backend_turn1_report.md").read_text(encoding="utf-8") for t in ("PE02", "PE07")}
+- [scripts] `outputs/验收证据/plan105/evidence_155/p105_b_freeze_sessions.py:34` (source_read) snaps = {t: (INPUTS / t / "backend_turn1_snapshot.json").read_text(encoding="utf-8") for t in ("PE02", "PE07")}
+- [scripts] `outputs/验收证据/plan105/evidence_155/p105_b_freeze_sessions.py:38` (source_read) p.read_text(encoding="utf-8") for p in sorted((INPUTS / "dossier" / t).glob("*.md"))
+- [scripts] `outputs/验收证据/plan105/evidence_155/p105_c_driver.py:43` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan105/evidence_155/p105_common.py:147` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan105/evidence_155/p105_common.py:222` (source_read) return (HERE / "inputs" / task / "backend_turn1_report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan105/evidence_155/p105_d_score.py:17` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan105/evidence_155/p105_e_verify.py:14` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan105/evidence_155/p105_g_audit.py:26` (source_read) data = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan105/evidence_184/add_sensitivity.py:44` (source_read) rows=json.loads((here/f'results/pass{pno}/answers.json').read_text(encoding='utf-8'))['rows']
+- [scripts] `outputs/验收证据/plan105/evidence_184/build_metric_audit.py:29` (source_read) score = json.loads((OLD / 'score_result.json').read_text(encoding='utf-8'))
+- [scripts] `outputs/验收证据/plan105/evidence_184/build_metric_audit.py:30` (source_read) oldbase = json.loads((OLD / 'baseline_score.json').read_text(encoding='utf-8'))
+- [scripts] `outputs/验收证据/plan105/evidence_184/build_metric_audit.py:31` (source_read) plan104 = json.loads((ROOT / 'outputs/plan104/evidence_154/baseline_result.json').read_text(encoding='utf-8'))
+- [scripts] `outputs/验收证据/plan105/evidence_184/build_metric_audit.py:32` (source_read) sessions = json.loads((OLD / 'sessions.json').read_text(encoding='utf-8'))['sessions']
+- [scripts] `outputs/验收证据/plan105/evidence_184/build_metric_audit.py:86` (source_read) rows = json.loads((OLD / f'results/pass{pno}/answers.json').read_text(encoding='utf-8'))['rows']
+- [scripts] `outputs/验收证据/plan105/evidence_184/build_metric_audit.py:157` (source_read) rows = json.loads((OLD / f'results/pass{pno}/answers.json').read_text(encoding='utf-8'))['rows']
+- [scripts] `outputs/验收证据/plan105/evidence_184/build_metric_audit.py:177` (source_read) rows = json.loads((OLD / f'results/pass{pno}/answers.json').read_text(encoding='utf-8'))['rows']
+- [scripts] `outputs/验收证据/plan105/evidence_184/build_metric_audit.py:185` (source_read) comp_audit['pass2_len_values'] = [len(r['answer'].strip()) for r in json.loads((OLD / 'results/pass2/answers.json').read_text(encoding='utf-8'))['rows'] if len(r['answer'].strip()) > 120]
+- [scripts] `outputs/验收证据/plan105/evidence_186/p105_c_driver.py:43` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan105/evidence_186/p105_common.py:147` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan105/evidence_186/p105_common.py:222` (source_read) return (HERE / "inputs" / task / "backend_turn1_report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan105/evidence_186/p105_d_score.py:17` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan105/evidence_186/p105_e_verify.py:20` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan106/evidence_156/acceptance/p106_gate2_fixed_set.py:37` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+- [scripts] `outputs/验收证据/plan106/evidence_156/acceptance/p106_gate2_fixed_set.py:44` (source_read) data = json.loads((W / name).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan106/evidence_156/acceptance/p106_gate2_fixed_set.py:52` (source_read) hard = json.loads((W / "hard_product_answers.json").read_text(encoding="utf-8"))["H26"]
+- [scripts] `outputs/验收证据/plan106/evidence_156/p106_a_timeline_run.py:87` (source_read) tasks = json.loads((HERE / "inputs" / "frozen_tasks.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_158/p108_a_pe02_run.py:87` (source_read) tasks = json.loads((HERE / "inputs" / "frozen_tasks.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_158/p108_a_pe02_run.py:95` (source_read) exp = json.loads((HERE / "inputs" / "expectations_pe02.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_158/p108_a_pe02_run.py:174` (source_read) timeline = json.loads(latest.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_158/p108_b_summary.py:12` (source_read) timeline = json.loads((HERE / "timeline.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_158/p152_common.py:186` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_158/p152_common.py:200` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_158/p152_common.py:273` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_158/p152_common.py:381` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_158/p152_common.py:388` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_158/p152_common.py:395` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_b_followup_compare.py:24` (source_read) data = json.loads(EXPECTATIONS.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_b_followup_compare.py:47` (source_read) snap = json.loads((HERE / task_block["snapshot"]).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_b_followup_compare.py:105` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_b_followup_compare.py:126` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_b_followup_compare.py:148` (source_read) report = (HERE / source_task["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_c_reuse_compare.py:28` (source_read) snap = json.loads((HERE / block["snapshot"]).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_c_reuse_compare.py:105` (source_read) snap = json.loads((work / "task_memory.json").read_text(encoding="utf-8")).get(t2_id)
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_c_reuse_compare.py:148` (source_read) exp = json.loads(EXPECTATIONS.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_c_reuse_compare.py:149` (source_read) plan101 = json.loads(PLAN101_EXPECTATIONS.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_common.py:186` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_common.py:200` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_common.py:273` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_common.py:381` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_common.py:388` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_common.py:395` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p152_e_verify.py:19` (source_read) return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p153_c_followup_run.py:31` (source_read) return json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p153_c_followup_run.py:35` (source_read) return json.loads((EVIDENCE_152 / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p153_c_followup_run.py:55` (source_read) snap = json.loads(snap_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p153_c_followup_run.py:137` (source_read) report_text = report_path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p153_c_followup_run.py:164` (source_read) report_text = (HERE / report_path).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p153_common.py:169` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p153_common.py:183` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p153_common.py:275` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p153_common.py:282` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p153_common.py:298` (source_read) return (HERE / "inputs" / task / name).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan108/evidence_161/fixed_materials/scripts/p153_common.py:388` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/p110_fixed_materials_run.py:156` (source_read) exp = json.loads(exp_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/p110_fixed_materials_run.py:171` (source_read) snap = json.loads(snap_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/p110_fixed_materials_run.py:177` (source_read) task_cfg = json.loads((ROOT / "multi_agents" / "task.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/p110_fixed_materials_run.py:223` (source_read) report_text = report_path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_b_followup_compare.py:24` (source_read) data = json.loads(EXPECTATIONS.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_b_followup_compare.py:47` (source_read) snap = json.loads((HERE / task_block["snapshot"]).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_b_followup_compare.py:105` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_b_followup_compare.py:126` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_b_followup_compare.py:148` (source_read) report = (HERE / source_task["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_c_reuse_compare.py:28` (source_read) snap = json.loads((HERE / block["snapshot"]).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_c_reuse_compare.py:105` (source_read) snap = json.loads((work / "task_memory.json").read_text(encoding="utf-8")).get(t2_id)
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_c_reuse_compare.py:148` (source_read) exp = json.loads(EXPECTATIONS.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_c_reuse_compare.py:149` (source_read) plan101 = json.loads(PLAN101_EXPECTATIONS.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_common.py:186` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_common.py:200` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_common.py:273` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_common.py:381` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_common.py:388` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_common.py:395` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p152_e_verify.py:19` (source_read) return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p153_c_followup_run.py:31` (source_read) return json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p153_c_followup_run.py:35` (source_read) return json.loads((EVIDENCE_152 / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p153_c_followup_run.py:55` (source_read) snap = json.loads(snap_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p153_c_followup_run.py:137` (source_read) report_text = report_path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p153_c_followup_run.py:164` (source_read) report_text = (HERE / report_path).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p153_common.py:169` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p153_common.py:183` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p153_common.py:275` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p153_common.py:282` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p153_common.py:298` (source_read) return (HERE / "inputs" / task / name).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/fixed_materials/scripts/p153_common.py:388` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/p110_fixed_materials_run.py:156` (source_read) exp = json.loads(exp_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/p110_fixed_materials_run.py:171` (source_read) snap = json.loads(snap_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/p110_fixed_materials_run.py:177` (source_read) task_cfg = json.loads((ROOT / "multi_agents" / "task.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan108/evidence_161/task4/p110_fixed_materials_run.py:223` (source_read) report_text = report_path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_b_followup_compare.py:24` (source_read) data = json.loads(EXPECTATIONS.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_b_followup_compare.py:47` (source_read) snap = json.loads((HERE / task_block["snapshot"]).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_b_followup_compare.py:105` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_b_followup_compare.py:126` (source_read) report = (HERE / block["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_b_followup_compare.py:148` (source_read) report = (HERE / source_task["report"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_c_reuse_compare.py:28` (source_read) snap = json.loads((HERE / block["snapshot"]).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_c_reuse_compare.py:105` (source_read) snap = json.loads((work / "task_memory.json").read_text(encoding="utf-8")).get(t2_id)
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_c_reuse_compare.py:148` (source_read) exp = json.loads(EXPECTATIONS.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_c_reuse_compare.py:149` (source_read) plan101 = json.loads(PLAN101_EXPECTATIONS.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_common.py:186` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_common.py:200` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_common.py:273` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_common.py:381` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_common.py:388` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_common.py:395` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p152_e_verify.py:19` (source_read) return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p153_c_followup_run.py:31` (source_read) return json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p153_c_followup_run.py:35` (source_read) return json.loads((EVIDENCE_152 / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p153_c_followup_run.py:55` (source_read) snap = json.loads(snap_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p153_c_followup_run.py:137` (source_read) report_text = report_path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p153_c_followup_run.py:164` (source_read) report_text = (HERE / report_path).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p153_common.py:169` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p153_common.py:183` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p153_common.py:275` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p153_common.py:282` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p153_common.py:298` (source_read) return (HERE / "inputs" / task / name).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan110/evidence_160/fixed_materials/scripts/p153_common.py:388` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan110/evidence_160/p110_controlled_faults.py:163` (source_read) item["result"] = json.loads(out_json.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p110_faults_compare.py:12` (source_read) return json.loads((HERE / f"controlled_faults_{phase}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p110_fixed_materials_compare.py:78` (source_read) exp = json.loads(EXP_PATH.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p110_fixed_materials_compare.py:83` (source_read) ph: json.loads((HERE / "fixed_materials_results" / f"{ph}_rows.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p110_fixed_materials_compare.py:138` (source_read) ph: json.loads((HERE / f"controlled_faults_{ph}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p110_fixed_materials_run.py:156` (source_read) exp = json.loads(exp_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p110_fixed_materials_run.py:171` (source_read) snap = json.loads(snap_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p110_fixed_materials_run.py:177` (source_read) task_cfg = json.loads((ROOT / "multi_agents" / "task.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p110_fixed_materials_run.py:223` (source_read) report_text = report_path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan110/evidence_160/p110_real_pe02.py:83` (source_read) tasks = json.loads((HERE / "fixed_materials" / "inputs" / "frozen_tasks.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p110_real_pe02.py:149` (source_read) store = json.loads((work / "task_memory.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p110_real_pe02.py:182` (source_read) log_text = (work / "backend.log").read_text(encoding="utf-8", errors="replace") if (work / "backend.log").is_file() else ""
+- [scripts] `outputs/验收证据/plan110/evidence_160/p110_real_pe02.py:207` (source_read) timeline = json.loads(latest.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p152_common.py:186` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p152_common.py:200` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p152_common.py:273` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan110/evidence_160/p152_common.py:381` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan110/evidence_160/p152_common.py:388` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan110/evidence_160/p152_common.py:395` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan110/evidence_160/p153_common.py:169` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p153_common.py:183` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan110/evidence_160/p153_common.py:275` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan110/evidence_160/p153_common.py:282` (source_read) text = log_path.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan110/evidence_160/p153_common.py:298` (source_read) return (HERE / "inputs" / task / name).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan110/evidence_160/p153_common.py:388` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan112/evidence_169/scripts/p164_common.py:140` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan112/evidence_169/scripts/p164_common.py:154` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan112/evidence_169/scripts/p164_run.py:25` (source_read) return json.loads((base / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan112/evidence_169/scripts/p164_run.py:37` (source_read) snap = json.loads(snap_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan112/evidence_169/scripts/p164_run.py:49` (source_read) report_text = report_path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan112/evidence_169/scripts/p164_run.py:75` (source_read) report_text = report_path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan116/evidence_179/scripts/build_blind_116.py:18` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan116/evidence_179/scripts/build_blind_116.py:42` (source_read) dossier_docs.append({"name": doc_path.name, "text": doc_path.read_text(encoding="utf-8")})
+- [scripts] `outputs/验收证据/plan116/evidence_179/scripts/collect_blind.py:17` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan116/evidence_179/scripts/exam_common.py:232` (source_read) result = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan116/evidence_179/scripts/pair_scores.py:22` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan116/evidence_179/scripts/run_case_worker.py:199` (source_read) args = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan116/evidence_179/scripts/run_role_eval.py:58` (source_read) exp = json.loads(exp_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan116/evidence_179/scripts/run_role_eval.py:65` (source_read) model_identity = json.loads(model_identity_file.read_text(encoding="utf-8")).get("model") or model_identity
+- [scripts] `outputs/验收证据/plan116/evidence_179/scripts/run_role_eval.py:125` (source_read) candidate = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan116/evidence_180/scripts/exam_common.py:232` (source_read) result = json.loads(out_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan116/evidence_180/scripts/p164_common.py:140` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan116/evidence_180/scripts/p164_common.py:154` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan116/evidence_180/scripts/p164_run.py:25` (source_read) return json.loads((base / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan116/evidence_180/scripts/p164_run.py:37` (source_read) snap = json.loads(snap_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan116/evidence_180/scripts/p164_run.py:49` (source_read) report_text = report_path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan116/evidence_180/scripts/p164_run.py:75` (source_read) report_text = report_path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan116/evidence_180/scripts/run_case_worker.py:199` (source_read) args = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan116/evidence_180/scripts/run_pe02_smoke.py:19` (source_read) tasks = json.loads((frozen / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan118/evidence_170/p143_c_e2e_backend_multi_agent.py:34` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan118/evidence_170/p143_c_e2e_backend_multi_agent.py:96` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan118/evidence_170/p143_c_e2e_backend_multi_agent.py:279` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan118/evidence_170/p143_c_e2e_backend_multi_agent.py:328` (source_read) data = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan118/evidence_170/p143_d_e2e_langgraph.py:35` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan118/evidence_170/p143_d_e2e_langgraph.py:342` (source_read) template = json.loads((ROOT / "multi_agents" / "task.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan118/evidence_170/p170_direct_costs.py:32` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan118/evidence_170/p170_direct_costs.py:90` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan118/evidence_170/p170_direct_costs.py:228` (source_read) payload = json.loads(Path(args.args_file).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan118/evidence_170/p170_verify.py:18` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan118/evidence_170/p170_verify.py:23` (source_read) def read_text(name: str) -> str:
+- [scripts] `outputs/验收证据/plan118/evidence_170/p170_verify.py:25` (source_read) return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+- [scripts] `outputs/验收证据/plan118/evidence_170/p170_verify.py:238` (source_read) data = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan118/evidence_170/p170_verify.py:245` (source_read) test_log = read_text("deterministic_tests_stdout.txt")
+- [scripts] `outputs/验收证据/plan118/evidence_170/p170_verify.py:265` (source_read) memory_log = read_text("memory_tests_stdout.txt")
+- [scripts] `outputs/验收证据/plan118/evidence_170/p170_verify.py:271` (source_read) full_log = read_text("full_tests_stdout.txt")
+- [scripts] `outputs/验收证据/plan119/evidence_177/diagnose_prompt_variant.py:64` (source_read) exp = json.loads((ROOT / "outputs/plan116/evidence_176/exam_frozen/expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan119/evidence_177/diagnose_role_responses.py:59` (source_read) exp = json.loads((ROOT / "outputs/plan116/evidence_176/exam_frozen/expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_120/prepare_samples.py:58` (source_read) payload = json.loads(SOURCE.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_120/run_120.py:59` (source_read) payload = json.loads(SAMPLES_PATH.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_120/run_120.py:64` (source_read) output = (OUT / "pytest_11_files.output.txt").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_120/run_120.py:67` (source_read) .read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_120/run_120.py:79` (source_read) full_text = full_output.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_120/run_120.py:82` (source_read) .read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_120/run_120.py:103` (source_read) call = json.loads(call_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_120/run_120.py:200` (source_read) call = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_120/run_120.py:277` (source_read) freeze = json.loads((OUT / "freeze_120.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_122/run_122.py:69` (source_read) payload = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_122/run_122.py:213` (source_read) prior = json.loads((E121 / "final_summary.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_122/run_122.py:225` (source_read) {"path": existing[0], "payload": json.loads(existing[0].read_text(encoding="utf-8"))},
+- [scripts] `outputs/验收证据/plan80/evidence_123/adjudicate_123.py:42` (source_read) for row in json.loads((frozen / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan80/evidence_123/adjudicate_123.py:46` (source_read) report = (OUT / "work" / "p80a" / "P80A_PE05_on" / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_123/assemble_123.py:37` (source_read) batch = json.loads((OUT / "work" / "p80a" / "batch_80a.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_123/assemble_123.py:38` (source_read) gate = json.loads((OUT / "stage4_gate.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_123/assemble_123.py:40` (source_read) (OUT / "pipeline_eval" / "p80a" / "evaluator_results.json").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_123/assemble_123.py:42` (source_read) mapping = json.loads((OUT / "mapping" / "p80a.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_123/assemble_123.py:43` (source_read) adj = json.loads((OUT / "adjudication" / "result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_123/assemble_123.py:85` (source_read) (OUT / "acceptance_p79a.json").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_123/assemble_123.py:88` (source_read) (OUT / "acceptance_p79a.json").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_123/assemble_123.py:91` (source_read) (OUT / "acceptance_p79a.json").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_123/assemble_123.py:94` (source_read) (OUT / "acceptance_p79a.json").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_123/assemble_123.py:99` (source_read) (OUT / "acceptance_p79a.json").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_123/assemble_123.py:102` (source_read) (OUT / "acceptance_p79a.json").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_123/diagnose_123.py:44` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan80/evidence_123/diagnose_123.py:45` (source_read) mapping = json.loads((OUT / "mapping" / "p80a.json").read_text(encoding="utf-8"))["consensus"]
+- [scripts] `outputs/验收证据/plan80/evidence_123/diagnose_123.py:47` (source_read) (OUT / "pipeline_eval" / "p80a" / "evaluator_results.json").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_123/diagnose_123.py:53` (source_read) report = (WORK / OUT_ROOT / unit / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_123/diagnose_123.py:54` (source_read) meta = json.loads((WORK / OUT_ROOT / unit / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_123/gate_123.py:46` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
+- [scripts] `outputs/验收证据/plan80/evidence_123/gate_123.py:48` (source_read) report = report_path.read_text(encoding="utf-8") if report_path.is_file() else ""
+- [scripts] `outputs/验收证据/plan80/evidence_123/gate_123.py:63` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.is_file() else {}
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_f_batch_p80.py:131` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_f_batch_p80.py:133` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_g_pipeline_evaluators_p80.py:109` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_g_pipeline_evaluators_p80.py:113` (source_read) report = (WORK / out_root / unit / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_h_compute_p80.py:145` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_h_compute_p80.py:146` (source_read) ratings = json.loads(eval_path.read_text(encoding="utf-8"))["consensus"]
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_h_compute_p80.py:147` (source_read) mappings = json.loads(mapping_path.read_text(encoding="utf-8"))["consensus"]
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_h_compute_p80.py:161` (source_read) meta = json.loads((unit_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_h_compute_p80.py:162` (source_read) report = (unit_dir / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_h_compute_p80.py:171` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_h_compute_p80_r2.py:153` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_h_compute_p80_r2.py:154` (source_read) ratings = json.loads(eval_path.read_text(encoding="utf-8"))["consensus"]
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_h_compute_p80_r2.py:155` (source_read) mappings = json.loads(mapping_path.read_text(encoding="utf-8"))["consensus"]
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_h_compute_p80_r2.py:169` (source_read) meta = json.loads((unit_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_h_compute_p80_r2.py:170` (source_read) report = (unit_dir / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_h_compute_p80_r2.py:179` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_i_mapping_p80.py:73` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan80/evidence_123/p150_i_mapping_p80.py:77` (source_read) meta = json.loads((WORK / out_root / unit / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan80/evidence_124/recount.py:59` (source_read) report = (WORK / f"P80A_{unit}" / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_a_audit_product_diff.py:63` (source_read) data = json.loads(path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_a_audit_product_diff.py:80` (source_read) data = json.loads(path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_a_audit_product_diff.py:154` (source_read) explained = json.loads(explained_path.read_text(encoding="utf-8")) if explained_path.is_file() else {}
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_b_plan_only.py:61` (source_read) meta = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_b_plan_only.py:134` (source_read) units[task] = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_b_plan_only.py:237` (source_read) previous = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_c_gate_mapping.py:101` (source_read) tasks = {task["task_id"]: task for task in json.loads((FROZEN_V5 / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_c_gate_mapping.py:104` (source_read) unit = json.loads((OUT / "plan" / f"{task_id}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_d_gate_verdict.py:33` (source_read) plan_summary = json.loads((OUT / "plan_summary.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_d_gate_verdict.py:34` (source_read) mapping = json.loads((OUT / "mapping.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_d_gate_verdict.py:35` (source_read) tasks = {task["task_id"]: task for task in json.loads((FROZEN_V5 / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_d_gate_verdict.py:47` (source_read) unit = json.loads((OUT / "plan" / f"{task_id}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_e_manifest.py:42` (source_read) v6_manifest = json.loads((v6_frozen / "manifest.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_h_batch.py:55` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_h_batch.py:57` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_i_mapping_v5.py:97` (source_read) tasks = {task["task_id"]: task for task in json.loads((FROZEN_V5 / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_i_mapping_v5.py:100` (source_read) meta = json.loads((WORK / f"P81V5_{task_id}_on" / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_j_evaluators_v5.py:127` (source_read) tasks = json.loads((FROZEN_V5 / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_j_evaluators_v5.py:130` (source_read) report = (WORK / f"P81V5_{task['task_id']}_on" / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_k_compute_v5.py:144` (source_read) tasks = json.loads((FROZEN_V5 / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_k_compute_v5.py:145` (source_read) ratings = json.loads(eval_path.read_text(encoding="utf-8"))["consensus"]
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_k_compute_v5.py:146` (source_read) mappings = json.loads(mapping_path.read_text(encoding="utf-8"))["consensus"]
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_k_compute_v5.py:147` (source_read) batch = json.loads(batch_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_k_compute_v5.py:162` (source_read) meta = json.loads((unit_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_k_compute_v5.py:163` (source_read) report = (unit_dir / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_k_compute_v5.py:172` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_k_compute_v5.py:277` (source_read) meta = json.loads((WORK / f"{PREFIX}_{tid}_on" / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_l_mapping_v6.py:97` (source_read) tasks = {task["task_id"]: task for task in json.loads((FROZEN_V6 / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_l_mapping_v6.py:100` (source_read) meta = json.loads((WORK / f"P81V6_{task_id}_on" / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_m_evaluators_v6.py:127` (source_read) tasks = json.loads((FROZEN_V6 / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_m_evaluators_v6.py:130` (source_read) report = (WORK / f"P81V6_{task['task_id']}_on" / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_n_compute_v6.py:50` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_n_compute_v6.py:51` (source_read) ratings_data = json.loads(eval_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_n_compute_v6.py:52` (source_read) mapping_data = json.loads(mapping_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_n_compute_v6.py:55` (source_read) batch = json.loads(batch_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_n_compute_v6.py:76` (source_read) meta = json.loads((unit_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_n_compute_v6.py:77` (source_read) report = (unit_dir / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_n_compute_v6.py:87` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_n_compute_v6.py:209` (source_read) meta = json.loads((WORK / f"{PREFIX}_{tid}_on" / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_n_compute_v6.py:243` (source_read) "exam_sha256": json.loads((FROZEN / "manifest.json").read_text(encoding="utf-8")).get("tasks_sha256"),
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_o_assemble_v6.py:32` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_p_diagnose_compare.py:44` (source_read) meta = json.loads((unit / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan81/evidence_125/p125_p_diagnose_compare.py:47` (source_read) body = report_body((unit / "report.md").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p125_a_audit_product_diff.py:63` (source_read) data = json.loads(path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p125_a_audit_product_diff.py:80` (source_read) data = json.loads(path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p125_a_audit_product_diff.py:154` (source_read) explained = json.loads(explained_path.read_text(encoding="utf-8")) if explained_path.is_file() else {}
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_a_replay_gate.py:58` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_a_replay_gate.py:59` (source_read) mapping = json.loads((E125 / "mapping" / "p81_v6_glm.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_a_replay_gate.py:60` (source_read) ratings = json.loads((E125 / "pipeline_eval" / "p81_v6_glm" / "evaluator_results.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_a_replay_gate.py:67` (source_read) meta = json.loads((unit / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_a_replay_gate.py:73` (source_read) "body": report_body((unit / "report.md").read_text(encoding="utf-8")),
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_b_compute_v5.py:33` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_b_compute_v5.py:34` (source_read) batch = json.loads((WORK / "batch.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_b_compute_v5.py:35` (source_read) mapping_data = json.loads((HERE / "mapping" / "p81_v5_plan82.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_b_compute_v5.py:36` (source_read) ratings_data = json.loads((HERE / "pipeline_eval" / "p81_v5_plan82" / "evaluator_results.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_b_compute_v5.py:57` (source_read) meta = json.loads((unit_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_b_compute_v5.py:58` (source_read) report = (unit_dir / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_b_compute_v5.py:67` (source_read) guard = json.loads((WORK.parent / f"runner_guard_{unit}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_c_inputs_v5.py:27` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_c_inputs_v5.py:31` (source_read) meta = json.loads((WORK / f"{PREFIX}_{tid}_on" / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_c_inputs_v5.py:39` (source_read) report = (WORK / f"{PREFIX}_{tid}_on" / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_d_assemble_v5.py:21` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_e_batch.py:55` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan82/evidence_126/p126_e_batch.py:57` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+- [scripts] `outputs/验收证据/plan83/evidence_127/p126_e_batch.py:55` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan83/evidence_127/p126_e_batch.py:57` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+- [scripts] `outputs/验收证据/plan83/evidence_127/p127_b_mapping_inputs.py:26` (source_read) tasks_doc = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/验收证据/plan83/evidence_127/p127_b_mapping_inputs.py:42` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/验收证据/plan83/evidence_127/p127_c_compute.py:22` (source_read) return json.loads(path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/验收证据/plan83/evidence_127/p127_c_compute.py:49` (source_read) report_text = report_path.read_text(encoding="utf-8") if report_path.is_file() else ""
+- [scripts] `outputs/验收证据/plan84/evidence_128/p126_e_batch.py:55` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p126_e_batch.py:57` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+- [scripts] `outputs/验收证据/plan84/evidence_128/p127_b_mapping_inputs.py:26` (source_read) tasks_doc = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p127_b_mapping_inputs.py:42` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_a_replay_gate.py:58` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_a_replay_gate.py:59` (source_read) mapping = json.loads((E125 / "mapping" / "p81_v6_glm.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_a_replay_gate.py:60` (source_read) ratings = json.loads((E125 / "pipeline_eval" / "p81_v6_glm" / "evaluator_results.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_a_replay_gate.py:67` (source_read) meta = json.loads((unit / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_a_replay_gate.py:73` (source_read) "body": report_body((unit / "report.md").read_text(encoding="utf-8")),
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_c_inputs_v5.py:27` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_c_inputs_v5.py:31` (source_read) meta = json.loads((WORK / f"{PREFIX}_{tid}_on" / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_c_inputs_v5.py:39` (source_read) report = (WORK / f"{PREFIX}_{tid}_on" / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_d_assemble_v5.py:21` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_e_compute_v5.py:38` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_e_compute_v5.py:39` (source_read) batch = json.loads((WORK / "batch.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_e_compute_v5.py:40` (source_read) mapping_data = json.loads((HERE / "mapping" / "p81_v5_plan84.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_e_compute_v5.py:41` (source_read) ratings_data = json.loads((HERE / "pipeline_eval" / "p81_v5_plan84" / "evaluator_results.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_e_compute_v5.py:63` (source_read) meta = json.loads((unit_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_e_compute_v5.py:64` (source_read) report = (unit_dir / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_e_compute_v5.py:85` (source_read) guard = json.loads((WORK.parent / f"runner_guard_{unit}.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_g_baseline_style.py:22` (source_read) return json.loads(path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_g_baseline_style.py:49` (source_read) report_text = report_path.read_text(encoding="utf-8") if report_path.is_file() else ""
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_z_audit.py:63` (source_read) data = json.loads(path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_z_audit.py:80` (source_read) data = json.loads(path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/验收证据/plan84/evidence_128/p128_z_audit.py:154` (source_read) explained = json.loads(explained_path.read_text(encoding="utf-8")) if explained_path.is_file() else {}
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_a_probe.py:67` (source_read) for line in ENV_PATH.read_text(encoding="utf-8", errors="ignore").splitlines():
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_a_probe.py:97` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_a_probe.py:107` (source_read) "report": report_body(report_path.read_text(encoding="utf-8")),
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_b_compute.py:111` (source_read) data = json.loads(path.read_text(encoding="utf-8-sig"))
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_b_compute.py:129` (source_read) data = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_b_compute.py:150` (source_read) run = json.loads((HERE / "run.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_b_compute.py:171` (source_read) facts = json.loads((unit_dir / "facts.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_b_compute.py:172` (source_read) statuses = json.loads((unit_dir / "statuses.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_b_compute.py:173` (source_read) meta = json.loads((ROOT / record["meta_path"]).read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_b_compute.py:174` (source_read) report_text = (ROOT / record["report_path"]).read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_d_residual.py:37` (source_read) for line in (ROOT / ".env").read_text(encoding="utf-8", errors="ignore").splitlines():
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_d_residual.py:55` (source_read) meta = json.loads((unit_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_d_residual.py:58` (source_read) text = (unit_dir / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan85/evidence_129/p129_d_residual.py:115` (source_read) facts = json.loads((work / "facts.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan87/evidence_131/p131_a_rerender.py:51` (source_read) report = (unit / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_a_gate.py:104` (source_read) meta = json.loads((unit / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_a_gate.py:106` (source_read) body = report_body((unit / "report.md").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_d_batch.py:63` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_d_batch.py:65` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_f_compute.py:145` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8-sig"))["tasks"]
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_f_compute.py:146` (source_read) batch = json.loads((work / args.out_root / "batch.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_f_compute.py:147` (source_read) mapping_data = json.loads((out_dir / "mapping" / "mapping_consensus.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_f_compute.py:148` (source_read) ratings_data = json.loads((out_dir / "ratings" / "ratings_consensus.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_f_compute.py:185` (source_read) meta = json.loads((unit_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_f_compute.py:186` (source_read) report = (unit_dir / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_f_compute.py:199` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_f_compute.py:409` (source_read) report = (work / args.out_root / f"{args.prefix}_{tid}_on" / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_f_compute.py:414` (source_read) report = (work / args.out_root / f"{args.prefix}_{tid}_on" / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_g_compare.py:11` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_h_recheck.py:59` (source_read) meta = json.loads((unit / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan88/evidence_132/p132_h_recheck.py:61` (source_read) body = report_body((unit / "report.md").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan89/evidence_133/p133_a_rerender.py:66` (source_read) meta = json.loads((unit / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan89/evidence_133/p133_a_rerender.py:67` (source_read) report = (unit / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_a_gate.py:75` (source_read) meta = json.loads((unit / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_a_gate.py:77` (source_read) body = report_body((unit / "report.md").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_a_gate_v2.py:84` (source_read) meta = json.loads((unit / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_a_gate_v2.py:86` (source_read) body = report_body((unit / "report.md").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_d_batch.py:63` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_d_batch.py:65` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_f_compute.py:145` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8-sig"))["tasks"]
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_f_compute.py:146` (source_read) batch = json.loads((work / args.out_root / "batch.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_f_compute.py:147` (source_read) mapping_data = json.loads((out_dir / "mapping" / "mapping_consensus.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_f_compute.py:148` (source_read) ratings_data = json.loads((out_dir / "ratings" / "ratings_consensus.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_f_compute.py:190` (source_read) meta = json.loads((unit_dir / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_f_compute.py:191` (source_read) report = (unit_dir / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_f_compute.py:204` (source_read) guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_f_compute.py:445` (source_read) report = (work / args.out_root / f"{args.prefix}_{tid}_on" / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_f_compute.py:450` (source_read) report = (work / args.out_root / f"{args.prefix}_{tid}_on" / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan90/evidence_134/p134_g_compare.py:11` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan91/evidence_135/p135_a_rerender.py:134` (source_read) meta = json.loads((unit / "meta.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan91/evidence_135/p135_a_rerender.py:135` (source_read) report = (unit / "report.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan93/evidence_136/p136_c_e2e.py:218` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan93/evidence_136/p136_c_e2e.py:229` (source_read) return json.loads(candidate.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan93/evidence_136/p136_c_e2e.py:276` (source_read) doc_texts.append(" ".join(path.read_text(encoding="utf-8").split()))
+- [scripts] `outputs/验收证据/plan93/evidence_136/p136_c_e2e.py:298` (source_read) _TASKS_RAW = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan93/evidence_136/p136_c_e2e.py:300` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan93/evidence_136/p136_c_e2e.py:323` (source_read) snapshots = json.loads(store_path.read_text(encoding="utf-8")) if store_path.is_file() else {}
+- [scripts] `outputs/验收证据/plan93/evidence_136/p136_e_verify.py:10` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan93/evidence_136/p136_e_verify.py:26` (source_read) summary = json.loads((HERE / "e2e_summary.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan93/evidence_136/p136_e_verify.py:57` (source_read) payload = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan93/evidence_136/p136_e_verify.py:135` (source_read) control = json.loads(control_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan93/evidence_137/p137_c_e2e.py:218` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan93/evidence_137/p137_c_e2e.py:229` (source_read) return json.loads(candidate.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan93/evidence_137/p137_c_e2e.py:276` (source_read) doc_texts.append(" ".join(path.read_text(encoding="utf-8").split()))
+- [scripts] `outputs/验收证据/plan93/evidence_137/p137_c_e2e.py:298` (source_read) _TASKS_RAW = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan93/evidence_137/p137_c_e2e.py:300` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan93/evidence_137/p137_c_e2e.py:323` (source_read) snapshots = json.loads(store_path.read_text(encoding="utf-8")) if store_path.is_file() else {}
+- [scripts] `outputs/验收证据/plan93/evidence_137/p137_e_verify.py:10` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan93/evidence_137/p137_e_verify.py:26` (source_read) summary = json.loads((HERE / "e2e_summary.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan93/evidence_137/p137_e_verify.py:57` (source_read) payload = json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan93/evidence_137/p137_e_verify.py:135` (source_read) control = json.loads(control_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan94/evidence_138/p138_c_multiturn_e2e.py:192` (source_read) return candidate.read_text(encoding="utf-8", errors="replace") if candidate.is_file() else ""
+- [scripts] `outputs/验收证据/plan94/evidence_138/p138_c_multiturn_e2e.py:202` (source_read) return json.loads(candidate.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan94/evidence_138/p138_c_multiturn_e2e.py:261` (source_read) len(dossier_log_path.read_text(encoding="utf-8").splitlines())
+- [scripts] `outputs/验收证据/plan94/evidence_138/p138_c_multiturn_e2e.py:275` (source_read) dossier_log_path.read_text(encoding="utf-8") if dossier_log_path.is_file() else ""
+- [scripts] `outputs/验收证据/plan94/evidence_138/p138_c_multiturn_e2e.py:288` (source_read) snapshots = json.loads(store_path.read_text(encoding="utf-8")) if store_path.is_file() else {}
+- [scripts] `outputs/验收证据/plan94/evidence_138/p138_c_multiturn_e2e.py:338` (source_read) multi = json.loads(MULTITURN.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan94/evidence_138/p138_c_multiturn_e2e.py:339` (source_read) expectations = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan94/evidence_138/p138_e_verify.py:12` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan94/evidence_138/p138_e_verify.py:37` (source_read) len([line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()])
+- [scripts] `outputs/验收证据/plan94/evidence_138/p138_e_verify.py:44` (source_read) summary = json.loads((HERE / "multiturn_summary.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan94/evidence_138/p138_e_verify.py:66` (source_read) meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
+- [scripts] `outputs/验收证据/plan94/evidence_138/p138_e_verify.py:79` (source_read) snapshot = json.loads(snap_path.read_text(encoding="utf-8")) if snap_path.is_file() else None
+- [scripts] `outputs/验收证据/plan94/evidence_138/p138_e_verify.py:94` (source_read) report = report_path.read_text(encoding="utf-8") if report_path.is_file() else ""
+- [scripts] `outputs/验收证据/plan95/evidence_139/p139_a_pilot.py:97` (source_read) evidence_text = doc_path.read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan95/evidence_139/p139_c_scenarios.py:32` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan95/evidence_139/p139_c_scenarios.py:34` (source_read) TASKS_RAW = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan95/evidence_139/p139_c_scenarios.py:120` (source_read) return len([line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()])
+- [scripts] `outputs/验收证据/plan95/evidence_139/p139_d_verify.py:9` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan95/evidence_139/p139_d_verify.py:10` (source_read) PILOT = json.loads((HERE / "threshold_pilot.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan95/evidence_139/p139_d_verify.py:14` (source_read) formal = json.loads((HERE / "scenarios_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan95/evidence_139/p139_d_verify.py:15` (source_read) baseline = json.loads((HERE / "baseline_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan96/evidence_140/p140_c_e2e_browser.py:50` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan96/evidence_140/p140_c_e2e_browser.py:332` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan96/evidence_140/p140_e_verify.py:18` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan96/evidence_140/p140_e_verify.py:23` (source_read) def read_text(name: str) -> str:
+- [scripts] `outputs/验收证据/plan96/evidence_140/p140_e_verify.py:25` (source_read) return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+- [scripts] `outputs/验收证据/plan96/evidence_140/p140_e_verify.py:40` (source_read) tsc = read_text("tsc_stdout.txt")
+- [scripts] `outputs/验收证据/plan96/evidence_140/p140_e_verify.py:41` (source_read) unit = read_text("frontend_unit_stdout.txt")
+- [scripts] `outputs/验收证据/plan96/evidence_140/p140_e_verify.py:42` (source_read) compileall = read_text("compileall_stdout.txt")
+- [scripts] `outputs/验收证据/plan96/evidence_140/p140_e_verify.py:43` (source_read) gate1 = read_text("gate1_stdout.txt")
+- [scripts] `outputs/验收证据/plan97/evidence_141/p141_a_calibrate.py:50` (source_read) spec = json.loads((HERE / "calibration_examples.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan97/evidence_141/p141_a_calibrate.py:66` (source_read) content=doc_path.read_text(encoding="utf-8"),
+- [scripts] `outputs/验收证据/plan97/evidence_141/p141_b_stub_server.py:21` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan97/evidence_141/p141_b_stub_server.py:44` (source_read) return (frozen_dir / "dossier" / task / f"{doc_id}.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan97/evidence_141/p141_c_scenarios.py:34` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan97/evidence_141/p141_c_scenarios.py:133` (source_read) return len([line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()])
+- [scripts] `outputs/验收证据/plan97/evidence_141/p141_d_verify.py:13` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan97/evidence_141/p141_d_verify.py:14` (source_read) CALIBRATION = json.loads((HERE / "weak_threshold_pilot.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan97/evidence_141/p141_d_verify.py:15` (source_read) FORMAL = json.loads((HERE / "scenarios_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan97/evidence_141/p141_d_verify.py:16` (source_read) BASELINE = json.loads((HERE / "baseline_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan97/evidence_141/p141_d_verify.py:17` (source_read) REWRITE_OFF = json.loads((HERE / "rewrite_off_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_a_select_task.py:235` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_b_stub_server.py:21` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_b_stub_server.py:44` (source_read) return (frozen_dir / "dossier" / task / f"{doc_id}.md").read_text(encoding="utf-8")
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_c_scenarios.py:35` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_c_scenarios.py:134` (source_read) return len([line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()])
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_d_verify.py:20` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_d_verify.py:21` (source_read) CALIBRATION = json.loads((HERE / "weak_threshold_pilot.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_d_verify.py:22` (source_read) FORMAL = json.loads((HERE / "scenarios_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_d_verify.py:23` (source_read) BASELINE = json.loads((HERE / "baseline_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_d_verify.py:24` (source_read) REWRITE_OFF = json.loads((HERE / "rewrite_off_result.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_d_verify.py:26` (source_read) FULL = json.loads(FULL_PATH.read_text(encoding="utf-8")) if FULL_PATH.is_file() else None
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_d_verify.py:111` (source_read) _GATE1_TEXT = _GATE1_PATH.read_text(encoding="utf-8", errors="replace") if _GATE1_PATH.is_file() else ""
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_d_verify.py:121` (source_read) _COMPILEALL_PATH.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_d_verify.py:145` (source_read) _AUDIT = json.loads(_AUDIT_PATH.read_text(encoding="utf-8")) if _AUDIT_PATH.is_file() else {}
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_g_full_report.py:161` (source_read) tasks = json.loads((FROZEN / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_g_full_report.py:318` (source_read) selection = json.loads(selection_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan98/evidence_142/p142_g_full_report.py:381` (source_read) row = json.loads(result_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_c_e2e_backend_multi_agent.py:34` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_c_e2e_backend_multi_agent.py:96` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_c_e2e_backend_multi_agent.py:267` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_c_e2e_backend_multi_agent.py:316` (source_read) data = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_d_e2e_langgraph.py:35` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_d_e2e_langgraph.py:303` (source_read) template = json.loads((ROOT / "multi_agents" / "task.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_e_verify.py:18` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_e_verify.py:23` (source_read) def read_text(name: str) -> str:
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_e_verify.py:25` (source_read) return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_e_verify.py:38` (source_read) gate1 = read_text("gate1_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_e_verify.py:39` (source_read) unit = read_text("frontend_unit_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_e_verify.py:40` (source_read) tsc = read_text("tsc_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_e_verify.py:41` (source_read) compileall = read_text("compileall_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_e_verify.py:42` (source_read) audit_text = read_text("audit_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_143/p143_e_verify.py:44` (source_read) related = read_text("backend_related_tests_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_c_e2e_backend_multi_agent.py:34` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_c_e2e_backend_multi_agent.py:96` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_c_e2e_backend_multi_agent.py:269` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_c_e2e_backend_multi_agent.py:318` (source_read) data = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_d_e2e_langgraph.py:35` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_d_e2e_langgraph.py:303` (source_read) template = json.loads((ROOT / "multi_agents" / "task.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_e_verify.py:18` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_e_verify.py:23` (source_read) def read_text(name: str) -> str:
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_e_verify.py:25` (source_read) return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_e_verify.py:38` (source_read) gate1 = read_text("gate1_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_e_verify.py:39` (source_read) unit = read_text("frontend_unit_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_e_verify.py:40` (source_read) tsc = read_text("tsc_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_e_verify.py:41` (source_read) compileall = read_text("compileall_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_e_verify.py:42` (source_read) audit_text = read_text("audit_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_e_verify.py:44` (source_read) related = read_text("backend_related_tests_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_h_e2e_ordinary_smoke.py:30` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_h_e2e_ordinary_smoke.py:174` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan99/evidence_145/p143_h_e2e_ordinary_smoke.py:215` (source_read) store = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_c_e2e_backend_multi_agent.py:34` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_c_e2e_backend_multi_agent.py:96` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_c_e2e_backend_multi_agent.py:267` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_c_e2e_backend_multi_agent.py:316` (source_read) data = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_d_e2e_langgraph.py:35` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_d_e2e_langgraph.py:303` (source_read) template = json.loads((ROOT / "multi_agents" / "task.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_e_verify.py:18` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_e_verify.py:23` (source_read) def read_text(name: str) -> str:
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_e_verify.py:25` (source_read) return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_e_verify.py:38` (source_read) gate1 = read_text("gate1_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_e_verify.py:39` (source_read) unit = read_text("frontend_unit_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_e_verify.py:40` (source_read) tsc = read_text("tsc_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_e_verify.py:41` (source_read) compileall = read_text("compileall_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_e_verify.py:42` (source_read) audit_text = read_text("audit_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_e_verify.py:44` (source_read) related = read_text("backend_related_tests_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_h_e2e_ordinary_smoke.py:30` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_h_e2e_ordinary_smoke.py:174` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan99/evidence_146/p143_h_e2e_ordinary_smoke.py:215` (source_read) store = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_c_e2e_backend_multi_agent.py:34` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_c_e2e_backend_multi_agent.py:96` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_c_e2e_backend_multi_agent.py:279` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_c_e2e_backend_multi_agent.py:328` (source_read) data = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_d_e2e_langgraph.py:35` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_d_e2e_langgraph.py:315` (source_read) template = json.loads((ROOT / "multi_agents" / "task.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_e_verify.py:18` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_e_verify.py:23` (source_read) def read_text(name: str) -> str:
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_e_verify.py:25` (source_read) return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_e_verify.py:38` (source_read) gate1 = read_text("gate1_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_e_verify.py:39` (source_read) unit = read_text("frontend_unit_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_e_verify.py:40` (source_read) tsc = read_text("tsc_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_e_verify.py:41` (source_read) compileall = read_text("compileall_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_e_verify.py:42` (source_read) audit_text = read_text("audit_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_e_verify.py:44` (source_read) related = read_text("backend_related_tests_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_h_e2e_ordinary_smoke.py:30` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_h_e2e_ordinary_smoke.py:174` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan99/evidence_147/p143_h_e2e_ordinary_smoke.py:215` (source_read) store = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_c_e2e_backend_multi_agent.py:34` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_c_e2e_backend_multi_agent.py:96` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_c_e2e_backend_multi_agent.py:279` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_c_e2e_backend_multi_agent.py:328` (source_read) data = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_d_e2e_langgraph.py:35` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_d_e2e_langgraph.py:315` (source_read) template = json.loads((ROOT / "multi_agents" / "task.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_e_verify.py:18` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_e_verify.py:23` (source_read) def read_text(name: str) -> str:
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_e_verify.py:25` (source_read) return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_e_verify.py:38` (source_read) gate1 = read_text("gate1_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_e_verify.py:39` (source_read) unit = read_text("frontend_unit_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_e_verify.py:40` (source_read) tsc = read_text("tsc_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_e_verify.py:41` (source_read) compileall = read_text("compileall_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_e_verify.py:42` (source_read) audit_text = read_text("audit_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_e_verify.py:44` (source_read) related = read_text("backend_related_tests_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_h_e2e_ordinary_smoke.py:30` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_h_e2e_ordinary_smoke.py:174` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan99/evidence_148/p143_h_e2e_ordinary_smoke.py:215` (source_read) store = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_c_e2e_backend_multi_agent.py:34` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_c_e2e_backend_multi_agent.py:96` (source_read) task = json.loads(source.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_c_e2e_backend_multi_agent.py:279` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_c_e2e_backend_multi_agent.py:328` (source_read) data = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_d_e2e_langgraph.py:35` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_d_e2e_langgraph.py:342` (source_read) template = json.loads((ROOT / "multi_agents" / "task.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_e_verify.py:18` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_e_verify.py:23` (source_read) def read_text(name: str) -> str:
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_e_verify.py:25` (source_read) return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_e_verify.py:38` (source_read) gate1 = read_text("gate1_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_e_verify.py:39` (source_read) unit = read_text("frontend_unit_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_e_verify.py:40` (source_read) tsc = read_text("tsc_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_e_verify.py:41` (source_read) compileall = read_text("compileall_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_e_verify.py:42` (source_read) audit_text = read_text("audit_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_e_verify.py:44` (source_read) related = read_text("backend_related_tests_stdout.txt")
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_h_e2e_ordinary_smoke.py:30` (source_read) EXPECTATIONS = json.loads((HERE / "expectations.json").read_text(encoding="utf-8"))
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_h_e2e_ordinary_smoke.py:174` (source_read) return candidate.read_text(encoding="utf-8", errors="replace")
+- [scripts] `outputs/验收证据/plan99/evidence_149/p143_h_e2e_ordinary_smoke.py:215` (source_read) store = json.loads(store_path.read_text(encoding="utf-8"))
+- [scripts] `scripts/check_file_placement.py:102` (source_read) return ((kb / "05-当前架构与数据流.md").read_text(encoding="utf-8")
+- [scripts] `scripts/check_file_placement.py:103` (source_read) + (kb / "08-代码文件放置与命名规则.md").read_text(encoding="utf-8"))
+- [scripts] `scripts/kb_check.py:86` (source_read) text = path.read_text(encoding="utf-8")
+- [scripts] `scripts/kb_check.py:103` (source_read) for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+- [scripts] `scripts/qdrant_backup.py:100` (source_read) manifest = json.loads((bdir / "manifest.json").read_text(encoding="utf-8"))
+- [scripts] `scripts/qdrant_backup.py:104` (source_read) pts = json.loads((bdir / name / "points.json").read_text(encoding="utf-8"))
+- [scripts] `scripts/qdrant_backup.py:121` (source_read) manifest = json.loads((bdir / "manifest.json").read_text(encoding="utf-8"))
+- [scripts] `scripts/qdrant_backup.py:125` (source_read) cfg = json.loads((bdir / name / "config.json").read_text(encoding="utf-8"))
+- [scripts] `scripts/qdrant_backup.py:126` (source_read) pts = json.loads((bdir / name / "points.json").read_text(encoding="utf-8"))
+- [tests] `tests/backend/test_agent_discovery.py:48` (source_read) source = (ROOT / "backend" / "server" / "app.py").read_text(encoding="utf-8")
+- [tests] `tests/backend/test_custom_logs_handler.py:20` (source_read) before = json.loads(Path(handler.log_file).read_text(encoding="utf-8"))
+- [tests] `tests/backend/test_custom_logs_handler.py:22` (source_read) after = json.loads(Path(handler.log_file).read_text(encoding="utf-8"))
+- [tests] `tests/backend/test_custom_logs_handler.py:42` (source_read) data = json.loads(Path(handler.log_file).read_text(encoding="utf-8"))
+- [tests] `tests/backend/test_custom_logs_handler.py:65` (source_read) data = json.loads(Path(handler.log_file).read_text(encoding="utf-8"))
+- [tests] `tests/backend/test_custom_logs_handler.py:83` (source_read) data = json.loads((tmp_path / "research.json").read_text(encoding="utf-8"))
+- [tests] `tests/context/golden_harness.py:322` (source_read) expected = path.read_text(encoding="utf-8")
+- [tests] `tests/context/test_event_wiring.py:126` (source_read) data = json.loads((tmp_path / "task.json").read_text(encoding="utf-8"))
+- [tests] `tests/context/test_event_wiring.py:207` (source_read) data = json.loads(Path(handler.log_file).read_text(encoding="utf-8"))
+- [tests] `tests/context/test_loop_parity.py:218` (source_read) return json.loads(path.read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan69_acceptance.py:298` (source_read) text = (out / "adjudication_pack.md").read_text(encoding="utf-8")
+- [tests] `tests/eval_scorers/test_plan69_acceptance.py:339` (source_read) items = {it["item"]: it for it in json.loads((out / "blind_pkg_part01.json").read_text(encoding="utf-8"))}
+- [tests] `tests/eval_scorers/test_plan69_acceptance.py:340` (source_read) key = json.loads((out / "blind_pkg_key.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan69_acceptance.py:400` (source_read) result = json.loads((out / "acceptance_pack_summary.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan69_acceptance.py:411` (source_read) final = json.loads((out / "acceptance_final.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:132` (source_read) summary = json.loads((tmp_path / "69A" / "p69a" / "batch_69A.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:139` (source_read) rows = json.loads((tmp_path / "69A" / "p69a" / "batch_69A.json").read_text(encoding="utf-8"))["rows"]
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:173` (source_read) summary = json.loads((tmp_path / "69B" / "p69a_pass2" / "batch_69B.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:198` (source_read) summary = json.loads((tmp_path / phase / out_root / f"batch_{phase}.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:218` (source_read) summary = json.loads((tmp_path / phase / out_root / f"batch_{phase}.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:248` (source_read) text = (ROOT / "方案" / "Plan" / "05-工作记忆评测与实现" / "69-答案覆盖检查与逐方面声明-2026-12-05.md").read_text(encoding="utf-8")
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:317` (source_read) summary = json.loads((tmp_path / "budget" / "p69a" / "batch_69A.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:328` (source_read) summary = json.loads(summary_path.read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:368` (source_read) items = json.loads((out / "blind_pkg_part01.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:376` (source_read) key = json.loads((out / "blind_pkg_key.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:379` (source_read) prompt = (out / "blind_evaluator_prompt.md").read_text(encoding="utf-8")
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:391` (source_read) key_a = json.loads((tmp_path / "a" / "blind_pkg_key.json").read_text(encoding="utf-8"))["code_to_unit"]
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:392` (source_read) key_b = json.loads((tmp_path / "b" / "blind_pkg_key.json").read_text(encoding="utf-8"))["code_to_unit"]
+- [tests] `tests/eval_scorers/test_plan69_tooling.py:412` (source_read) key = json.loads((tmp_path / "pkg" / "blind_pkg_key.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan70_tooling.py:64` (source_read) text = path.read_text(encoding="utf-8")
+- [tests] `tests/eval_scorers/test_plan70_tooling.py:163` (source_read) pkg = json.loads((out / "asked_pkg_part01.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan70_tooling.py:168` (source_read) key = json.loads((out / "asked_pkg_key.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan70_tooling.py:171` (source_read) prompt = (out / "asked_evaluator_prompt.md").read_text(encoding="utf-8")
+- [tests] `tests/eval_scorers/test_plan70_tooling.py:181` (source_read) blob = json.dumps([json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("asked_pkg_part*.json"))],
+- [tests] `tests/eval_scorers/test_plan70_tooling.py:197` (source_read) pkg = json.loads((out / "asked_pkg_part01.json").read_text(encoding="utf-8"))
+- [tests] `tests/eval_scorers/test_plan70_tooling.py:415` (source_read) pack = (tmp_path / "asked_adjudication_pack.md").read_text(encoding="utf-8")
+- [tests] `tests/eval_scorers/test_plan70_tooling.py:418` (source_read) candidates = json.loads((tmp_path / "asked_adjudication_candidates.json").read_text(encoding="utf-8"))
+- [tests] `tests/events/test_sinks.py:154` (source_read) data = json.loads(path.read_text(encoding="utf-8"))
+- [tests] `tests/mcp/test_stream_messages_zh.py:87` (source_read) tree = ast.parse(path.read_text(encoding="utf-8"))
+- [tests] `tests/mcp/test_stream_messages_zh.py:114` (source_read) tree = ast.parse(path.read_text(encoding="utf-8"))
+- [tests] `tests/multi_agents/ma_harness.py:245` (source_read) expected = path.read_text(encoding="utf-8")
+- [tests] `tests/utils/test_localization_zh.py:93` (source_read) return (ROOT / relative).read_text(encoding="utf-8")
+- [tests] `tests/utils/test_localization_zh.py:150` (source_read) tree = ast.parse(path.read_text(encoding="utf-8"))
+- [tests] `tests/utils/test_localization_zh.py:177` (source_read) text = path.read_text(encoding="utf-8")
+- [tests] `tests/utils/test_report_type_enum.py:17` (source_read) text = (ROOT / name).read_text(encoding="utf-8")
+- [tests] `tests/working_memory/test_working_memory_stability.py:273` (source_read) assert backups[0].read_text(encoding="utf-8") == "{not json"
+- [tests] `tests/working_memory/test_working_memory_stability.py:274` (source_read) stored = json.loads(path.read_text(encoding="utf-8"))
+
+## 工具指令注释（必须保留）
+
+按顶层：{'backend': 13, 'frontend': 1, 'gpt_researcher': 46, 'multi_agents': 3, 'outputs': 804, 'reranker': 1, 'scripts': 1, 'tests': 44}
+

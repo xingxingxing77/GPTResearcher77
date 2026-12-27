@@ -1,0 +1,89 @@
+[
+ {
+  "file": "gpt_researcher/config/variables/default.py",
+  "before": {
+   "doc_lines": 0,
+   "hash_lines": 84,
+   "lines": 166
+  },
+  "strip_all_docstrings": {
+   "ast_same": true,
+   "doc_lines": 0,
+   "hash_lines": 84,
+   "lines": 166,
+   "comment_reduction": 0.0
+  },
+  "strip_all_hash": {
+   "ast_same": true,
+   "doc_lines": 0,
+   "hash_lines": 11,
+   "lines": 93,
+   "comment_reduction": 0.869
+  },
+  "keep_criteria": {
+   "ast_same": true,
+   "doc_lines": 0,
+   "hash_lines": 74,
+   "lines": 156,
+   "comment_reduction": 0.119
+  }
+ },
+ {
+  "file": "gpt_researcher/context/evidence_relevance.py",
+  "before": {
+   "doc_lines": 42,
+   "hash_lines": 10,
+   "lines": 249
+  },
+  "strip_all_docstrings": {
+   "ast_same": true,
+   "doc_lines": 0,
+   "hash_lines": 10,
+   "lines": 249,
+   "comment_reduction": 0.808
+  },
+  "strip_all_hash": {
+   "ast_same": true,
+   "doc_lines": 42,
+   "hash_lines": 3,
+   "lines": 242,
+   "comment_reduction": 0.135
+  },
+  "keep_criteria": {
+   "ast_same": true,
+   "doc_lines": 41,
+   "hash_lines": 6,
+   "lines": 237,
+   "comment_reduction": 0.096
+  }
+ },
+ {
+  "file": "gpt_researcher/stages/report_writer.py",
+  "before": {
+   "doc_lines": 114,
+   "hash_lines": 41,
+   "lines": 1308
+  },
+  "strip_all_docstrings": {
+   "ast_same": true,
+   "doc_lines": 0,
+   "hash_lines": 41,
+   "lines": 1308,
+   "comment_reduction": 0.735
+  },
+  "strip_all_hash": {
+   "ast_same": true,
+   "doc_lines": 114,
+   "hash_lines": 6,
+   "lines": 1273,
+   "comment_reduction": 0.226
+  },
+  "keep_criteria": {
+   "ast_same": true,
+   "doc_lines": 103,
+   "hash_lines": 28,
+   "lines": 1268,
+   "comment_reduction": 0.155
+  }
+ }
+]
