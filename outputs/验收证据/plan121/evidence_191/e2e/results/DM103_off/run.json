@@ -1,0 +1,134 @@
+{
+ "task_id": "DM103",
+ "mode": "off",
+ "query": "岑露环肽素 Q7 强化粉每份（30 克）含环肽素 Q7 多少毫克？",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-29"
+ },
+ "started_at": "2026-12-29T20:13:20",
+ "ws": {
+  "wall_sec": 54.5,
+  "event_counts": {
+   "no_type": 1,
+   "logs": 33,
+   "report": 44,
+   "path": 1
+  },
+  "errors": [],
+  "path_output": {
+   "pdf": "outputs/task_1798546402_e72f712b3a.pdf",
+   "docx": "outputs/task_1798546402_e72f712b3a.docx",
+   "md": "outputs/task_1798546402_e72f712b3a.md",
+   "json": "outputs\\task_1798546402_e72f712b3a.json"
+  },
+  "payload": {
+   "task": "岑露环肽素 Q7 强化粉每份（30 克）含环肽素 Q7 多少毫克？",
+   "report_type": "research_report",
+   "report_source": "web",
+   "tone": "Objective",
+   "research_id": "evrel-DM103-off",
+   "session_id": "evrel-DM103-off"
+  }
+ },
+ "context_chars": 598,
+ "report_chars": 7233,
+ "relevance_event": null,
+ "task_log": "E:\\GPT Researcher\\outputs\\task_1798546402_e72f712b3a.json",
+ "facts": [
+  {
+   "id": "F1",
+   "doc": "DM103-E1",
+   "aliases": [
+    "86 毫克",
+    "86毫克"
+   ],
+   "in_context": true,
+   "in_report": true
+  },
+  {
+   "id": "F2",
+   "doc": "DM103-E1",
+   "aliases": [
+    "112 千卡",
+    "112千卡"
+   ],
+   "in_context": true,
+   "in_report": true
+  },
+  {
+   "id": "F3",
+   "doc": "DM103-E2",
+   "aliases": [
+    "12.4%",
+    "12.4％"
+   ],
+   "in_context": true,
+   "in_report": true
+  },
+  {
+   "id": "F4",
+   "doc": "DM103-E4",
+   "aliases": [
+    "18 个月",
+    "18个月"
+   ],
+   "in_context": false,
+   "in_report": false
+  },
+  {
+   "id": "F5",
+   "doc": "DM103-E4",
+   "aliases": [
+    "91%",
+    "91％"
+   ],
+   "in_context": false,
+   "in_report": false
+  },
+  {
+   "id": "F6",
+   "doc": "DM103-E5",
+   "aliases": [
+    "38 毫克",
+    "38毫克"
+   ],
+   "in_context": false,
+   "in_report": false
+  }
+ ],
+ "distractors": [
+  {
+   "id": "D1",
+   "aliases": [
+    "64 毫克",
+    "64毫克"
+   ],
+   "in_context": true,
+   "in_report": true
+  },
+  {
+   "id": "D2",
+   "aliases": [
+    "24 个月",
+    "24个月"
+   ],
+   "in_context": false,
+   "in_report": false
+  },
+  {
+   "id": "D3",
+   "aliases": [
+    "78%",
+    "78％"
+   ],
+   "in_context": false,
+   "in_report": false
+  }
+ ],
+ "facts_in_context": 3,
+ "facts_in_report": 3,
+ "facts_total": 6,
+ "distractors_in_report": 1
+}
