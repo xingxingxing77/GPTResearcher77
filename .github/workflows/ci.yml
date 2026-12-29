@@ -1,6 +1,7 @@
 # 四层持续集成（只做 CI：静态检查、单元测试、核心集成测试、完整集成测试）。
 # 第一层 静态与编译检查 / 第二层 单元测试 / 第三层 核心集成测试 / 第四层 完整集成测试。
 # 改动范围与是否触发第四层由 .github/scripts/ci-changes.sh 判定；
+# 纯文档改动（全部是 .md/.mdx/.rst/.txt 或 docs/ 下文件）时 docs_only=true，跳过全部检查层，只留 ci-gate 通过；
 # 合并门禁只有一个检查名 ci-gate（always() 汇总，成功或跳过算通过，失败或取消算失败）。
 name: CI
 
@@ -40,6 +41,7 @@ jobs:
     name: 判定改动范围与层级
     runs-on: ubuntu-latest
     outputs:
+      docs_only: ${{ steps.calc.outputs.docs_only }}
       memory: ${{ steps.calc.outputs.memory }}
       pipeline: ${{ steps.calc.outputs.pipeline }}
       multiagent: ${{ steps.calc.outputs.multiagent }}
@@ -67,6 +69,7 @@ jobs:
   layer1-static:
     name: 第一层 · 静态与编译检查
     needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -111,6 +114,7 @@ jobs:
   layer2-unit-python:
     name: 第二层 · 后端单元测试与打包验证
     needs: [changes, layer1-static]
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -138,6 +142,7 @@ jobs:
   layer2-unit-frontend:
     name: 第二层 · 前端检查、单测与构建
     needs: [changes, layer1-static]
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -164,7 +169,7 @@ jobs:
   layer3-memory-core:
     name: 第三层 · 记忆模块核心集成测试
     needs: [changes, layer2-unit-python]
-    if: needs.changes.outputs.memory == 'true' && needs.changes.outputs.full != 'true'
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.memory == 'true' && needs.changes.outputs.full != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -192,7 +197,7 @@ jobs:
   layer3-pipeline-core:
     name: 第三层 · 主流程核心集成测试
     needs: [changes, layer2-unit-python]
-    if: needs.changes.outputs.pipeline == 'true' && needs.changes.outputs.full != 'true'
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.pipeline == 'true' && needs.changes.outputs.full != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -221,7 +226,7 @@ jobs:
   layer3-multiagent-core:
     name: 第三层 · 多智能体核心集成测试
     needs: [changes, layer2-unit-python]
-    if: needs.changes.outputs.multiagent == 'true' && needs.changes.outputs.full != 'true'
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.multiagent == 'true' && needs.changes.outputs.full != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -247,7 +252,7 @@ jobs:
   layer3-backend-core:
     name: 第三层 · 后端接口核心集成测试
     needs: [changes, layer2-unit-python]
-    if: needs.changes.outputs.backend == 'true' && needs.changes.outputs.full != 'true'
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.backend == 'true' && needs.changes.outputs.full != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -274,7 +279,7 @@ jobs:
   layer4-memory-full:
     name: 第四层 · 记忆模块完整集成测试
     needs: [changes, layer2-unit-python]
-    if: needs.changes.outputs.full == 'true'
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -302,7 +307,7 @@ jobs:
   layer4-pipeline-full:
     name: 第四层 · 主流程完整集成测试
     needs: [changes, layer2-unit-python]
-    if: needs.changes.outputs.full == 'true'
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -341,7 +346,7 @@ jobs:
   layer4-multiagent-full:
     name: 第四层 · 多智能体完整集成测试
     needs: [changes, layer2-unit-python]
-    if: needs.changes.outputs.full == 'true'
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -363,7 +368,7 @@ jobs:
   layer4-backend-full:
     name: 第四层 · 后端完整集成测试
     needs: [changes, layer2-unit-python]
-    if: needs.changes.outputs.full == 'true'
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

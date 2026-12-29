@@ -6,7 +6,7 @@
 
 ## 0. 项目基本盘
 
-- 分支 `dev`；GitHub 推送规则（2026-12-26 起）：功能分支可 `git commit`、`git push`、开合并请求；`dev` 与 `main` 为受保护分支，禁止直接推送（含强推）与删除，只能经合并请求且 CI 门禁 `ci-gate` 全绿后进入。
+- 分支 `dev`；GitHub 推送规则（2026-12-26 起）：功能分支可 `git commit`、`git push`、开合并请求；`dev` 与 `main` 为受保护分支，禁止直接推送（含强推）与删除，只能经合并请求且 CI 门禁 `ci-gate` 全绿后进入。纯文档改动（全部为 `.md`/`.mdx`/`.markdown`/`.rst`/`.txt`，2026-12-30 用户规则）不触发 CI（`ci-changes.sh` 输出 `docs_only=true`，各检查层跳过，`ci-gate` 因全 skipped 通过）。
 - 主库 = 云端 Qdrant 集合 `gptr_memory_eval_v4_expanded2`（243 条）；试点库 `expanded3`（255 条）不参与主库基线。
 - 测试/脚本必须用仓库 `.venv/Scripts/python.exe`（全局 Python 缺 `json_repair`）；`NO_PROXY=localhost,127.0.0.1,::1`（不带方括号）。
 - 评测脚本在 `outputs/评测资产/长期情景记忆/v4/scripts/`（git add -f）；冻结数据在 `outputs/评测资产/长期情景记忆/v4/frozen/`（v8 考卷 300 题，SHA `23204d17…`）。关键指标读数统一在 `方案/知识库/07-指标文档.md`，原始读数与证据在 `outputs/plan*/evidence_*/`。本文和历史文档里的 `plan/XX`、`报告 XX` 仍指原编号；历史报告与知识库重构前的分阶段计划原文都用 `git show 7546866:<旧路径>` 查（2026-12-25 重构前的最后一个提交，先用 `git ls-tree -r --name-only 7546866 方案/评测指标数据` 或 `方案/Plan` 找路径）。

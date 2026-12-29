@@ -3,10 +3,11 @@
 # 输出写入 GITHUB_OUTPUT（本地调试可设 GITHUB_OUTPUT=/dev/stdout）。
 #
 # 输出：
+#   docs_only                                : 本次改动是否只有文档文件（true/false）；true 时工作流跳过全部检查层，只留 ci-gate 通过
 #   memory / pipeline / multiagent / backend : 第三层各模块是否要跑（true/false）
 #   full                                     : 是否跑第四层完整集成测试
 #   base                                     : 对比基线提交（diff 模式用；空表示无可用基线）
-#   scan                                     : gitleaks 模式 diff（只扫本次新增行）/ full（全量）
+#   scan                                     : gitleaks 模式 diff（只扫本次新增行）/ full（全量）/ none（docs_only 跳过）
 set -euo pipefail
 
 out() { echo "$1=$2" >> "${GITHUB_OUTPUT:-/dev/stdout}"; }
@@ -15,6 +16,7 @@ base=""
 scan="diff"
 full="false"
 no_base="false"
+docs_only="false"
 
 # 合并请求带 ci/full 标签 ⇒ 强制跑第四层
 if printf '%s' "${PR_LABELS:-[]}" | grep -q '"ci/full"'; then
@@ -80,6 +82,24 @@ else
   scan="full"
 fi
 
+# 纯文档提交规则：只有 pull_request / push 自动触发且改动全部是文档文件时，
+# docs_only=true，工作流跳过所有检查层（ci-gate 因全部 skipped 仍通过）。
+# 定时与手动触发保持原行为（始终跑）；没有基线时保守判 false。
+if [ "${EVENT_NAME:-}" = "pull_request" ] || [ "${EVENT_NAME:-}" = "push" ]; then
+  if [ -n "$base" ] && [ -n "$changed" ]; then
+    docs_only="true"
+    while IFS= read -r f; do
+      [ -z "$f" ] && continue
+      case "$f" in
+        *.md|*.mdx|*.markdown|*.rst|*.txt)
+          ;;
+        *)
+          docs_only="false" ;;
+      esac
+    done <<< "$changed"
+  fi
+fi
+
 memory="false"
 pipeline="false"
 multiagent="false"
@@ -129,6 +149,16 @@ if [ "$full" = "true" ]; then
   backend="true"
 fi
 
+if [ "$docs_only" = "true" ]; then
+  memory="false"
+  pipeline="false"
+  multiagent="false"
+  backend="false"
+  full="false"
+  scan="none"
+fi
+
+out docs_only "$docs_only"
 out memory "$memory"
 out pipeline "$pipeline"
 out multiagent "$multiagent"
