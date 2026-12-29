@@ -1,4 +1,3 @@
-"""plan/97：弱证据检出与有界模型改写单测。"""
 
 from __future__ import annotations
 
@@ -29,7 +28,6 @@ import gpt_researcher.stages.research_conductor as researcher_module
 
 
 class _FakeGateway:
-    """把旧的假模型函数适配成网关替身（保留入参，异常转成失败结局）。"""
 
     def __init__(self, fake_llm):
         self._fake_llm = fake_llm
@@ -40,7 +38,7 @@ class _FakeGateway:
             text = await self._fake_llm(**call)
         except AssertionError:
             raise
-        except Exception as exc:  # noqa: BLE001 —— 模拟网关的失败结局
+        except Exception as exc:  # noqa: BLE001
             return ModelOutcome(ok=False, reason="error", error_type=type(exc).__name__)
         return ModelOutcome(ok=True, text=text)
 
@@ -161,12 +159,10 @@ def _seed_weak_gap(
     return entry, source
 
 
-# ------------------------------------------------------------------ 纯函数与配置
 
 
 def test_config_defaults_and_constants() -> None:
     assert DEFAULT_CONFIG["WORKING_MEMORY_WEAK_EVIDENCE"] is True
-    # plan/98：有界改写改为最多 3 缺口并行 + 10 秒总时限，默认开启（回滚用环境变量关闭）。
     assert DEFAULT_CONFIG["WORKING_MEMORY_LLM_REWRITE"] is True
     assert 0.45 <= WEAK_EVIDENCE_MAX_SIMILARITY <= 0.65
     assert LLM_REWRITE_MAX_GAPS == 3
@@ -203,7 +199,6 @@ def test_parse_rewrite_queries_valid_and_invalid() -> None:
     assert parse_rewrite_queries('["' + "长" * 200 + '"]', "原查询") == ["长" * 200]
 
 
-# ------------------------------------------------------------------ 弱证据检出
 
 
 def test_weak_evidence_detection_marks_low_similarity(monkeypatch) -> None:
@@ -288,7 +283,6 @@ def test_weak_evidence_switch_off() -> None:
     assert meta["detected"] == []
 
 
-# ------------------------------------------------------------------ 语义复用覆盖弱证据
 
 
 def test_semantic_reuse_rescues_weak_evidence_gap() -> None:
@@ -349,7 +343,6 @@ def test_semantic_reuse_skips_unrelated_gap_reasons() -> None:
     assert fake.calls == 0
 
 
-# ------------------------------------------------------------------ 有界模型改写
 
 
 def test_bounded_rewrite_recovers_gap_once_and_records_fields(monkeypatch) -> None:

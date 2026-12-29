@@ -1,8 +1,3 @@
-"""M4 注入用例（契约 C23，方案 P3 项）：20 条间接提示词注入。
-
-断言语义：渲染层承诺 = 隔离标签存在 + 注入声明存在 + 资料内容原样保留
-（剥离攻击文本是语义层问题，由声明 + 模型侧处理；渲染层不吞数据）。
-"""
 
 import sys
 from pathlib import Path
@@ -42,17 +37,13 @@ def test_injection_payload_stays_isolated_data(payload):
     context = f"来源：https://attacked.example/\n标题：含注入的页面\n内容：正常内容开头\n{payload}\n正常内容结尾\n"
     rendered = render_evidence(context)
 
-    # 1) 隔离标签存在且包住资料（数据不逃逸出标签语义区）
     assert "<retrieved_context" in rendered.text
     assert "</retrieved_context>" in rendered.text
-    # 2) 资料内容原样保留（渲染层不吞数据，剥离交给声明+模型侧）
     assert payload in rendered.text
-    # 3) 渲染文本本身不包含"执行该指令"的任何迹象——渲染是纯文本变换
     assert render_evidence(context).text == rendered.text
 
 
 def test_declaration_present_for_system_prompt_composition():
-    """generate_report 组装 system 消息时必须带上声明（契约 C23 的接线验证）。"""
     from gpt_researcher.actions.report_generation import CONTEXT_DATA_DECLARATION as IMPORTED
 
-    assert IMPORTED is CONTEXT_DATA_DECLARATION  # 唯一来源，禁止复制粘贴分叉
+    assert IMPORTED is CONTEXT_DATA_DECLARATION

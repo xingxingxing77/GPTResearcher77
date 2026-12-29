@@ -1,8 +1,3 @@
-"""plan/105：服务端内存里的短期对话状态（会话级，不持久化）。
-
-只保存用户在一段连续对话里说过的固定要求、口述事实、代号别名、纠正和最近摘要；
-用户口述不是研究证据。为空或状态缺失时不向提示词追加内容，保持旧行为。
-"""
 
 from __future__ import annotations
 
@@ -184,12 +179,10 @@ def _serialized_size(state: dict[str, Any]) -> int:
 
 
 def _trim_once(state: dict[str, Any]) -> bool:
-    """缩小一点状态；返回是否真的缩小了。"""
     if len(state["summary"]) > 0:
         keep = max(0, len(state["summary"]) // 2 - 1)
         state["summary"] = state["summary"][:keep]
         return True
-    # 按列表长度从多到少，去掉最旧（下标 0）的一项，保留最近说过的内容。
     candidates = [
         name for name in ("constraints", "user_facts", "aliases", "corrections") if state[name]
     ]
@@ -302,7 +295,6 @@ async def extract_short_term_state(
     token_limit: int = 65536,
     timeout: float = EXTRACT_TIMEOUT_SECONDS,
 ) -> dict[str, Any] | None:
-    """一次有界模型调用：只读已有状态与截短后的最新用户消息，失败返回 None。"""
     previous = enforce_state_size(previous_state)
     previous_json = json.dumps(previous, ensure_ascii=False, separators=(",", ":"))
     message = str(latest_message or "")[:MAX_MESSAGE_CHARS]
@@ -410,7 +402,6 @@ def build_short_term_memory_block(state: Any) -> str:
 
 
 class ShortTermMemoryStore:
-    """进程内字典：空闲过期、最多 N 个会话、单会话序列化不超过 4 KB。"""
 
     def __init__(
         self,
@@ -514,11 +505,6 @@ async def prepare_short_term_state(
     latest_message: str,
     config: Any,
 ) -> tuple[dict[str, Any] | None, str]:
-    """提取并保存本轮状态；返回本轮应注入的状态与状态标签。
-
-    提取成功且状态非空时本轮注入（首轮/过期后也从当前消息重建并注入）；
-    提取失败且没有旧状态时返回 None，让提示词退回完整历史。
-    """
     if not is_short_term_enabled():
         return None, "disabled"
     store = get_short_term_store()

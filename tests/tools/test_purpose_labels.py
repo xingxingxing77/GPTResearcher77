@@ -1,4 +1,3 @@
-"""计划 108 任务 7：用途标签单测（每个迁移后的标签都会在 model.call 事件里发出）。"""
 
 from __future__ import annotations
 

@@ -1,8 +1,3 @@
-"""plan/93：按研究编号保存任务记忆快照的 JSON 存储。
-
-与 ReportStore 一样：异步锁 + 原子写；读写失败一律失败放行（读返回 None，
-写记日志返回 False），不让快照故障影响报告生成或追问聊天。
-"""
 
 from __future__ import annotations
 
@@ -26,7 +21,6 @@ _FALSE_VALUES = {"0", "false", "no", "off", "disable", "disabled"}
 
 
 def task_memory_enabled() -> bool:
-    """回滚开关：WORKING_MEMORY_TASK_MEMORY 默认开启（true）。"""
     raw = os.getenv("WORKING_MEMORY_TASK_MEMORY")
     if raw is None:
         return True
@@ -34,7 +28,6 @@ def task_memory_enabled() -> bool:
 
 
 def session_reuse_enabled() -> bool:
-    """plan/94 回滚开关：WORKING_MEMORY_SESSION_REUSE 默认开启（true）。"""
     raw = os.getenv("WORKING_MEMORY_SESSION_REUSE")
     if raw is None:
         return True
@@ -59,7 +52,6 @@ class TaskMemoryStore:
         self._path.parent.mkdir(parents=True, exist_ok=True)
 
     async def _backup_corrupt_unlocked(self) -> str:
-        """plan/103：损坏的存储文件先改名备份，避免下一次保存覆盖其他研究的快照。"""
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
         candidate = self._path.with_name(f"{self._path.stem}.corrupt-{stamp}{self._path.suffix}")
         index = 1
@@ -119,7 +111,6 @@ class TaskMemoryStore:
             return None
 
     async def get_with_status(self, research_id: str) -> Tuple[Dict[str, Any] | None, str]:
-        """plan/103：返回 (快照, 状态)；状态为 used / not_found / store_corrupt。"""
         if not research_id:
             return None, "no_id"
         try:
@@ -177,7 +168,6 @@ class TaskMemoryStore:
         session_id: str | None,
         exclude_research_id: str | None = None,
     ) -> Dict[str, Any] | None:
-        """plan/94：同一会话里最近保存的上一轮快照（可按研究编号排除自己）。"""
         key = str(session_id or "").strip()
         if not key:
             return None
@@ -205,7 +195,6 @@ _default_store_path: str | None = None
 
 
 def get_task_memory_store() -> TaskMemoryStore:
-    """进程内共享实例；按当前环境变量路径复用。"""
     global _default_store, _default_store_path
     path = str(default_task_memory_store_path())
     if _default_store is None or _default_store_path != path:
@@ -220,7 +209,6 @@ async def save_task_memory_from_researcher(
     session_id: str | None = None,
     parent_research_id: str | None = None,
 ) -> bool:
-    """plan/93/94：从 researcher 导出快照并保存；任何失败都不外抛。"""
     if not task_memory_enabled() or not research_id:
         return False
     resolved_session = str(session_id or research_id)
@@ -265,7 +253,6 @@ async def save_task_memory_snapshot(
     session_id: str | None = None,
     parent_research_id: str | None = None,
 ) -> bool:
-    """plan/99：保存多智能体汇总快照（或前端提交的最终快照）；失败不外抛。"""
     if not task_memory_enabled() or not research_id or not isinstance(snapshot, dict):
         return False
     resolved_session = str(session_id or snapshot.get("session_id") or research_id)
@@ -295,14 +282,12 @@ async def save_task_memory_snapshot(
 
 
 async def load_task_memory(research_id: str | None) -> Dict[str, Any] | None:
-    """plan/93：按研究编号读快照；开关关闭或读不到时返回 None。"""
     if not research_id or not task_memory_enabled():
         return None
     return await get_task_memory_store().get(research_id)
 
 
 async def load_task_memory_for_session(session_id: str | None) -> Dict[str, Any] | None:
-    """plan/94：聊天没有研究编号时，按会话读最近一份快照。"""
     if not session_id or not task_memory_enabled():
         return None
     return await get_task_memory_store().find_latest_by_session(session_id)
@@ -312,11 +297,6 @@ async def load_task_memory_status(
     research_id: str | None,
     session_id: str | None = None,
 ) -> str:
-    """plan/103：返回任务记忆状态字符串。
-
-    判定顺序：开关关闭 -> disabled；无研究编号也无会话编号 -> no_id；
-    存储损坏 -> store_corrupt；找到快照 -> used；其余 -> not_found。
-    """
     if not task_memory_enabled():
         return "disabled"
     if not research_id and not session_id:
@@ -347,7 +327,6 @@ def build_session_reuse_payload(
     max_age_days: int | None = None,
     now: datetime | None = None,
 ) -> Dict[str, Any] | None:
-    """plan/94：把上一轮快照整理成传给新一轮研究的复用载荷。"""
     if not isinstance(parent_snapshot, dict):
         return None
     source_research_id = str(parent_snapshot.get("research_id") or "")
@@ -404,7 +383,6 @@ async def resolve_session_parent(
     parent_research_id: str | None = None,
     exclude_research_id: str | None = None,
 ) -> Dict[str, Any]:
-    """plan/94：解析会话编号与上一轮快照（父编号优先，其次同会话最近一份）。"""
     resolved_session = str(session_id or "").strip() or None
     parent_id = str(parent_research_id or "").strip() or None
     parent_snapshot: Dict[str, Any] | None = None
@@ -443,7 +421,6 @@ async def resolve_and_build_reuse(
     parent_research_id: str | None = None,
     exclude_research_id: str | None = None,
 ) -> Dict[str, Any]:
-    """一次解析会话/父研究，并生成复用载荷；找不到父快照时记 skipped_reason。"""
     resolved = await resolve_session_parent(
         session_id=session_id,
         parent_research_id=parent_research_id,

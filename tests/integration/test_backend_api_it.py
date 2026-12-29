@@ -1,9 +1,3 @@
-"""主链路集成测试：真实 FastAPI 应用上的后端接口链路（不连模型、不连外网）。
-
-用 Starlette/FastAPI 的 TestClient 走真实路由与存储实现，覆盖：
-健康检查、Agent Discovery、报告增删改查、任务记忆快照写入与同会话复用、
-文件上传/列表/删除。数据目录指向临时目录，不污染仓库 data/ 与 outputs/。
-"""
 
 from __future__ import annotations
 

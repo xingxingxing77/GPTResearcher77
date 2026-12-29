@@ -1,0 +1,134 @@
+{
+ "task_id": "DM108",
+ "mode": "off",
+ "query": "峤芯微玄枢 A2 芯片量产良率提升的主要原因是什么？",
+ "model": {
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "date": "2026-12-29"
+ },
+ "started_at": "2026-12-29T20:17:21",
+ "ws": {
+  "wall_sec": 72.8,
+  "event_counts": {
+   "no_type": 1,
+   "logs": 35,
+   "report": 60,
+   "path": 1
+  },
+  "errors": [],
+  "path_output": {
+   "pdf": "outputs/task_1798546643_e56b4500b0.pdf",
+   "docx": "outputs/task_1798546643_e56b4500b0.docx",
+   "md": "outputs/task_1798546643_e56b4500b0.md",
+   "json": "outputs\\task_1798546643_e56b4500b0.json"
+  },
+  "payload": {
+   "task": "峤芯微玄枢 A2 芯片量产良率提升的主要原因是什么？",
+   "report_type": "research_report",
+   "report_source": "web",
+   "tone": "Objective",
+   "research_id": "evrel-DM108-off",
+   "session_id": "evrel-DM108-off"
+  }
+ },
+ "context_chars": 986,
+ "report_chars": 5467,
+ "relevance_event": null,
+ "task_log": "E:\\GPT Researcher\\outputs\\task_1798546643_e56b4500b0.json",
+ "facts": [
+  {
+   "id": "F1",
+   "doc": "DM108-E1",
+   "aliases": [
+    "88%",
+    "88％"
+   ],
+   "in_context": true,
+   "in_report": true
+  },
+  {
+   "id": "F2",
+   "doc": "DM108-E1",
+   "aliases": [
+    "71%",
+    "71％"
+   ],
+   "in_context": true,
+   "in_report": true
+  },
+  {
+   "id": "F3",
+   "doc": "DM108-E2",
+   "aliases": [
+    "0.11",
+    "0.11 个每平方厘米"
+   ],
+   "in_context": false,
+   "in_report": false
+  },
+  {
+   "id": "F4",
+   "doc": "DM108-E4",
+   "aliases": [
+    "18%",
+    "18％"
+   ],
+   "in_context": false,
+   "in_report": false
+  },
+  {
+   "id": "F5",
+   "doc": "DM108-E5",
+   "aliases": [
+    "42%",
+    "42％"
+   ],
+   "in_context": true,
+   "in_report": true
+  },
+  {
+   "id": "F6",
+   "doc": "DM108-E2",
+   "aliases": [
+    "38%",
+    "38％"
+   ],
+   "in_context": false,
+   "in_report": false
+  }
+ ],
+ "distractors": [
+  {
+   "id": "D1",
+   "aliases": [
+    "79%",
+    "79％"
+   ],
+   "in_context": true,
+   "in_report": true
+  },
+  {
+   "id": "D2",
+   "aliases": [
+    "0.24",
+    "0.24 个每平方厘米"
+   ],
+   "in_context": false,
+   "in_report": false
+  },
+  {
+   "id": "D3",
+   "aliases": [
+    "0.8 毫米",
+    "0.8毫米"
+   ],
+   "in_context": true,
+   "in_report": true
+  }
+ ],
+ "facts_in_context": 3,
+ "facts_in_report": 3,
+ "facts_total": 6,
+ "distractors_in_report": 2
+}

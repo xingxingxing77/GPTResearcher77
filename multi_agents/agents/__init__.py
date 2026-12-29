@@ -8,7 +8,6 @@ from .human import HumanAgent
 from .fact_checker import FactCheckerAgent
 from .visualizer import VisualizerAgent
 
-# 下面的导入必须放在最后，因为它会导入上述所有内容
 from .orchestrator import ChiefEditorAgent
 
 __all__ = [

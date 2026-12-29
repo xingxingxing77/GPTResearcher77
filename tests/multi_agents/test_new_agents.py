@@ -11,7 +11,6 @@ from multi_agents.agents.visualizer import VisualizerAgent
 import multi_agents.agents.fact_checker
 import multi_agents.agents.visualizer
 
-# Mock call_model（return ModelOutcome after plan 118）
 from gpt_researcher.tools.model_gateway import ModelOutcome
 
 
@@ -28,7 +27,6 @@ async def mock_call_model(prompt, model=None, response_format=None, *, purpose=N
 async def test_agents(monkeypatch):
     monkeypatch.setattr(multi_agents.agents.fact_checker, "call_model", mock_call_model)
     monkeypatch.setattr(multi_agents.agents.visualizer, "call_model", mock_call_model)
-    # Mock 研究状态
     state = {
         "task": {
             "model": "gpt-4o"

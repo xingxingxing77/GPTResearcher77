@@ -1,10 +1,3 @@
-"""GPT Researcher 的 ModelsLab 图片生成提供商。
-
-本模块通过 ModelsLab 的 API 提供图片生成能力，支持
-Flux、SDXL、Stable Diffusion 以及 5 万多个社区模型。
-
-API 文档：https://docs.modelslab.com
-"""
 
 import asyncio
 import hashlib
@@ -22,16 +15,6 @@ POLL_INTERVAL_SECONDS = 5
 
 
 class ModelsLabImageGeneratorProvider:
-    """使用 ModelsLab API 生成图片的提供商。
-
-    支持 Flux、SDXL、Stable Diffusion 以及数千个社区模型。
-    认证方式为在请求体中携带 API key（而非 Bearer token）。
-
-    Attributes:
-        model_id: 要使用的 ModelsLab 模型（默认 "flux"）。
-        api_key: 来自 modelslab.com/account/api-key 的 ModelsLab API key。
-        output_dir: 保存生成图片的目录。
-    """
 
     DEFAULT_MODEL = "flux"
 
@@ -65,7 +48,6 @@ class ModelsLabImageGeneratorProvider:
         return f"img_{prompt_hash}_{index}.png"
 
     async def _download_image(self, url: str) -> bytes:
-        """异步从 URL 下载图片。"""
         try:
             import aiohttp
 
@@ -74,7 +56,6 @@ class ModelsLabImageGeneratorProvider:
                     resp.raise_for_status()
                     return await resp.read()
         except ImportError:
-            # aiohttp 不可用时，回退到在线程中调用 requests
             import requests
 
             response = await asyncio.to_thread(requests.get, url, timeout=30)
@@ -82,7 +63,6 @@ class ModelsLabImageGeneratorProvider:
             return response.content
 
     async def _poll_for_result(self, request_id: str) -> List[str]:
-        """轮询 fetch 端点，直到生成完成。"""
         try:
             import aiohttp
 
@@ -129,19 +109,6 @@ class ModelsLabImageGeneratorProvider:
         num_images: int = 1,
         style: str = "dark",
     ) -> List[Dict[str, Any]]:
-        """使用 ModelsLab 的文生图 API 生成图片。
-
-        Args:
-            prompt: 图片生成提示词。
-            context: 附加上下文（会拼接到提示词后）。
-            research_id: 用于组织输出目录的研究 ID。
-            aspect_ratio: 忽略（ModelsLab 使用 width/height）。
-            num_images: 要生成的图片数量（1–4）。
-            style: 忽略（风格直接由提示词控制）。
-
-        Returns:
-            含 path、url、prompt 和 alt_text 键的字典列表。
-        """
         if not self.api_key:
             logger.warning("未设置 ModelsLab API key，跳过图片生成。")
             return []
@@ -201,7 +168,6 @@ class ModelsLabImageGeneratorProvider:
         return results
 
     async def _request_images(self, payload: Dict[str, Any]) -> List[str]:
-        """向 text2img 端点发起 POST，并处理异步生成流程。"""
         try:
             import aiohttp
 
@@ -228,12 +194,10 @@ class ModelsLabImageGeneratorProvider:
         return body.get("output", [])
 
     def is_available(self) -> bool:
-        """若已配置 API key 则返回 True。"""
         return bool(self.api_key)
 
     @classmethod
     def from_config(cls, config) -> Optional["ModelsLabImageGeneratorProvider"]:
-        """基于 Config 对象创建 ModelsLabImageGeneratorProvider。"""
         enabled = getattr(config, "IMAGE_GENERATION_ENABLED", False)
         provider = getattr(config, "IMAGE_GENERATION_PROVIDER", "google")
         if not enabled or provider != "modelslab":

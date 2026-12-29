@@ -1,4 +1,3 @@
-"""计划 107：抓取工具适配器（包研究者的网页抓取管理器）。"""
 
 from __future__ import annotations
 

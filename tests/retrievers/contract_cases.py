@@ -1,13 +1,3 @@
-"""计划 110 任务 1：21 个检索器的契约测试替身与场景登记。
-
-每个检索器登记三件事：
-- 怎么造假响应（按场景返回 ok/empty/http_500/timeout/http_429）；
-- 怎么造假环境（给必填配置填测试值，或缺指定的那一个）；
-- 怎么造检索器实例（MCP 用自己的假实例）。
-
-只替换外部传输，不碰检索器内部逻辑。缺可选依赖的检索器记“未测”，
-由 unavailable_reason() 给出明确原因。
-"""
 
 from __future__ import annotations
 
@@ -45,7 +35,6 @@ _ENV_DEFAULTS = {
 
 @contextmanager
 def fake_env(missing: str | None = None):
-    """填好测试环境变量；missing 指定的变量会被清空。"""
     keys = set(_ENV_DEFAULTS)
     if missing:
         keys.add(missing)
@@ -167,14 +156,12 @@ class Case:
         return self._unavailable
 
 
-# ---------------------------------------------------------------- requests 类
 
 
 def _requests_case(module_path, method, ok_payload, empty_payload, text=False):
     return Case(_requests_transport(module_path, method, ok_payload, empty_payload, text=text))
 
 
-# ---------------------------------------------------------------- 第三方库类
 
 
 @contextmanager
@@ -465,10 +452,6 @@ CONTRACT_CASES: dict[str, Case] = {
 }
 
 
-# 逐源码核对：构造时校验必填配置的检索器与对应环境变量。
-# 无必填配置：arxiv、duckduckgo、openalex、pubmed_central、semantic_scholar、crw
-# （crw 的 CRW_API_KEY 可省略，用于自托管；有现有测试钉住缺失不报错）。
-# mcp 没有环境变量契约，用假实例单测（没有配置 → 未配置）。
 REQUIRES_CONFIG: dict[str, str] = {
     "bing": "BING_API_KEY",
     "bocha": "BOCHA_API_KEY",

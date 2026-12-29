@@ -1,7 +1,3 @@
-"""计划 109：补查阶梯（发现缺口后的五道补救工序）。
-
-本模块收拢工作记忆的开关配置对象，并把五道补查工序收进一个固定顺序的循环。
-"""
 
 from __future__ import annotations
 
@@ -36,7 +32,6 @@ from ..context.weak_evidence import (
     source_chunks,
 )
 
-# 失败重试与查询变体的预算（第 7.2 节表的代码常量）
 RETRY_MAX_SUB_QUERIES = 3
 VARIANT_MAX_GAPS = 3
 VARIANT_MAX_VARIANTS = 2
@@ -45,7 +40,6 @@ VARIANT_MAX_VARIANTS = 2
 def _plan_retry_sub_queries(
     sub_queries: list[str], states_by_text: dict, max_retries: int = 3
 ) -> list[tuple[int, str]]:
-    """plan/63：只挑 retrieval_error 且 attempts<2 的子查询，最多 max_retries 个。"""
     selected: list[tuple[int, str]] = []
     for index, sub_query in enumerate(sub_queries):
         state = states_by_text.get(sub_query)
@@ -60,7 +54,6 @@ def _plan_retry_sub_queries(
 
 
 _TIME_RE = re.compile(r"(?:19|20)\d{2}\s*年?")
-# plan/65 r2：移除单字连接词（的/和/及/与），防止"以及→以、参与→参"式误删
 _QUESTION_RE = re.compile(
     r"分别|是多少|是什么|有哪些|哪里|哪个|多少|如何|是否|，|。|？|\?"
 )
@@ -81,7 +74,6 @@ def _entity_from_core(core_query: str) -> str:
 
 
 def _build_query_variants(sub_query: str, core_query: str) -> list[str]:
-    """plan/64：去时间/问句修饰 + 补实体，最多 2 个变体。"""
     stripped = _strip_variant_query(sub_query)
     variants: list[str] = []
     if stripped and stripped != sub_query:
@@ -102,7 +94,6 @@ def _plan_variant_retries(
     core_query: str,
     max_gaps: int = 3,
 ) -> list[tuple[int, str, list[str]]]:
-    """plan/64：只挑 no_evidence 且 attempts<3 的缺口，最多 max_gaps 个。"""
     selected: list[tuple[int, str, list[str]]] = []
     for index, sub_query in enumerate(sub_queries):
         state = states_by_text.get(sub_query)
@@ -127,7 +118,6 @@ def _flag(cfg, key: str, default: bool) -> bool:
 
 @dataclass(frozen=True)
 class WorkingMemorySettings:
-    """工作记忆相关的 9 个开关（键名与缺省值与原 14 处读取完全一致）。"""
 
     ledger: bool
     retry: bool
@@ -156,7 +146,6 @@ class WorkingMemorySettings:
 
 @dataclass
 class Gap:
-    """账本里一个待补的缺口。"""
 
     index: int
     sub_query: str
@@ -166,7 +155,6 @@ class Gap:
 
 @dataclass
 class RecoveryContext:
-    """一轮补查的上下文：各工序就地修改 context，并把元数据写进账本。"""
 
     sub_queries: list[str]
     scraped_data: list | None
@@ -185,7 +173,6 @@ class RecoveryStage(Protocol):
 
 
 class RecoveryLoop:
-    """按固定顺序执行 enabled 的补查工序；每道工序读一次账本当前缺口。"""
 
     def __init__(self, conductor, stages: Sequence[RecoveryStage]) -> None:
         self.conductor = conductor
@@ -239,7 +226,6 @@ class RecoveryLoop:
 
 
 class RetryStage:
-    """失败重试：retrieval_error 且 attempts<2 的子查询，最多 3 个依次重试。"""
 
     name = "recovery.retry"
 
@@ -269,7 +255,6 @@ class RetryStage:
 
 
 class QueryVariantStage:
-    """查询变体：no_evidence 且 attempts<3 的缺口，最多 3 个，每缺口最多 2 个变体。"""
 
     name = "recovery.variants"
 
@@ -319,14 +304,12 @@ class QueryVariantStage:
 
 
 def _legacy_researcher():
-    """取已加载的 researcher 模块：兼容测试对模块级常量的 monkeypatch。"""
     from . import research_conductor as researcher_module
 
     return researcher_module
 
 
 class WeakEvidenceStage:
-    """弱证据检出：有来源但查询与来源切片最大余弦低于阈值时记 weak_evidence。"""
 
     name = "recovery.weak_evidence"
 
@@ -334,7 +317,6 @@ class WeakEvidenceStage:
         self.conductor = conductor
 
     def enabled(self, settings: WorkingMemorySettings) -> bool:
-        # 开关关闭时仍进 run 记一条 disabled 账本（与旧流程一致）。
         return True
 
     async def run(self, rcx: RecoveryContext) -> None:
@@ -481,7 +463,6 @@ class WeakEvidenceStage:
 
 
 class SemanticReuseStage:
-    """语义复用：对 no_evidence/weak_evidence 缺口用本次任务证据做零模型语义复用。"""
 
     name = "recovery.semantic_reuse"
 
@@ -489,7 +470,6 @@ class SemanticReuseStage:
         self.conductor = conductor
 
     def enabled(self, settings: WorkingMemorySettings) -> bool:
-        # 开关关闭时仍进 run 记一条 disabled 账本（与旧流程一致）。
         return True
 
     async def run(self, rcx: RecoveryContext) -> None:
@@ -659,7 +639,6 @@ class SemanticReuseStage:
 async def rewrite_evidence_relevance(
     conductor, query: str, citation_ids: list[int]
 ) -> tuple[bool | None, float]:
-    """plan/97：改写结果与原缺口的相关度检查；嵌入失败返回 None（按原流程放行）。"""
     researcher_module = _legacy_researcher()
     WEAK_EVIDENCE_TIMEOUT_S = researcher_module.WEAK_EVIDENCE_TIMEOUT_S
     WEAK_EVIDENCE_MAX_SIMILARITY = researcher_module.WEAK_EVIDENCE_MAX_SIMILARITY
@@ -705,7 +684,6 @@ async def rewrite_evidence_relevance(
 
 
 def rollback_rewrite_evidence(conductor, entry, before_refs: set[int]) -> list[int]:
-    """plan/97：改写结果仍为弱证据时，撤销本次新挂上的证据引用。"""
     rc = conductor.researcher.research_context
     new_ids = [cid for cid in entry.evidence_refs if cid not in before_refs]
     if not new_ids:
@@ -731,7 +709,6 @@ def rollback_rewrite_evidence(conductor, entry, before_refs: set[int]) -> list[i
 
 
 class LlmRewriteStage:
-    """模型改写：语义复用后仍缺的缺口，每缺口 1 次、每任务最多 3 个并行、总时限 10 秒。"""
 
     name = "recovery.llm_rewrite"
 
@@ -739,7 +716,6 @@ class LlmRewriteStage:
         self.conductor = conductor
 
     def enabled(self, settings: WorkingMemorySettings) -> bool:
-        # 开关关闭时仍进 run 记一条 disabled 账本（与旧流程一致）。
         return True
 
     async def run(self, rcx: RecoveryContext) -> None:
@@ -1073,7 +1049,6 @@ def default_stages(conductor) -> list[RecoveryStage]:
 
 
 def describe_budgets() -> list[dict]:
-    """从各工序常量读出预算表（不手抄数字）。"""
     return [
         {
             "stage": RetryStage.name,

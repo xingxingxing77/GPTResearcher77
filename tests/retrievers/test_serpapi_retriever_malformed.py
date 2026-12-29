@@ -1,16 +1,8 @@
-"""SerpApiSearch 结果归一化的回归测试。
-
-修复前，响应缺少 ``organic_results`` 会抛 KeyError；单条结果缺少
-``title``/``link``/``snippet`` 也会抛 KeyError，使整个 ``search()``
-调用中断。
-"""
 import importlib.util
 import os
 import pathlib
 from unittest.mock import patch
 
-# 直接导入模块，避免引入庞大的 gpt_researcher 包
-# （它在导入时会拉起可选依赖）。
 _SERPAPI_PATH = (
     pathlib.Path(__file__).resolve().parent.parent.parent
     / "gpt_researcher" / "retrievers" / "serpapi" / "serpapi.py"
@@ -35,9 +27,9 @@ def test_serpapi_skips_results_missing_keys():
     payload = {
         "organic_results": [
             {"title": "A", "link": "https://a.example", "snippet": "sa"},
-            {"title": "B", "link": "https://b.example"},  # missing snippet
-            {"link": "https://c.example"},  # missing title + snippet
-            {"title": "D", "snippet": "sd"},  # missing link -> skipped
+            {"title": "B", "link": "https://b.example"},
+            {"link": "https://c.example"},
+            {"title": "D", "snippet": "sd"},
         ]
     }
     with patch.object(_serpapi.requests, "get", return_value=_FakeResp(payload)):

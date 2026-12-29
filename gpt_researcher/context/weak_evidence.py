@@ -1,7 +1,3 @@
-"""plan/97：弱证据检出与有界查询改写的纯函数（不改报告与声明）。
-
-输入只有查询原文、来源文本与本地嵌入向量；不含年份、指标、实体或题型词表。
-"""
 
 from __future__ import annotations
 
@@ -16,8 +12,6 @@ from .semantic_reuse import (
     cosine_similarity,
 )
 
-# plan/97：弱证据阈值候选 0.45–0.65，已在独立校准例上标定并锁定为 0.65
-# （evidence_141/weak_threshold_pilot.json；正例 0.78–0.93、负例 0.42–0.60）。
 WEAK_EVIDENCE_MAX_SIMILARITY = 0.65
 WEAK_EVIDENCE_TIMEOUT_S = 20.0
 
@@ -26,8 +20,6 @@ LLM_REWRITE_MAX_CONCURRENCY = 3
 LLM_REWRITE_MAX_QUERIES = 3
 LLM_REWRITE_QUERY_MAX_CHARS = 200
 LLM_REWRITE_TIMEOUT_S = 10.0
-# plan/98：同一任务最多 3 个缺口并行改写，整段模型调用设 10 秒总时限；
-# 到时限未返回的缺口放弃并保留原缺口（单缺口仍各自受 10 秒超时约束）。
 LLM_REWRITE_TOTAL_TIMEOUT_S = 10.0
 LLM_REWRITE_MAX_TOKENS = 65536
 
@@ -40,7 +32,6 @@ LLM_REWRITE_PROMPT = """请把下面这个问题改写成最多 3 条适合网�
 
 
 def source_chunks(source: Any) -> list[str]:
-    """按阶段 24 同一切片方式从来源正文取前若干片（最多 3 片、每片 ≤300 字符）。"""
     raw_text = str(getattr(source, "content", "") or "").strip()
     if not raw_text:
         return []
@@ -52,7 +43,6 @@ def max_chunk_similarity(
     chunks: list[str],
     vectors: list[list[float]],
 ) -> tuple[float, str]:
-    """查询向量与一组切片向量的最大余弦及对应切片；没有切片返回 (0.0, "")。"""
     best_score = 0.0
     best_chunk = ""
     for chunk, vector in zip(chunks or [], vectors or []):
@@ -64,11 +54,6 @@ def max_chunk_similarity(
 
 
 def parse_rewrite_queries(response: str, gap_query: str) -> list[str] | None:
-    """解析改写结果：必须是 JSON 字符串列表，每条非空且 ≤200 字符。
-
-    - 解析失败或任一条不合规返回 None（调用方放弃该缺口）。
-    - 去掉空白后与缺口原文相同的查询，最多保留 3 条。
-    """
     text = str(response or "").strip()
     if not text:
         return None

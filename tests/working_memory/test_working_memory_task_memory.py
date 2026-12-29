@@ -1,4 +1,3 @@
-"""plan/93：任务记忆快照导出、存储与报告后追问注入的单测。"""
 
 from __future__ import annotations
 
@@ -95,7 +94,6 @@ def _build_context() -> ResearchContext:
     return rc
 
 
-# ------------------------------------------------------------------ 快照导出
 
 
 def test_export_task_memory_fields_and_evidence() -> None:
@@ -131,7 +129,6 @@ def test_export_task_memory_fields_and_evidence() -> None:
     assert snapshot["sub_queries"][0]["evidence_refs"] == [1, 2]
     assert snapshot["open_questions"] == ["还需要确认的问题"]
     assert snapshot["learnings"][0]["text"] == "一条研究要点"
-    # 不保存整篇正文，且可 JSON 序列化
     payload = json.dumps(snapshot, ensure_ascii=False)
     assert "TAILMARKER" not in payload
     assert json.loads(payload)["research_id"] == "r-001"
@@ -172,7 +169,6 @@ def test_export_task_memory_empty_context() -> None:
 def test_export_task_memory_missing_source_keeps_metadata_only() -> None:
     rc = ResearchContext(core_query="q")
     entry = rc.begin_sub_query("q1")
-    # 手工构造没有来源账本对应条目的证据引用
     from gpt_researcher.context.context_model import EvidenceRef
 
     rc.state.evidence.append(
@@ -252,7 +248,6 @@ def test_gpt_researcher_export_wrapper() -> None:
     assert snapshot["query"] == "wrapper"
 
 
-# ------------------------------------------------------------------ 存储
 
 
 def _backend_module(name: str):
@@ -285,7 +280,6 @@ def test_task_memory_store_roundtrip_and_corruption(tmp_path) -> None:
 
 def test_task_memory_store_write_failure_is_fail_open(tmp_path) -> None:
     store_mod = _backend_module("server.task_memory_store")
-    # 路径是一个目录，写入必然失败
     store = store_mod.TaskMemoryStore(tmp_path)
 
     async def run() -> None:
@@ -335,7 +329,6 @@ def test_save_task_memory_failure_does_not_raise(monkeypatch, tmp_path) -> None:
     asyncio.run(run())
 
 
-# ------------------------------------------------------------------ 聊天提示词与证据选择
 
 
 def _chat_mod():
@@ -473,7 +466,6 @@ def test_select_relevant_evidence_returns_all_when_small() -> None:
     assert [item["citation_id"] for item in selected] == [1, 2, 3]
 
 
-# ------------------------------------------------------------------ 后端接口与 WebSocket 接线
 
 
 def _app_mod():
@@ -614,3 +606,43 @@ def test_websocket_start_saves_task_memory_with_research_id(monkeypatch, tmp_pat
         assert any(item.get("type") == "path" for item in ws.sent)
 
     asyncio.run(run())
+
+
+
+
+def test_snapshot_cleans_urls_from_quotes_without_touching_ledger() -> None:
+    raw_quote = (
+        "旧摘要只记录了一款2025年三层蜡布套装（[1](https://example.invalid/old-summary)）；"
+        "长期记忆和本轮文档均未提供通常层数。"
+    )
+    rc = ResearchContext(core_query="测试研究问题")
+    rc.set_facets(
+        [FacetStatus(facet_id=1, text="蜡布通常几层一套", covered_by=[1], status="covered")]
+    )
+    rc.record_facet_answers(
+        [
+            {
+                "status": "answered",
+                "quote": raw_quote,
+                "slots": [
+                    _slot("蜡布层数", "met", quote=raw_quote, kind="absence"),
+                ],
+                "report_absences": [{"item": "蜡布层数", "quote": raw_quote}],
+                "slots_valid": True,
+            }
+        ]
+    )
+    rc.record_answer_coverage_meta(source="llm", measured=True, seconds=1.0, error="")
+
+    snapshot = rc.export_task_memory(research_id="r-clean")
+    payload = json.dumps(snapshot, ensure_ascii=False)
+
+    assert "example.invalid" not in payload
+    assert "https://" not in payload
+    assert snapshot["facets"][0]["slots"][0]["quote"] == (
+        "旧摘要只记录了一款2025年三层蜡布套装（[1]）；长期记忆和本轮文档均未提供通常层数。"
+    )
+    assert snapshot["facets"][0]["report_absences"][0]["quote"] == (
+        "旧摘要只记录了一款2025年三层蜡布套装（[1]）；长期记忆和本轮文档均未提供通常层数。"
+    )
+    assert rc.state.facets[0].slots[0]["quote"] == raw_quote

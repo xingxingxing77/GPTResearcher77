@@ -1,4 +1,3 @@
-"""上下文选择链（M3）：Dedupe → Relevance →(可选) Trust。"""
 
 from .base import (
     DropRecord,

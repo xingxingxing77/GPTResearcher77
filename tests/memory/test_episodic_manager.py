@@ -1,10 +1,3 @@
-"""D4：EpisodicMemoryManager 混合召回测试（Qdrant in-memory + 假嵌入/假重排）。
-
-旧语义测试的替换说明（plan/17 D4 任务 6）：
-- 年份冲突拒绝 → 由"跨年比较不被规则删除"替代（年份交给重排模型判断）；
-- LLM 复核（verifier）→ 由重排客户端与重排门槛测试替代；
-- SQLite 存储夹具 → QdrantEpisodicStore(":memory:")。
-"""
 
 from __future__ import annotations
 
@@ -47,7 +40,6 @@ class FakeEmbeddings:
 
 
 class FakeRerank:
-    """记录调用并按映射返回分数；默认全部通过门槛。"""
 
     def __init__(self, scores=None, error=None, default_score=1.0):
         self.scores = scores or {}
@@ -138,7 +130,6 @@ def upsert_with_lexical(store: QdrantEpisodicStore, record):
     store.upsert(record, build_lexical_data(record.query, record.summary))
 
 
-# ---------- 摘要（保持 E2-E3 行为） ----------
 
 
 @pytest.mark.asyncio
@@ -172,7 +163,6 @@ async def test_llm_exception_falls_back():
     assert len(result) <= SUMMARY_MAX_CHARS
 
 
-# ---------- 混合召回 ----------
 
 
 @pytest.mark.asyncio
@@ -202,18 +192,16 @@ async def test_recall_dense_threshold_filters_before_rerank(store):
             query="面包烘焙教程",
             summary="面包发酵与烘焙温度",
         ),
-    )  # 语义与词项均与查询无关（嵌入正交）
+    )
 
     result = await make_manager(store, [1.0, 0.0, 0.0]).recall("电动车续航")
 
-    # m2 稠密不可达且关键词无匹配 → 不会进入重排
     assert [doc.title for doc in result.documents] == ["[记忆] 电动车续航测试"]
     assert ("below_threshold", "m2") in result.dropped
 
 
 @pytest.mark.asyncio
 async def test_recall_cross_year_is_not_filtered_by_rules(store):
-    """旧年份门控已删除：查询与摘要年份无交集也照常进入重排。"""
     upsert_with_lexical(
         store,
         make_record(
@@ -272,12 +260,10 @@ async def test_recall_marks_used(store):
     assert hit.record.last_used_at is not None
 
 
-# ---------- 多记忆返回开关（plan/19） ----------
 
 
 @pytest.mark.asyncio
 async def test_multi_return_limits_to_custom_top_k(store):
-    """开关开启：8 条候选重排全过时只交付 top_k 条，其余记 top_k 丢弃。"""
     for index in range(1, 8):
         vector = [round(1.0 - 0.1 * (index - 1), 2), 0.1 * index, 0.0]
         upsert_with_lexical(
@@ -295,7 +281,6 @@ async def test_multi_return_limits_to_custom_top_k(store):
 
 @pytest.mark.asyncio
 async def test_multi_return_truncates_second_to_remaining_budget(store):
-    """开关开启：第二条装不进剩余预算时按现有语义截断挤入，不丢弃。"""
     upsert_with_lexical(store, make_record("m1", summary="甲" * 1500))
     upsert_with_lexical(store, make_record("m2", summary="乙" * 1200))
     rerank = FakeRerank(scores={"m1": 0.9, "m2": 0.8})
@@ -304,7 +289,6 @@ async def test_multi_return_truncates_second_to_remaining_budget(store):
         store, [1.0, 0.0, 0.0], rerank=rerank, top_k=3, token_budget=2000
     ).recall("q")
 
-    # 两条都交付，第二条被截断（内容比原文短），总词元不超预算
     assert result.memory_ids == ["m1", "m2"]
     assert result.documents[1].content
     assert len(result.documents[1].content) < len("乙" * 1200) + 100
@@ -313,7 +297,6 @@ async def test_multi_return_truncates_second_to_remaining_budget(store):
 
 @pytest.mark.asyncio
 async def test_multi_return_over_budget_drops_when_budget_exhausted(store):
-    """开关开启：第一条占满预算后，第二条连块头都装不下才记 over_budget 丢弃。"""
     upsert_with_lexical(store, make_record("m1", summary="甲" * 1950))
     upsert_with_lexical(store, make_record("m2", summary="乙" * 500))
     rerank = FakeRerank(scores={"m1": 0.9, "m2": 0.8})
@@ -329,7 +312,6 @@ async def test_multi_return_over_budget_drops_when_budget_exhausted(store):
 
 @pytest.mark.asyncio
 async def test_multi_return_trace_reports_limits(store):
-    """开关开启时 memory.recall 事件上报 multi_return/条数上限/词元预算。"""
     events: list[tuple[str, dict]] = []
     upsert_with_lexical(store, make_record("m1"))
 
@@ -356,7 +338,6 @@ async def test_recall_freeze_usage_skips_mark_used(store):
 
 @pytest.mark.asyncio
 async def test_recall_embedding_failure_degrades_to_keyword(store):
-    """嵌入失败 → 稠密路缺席，关键词候选仍可经重排交付。"""
     upsert_with_lexical(
         store, make_record("m1", query="电动车销量统计", summary="电动车销量增长")
     )
@@ -466,7 +447,6 @@ async def test_recall_lexical_profile_mismatch_degrades(store):
         store,
         make_record("m1", query="电动车续航测试", summary="电动车续航与充电"),
     )
-    # 伪造不匹配的词项 profile；嵌入正交使其只能经关键词路触达
     store.upsert(
         make_record(
             "m2",
@@ -509,7 +489,6 @@ async def test_recall_trace_event(store):
     assert "latency_ms" in payload
 
 
-# ---------- 写入 ----------
 
 
 @pytest.mark.asyncio
@@ -570,7 +549,6 @@ async def test_write_run_skips_without_source_url(store):
 
 @pytest.mark.asyncio
 async def test_write_run_duplicate_returns_existing_id(store):
-    """修正点：重复写入返回"实际保留"的记忆编号。"""
     async def fake_summary(snapshot):
         return "同一摘要"
 
@@ -598,7 +576,6 @@ async def test_write_run_duplicate_returns_existing_id(store):
 
 @pytest.mark.asyncio
 async def test_write_run_same_run_update_returns_kept_id(store):
-    """修正点：同研究更新返回旧编号而非新生成编号。"""
     async def fake_summary(snapshot):
         return f"摘要-{snapshot.run_id}"
 
@@ -674,7 +651,6 @@ async def test_write_embedding_failure_emits_error_trace(store):
 
 @pytest.mark.asyncio
 async def test_old_record_ages_out_of_dense_threshold(store):
-    """180 天前的记录：0.8 余弦 × 新鲜度 ≈ 0.606*0.8 < 0.45? 反之验证新鲜度作用。"""
     upsert_with_lexical(
         store,
         make_record(
@@ -687,13 +663,11 @@ async def test_old_record_ages_out_of_dense_threshold(store):
 
     result = await make_manager(store, [1.0, 0.0, 0.0], rerank=rerank).recall("q")
 
-    # 余弦 0.8 × 新鲜度(180 天 ≈ 0.606) ≈ 0.485 ≥ 0.45 → 仍可达
     assert result.memory_ids == ["m1"]
 
 
 @pytest.mark.asyncio
 async def test_summary_fast_path_sends_configured_default_headers(monkeypatch):
-    """同开检查回归：摘要快速路径必须带上 llm_kwargs.default_headers（如 x-opencode-session）。"""
     import json as _json
 
     from gpt_researcher.memory import episodic_memory as episodic_mod
@@ -739,14 +713,12 @@ async def test_summary_fast_path_sends_configured_default_headers(monkeypatch):
 
 
 def test_payload_index_fields_cover_memory_id_filter():
-    """同开检查回归：mark_used / get_by_memory_id 按 memory_id 过滤，必需有该载荷索引。"""
     from gpt_researcher.memory.qdrant_store import PAYLOAD_INDEX_FIELDS
 
     assert "memory_id" in PAYLOAD_INDEX_FIELDS
 
 
 def test_store_creates_memory_id_payload_index(monkeypatch):
-    """新集合首次使用时必须把 memory_id 建为 keyword 索引，否则 mark_used 报 400。"""
     from gpt_researcher.memory.qdrant_store import QdrantEpisodicStore
 
     created = []

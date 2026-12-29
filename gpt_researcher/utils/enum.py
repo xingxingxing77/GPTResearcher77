@@ -1,23 +1,8 @@
-"""GPT Researcher 配置使用的枚举类型。"""
 
 from enum import Enum
 
 
 class ReportType(Enum):
-    """可用报告类型的枚举。
-
-    定义 GPT Researcher 智能体可生成的各类报告。
-
-    Attributes:
-        ResearchReport: 标准研究报告，包含综合分析。
-        ResourceReport: 侧重资源罗列与说明的报告。
-        OutlineReport: 提供主题结构化大纲的报告。
-        CustomReport: 用户自定义的报告格式。
-        DetailedReport: 深入详细的分析报告。
-        SubtopicReport: 聚焦特定子主题的报告。
-        DeepResearch: 深度研究模式，分析更为充分。
-        MultiAgents: 多智能体协作报告（由 LangGraph 图执行）。
-    """
     ResearchReport = "research_report"
     ResourceReport = "resource_report"
     OutlineReport = "outline_report"
@@ -29,19 +14,6 @@ class ReportType(Enum):
 
 
 class ReportSource(Enum):
-    """可用研究数据来源的枚举。
-
-    定义研究者可用于生成报告的信息来源。
-
-    Attributes:
-        Web: 搜索并抓取网络内容。
-        Local: 使用本地文档与文件。
-        Azure: 使用 Azure blob 存储中的文档。
-        LangChainDocuments: 使用 LangChain 文档对象。
-        LangChainVectorStore: 使用 LangChain 向量库进行检索。
-        Static: 使用预定义的静态内容。
-        Hybrid: 组合多种来源类型。
-    """
     Web = "web"
     Local = "local"
     Azure = "azure"
@@ -52,13 +24,6 @@ class ReportSource(Enum):
 
 
 class Tone(Enum):
-    """报告写作语气的枚举。
-
-    定义生成研究报告时可选用的语气，以匹配期望的风格与读者。
-
-    每个语气值都包含其所代表写作风格的描述（该描述会作为提示词传给 LLM，
-    使用中文表述）。
-    """
     Objective = "客观分析（公正、无偏见地陈述事实与发现）"
     Formal = "学术风格（符合学术规范，使用严谨语言和结构）"
     Analytical = (
@@ -91,7 +56,6 @@ class Tone(Enum):
 
 
 class PromptFamily(Enum):
-    """受支持的提示词家族名称"""
     Default = "default"
     Granite = "granite"
     Granite3 = "granite3"

@@ -1,8 +1,3 @@
-"""装配级去重（M3）。
-
-职责边界（契约 C19）：账本 observe() 的幂等 = **入账**去重（同 url+内容指纹）；
-本 selector = **装配**去重（跨 url 同文、跨子查询重复内容），在每次 recall 时执行。
-"""
 
 from __future__ import annotations
 
@@ -20,12 +15,10 @@ def _content_fingerprint(content: str) -> str:
 
 
 class DedupeSelector:
-    """装配时去重：完全同键（账本已保证）兜底 + 跨来源同内容去重，保持首次出现序。"""
 
     name = "dedupe"
 
     def __init__(self, *, dedupe_same_content: bool = True) -> None:
-        # 同内容去重默认开启；关闭时只做 (url, 指纹) 兜底
         self.dedupe_same_content = dedupe_same_content
 
     async def select(

@@ -17,7 +17,6 @@ from ..utils.enum import Tone
 
 logger = get_formatted_logger()
 
-# 回滚开关：关闭后正文两次生成都失败时回到旧行为（返回空字符串）。
 _RETURN_GENERATION_FAILURE_NOTICE = True
 
 _GENERATION_FAILURE_NOTICE_RE = re.compile(
@@ -41,7 +40,6 @@ def _is_generation_failure_notice(text: str) -> bool:
 
 
 def prepare_report_context(context, cfg):
-    """按报告层统一口径渲染证据区（纯渲染，不写 trace）。"""
     context_str = (
         "\n".join(str(item) for item in context)
         if isinstance(context, list)
@@ -57,9 +55,7 @@ def prepare_report_context(context, cfg):
 def _prepare_report_context(
     context, cfg, *, purpose: str
 ) -> tuple[str, list[tuple[str, str]]]:
-    """返回统一的 tagged 证据区文本，以及按 [n] 排列的来源。"""
     rendered = prepare_report_context(context, cfg)
-    # D17：渲染器保持纯函数，tokens_used 由调用方记入任务级 trace
     event_sink = getattr(get_task_json_handler(), "log_event", None)
     if callable(event_sink):
         try:
@@ -85,23 +81,7 @@ async def write_report_introduction(
     prompt_family: type[PromptFamily] | PromptFamily = PromptFamily,
     **kwargs
 ) -> str:
-    """
-    为报告生成引言。
-
-    Args:
-        query (str): 研究查询。
-        context (str): 报告上下文。
-        role (str): 智能体角色。
-        config (Config): 配置对象。
-        websocket: 用于流式输出的 WebSocket 连接。
-        cost_callback (callable, optional): 用于统计 LLM 成本的回调。
-        prompt_family: 提示词家族
-
-    Returns:
-        str: 生成的引言。
-    """
     try:
-        # M4：引言与正文共用 plain/tagged 渲染模式与预算
         rendered_text, _ = _prepare_report_context(context, config, purpose="introduction")
         gateway = ModelGateway(config, events=None)
         outcome = await gateway.text(
@@ -146,21 +126,6 @@ async def write_conclusion(
     prompt_family: type[PromptFamily] | PromptFamily = PromptFamily,
     **kwargs
 ) -> str:
-    """
-    为报告撰写结论。
-
-    Args:
-        query (str): 研究查询。
-        context (str): 报告上下文。
-        role (str): 智能体角色。
-        config (Config): 配置对象。
-        websocket: 用于流式输出的 WebSocket 连接。
-        cost_callback (callable, optional): 用于统计 LLM 成本的回调。
-        prompt_family: 提示词家族
-
-    Returns:
-        str: 生成的结论。
-    """
     try:
         gateway = ModelGateway(config, events=None)
         outcome = await gateway.text(
@@ -203,20 +168,6 @@ async def summarize_url(
     cost_callback: callable = None,
     **kwargs
 ) -> str:
-    """
-    对某个 URL 的内容生成摘要。
-
-    Args:
-        url (str): 待总结的 URL。
-        content (str): 该 URL 的内容。
-        role (str): 智能体角色。
-        config (Config): 配置对象。
-        websocket: 用于流式输出的 WebSocket 连接。
-        cost_callback (callable, optional): 用于统计 LLM 成本的回调。
-
-    Returns:
-        str: 摘要后的内容。
-    """
     try:
         gateway = ModelGateway(config, events=None)
         outcome = await gateway.text(
@@ -262,21 +213,6 @@ async def generate_draft_section_titles(
     prompt_family: type[PromptFamily] | PromptFamily = PromptFamily,
     **kwargs
 ) -> List[str]:
-    """
-    为当前子话题起草「预告章节标题」，供调用方做跨子话题查重（并非报告正文标题）。
-
-    Args:
-        query (str): 研究查询。
-        context (str): 报告上下文。
-        role (str): 智能体角色。
-        config (Config): 配置对象。
-        websocket: 用于流式输出的 WebSocket 连接。
-        cost_callback (callable, optional): 用于统计 LLM 成本的回调。
-        prompt_family: 提示词家族
-
-    Returns:
-        List[str]: 生成的章节标题列表。
-    """
     try:
         gateway = ModelGateway(config, events=None)
         outcome = await gateway.text(
@@ -329,39 +265,17 @@ async def generate_report(
     existing_headers: list = [],
     relevant_written_contents: list = [],
     cost_callback: callable = None,
-    custom_prompt: str = "", # 可以是用户自选的、与上下文配合使用的任意提示词
+    custom_prompt: str = "",
     headers=None,
     prompt_family: type[PromptFamily] | PromptFamily = PromptFamily,
     available_images: list = None,
     extra_system_instruction: str = "",
     **kwargs
 ):
-    """
-    组装提示词并调用 LLM 生成报告正文（含子主题/自定义/图片分支）。
-    Args:
-        query:
-        context:
-        agent_role_prompt:
-        report_type:
-        websocket:
-        tone:
-        cfg:
-        main_topic:
-        existing_headers:
-        relevant_written_contents:
-        cost_callback:
-        prompt_family: 提示词家族
-        available_images: 预先生成好、待嵌入报告的图片
-
-    Returns:
-        report:
-
-    """
     available_images = available_images or []
     generate_prompt = get_prompt_by_report_type(report_type, prompt_family)
     report = ""
 
-    # M4：统一 tagged 证据区；隔离声明与输出约束只此一处
     context, sources = _prepare_report_context(context, cfg, purpose="report")
     system_prefix = (
         f"{agent_role_prompt}\n\n{CONTEXT_DATA_DECLARATION}\n\n{CONTEXT_OUTPUT_RULE}"
@@ -376,7 +290,6 @@ async def generate_report(
     else:
         content = f"{generate_prompt(query, context, report_source, report_format=cfg.report_format, tone=tone, total_words=cfg.total_words, language=cfg.language)}"
     
-    # 若有预生成图片，则追加图片使用说明
     if available_images:
         images_info = "\n".join([
             f"- 图片 {i+1}: ![{img.get('title', img.get('alt_text', '插图'))}]({img['url']}) - {img.get('section_hint', '通用')}"
@@ -444,6 +357,5 @@ async def generate_report(
         and report_type != "subtopic_report"
         and not _is_generation_failure_notice(report)
     ):
-        # 子主题报告会拼进 detailed 报告，避免每个子主题各带一份 References
         report = append_numbered_references(report, sources)
     return report

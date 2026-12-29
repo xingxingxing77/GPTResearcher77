@@ -1,4 +1,3 @@
-"""E7.2：deep research 顶层记忆与嵌套隔离测试。"""
 
 from __future__ import annotations
 
@@ -42,6 +41,9 @@ class FakeConductor:
 
     def _prefix_memory(self, data):
         return "[MEM]\n" + data
+
+    async def _rank_evidence_relevance(self, context_text):
+        return context_text
 
     async def _write_episodic_memory(self, context_text, source_urls=None):
         self.write_calls.append((context_text, source_urls))

@@ -2,17 +2,16 @@ import logging
 from typing import List, Dict, Any
 import asyncio
 from gpt_researcher import GPTResearcher
-from backend.server.server_utils import CustomLogsHandler  # Update import
+from backend.server.server_utils import CustomLogsHandler
 
 async def run() -> None:
-    """执行研究流程并生成报告。"""
     query = "What happened in the latest burning man floods?"
     report_type = "research_report"
     report_source = "online"
     tone = "informative"
     config_path = None
 
-    custom_logs_handler = CustomLogsHandler(None, query)  # Pass query parameter
+    custom_logs_handler = CustomLogsHandler(None, query)
 
     researcher = GPTResearcher(
         query=query,
@@ -23,12 +22,11 @@ async def run() -> None:
         websocket=custom_logs_handler
     )
 
-    await researcher.conduct_research()  # Conduct the research
-    report = await researcher.write_report()  # Write the research report
-    logging.info("Report generated successfully.")  # Log report generation
+    await researcher.conduct_research()
+    report = await researcher.write_report()
+    logging.info("Report generated successfully.")
 
     return report
 
-# 使用 asyncio 运行该异步函数
 if __name__ == "__main__":
     asyncio.run(run())

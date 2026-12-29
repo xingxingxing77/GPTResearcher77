@@ -9,7 +9,6 @@ from gpt_researcher.events import EventKind, get_event_bus
 
 
 class WritingFailed(RuntimeError):
-    """撰写终稿的模型调用失败。"""
 
     def __init__(self, reason: str, section_count: int = 0):
         self.reason = str(reason or "model_failed")
@@ -46,7 +45,6 @@ def _normalize_title(value) -> str:
 
 
 def _match_section_key(research_data: dict, title: str):
-    """按 全等 → 去空格相等 → 大小写不敏感包含 匹配章节标题。"""
     if title in research_data:
         return title
     target = _normalize_title(title)
@@ -67,10 +65,6 @@ def apply_section_revisions(
     section_revisions,
     critical_issues=None,
 ):
-    """合并章节补丁：只改被点名章节；越界/未点名/字数超 ±50%/资料未提供替换丢弃。
-
-    返回 (new_research_data, applied, dropped)，不修改输入字典、不抛错。
-    """
     data = dict(research_data or {})
     revisions = section_revisions if isinstance(section_revisions, dict) else {}
     applied: list[dict] = []

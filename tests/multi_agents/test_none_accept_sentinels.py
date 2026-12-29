@@ -1,8 +1,3 @@
-"""multi_agents 循环中严格的 None/no 接受哨兵值。
-
-覆盖 #1881（评审/事实核查器把子串 "None" 误判为通过）的回归，
-以及人工规划通过门槛的共享辅助函数（#1882）。
-"""
 
 import importlib.util
 from pathlib import Path

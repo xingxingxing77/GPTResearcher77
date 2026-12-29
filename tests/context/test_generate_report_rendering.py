@@ -1,4 +1,3 @@
-"""M4 集成：generate_report 的 prompt 消费渲染后的证据区（隔离标签 + 声明）。"""
 
 import sys
 from pathlib import Path
@@ -56,9 +55,7 @@ async def test_generate_report_prompt_contains_isolation_and_declaration(monkeyp
     messages = captured["messages"]
     system_content = messages[0]["content"]
     user_content = messages[1]["content"]
-    # 声明进 system（契约 C23）
     assert CONTEXT_DATA_DECLARATION in system_content
-    # 证据区带隔离标签与引用编号
     assert "<retrieved_context" in user_content
     assert "</retrieved_context>" in user_content
     assert "[1]" in user_content
@@ -67,7 +64,6 @@ async def test_generate_report_prompt_contains_isolation_and_declaration(monkeyp
 
 @pytest.mark.asyncio
 async def test_generate_report_fallback_retry_keeps_declaration(monkeypatch):
-    """首次调用失败后的重试分支同样携带声明。"""
     calls = []
 
     async def _no_sleep(*args, **kwargs):
@@ -174,3 +170,44 @@ async def test_generate_report_appends_numbered_references(monkeypatch):
     assert "正文引用 [1]。" in report
     assert "## References" in report
     assert "[1] 来源一 - https://src.example/" in report
+
+
+@pytest.mark.asyncio
+async def test_generate_report_does_not_list_memory_background_in_references(monkeypatch):
+    captured = {}
+
+    class _Provider:
+        async def get_chat_response(self, messages, stream, websocket=None, **kwargs):
+            captured["messages"] = messages
+            return "# 报告\n\n正文只引用本轮来源 [1]，旧摘要只作背景提及。\n"
+
+    monkeypatch.setattr(
+        "gpt_researcher.tools.model_gateway.get_llm",
+        lambda provider, **kwargs: _Provider(),
+    )
+
+    context_text = (
+        "<background_context>\n"
+        "来源：https://example.invalid/old-summary\n"
+        "标题：[记忆] 旧研究摘要\n内容：旧摘要里的历史线索\n"
+        "</background_context>\n\n"
+        "来源：http://127.0.0.1:8790/doc/E1\n标题：本轮资料\n内容：本轮证据正文\n"
+    )
+    report = await generate_report(
+        query="测试查询",
+        context=context_text,
+        agent_role_prompt="研究员角色",
+        report_type="research_report",
+        tone=Tone.Objective,
+        report_source="web",
+        websocket=None,
+        cfg=_Cfg(),
+    )
+
+    assert "## References" in report
+    assert "[1] 本轮资料 - http://127.0.0.1:8790/doc/E1" in report
+    assert "example.invalid/old-summary" not in report
+    user_content = captured["messages"][1]["content"]
+    assert "<background_context" in user_content
+    assert "[1] 来源：http://127.0.0.1:8790/doc/E1" in user_content
+    assert "[1] 来源：https://example.invalid/old-summary" not in user_content

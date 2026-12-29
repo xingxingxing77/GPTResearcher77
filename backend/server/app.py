@@ -7,7 +7,6 @@ import sys
 import warnings
 from pathlib import Path
 
-# 抑制 Pydantic V2 迁移警告
 warnings.filterwarnings("ignore", message="Valid config keys have changed in V2")
 warnings.filterwarnings("ignore", category=UserWarning, module="pydantic")
 
@@ -18,7 +17,6 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse, HTMLResponse
 from pydantic import BaseModel, ConfigDict
 
-# 将父目录加入 sys.path，确保可以从 server 包导入
 sys.path.insert(0, os.path.abspath(os.path.dirname(os.path.dirname(__file__))))
 
 from server.websocket_manager import WebSocketManager
@@ -45,18 +43,13 @@ from server.task_memory_store import (
 )
 from server.error_messages import friendly_error
 
-# MongoDB 服务已移除——不再需要数据库持久化
 
-# 配置日志
 logger = logging.getLogger(__name__)
 
-# 不覆盖父级 logger 设置
 logger.propagate = True
 
-# 关闭 uvicorn reload 日志
 logging.getLogger("uvicorn.supervisors.ChangeReload").setLevel(logging.WARNING)
 
-# 数据模型
 
 
 class ResearchRequest(BaseModel):
@@ -73,7 +66,7 @@ class ResearchRequest(BaseModel):
 
 
 class ChatRequest(BaseModel):
-    model_config = ConfigDict(extra="allow")  # Allow extra fields in the request
+    model_config = ConfigDict(extra="allow")
     
     report: str
     messages: List[Dict[str, Any]]
@@ -83,7 +76,6 @@ class ChatRequest(BaseModel):
 
 
 class TaskMemorySnapshotRequest(BaseModel):
-    """plan/99：前端提交多智能体最终任务记忆快照（字段可选，失败放行）。"""
     research_id: str = ""
     session_id: str | None = None
     parent_research_id: str | None = None
@@ -92,19 +84,16 @@ class TaskMemorySnapshotRequest(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # 启动：挂载进程级 JSON trace handler（多 worker 时每进程一个文件）
     from gpt_researcher.utils.logging_config import setup_research_logging
     setup_research_logging()
     os.makedirs("outputs", exist_ok=True)
     app.mount("/outputs", StaticFiles(directory="outputs"), name="outputs")
     
-    # 挂载前端静态文件
     frontend_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "frontend")
     if os.path.exists(frontend_path):
         app.mount("/site", StaticFiles(directory=frontend_path), name="frontend")
         logger.debug(f"前端已挂载：{frontend_path}")
         
-        # 同时直接挂载 static 目录，供以 /static/ 引用的资源使用
         static_path = os.path.join(frontend_path, "static")
         if os.path.exists(static_path):
             app.mount("/static", StaticFiles(directory=static_path), name="static")
@@ -114,13 +103,10 @@ async def lifespan(app: FastAPI):
     
     logger.info("GPT Researcher API 已就绪——本地模式（无数据库持久化）")
     yield
-    # 关闭
     logger.info("研究 API 正在关闭")
 
-# 应用初始化
 app = FastAPI(lifespan=lifespan)
 
-# 配置 CORS 允许的来源
 allowed_origins_env = os.getenv("CORS_ALLOW_ORIGINS")
 ALLOWED_ORIGINS = (
     [o.strip() for o in allowed_origins_env.split(",") if o.strip()]
@@ -131,9 +117,7 @@ ALLOWED_ORIGINS = (
     ]
 )
 
-# 标准 JSON 响应——无需自定义 MongoDB 编码
 
-# 添加 CORS 中间件
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -142,47 +126,31 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# 使用默认 JSON 响应类
 
-# 为前端挂载静态文件
-# 获取前端目录的绝对路径
 frontend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend"))
 
-# 挂载静态目录
 app.mount("/static", StaticFiles(directory=os.path.join(frontend_dir, "static")), name="static")
 app.mount("/site", StaticFiles(directory=frontend_dir), name="site")
 
-# WebSocket 管理器
 manager = WebSocketManager()
 
 _report_store_path = Path(os.getenv('REPORT_STORE_PATH', os.path.join('data', 'reports.json')))
-# 报告存储目录持久化：容器内由命名卷挂载到 data/
 _report_store_path.parent.mkdir(parents=True, exist_ok=True)
 report_store = ReportStore(_report_store_path)
 
-# 常量
 DOC_PATH = os.getenv("DOC_PATH", "./my-docs")
 
-# 启动事件
 
 
-# 生命周期事件已由上方的 lifespan 上下文管理器处理
 
 
-# 路由
 @app.get("/healthz")
 async def healthz():
-    """容器存活检查：只检查进程自身状态，不发起付费网络请求。
-
-    记忆依赖（Qdrant/重排）是否就绪由记忆模块单独降级处理，
-    不影响本端点与后端存活。
-    """
     return {"status": "ok"}
 
 
 @app.get("/", response_class=HTMLResponse)
 async def serve_frontend():
-    """返回主前端 HTML 页面。"""
     frontend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend"))
     index_path = os.path.join(frontend_dir, "index.html")
     
@@ -197,7 +165,6 @@ async def serve_frontend():
 
 @app.get("/.well-known/agent-discovery.json")
 async def agent_discovery(request: Request):
-    """通过 Agent Discovery Protocol 广播 GPT Researcher 服务信息。"""
     origin = str(request.base_url).rstrip("/")
     domain = request.url.hostname or request.headers.get("host", "")
     contact = os.getenv("AGENT_DISCOVERY_CONTACT")
@@ -215,7 +182,6 @@ async def read_report(request: Request, research_id: str):
     return FileResponse(docx_path)
 
 
-# 简化后的 API 路由——不再持久化到数据库
 @app.get("/api/reports")
 async def get_all_reports(report_ids: str = None):
     report_ids_list = report_ids.split(",") if report_ids else None
@@ -335,7 +301,6 @@ async def get_task_memory_reuse(
     parent_research_id: str | None = None,
     exclude_research_id: str | None = None,
 ):
-    """plan/99：LangGraph 独立服务路径启动前读取上一轮复用载荷（不返回快照全文）。"""
     try:
         resolved = await resolve_and_build_reuse(
             session_id=session_id,
@@ -358,7 +323,6 @@ async def get_task_memory_reuse(
 
 @app.post("/api/task-memory/snapshot")
 async def submit_task_memory_snapshot(payload: TaskMemorySnapshotRequest):
-    """plan/99：接收前端提交的多智能体最终快照；任何失败都放行（返回 saved=false）。"""
     try:
         saved = await save_task_memory_snapshot(
             payload.snapshot,
@@ -432,7 +396,6 @@ async def write_report(research_request: ResearchRequest, research_id: str = Non
                 "research_costs": researcher.get_costs(),
                 "visited_urls": list(researcher.visited_urls),
                 "research_images": researcher.get_research_images(),
-                # "research_sources": researcher.get_research_sources(),  # 来源原文可能非常大
             },
             "report": report,
             "docx_path": docx_path,
@@ -496,24 +459,14 @@ async def websocket_endpoint(websocket: WebSocket):
     try:
         await handle_websocket_communication(websocket, manager)
     except WebSocketDisconnect as e:
-        # 断开连接，并更详细地记录 WebSocket 断开原因
         logger.info(f"WebSocket 已断开，代码 {e.code}，原因：“{e.reason}”")
         await manager.disconnect(websocket)
     except Exception as e:
-        # 更通用的异常处理
         logger.error(f"WebSocket 发生未预期错误：{str(e)}")
         await manager.disconnect(websocket)
 
 @app.post("/api/chat")
 async def chat(chat_request: ChatRequest):
-    """处理带报告与消息历史的聊天请求。
-
-    Args:
-        chat_request: ChatRequest 对象，包含报告文本与消息历史
-
-    Returns:
-        包含助手回复与工具调用元数据的 JSON 响应
-    """
     try:
         logger.info(f"收到聊天请求，共 {len(chat_request.messages)} 条消息")
 
@@ -532,7 +485,6 @@ async def chat(chat_request: ChatRequest):
                 "已载入" if task_memory_used else "未找到",
             )
 
-        # 基于报告（以及本次研究的任务记忆）创建聊天智能体
         chat_agent = ChatAgentWithMemory(
             report=chat_request.report,
             config_path="default",
@@ -541,7 +493,6 @@ async def chat(chat_request: ChatRequest):
         )
         chat_agent.conversation_id = chat_request.conversation_id
 
-        # 处理聊天并获取带元数据的响应
         response_content, tool_calls_metadata = await chat_agent.chat(chat_request.messages, None)
         logger.info(f"响应内容：{response_content}")
         logger.info(f"已获得聊天响应，长度：{len(response_content) if response_content else 0}")
@@ -558,11 +509,10 @@ async def chat(chat_request: ChatRequest):
         if short_term_status:
             metadata["short_term_memory_status"] = short_term_status
 
-        # 将响应格式化为带 role、content、timestamp 与 metadata 的 ChatMessage 对象
         response_message = {
             "role": "assistant",
             "content": response_content,
-            "timestamp": int(time.time() * 1000),  # Current time in milliseconds
+            "timestamp": int(time.time() * 1000),
             "metadata": metadata if metadata else None
         }
 

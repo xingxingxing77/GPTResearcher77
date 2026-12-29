@@ -1,4 +1,3 @@
-"""GoogleSearch 必须容忍格式异常的 CSE 条目/响应结构。"""
 
 from __future__ import annotations
 
@@ -25,7 +24,7 @@ def test_google_skips_non_dict_and_missing_link():
             "not-a-dict",
             {"title": "No link"},
             {"title": "YT", "link": "https://youtube.com/watch?v=1", "snippet": "y"},
-            {"link": "https://b.example"},  # title/snippet optional
+            {"link": "https://b.example"},
         ]
     }
     resp = MagicMock(status_code=200, text='{}')

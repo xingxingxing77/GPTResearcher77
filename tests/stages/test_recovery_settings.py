@@ -1,4 +1,3 @@
-"""计划 109 任务 1：工作记忆开关对象与账本按下标取状态的方法。"""
 
 from __future__ import annotations
 

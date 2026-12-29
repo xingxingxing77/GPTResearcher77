@@ -1,4 +1,3 @@
-"""计划 118 任务 2：统一入口与事件总线。"""
 
 from __future__ import annotations
 

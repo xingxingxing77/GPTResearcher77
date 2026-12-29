@@ -1,4 +1,3 @@
-"""M5 trace 对账（契约 C26）：observe/recall 事件 schema 与 token 记账一致性。"""
 
 import sys
 from pathlib import Path
@@ -13,7 +12,7 @@ from gpt_researcher.context.research_context import ContextDeps, ResearchContext
 
 class _FakeMemory:
     def get_embeddings(self):
-        return None  # 无嵌入 → recall 只跑 DedupeSelector（不触发压缩）
+        return None
 
 
 def _ledger_with_sink(sink):
@@ -34,7 +33,7 @@ def test_observe_and_recall_emit_schema_stable_events():
 
     ledger.observe([
         {"url": "u1", "raw_content": "c1"},
-        {"url": "u1", "raw_content": "c1"},   # 重复
+        {"url": "u1", "raw_content": "c1"},
         {"url": "u2", "raw_content": "c2"},
     ])
     import asyncio
@@ -46,7 +45,6 @@ def test_observe_and_recall_emit_schema_stable_events():
     assert "context.recall" in names
 
     observe_payload = dict(events)["context.observe"]
-    # C26 schema：字段固定
     assert set(observe_payload) == {"added", "duplicates", "total_sources"}
     assert observe_payload["added"] == 2
     assert observe_payload["duplicates"] == 1
@@ -58,7 +56,6 @@ def test_observe_and_recall_emit_schema_stable_events():
 
 
 def test_trace_sink_failure_never_breaks_ledger():
-    """trace 汇崩溃不得影响账本（对齐 C6 的永不抛语义）。"""
 
     def bad_sink(name, data):
         raise RuntimeError("sink 挂了")
@@ -70,7 +67,6 @@ def test_trace_sink_failure_never_breaks_ledger():
 
 
 def test_task_json_handler_is_context_local():
-    """并发任务各自绑定 handler，互不覆盖。"""
     import asyncio
 
     from gpt_researcher.utils.logging_config import (
@@ -102,7 +98,6 @@ def test_task_json_handler_is_context_local():
 
 
 def test_ledger_accounting_matches_packer_tokens():
-    """对账：recall 出账条目 token ≤ 入账 token（选择只减不增）。"""
     import asyncio
 
     from gpt_researcher.context.packer import count_tokens

@@ -1,8 +1,3 @@
-"""
-MCP 研究执行技能
-
-作为技能组件，使用选中的 MCP 工具执行研究。
-"""
 import logging
 from typing import List, Dict
 
@@ -16,23 +11,8 @@ logger = logging.getLogger(__name__)
 
 
 class MCPResearchSkill:
-    """
-    使用选中的 MCP 工具执行研究。
-    
-    职责：
-    - 通过统一的工具循环与已绑定工具执行研究
-    - 将工具结果整理为标准格式
-    - 管理工具执行与错误处理
-    """
 
     def __init__(self, cfg, researcher=None):
-        """
-        初始化 MCP 研究技能。
-        
-        Args:
-            cfg: 包含 LLM 设置的配置对象
-            researcher: 用于成本统计的研究者实例
-        """
         self.cfg = cfg
         self.researcher = researcher
 
@@ -57,16 +37,6 @@ class MCPResearchSkill:
         return RunContext(cfg=self.cfg)
 
     async def conduct_research_with_tools(self, query: str, selected_tools: List) -> List[Dict[str, str]]:
-        """
-        通过统一工具循环执行一轮 MCP 工具调用，只返回工具产出的结果条目。
-        
-        Args:
-            query: 研究查询
-            selected_tools: 选中的 MCP 工具列表
-            
-        Returns:
-            List[Dict[str, str]]: 标准格式的研究结果
-        """
         if not selected_tools:
             logger.warning("没有可用于研究的工具")
             return []
@@ -74,7 +44,6 @@ class MCPResearchSkill:
         logger.info(f"正使用 {len(selected_tools)} 个选中的工具开展研究")
 
         try:
-            # 在此导入以避免循环依赖
             from ..prompts import PromptFamily
 
             research_prompt = PromptFamily.generate_mcp_research_prompt(query, selected_tools)

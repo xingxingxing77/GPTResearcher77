@@ -1,4 +1,3 @@
-"""计划 112 任务 4：MCP 接入统一工具循环（假工具，不连真实 MCP 服务器）。"""
 
 from __future__ import annotations
 
@@ -17,9 +16,8 @@ from gpt_researcher.tools.contract import normalize_tool_payload
 
 
 def _make_fake_tool():
-    @tool
+    @tool(description="返回固定内容的测试工具")
     def fake_mcp_tool(query: str) -> str:
-        """返回固定内容的测试工具"""
         return "工具返回的内容"
 
     return fake_mcp_tool

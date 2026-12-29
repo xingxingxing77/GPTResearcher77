@@ -1,4 +1,3 @@
-"""report_type 单一来源：multi_agents 必须来自枚举，后端分派不再写裸字符串。"""
 import pathlib
 import sys
 

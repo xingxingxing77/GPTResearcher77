@@ -30,7 +30,6 @@ def _load():
 
 class GroundRouteMalformedTests(unittest.TestCase):
     def setUp(self):
-        # _load() 会替换 sys.modules["requests"]；测试结束后恢复，避免污染后续测试。
         self._saved = {k: v for k, v in sys.modules.items() if k.startswith("gpt_researcher")}
         self._saved["requests"] = sys.modules.get("requests")
 

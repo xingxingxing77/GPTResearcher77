@@ -23,11 +23,6 @@ class ReviserAgent:
     它不判断是否需要修订——那是 ReviewerAgent 的职责，这里只执行修订。
     """
     async def revise_draft(self, draft_state: dict):
-        """
-        按审阅意见改写草稿，返回新草稿与修订说明。
-        :param draft_state:
-        :return:
-        """
         review = draft_state.get("review")
         task = draft_state.get("task")
         draft_report = draft_state.get("draft")

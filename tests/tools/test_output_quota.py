@@ -1,4 +1,3 @@
-"""计划 108 任务 5：五处输出额度补齐与规划档默认额度。"""
 
 from __future__ import annotations
 
@@ -20,7 +19,6 @@ async def _no_sleep(*args, **kwargs):
 
 
 class _QuotaProvider:
-    """额度小于 65536 就返回空正文，否则返回固定正文（模拟思考模型吃光额度）。"""
 
     def __init__(self, max_tokens, reply):
         self.max_tokens = max_tokens

@@ -1,4 +1,3 @@
-"""plan/56：双记忆配对判定单测。"""
 
 from __future__ import annotations
 
@@ -73,7 +72,6 @@ def routing_gate(pair_value, judge_rule=None):
             return '{"answerable": false}'
         if "覆盖核对员" in system:
             return "[]"
-        # 单卡判定：按内容路由
         if judge_rule:
             return judge_rule(card_of(user))
         return '{"answerable": false}'
@@ -82,7 +80,6 @@ def routing_gate(pair_value, judge_rule=None):
 
 @pytest.mark.asyncio
 async def test_pair_pass_adds_second_card(store):
-    # m1 单卡放行、m2 单卡拒绝；配对判定通过 → 两张都交付
     gate = routing_gate(True, judge_rule=lambda u: '{"answerable": true}' if "核电" in u else '{"answerable": false}')
     result = await make(store, gate).recall(QUERY)
     assert set(result.memory_ids) == {"m1", "m2"}

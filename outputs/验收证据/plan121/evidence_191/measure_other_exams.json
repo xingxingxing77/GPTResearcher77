@@ -1,0 +1,747 @@
+{
+ "threshold": -0.5,
+ "rows": [
+  {
+   "exam": "领域卷",
+   "task_id": "DM101",
+   "source": "rerank",
+   "seconds": 2.312,
+   "kept": [
+    "DM101-E1",
+    "DM101-E4",
+    "DM101-D3",
+    "DM101-D1",
+    "DM101-E3"
+   ],
+   "dropped": [
+    "DM101-E2",
+    "DM101-D2",
+    "DM101-E5"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "other_total": 0,
+   "evidence_dropped": [
+    "DM101-E2",
+    "DM101-E5"
+   ],
+   "distractor_dropped": [
+    "DM101-D2"
+   ],
+   "detail": [
+    {
+     "doc_id": "DM101-E1",
+     "kind": "evidence",
+     "score": 7.703
+    },
+    {
+     "doc_id": "DM101-E2",
+     "kind": "evidence",
+     "score": -0.577
+    },
+    {
+     "doc_id": "DM101-E3",
+     "kind": "evidence",
+     "score": 2.995
+    },
+    {
+     "doc_id": "DM101-E4",
+     "kind": "evidence",
+     "score": 4.6
+    },
+    {
+     "doc_id": "DM101-E5",
+     "kind": "evidence",
+     "score": -3.83
+    },
+    {
+     "doc_id": "DM101-D1",
+     "kind": "distractor",
+     "score": 3.154
+    },
+    {
+     "doc_id": "DM101-D2",
+     "kind": "distractor",
+     "score": -3.321
+    },
+    {
+     "doc_id": "DM101-D3",
+     "kind": "distractor",
+     "score": 3.273
+    }
+   ]
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM102",
+   "source": "rerank",
+   "seconds": 1.987,
+   "kept": [
+    "DM102-E1",
+    "DM102-E2",
+    "DM102-E4"
+   ],
+   "dropped": [
+    "DM102-D1",
+    "DM102-E5",
+    "DM102-D3",
+    "DM102-E3",
+    "DM102-D2"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "other_total": 0,
+   "evidence_dropped": [
+    "DM102-E5",
+    "DM102-E3"
+   ],
+   "distractor_dropped": [
+    "DM102-D1",
+    "DM102-D3",
+    "DM102-D2"
+   ],
+   "detail": [
+    {
+     "doc_id": "DM102-E1",
+     "kind": "evidence",
+     "score": 4.364
+    },
+    {
+     "doc_id": "DM102-E2",
+     "kind": "evidence",
+     "score": 2.945
+    },
+    {
+     "doc_id": "DM102-E3",
+     "kind": "evidence",
+     "score": -5.942
+    },
+    {
+     "doc_id": "DM102-E4",
+     "kind": "evidence",
+     "score": -0.226
+    },
+    {
+     "doc_id": "DM102-E5",
+     "kind": "evidence",
+     "score": -2.511
+    },
+    {
+     "doc_id": "DM102-D1",
+     "kind": "distractor",
+     "score": -0.554
+    },
+    {
+     "doc_id": "DM102-D2",
+     "kind": "distractor",
+     "score": -7.565
+    },
+    {
+     "doc_id": "DM102-D3",
+     "kind": "distractor",
+     "score": -5.277
+    }
+   ]
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM103",
+   "source": "rerank",
+   "seconds": 2.224,
+   "kept": [
+    "DM103-E1",
+    "DM103-D1",
+    "DM103-E2"
+   ],
+   "dropped": [
+    "DM103-D3",
+    "DM103-E4",
+    "DM103-D2",
+    "DM103-E5",
+    "DM103-E3"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "other_total": 0,
+   "evidence_dropped": [
+    "DM103-E4",
+    "DM103-E5",
+    "DM103-E3"
+   ],
+   "distractor_dropped": [
+    "DM103-D3",
+    "DM103-D2"
+   ],
+   "detail": [
+    {
+     "doc_id": "DM103-E1",
+     "kind": "evidence",
+     "score": 9.189
+    },
+    {
+     "doc_id": "DM103-E2",
+     "kind": "evidence",
+     "score": -0.368
+    },
+    {
+     "doc_id": "DM103-E3",
+     "kind": "evidence",
+     "score": -3.805
+    },
+    {
+     "doc_id": "DM103-E4",
+     "kind": "evidence",
+     "score": -1.585
+    },
+    {
+     "doc_id": "DM103-E5",
+     "kind": "evidence",
+     "score": -2.778
+    },
+    {
+     "doc_id": "DM103-D1",
+     "kind": "distractor",
+     "score": 2.749
+    },
+    {
+     "doc_id": "DM103-D2",
+     "kind": "distractor",
+     "score": -2.553
+    },
+    {
+     "doc_id": "DM103-D3",
+     "kind": "distractor",
+     "score": -1.524
+    }
+   ]
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM104",
+   "source": "rerank",
+   "seconds": 2.093,
+   "kept": [
+    "DM104-E1",
+    "DM104-D1",
+    "DM104-D3",
+    "DM104-D2"
+   ],
+   "dropped": [
+    "DM104-E2",
+    "DM104-E5",
+    "DM104-E3",
+    "DM104-E4"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "other_total": 0,
+   "evidence_dropped": [
+    "DM104-E2",
+    "DM104-E5",
+    "DM104-E3",
+    "DM104-E4"
+   ],
+   "distractor_dropped": [],
+   "detail": [
+    {
+     "doc_id": "DM104-E1",
+     "kind": "evidence",
+     "score": 7.154
+    },
+    {
+     "doc_id": "DM104-E2",
+     "kind": "evidence",
+     "score": -4.306
+    },
+    {
+     "doc_id": "DM104-E3",
+     "kind": "evidence",
+     "score": -7.182
+    },
+    {
+     "doc_id": "DM104-E4",
+     "kind": "evidence",
+     "score": -7.915
+    },
+    {
+     "doc_id": "DM104-E5",
+     "kind": "evidence",
+     "score": -6.145
+    },
+    {
+     "doc_id": "DM104-D1",
+     "kind": "distractor",
+     "score": 0.996
+    },
+    {
+     "doc_id": "DM104-D2",
+     "kind": "distractor",
+     "score": -0.391
+    },
+    {
+     "doc_id": "DM104-D3",
+     "kind": "distractor",
+     "score": 0.956
+    }
+   ]
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM105",
+   "source": "rerank",
+   "seconds": 2.165,
+   "kept": [
+    "DM105-E1",
+    "DM105-D2",
+    "DM105-E2",
+    "DM105-E4",
+    "DM105-E3",
+    "DM105-D1",
+    "DM105-D3"
+   ],
+   "dropped": [
+    "DM105-E5"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "other_total": 0,
+   "evidence_dropped": [
+    "DM105-E5"
+   ],
+   "distractor_dropped": [],
+   "detail": [
+    {
+     "doc_id": "DM105-E1",
+     "kind": "evidence",
+     "score": 9.656
+    },
+    {
+     "doc_id": "DM105-E2",
+     "kind": "evidence",
+     "score": 1.764
+    },
+    {
+     "doc_id": "DM105-E3",
+     "kind": "evidence",
+     "score": 0.376
+    },
+    {
+     "doc_id": "DM105-E4",
+     "kind": "evidence",
+     "score": 0.9
+    },
+    {
+     "doc_id": "DM105-E5",
+     "kind": "evidence",
+     "score": -5.071
+    },
+    {
+     "doc_id": "DM105-D1",
+     "kind": "distractor",
+     "score": 0.098
+    },
+    {
+     "doc_id": "DM105-D2",
+     "kind": "distractor",
+     "score": 3.486
+    },
+    {
+     "doc_id": "DM105-D3",
+     "kind": "distractor",
+     "score": -0.097
+    }
+   ]
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM106",
+   "source": "rerank",
+   "seconds": 1.962,
+   "kept": [
+    "DM106-E1",
+    "DM106-E2",
+    "DM106-E5"
+   ],
+   "dropped": [
+    "DM106-E3",
+    "DM106-D1",
+    "DM106-E4",
+    "DM106-D2",
+    "DM106-D3"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "other_total": 0,
+   "evidence_dropped": [
+    "DM106-E3",
+    "DM106-E4"
+   ],
+   "distractor_dropped": [
+    "DM106-D1",
+    "DM106-D2",
+    "DM106-D3"
+   ],
+   "detail": [
+    {
+     "doc_id": "DM106-E1",
+     "kind": "evidence",
+     "score": 8.515
+    },
+    {
+     "doc_id": "DM106-E2",
+     "kind": "evidence",
+     "score": 4.039
+    },
+    {
+     "doc_id": "DM106-E3",
+     "kind": "evidence",
+     "score": -0.925
+    },
+    {
+     "doc_id": "DM106-E4",
+     "kind": "evidence",
+     "score": -1.167
+    },
+    {
+     "doc_id": "DM106-E5",
+     "kind": "evidence",
+     "score": 0.384
+    },
+    {
+     "doc_id": "DM106-D1",
+     "kind": "distractor",
+     "score": -1.071
+    },
+    {
+     "doc_id": "DM106-D2",
+     "kind": "distractor",
+     "score": -4.208
+    },
+    {
+     "doc_id": "DM106-D3",
+     "kind": "distractor",
+     "score": -6.626
+    }
+   ]
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM107",
+   "source": "rerank",
+   "seconds": 2.256,
+   "kept": [
+    "DM107-E1",
+    "DM107-E2",
+    "DM107-D1",
+    "DM107-E3",
+    "DM107-D2"
+   ],
+   "dropped": [
+    "DM107-E5",
+    "DM107-E4",
+    "DM107-D3"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "other_total": 0,
+   "evidence_dropped": [
+    "DM107-E5",
+    "DM107-E4"
+   ],
+   "distractor_dropped": [
+    "DM107-D3"
+   ],
+   "detail": [
+    {
+     "doc_id": "DM107-E1",
+     "kind": "evidence",
+     "score": 9.969
+    },
+    {
+     "doc_id": "DM107-E2",
+     "kind": "evidence",
+     "score": 4.58
+    },
+    {
+     "doc_id": "DM107-E3",
+     "kind": "evidence",
+     "score": 1.847
+    },
+    {
+     "doc_id": "DM107-E4",
+     "kind": "evidence",
+     "score": -4.707
+    },
+    {
+     "doc_id": "DM107-E5",
+     "kind": "evidence",
+     "score": -2.256
+    },
+    {
+     "doc_id": "DM107-D1",
+     "kind": "distractor",
+     "score": 2.227
+    },
+    {
+     "doc_id": "DM107-D2",
+     "kind": "distractor",
+     "score": 1.385
+    },
+    {
+     "doc_id": "DM107-D3",
+     "kind": "distractor",
+     "score": -6.471
+    }
+   ]
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM108",
+   "source": "rerank",
+   "seconds": 2.071,
+   "kept": [
+    "DM108-E1",
+    "DM108-D1"
+   ],
+   "dropped": [
+    "DM108-E5",
+    "DM108-D2",
+    "DM108-E3",
+    "DM108-E4",
+    "DM108-E2",
+    "DM108-D3"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "other_total": 0,
+   "evidence_dropped": [
+    "DM108-E5",
+    "DM108-E3",
+    "DM108-E4",
+    "DM108-E2"
+   ],
+   "distractor_dropped": [
+    "DM108-D2",
+    "DM108-D3"
+   ],
+   "detail": [
+    {
+     "doc_id": "DM108-E1",
+     "kind": "evidence",
+     "score": 7.056
+    },
+    {
+     "doc_id": "DM108-E2",
+     "kind": "evidence",
+     "score": -6.004
+    },
+    {
+     "doc_id": "DM108-E3",
+     "kind": "evidence",
+     "score": -4.181
+    },
+    {
+     "doc_id": "DM108-E4",
+     "kind": "evidence",
+     "score": -4.63
+    },
+    {
+     "doc_id": "DM108-E5",
+     "kind": "evidence",
+     "score": -0.912
+    },
+    {
+     "doc_id": "DM108-D1",
+     "kind": "distractor",
+     "score": 2.093
+    },
+    {
+     "doc_id": "DM108-D2",
+     "kind": "distractor",
+     "score": -3.227
+    },
+    {
+     "doc_id": "DM108-D3",
+     "kind": "distractor",
+     "score": -8.564
+    }
+   ]
+  },
+  {
+   "exam": "长任务卷",
+   "task_id": "LT001",
+   "source": "rerank",
+   "seconds": 2.676,
+   "kept": [
+    "LT001-E2",
+    "LT001-E9",
+    "LT001-E5",
+    "LT001-E6",
+    "LT001-E7",
+    "LT001-E4",
+    "LT001-E3",
+    "LT001-E8",
+    "LT001-E1",
+    "LT001-D1",
+    "LT001-D2",
+    "LT001-D3"
+   ],
+   "dropped": [],
+   "evidence_total": 9,
+   "distractor_total": 3,
+   "other_total": 0,
+   "evidence_dropped": [],
+   "distractor_dropped": [],
+   "detail": [
+    {
+     "doc_id": "LT001-E1",
+     "kind": "evidence",
+     "score": 6.08
+    },
+    {
+     "doc_id": "LT001-E2",
+     "kind": "evidence",
+     "score": 6.98
+    },
+    {
+     "doc_id": "LT001-E3",
+     "kind": "evidence",
+     "score": 6.438
+    },
+    {
+     "doc_id": "LT001-E4",
+     "kind": "evidence",
+     "score": 6.589
+    },
+    {
+     "doc_id": "LT001-E5",
+     "kind": "evidence",
+     "score": 6.958
+    },
+    {
+     "doc_id": "LT001-E6",
+     "kind": "evidence",
+     "score": 6.891
+    },
+    {
+     "doc_id": "LT001-E7",
+     "kind": "evidence",
+     "score": 6.733
+    },
+    {
+     "doc_id": "LT001-E8",
+     "kind": "evidence",
+     "score": 6.261
+    },
+    {
+     "doc_id": "LT001-E9",
+     "kind": "evidence",
+     "score": 6.964
+    },
+    {
+     "doc_id": "LT001-D1",
+     "kind": "distractor",
+     "score": -0.337
+    },
+    {
+     "doc_id": "LT001-D2",
+     "kind": "distractor",
+     "score": null
+    },
+    {
+     "doc_id": "LT001-D3",
+     "kind": "distractor",
+     "score": null
+    }
+   ]
+  },
+  {
+   "exam": "长任务卷",
+   "task_id": "LT002",
+   "source": "rerank",
+   "seconds": 2.311,
+   "kept": [
+    "LT002-E5",
+    "LT002-E3",
+    "LT002-E7",
+    "LT002-E1",
+    "LT002-E9",
+    "LT002-E6",
+    "LT002-E4",
+    "LT002-E8",
+    "LT002-E2",
+    "LT002-D1",
+    "LT002-D2",
+    "LT002-D3"
+   ],
+   "dropped": [],
+   "evidence_total": 9,
+   "distractor_total": 3,
+   "other_total": 0,
+   "evidence_dropped": [],
+   "distractor_dropped": [],
+   "detail": [
+    {
+     "doc_id": "LT002-E1",
+     "kind": "evidence",
+     "score": 7.131
+    },
+    {
+     "doc_id": "LT002-E2",
+     "kind": "evidence",
+     "score": 5.069
+    },
+    {
+     "doc_id": "LT002-E3",
+     "kind": "evidence",
+     "score": 7.873
+    },
+    {
+     "doc_id": "LT002-E4",
+     "kind": "evidence",
+     "score": 5.593
+    },
+    {
+     "doc_id": "LT002-E5",
+     "kind": "evidence",
+     "score": 8.013
+    },
+    {
+     "doc_id": "LT002-E6",
+     "kind": "evidence",
+     "score": 5.725
+    },
+    {
+     "doc_id": "LT002-E7",
+     "kind": "evidence",
+     "score": 7.222
+    },
+    {
+     "doc_id": "LT002-E8",
+     "kind": "evidence",
+     "score": 5.538
+    },
+    {
+     "doc_id": "LT002-E9",
+     "kind": "evidence",
+     "score": 5.811
+    },
+    {
+     "doc_id": "LT002-D1",
+     "kind": "distractor",
+     "score": 2.939
+    },
+    {
+     "doc_id": "LT002-D2",
+     "kind": "distractor",
+     "score": null
+    },
+    {
+     "doc_id": "LT002-D3",
+     "kind": "distractor",
+     "score": null
+    }
+   ]
+  }
+ ]
+}

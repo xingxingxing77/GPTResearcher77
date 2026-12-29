@@ -1,0 +1,1136 @@
+### backend/chat/short_term_memory.py:305 (AsyncFunctionDef:extract_short_term_state)
+一次有界模型调用：只读已有状态与截短后的最新用户消息，失败返回 None。
+
+### backend/chat/short_term_memory.py:517 (AsyncFunctionDef:prepare_short_term_state)
+提取并保存本轮状态；返回本轮应注入的状态与状态标签。
+
+    提取成功且状态非空时本轮注入（首轮/过期后也从当前消息重建并注入）；
+    提取失败且没有旧状态时返回 None，让提示词退回完整历史。
+
+### backend/server/app.py:84 (ClassDef:TaskMemorySnapshotRequest)
+plan/99：前端提交多智能体最终任务记忆快照（字段可选，失败放行）。
+
+### backend/server/app.py:350 (AsyncFunctionDef:submit_task_memory_snapshot)
+plan/99：接收前端提交的多智能体最终快照；任何失败都放行（返回 saved=false）。
+
+### backend/server/task_memory_store.py:1 (Module:<module>)
+plan/93：按研究编号保存任务记忆快照的 JSON 存储。
+
+与 ReportStore 一样：异步锁 + 原子写；读写失败一律失败放行（读返回 None，
+写记日志返回 False），不让快照故障影响报告生成或追问聊天。
+
+### backend/server/task_memory_store.py:29 (FunctionDef:task_memory_enabled)
+回滚开关：WORKING_MEMORY_TASK_MEMORY 默认开启（true）。
+
+### backend/server/task_memory_store.py:37 (FunctionDef:session_reuse_enabled)
+plan/94 回滚开关：WORKING_MEMORY_SESSION_REUSE 默认开启（true）。
+
+### backend/server/task_memory_store.py:223 (AsyncFunctionDef:save_task_memory_from_researcher)
+plan/93/94：从 researcher 导出快照并保存；任何失败都不外抛。
+
+### backend/server/task_memory_store.py:268 (AsyncFunctionDef:save_task_memory_snapshot)
+plan/99：保存多智能体汇总快照（或前端提交的最终快照）；失败不外抛。
+
+### gpt_researcher/actions/agent_creator.py:105 (AsyncFunctionDef:handle_json_error)
+处理 LLM 响应中的 JSON 解析错误。
+
+    当 JSON 格式异常时，使用 json_repair 和正则提取作为兜底，
+    尽量恢复出智能体信息。
+
+    Args:
+        response: 初次 JSON 解析失败的 LLM 响应字符串。
+
+    Returns:
+        (agent_name, agent_role_prompt) 元组。若所有解析尝试都失败，
+        则返回默认智能体。
+
+### gpt_researcher/actions/query_processing.py:227 (AsyncFunctionDef:plan_research_outline)
+生成后续逐个检索用的子查询清单（MCP 为唯一检索器时直接返回原查询；不是结构化大纲）。
+
+    Args:
+        query: 原始查询
+        search_results: 初始搜索结果
+        agent_role_prompt: 智能体角色提示词
+        cfg: 配置对象
+        parent_query: 父查询
+        report_type: 报告类型
+        cost_callback: 成本计算回调
+        retriever_names: 正在使用的检索器名称
+
+    Returns:
+        子查询列表
+
+### gpt_researcher/agent.py:52 (FunctionDef:role_selection_enabled)
+计划 116 阶段二 A 回滚开关：默认关闭选角色模型调用；ROLE_SELECTION=on 回到每次调用模型选角色。
+
+### gpt_researcher/agent.py:379 (FunctionDef:_generate_research_id)
+生成本次会话的唯一研究 ID。
+
+        Returns:
+            本次研究会话的唯一字符串标识符。
+
+### gpt_researcher/agent.py:806 (AsyncFunctionDef:_search_all_retrievers)
+并发调用所有已配置的检索器并合并结果。
+
+        结果按 URL 去重（同时检查不同检索器使用的 ``url`` 和 ``href`` 键）。
+        抛异常的检索器会被跳过，避免单个失败的提供商中断整个搜索。
+
+        Args:
+            query: 搜索查询。
+            query_domains: 可选，限定搜索范围的域名列表。
+
+        Returns:
+            合并并去重后的搜索结果列表。
+
+### gpt_researcher/context/context_model.py:1 (Module:<module>)
+上下文数据模型（M1）。
+
+纯数据定义：零 I/O、零外部依赖（仅标准库）。全链路的唯一通货：
+检索、抓取、MCP、压缩、筛选、渲染全部经由本模块的类型交接。
+
+契约（见 plan/11-上下文管理重构执行计划.md §4）：
+    C1  SourceDocument.content 永为 str；origin 必填
+    C3  citation_id 由账本分配、单调递增、会话内稳定
+
+### gpt_researcher/context/context_model.py:45 (ClassDef:SourceDocument)
+一条结构化上下文来源。
+
+    Attributes:
+        url: 来源地址；无地址的条目（如 MCP 纯文本）允许为空串。
+        title: 来源标题，无则空串。
+        content: 正文文本；永不为 None（契约 C1）。
+        origin: 来源类型，必填。
+        fetched_at: 抓取/入账时间。
+        citation_id: 引用编号，由账本在入账时分配（入账前为 None）。
+
+### gpt_researcher/context/context_model.py:167 (ClassDef:TaskState)
+结构化任务状态（文章所述 To-Do 层）。
+
+    契约 C5：learnings / open_questions 只增不改；sub_queries 的 status
+    允许按 To-Do 语义流转，其余字段追加式。
+
+### gpt_researcher/context/context_model.py:218 (ClassDef:Assembly)
+一次 recall() 的装配结果（M3 起由选择链产出）。
+
+    Attributes:
+        items: 按优先级排序、携带 citation_id 的来源（契约 C15）。
+        purpose: 装配目的。
+        dropped: 被选择链/打包器丢弃的 (citation_id, 原因) 记录。
+        total_tokens: 装配结果的 token 数（M2 打包器填充）。
+
+### gpt_researcher/context/context_model.py:71 (FunctionDef:dedup_key)
+幂等键：(url, content 指纹)。同键重复入账视为同一来源（契约 C2）。
+
+### gpt_researcher/context/evidence_relevance.py:2 (Module:<module>)
+网页/文档证据相关度排行与最低纳入标准（2026-12-27）。
+
+在最终证据区渲染前，对本轮检索到的网页和文档做一次重排打分：
+- 输入：query 与既有上下文文本（"来源：/标题：/内容："块格式，不含背景区）；
+- 打分：复用 bge-reranker-v2-m3（/rerank），候选文本取标题+正文前 500 字；
+- 排序：原始分从高到低，同分保持原序（头部最相关，对应位置效应把关键材料放前）；
+- 最低纳入标准：原始分低于 EVIDENCE_RELEVANCE_MIN_SCORE 的条目不注入报告证据区，
+  写进台账（哪条、多少分、为什么）；至少保留 1 条最高分的，避免误清空；
+- 失败回退：重排服务超时、异常或响应无效 → 原序、不剔除，保证不误删证据。
+
+最低纳入标准依据（2026-12-27 校准，12 个固定资料袋任务，27 份 evidence 文档、
+45 份 distractor 文档，标题+正文前 500 字）：
+- evidence 原始分最低 -0.28（中位 4.04）；
+- distractor 最低 -0.83（中位 2.11）；
+- 门槛 -0.5：evidence 剔除 0/27、distractor 剔除 2/45。
+回滚：环境变量 EVIDENCE_RELEVANCE=off。
+
+### gpt_researcher/context/evidence_relevance.py:61 (FunctionDef:evidence_relevance_enabled)
+证据相关度排行开关：默认开启；环境变量 EVIDENCE_RELEVANCE=off 回滚。
+
+### gpt_researcher/context/evidence_relevance.py:218 (AsyncFunctionDef:rank_context_text)
+对最终上下文文本里的网页/文档证据做一次相关度排行。
+
+    背景区（<background_context>）原样保留在最前面；证据区按重排分从高到低重排，
+    低于最低纳入标准且非最高分的条目剔除。文本解析不干净或重排失败时原样返回。
+
+### gpt_researcher/context/packer.py:1 (Module:<module>)
+上下文打包器（M2）：token 精确计数 + 预算 + 降载阶梯。
+
+取代旧的 `trim_context_to_word_limit`（空格分词对中文失效——一段中文
+在旧实现里被数成 1 个"词"，25000 词上限形同虚设）。
+
+定位（决策 D1）：预算是**安全护栏**而非主动质量约束——默认 1M token
+几乎不触发，真实窗口由模型端兜底；需要收紧时调低配置即可。
+
+降载阶梯（文章所述"按顺序降载"）：
+    L1 去重                —— 账本已做，此处兜底
+    L2 丢弃低相关度条目     —— 依赖 M3 相关度分数（TODO(M3)）
+    L3 结构化状态替代冗长过程 —— 依赖 M4 状态区（TODO(M4)）
+    L4 压缩旧历史           —— 本阶段实现：从新到旧贪心装入，首个溢出即停，
+                               更旧的条目全部记入 dropped（与旧 trim 逐分支对齐）
+
+契约（plan/11 §4）：C8 tiktoken 为准；C9 total_input=0 直通；
+C11 输入非空输出非空、单条超限截断保留；C12 只丢低优先级（更旧）端、dropped 全量记录。
+
+### gpt_researcher/context/packer.py:52 (FunctionDef:count_tokens)
+统计文本 token 数（契约 C8：tiktoken 为准，失败才估算）。
+
+### gpt_researcher/context/packer.py:63 (ClassDef:Budget)
+一次装配的输入预算。
+
+    Attributes:
+        total_input: 输入 token 上限；0 = 不限制（契约 C9）。
+        reserved_output: 为输出预留的 token 数（记账用，不参与裁剪）。
+
+### gpt_researcher/context/packer.py:76 (ClassDef:Packable)
+参与打包的一个条目。
+
+    Attributes:
+        key: 稳定标识（citation_id 或 (url, 内容指纹)），用于 L1 去重兜底与 dropped 记录。
+        text: 条目文本。
+
+    保留偏好来自传入位置：越靠后越"新"，越优先保留（契约 C12 的低优先级端 = 更旧端）。
+    相关度优先级待 M3 分数接入后再扩展（L2 TODO，届时在选择链层实现，不扩本类型）。
+
+### gpt_researcher/context/packer.py:92 (ClassDef:PackResult)
+打包结果。dropped 记录 (key, 原因)，供 trace 对账（契约 C12）。
+
+### gpt_researcher/context/packer.py:103 (FunctionDef:pack)
+按预算打包条目（纯函数）。
+
+    规则：
+        - total_input <= 0 → 直通不裁剪（契约 C9），但仍做 L1 去重兜底；
+        - 从新到旧（传入序的逆序）贪心装入，保持原顺序输出；
+        - 单条超预算：若尚无保留条目 → 按预算截断该条保留（契约 C11，
+          对齐旧 trim "首个溢出条目截断"分支）；随后更旧的条目全部记入 dropped；
+        - dropped 全量记录，永不静默丢弃（契约 C12）。
+
+### gpt_researcher/context/renderer.py:1 (Module:<module>)
+分区渲染器（M4）：来源隔离 + 引用编号 + token 预算（纯函数）。
+
+设计决策 D14：渲染消费**既有压缩文本**（researcher.context 的
+"来源：/标题：/内容："块格式），解析后逐条包上 <retrieved_context> 隔离
+标签并分配引用编号——不重跑装配（语义与成本与旧路径一致）。
+解析失败的输入整体包进单一 external 块。
+
+契约（plan/11 §4）：
+    C19 纯函数：同输入逐字节同输出
+    C20 分区顺序固定：状态区 → 证据区 → 输出区
+    C21 每条必有 source 标签，无 url 用类型兜底
+    C22 [n] 与条目一一对应、跨渲染稳定
+    C23 <retrieved_context> 唯一发放点；注入声明固定一处
+    C24 max_context_tokens > 0 ⇒ 证据区 token ≤ 预算
+
+### gpt_researcher/context/renderer.py:229 (FunctionDef:render_evidence)
+渲染证据区（纯函数，契约 C19）。
+
+    2026-12-27：背景区（<background_context> 标记的文本、[记忆] 标题条目）单独渲染，
+    不占 [n] 编号、不进 sources / References；只有本轮检索证据才编号和列 References。
+
+    Args:
+        context_text: 既有压缩上下文文本（旧"来源：/标题：/内容："格式）。
+        max_context_tokens: 证据区 token 预算；<=0 不限制（C24）。
+            超限时从列表尾部（相关度最低端）丢弃，头部（最相关）保留；
+            预算按最终渲染文本（标签/编号/换行）精确计数。
+        source_type: 隔离标签 type 属性（external / web / mcp ...）。
+
+### gpt_researcher/context/research_context.py:1 (Module:<module>)
+研究上下文账本（外部接缝）。
+
+ResearchContext 是全项目唯一的上下文权威：
+    写回：observe()（幂等保序、分配引用编号）、note_learning()、record_visit()
+    装配：recall()（选择链）、recall_from_vectorstore()、similar_written_contents()
+    筛选：trust_curate()（LLM 重排，fail-open）
+    状态：state（结构化任务状态）
+
+M1 起 context 文本为账本派生视图（行为等价桥，契约 C4）；
+M3 起装配经选择链（Dedupe → Relevance），trust 在研究收尾整体执行一次。
+
+契约（plan/11 §4）：C2 幂等保序；C3 citation_id 单调稳定；C5 状态只增；
+C6 observe 永不抛；C14 链 fail-open；C15 装配条目带 citation_id。
+
+### gpt_researcher/context/research_context.py:261 (FunctionDef:observe)
+来源入账：幂等、保序、分配 citation_id。永不抛（契约 C6）。
+
+        Args:
+            sources: SourceDocument 或来源 dict（键兼容 url/href/source、
+                raw_content/content/body/Content、title/Title、source_type）。
+            origin: dict 条目的默认来源类型；dict 内 source_type=="mcp" 优先。
+
+        Returns:
+            本次实际新增的 SourceDocument 列表（重复键不计入）。
+
+### gpt_researcher/context/research_context.py:325 (FunctionDef:note_learning)
+深度研究要点入账（幂等）。返回是否真正新增。
+
+### gpt_researcher/context/research_context.py:348 (FunctionDef:record_sub_query)
+登记/更新子查询状态（按 text 幂等：重复登记只更新状态）。
+
+### gpt_researcher/context/research_context.py:478 (FunctionDef:plan_coverage)
+已覆盖方面 / 全部方面。
+
+        plan/65 r2：没有方面账本或覆盖检查未完成（未测量）时返回 None，
+        不得把"未测量"报成 0%。
+
+### gpt_researcher/context/research_context.py:493 (FunctionDef:derive_facet_evidence)
+检索收尾后：把补充/覆盖查询的执行结果回填到方面账本（证据层）。
+
+        计划层（status）与证据层（evidence_status）分开记账：
+        计划覆盖不代表拿到了证据，检索失败要能在账本和报告里看出来。
+
+### gpt_researcher/context/research_context.py:612 (FunctionDef:answer_coverage)
+已答方面 / 全部方面。
+
+        plan/69：没有方面账本或答案覆盖检查未完成（未核对）时返回 None，
+        不得把"未核对"报成 0%。分母是全部方面；原句对不上、记 unknown 的方面
+        计入分母、不计入分子。
+
+### gpt_researcher/context/research_context.py:697 (FunctionDef:set_semantic_reuse_meta)
+plan/95：记录本轮缺口语义复用情况（缺口、阈值、命中、耗时、失败原因）。
+
+### gpt_researcher/context/research_context.py:709 (FunctionDef:set_weak_evidence_meta)
+plan/97：记录本轮弱证据检出情况（阈值、检查数、检出、耗时、失败原因）。
+
+### gpt_researcher/context/research_context.py:721 (FunctionDef:set_llm_rewrite_meta)
+plan/97：记录有界模型改写情况（缺口、调用、查询、耗时、费用、失败原因）。
+
+### gpt_researcher/context/research_context.py:754 (AsyncFunctionDef:embed_texts)
+plan/95：调用配置的嵌入模型批量取向量（失败抛异常，由调用方放行）。
+
+### gpt_researcher/context/research_context.py:1369 (FunctionDef:finish_sub_query)
+置 done/failed，并判定无证据原因（plan/62、plan110）。
+
+        - retrieval_error：有检索失败信号（HTTP500/超时等）
+        - no_evidence：无信号且至少一次调用拿到确定结局
+        - not_configured：全部检索器都未配置（plan110）
+        - unknown：无信号且检索器不保证能透出结局
+        - processing_error：子查询处理异常
+
+### gpt_researcher/context/research_context.py:1446 (FunctionDef:set_result)
+写入对外文本结果（与旧 `researcher.context = ...` 赋值语义一致）。
+
+        str 原样保存；list 原样保存（保序），其中的 dict 条目同时入结构化账本；
+        None 归一为 []。这是 M1 的行为等价桥（契约 C4）。
+
+### gpt_researcher/context/research_context.py:1595 (AsyncFunctionDef:trust_curate)
+LLM 重排来源（契约 C16：失败退回原文）。trust 在研究收尾整体执行一次。
+
+### gpt_researcher/context/research_context.py:1630 (FunctionDef:_trace)
+检索 trace（契约 C26）：trace_sink 存在时发放事件，异常不外抛。
+
+### gpt_researcher/context/selectors/base.py:1 (Module:<module>)
+选择链基础设施（M3）：协议、fail-open 链执行器、格式化助手。
+
+选择链 = Dedupe → Relevance →(可选) Trust，把"先选再拼"的每一环
+做成可独立测试的 adapter。链级 fail-open 语义（契约 C14）：
+任一 selector 异常 → 该段返回输入 + warning，研究不中断。
+（trust 的 LLM 失败退回原输入是原有语义，见 selectors/trust.py。）
+
+### gpt_researcher/context/selectors/base.py:31 (ClassDef:ScoredDocument)
+选择链中的条目：来源 + 可选相关度。
+
+    嵌入过滤路径会以"片段"形式通过：document.content 被替换为幸存片段文本，
+    url/title/citation_id 保持父来源不变（同一来源的多个片段共享 citation_id，
+    渲染层据此合并引用编号，契约 C22）。
+
+### gpt_researcher/context/selectors/base.py:44 (ClassDef:DropRecord)
+一条被选择链丢弃的记录（trace 对账用，契约 C12/C26）。
+
+### gpt_researcher/context/selectors/base.py:59 (ClassDef:Selector)
+选择链单环协议。实现必须为 async；select 永不抛（内部自行 fail-open）。
+
+### gpt_researcher/context/selectors/base.py:75 (AsyncFunctionDef:run_chain)
+按序执行选择链；任何 selector 异常 → 跳过该段（契约 C14）。
+
+### gpt_researcher/context/selectors/dedupe.py:1 (Module:<module>)
+装配级去重（M3）。
+
+职责边界（契约 C19）：账本 observe() 的幂等 = **入账**去重（同 url+内容指纹）；
+本 selector = **装配**去重（跨 url 同文、跨子查询重复内容），在每次 recall 时执行。
+
+### gpt_researcher/context/selectors/relevance.py:1 (Module:<module>)
+相关性选择器（M3）：收编原 context/compression.py 的 ContextCompressor 行为。
+
+两条路径与旧实现逐分支对齐（契约 C17，等价性推理见计划决策 D5）：
+    快路径：总字数 < compression_threshold 且条目数 ≤ max_results → 全部保留
+    慢路径：切块（1000/100）→ EmbeddingsFilter 阈值过滤 → 幸存片段作为条目
+            （片段回链父来源 citation_id，多片段共享同一编号）
+
+阈值来源（契约 C18）：cfg 为唯一权威；env 仅作未配置回退并告警一次。
+
+### gpt_researcher/context/selectors/relevance.py:42 (FunctionDef:resolve_similarity_threshold)
+解析相似度阈值：cfg 值优先；未配置时回退 env 并告警一次（契约 C18）。
+
+### gpt_researcher/context/selectors/relevance.py:56 (ClassDef:_ScoredRetriever)
+把装配条目喂给压缩流水线的薄检索器（替代 SearchAPIRetriever）。
+
+    与 SearchAPIRetriever 的差异：条目已是 SourceDocument，且 metadata
+    携带 citation_id 以便片段回链父来源（契约 C15）。
+
+### gpt_researcher/context/selectors/trust.py:1 (Module:<module>)
+可信度选择器（M3）：收编原 stages/curator.py 的 SourceCurator。
+
+语义与旧实现逐字对齐（契约 C14/C16）：
+- LLM 对来源整体重排，输入是拼接后的上下文文本（不是结构化条目——
+  LLM 重写的条目没有可靠的账本映射，结构化推迟到 M4 渲染层，决策 D11）；
+- 任何失败（LLM 异常 / JSON 解析失败）→ 返回原始输入（fail-open）。
+
+### gpt_researcher/context/selectors/trust.py:49 (AsyncFunctionDef:curate)
+LLM 重排来源；失败退回原始 source_data（fail-open，契约 C14）。
+
+        Args:
+            query: 研究查询。
+            source_data: 拼接后的来源上下文（str）或来源列表，原样进入提示词。
+            max_results: 保留的优质来源上限。
+
+        Returns:
+            LLM 解析出的来源列表（预期含 Title/Content/Source 键）；失败时为原 source_data。
+
+### gpt_researcher/context/session_reuse.py:64 (FunctionDef:select_reuse_candidates)
+跨子查询统一匹配上一轮证据；返回与子查询等长的分配结果。
+
+    先按既有词面重合规则为每个子查询算候选，再汇总所有候选的唯一来源（归一化
+    链接 + 内容指纹），按跨子查询最高重合分取前 SESSION_REUSE_MAX_CANDIDATES 份
+    （同分按上一轮顺序）；每个子查询只保留属于这些来源的候选，因唯一来源上限
+    落选的子查询返回空候选以回退正常检索。
+
+### gpt_researcher/context/weak_evidence.py:67 (FunctionDef:parse_rewrite_queries)
+解析改写结果：必须是 JSON 字符串列表，每条非空且 ≤200 字符。
+
+    - 解析失败或任一条不合规返回 None（调用方放弃该缺口）。
+    - 去掉空白后与缺口原文相同的查询，最多保留 3 条。
+
+### gpt_researcher/mcp/client.py:103 (AsyncFunctionDef:get_or_create_client)
+获取或创建 MultiServerMCPClient，并做好生命周期管理。
+        
+        Returns:
+            MultiServerMCPClient: 客户端实例；创建失败时返回 None
+
+### gpt_researcher/mcp/tool_selector.py:181 (FunctionDef:_fallback_tool_selection)
+LLM 选择失败时，基于模式匹配的回退选择。
+        
+        Args:
+            all_tools: 所有可用工具的列表
+            max_tools: 最多选择的工具数量
+            
+        Returns:
+            List: 选中的工具
+
+### gpt_researcher/memory/embedding_providers.py:74 (FunctionDef:__init__)
+使用指定的嵌入提供商初始化 Memory。
+
+        Args:
+            embedding_provider: 要使用的嵌入提供商名称，
+                必须是受支持的提供商之一（openai、cohere 等）。
+            model: 用于嵌入的模型名称/ID。
+            **embedding_kwargs: 传给嵌入提供商构造函数的其他关键字参数。
+
+        Raises:
+            Exception: 嵌入提供商不受支持时抛出。
+
+### gpt_researcher/memory/episodic_memory.py:1 (Module:<module>)
+长期情景记忆：混合召回与存储编排（plan/17 D4）。
+
+主流程（§3.1）：
+    检查开关与配置 → BGE-M3 查询向量 + BM25 查询词项并行准备
+    → 稠密路（Qdrant 余弦 × 新鲜度 ≥ 0.45，取前 10）
+    → 关键词路（BM25 k1=1.2/b=0.75 × 新鲜度排序，取前 10）
+    → RRF（k=20）融合 ≤20 条 → 全部交 bge-reranker-v2-m3 重排
+    → 重排原始分数门槛 → LLM 可答性判定 →（判定空返回时）选择器兜底（plan/22）
+    → 最多 5 条 / 800 词元预算 → 交付并登记使用
+
+流程中没有独立年份冲突过滤，也没有后置大模型主题复核；
+跨年比较由重排模型结合查询与摘要判断。
+失败降级（§3.4）：稠密失败→关键词候选仍需重排；关键词失败→稠密继续；
+两路无候选→不调重排返回空；Qdrant/重排失败→空记忆；研究继续。
+
+### gpt_researcher/memory/episodic_memory.py:188 (ClassDef:EpisodicMemoryStore)
+SQLite 情景记忆存储（历史实现；迁移输入与回滚资料，新召回走 Qdrant）。
+
+    每次操作使用独立连接，可在 `asyncio.to_thread` 中安全调用。
+    写入以 `(scope, run_id)` 幂等；`(scope, summary_hash)` 完全重复时跳过。
+
+### gpt_researcher/memory/episodic_memory.py:392 (AsyncFunctionDef:summarize_run)
+生成 300-500 字情景摘要；LLM 失败或空响应时退回抽取式摘要。
+
+### gpt_researcher/memory/episodic_memory.py:432 (AsyncFunctionDef:_async_openai_chat)
+OpenAI 兼容端点的异步摘要调用；失败向上抛，由 summarize_run 走兜底。
+
+### gpt_researcher/memory/episodic_memory.py:590 (AsyncFunctionDef:_llm_answerability_judge)
+LLM 判定候选记忆能否直接回答查询；返回通过的下标列表，失败返回 None（fail-open）。
+
+    candidates: [(memory_id, 展示文本=查询+摘要), ...]
+
+### gpt_researcher/memory/episodic_memory.py:669 (AsyncFunctionDef:_llm_answerability_judge_single)
+逐卡判定（plan/45）：单张记忆能否直接回答查询核心问题。True/False，解析失败 None。
+
+    批量判定（一次 12 卡）的思考链随输入交叉推理增长导致长尾（实测 167–256 秒）；
+    逐卡输入小、可并发。复合题"两卡各覆盖一半"语义由调用方的放行集复核段负责。
+
+### gpt_researcher/memory/episodic_memory.py:883 (AsyncFunctionDef:_decompose_query)
+plan/47：把复合查询拆成 2-4 个子问题；失败/非复合返回 None（回退现有行为）。
+
+### gpt_researcher/memory/episodic_memory.py:977 (AsyncFunctionDef:_llm_multifact_coverage)
+两阶段覆盖：在完整判定池上选最多 3 条覆盖查询所有子问题；失败返回 None。
+
+### gpt_researcher/memory/episodic_memory.py:1048 (AsyncFunctionDef:_llm_combination_check)
+库级组合前提核验：关系型查询没有候选覆盖两条腿时返回 False；失败返回 None。
+
+### gpt_researcher/memory/episodic_memory.py:1113 (AsyncFunctionDef:_llm_selector_pick)
+单遍选择器：返回 A–E/none；调用失败或解析失败返回 None。
+
+    labeled: [(标号, 展示文本=摘要), ...]。提示词与评测链路 S3 的宽松选择器逐字相同
+    （量化评测/23 定型，/38 /39 复用）。
+
+### gpt_researcher/memory/episodic_memory.py:1271 (AsyncFunctionDef:_judge_single_pass)
+plan/45：逐卡并发判定 + 高分被拒卡小批量补判。
+
+        - 单卡异常/超时 = 该卡拒绝；异常超过一半 = 整体判定失败（抛异常走 fail 语义）。
+        - 单卡看不到彼此，互补双证据卡会各自被拒（组验收实测 Z084/Z145 等全丢）；
+          对逐卡拒绝的高分卡（池序=重排序，取前 4）做一次小批量补判（含既有复合
+          规则 2），通过的加入放行集——用 4 卡输入换回"两卡拼起来能答"的语义。
+
+### gpt_researcher/memory/episodic_memory.py:2060 (AsyncFunctionDef:write_run)
+把一次顶层研究写成一条情景记忆；任何失败都返回结果，不抛异常。
+
+### gpt_researcher/memory/gate_llm.py:2 (Module:<module>)
+记忆门控判定模型客户端（Anthropic 协议 / OpenAI 兼容 OpenCode Go）。
+
+供 EpisodicMemoryManager 的 LLM 可答性判定使用。2026-12-25 起默认走当前
+在用的 OpenCode Go 订阅（OPENCODE_BASE_URL / OPENCODE_API_KEY /
+OPENCODE_MODEL，OpenAI 兼容接口，需带 x-opencode-session 头）；保留
+ARK Anthropic 协议客户端作回滚与历史对照。key 从环境变量读取，不写进代码与日志。
+
+### gpt_researcher/memory/gate_llm.py:55 (FunctionDef:make_opencode_gate_call)
+OpenAI 兼容 OpenCode Go 判定客户端（2026-12-25 起产品默认判定后端）。
+
+    环境变量：OPENCODE_API_KEY（必须）、OPENCODE_BASE_URL、OPENCODE_MODEL。
+    请求必须带 x-opencode-session 头（缺失会被网关 400 MissingSessionID）。
+    输出额度按思考模型口径抬到 65536；空文本与 max_tokens 截断各重试一次。
+
+### gpt_researcher/memory/gate_llm.py:155 (FunctionDef:build_memory_gate_call)
+按配置构造判定客户端；默认（opencode）走 OpenCode Go。
+
+    - provider 为 "ark-anthropic"：旧 ARK Anthropic 客户端（历史回滚用）；
+    - 其余（默认 "opencode"，或空）：OpenCode Go 客户端；
+    - provider 为 "local" 或 "none"：不接云端判定（回退默认调用）。
+
+### gpt_researcher/memory/gate_llm.py:177 (FunctionDef:make_anthropic_gate_call)
+构造与 _llm_answerability_judge 的 llm_call 签名兼容的异步调用。
+
+    环境变量：ARK_API_KEY（必须）、ARK_BASE_URL、ARK_GATE_MODEL。
+    返回空文本时抛异常，由调用方 fail-open 处理。
+
+### gpt_researcher/memory/lexical_profile.py:2 (Module:<module>)
+BM25 词项规则（plan/17 §4.2）。
+
+规则冻结：
+1. Unicode NFKC 兼容归一化、英文小写、空白归一化；
+2. Jieba 精确模式（固定默认词典、关闭 HMM 未登录词）；
+3. 连字符与斜杠视为分隔符，英文与数字按词元保留；
+4. 不删年份、不做同义词扩展、不维护停用词表；
+5. 词项区分力由文档频率处理；纯标点/空白词元丢弃。
+
+分词器或词典版本变化必须反映在 profile_id 中：词项数据与查询
+词项只能在与写入时相同 profile 的条件下混算。
+
+### gpt_researcher/memory/qdrant_store.py:2 (Module:<module>)
+Qdrant 情景记忆存储适配器（plan/17 D3）。
+
+契约对齐 SQLite 版 EpisodicMemoryStore（plan/17 §6.2 必须显式补齐）：
+1. 同作用域同 run_id 更新：保留原逻辑编号、创建时间、最近使用时间与使用计数；
+2. 同作用域其他 run_id 但摘要指纹相同：返回 "duplicate"，不新增点；
+3. 来源去重最多十条、无有效来源不写；
+4. 使用计数、作用域删除与普通写入共用同一进程内写入锁；
+5. 向量为空/零/非有限/错维拒绝；写入结果不明按确定性编号核对，不盲重试。
+
+物理点编号由 (scope, run_id) 确定性生成；载荷保留原逻辑编号。
+首版一个后端进程一个写入者；不宣称多进程强一致性。
+
+### gpt_researcher/memory/qdrant_store.py:60 (ClassDef:AmbiguousWriteError)
+写入结果无法确认（核对失败）；调用方应跳过本次记忆写入。
+
+### gpt_researcher/memory/qdrant_store.py:117 (FunctionDef:_ensure_collection)
+懒建集合：初始化不联网（记忆依赖失败不影响后端存活），
+        首次使用时才建集合与索引；重复调用幂等。
+
+### gpt_researcher/memory/qdrant_store.py:216 (FunctionDef:upsert)
+写入一条记忆；同 run_id 更新，同摘要哈希跨研究跳过。
+
+        Returns:
+            "written" 或 "duplicate"。
+
+        Raises:
+            ValueError: 向量或来源校验失败。
+            AmbiguousWriteError: 写入异常且按确定性编号核对仍无法确认。
+
+### gpt_researcher/memory/qdrant_store.py:464 (FunctionDef:mark_used)
+命中后更新最近使用时间与次数；以明确目标值幂等写入。
+
+### gpt_researcher/memory/rerank_client.py:2 (Module:<module>)
+bge-reranker-v2-m3 重排客户端（plan/17 §5.2 客户端契约）。
+
+- 输入：查询 + 最多 20 个带唯一编号的记忆文本；
+- 输出：同一组编号 + 有限原始分数 + 模型修订标识；
+- 编号缺失、重复、越界或分数非有限 → 整个响应视为无效（RerankInvalidError）；
+- 请求 20 秒超时；有界排队（信号量），饱和即失败；
+- 失败由调用方降级为空记忆，不抛穿研究流程。
+
+### gpt_researcher/memory/rerank_client.py:58 (AsyncFunctionDef:rerank)
+调用 /rerank；响应校验失败或超时抛异常，由调用方降级。
+
+### gpt_researcher/prompts.py:47 (ClassDef:PromptFamily)
+用于提示词格式化的通用类。
+
+    可由与模型相关的派生类覆盖。
+    方法分为两组：
+
+    1. 提示词生成器：遵循标准格式，与 ReportType 枚举相关联。
+        应通过 get_prompt_by_report_type 访问。
+
+    2. 提示词方法：针对具体场景，没有标准签名，
+        直接在智能体代码中调用。
+
+    所有派生类必须保留相同的方法名，但可以重写个别方法。
+
+### gpt_researcher/retrieval/multi_source.py:1 (Module:<module>)
+多源检索编排（M5 自 ResearchConductor 剥离）。
+
+职责：MCP 检索器的策略调度（disabled/fast/deep）、结果缓存、
+双 Tavily 冗余判定、原始结果归一化。产出**结构化条目 dict**
+（content/url/title/query/source_type），不做文本合流——
+合流与排序归 context 选择链（契约 C25）。
+
+移动自 gpt_researcher/stages/research_conductor.py（M5-1，行为逐字迁移）。
+
+### gpt_researcher/retrieval/multi_source.py:163 (AsyncFunctionDef:run_for_queries)
+对一组查询执行 MCP 研究，返回归一化的结构化条目（契约 C25）。
+
+### gpt_researcher/scraper/beautiful_soup/beautiful_soup.py:57 (FunctionDef:_fetch)
+GET 请求页面，临时性失败时重试一次。
+
+        成功时返回响应；页面不可达、返回错误状态或体积过大不值得解析时返回 None。
+
+### gpt_researcher/stages/deep_research.py:164 (FunctionDef:_trim_context_items)
+按 token 预算裁剪上下文条目（M2 起取代失效的词数裁剪，见 plan/11）。
+
+    语义与旧 trim 逐分支对齐，仅计数换成 token 精确（契约 C8/C11/C12）：
+    从新到旧贪心装入；首个溢出条目若尚无保留项则按预算截断保留，
+    其后更旧的条目全部记入 dropped。未截断条目原样返回（保留原始类型）。
+
+### gpt_researcher/stages/deep_research.py:441 (AsyncFunctionDef:deep_research)
+递归执行一层深度研究（M5：累加器收敛到共享账本）。
+
+        学习点/引用经账本 note_learning()（幂等，替代旧的跨层 dict 传递与
+        set 去重）；已访问 URL 经 record_visit()；追问经 add_open_question()。
+        返回值只剩本层的 context 与 sources。
+
+### gpt_researcher/stages/fetch_coordinator.py:13 (FunctionDef:fetch_sharing_enabled)
+抓取共用开关：默认开启；环境变量 FETCH_SHARING=off 回滚到“谁先搜到归谁”。
+
+### gpt_researcher/stages/recovery.py:242 (ClassDef:RetryStage)
+失败重试：retrieval_error 且 attempts<2 的子查询，最多 3 个依次重试。
+
+### gpt_researcher/stages/recovery.py:662 (AsyncFunctionDef:rewrite_evidence_relevance)
+plan/97：改写结果与原缺口的相关度检查；嵌入失败返回 None（按原流程放行）。
+
+### gpt_researcher/stages/report_writer.py:291 (FunctionDef:_parse_answer_coverage)
+解析答案覆盖检查的 JSON，返回 (按方面顺序的原始 slot 条目, 失败原因)。
+
+    列表为 None 表示整次核对作废：格式解析失败 / 条数对不上 / 编号对不上 / 条目不是对象。
+    单个方面里的 slots 是否合法由 _validate_answer_slots 判断；某项非法只让该方面落 unknown。
+
+### gpt_researcher/stages/report_writer.py:445 (FunctionDef:_validate_answer_slots)
+校验一个方面的 slot 契约。
+
+    返回 (slot 列表, 错误名, 未覆盖片段)。
+    - 其他字段/摘句/上限错误：返回未校验快照和错误名，方面落 unknown（与现状一致）。
+    - 只有覆盖不全（coverage_incomplete）分两种情况：
+      * 至少一个合法信息位是 met：返回已校验的 slot 和未覆盖片段，交给上层记“部分回答”；
+      * 一个 met 都没有：返回未校验快照、错误名和未覆盖片段，方面维持 unknown。
+
+### gpt_researcher/stages/report_writer.py:533 (AsyncFunctionDef:check_answer_coverage_llm)
+调模型核对每个方面的信息位，并把 slot 聚合为方面状态。
+
+    plan/82：覆盖不全且有 met 信息位时，先做一次有界补齐（只补未覆盖片段）；
+    补不齐不再整条作废，返回未覆盖片段供上层记“部分回答”。其他校验失败仍整条 unknown。
+
+    返回 statuses、meta。超时、出错、空文本、解析失败、条数或编号对不上仍整次作废。
+
+### gpt_researcher/stages/report_writer.py:728 (FunctionDef:_parse_declaration_gate)
+解析声明门输出，返回 (按条目顺序的"用户问到的"列表, 失败原因)。
+
+    列表为 None 表示整次作废：格式解析失败 / 条数对不上 / 编号对不上。
+
+### gpt_researcher/stages/report_writer.py:758 (AsyncFunctionDef:confirm_declaration_items)
+plan/70 修法一第 2 步：逐条确认条目是不是用户原始问题问到的事。
+
+    模块级函数：产品写报告流程与重放脚本都调它，保证是同一份逻辑。
+    llm_call 是 async (prompt: str, purpose: str) -> str。等待上限 _DECLARATION_GATE_TIMEOUT_S；
+    超时、出错、空文本、解析失败、条数或编号对不上 → 返回 (None, meta) 整次作废。
+    返回 (按条目顺序的 bool 列表, meta{source, seconds, error})；
+    source 取值：llm / fallback（skipped 只在没有任何条目时由调用方处理）。
+
+### gpt_researcher/stages/report_writer.py:1021 (AsyncFunctionDef:_build_coverage_declaration_impl)
+plan/70 修法一：印声明之前把关，按形态返回声明小节文本。
+
+        - `_DECLARATION_LIST_FACETS=False`（产品默认）：只印数量，不调模型；
+        - 常量 True、声明门开关关：逐条列方面原文（plan/70 之前的行为）；
+        - 常量 True、开关开：剪括号 → 逐条确认 → 只印判"用户问到的"（用剪过的文字）；
+          门没做成（超时/出错/解析失败/条数对不上）→ 只印数量，不印任何方面文字。
+
+### gpt_researcher/stages/report_writer.py:1078 (AsyncFunctionDef:_check_answer_coverage_impl)
+plan/69：拿着方面清单逐个核对报告正文答了没有；结果只进账本，不改正文。
+
+        账本四态：off（开关关闭或没有方面）/ skipped（报告为空或是固定拒答文案）/
+        llm（核对完成）/ fallback（超时、空文本、解析失败、条数或编号对不上）。
+        整次核对作废时不逐方面猜，方面保持 unknown，声明小节只追加一句总括。
+        原句对不上只把该方面记 unknown，其余方面照常；模型原样摘句留存进账本
+        （plan/70：answer_quote_raw，校验没过也存，不进报告、不进声明）。
+
+### gpt_researcher/stages/research_conductor.py:131 (FunctionDef:_legacy_retriever_signal)
+plan/110 回滚口径：只有升级前声明 error_signal 的检索器算“能报失败”。
+
+### gpt_researcher/stages/research_conductor.py:145 (FunctionDef:_summarize_retriever_result)
+把一次检索工具结果的硬失败归纳成短串（用于 retrieval_errors）。
+
+### gpt_researcher/stages/research_conductor.py:321 (FunctionDef:_fallback_facets)
+LLM 覆盖检查失败时的规则降级：按问句切分方面（补充由兜底层统一生成）。
+
+### gpt_researcher/stages/research_conductor.py:666 (AsyncFunctionDef:_rank_evidence_relevance)
+2026-12-27：本轮网页/文档证据做一次相关度排行（重排分高到低 + 最低纳入标准）。
+
+        只作用于证据区：背景区（<background_context>）保留在最前、不参与排行；
+        排序/剔除台账写进任务日志 context.evidence_relevance；耗时走 span 只记录。
+        开关 EVIDENCE_RELEVANCE=off 回滚；无重排客户端或解析不干净时原样返回。
+        失败回退原序、不剔除，保证不误删证据。
+
+### gpt_researcher/stages/research_conductor.py:777 (AsyncFunctionDef:_check_plan_coverage)
+plan/65 r2：一次 FAST_LLM 覆盖检查；失败也走方面原文兜底并记三态账。
+
+### gpt_researcher/stages/research_conductor.py:966 (AsyncFunctionDef:_plan_merged)
+计划 115：一次调用产出方面、子查询与覆盖关系；失败返回 None 并记原因。
+
+### gpt_researcher/tools/__init__.py:1 (Module:<module>)
+计划 107：工具调用层（契约、注册表、执行器、适配器）。
+
+### gpt_researcher/tools/adapters/search.py:56 (FunctionDef:outcome_signal_mode)
+结局信号开关：默认 outcome；环境变量 SEARCH_OUTCOME_SIGNAL=legacy 回滚。
+
+### gpt_researcher/tools/adapters/search.py:85 (FunctionDef:_fail)
+记录失败信号并返回空列表；outcome 不传时按 classify() 归类。
+
+### gpt_researcher/tools/contract.py:1 (Module:<module>)
+计划 107：工具调用层契约（调用、结果、能力说明、命中归一化）。
+
+### gpt_researcher/tools/executor.py:156 (ClassDef:ToolExecutor)
+所有工具调用的统一出口：发 tool.call / tool.result 事件，永不抛出。
+
+### gpt_researcher/tools/model_gateway.py:388 (AsyncFunctionDef:tools)
+带工具的模型调用：返回正文与工具调用列表；永不抛异常，计费与事件同 text()。
+
+### gpt_researcher/tools/registry.py:1 (Module:<module>)
+计划 107：检索器注册表（名称、导入路径、类名、能力说明的唯一来源）。
+
+### gpt_researcher/tools/tool_loop.py:103 (FunctionDef:result_text_for_model)
+把一次工具结果转成给模型看的文字：正常走工具自带的 model_text，失败给人话说明。
+
+### gpt_researcher/utils/llm.py:108 (AsyncFunctionDef:construct_subtopics)
+让 LLM 生成并结构化校验子主题，返回 Subtopics 对象；失败时原样退回传入的 subtopics。
+
+    Args:
+        task (str): 主任务或主题。
+        data (str): 用于提供上下文的附加数据。
+        config: 配置设置。
+        subtopics (list, optional): 已有的子主题，默认为 []。
+        prompt_family (PromptFamily): 提示词家族
+        **kwargs: 其他关键字参数。
+
+    Returns:
+        Subtopics: 解析后的子主题模型；异常时原样返回传入的 subtopics。
+
+### gpt_researcher/utils/rate_limiter.py:46 (FunctionDef:get_lock)
+获取或创建异步锁（必须在异步上下文中调用）。
+
+### multi_agents/agents/draft_review.py:9 (FunctionDef:route_draft_review)
+为编辑审阅循环返回 accept | revise。
+
+    * ``review is None`` → accept（包括调用方在硬性上限后强制通过并清空 review 的情况）。
+    * ``max_draft_revisions is None`` → 永不强制通过（运维方主动关闭）。
+    * ``draft_revision_count > max`` → 抛异常，使该边能平稳地强制通过，
+      而不会撞上 LangGraph 的 recursion_limit。
+
+### multi_agents/agents/utils/fact_issues.py:35 (FunctionDef:structured_fact_check_enabled)
+回滚开关：结构化事实核查默认开启；设 false 退回旧文本核查/写作路径。
+
+### multi_agents/agents/utils/fact_issues.py:40 (FunctionDef:section_revisions_enabled)
+回滚开关：章节补丁修订默认开启；设 false 退回旧写作输出。
+
+### multi_agents/agents/utils/llms.py:39 (AsyncFunctionDef:call_model)
+经统一入口调用模型；失败体现在返回值 outcome.ok / outcome.reason。
+
+### reranker/server.py:2 (Module:<module>)
+bge-reranker-v2-m3 本地重排服务（plan/17 §5.2 契约）。
+
+- GET /healthz：权重与分词器加载完成且预热成功才返回 200；失败返回 503 与原因。
+- POST /rerank：{query, candidates:[{id,text}]}（最多 20 条）→ 同组编号 + 有限原始分数 + 模型修订标识。
+- 查询最多 256 个模型词元；配对最多 1024 词元，超长时优先保留查询、截断候选文本。
+- 单工作进程、模型常驻、无梯度推理；禁止联网下载；不在日志输出完整摘要。
+
+### reranker/server.py:50 (FunctionDef:_load_model_sync)
+加载本地权重并预热；失败登记原因，健康端点转 503。
+
+### scripts/check_comment_sync.py:3 (Module:<module>)
+注释同步自动检查（规则：方案/知识库/08-代码文件放置与命名规则.md §5.1）。
+
+三类违规（存量走基线豁免，只拦新增与改动）：
+1. 数字不一致：与常量紧邻的注释、或注释里点名的常量，其默认值/门槛/阈值/超时数字与代码现行值不一致；
+2. 编号引用悬空：注释/文档字符串里的 plan/计划/报告/契约/evidence 编号或已删除目录路径
+   在当前仓库找不到现行文件/证据目录；
+3. 改代码没同改注释：相对 --base 的改动里，某个原本带注释或文档字符串的函数/常量代码改了，
+   但它对应的注释/文档字符串没有同步改。
+
+用法：
+  python scripts/check_comment_sync.py                 # 只跑静态检查（检查 1、2，存量豁免）
+  python scripts/check_comment_sync.py --base <提交>   # 追加检查 3（代码改动 vs 注释同步）
+  python scripts/check_comment_sync.py --write-baseline  # 重新生成存量豁免基线
+退出码：0 通过；1 有违规。
+
+### scripts/check_file_placement.py:3 (Module:<module>)
+代码文件放置与命名自动检查（规则：方案/知识库/08-代码文件放置与命名规则.md）。
+
+检查对象：git 已跟踪文件 + 未被忽略的新文件（本地忽略目录不查）。
+“新文件” = 不在基线提交里的文件；基线默认取目录重构完成时的提交，
+因此存量文件自动豁免，只有新建、重命名、拆分出来的路径受检。
+
+检查项：
+1. 仓库根目录只允许规则 §2.2 的文件与 §2.1 的目录；
+2. 包根允许清单：gpt_researcher/、tests/、backend/、multi_agents/、frontend/；
+3. 代码区新文件名必须是英文，且不是笼统名/版本后缀/备份词（§1.2、§1.3）；
+4. tests/ 下新 .py 必须是 test_*.py / conftest.py / __init__.py（manual、fixtures、docs 除外）；
+5. 新目录必须在知识库 05 或 08 里登记（§4 第 1 步）；
+6. evals/、前端原型/、任意 legacy/ 下不得新增文件（§3、§5）。
+
+用法：
+  python scripts/check_file_placement.py                 # 检查并输出违规
+  python scripts/check_file_placement.py --baseline <提交>  # 指定豁免基线
+退出码：0 无违规；1 有违规或 git 调用失败。
+
+### scripts/kb_check.py:2 (Module:<module>)
+知识库与任务栏结构自检（2026-12-25 起）。
+
+检查：
+1. 方案/知识库/ 下有 README、六份主题文档、指标文档与代码文件放置和命名规则（共 9 份）；
+2. 方案/任务栏/ 只有 00-当前任务栏.md 一份 Markdown；
+3. 旧分阶段计划目录已删除；
+4. 知识库、任务栏、方案 README 里的相对 Markdown 链接存在；
+5. 关键文档没有未收口的旧状态字样（待批准/执行中/未推送/草案待批准）；
+6. 旧目录名 `方案/Plan` 与旧报告目录 `方案/评测指标数据` 不再作为活动目录存在（历史原文仍在提交 `7546866`）；`方案/测试策略/` 已于 2026-12-25 删除，测试与协作规则并入 `AGENTS.md` 和知识库 04。
+
+退出码 0 全部通过；1 有失败项。
+
+### tests/actions/test_add_references_order.py:1 (Module:<module>)
+add_references 输出顺序确定性的回归测试。
+
+``visited_urls`` 是集合，直接迭代会使报告 References 章节的顺序
+在每次运行时变化。add_references 必须以稳定（已排序）的顺序输出 URL。
+
+### tests/agent/test_quick_search_summary_context.py:1 (Module:<module>)
+回归测试：quick_search 的聚合摘要必须包含真实结果数据。
+
+所有 GPT-Researcher 搜索检索器返回的记录都以 ``href``（URL）
+和 ``body``（内容）为键——从不使用 ``title``/``content``/``url``。
+``quick_search`` 的聚合摘要路径过去用
+``result.get('content')`` / ``result.get('url')`` 构造上下文，
+导致对真实检索器输出而言所有字段都是空，LLM 实际在总结
+``[1] :  ()``，完全没有来源数据。既有测试因为喂入了任何检索器都不会
+产生的假 ``title``/``content``/``url`` 记录而掩盖了该问题。
+
+本测试按真实检索器契约喂入数据，并断言 body/URL 确实进入了摘要提示词。
+
+### tests/backend/test_short_term_memory.py:1 (Module:<module>)
+plan/105：短期对话记忆轻量实现单测。
+
+覆盖：状态块标注与空状态、内存存储（过期/LRU/4 KB 上限/条数摘要上限）、
+一次有界提取调用与解析/重置、提示词无状态逐字兼容、对话流程首轮不注入、
+次轮注入并在提取失败时保留旧状态、无编号不读写、接口与 WebSocket 透传。
+
+### tests/context/golden_harness.py:159 (ClassDef:FakeRetriever)
+确定性检索器：按查询返回固定结果（仅 href/title，强制走 browse_urls 抓取分支）。
+
+    loop 场景可设置 outcome_for_query：值为 ok / empty / failed，或按调用次序的列表；
+    failed 时设置 last_error（并带 error_signal=True，模拟能报失败的自定义检索器）。
+
+### tests/context/golden_harness.py:205 (ClassDef:LoopFakeRetriever)
+loop 场景用：声明能报失败信号（error_signal=True），不改变旧对拍里 FakeRetriever 的行为。
+
+### tests/context/test_compat.py:1 (Module:<module>)
+M1 兼容桥测试（契约 C7）：构造参数 context= 与 setter 弃用告警。
+
+GPTResearcher.__init__ 会构造真实 Memory（OpenAIEmbeddings 在构造期校验凭据），
+本文件只验证 context 桥，因此注入哑 key 规避网络依赖。
+
+### tests/context/test_context_compressor_source_url.py:1 (Module:<module>)
+回归测试：ContextCompressor 的快速路径必须把 url 映射到 metadata.source。
+
+### tests/context/test_golden_parity.py:1 (Module:<module>)
+P0 对拍基线：golden fixtures 的录制与比对。
+
+契约 C4（M1 期间 context 文本与重构前逐字节等价）、C16（curate 分支等价）、
+C17（快/慢路径等价）的裁决者。夹具由 tests/context/golden_harness.py 提供。
+
+录制：GPT_RECORD_GOLDEN=1 python -m pytest tests/context/test_golden_parity.py
+比对：python -m pytest tests/context/test_golden_parity.py
+
+### tests/context/test_golden_parity.py:58 (AsyncFunctionDef:test_golden_curated)
+web 路径 + cfg.curate_sources=True（LLM 重排）→ context 字符串（契约 C16）。
+
+### tests/context/test_injection.py:1 (Module:<module>)
+M4 注入用例（契约 C23，方案 P3 项）：20 条间接提示词注入。
+
+断言语义：渲染层承诺 = 隔离标签存在 + 注入声明存在 + 资料内容原样保留
+（剥离攻击文本是语义层问题，由声明 + 模型侧处理；渲染层不吞数据）。
+
+### tests/context/test_injection.py:55 (FunctionDef:test_declaration_present_for_system_prompt_composition)
+generate_report 组装 system 消息时必须带上声明（契约 C23 的接线验证）。
+
+### tests/context/test_renderer.py:158 (FunctionDef:test_render_budget_keeps_head_not_tail)
+预算裁剪必须保留头部（最相关），而不是尾部。
+
+### tests/context/test_research_context.py:1 (Module:<module>)
+M1 单测：数据模型归一化（C1）+ 账本契约（C2/C3/C5/C6）。
+
+### tests/context/test_searchapi_retriever_none.py:1 (Module:<module>)
+回归测试：SearchAPIRetriever 必须容忍 raw_content=None。
+
+抓取器会把抓取失败页面的 ``raw_content`` 置为 ``None``。
+对 ``None`` 切片会抛 ``TypeError``，因此检索器必须把缺失或为 None 的
+``raw_content`` 转为空字符串。
+
+### tests/context/test_trace.py:1 (Module:<module>)
+M5 trace 对账（契约 C26）：observe/recall 事件 schema 与 token 记账一致性。
+
+### tests/context/test_trace.py:61 (FunctionDef:test_trace_sink_failure_never_breaks_ledger)
+trace 汇崩溃不得影响账本（对齐 C6 的永不抛语义）。
+
+### tests/eval_scorers/test_plan69_acceptance.py:391 (FunctionDef:test_main_reads_second_pass_with_its_own_key)
+两遍的代号都是 B01，但指的是不同单元：第 2 遍必须按它自己的钥匙把代号翻回 P69B 单元。
+
+### tests/eval_scorers/test_plan69_scorer.py:103 (FunctionDef:test_a04_same_sentence_across_boundary_is_not_stitched)
+正文末句与声明首行拼起来才像一句话时，不得被当成同句命中。
+
+### tests/eval_scorers/test_plan70_tooling.py:56 (FunctionDef:test_frozen_v1_matches_plan69_appendix)
+p140_a 冻结的 v1 必须仍是 plan/69 附录 A 原文（产品换成加严版后，v1 重放不能变）。
+
+    2026-12-25 知识库重构删除了旧分阶段计划文件；原路径不存在时从重构前最后
+    一个提交 `7546866` 的 git 历史读取同一份原文，保护内容不变。
+
+### tests/eval_scorers/test_plan70_tooling.py:93 (FunctionDef:test_forensic_full_input_v2_shares_product_assembly)
+两版的输入部分必须与产品拼装逐字一致（2026-12-05 v2 漏拼输入事故的回归钉）。
+
+### tests/eval_scorers/test_score_notation.py:2 (Module:<module>)
+plan/69 v3 §2.3(d)：判分器数字和单位记法统一夹具（不依赖真实考卷）。
+
+证明：①记法统一让"别名中文单位、报告符号记法"的命中成立；②含"小时"的
+普通词在统一前后匹配行为不变（不删内容词）；③数字边界防护保留；④回滚＝
+清空表后行为回到统一前。
+
+### tests/eval_scorers/test_score_notation.py:45 (FunctionDef:test_digit_boundary_preserved_after_unification)
+统一后数字边界防护保留：别名"5吨"不得命中"15吨"。
+
+### tests/eval_scorers/test_score_notation.py:56 (FunctionDef:test_rollback_empty_table_restores_old_behavior)
+回滚＝清空表：别名中文单位不再命中符号记法（回到统一前）。
+
+### tests/integration/test_qdrant_episodic_store_it.py:48 (FunctionDef:qdrant_container)
+启动一次性 Qdrant 容器；中件层不可用时直接显式失败（不静默跳过）。
+
+### tests/memory/test_episodic_manager.py:359 (AsyncFunctionDef:test_recall_embedding_failure_degrades_to_keyword)
+嵌入失败 → 稠密路缺席，关键词候选仍可经重排交付。
+
+### tests/memory/test_episodic_manager.py:696 (AsyncFunctionDef:test_summary_fast_path_sends_configured_default_headers)
+同开检查回归：摘要快速路径必须带上 llm_kwargs.default_headers（如 x-opencode-session）。
+
+### tests/memory/test_episodic_manager.py:749 (FunctionDef:test_store_creates_memory_id_payload_index)
+新集合首次使用时必须把 memory_id 建为 keyword 索引，否则 mark_used 报 400。
+
+### tests/memory/test_gate_single_mode.py:125 (AsyncFunctionDef:test_single_judge_multi_fact_rule_injected)
+plan/56：双事实题的单卡判定 prompt 必须包含"覆盖任意一个即可"的例外规则。
+
+### tests/memory/test_memory_gates.py:202 (AsyncFunctionDef:test_llm_gate_fail_closed_on_timeout)
+plan/31：判定超时（非解析失败）→ fail-closed 空返回。
+
+### tests/memory/test_memory_gates.py:222 (AsyncFunctionDef:test_llm_gate_fail_closed_on_exception_keeps_parse_fail_open)
+plan/31：接口异常/超时 → 空返回；解析失败仍 fail-open。
+
+### tests/memory/test_memory_hybrid.py:1 (Module:<module>)
+D4：BM25 手算、RRF 融合与重排客户端契约测试。
+
+### tests/memory/test_memory_judge_passes.py:23 (ClassDef:SeqFakeGateCall)
+判定调用按序消费预置响应；None 表示抛异常（模拟接口失败）。
+
+### tests/memory/test_memory_judge_passes.py:89 (AsyncFunctionDef:test_judge_majority_failopen_when_half_passes_fail)
+三遍中两遍接口失败 → 过半失败 → fail-open 整池放行（交付 top_k=3）。
+
+### tests/memory/test_memory_selector.py:146 (AsyncFunctionDef:test_selector_failure_falls_back_to_rerank_top3)
+选择器调用全部失败 → 兜底重排前 3，召回不抛异常。
+
+### tests/memory/test_qdrant_store.py:1 (Module:<module>)
+D3：QdrantEpisodicStore 契约测试（in-memory 模式，不依赖容器）。
+
+### tests/multi_agents/test_ma_failures.py:1 (Module:<module>)
+计划 118 任务 3：七个角色模型调用失败时的行为。
+
+### tests/multi_agents/test_multi_agents_workflow_smoke.py:1 (Module:<module>)
+多智能体接线冒烟：主图与章节子图都必须能建起来，不调用任何 LLM。
+
+### tests/retrievers/contract_cases.py:1 (Module:<module>)
+计划 110 任务 1：21 个检索器的契约测试替身与场景登记。
+
+每个检索器登记三件事：
+- 怎么造假响应（按场景返回 ok/empty/http_500/timeout/http_429）；
+- 怎么造假环境（给必填配置填测试值，或缺指定的那一个）；
+- 怎么造检索器实例（MCP 用自己的假实例）。
+
+只替换外部传输，不碰检索器内部逻辑。缺可选依赖的检索器记“未测”，
+由 unavailable_reason() 给出明确原因。
+
+### tests/retrievers/test_custom_retriever_guard.py:1 (Module:<module>)
+CustomRetriever.search 必须始终返回列表，绝不返回 None。
+
+### tests/retrievers/test_exa_null_attrs.py:1 (Module:<module>)
+ExaSearch 必须跳过缺少 url/id 的结果，而不是抛异常。
+
+### tests/retrievers/test_google_malformed.py:1 (Module:<module>)
+GoogleSearch 必须容忍格式异常的 CSE 条目/响应结构。
+
+### tests/retrievers/test_google_search_url_encoding.py:1 (Module:<module>)
+回归测试：GoogleSearch 必须对查询做 URL 编码。
+
+Custom Search 请求 URL 过去用 f-string 直接拼入原始查询：
+``...&q={search_query}&start=1``。查询中任何保留字符都会破坏请求：
+  * ``&``（如 "AT&T"）会注入一个多余参数，
+  * ``#`` 会截断其后的内容（锚点），
+  * 空格会产生非法 URL。
+
+这些测试通过检查交给 ``requests.get`` 的 URL，锁定正确的百分号编码。
+
+### tests/retrievers/test_pubmed_central_returns_list.py:1 (Module:<module>)
+回归测试：PubMedCentralSearch.search 必须返回 []（绝不为 None）。
+
+调用方（actions.query_processing.get_search_results -> List[Dict]）
+与 stages.research_conductor（`len(search_results)`）遇到 None 会崩溃。
+
+### tests/retrievers/test_pubmed_central_returns_list.py:15 (FunctionDef:_stubbed_requests)
+夹具内隔离 retriever 模块，退出时恢复，避免污染其他测试。
+
+    不替换全局 requests：替换会让本模块内重新导入的 retriever 模块（如 custom）
+    绑定到空 requests 模块，后续测试 patch requests.get 时失败。
+
+### tests/retrievers/test_retrieval_error_signal.py:1 (Module:<module>)
+plan/62：检索失败信号透出与 zero_reason 判定单测。
+
+### tests/retrievers/test_retriever_contract.py:1 (Module:<module>)
+计划 110 任务 1：21 个检索器的结局状态契约测试。
+
+场景：正常有结果 / 接口返回空 / HTTP 500 / 超时 / HTTP 429 / 缺必填配置。
+缺可选依赖的检索器显式 skip 并写明“未测”。
+
+### tests/retrievers/test_retriever_contract.py:68 (FunctionDef:test_mcp_without_config_marks_not_configured)
+MCP 没有环境变量契约：无配置时按“未配置”记，不抛异常也不改流程。
+
+### tests/retrievers/test_serper_retriever.py:1 (Module:<module>)
+Serper 的 organic 条目在载荷不完整时不得抛 KeyError。
+
+### tests/retrievers/test_serper_returns_list.py:1 (Module:<module>)
+回归测试：SerperSearch.search 必须始终返回列表，绝不为 None。
+
+同类检索器（serpapi/brave/bing/searx）出错时返回 []；
+调用方（`get_search_results` -> `len(search_results)`）遇到 None 会崩溃。
+
+说明：早期版本用模块级夹具把 `sys.modules["requests"]` 替换成空壳模块，
+但导入 `gpt_researcher` 会间接加载 langchain_core，后者需要真实 requests
+（HTTPError/Response），在 Linux CI 上会让后续测试全部 ImportError。
+这里改为只 patch `serper.requests.request`，不再替换 sys.modules。
+
+### tests/retrievers/test_tavily_malformed.py:1 (Module:<module>)
+TavilySearch 必须跳过异常来源，而不是抛 KeyError。
+
+### tests/scraper/test_arxiv_scraper.py:1 (Module:<module>)
+回归测试：ArxivScraper 必须使用 arxiv.Client，而不是 Search.results()。
+
+### tests/scraper/test_pymupdf_tempfile_cleanup.py:1 (Module:<module>)
+回归测试：PyMuPDFScraper 不得泄漏下载的临时文件。
+
+抓取远程 PDF 时，抓取器会先下载到
+``NamedTemporaryFile(delete=False, suffix=".pdf")``，再用
+``PyMuPDFLoader`` 加载。旧代码只在成功路径上调用 ``os.remove(temp_filename)``，
+因此解析失败（PDF 损坏/不完整时 ``PyMuPDFLoader.load`` 抛异常）
+每次都会在磁盘上留下临时文件。该异常随后又被宽泛的 ``except`` 吞掉，
+所以这种泄漏是静默的。
+
+### tests/scraper/test_scraper_extract_title.py:1 (Module:<module>)
+抓取器标题提取测试。
+
+`extract_title` 的返回标注为 `-> str`，其结果会进入所有抓取后端的
+图片 alt 文本与文档元数据。空的 `<title></title>` 没有文本节点，
+会使 `soup.title.string` 返回 `None`，破坏字符串契约并把 `None`
+传播到下游。
+
+### tests/stages/test_report_generation_failure_notice.py:1 (Module:<module>)
+计划 108 任务 6：报告正文两次生成都失败时返回固定说明，不返回空报告。
+
+### tests/tools/test_contract.py:1 (Module:<module>)
+计划 107 任务 1：工具契约与命中归一化。
+
+### tests/tools/test_executor.py:177 (AsyncFunctionDef:test_executor_event_args_are_json_serializable_for_object_args)
+同开检查回归：memory.write 的参数是 RunSnapshot 等对象，事件数据必须可 JSON 序列化。
+
+### tests/tools/test_search_outcome.py:1 (Module:<module>)
+计划 110 任务 4：适配器结局映射、meta last_error、回滚开关与注册表。
+
+### tests/utils/test_construct_subtopics_error_log.py:1 (Module:<module>)
+construct_subtopics 错误处理测试。
+
+失败时，construct_subtopics 会返回原始的 `subtopics` 兜底值并记录错误。
+过去的日志调用没有使用 f-string
+("...\n {e}")，于是记录的是字面量 "{e}" 而不是真实异常，同时还打印到了 stdout。
+本测试锁定「记录真实异常文本」这一行为。
+
+### tests/utils/test_report_type_enum.py:1 (Module:<module>)
+report_type 单一来源：multi_agents 必须来自枚举，后端分派不再写裸字符串。
+
+### tests/working_memory/test_working_memory_answer_coverage.py:238 (FunctionDef:_assert_body_untouched)
+声明小节之前的内容必须逐字节等于报告正文（只允许去掉正文末尾空白、补两个换行）。
+
+### tests/working_memory/test_working_memory_answer_coverage.py:244 (FunctionDef:_assert_no_missing_left_undeclared)
+账本里判未答的方面，必须都在声明小节里有对应的一行；没判未答的不得出现。
+
+### tests/working_memory/test_working_memory_answer_coverage.py:320 (FunctionDef:test_count_only_mode_prints_number_and_ledger)
+回滚形态（常量 False）：只印一行数量，不出现任何方面文字，账本记未判定/没印。
+
+### tests/working_memory/test_working_memory_answer_coverage.py:548 (FunctionDef:test_unknown_facet_not_declared_when_check_incomplete)
+整次核对没完成时，方面全是 unknown，但不得冒出"未能确认"的逐方面行。
+
+### tests/working_memory/test_working_memory_answer_coverage.py:659 (FunctionDef:test_quote_in_report_raw_mode_when_normalization_off)
+回滚方式：关掉写法统一后退回原文子串比对。
+
+### tests/working_memory/test_working_memory_declaration_gate.py:1 (Module:<module>)
+plan/70 修法一：声明门与"只印数量"的异形夹具单测。
+
+四组异形查询（无年份 / 无指标 / 开放式 / 多实体对比）× plan/70 §2.1.1 六种情形：
+全部放行、部分放行、剪括号、括号不闭合或剪完为空、门失败（异常/解析失败/条数不符）、
+开关关闭。每种情形都断言：报告正文逐字节不变；印出的每一行都是"剪过的方面文字＋
+固定措辞"；判"超出"的方面在声明里一个字都不出现（AGENTS §0.5.7）。
+
+另测产品默认形态（plan/70 v4）：只印数量——不调模型、只印一行数量、账本记未判定/没印。
+
+### tests/working_memory/test_working_memory_declaration_gate.py:331 (FunctionDef:test_count_only_mode_never_calls_model)
+回滚形态（常量 False 排在最前）：声明门开关开或关都不调模型，只印一行数量。
+
+### tests/working_memory/test_working_memory_plan_coverage.py:97 (FunctionDef:test_backfill_uses_facet_text_verbatim_no_year_grouping)
+无年份/无指标/开放式/多实体方面：兜底查询必须逐字等于方面原文。
+
+### tests/working_memory/test_working_memory_plan_coverage.py:153 (FunctionDef:test_fallback_facets_then_backfill_generates_supplements)
+覆盖检查失败路径：规则方面也必须走同一兜底层，不再返回空补充。
+
+### tests/working_memory/test_working_memory_plan_coverage.py:277 (FunctionDef:test_declaration_count_only_keeps_fixed_lines)
+回滚形态（常量 False）：四类方面行合并成一行数量；不带方面文字的固定行照印。
+
+### tests/working_memory/test_working_memory_weak_evidence.py:32 (ClassDef:_FakeGateway)
+把旧的假模型函数适配成网关替身（保留入参，异常转成失败结局）。
+

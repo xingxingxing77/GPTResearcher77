@@ -1,10 +1,3 @@
-"""图片尺寸解析测试。
-
-抓取时会对每个 `<img>` 的 width/height 属性调用 `parse_dimension`。
-'100%'、'auto'、'50em' 这类非数值在 HTML 中很常见且合法，
-但过去会为每个值向 stdout 打印一行错误，污染应用输出。
-它应当解析数值/px 值，其余静默（debug 日志）返回 None。
-"""
 
 import logging
 import unittest
@@ -27,7 +20,6 @@ class TestParseDimension(unittest.TestCase):
             self.assertIsNone(parse_dimension(value))
 
     def test_non_numeric_does_not_write_to_stdout(self):
-        # 回归：过去每个异常值都会 print(...) 一行。
         import contextlib
         import io
 

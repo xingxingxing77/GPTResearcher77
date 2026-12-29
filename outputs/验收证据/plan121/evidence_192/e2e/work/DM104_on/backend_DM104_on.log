@@ -1,0 +1,100 @@
+INFO:     Started server process [3132]
+INFO:     Waiting for application startup.
+2026-12-29 20:43:33,493 - INFO - GPT Researcher API 已就绪——本地模式（无数据库持久化）
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8100 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57710 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57713 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-12-29 20:43:34,365 - INFO - 收到 WebSocket 消息：start {"task": "岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 ……
+2026-12-29 20:43:34,365 - INFO - 正在处理 start 命令
+2026-12-29 20:43:34,804 - WARNING - 导入 MCPRetriever 失败：cannot import name 'RequestContext' from 'mcp.shared.context' (E:\GPT Researcher\.venv\Lib\site-packages\mcp\shared\context.py)
+2026-12-29 20:43:34,956 - research - INFO - 开始研究查询：岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 款？
+2026-12-29 20:43:34,956 - research - INFO - 启用的检索器：['custom']
+2026-12-29 20:43:34,956 - INFO - 🔍 正在启动研究任务：“岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 款？”……
+2026-12-29 20:43:34,956 - INFO - 默认智能体
+2026-12-29 20:43:34,956 - research - INFO - 使用所有已配置的检索器进行网络搜索
+2026-12-29 20:43:34,956 - research - INFO - 开始网络搜索，查询：岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 款？
+2026-12-29 20:43:34,956 - INFO - 🌐 正在浏览网络，以进一步了解任务：岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 款？……
+2026-12-29 20:43:34,962 - research - INFO - 已获得初始搜索结果：3 条
+2026-12-29 20:43:34,962 - INFO - 🤔 正在规划研究策略与子任务……
+2026-12-29 20:43:36,131 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+2026-12-29 20:43:40,231 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 20:43:40,245 - research - INFO - 研究大纲已规划：['岫苓 2025款分离乳清蛋白粉蛋白利用指数PUI从0.81提升到0.94的原因', '岫苓蛋白粉2025款相比2024款在配方原料或生产工艺上有哪些变化', '岫苓蛋白粉PUI检测报告XL-PUI-2503采用的统一体外消化模型和旧款留样复测结果']
+2026-12-29 20:43:40,246 - research - INFO - 已生成子查询：['岫苓 2025款分离乳清蛋白粉蛋白利用指数PUI从0.81提升到0.94的原因', '岫苓蛋白粉2025款相比2024款在配方原料或生产工艺上有哪些变化', '岫苓蛋白粉PUI检测报告XL-PUI-2503采用的统一体外消化模型和旧款留样复测结果']
+2026-12-29 20:43:40,246 - INFO - 🗂️ 我将基于以下查询开展研究：['岫苓 2025款分离乳清蛋白粉蛋白利用指数PUI从0.81提升到0.94的原因', '岫苓蛋白粉2025款相比2024款在配方原料或生产工艺上有哪些变化', '岫苓蛋白粉PUI检测报告XL-PUI-2503采用的统一体外消化模型和旧款留样复测结果', '岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 款？']……
+2026-12-29 20:43:40,246 - INFO - 
+🔍 正在研究：“岫苓 2025款分离乳清蛋白粉蛋白利用指数PUI从0.81提升到0.94的原因”……
+2026-12-29 20:43:40,247 - INFO - 
+🔍 正在研究：“岫苓蛋白粉2025款相比2024款在配方原料或生产工艺上有哪些变化”……
+2026-12-29 20:43:40,247 - INFO - 
+🔍 正在研究：“岫苓蛋白粉PUI检测报告XL-PUI-2503采用的统一体外消化模型和旧款留样复测结果”……
+2026-12-29 20:43:40,247 - INFO - 
+🔍 正在研究：“岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 款？”……
+2026-12-29 20:43:40,251 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-29 20:43:40,253 - INFO - 🌐 正在抓取 0 个 URL 的内容……
+2026-12-29 20:43:40,254 - INFO - 📄 已抓取 0 个页面的内容
+2026-12-29 20:43:40,254 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-29 20:43:40,254 - INFO - 🌐 抓取完成
+2026-12-29 20:43:40,254 - research - INFO - 抓取数据大小：3
+2026-12-29 20:43:40,254 - research - INFO - “岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 款？”的合并上下文：612 字符
+2026-12-29 20:43:40,255 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-29 20:43:40,259 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-29 20:43:40,260 - INFO - 🌐 正在抓取 0 个 URL 的内容……
+2026-12-29 20:43:40,260 - INFO - 📄 已抓取 0 个页面的内容
+2026-12-29 20:43:40,260 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-29 20:43:40,260 - INFO - 🌐 抓取完成
+2026-12-29 20:43:40,260 - research - INFO - 抓取数据大小：3
+2026-12-29 20:43:40,260 - research - INFO - “岫苓蛋白粉2025款相比2024款在配方原料或生产工艺上有哪些变化”的片段已在前面拼入
+2026-12-29 20:43:40,261 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-29 20:43:40,262 - INFO - 🌐 正在抓取 0 个 URL 的内容……
+2026-12-29 20:43:40,262 - INFO - 📄 已抓取 0 个页面的内容
+2026-12-29 20:43:40,262 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-29 20:43:40,262 - INFO - 🌐 抓取完成
+2026-12-29 20:43:40,262 - research - INFO - 抓取数据大小：3
+2026-12-29 20:43:40,262 - research - INFO - “岫苓 2025款分离乳清蛋白粉蛋白利用指数PUI从0.81提升到0.94的原因”的合并上下文：188 字符
+2026-12-29 20:43:40,263 - INFO - 📚 已合并研究上下文：0 个 MCP 来源，包含网页内容
+2026-12-29 20:43:40,263 - INFO - 🤔 正在多个来源中检索相关信息……
+
+2026-12-29 20:43:40,263 - INFO - 🌐 正在抓取 0 个 URL 的内容……
+2026-12-29 20:43:40,263 - INFO - 📄 已抓取 0 个页面的内容
+2026-12-29 20:43:40,263 - INFO - 🖼️ 从 0 张图片中筛选出 0 张新图片
+2026-12-29 20:43:40,263 - INFO - 🌐 抓取完成
+2026-12-29 20:43:40,263 - research - INFO - 抓取数据大小：3
+2026-12-29 20:43:40,263 - research - INFO - “岫苓蛋白粉PUI检测报告XL-PUI-2503采用的统一体外消化模型和旧款留样复测结果”的片段已在前面拼入
+2026-12-29 20:43:40,264 - research - INFO - 已从 4 个子查询收集上下文
+2026-12-29 20:43:40,264 - research - INFO - 合并后的上下文大小：801
+2026-12-29 20:43:42,875 - INFO - HTTP Request: POST http://127.0.0.1:8081/rerank "HTTP/1.1 200 OK"
+2026-12-29 20:43:42,879 - INFO - 研究步骤已完成。
+💸 研究总费用：$0.0071400000000000005
+2026-12-29 20:43:42,882 - research - INFO - 研究完成。上下文大小：803
+2026-12-29 20:43:42,883 - INFO - ✍️ 正在为《岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 款？》撰写报告……
+2026-12-29 20:43:44,254 - INFO - HTTP Request: POST https://opencode.ai/zen/go/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 20:44:37,221 - INFO - 📝 已完成《岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 款？》的报告撰写
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+主 PDF 渲染器失败：cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+已使用 PyMuPDF 兜底写入 PDF：outputs/task_1798548214_78187376ba.pdf
+报告已写入 outputs/task_1798548214_78187376ba.docx
+2026-12-29 20:44:38,116 - ERROR - WebSocket 出错：(1000, '')
+Traceback (most recent call last):
+  File "E:\GPT Researcher\backend\server\server_utils.py", line 462, in handle_websocket_communication
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 126, in receive_text
+    self._raise_on_disconnect(message)
+  File "E:\GPT Researcher\.venv\Lib\site-packages\starlette\websockets.py", line 120, in _raise_on_disconnect
+    raise WebSocketDisconnect(message["code"], message.get("reason"))
+starlette.websockets.WebSocketDisconnect: (1000, '')
+
+WebSocket 出错：(1000, '')

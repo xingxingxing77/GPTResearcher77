@@ -1,4 +1,3 @@
-"""计划 110 任务 2：错误信号混入类、未配置异常与状态归类。"""
 
 from __future__ import annotations
 

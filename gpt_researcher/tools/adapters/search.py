@@ -1,4 +1,3 @@
-"""计划 107：搜索工具适配器（把旧检索器包成统一工具）。"""
 
 from __future__ import annotations
 
@@ -13,7 +12,6 @@ from ..registry import RetrieverSpec, retriever_class
 
 
 class RetrieverNotConfigured(Exception):
-    """检索器构造时缺少必填配置（API key、端点等）。"""
 
     def __init__(self, retriever: str, hint: str = "") -> None:
         self.retriever = retriever
@@ -25,7 +23,6 @@ class RetrieverNotConfigured(Exception):
 
 
 def _status_code(error: BaseException) -> int | None:
-    """尽量从异常里取出 HTTP 状态码（requests/urllib/自定义异常都兼容）。"""
     for candidate in (
         getattr(getattr(error, "response", None), "status_code", None),
         getattr(error, "status_code", None),
@@ -37,7 +34,6 @@ def _status_code(error: BaseException) -> int | None:
 
 
 def classify(error: BaseException) -> tuple[ToolStatus, int | None]:
-    """按 HTTP 状态与异常类型把错误归成结局状态。"""
     status = _status_code(error)
     if status == 429:
         return ToolStatus.RATE_LIMITED, status
@@ -53,7 +49,6 @@ def classify(error: BaseException) -> tuple[ToolStatus, int | None]:
 
 
 def outcome_signal_mode(cfg=None) -> str:
-    """结局信号开关：默认 outcome；环境变量 SEARCH_OUTCOME_SIGNAL=legacy 回滚。"""
     env_value = os.getenv("SEARCH_OUTCOME_SIGNAL")
     if env_value:
         return env_value.strip().lower()
@@ -62,7 +57,6 @@ def outcome_signal_mode(cfg=None) -> str:
 
 
 class ErrorSignalMixin:
-    """检索器统一结局上报：ok / empty / failed / not_configured / rate_limited / timeout。"""
 
     error_signal = True
     legacy_error_signal = False
@@ -74,7 +68,6 @@ class ErrorSignalMixin:
         self.last_outcome = ToolStatus.OK
 
     def _empty(self) -> list[dict]:
-        """记“确实没有结果”，返回空列表。"""
         self.last_error = None
         self.last_outcome = ToolStatus.EMPTY
         return []
@@ -82,7 +75,6 @@ class ErrorSignalMixin:
     def _fail(
         self, error: BaseException | str, *, outcome: ToolStatus | None = None
     ) -> list[dict]:
-        """记录失败信号并返回空列表；outcome 不传时按 classify() 归类。"""
         if isinstance(error, BaseException):
             if outcome is None:
                 outcome, _ = classify(error)
@@ -179,7 +171,7 @@ class SearchTool:
                     },
                 )
             )
-        except Exception as exc:  # noqa: BLE001 —— 适配器自身把异常转成失败结果
+        except Exception as exc:  # noqa: BLE001
             return _finish(
                 ToolResult(
                     status=ToolStatus.FAILED,

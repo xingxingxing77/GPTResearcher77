@@ -1,4 +1,3 @@
-"""D3：QdrantEpisodicStore 契约测试（in-memory 模式，不依赖容器）。"""
 
 from __future__ import annotations
 
@@ -86,7 +85,6 @@ def test_deterministic_point_id_same_run_is_update(store: QdrantEpisodicStore):
     assert store.count(scope="default") == 1
 
     record = search(store)[0].record
-    # 同研究更新：保留旧逻辑编号、创建时间与使用计数
     assert record.id == "m1"
     assert record.summary == "更新后的摘要。"
     assert record.created_at == CREATED_AT
@@ -145,7 +143,7 @@ def test_mark_used_updates_time_and_count(store: QdrantEpisodicStore):
 
 
 def test_mark_used_missing_id_is_noop(store: QdrantEpisodicStore):
-    store.mark_used(["missing"])  # 不抛异常
+    store.mark_used(["missing"])
     store.mark_used([])
 
 
@@ -211,10 +209,8 @@ def test_upsert_failure_with_matching_point_verifies_written(
         raise RuntimeError("network down")
 
     monkeypatch.setattr(store._client, "upsert", broken_upsert)
-    # 同一点已存在且指纹一致：核对后返回 written，不抛异常
     assert store.upsert(make_record(summary_hash="h1")) == "written"
 
-    # 新 run 且网络异常：无法核对 → AmbiguousWriteError
     with pytest.raises(AmbiguousWriteError):
         store.upsert(make_record(run_id="r-other", summary_hash="h-other"))
 

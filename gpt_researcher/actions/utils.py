@@ -5,20 +5,9 @@ from ..events import EventKind, get_event_bus, has_task_bus
 logger = get_formatted_logger()
 
 
-# 推送日志，向前端流式输出（兼容封装；任务级总线已绑定时统一走事件总线）
 async def stream_output(
     type, content, output, websocket=None, output_log=True, metadata=None
 ):
-    """
-    将输出流式发送到 websocket
-    Args:
-        type:
-        content:
-        output:
-
-    Returns:
-        None
-    """
     if has_task_bus():
         bus = get_event_bus()
         if type in ("images", "generated_images"):
@@ -42,7 +31,6 @@ async def stream_output(
         try:
             logger.info(f"{output}")
         except UnicodeEncodeError:
-            # 方案一：用占位符替换有问题的字符
             logger.error(output.encode(
                 'cp1252', errors='replace').decode('cp1252'))
 
@@ -54,16 +42,6 @@ async def stream_output(
 
 
 async def safe_send_json(websocket: Any, data: Dict[str, Any]) -> None:
-    """
-    通过 WebSocket 连接安全地发送 JSON 数据。
-
-    Args:
-        websocket (WebSocket): 用于发送数据的 WebSocket 连接。
-        data (Dict[str, Any]): 要作为 JSON 发送的数据。
-
-    Returns:
-        None
-    """
     try:
         await websocket.send_json(data)
     except Exception as e:
@@ -73,7 +51,6 @@ async def safe_send_json(websocket: Any, data: Dict[str, Any]) -> None:
             f"通过 WebSocket 发送 JSON 时出错：{error_type}: {error_msg}",
             exc_info=True
         )
-        # 检查常见的 WebSocket 错误，给出更有帮助的提示
         if "closed" in error_msg.lower() or "connection" in error_msg.lower():
             logger.warning("WebSocket 连接似乎已关闭，客户端可能已断开。")
         elif "timeout" in error_msg.lower():
@@ -85,18 +62,6 @@ def calculate_cost(
     completion_tokens: int,
     model: str
 ) -> float:
-    """
-    根据 token 数量和使用模型计算 API 使用成本。
-
-    Args:
-        prompt_tokens (int): 提示词中的 token 数量。
-        completion_tokens (int): 补全结果中的 token 数量。
-        model (str): API 调用使用的模型。
-
-    Returns:
-        float: 计算出的美元成本。
-    """
-    # 定义不同模型每 1k token 的成本
     costs = {
         "gpt-3.5-turbo": 0.002,
         "gpt-4": 0.03,
@@ -104,14 +69,13 @@ def calculate_cost(
         "gpt-4o": 0.00001,
         "gpt-4o-mini": 0.000001,
         "o3-mini": 0.0000005,
-        # 按需补充更多模型及其成本
     }
 
     model = model.lower()
     if model not in costs:
         logger.warning(
             f"未知模型：{model}。成本计算可能不准确。")
-        return 0.0001 # 模型未知时的默认平均成本
+        return 0.0001
 
     cost_per_1k = costs[model]
     total_tokens = prompt_tokens + completion_tokens
@@ -119,15 +83,6 @@ def calculate_cost(
 
 
 def format_token_count(count: int) -> str:
-    """
-    用逗号格式化 token 数量，提升可读性。
-
-    Args:
-        count (int): 待格式化的 token 数量。
-
-    Returns:
-        str: 格式化后的 token 数量。
-    """
     return f"{count:,}"
 
 
@@ -137,18 +92,6 @@ async def update_cost(
     model: str,
     websocket: Any
 ) -> None:
-    """
-    更新成本信息并通过 WebSocket 发送。
-
-    Args:
-        prompt_tokens (int): 提示词中的 token 数量。
-        completion_tokens (int): 补全结果中的 token 数量。
-        model (str): API 调用使用的模型。
-        websocket (WebSocket): 用于发送数据的 WebSocket 连接。
-
-    Returns:
-        None
-    """
     cost = calculate_cost(prompt_tokens, completion_tokens, model)
     total_tokens = prompt_tokens + completion_tokens
 
@@ -164,15 +107,6 @@ async def update_cost(
 
 
 def create_cost_callback(websocket: Any) -> Callable:
-    """
-    创建一个用于更新成本的回调函数。
-
-    Args:
-        websocket (WebSocket): 用于发送数据的 WebSocket 连接。
-
-    Returns:
-        Callable: 可用于更新成本的回调函数。
-    """
     async def cost_callback(
         prompt_tokens: int,
         completion_tokens: int,

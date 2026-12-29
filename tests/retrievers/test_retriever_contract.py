@@ -1,8 +1,3 @@
-"""计划 110 任务 1：21 个检索器的结局状态契约测试。
-
-场景：正常有结果 / 接口返回空 / HTTP 500 / 超时 / HTTP 429 / 缺必填配置。
-缺可选依赖的检索器显式 skip 并写明“未测”。
-"""
 
 from __future__ import annotations
 
@@ -65,7 +60,6 @@ def test_retriever_missing_config_raises_not_configured(name):
 
 
 def test_mcp_without_config_marks_not_configured():
-    """MCP 没有环境变量契约：无配置时按“未配置”记，不抛异常也不改流程。"""
     case = CONTRACT_CASES["mcp"]
     with case.fake_transport("ok"), case.fake_env():
         cls = retriever_class("mcp")

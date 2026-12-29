@@ -1,0 +1,125 @@
+## 1 疑似被注释掉的代码：严格口径样例（前 25 行）与宽口径样例（前 15 行）
+严格 45 行；宽口径多出的 60 行
+  严格: ('gpt_researcher/config/config.py', 166, '# config_path = os.path.join(cls.CONFIG_DIR, config_path)')
+  严格: ('gpt_researcher/document/document.py', 52, '# for root, dirs, files in os.walk(self.path):')
+  严格: ('gpt_researcher/document/document.py', 53, '#     for file in files:')
+  严格: ('gpt_researcher/document/document.py', 54, '#         file_path = os.path.join(root, file)')
+  严格: ('gpt_researcher/document/document.py', 56, '#         file_extension = file_extension_with_dot.strip(".")')
+  严格: ('gpt_researcher/llm_provider/image/image_generator.py', 319, '# image_bytes = self._crop_to_landscape(image_bytes)')
+  严格: ('multi_agents/agents/orchestrator.py', 5, '# from langgraph.checkpoint.memory import MemorySaver')
+  严格: ('tests/manual/research_test.py', 47, '# from gpt_researcher.agent import GPTResearcher  # Ensure this path is correct')
+  严格: ('tests/manual/research_test.py', 48, '# import asyncio')
+  严格: ('tests/manual/research_test.py', 50, '# async def get_report(query: str, report_type: str, sources: list) -> str:')
+  严格: ('tests/manual/research_test.py', 51, '#     researcher = GPTResearcher(query=query, report_type=report_type, source_urls=sources')
+  严格: ('tests/manual/research_test.py', 53, '#     report = await researcher.write_report()')
+  严格: ('tests/manual/research_test.py', 54, '#     return report, researcher')
+  严格: ('tests/manual/research_test.py', 56, '# if __name__ == "__main__":')
+  严格: ('tests/manual/research_test.py', 57, '#     query = "What is Microsoft\'s business model?"')
+  严格: ('tests/manual/research_test.py', 58, '#     report_type = "research_report"')
+  严格: ('tests/manual/research_test.py', 59, '#     sources = ["https://www.apple.com", "https://en.wikipedia.org/wiki/Olympic_Games"]  ')
+  严格: ('tests/manual/research_test.py', 62, '#     print(report)')
+  严格: ('tests/manual/research_test.py', 64, '#     print(f"\\nLength of the context = {len(researcher.get_research_context())}") # Must ')
+  严格: ('tests/manual/research_test.py', 70, '# from gpt_researcher.agent import GPTResearcher  # Ensure this path is correct')
+  严格: ('tests/manual/research_test.py', 71, '# import asyncio')
+  严格: ('tests/manual/research_test.py', 73, '# async def get_report(query: str, report_type: str, sources: list) -> str:')
+  严格: ('tests/manual/research_test.py', 74, '#     researcher = GPTResearcher(query=query, report_type=report_type, source_urls=sources')
+  严格: ('tests/manual/research_test.py', 76, '#     report = await researcher.write_report()')
+  严格: ('tests/manual/research_test.py', 77, '#     return report, researcher')
+  仅宽: ('cli.py', 28, '# =============================================================================')
+  仅宽: ('cli.py', 30, '# =============================================================================')
+  仅宽: ('cli.py', 37, '# =====================================')
+  仅宽: ('cli.py', 39, '# =====================================')
+  仅宽: ('cli.py', 47, '# =====================================')
+  仅宽: ('cli.py', 49, '# =====================================')
+  仅宽: ('cli.py', 74, '# =====================================')
+  仅宽: ('cli.py', 76, '# =====================================')
+  仅宽: ('cli.py', 88, '# =====================================')
+  仅宽: ('cli.py', 90, '# =====================================')
+  仅宽: ('cli.py', 99, '# =====================================')
+  仅宽: ('cli.py', 101, '# =====================================')
+  仅宽: ('cli.py', 110, '# =====================================')
+  仅宽: ('cli.py', 112, '# =====================================')
+  仅宽: ('cli.py', 123, '# =====================================')
+
+## 2 编号引用命中行按 gpt_researcher 子包 / tests 子包（#注释+docstring）
+  gpt_researcher/context: 编号引用 127，日期 6（纯#注释 93，docstring行 610）
+  gpt_researcher/memory: 编号引用 69，日期 24（纯#注释 165，docstring行 256）
+  gpt_researcher/stages: 编号引用 58，日期 7（纯#注释 166，docstring行 447）
+  tests/eval_scorers: 编号引用 41，日期 2（纯#注释 64，docstring行 94）
+  tests/working_memory: 编号引用 39，日期 1（纯#注释 72，docstring行 74）
+  tests/memory: 编号引用 27，日期 2（纯#注释 31，docstring行 74）
+  gpt_researcher/config: 编号引用 23，日期 9（纯#注释 83，docstring行 48）
+  tests/stages: 编号引用 20，日期 0（纯#注释 8，docstring行 29）
+  tests/context: 编号引用 18，日期 4（纯#注释 80，docstring行 117）
+  backend/server: 编号引用 15，日期 0（纯#注释 81，docstring行 67）
+  gpt_researcher: 编号引用 13，日期 3（纯#注释 66，docstring行 425）
+  gpt_researcher/tools: 编号引用 12，日期 0（纯#注释 13，docstring行 44）
+  tests/tools: 编号引用 11，日期 0（纯#注释 2，docstring行 14）
+  backend/chat: 编号引用 5，日期 0（纯#注释 29，docstring行 34）
+  tests/multi_agents: 编号引用 5，日期 0（纯#注释 5，docstring行 14）
+  gpt_researcher/events: 编号引用 4，日期 0（纯#注释 1，docstring行 10）
+  multi_agents/agents: 编号引用 4，日期 0（纯#注释 41，docstring行 159）
+  tests/backend: 编号引用 3，日期 0（纯#注释 59，docstring行 55）
+  tests/retrievers: 编号引用 3，日期 0（纯#注释 28，docstring行 99）
+  gpt_researcher/retrieval: 编号引用 2，日期 0（纯#注释 19，docstring行 33）
+  tests/events: 编号引用 2，日期 0（纯#注释 1，docstring行 2）
+  gpt_researcher/actions: 编号引用 1，日期 0（纯#注释 45，docstring行 365）
+  gpt_researcher/utils: 编号引用 1，日期 0（纯#注释 37，docstring行 225）
+  multi_agents/memory: 编号引用 1，日期 0（纯#注释 1，docstring行 10）
+  tests/actions: 编号引用 1，日期 0（纯#注释 7，docstring行 30）
+  tests/scraper: 编号引用 1，日期 0（纯#注释 8，docstring行 45）
+  tests/utils: 编号引用 1，日期 0（纯#注释 5，docstring行 18）
+  reranker: 编号引用 1，日期 0（纯#注释 2，docstring行 9）
+  scripts: 编号引用 0，日期 2（纯#注释 17，docstring行 46）
+  编号引用为 0 的目录数： 23 / 51
+
+## 3 # 注释/docstring 里的“变更日志式”（全文件任一注释行含日期或 plan/计划编号，≥3 处）
+  共 23 个文件（日期≥3：5；plan/计划编号≥3：22）
+  gpt_researcher/memory/episodic_memory.py: 日期 18，编号 49，合计 67
+  gpt_researcher/context/research_context.py: 日期 2，编号 56，合计 58
+  gpt_researcher/config/variables/default.py: 日期 9，编号 19，合计 28
+  gpt_researcher/stages/report_writer.py: 日期 2，编号 25，合计 27
+  gpt_researcher/stages/research_conductor.py: 日期 4，编号 18，合计 22
+  gpt_researcher/context/context_model.py: 日期 0，编号 19，合计 19
+  tests/working_memory/test_working_memory_answer_coverage.py: 日期 0，编号 15，合计 15
+  gpt_researcher/agent.py: 日期 3，编号 11，合计 14
+  backend/server/task_memory_store.py: 日期 0，编号 12，合计 12
+  tests/eval_scorers/test_plan69_tooling.py: 日期 0，编号 11，合计 11
+  tests/eval_scorers/test_plan70_tooling.py: 日期 2，编号 9，合计 11
+  tests/memory/test_memory_selector.py: 日期 0，编号 8，合计 8
+  gpt_researcher/stages/recovery.py: 日期 0，编号 7，合计 7
+  tests/eval_scorers/test_plan69_scorer.py: 日期 0，编号 7，合计 7
+  tests/working_memory/test_working_memory_plan_coverage.py: 日期 0，编号 7，合计 7
+
+## 4 中文占比按顶层包/子包（含 CJK 的注释行 / 全部注释行）
+  backend: 279/322 = 86.6%
+  gpt_researcher: 3017/3489 = 86.5%
+  multi_agents: 173/197 = 87.8%
+  reranker: 11/12 = 91.7%
+  scripts: 66/146 = 45.2%
+  tests: 1053/1322 = 79.7%
+  根目录: 48/74 = 64.9%
+  -- gpt_researcher 子包 --
+  gpt_researcher/(包根文件): 306/384 = 79.7%
+  gpt_researcher/actions: 222/298 = 74.5%
+  gpt_researcher/config: 127/133 = 95.5%
+  gpt_researcher/context: 513/556 = 92.3%
+  gpt_researcher/document: 9/16 = 56.2%
+  gpt_researcher/events: 18/20 = 90.0%
+  gpt_researcher/llm_provider: 110/122 = 90.2%
+  gpt_researcher/mcp: 107/122 = 87.7%
+  gpt_researcher/memory: 348/375 = 92.8%
+  gpt_researcher/retrieval: 43/44 = 97.7%
+  gpt_researcher/retrievers: 359/441 = 81.4%
+  gpt_researcher/scraper: 167/193 = 86.5%
+  gpt_researcher/stages: 452/503 = 89.9%
+  gpt_researcher/tools: 65/79 = 82.3%
+  gpt_researcher/utils: 164/196 = 83.7%
+  gpt_researcher/vector_store: 7/7 = 100.0%
+  有注释但一行中文都没有的文件：12（多为上游英文代码/测试）
+
+## 5 连续纯 # 注释块数量（相邻行连成一块）
+  纯 # 注释块（正则近似）：1458 块，其中≥3 行的块 100
+
+## 6 函数上方 3 行内有纯 # 注释（装饰器以上算起，不跨空行以外的内容）
+  函数 3594，上方 3 行内有 # 注释 174（4.8%），紧邻上一行 23（0.6%）

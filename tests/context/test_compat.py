@@ -1,8 +1,3 @@
-"""M1 兼容桥测试（契约 C7）：构造参数 context= 与 setter 弃用告警。
-
-GPTResearcher.__init__ 会构造真实 Memory（OpenAIEmbeddings 在构造期校验凭据），
-本文件只验证 context 桥，因此注入哑 key 规避网络依赖。
-"""
 
 import pytest
 

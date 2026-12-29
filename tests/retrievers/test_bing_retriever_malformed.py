@@ -1,17 +1,9 @@
-"""BingSearch 结果归一化的回归测试。
-
-修复前，单条结果缺少预期键（``url``/``name``/``snippet``）就会抛 KeyError，
-使整个 ``search()`` 调用中断；响应中没有 ``webPages`` 块时也会抛 KeyError，
-而不是返回 []。
-"""
 import importlib.util
 import json
 import os
 import pathlib
 from unittest.mock import patch
 
-# 直接导入模块，避免引入庞大的 gpt_researcher 包
-# （它在导入时会拉起 json_repair 等可选依赖）。
 _BING_PATH = (
     pathlib.Path(__file__).resolve().parent.parent.parent
     / "gpt_researcher" / "retrievers" / "bing" / "bing.py"
@@ -33,8 +25,8 @@ def test_bing_skips_results_missing_keys():
         "webPages": {
             "value": [
                 {"name": "A", "url": "https://a.example", "snippet": "sa"},
-                {"name": "B", "url": "https://b.example"},  # missing snippet
-                {"url": "https://c.example"},  # missing name + snippet
+                {"name": "B", "url": "https://b.example"},
+                {"url": "https://c.example"},
             ]
         }
     }

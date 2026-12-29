@@ -1,4 +1,3 @@
-"""计划 112：统一的工具循环（追问与 MCP 共用一份实现）。"""
 
 from __future__ import annotations
 
@@ -22,7 +21,6 @@ class LoopTool(Protocol):
 
 
 class FunctionLoopTool:
-    """把一个同步或异步函数包成循环工具。fn 接收参数字典，返回值放在 ToolResult.raw。"""
 
     def __init__(
         self,
@@ -61,7 +59,7 @@ class ToolLoopResult:
     rounds: list[ToolRound] = field(default_factory=list)
     model_outcomes: list[ModelOutcome] = field(default_factory=list)
     total_cost_usd: float = 0.0
-    stop_reason: str = ""  # "final" | "max_rounds" | "model_failed"
+    stop_reason: str = ""
 
 
 def _tool_schema(tool: LoopTool) -> dict:
@@ -100,7 +98,6 @@ def _human_error(tool_name: str, error: str, status: ToolStatus) -> str:
 
 
 def result_text_for_model(tool: Any, result: ToolResult) -> str:
-    """把一次工具结果转成给模型看的文字：正常走工具自带的 model_text，失败给人话说明。"""
     if result.status is ToolStatus.OK:
         converter = getattr(tool, "model_text", None)
         if callable(converter):
