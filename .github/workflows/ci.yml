@@ -1,7 +1,7 @@
 # 四层持续集成（只做 CI：静态检查、单元测试、核心集成测试、完整集成测试）。
 # 第一层 静态与编译检查 / 第二层 单元测试 / 第三层 核心集成测试 / 第四层 完整集成测试。
 # 改动范围与是否触发第四层由 .github/scripts/ci-changes.sh 判定；
-# 纯文档改动（全部是 .md/.mdx/.rst/.txt 或 docs/ 下文件）时 docs_only=true，跳过全部检查层，只留 ci-gate 通过；
+# 纯文档改动（全部是 .md/.mdx/.markdown/.rst 或普通 .txt，不含 requirements*.txt/runtime.txt）时 docs_only=true，跳过全部检查层，只留 ci-gate 通过；
 # 合并门禁只有一个检查名 ci-gate（always() 汇总，成功或跳过算通过，失败或取消算失败）。
 name: CI
 

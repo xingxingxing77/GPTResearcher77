@@ -91,7 +91,12 @@ if [ "${EVENT_NAME:-}" = "pull_request" ] || [ "${EVENT_NAME:-}" = "push" ]; the
     while IFS= read -r f; do
       [ -z "$f" ] && continue
       case "$f" in
-        *.md|*.mdx|*.markdown|*.rst|*.txt)
+        *.md|*.mdx|*.markdown|*.rst)
+          ;;
+        *.txt)
+          case "$f" in
+            *requirements*.txt|*runtime.txt) docs_only="false" ;;
+          esac
           ;;
         *)
           docs_only="false" ;;
