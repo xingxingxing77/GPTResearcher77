@@ -20,6 +20,7 @@ from ..actions.query_processing import (
 )
 from ..context.context_model import FacetStatus, Origin, Purpose, SourceDocument
 from ..context.evidence_relevance import (
+    evidence_relevance_drop_enabled,
     evidence_relevance_enabled,
     rank_context_text,
 )
@@ -615,7 +616,12 @@ class ResearchConductor:
                 "context.evidence_relevance", parent=self._span_parent()
             ):
                 new_text, outcome = await rank_context_text(
-                    context_text, self.researcher.query, rerank
+                    context_text,
+                    self.researcher.query,
+                    rerank,
+                    drop_below_min_score=evidence_relevance_drop_enabled(
+                        getattr(self.researcher, "cfg", None)
+                    ),
                 )
         except Exception as exc:  # noqa: BLE001
             self.logger.warning("证据相关度排行异常，保持原序：%s", exc)

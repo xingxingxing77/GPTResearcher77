@@ -9,6 +9,7 @@ import pytest
 from gpt_researcher.context.evidence_relevance import (
     EVIDENCE_RELEVANCE_MIN_SCORE,
     EvidenceRelevanceOutcome,
+    evidence_relevance_drop_enabled,
     evidence_relevance_enabled,
     rank_context_text,
     rank_evidence_entries,
@@ -50,9 +51,25 @@ class FakeRerank:
 
 
 @pytest.mark.asyncio
-async def test_rank_orders_by_score_desc_and_drops_below_min_score():
+async def test_rank_orders_by_score_desc_and_keeps_all_by_default():
     rerank = FakeRerank({"0": 1.0, "1": -2.0, "2": 5.0})
     outcome = await rank_evidence_entries(ENTRIES, "查询", rerank)
+
+    assert outcome.source == "rerank"
+    assert [src for src, _, _ in outcome.kept] == [
+        "https://c.example/3",
+        "https://a.example/1",
+        "https://b.example/2",
+    ]
+    assert outcome.dropped == []
+
+
+@pytest.mark.asyncio
+async def test_rank_drops_below_min_score_only_when_explicitly_enabled():
+    rerank = FakeRerank({"0": 1.0, "1": -2.0, "2": 5.0})
+    outcome = await rank_evidence_entries(
+        ENTRIES, "查询", rerank, drop_below_min_score=True
+    )
 
     assert outcome.source == "rerank"
     assert [src for src, _, _ in outcome.kept] == [
@@ -66,9 +83,11 @@ async def test_rank_orders_by_score_desc_and_drops_below_min_score():
 
 
 @pytest.mark.asyncio
-async def test_rank_keeps_top_entry_even_when_all_below_min_score():
+async def test_rank_keeps_top_entry_even_when_all_below_min_score_and_drop_enabled():
     rerank = FakeRerank({"0": -3.0, "1": -4.0, "2": -5.0})
-    outcome = await rank_evidence_entries(ENTRIES, "查询", rerank)
+    outcome = await rank_evidence_entries(
+        ENTRIES, "查询", rerank, drop_below_min_score=True
+    )
 
     assert [src for src, _, _ in outcome.kept] == ["https://a.example/1"]
     assert len(outcome.dropped) == 2
@@ -140,8 +159,9 @@ async def test_rank_candidates_capped_and_rest_appended():
 
     outcome = await rank_evidence_entries(entries, "查询", CountingRerank())
     assert seen["count"] == 10
-    assert len(outcome.kept) == 3
-    assert [src for src, _, _ in outcome.kept[1:]] == [
+    assert len(outcome.kept) == 12
+    assert outcome.dropped == []
+    assert [src for src, _, _ in outcome.kept[10:]] == [
         "https://x.example/10",
         "https://x.example/11",
     ]
@@ -150,15 +170,26 @@ async def test_rank_candidates_capped_and_rest_appended():
 
 
 @pytest.mark.asyncio
-async def test_rank_context_text_reorders_and_drops_in_text():
+async def test_rank_context_text_reorders_and_keeps_all_by_default():
     rerank = FakeRerank({"0": -2.0, "1": 4.0, "2": 1.0})
     new_text, outcome = await rank_context_text(CTX, "查询", rerank)
 
     assert outcome.source == "rerank"
     assert new_text.index("https://b.example/2") < new_text.index("https://c.example/3")
+    assert new_text.index("https://c.example/3") < new_text.index("https://a.example/1")
+    assert outcome.dropped == []
+
+
+@pytest.mark.asyncio
+async def test_rank_context_text_drops_only_when_explicitly_enabled():
+    rerank = FakeRerank({"0": -2.0, "1": 4.0, "2": 1.0})
+    new_text, outcome = await rank_context_text(
+        CTX, "查询", rerank, drop_below_min_score=True
+    )
+
+    assert outcome.source == "rerank"
     assert "https://a.example/1" not in new_text
-    assert "https://b.example/2" in new_text
-    assert "https://c.example/3" in new_text
+    assert len(outcome.dropped) == 1
 
 
 @pytest.mark.asyncio
@@ -205,6 +236,17 @@ def test_evidence_relevance_enabled_defaults_on_and_env_off(monkeypatch):
     assert evidence_relevance_enabled(SimpleNamespace(evidence_relevance="off")) is False
     monkeypatch.setenv("EVIDENCE_RELEVANCE", "off")
     assert evidence_relevance_enabled(None) is False
+
+
+def test_evidence_relevance_drop_defaults_off_and_env_on(monkeypatch):
+    monkeypatch.delenv("EVIDENCE_RELEVANCE_DROP", raising=False)
+    assert evidence_relevance_drop_enabled(None) is False
+    assert evidence_relevance_drop_enabled(SimpleNamespace(evidence_relevance_drop=True)) is True
+    monkeypatch.setenv("EVIDENCE_RELEVANCE_DROP", "on")
+    assert evidence_relevance_drop_enabled(None) is True
+    assert evidence_relevance_drop_enabled(SimpleNamespace(evidence_relevance_drop=False)) is True
+    monkeypatch.setenv("EVIDENCE_RELEVANCE_DROP", "off")
+    assert evidence_relevance_drop_enabled(None) is False
 
 
 def test_min_score_constant_is_locked():

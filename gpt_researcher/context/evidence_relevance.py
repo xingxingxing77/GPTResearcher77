@@ -20,6 +20,7 @@ __all__ = [
     "EVIDENCE_RELEVANCE_TEXT_CHARS",
     "EVIDENCE_RELEVANCE_TIMEOUT_S",
     "EvidenceRelevanceOutcome",
+    "evidence_relevance_drop_enabled",
     "evidence_relevance_enabled",
     "rank_context_text",
     "rank_evidence_entries",
@@ -41,6 +42,14 @@ def evidence_relevance_enabled(cfg: Any = None) -> bool:
         return env_value.strip().lower() not in ("off", "false", "0", "no", "disabled")
     value = getattr(cfg, "evidence_relevance", "on") if cfg is not None else "on"
     return str(value or "on").strip().lower() not in ("off", "false", "0", "no", "disabled")
+
+
+def evidence_relevance_drop_enabled(cfg: Any = None) -> bool:
+    env_value = os.getenv("EVIDENCE_RELEVANCE_DROP")
+    if env_value is not None and env_value.strip():
+        return env_value.strip().lower() in ("on", "true", "1", "yes", "enabled")
+    value = getattr(cfg, "evidence_relevance_drop", False) if cfg is not None else False
+    return str(value).strip().lower() in ("on", "true", "1", "yes", "enabled")
 
 
 @dataclass
@@ -67,6 +76,7 @@ async def rank_evidence_entries(
     min_score: float = EVIDENCE_RELEVANCE_MIN_SCORE,
     candidate_limit: int = EVIDENCE_RELEVANCE_CANDIDATE_LIMIT,
     timeout_seconds: float = EVIDENCE_RELEVANCE_TIMEOUT_S,
+    drop_below_min_score: bool = False,
 ) -> EvidenceRelevanceOutcome:
     started = perf_counter()
     ordered = list(entries)
@@ -114,7 +124,7 @@ async def rank_evidence_entries(
     for index in order:
         source, title, _content = scored[index]
         score = round(score_map[index], 3)
-        if index != top_index and score < min_score:
+        if drop_below_min_score and index != top_index and score < min_score:
             dropped.append(
                 {
                     "rank": rank_by_index[index],
@@ -170,6 +180,7 @@ async def rank_context_text(
     min_score: float = EVIDENCE_RELEVANCE_MIN_SCORE,
     candidate_limit: int = EVIDENCE_RELEVANCE_CANDIDATE_LIMIT,
     timeout_seconds: float = EVIDENCE_RELEVANCE_TIMEOUT_S,
+    drop_below_min_score: bool = False,
 ) -> tuple[str, EvidenceRelevanceOutcome]:
     evidence_raw, background_inner = split_background_context(text)
     entries, clean = _parse_evidence_text(evidence_raw)
@@ -185,6 +196,7 @@ async def rank_context_text(
         min_score=min_score,
         candidate_limit=candidate_limit,
         timeout_seconds=timeout_seconds,
+        drop_below_min_score=drop_below_min_score,
     )
     if outcome.source != "rerank":
         return text, outcome
