@@ -1,4 +1,3 @@
-"""计划 119：选角色解析兼容被包成 JSON 字符串的角色对象。"""
 
 from __future__ import annotations
 

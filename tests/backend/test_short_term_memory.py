@@ -1,9 +1,3 @@
-"""plan/105：短期对话记忆轻量实现单测。
-
-覆盖：状态块标注与空状态、内存存储（过期/LRU/4 KB 上限/条数摘要上限）、
-一次有界提取调用与解析/重置、提示词无状态逐字兼容、对话流程首轮不注入、
-次轮注入并在提取失败时保留旧状态、无编号不读写、接口与 WebSocket 透传。
-"""
 
 from __future__ import annotations
 
@@ -128,9 +122,9 @@ def test_store_ttl_lru_and_size_caps() -> None:
     assert len(saved["summary"]) <= 300
 
     store.save("k2", _state(summary="二"))
-    assert store.get("k1") is not None  # 读取刷新最近使用
+    assert store.get("k1") is not None
     store.save("k3", _state(summary="三"))
-    assert store.get("k2") is None  # 超 2 个会话淘汰最久未用
+    assert store.get("k2") is None
     assert store.get("k1") is not None and store.get("k3") is not None
 
     now["value"] += 1801

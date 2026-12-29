@@ -27,7 +27,6 @@ class PublisherAgent:
     def generate_layout(self, research_state: dict):
         data = research_state.get("research_data") or {}
         sections = research_state.get("sections") or []
-        # 按章节顺序渲染；标题不在 sections 里的旧草稿（重规划后的孤儿）排在最后
         ordered = [data[s] for s in sections if s in data]
         ordered += [v for k, v in data.items() if k not in sections]
 

@@ -1,4 +1,3 @@
-"""计划 112 任务 2：统一工具循环。"""
 
 from __future__ import annotations
 

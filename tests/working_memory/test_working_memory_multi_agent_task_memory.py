@@ -1,4 +1,3 @@
-"""plan/99：多智能体研究通道接入工作记忆的单测。"""
 
 from __future__ import annotations
 
@@ -69,7 +68,6 @@ def _snapshot(
     }
 
 
-# ------------------------------------------------------------------ 快照合并
 
 
 def test_merge_dedupes_evidence_and_remaps_references() -> None:
@@ -166,7 +164,6 @@ def test_merge_dedupes_evidence_and_remaps_references() -> None:
     assert merged["saved_at"] == "1800-01-02T00:00:00"
     assert merged["truncated"] is False
 
-    # 子查询编号连续重排，引用编号跟随合并后的证据编号
     assert [item["query_id"] for item in merged["sub_queries"]] == [1, 2, 3, 4]
     assert [item["evidence_refs"] for item in merged["sub_queries"]] == [[1, 2], [2], [1, 3], [2]]
     assert merged["evidence"][0]["first_query_id"] == 1
@@ -315,7 +312,6 @@ def test_merge_propagates_truncated_flag_and_handles_empty_input() -> None:
     assert empty["truncated"] is False
 
 
-# ------------------------------------------------------------------ 图内接线
 
 
 def test_research_agent_passes_session_reuse_and_exports_snapshot(monkeypatch) -> None:
@@ -516,7 +512,6 @@ def test_run_research_task_wires_session_fields_into_task(monkeypatch, tmp_path)
     assert result["report"] == "multi report"
 
 
-# ------------------------------------------------------------------ 后端接线与桥接接口
 
 
 def test_save_task_memory_snapshot_writes_session_fields(tmp_path, monkeypatch) -> None:

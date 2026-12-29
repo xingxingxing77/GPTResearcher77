@@ -1,4 +1,3 @@
-"""计划 107 任务 2：注册表与名单合一。"""
 
 from __future__ import annotations
 
@@ -33,8 +32,6 @@ def test_legacy_name_lists_delegate_to_registry():
 
 
 def _mcp_cls():
-    # 当前环境里 gpt_researcher.retrievers.mcp 包因 mcp 依赖版本报错把导出置为 None，
-    # 直接从模块取真实类；注册表同样按模块路径导入。
     from gpt_researcher.retrievers.mcp.retriever import MCPRetriever
 
     return MCPRetriever

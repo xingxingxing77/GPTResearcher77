@@ -32,7 +32,7 @@ class DocumentLoader:
         tasks = []
         if isinstance(self.path, list):
             for file_path in self.path:
-                if os.path.isfile(file_path):  # 确保是有效文件
+                if os.path.isfile(file_path):
                     filename = os.path.basename(file_path)
                     file_name, file_extension_with_dot = os.path.splitext(filename)
                     file_extension = file_extension_with_dot.strip(".").lower()
@@ -49,12 +49,6 @@ class DocumentLoader:
         else:
             raise ValueError("path 类型无效。应为 str、bytes、os.PathLike 或其列表。")
 
-        # for root, dirs, files in os.walk(self.path):
-        #     for file in files:
-        #         file_path = os.path.join(root, file)
-        #         file_name, file_extension_with_dot = os.path.splitext(file_path)
-        #         file_extension = file_extension_with_dot.strip(".")
-        #         tasks.append(self._load_document(file_path, file_extension))
 
         docs = []
         for pages in await asyncio.gather(*tasks):

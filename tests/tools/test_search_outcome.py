@@ -1,4 +1,3 @@
-"""计划 110 任务 4：适配器结局映射、meta last_error、回滚开关与注册表。"""
 
 from __future__ import annotations
 

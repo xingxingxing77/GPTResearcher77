@@ -1,14 +1,4 @@
 # -*- coding: utf-8 -*-
-"""云端 Qdrant 全量备份 / 校验 / 恢复（防免费档闲置 7 天清空集合）。
-
-用法（仓库 .venv Python）：
-  python scripts/qdrant_backup.py backup            # 导出全部集合到 outputs/备份保活/qdrant_backup/<时间戳>/
-  python scripts/qdrant_backup.py verify <目录>      # 对照云端核对备份是否完整（只读）
-  python scripts/qdrant_backup.py restore <目录> --yes # 往当前 .env 指向的集群恢复（集群须为空或缺集合）
-
-备份内容：每个集合的配置（向量参数）+ 全部点（id / vector / payload），
-以及 manifest.json（集合名单、点数、逐点摘要 SHA256）。密钥只从 .env 读，不打印。
-"""
 import hashlib
 import json
 import os

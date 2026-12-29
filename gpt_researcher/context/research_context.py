@@ -1,17 +1,3 @@
-"""研究上下文账本（外部接缝）。
-
-ResearchContext 是全项目唯一的上下文权威：
-    写回：observe()（幂等保序、分配引用编号）、note_learning()、record_visit()
-    装配：recall()（选择链）、recall_from_vectorstore()、similar_written_contents()
-    筛选：trust_curate()（LLM 重排，fail-open）
-    状态：state（结构化任务状态）
-
-M1 起 context 文本为账本派生视图（行为等价桥，契约 C4）；
-M3 起装配经选择链（Dedupe → Relevance），trust 在研究收尾整体执行一次。
-
-契约（plan/11 §4）：C2 幂等保序；C3 citation_id 单调稳定；C5 状态只增；
-C6 observe 永不抛；C14 链 fail-open；C15 装配条目带 citation_id。
-"""
 
 from __future__ import annotations
 
@@ -43,24 +29,27 @@ from ..events import get_event_bus
 
 logger = logging.getLogger("research")
 
-# 报告末尾声明小节的标题（固定文案）。写报告与判分都按它定位这一小节。
 DECLARATION_HEADING = "未覆盖/未完成方面"
 ABSENCE_HEADING = "资料未提供"
 CONFIRMATION_HEADING = "需要确认的信息"
 
-# plan/87：报告引句进声明小节前的展示清洗。只去格式噪声，不改写文字。
 _QUOTE_LINK_RE = re.compile(r"\[(\d+)\]\([^)]*\)")
 _QUOTE_OTHER_LINK_RE = re.compile(r"\[[^\]]*\]\([^)]*\)")
 _QUOTE_MARKUP_RE = re.compile(r"[*_`>#]+")
 _QUOTE_EMPTY_PAREN_RE = re.compile(r"\(\s*[,;，；、]?\s*\)")
 _QUOTE_DANGLING_RE = re.compile(r"([,;，；、])\s*([)）])")
+_QUOTE_BARE_URL_RE = re.compile(r"https?://[^\s()（）<>\"'，。；;、]+")
+
+
+def _snapshot_clean_quote(text: str) -> str:
+    cleaned = _clean_quote_for_display(text)
+    cleaned = _QUOTE_BARE_URL_RE.sub("", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    cleaned = cleaned.replace("()", "").replace("（）", "")
+    return cleaned.strip(" ,;，；、")
 
 
 def _clean_quote_for_display(text: str) -> str:
-    """plan/87：把报告原句里的 markdown 记号、引用网址、表格竖线和多余空白清掉。
-
-    只做排版层面的通用处理，不改写、不概括、不删内容词；清洗结果为空时由调用方退回原句。
-    """
     cleaned = _QUOTE_LINK_RE.sub(r"[\1]", text or "")
     cleaned = _QUOTE_OTHER_LINK_RE.sub("", cleaned)
     cleaned = _QUOTE_MARKUP_RE.sub("", cleaned)
@@ -72,7 +61,6 @@ def _clean_quote_for_display(text: str) -> str:
 
 
 def _join_display_quotes(quotes: list[str]) -> str:
-    """plan/87：清洗后按“；”连接，整行只保留末尾一个句号。"""
     parts: list[str] = []
     for quote in quotes:
         text = _clean_quote_for_display(quote)
@@ -85,17 +73,15 @@ def _join_display_quotes(quotes: list[str]) -> str:
 
 
 def _drop_facet_duplicate_labels(facet_text: str, labels: list[str]) -> list[str]:
-    """plan/89：括号列表里去掉与方面原文完全相同的标签（写法统一后比对）。"""
     try:
         from ..stages.report_writer import _normalize_quote_text as normalize
-    except Exception:  # pragma: no cover —— 理论兜底，正常路径都从 writer 导入
+    except Exception:  # pragma: no cover
         normalize = lambda value: re.sub(r"\s+", "", value or "")  # noqa: E731
     target = normalize(facet_text or "")
     return [label for label in labels if label and normalize(label) != target]
 
 
 def _snapshot_clip(value: Any, limit: int) -> str:
-    """plan/93：把快照里的文本字段裁到上限，不改写内容。"""
     text = str(value or "").strip()
     if len(text) <= limit:
         return text
@@ -103,26 +89,18 @@ def _snapshot_clip(value: Any, limit: int) -> str:
 
 
 def _snapshot_excerpt(content: str, limit: int) -> str:
-    """plan/93：从来源正文压缩空白后取前 limit 个字符，不存整篇正文。"""
     text = re.sub(r"\s+", " ", content or "").strip()
     if len(text) <= limit:
         return text
     return text[: max(0, limit - 1)].rstrip() + "…"
 
-# plan/70 修法一：声明小节的两种形态。
-# False：只印数量，不逐条列方面文字，也不调模型；
-# True：逐条列出（声明门关＝剪过括号的方面文字直列；门开＝剪括号＋逐条确认）。
-# plan/71 第 5 步（2026-12-06）：方面源头修正后，默认改回逐条列出；
-# 只印数量保留为回滚形态（改回 False 即可），不删除。
 _DECLARATION_LIST_FACETS = True
 
-# 只印数量形态的固定措辞；N＝本来会逐条印出的方面行数之和（plan/70 §2.1.2）。
 _DECLARATION_COUNT_LINE = (
     "- 有 {n} 个方面未能覆盖或未能确认是否已回答"
     "（为避免列出您没有问到的内容，此处不逐条列出）"
 )
 
-# plan/91：资料未提供小节的展示上限（只影响报告文本，不动账本与判定）。
 _ABSENCE_MAX_LABELS = 6
 _ABSENCE_MAX_QUOTES = 2
 _ABSENCE_MAX_LINES = 10
@@ -130,7 +108,6 @@ _ABSENCE_OVERFLOW_LABELS = "等共 {n} 项"
 _ABSENCE_OVERFLOW_QUOTES = "等共 {n} 句"
 _ABSENCE_OVERFLOW_LINES = "- 另有 {n} 个方面资料未提供（未展开）"
 
-# plan/93：任务记忆快照的字段与上限（只影响导出，不改账本与判定）。
 TASK_MEMORY_VERSION = 1
 _TASK_MEMORY_MAX_EVIDENCE = 40
 _TASK_MEMORY_EXCERPT_CHARS = 300
@@ -156,23 +133,20 @@ __all__ = [
 
 @dataclass
 class ContextDeps:
-    """装配所需的外部依赖（agent.py 一次性注入，账本不反向持有 researcher）。"""
 
     cfg: Any = None
-    memory: Any = None                 # 提供 get_embeddings()
+    memory: Any = None
     prompt_family: Any = None
     kwargs: dict[str, Any] = field(default_factory=dict)
     role: str | None = None
     websocket: Any = None
     verbose: bool = False
     cost_callback: Callable[[float], None] | None = None
-    # 检索 trace 汇（契约 C26）：签名 (event_name, payload dict)
     trace_sink: Callable[[str, dict], None] | None = None
     events: Any = None
 
 
 class ResearchContext:
-    """账本 + 装配器（接口见 plan/11 §3）。"""
 
     def __init__(
         self,
@@ -196,12 +170,9 @@ class ResearchContext:
             constraints=list(constraints or []),
         )
         self._learning_keys: set[tuple[str, str]] = set()
-        # plan/94：跨轮会话复用的记录（只读元数据；不影响现有账本字段语义）。
         self._reuse_meta: dict[str, Any] | None = None
         self._reused_provenance: dict[int, dict[str, Any]] = {}
-        # plan/95：缺口语义复用记录。
         self._semantic_reuse_meta: dict[str, Any] | None = None
-        # plan/97：弱证据检出与有界模型改写记录，以及任务内嵌入缓存。
         self._weak_evidence_meta: dict[str, Any] | None = None
         self._llm_rewrite_meta: dict[str, Any] | None = None
         self._embedding_cache: dict[str, list[float]] = {}
@@ -219,7 +190,6 @@ class ResearchContext:
             )
 
     async def _llm_call(self, **kwargs: Any) -> Any:
-        """trust 用的 LLM 入口：走 ModelGateway（用途标签 context.trust_curate）。"""
         from ..tools.model_gateway import ModelGateway, ModelTier
 
         cfg = getattr(self._deps, "cfg", None) if self._deps is not None else None
@@ -237,7 +207,6 @@ class ResearchContext:
             f"未能从 {kwargs.get('llm_provider')} API 获取响应"
         )
 
-    # ------------------------------------------------------------------ 写回
 
     def observe(
         self,
@@ -245,22 +214,12 @@ class ResearchContext:
         *,
         origin: Origin | None = None,
     ) -> list[SourceDocument]:
-        """来源入账：幂等、保序、分配 citation_id。永不抛（契约 C6）。
-
-        Args:
-            sources: SourceDocument 或来源 dict（键兼容 url/href/source、
-                raw_content/content/body/Content、title/Title、source_type）。
-            origin: dict 条目的默认来源类型；dict 内 source_type=="mcp" 优先。
-
-        Returns:
-            本次实际新增的 SourceDocument 列表（重复键不计入）。
-        """
         added: list[SourceDocument] = []
         duplicates = 0
         for raw in sources:
             try:
                 doc = self._normalize(raw, origin)
-            except Exception as exc:  # 契约 C6：账本故障不得中断研究
+            except Exception as exc:
                 logger.warning("observe() 归一化失败，已跳过该条目：%r（%s）", raw, exc)
                 continue
             if doc is None:
@@ -287,11 +246,6 @@ class ResearchContext:
         *,
         origin: Origin | None = None,
     ) -> list[SourceDocument]:
-        """入账并返回本次可装配的条目：新增条目，或全部重复时返回账本中匹配的既有条目。
-
-        语义对齐旧行为：同一批内容再次进入装配时仍可被压缩（旧实现对重复
-        scraped_data 会重新压缩出相同文本），只是条目现在来自账本而非临时列表。
-        """
         added = self.observe(sources, origin=origin)
         if added:
             return added
@@ -309,7 +263,6 @@ class ResearchContext:
         return scoped
 
     def note_learning(self, learning: str, citation: str | None = None) -> bool:
-        """深度研究要点入账（幂等）。返回是否真正新增。"""
         text = (learning or "").strip()
         if not text:
             return False
@@ -321,7 +274,6 @@ class ResearchContext:
         return True
 
     def record_visit(self, urls: Iterable[str]) -> list[str]:
-        """记录已访问 URL（保序去重）。返回本次新增的 URL。"""
         added: list[str] = []
         for url in urls:
             if not url or url in self._visited_set:
@@ -332,7 +284,6 @@ class ResearchContext:
         return added
 
     def record_sub_query(self, text: str, status: str = "pending") -> SubQueryStatus | None:
-        """登记/更新子查询状态（按 text 幂等：重复登记只更新状态）。"""
         text = (text or "").strip()
         if not text:
             return None
@@ -345,16 +296,13 @@ class ResearchContext:
         return entry
 
     def sub_query_by_text(self) -> dict[str, SubQueryStatus]:
-        """按子查询文字取当前状态条目（同一文字保留列表里最新的状态）。"""
         by_text: dict[str, SubQueryStatus] = {}
         for entry in self._state.sub_queries:
             by_text[entry.text] = entry
         return by_text
 
-    # ------------------------------------------------------------ 计划覆盖（plan/65）
 
     def set_facets(self, facets: Iterable[FacetStatus]) -> None:
-        """写入原查询的必需方面账本。"""
         self._state.facets = list(facets)
 
     def record_plan_coverage_meta(
@@ -368,7 +316,6 @@ class ResearchContext:
         dropped_facets: int,
         supplement_count: int,
     ) -> None:
-        """plan/65 r2：记录覆盖检查的来源、耗时与兜底账（三态可读）。"""
         st = self._state
         st.plan_coverage_source = source
         st.plan_coverage_measured = measured
@@ -380,12 +327,10 @@ class ResearchContext:
         st.supplement_count = supplement_count
 
     def record_plan_source(self, source: str, reason: str = "") -> None:
-        """plan/115：记录规划走的是合并调用还是两步流程及回退原因。"""
         self._state.plan_source = str(source or "")
         self._state.plan_source_reason = str(reason or "")
 
     def facet_zero_reasons(self, facet_id: int) -> set[str]:
-        """plan/117：与方面关联的子查询（covered_by 与 supplement_queries）零证据原因并集。"""
         state = self._state
         facet = next((f for f in state.facets if f.facet_id == facet_id), None)
         if facet is None:
@@ -400,7 +345,6 @@ class ResearchContext:
         return reasons
 
     def snapshot_answers(self) -> dict:
-        """plan/117：保存答案层结论与核对元数据，交付第一稿时原样恢复。"""
         st = self._state
         facets = [
             {
@@ -430,7 +374,6 @@ class ResearchContext:
         return {"facets": facets, "meta": meta}
 
     def restore_answers(self, snapshot: dict) -> None:
-        """plan/117：把答案层字段与核对元数据恢复成快照中的第一稿状态。"""
         if not isinstance(snapshot, dict):
             return
         st = self._state
@@ -458,16 +401,10 @@ class ResearchContext:
             ]
 
     def record_closure_meta(self, meta: dict | None) -> None:
-        """plan/117：写入答案缺口闭环记录。"""
         self._state.closure_meta = dict(meta) if isinstance(meta, dict) else None
 
     @property
     def plan_coverage(self) -> float | None:
-        """已覆盖方面 / 全部方面。
-
-        plan/65 r2：没有方面账本或覆盖检查未完成（未测量）时返回 None，
-        不得把"未测量"报成 0%。
-        """
         if not self._state.facets or not self._state.plan_coverage_measured:
             return None
         covered = sum(
@@ -478,11 +415,6 @@ class ResearchContext:
         return covered / len(self._state.facets)
 
     def derive_facet_evidence(self) -> None:
-        """检索收尾后：把补充/覆盖查询的执行结果回填到方面账本（证据层）。
-
-        计划层（status）与证据层（evidence_status）分开记账：
-        计划覆盖不代表拿到了证据，检索失败要能在账本和报告里看出来。
-        """
         st = self._state
         if not st.facets:
             return
@@ -519,16 +451,11 @@ class ResearchContext:
         st.supplement_variant_attempted = variant_tried
         st.supplement_empty = empty_n
 
-    # ------------------------------------------------------------ 答案覆盖（plan/69）
 
     def record_answer_coverage_meta(
         self, *, source: str, measured: bool, seconds: float, error: str,
         retry: dict | None = None,
     ) -> None:
-        """plan/69：记录答案覆盖检查的来源、耗时与错误（四态：llm / fallback / skipped / off）。
-
-        plan/82：retry 记录有界补齐是否发起、耗时、错误名、方面数和并入条数。
-        """
         st = self._state
         st.answer_coverage_source = source
         st.answer_coverage_measured = measured
@@ -542,12 +469,6 @@ class ResearchContext:
         st.answer_coverage_retry_accepted = int(retry.get("accepted", 0) or 0)
 
     def record_facet_answers(self, answers: Iterable[Any]) -> int:
-        """plan/69：按方面顺序写入答案层结论。
-
-        answers 每项为 (状态, 摘句) 二元组，或带 status/quote/raw/verified_by 的字典
-        （plan/70 修法二：模型原样摘句留存，校验没过也存）。plan/80 的字典还可带
-        slots；非法 slot 的方面由上游先聚合为 unknown。返回写入的方面数。
-        """
         written = 0
         for facet, item in zip(self._state.facets, answers):
             uncovered: list[str] = []
@@ -598,12 +519,6 @@ class ResearchContext:
 
     @property
     def answer_coverage(self) -> float | None:
-        """已答方面 / 全部方面。
-
-        plan/69：没有方面账本或答案覆盖检查未完成（未核对）时返回 None，
-        不得把"未核对"报成 0%。分母是全部方面；原句对不上、记 unknown 的方面
-        计入分母、不计入分子。
-        """
         if not self._state.facets or not self._state.answer_coverage_measured:
             return None
         return sum(1 for f in self._state.facets if f.answer_status == "answered") / len(
@@ -612,11 +527,6 @@ class ResearchContext:
 
     @property
     def fact_counts(self) -> dict | None:
-        """plan/88：事实账本计数；核对未完成时返回 None（不把"未核对"报成 0）。
-
-        只统计通过校验的信息位（facts_source=valid）；没有合法信息位的方面单列
-        facets_without_facts，供声明的诚实兜底对账。
-        """
         if not self._state.facets or not self._state.answer_coverage_measured:
             return None
         total = met = unmet = unknown = without = 0
@@ -642,14 +552,12 @@ class ResearchContext:
 
     @property
     def fact_coverage(self) -> float | None:
-        """plan/88：已答事实 / 全部事实；没有事实或核对未完成时返回 None。"""
         counts = self.fact_counts
         if not counts or not counts["total"]:
             return None
         return counts["met"] / counts["total"]
 
     def set_reuse_meta(self, meta: dict | None) -> None:
-        """plan/94：记录本轮会话复用情况（来源、复用证据、跳过检索数、冲突）。"""
         self._reuse_meta = dict(meta) if isinstance(meta, dict) else None
 
     @property
@@ -664,7 +572,6 @@ class ResearchContext:
         fetched_at: str,
         original_text: str,
     ) -> None:
-        """plan/94：给一条复用来源登记来源研究、抓取日期与原始文本。"""
         try:
             key = int(citation_id)
         except Exception:
@@ -683,7 +590,6 @@ class ResearchContext:
         return dict(item) if item else None
 
     def set_semantic_reuse_meta(self, meta: dict | None) -> None:
-        """plan/95：记录本轮缺口语义复用情况（缺口、阈值、命中、耗时、失败原因）。"""
         self._semantic_reuse_meta = dict(meta) if isinstance(meta, dict) else None
 
     @property
@@ -695,7 +601,6 @@ class ResearchContext:
         )
 
     def set_weak_evidence_meta(self, meta: dict | None) -> None:
-        """plan/97：记录本轮弱证据检出情况（阈值、检查数、检出、耗时、失败原因）。"""
         self._weak_evidence_meta = dict(meta) if isinstance(meta, dict) else None
 
     @property
@@ -707,7 +612,6 @@ class ResearchContext:
         )
 
     def set_llm_rewrite_meta(self, meta: dict | None) -> None:
-        """plan/97：记录有界模型改写情况（缺口、调用、查询、耗时、费用、失败原因）。"""
         self._llm_rewrite_meta = dict(meta) if isinstance(meta, dict) else None
 
     @property
@@ -719,7 +623,6 @@ class ResearchContext:
         )
 
     def pending_embedding_texts(self, texts: list[str]) -> list[str]:
-        """plan/97：返回尚未缓存嵌入的文本（去重保序）。"""
         pending: list[str] = []
         seen: set[str] = set()
         for text in texts:
@@ -731,7 +634,6 @@ class ResearchContext:
         return pending
 
     async def embed_texts_cached(self, texts: list[str]) -> list[list[float]]:
-        """plan/97：任务内按文本缓存嵌入；只对未缓存文本批量调用嵌入模型。"""
         pending = self.pending_embedding_texts(texts)
         if pending:
             vectors = await self.embed_texts(pending)
@@ -740,7 +642,6 @@ class ResearchContext:
         return [self._embedding_cache[str(text)] for text in texts]
 
     async def embed_texts(self, texts: list[str]) -> list[list[float]]:
-        """plan/95：调用配置的嵌入模型批量取向量（失败抛异常，由调用方放行）。"""
         if not texts:
             return []
         deps = self._deps
@@ -766,12 +667,6 @@ class ResearchContext:
         session_id: str = "",
         parent_research_id: str = "",
     ) -> dict:
-        """plan/93：导出本次任务的紧凑记忆快照（纯数据，零 I/O、零模型调用）。
-
-        只读任务账本与来源账本；不修改任何字段。证据短摘句来自本次任务已抓取的
-        来源正文（压缩空白后截断），不保存整篇正文。超出字段上限时截断并置
-        `truncated=True`。
-        """
         state = self._state
         truncated = False
         sources_by_id = {
@@ -796,7 +691,10 @@ class ResearchContext:
                         "label": _snapshot_clip(slot.get("slot"), _TASK_MEMORY_TEXT_CHARS),
                         "state": str(slot.get("state") or ""),
                         "kind": str(slot.get("kind") or ""),
-                        "quote": _snapshot_clip(slot.get("quote"), _TASK_MEMORY_QUOTE_CHARS),
+                        "quote": _snapshot_clip(
+                            _snapshot_clean_quote(slot.get("quote")),
+                            _TASK_MEMORY_QUOTE_CHARS,
+                        ),
                     }
                 )
             raw_absences = facet.report_absences or []
@@ -805,7 +703,10 @@ class ResearchContext:
             absences_snapshot = [
                 {
                     "item": _snapshot_clip(entry.get("item"), _TASK_MEMORY_TEXT_CHARS),
-                    "quote": _snapshot_clip(entry.get("quote"), _TASK_MEMORY_QUOTE_CHARS),
+                    "quote": _snapshot_clip(
+                        _snapshot_clean_quote(entry.get("quote")),
+                        _TASK_MEMORY_QUOTE_CHARS,
+                    ),
                 }
                 for entry in raw_absences[:_TASK_MEMORY_MAX_ABSENCES]
                 if isinstance(entry, dict)
@@ -818,7 +719,8 @@ class ResearchContext:
                     "evidence_status": facet.evidence_status,
                     "answer_status": facet.answer_status,
                     "answer_quote": _snapshot_clip(
-                        facet.answer_quote, _TASK_MEMORY_QUOTE_CHARS
+                        _snapshot_clean_quote(facet.answer_quote),
+                        _TASK_MEMORY_QUOTE_CHARS,
                     ),
                     "slots": slots_snapshot,
                     "report_absences": absences_snapshot,
@@ -974,7 +876,6 @@ class ResearchContext:
         return snapshot
 
     def record_declaration_gate(self, *, source: str, seconds: float, error: str) -> None:
-        """plan/70：记录声明门的来源、耗时与错误（四态：llm / fallback / skipped / off）。"""
         st = self._state
         st.declaration_gate_source = source
         st.declaration_gate_seconds = seconds
@@ -983,11 +884,6 @@ class ResearchContext:
     def record_declaration_listing(
         self, *, printed: bool, texts: dict[int, str] | None = None
     ) -> None:
-        """plan/70/71：没走声明门时，按"是否逐条印出"写方面级声明账（未判定）。
-
-        printed=True：逐条印出；texts 给定时写实际印出的文字（剪过括号），
-        没给就用方面原文；printed=False：只印数量，没有任何方面文字。
-        """
         for index, facet in enumerate(self._state.facets):
             facet.declaration_in_query = None
             if not printed:
@@ -1000,7 +896,6 @@ class ResearchContext:
     def record_declaration_verdicts(
         self, items: Iterable[tuple[int, str]], verdicts: Iterable[bool]
     ) -> None:
-        """plan/70：把声明门的逐条结论写进方面账（items＝(方面序号, 剪过括号的文字)）。"""
         for (index, text), verdict in zip(items, verdicts):
             if not 0 <= index < len(self._state.facets):
                 continue
@@ -1018,7 +913,6 @@ class ResearchContext:
 
     @staticmethod
     def _slot_labels(facet: FacetStatus, state: str) -> list[str]:
-        """按出现顺序返回某状态下的 slot 原文，稳定去重。"""
         labels: list[str] = []
         for slot in facet.slots:
             if slot.get("state") != state:
@@ -1030,7 +924,6 @@ class ResearchContext:
 
     @staticmethod
     def _restore_facet_fragment(facet_text: str, fragment: str) -> str:
-        """把切过的片段对回方面原文里的连续片段；对不上就原样返回。"""
         text = facet_text or ""
         piece = (fragment or "").strip()
         if not piece:
@@ -1051,7 +944,6 @@ class ResearchContext:
         return piece
 
     def _fact_label(self, facet: FacetStatus, slot: dict) -> str:
-        """plan/88：一条事实的展示标签（方面原文里的连续片段，稳定去重前的原始文字）。"""
         text = str(slot.get("slot") or "").strip()
         if not text:
             return ""
@@ -1063,7 +955,6 @@ class ResearchContext:
         states: tuple[str, ...],
         kinds: tuple[str, ...] | None = None,
     ) -> list[str]:
-        """plan/88：按出现顺序返回某组状态/依据类型的事实标签，稳定去重。"""
         labels: list[str] = []
         for slot in facet.slots:
             if slot.get("state") not in states:
@@ -1076,7 +967,6 @@ class ResearchContext:
         return labels
 
     def _partial_answer_marker(self, facet: FacetStatus) -> str:
-        """把同一方面的 unmet/unknown slot 和未覆盖片段合并成一条声明。"""
         if facet.answer_status != "answered":
             return ""
         missing = self._fact_labels(facet, ("unmet",))
@@ -1093,11 +983,6 @@ class ResearchContext:
         return "部分回答，" + "；".join(parts) if parts else ""
 
     def declaration_entries(self) -> list[dict]:
-        """plan/70：声明小节里按方面逐条列出的候选行（确定性，顺序＝现有声明的顺序）。
-
-        每个条目：{index（方面序号，列表序）, kind（plan/evidence/missing/unknown）,
-        text（方面原文）, suffix（计划层的固定后缀）}。
-        """
         st = self._state
         entries: list[dict] = []
         listed: set[int] = set()
@@ -1113,7 +998,6 @@ class ResearchContext:
             elif facet.evidence_status == "missing":
                 entries.append({"index": index, "kind": "evidence", "text": facet.text, "suffix": ""})
                 listed.add(index)
-        # 答案层：按方面顺序，只列模型判未答、且计划层没有列出的方面
         for index, facet in enumerate(st.facets):
             if index in listed:
                 continue
@@ -1140,7 +1024,6 @@ class ResearchContext:
         return entries
 
     def _confirmation_lines(self) -> list[str]:
-        """按方面合并合法 confirmation slot，生成独立确认小节的行。"""
         lines: list[str] = []
         for facet in self._state.facets:
             if facet.answer_status != "answered":
@@ -1172,14 +1055,6 @@ class ResearchContext:
         entries: Iterable[tuple[int, str]] | None = None,
         count_only: bool | None = None,
     ) -> str:
-        """报告末尾的确定性"未覆盖/未完成方面"小节；无需声明时返回空串。
-
-        plan/65 r2 列计划层（计划没覆盖、已规划但没检索到证据）；
-        plan/69 加答案层（报告写完后核对出的"报告未回答"与"未能确认"）；
-        plan/70 修法一：count_only=True（产品默认）只印一行数量，
-        entries 给定时只印其中列出的方面（声明门判过的用剪过括号的文字）。
-        只列方面文字与固定措辞，不列答案。
-        """
         st = self._state
         if not st.facets and not st.dropped_facets:
             return ""
@@ -1221,14 +1096,6 @@ class ResearchContext:
         return "\n\n".join(sections)
 
     def _absence_lines(self) -> list[str]:
-        """plan/86：只由"报告说资料没有"类信息位支撑的方面，单列一节并附报告原句。
-
-        plan/88：行里点名支撑它的事实标签（最多 2 条引句，和引句上限一致）。
-        plan/90：报告明确说“没有”的具体事项（report_absences）按原句分组，同一句里的多个事项一起点名。
-        plan/91：同一方面合并为一行；每行事项最多 6 条、原文最多 2 句，整节最多 10 行；
-        被省略的展示项用“等共 N 项 / 等共 N 句 / 另有 N 个方面”如实计数。
-        只印方面原文、事实标签、固定措辞和上游已逐字校验过的报告原句；没有这类方面时整节不出现。
-        """
         from ..stages.report_writer import _normalize_quote_text as normalize_quote
 
         lines: list[str] = []
@@ -1331,10 +1198,8 @@ class ResearchContext:
             ]
         return lines
 
-    # ------------------------------------------------------------ 工作记忆台账
 
     def begin_sub_query(self, text: str) -> SubQueryStatus | None:
-        """置 running 并累计尝试次数（plan/61 P0）。"""
         entry = self.record_sub_query(text, status="running")
         if entry is not None:
             entry.attempts += 1
@@ -1349,14 +1214,6 @@ class ResearchContext:
         retriever_error_signal: bool = False,
         all_not_configured: bool = False,
     ) -> SubQueryStatus | None:
-        """置 done/failed，并判定无证据原因（plan/62、plan110）。
-
-        - retrieval_error：有检索失败信号（HTTP500/超时等）
-        - no_evidence：无信号且至少一次调用拿到确定结局
-        - not_configured：全部检索器都未配置（plan110）
-        - unknown：无信号且检索器不保证能透出结局
-        - processing_error：子查询处理异常
-        """
         if status not in ("done", "failed"):
             raise ValueError(f"非法子查询终态：{status}")
         entry = self.record_sub_query(text, status=status)
@@ -1379,7 +1236,6 @@ class ResearchContext:
         return entry
 
     def link_evidence(self, query_id: int, docs: Iterable[SourceDocument]) -> None:
-        """把本轮看到的来源挂到子查询与任务证据台账（按 citation_id 去重）。"""
         entry = next(
             (q for q in self._state.sub_queries if q.query_id == query_id), None
         )
@@ -1410,7 +1266,6 @@ class ResearchContext:
             entry.zero_reason = ""
 
     def gap_query_ids(self) -> list[int]:
-        """只读缺口快照：failed，或 done 但没有任何证据的子查询。"""
         return [
             q.query_id
             for q in self._state.sub_queries
@@ -1418,7 +1273,6 @@ class ResearchContext:
         ]
 
     def add_open_question(self, question: str) -> bool:
-        """登记待确认问题（幂等追加，契约 C5）。"""
         text = (question or "").strip()
         if not text or text in self._state.open_questions:
             return False
@@ -1426,11 +1280,6 @@ class ResearchContext:
         return True
 
     def set_result(self, value: str | list | None) -> None:
-        """写入对外文本结果（与旧 `researcher.context = ...` 赋值语义一致）。
-
-        str 原样保存；list 原样保存（保序），其中的 dict 条目同时入结构化账本；
-        None 归一为 []。这是 M1 的行为等价桥（契约 C4）。
-        """
         if value is None:
             self._context_value = []
             return
@@ -1445,11 +1294,9 @@ class ResearchContext:
             return
         logger.warning("set_result() 收到不支持类型 %s，已忽略", type(value).__name__)
 
-    # 兼容别名：setter 桥语义与 set_result 相同，弃用告警由 agent.py 的 property 触发
     def replace_from(self, value: str | list | None) -> None:
         self.set_result(value)
 
-    # ------------------------------------------------------------------ 装配
 
     async def recall(
         self,
@@ -1459,21 +1306,8 @@ class ResearchContext:
         items: list[SourceDocument] | None = None,
         max_results: int = DEFAULT_WEB_MAX_RESULTS,
     ) -> Any:
-        """装配一次上下文：条目（默认全部账本来源）→ Dedupe → Relevance。
-
-        Args:
-            query: 装配所面向的查询（相关性过滤的锚点）。
-            purpose: 装配目的（M4 渲染分区用）。
-            items: 限定装配范围的条目（如单个子查询刚抓取的来源）；
-                缺省时使用全部账本来源。
-            max_results: web 装配上限（与旧 get_similar_content_by_query 一致，缺省 10）。
-
-        Returns:
-            Assembly（items 为排序后的 SourceDocument，可能为片段并共享父来源 citation_id）。
-        """
         base = items if items is not None else self._sources
         if purpose == Purpose.SUB_QUERY:
-            # 记忆是报告背景，不参与子查询装配，避免每个子查询重复带上它
             base = [doc for doc in base if doc.origin != Origin.MEMORY]
         scored = [ScoredDocument(document=doc) for doc in base]
         selectors: list[Any] = [DedupeSelector()]
@@ -1494,16 +1328,6 @@ class ResearchContext:
     async def recall_from_vectorstore(
         self, query: str, *, vector_store: Any, filter: dict | None = None, k: int = 8
     ) -> Any:
-        """从外部向量库装配（与旧 VectorstoreCompressor 行为一致：top-k 相似检索，无阈值过滤）。
-
-        Args:
-            vector_store: 外部向量库包装（调用方传入，账本不持有）。
-            filter: 向量库查询过滤条件。
-            k: top-k，与旧 get_similar_content_by_query_with_vectorstore 的 8 一致。
-
-        向量库返回的条目不在账本中，citation_id 为 None（引用编号在 M4 渲染层
-        按来源清单统一分配，决策 D11）。
-        """
         if vector_store is None:
             logger.warning("recall_from_vectorstore() 缺少 vector_store，返回空装配")
             return self._to_assembly(SelectionResult(), Purpose.SUB_QUERY)
@@ -1529,10 +1353,6 @@ class ResearchContext:
         written_contents: list[dict],
         max_results: int = 10,
     ) -> list[str]:
-        """跨章节查重（原 ContextManager.get_similar_written_contents_by_draft_section_titles）。
-
-        M5 修复 D7：按查询顺序稳定去重（dict.fromkeys），不再受 PYTHONHASHSEED 影响。
-        """
         all_queries = [current_subtopic] + list(draft_section_titles)
 
         async def process_query(query: str) -> list[str]:
@@ -1541,7 +1361,6 @@ class ResearchContext:
             )
 
         results = await asyncio.gather(*[process_query(q) for q in all_queries])
-        # 稳定去重：按出现顺序保留首个（修复决策 D7 的 set 并集乱序）
         ordered: dict[str, None] = {}
         for items in results:
             for item in items:
@@ -1576,21 +1395,17 @@ class ResearchContext:
         )
 
     async def trust_curate(self, query: str, source_data: Any, max_results: int = 10) -> Any:
-        """LLM 重排来源（契约 C16：失败退回原文）。trust 在研究收尾整体执行一次。"""
         if self._trust is None:
             logger.warning("trust_curate() 缺少依赖（deps 未注入），跳过筛选")
             return source_data
         return await self._trust.curate(query, source_data, max_results)
 
-    # ------------------------------------------------------------------ 读出
 
     @property
     def context_value(self) -> str | list[str]:
-        """对外文本视图：与重构前 `researcher.context` 的类型与内容逐字节一致。"""
         return self._context_value
 
     def text_view(self, joiner: str = "\n\n") -> str:
-        """规范文本视图（内部消费）：list 以 joiner 连接为单个字符串。"""
         value = self._context_value
         if isinstance(value, list):
             return joiner.join(str(item) for item in value)
@@ -1598,7 +1413,6 @@ class ResearchContext:
 
     @property
     def sources(self) -> list[SourceDocument]:
-        """结构化来源（入账序，只读视图）。"""
         return list(self._sources)
 
     @property
@@ -1607,13 +1421,10 @@ class ResearchContext:
 
     @property
     def state(self) -> TaskState:
-        """结构化任务状态（契约 C5）。"""
         return self._state
 
-    # ------------------------------------------------------------------ 内部
 
     def _trace(self, event: str, payload: dict) -> None:
-        """检索 trace（契约 C26）：trace_sink 存在时发放事件，异常不外抛。"""
         sink = self._deps.trace_sink if self._deps else None
         if sink is None:
             return
@@ -1645,7 +1456,7 @@ class ResearchContext:
         cfg = self._deps.cfg if self._deps else None
         value = getattr(cfg, "written_content_similarity", None)
         if value is None:
-            value = 0.5  # 与旧 context_manager 硬编码一致
+            value = 0.5
         return float(value)
 
     def _to_assembly(self, result: SelectionResult, purpose: Purpose) -> Assembly:
@@ -1658,7 +1469,6 @@ class ResearchContext:
     def _normalize(
         self, raw: SourceDocument | dict | Any, origin: Origin | None
     ) -> SourceDocument | None:
-        """归一化任意入账条目为 SourceDocument；无法识别的输入返回 None。"""
         if raw is None:
             return None
         if isinstance(raw, SourceDocument):

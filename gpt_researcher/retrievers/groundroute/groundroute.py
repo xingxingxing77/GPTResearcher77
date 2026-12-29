@@ -1,9 +1,3 @@
-"""GPT Researcher 的 GroundRoute 搜索检索器。
-
-GroundRoute 会将每个查询分发到多个网页搜索引擎（Serper、Brave、
-Exa、Tavily、Firecrawl、Perplexity），挑选满足质量要求的最便宜方案，
-缓存重复查询并支持故障转移——对外表现为一个搜索 API。
-"""
 
 import logging
 import os
@@ -12,7 +6,7 @@ import requests
 
 try:
     from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
-except ImportError:  # 直接按文件路径加载时（既有回归测试）的最小兜底
+except ImportError:
     class RetrieverNotConfigured(Exception):
         def __init__(self, retriever="", hint=""):
             self.retriever, self.hint = retriever, hint
@@ -49,7 +43,6 @@ logger = logging.getLogger(__name__)
 
 
 class GroundRouteSearch(ErrorSignalMixin):
-    """GroundRoute 多引擎搜索检索器。"""
 
     def __init__(self, query, headers=None, topic="general", query_domains=None):
         self.query = query
@@ -61,14 +54,12 @@ class GroundRouteSearch(ErrorSignalMixin):
         self._reset_outcome()
 
     def get_api_key(self):
-        """从 headers 或环境变量中获取 GroundRoute API key。"""
         api_key = self.headers.get("groundroute_api_key") or os.environ.get("GROUNDROUTE_API_KEY")
         if not api_key:
             raise RetrieverNotConfigured("groundroute", "GROUNDROUTE_API_KEY")
         return api_key
 
     def search(self, max_results=7):
-        """通过 GroundRoute 搜索。返回 [{"href": url, "body": content}, ...]。"""
         self._reset_outcome()
         try:
             response = requests.post(

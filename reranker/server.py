@@ -1,11 +1,4 @@
 # -*- coding: utf-8 -*-
-"""bge-reranker-v2-m3 本地重排服务（plan/17 §5.2 契约）。
-
-- GET /healthz：权重与分词器加载完成且预热成功才返回 200；失败返回 503 与原因。
-- POST /rerank：{query, candidates:[{id,text}]}（最多 20 条）→ 同组编号 + 有限原始分数 + 模型修订标识。
-- 查询最多 256 个模型词元；配对最多 1024 词元，超长时优先保留查询、截断候选文本。
-- 单工作进程、模型常驻、无梯度推理；禁止联网下载；不在日志输出完整摘要。
-"""
 
 from __future__ import annotations
 
@@ -47,7 +40,6 @@ _infer_lock = asyncio.Lock()
 
 
 def _load_model_sync() -> None:
-    """加载本地权重并预热；失败登记原因，健康端点转 503。"""
     global _tokenizer, _model
     try:
         _tokenizer = AutoTokenizer.from_pretrained(str(MODEL_DIR))
@@ -57,11 +49,10 @@ def _load_model_sync() -> None:
             (MODEL_DIR / "config.json").read_bytes()
         ).hexdigest()[:12]
         _state["model_revision"] = f"bge-reranker-v2-m3@{config_hash}"
-        # 预热：跑一对最短样本，触发惰性内核
         _score_pairs("预热", ["预热文本"])
         _state["ready"] = True
         logger.info("模型加载完成 revision=%s", _state["model_revision"])
-    except Exception as exc:  # noqa: BLE001 —— 失败必须可见而非退出
+    except Exception as exc:  # noqa: BLE001
         _state["error"] = f"{type(exc).__name__}: {exc}"
         logger.exception("模型加载失败")
 
@@ -94,9 +85,8 @@ class RerankRequest(BaseModel):
 
 
 def _encode_pair(query: str, text: str) -> list[int]:
-    """构造 [CLS] query [SEP] text [SEP]；查询优先保留，超长截断候选文本。"""
     query_ids = _tokenizer.encode(query, add_special_tokens=False)[:QUERY_MAX_TOKENS]
-    special_slots = 3  # CLS + 两个 SEP
+    special_slots = 3
     text_budget = max(PAIR_MAX_TOKENS - len(query_ids) - special_slots, 0)
     text_ids = _tokenizer.encode(text, add_special_tokens=False)[:text_budget]
     return [
@@ -155,7 +145,7 @@ async def rerank(request: RerankRequest):
     if len(set(candidate_ids)) != len(candidate_ids):
         return JSONResponse(status_code=400, content={"error": "duplicate_ids"})
 
-    async with _infer_lock:  # 单实例单并发；排队有界由客户端超时控制
+    async with _infer_lock:
         scores = await asyncio.to_thread(
             _score_pairs,
             request.query,

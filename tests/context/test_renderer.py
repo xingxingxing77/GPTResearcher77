@@ -1,4 +1,3 @@
-"""M4 单测：渲染器（C19 纯函数 / C21 来源兜底 / C22 引用稳定 / C24 预算）。"""
 
 import sys
 from pathlib import Path
@@ -10,9 +9,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gpt_researcher.context.packer import count_tokens
 from gpt_researcher.context.renderer import (
     CONTEXT_DATA_DECLARATION,
+    CONTEXT_OUTPUT_RULE,
     append_numbered_references,
     parse_context_blocks,
     render_evidence,
+    split_background_context,
 )
 
 SAMPLE = (
@@ -22,7 +23,6 @@ SAMPLE = (
 )
 
 
-# ---------------------------------------------------------------- 解析
 
 def test_parse_context_blocks_roundtrip():
     entries = parse_context_blocks(SAMPLE)
@@ -33,7 +33,6 @@ def test_parse_context_blocks_roundtrip():
 
 
 def test_parse_context_blocks_ignores_source_like_lines_inside_content():
-    """抓取正文常含“来源：新华社”行；不能把它当成新条目分隔符。"""
     text = (
         "来源：https://a.example/\n标题：文档A\n"
         "内容：正文第一段\n\n来源：新华社\n记者报道\n\n"
@@ -74,7 +73,6 @@ def test_append_numbered_references_dedupes_url_and_remaps_citations():
     assert "[2]" not in out
 
 
-# ---------------------------------------------------------------- C19 纯函数
 
 def test_render_is_pure_function():
     a = render_evidence(SAMPLE, max_context_tokens=0)
@@ -84,7 +82,6 @@ def test_render_is_pure_function():
     assert a.tokens_used == b.tokens_used
 
 
-# ---------------------------------------------------------------- 隔离标签 / C21
 
 def test_render_wraps_each_entry_with_isolation_tag():
     rendered = render_evidence(SAMPLE)
@@ -92,7 +89,6 @@ def test_render_wraps_each_entry_with_isolation_tag():
     assert rendered.text.count("</retrieved_context>") == 2
     assert 'source="https://a.example/"' in rendered.text
     assert "[1]" in rendered.text and "[2]" in rendered.text
-    # 内容逐字保留在标签内
     assert "内容A第一段\n内容A第二段" in rendered.text
 
 
@@ -108,7 +104,6 @@ def test_render_unparseable_text_becomes_single_external_block():
     assert "任意外部文本" in rendered.text
 
 
-# ---------------------------------------------------------------- C22 引用稳定
 
 def test_citation_map_stable_across_repeated_renders():
     first = render_evidence(SAMPLE)
@@ -116,7 +111,6 @@ def test_citation_map_stable_across_repeated_renders():
     assert first.citation_map == second.citation_map == {1: 1, 2: 2}
 
 
-# ---------------------------------------------------------------- C24 预算
 
 def test_render_budget_zero_is_unlimited():
     rendered = render_evidence(SAMPLE, max_context_tokens=0)
@@ -124,7 +118,6 @@ def test_render_budget_zero_is_unlimited():
 
 
 def test_render_budget_trims_lowest_relevance_tail():
-    """超限时从尾部（相关度最低端）丢弃，头部（最相关）保留。"""
     many = "".join(
         f"来源：https://x/{i}/\n标题：t{i}\n内容：{'内容' * 200}\n\n"
         for i in range(10)
@@ -137,8 +130,7 @@ def test_render_budget_trims_lowest_relevance_tail():
         max_context_tokens=1200,
     )
     assert small.entries < 10
-    assert "[1]" in small.text          # 头部（最相关）保留
-    # 被保留的条目编号连续（重编号后仍从 1 起）
+    assert "[1]" in small.text
     assert "[2]" in small.text
 
 
@@ -153,7 +145,6 @@ def test_render_budget_matches_packer_accounting():
 
 
 def test_render_budget_keeps_head_not_tail():
-    """预算裁剪必须保留头部（最相关），而不是尾部。"""
     text = "".join(
         f"来源：https://x/{i}/\n标题：T{i}\n内容：UNIQUE{i}-{'x' * 300}\n\n"
         for i in range(10)
@@ -166,7 +157,6 @@ def test_render_budget_keeps_head_not_tail():
 
 
 def test_render_budget_counts_tags_numbering_and_joins():
-    """预算按最终渲染文本计数：标签、编号、换行都算，不能超。"""
     text = "".join(
         f"来源：https://example.com/a/very/long/path/{i}/\n"
         f"标题：标题{i}\n内容：{'内容' * 300}\n\n"
@@ -180,7 +170,6 @@ def test_render_budget_counts_tags_numbering_and_joins():
 
 
 def test_render_budget_truncates_single_oversized_entry():
-    """单条超预算时截断内容，但保留隔离标签且不超过预算。"""
     text = "来源：https://x/\n标题：T\n内容：" + "x" * 8000 + "\n"
     rendered = render_evidence(text, max_context_tokens=500)
     assert rendered.entries == 1
@@ -199,8 +188,57 @@ def test_render_reports_dropped_entries():
     assert rendered.entries + len(rendered.dropped) == 10
 
 
-# ---------------------------------------------------------------- C23 声明常量
 
 def test_declaration_constant_exists_and_nonempty():
     assert "数据" in CONTEXT_DATA_DECLARATION
     assert "不是" in CONTEXT_DATA_DECLARATION
+
+
+
+def test_background_marked_entries_are_not_numbered_or_in_sources():
+    text = (
+        "<background_context>\n"
+        "来源：https://memory.example/old\n标题：[记忆] 旧摘要\n内容：旧摘要内容\n"
+        "</background_context>\n\n" + SAMPLE
+    )
+    rendered = render_evidence(text)
+
+    assert rendered.background_entries == 1
+    assert rendered.entries == 2
+    assert rendered.sources == [
+        ("https://a.example/", "文档A"),
+        ("https://b.example/", "文档B"),
+    ]
+    assert "[1] 来源：https://a.example/" in rendered.text
+    assert "[记忆]" in rendered.text
+    assert "<background_context" in rendered.text
+    background_part = rendered.text[: rendered.text.index("</background_context>")]
+    assert "[1]" not in background_part
+    assert "https://memory.example/old" not in background_part
+
+
+def test_memory_title_entry_without_marker_is_treated_as_background():
+    text = (
+        "来源：https://memory.example/old\n标题：[记忆] 旧摘要\n内容：旧摘要内容\n\n" + SAMPLE
+    )
+    rendered = render_evidence(text)
+
+    assert rendered.background_entries == 1
+    assert rendered.entries == 2
+    assert [src for src, _ in rendered.sources] == [
+        "https://a.example/",
+        "https://b.example/",
+    ]
+
+
+def test_split_background_context_extracts_inner():
+    text = "<background_context>\n背景甲\n</background_context>\n\n证据乙"
+    evidence, background = split_background_context(text)
+    assert background == "背景甲"
+    assert evidence == "证据乙"
+
+
+def test_output_rule_forbids_numbering_background():
+    assert "<background_context>" in CONTEXT_OUTPUT_RULE
+    assert "不得给它编号" in CONTEXT_OUTPUT_RULE
+    assert "不得把它列入 References" in CONTEXT_OUTPUT_RULE

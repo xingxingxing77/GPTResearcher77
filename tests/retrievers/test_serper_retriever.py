@@ -1,4 +1,3 @@
-"""Serper 的 organic 条目在载荷不完整时不得抛 KeyError。"""
 
 from unittest.mock import MagicMock, patch
 

@@ -1,4 +1,3 @@
-"""计划 106 任务 2：事件类型与事件总线。"""
 
 from __future__ import annotations
 

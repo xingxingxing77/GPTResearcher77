@@ -1,4 +1,3 @@
-"""计划 109：stages 测试共用夹具（假研究者与恢复上下文）。"""
 
 from __future__ import annotations
 
@@ -12,7 +11,6 @@ from gpt_researcher.stages.recovery import RecoveryContext, WorkingMemorySetting
 
 
 class FakeConductor:
-    """只提供恢复循环需要的接口：事件总线、账本状态、子查询处理入口。"""
 
     def __init__(self, entries=()):
         self.bus = new_event_bus(task_id="test")

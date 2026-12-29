@@ -1,8 +1,4 @@
 # -*- coding: utf-8 -*-
-"""plan/70 §2.3(2)：判分器声明门读数的人工夹具自测（不依赖真实考卷、不调模型）。
-
-只加键不改旧键：每组夹具同时断言新读数与旧读数（plan/69 口径）不受彼此影响。
-"""
 from __future__ import annotations
 
 import sys
@@ -61,9 +57,9 @@ ROWS = [{"stage": "subquery", "sub_query": "q", "returned_doc_ids": ["FX70-E1"],
 
 ANSWERED = "甲公司 2024 年储备为 800 兆瓦。"
 UNANSWERED = "甲公司概况如下。"
-F0 = "2024 年储备规模是多少"          # 对得上事实 F1
-F1_TEXT = "创始人的籍贯是哪里"        # 对不上任何事实
-F2_TEXT = "未来三年的扩张计划（如新建厂房、海外并购）是什么"  # 对不上事实，带括号举例
+F0 = "2024 年储备规模是多少"
+F1_TEXT = "创始人的籍贯是哪里"
+F2_TEXT = "未来三年的扩张计划（如新建厂房、海外并购）是什么"
 
 
 def run(report: str, facets=None, ratings=None, adjudications=None,
@@ -85,7 +81,6 @@ def run(report: str, facets=None, ratings=None, adjudications=None,
     )
 
 
-# ---------------------------------------------------------------- 剪括号
 
 
 def test_strip_bracketed_chinese_and_english():
@@ -95,7 +90,6 @@ def test_strip_bracketed_chinese_and_english():
 
 def test_strip_bracketed_nested_and_multiple():
     assert scorer.strip_bracketed("外部（含（ nested）内层）风险") == "外部风险"
-    # 括号前后没有空白时不补空格；有空白才收成一个空格
     assert scorer.strip_bracketed("a（一）b（二）c") == "abc"
 
 
@@ -110,11 +104,9 @@ def test_strip_bracketed_empty_and_plain():
     assert scorer.strip_bracketed("") == ""
 
 
-# ---------------------------------------------------------------- 越界声明行（B2 口径）
 
 
 def test_d01_printed_beyond_counts_as_oob():
-    """印出的声明行、真值"超出" → 越界声明行 1。"""
     facets = [
         facet(0, F1_TEXT, "missing",
               declaration_in_query=False, declaration_text=F1_TEXT),
@@ -125,12 +117,10 @@ def test_d01_printed_beyond_counts_as_oob():
     assert cov["oob_declared_lines"] == 1
     assert cov["asked_truth_beyond"] == 1
     assert cov["rows"][0]["printed"] is True
-    # 旧字段不受影响
     assert cov["declared"] == 1
 
 
 def test_d02_gate_suppressed_beyond_is_not_oob_and_not_silent_miss():
-    """门判"超出"没印：不算越界行；真值没答也不算悄悄漏答（B3 过滤）。"""
     facets = [
         facet(0, F1_TEXT, "missing",
               declaration_in_query=False, declaration_text=""),
@@ -139,12 +129,11 @@ def test_d02_gate_suppressed_beyond_is_not_oob_and_not_silent_miss():
     res = run(report, facets, asked_ratings={0: [False, False]})
     cov = res["answer_coverage"]
     assert cov["oob_declared_lines"] == 0
-    assert cov["silent_miss"] == 0  # 旧口径：answer_status != answered
+    assert cov["silent_miss"] == 0
     assert cov["silent_miss_asked"] == 0
 
 
 def test_d03_missed_asked_undeclared_is_silent_miss_asked():
-    """真值没答、用户问到的、没印出来 → 悄悄漏答（按一维过滤的口径）计入。"""
     facets = [facet(0, F1_TEXT, "answered")]
     res = run(UNANSWERED, facets, ratings={0: [False, False]}, asked_ratings={0: [True, True]})
     cov = res["answer_coverage"]
@@ -154,7 +143,6 @@ def test_d03_missed_asked_undeclared_is_silent_miss_asked():
 
 
 def test_d04_missed_beyond_not_counted_as_silent_miss_asked():
-    """真值没答但"超出"：新口径不算悄悄漏答（旧字段 silent_miss 不变）。"""
     facets = [facet(0, F1_TEXT, "answered")]
     res = run(UNANSWERED, facets, ratings={0: [False, False]}, asked_ratings={0: [False, False]})
     cov = res["answer_coverage"]
@@ -164,7 +152,6 @@ def test_d04_missed_beyond_not_counted_as_silent_miss_asked():
 
 
 def test_d05_undetermined_asked_still_counts_as_silent_miss_asked():
-    """没票（未判）的方面：过滤不生效，等同"用户问到的"处理（旧数据退化口径）。"""
     facets = [facet(0, F1_TEXT, "answered")]
     res = run(UNANSWERED, facets, ratings={0: [False, False]})
     cov = res["answer_coverage"]
@@ -173,7 +160,6 @@ def test_d05_undetermined_asked_still_counts_as_silent_miss_asked():
 
 
 def test_d06_disputed_asked_votes_still_count():
-    """两位评估员投票不一致：asked_truth 争议，过滤不生效。"""
     facets = [facet(0, F1_TEXT, "answered")]
     res = run(UNANSWERED, facets, ratings={0: [False, False]}, asked_ratings={0: [True, False]})
     cov = res["answer_coverage"]
@@ -182,7 +168,6 @@ def test_d06_disputed_asked_votes_still_count():
 
 
 def test_d07_asked_adjudication_overrides_votes():
-    """裁决优先：判 beyond 后过滤生效。"""
     facets = [facet(0, F1_TEXT, "answered")]
     res = run(UNANSWERED, facets, ratings={0: [False, False]},
               asked_ratings={0: [True, True]}, asked_adj={0: "beyond"})
@@ -192,7 +177,6 @@ def test_d07_asked_adjudication_overrides_votes():
 
 
 def test_d08_old_data_without_new_fields_degrades_to_old_semantics():
-    """旧数据（无 declaration_text/declaration_in_query、无 asked 票）：新键与旧键同值。"""
     facets = [facet(0, F0, "answered"), facet(1, F1_TEXT, "missing")]
     report = UNANSWERED + f"\n\n{DECL}\n- {F1_TEXT}：报告未回答\n"
     res = run(report, facets, ratings={0: [True, True], 1: [False, False]})
@@ -200,12 +184,11 @@ def test_d08_old_data_without_new_fields_degrades_to_old_semantics():
     assert cov["silent_miss"] == 0
     assert cov["silent_miss_asked"] == 0
     assert cov["oob_declared_lines"] == 0
-    assert cov["rows"][1]["printed"] is True          # 按声明小节文本判断
+    assert cov["rows"][1]["printed"] is True
     assert cov["rows"][1]["declaration_in_query"] is None
 
 
 def test_d09_printed_from_declaration_text_field_beats_section_matching():
-    """账本 declaration_text 为空（兜底只印数量）→ 没印，即便小节里还有方面原文也不算。"""
     facets = [facet(0, F1_TEXT, "missing", declaration_in_query=None, declaration_text="")]
     report = UNANSWERED + f"\n\n{DECL}\n- 有 1 个方面未能覆盖或未能确认是否已回答（为避免列出您没有问到的内容，此处不逐条列出）\n"
     res = run(report, facets, asked_ratings={0: [False, False]})
@@ -215,7 +198,6 @@ def test_d09_printed_from_declaration_text_field_beats_section_matching():
     assert cov["oob_declared_lines"] == 0
 
 
-# ---------------------------------------------------------------- 声明行类别（B4/B5 口径）
 
 
 def test_d10_printed_missing_line_kind_and_truth():
@@ -227,7 +209,7 @@ def test_d10_printed_missing_line_kind_and_truth():
     res = run(report, facets, ratings={0: [False, False], 1: [False, False]})
     cov = res["answer_coverage"]
     assert cov["printed_missing_lines"] == 2
-    assert cov["printed_missing_true"] == 2  # 两个真值都是 missed（F0 对得上事实但 S4 未命中）
+    assert cov["printed_missing_true"] == 2
 
 
 def test_d11_printed_unknown_line_kind():
@@ -240,7 +222,6 @@ def test_d11_printed_unknown_line_kind():
 
 
 def test_d12_printed_missing_beyond_is_not_accurate():
-    """越界的"报告未回答"行按误声明计：不进 printed_missing_true。"""
     facets = [facet(0, F1_TEXT, "missing")]
     report = UNANSWERED + f"\n\n{DECL}\n- {F1_TEXT}：报告未回答\n"
     res = run(report, facets, ratings={0: [False, False]}, asked_ratings={0: [False, False]})
@@ -249,7 +230,6 @@ def test_d12_printed_missing_beyond_is_not_accurate():
     assert cov["printed_missing_true"] == 0
 
 
-# ---------------------------------------------------------------- 声明门状态透传
 
 
 def test_d13_gate_state_passthrough_and_fallback_count():
@@ -267,7 +247,6 @@ def test_d14_gate_state_absent_on_old_data():
     assert res["answer_coverage"]["gate_source"] is None
 
 
-# ---------------------------------------------------------------- 旧键回归（新参数传入时旧键逐项不变）
 
 
 def test_d15_old_keys_unchanged_when_asked_ratings_given():

@@ -1,4 +1,3 @@
-"""计划 106：统一事件出口。"""
 
 from .bus import (
     EventBus,

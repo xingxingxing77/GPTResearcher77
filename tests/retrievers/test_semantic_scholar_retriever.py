@@ -1,4 +1,3 @@
-"""Semantic Scholar 异常载荷 / openAccessPdf 结构的防护测试。"""
 
 from unittest.mock import MagicMock, patch
 

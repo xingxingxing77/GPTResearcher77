@@ -1,7 +1,3 @@
-"""plan/95：缺口语义复用的纯函数（零聊天模型调用）。
-
-只读本次任务已抓到的证据文本与本地嵌入向量；不含年份、指标、实体或题型词表。
-"""
 
 from __future__ import annotations
 
@@ -11,7 +7,6 @@ from typing import Any, Iterable
 
 from .session_reuse import match_tokens
 
-# plan/95：阈值先用 0.62 作候选，在独立校准例上按“满足全部校准例的最高网格值”锁定为 0.70（evidence_139/threshold_pilot.json）。
 SEMANTIC_REUSE_MIN_SIMILARITY = 0.70
 SEMANTIC_REUSE_MAX_GAPS = 5
 SEMANTIC_REUSE_MAX_EVIDENCE = 20
@@ -58,7 +53,6 @@ ABSENCE_MARKERS = (
 
 
 def clean_question_text(text: str) -> str:
-    """去掉通用问句词与标点，保留内容词。"""
     cleaned = str(text or "")
     for word in QUESTION_WORDS:
         cleaned = cleaned.replace(word, " ")
@@ -70,13 +64,6 @@ def chunk_evidence_text(
     max_chunks: int = SEMANTIC_REUSE_MAX_CHUNKS,
     chunk_chars: int = SEMANTIC_REUSE_CHUNK_CHARS,
 ) -> list[str]:
-    """把证据正文按句切片，每片不超过 chunk_chars，最多 max_chunks 片。
-
-    去掉 markdown 标题标记（只去行首的 # 号，保留该行文字）后按句号/分号/
-    换行切句，每句单独成片，避免同一片中一个否定句把整篇证据的其他肯定句
-    一起判成否定。旧实现整行删除以 # 开头的行——正文与标题压在同一行的来源
-    （如快照摘句、复用来源）会被整段删光，只剩来源说明，被误判为弱证据。
-    """
     raw = re.sub(r"(?m)^\s*#+\s*", "", str(text or ""))
     normalized = re.sub(r"\s+", " ", raw).strip()
     if not normalized:
@@ -107,7 +94,6 @@ def _entity_tokens(text: str) -> tuple[set[str], set[str]]:
 
 
 def entity_overlap(query: str, evidence_text: str) -> bool:
-    """查询与证据是否共享至少 1 个英文数字词或长度 ≥2 的中文片段。"""
     query_clean = clean_question_text(query)
     q_ascii, q_bigrams = _entity_tokens(query_clean)
     if not q_ascii and not q_bigrams:
@@ -117,7 +103,6 @@ def entity_overlap(query: str, evidence_text: str) -> bool:
 
 
 def chunk_is_negative(chunk: str, query: str) -> bool:
-    """匹配片段含通用否定/未提供标记且命中查询词时，不作为救回候选。"""
     if not any(marker in chunk for marker in ABSENCE_MARKERS):
         return False
     return bool(match_tokens(chunk) & match_tokens(query))
@@ -142,7 +127,6 @@ def pick_best_semantic_match(
     candidates: list[dict[str, Any]],
     threshold: float = SEMANTIC_REUSE_MIN_SIMILARITY,
 ) -> dict[str, Any] | None:
-    """从带嵌入向量的候选里选最高相似度且通过检查的一条；没有达标返回 None。"""
     best: dict[str, Any] | None = None
     for candidate in candidates or []:
         evidence_text = str(

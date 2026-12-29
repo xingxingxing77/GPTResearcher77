@@ -1,8 +1,3 @@
-"""plan/65 r2：计划覆盖解析、通用兜底与账本三态单测。
-
-异形夹具（无年份/无指标/开放式/多实体）证明兜底只用方面原文，
-不含年份/指标/实体拼接规则（AGENTS §0.5.7）。
-"""
 
 from __future__ import annotations
 
@@ -87,14 +82,12 @@ def test_supplements_cap_and_dedupe() -> None:
     assert parsed is not None
     _, supplements, reasons, _ = parsed
     assert supplements == ["补充一", "补充二"]
-    assert "cap" in reasons  # f2 未覆盖但补充已满
+    assert "cap" in reasons
 
 
-# ---------------------------------------------------------------- 通用兜底（异形夹具）
 
 
 def test_backfill_uses_facet_text_verbatim_no_year_grouping() -> None:
-    """无年份/无指标/开放式/多实体方面：兜底查询必须逐字等于方面原文。"""
     raw = json.dumps(
         {
             "facets": [
@@ -111,7 +104,6 @@ def test_backfill_uses_facet_text_verbatim_no_year_grouping() -> None:
     parsed = _parse(raw, ["沐川新材公司概况"])
     assert parsed is not None
     facets, supplements, reasons, _ = parsed
-    # 只补前 2 条，且逐字等于方面原文（无拼接、无词表）
     assert supplements == [
         "卓衡智造的主要竞争对手是谁",
         "该行业的政策趋势如何",
@@ -131,11 +123,9 @@ def test_backfill_links_identical_facet_to_planned_query() -> None:
     reasons = _backfill_supplements(
         facets, ["青禾医疗2023年研发投入是多少".replace("是多少", "")], supplements
     )
-    # 第一条归一化后与计划查询等价 → 链接，不新增
     assert facets[0].status == "covered"
     assert facets[0].covered_by == [1]
     assert "linked_existing" in reasons
-    # 第二条正常兜底
     assert supplements == ["青禾医疗 2025 年销售收入是多少"]
     assert facets[1].status == "supplemented"
 
@@ -150,7 +140,6 @@ def test_backfill_no_candidate_for_punctuation_only() -> None:
 
 
 def test_fallback_facets_then_backfill_generates_supplements() -> None:
-    """覆盖检查失败路径：规则方面也必须走同一兜底层，不再返回空补充。"""
     facets = _fallback_facets("配额是多少？并网时间是什么？总部在哪？")
     assert len(facets) == 3
     supplements: list[str] = []
@@ -159,7 +148,6 @@ def test_fallback_facets_then_backfill_generates_supplements() -> None:
     assert reasons.count("backfilled") == 2
 
 
-# ---------------------------------------------------------------- 源头把关
 
 
 def test_sanitize_facet_truncates_long_text() -> None:
@@ -191,13 +179,12 @@ def test_facets_and_keywords_caps() -> None:
     assert any(f.reason == "keywords_cap" for f in facets)
 
 
-# ---------------------------------------------------------------- 账本三态与声明
 
 
 def test_plan_coverage_none_when_unmeasured() -> None:
     ctx = ResearchContext(core_query="q")
     ctx.set_facets([FacetStatus(facet_id=1, text="a")])
-    assert ctx.plan_coverage is None  # 未测量不得报 0%
+    assert ctx.plan_coverage is None
 
 
 def test_plan_coverage_counts_supplemented() -> None:
@@ -222,7 +209,6 @@ def test_plan_coverage_counts_supplemented() -> None:
 
 @pytest.fixture
 def list_facets(monkeypatch):
-    """逐条列出形态：断言逐行内容的测试用它；产品默认是只印数量。"""
     monkeypatch.setattr(research_context_mod, "_DECLARATION_LIST_FACETS", True)
 
 
@@ -274,7 +260,6 @@ def test_declaration_fallback_source(list_facets) -> None:
 
 
 def test_declaration_count_only_keeps_fixed_lines(monkeypatch) -> None:
-    """回滚形态（常量 False）：四类方面行合并成一行数量；不带方面文字的固定行照印。"""
     monkeypatch.setattr(research_context_mod, "_DECLARATION_LIST_FACETS", False)
     ctx = ResearchContext(core_query="q")
     ctx.set_facets(
@@ -319,11 +304,9 @@ def test_declaration_count_only_with_plan_fallback(monkeypatch) -> None:
     )
 
 
-# ---------------------------------------------------------------- P1.5 词表安全
 
 
 def test_strip_variant_keeps_single_char_connectors() -> None:
-    """r2 收窄后：的/和/及/与 不再被删（防"以及→以、参与→参"式误删）。"""
     assert _strip_variant_query("参与以及共和的产能是多少") == "参与以及共和的产能"
 
 
@@ -341,22 +324,18 @@ def test_plan_coverage_default_on() -> None:
     assert DEFAULT_CONFIG["WORKING_MEMORY_PLAN_COVERAGE"] is True
 
 
-# ---------------------------------------------------------------- plan/68 超时形状无关
 
 _SHAPE_FIXTURES = {
     "无年份": "这家营养补充剂厂商的核心原料来源是什么？质检流程如何？",
     "无指标": "公司创始人的从业背景是什么？研发团队的规模有多大？",
     "开放式": "综合来看，这个开源项目的长期价值体现在哪些方面？",
     "多实体对比": "方案 A 和方案 B 在部署成本、维护难度上有什么差异？",
-    # plan/81 加四组中性问法：这次要管的两种情形，各配“只有它”和“它加一条具体事实”。
-    # 四句都和 15 份考卷的题面没有 4 个字以上连续相同（outputs/验收证据/plan81/evidence_125 的审计）。
     "只有问资料状态的问法": "这本书的后记有没有交代写作时间？",
     "只有比较要求": "两种通勤方式在花销和耗时上差多少？",
     "问资料状态的问法加具体事实": "招生简章说清了住宿安排没有？学费一年多少？",
     "普通的是否问法": "周末的市集照常开放吗？",
 }
 
-# plan/81：三条规则的原文（提示词里把小问叫“方面”），单测只锁文字。
 _RULE_A = (
     "原始任务里的每个具体信息需求（数量、时间、名称、来源、名单、条件）必须各自成为一条方面；"
     "原始任务同时要求比较、评估、建议或流程时，另加一条专门问这项比较或评估的方面，"
@@ -387,14 +366,12 @@ class _FakeResearcher:
 
 
 class _FakeConductor:
-    """只带 _check_plan_coverage 用到的两个属性，绕开 __init__ 的日志副作用。"""
 
     researcher = _FakeResearcher()
     logger = logging.getLogger("test-plan68")
 
 
 def test_plan_coverage_prompt_source_and_atomicity() -> None:
-    """plan/71：方面只从原始任务展开、一条只问一件事；子查询只作覆盖映射；无示例。"""
     prompt = researcher_mod._PLAN_COVERAGE_PROMPT
     assert "方面只能来自原始任务的文字和它的直接展开" in prompt
     assert "子查询只用于第 2 步的覆盖判断" in prompt
@@ -404,23 +381,16 @@ def test_plan_coverage_prompt_source_and_atomicity() -> None:
 
 
 def test_plan81_rules_are_in_prompt_verbatim() -> None:
-    """plan/81：规则 A、规则 B 和规则 C 新增两句的原文都在提示词里；C 标明高于 B；仍无示例。"""
     prompt = researcher_mod._PLAN_COVERAGE_PROMPT
     assert _RULE_A in prompt
     assert _RULE_B in prompt
     assert _RULE_C in prompt
     assert "它高于规则 B" in prompt
     assert "示例" not in prompt
-    # 规则 B 末尾那句“不列任何具体说法，不举例”是写给改提示词的人的，不进提示词。
     assert "不举例" not in prompt
 
 
 def test_plan68_timeout_is_shape_independent(monkeypatch) -> None:
-    """八组异形查询（无年份/无指标/开放式/多实体，加 plan/81 的四组）：
-
-    wait_for 收到的超时值都是同一常量（与查询内容零关联）；模拟超时后
-    八组都走同一备用做法，补充查询只由方面原文生成（AGENTS §0.5.7）。
-    """
     captured: dict = {}
 
     async def _capture_wait_for(coro, timeout=None):
@@ -467,7 +437,6 @@ def test_plan68_timeout_is_shape_independent(monkeypatch) -> None:
 
 
 def test_plan81_prompt_is_shape_independent(monkeypatch) -> None:
-    """八组异形查询发给模型的提示词，除“原始任务”一行外逐字相同（AGENTS §0.5.7）。"""
     prompts: dict = {}
 
     async def _raise_timeout(coro, timeout=None):

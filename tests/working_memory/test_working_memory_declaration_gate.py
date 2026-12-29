@@ -1,12 +1,3 @@
-"""plan/70 修法一：声明门与"只印数量"的异形夹具单测。
-
-四组异形查询（无年份 / 无指标 / 开放式 / 多实体对比）× plan/70 §2.1.1 六种情形：
-全部放行、部分放行、剪括号、括号不闭合或剪完为空、门失败（异常/解析失败/条数不符）、
-开关关闭。每种情形都断言：报告正文逐字节不变；印出的每一行都是"剪过的方面文字＋
-固定措辞"；判"超出"的方面在声明里一个字都不出现（AGENTS §0.5.7）。
-
-另测产品默认形态（plan/70 v4）：只印数量——不调模型、只印一行数量、账本记未判定/没印。
-"""
 
 from __future__ import annotations
 
@@ -35,7 +26,6 @@ COUNT_LINE = (
 )
 BODY = "报告正文第一段，讲的是总体情况。\n\n报告正文第二段，给出一些补充说明。"
 
-# 四组异形：查询与方面（方面里带括号举例，模拟"资料里的具体事物"混进方面）
 SHAPES = {
     "无年份": {
         "query": "这家营养补充剂厂商的核心原料来源是什么？质检流程如何？",
@@ -126,7 +116,6 @@ def _gate_reply(verdicts: list[bool]) -> str:
 
 
 def _write(monkeypatch, researcher, gate_reply, body: str = BODY) -> tuple[str, list[dict]]:
-    """走完整的 ReportGenerator.write_report；返回 (最终报告, 声明门调用参数列表)。"""
     gate_calls: list[dict] = []
 
     async def _fake_generate(**kwargs):
@@ -165,11 +154,9 @@ def _assert_body_untouched(report: str, body: str = BODY) -> None:
 
 @pytest.fixture
 def list_facets(monkeypatch):
-    """机制全开的打印形态：常量 True（声明门开关由各用例单独给）。"""
     monkeypatch.setattr(research_context_mod, "_DECLARATION_LIST_FACETS", True)
 
 
-# ---------------------------------------------------------------- 六种情形 × 四组异形
 
 
 def test_all_verdicts_asked_prints_all_in_order(monkeypatch, list_facets) -> None:
@@ -177,7 +164,6 @@ def test_all_verdicts_asked_prints_all_in_order(monkeypatch, list_facets) -> Non
         researcher = _make_researcher(shape)
         report, calls = _write(monkeypatch, researcher, _gate_reply([True, True, True]))
         assert len(calls) == 1, name
-        # 声明门与答案核对共用同一个输出上限常量（v6/v7：65536，防思考吃光正文）
         assert calls[0]["max_tokens"] == writer_mod._ANSWER_COVERAGE_MAX_TOKENS == 65536, name
         _assert_body_untouched(report)
         lines = _declaration_lines(report)
@@ -201,7 +187,6 @@ def test_partial_verdicts_prints_only_asked_in_order(monkeypatch, list_facets) -
             f"- {writer_mod._strip_declaration_brackets(text)}：报告未回答"
             for text in shape["facets"][1:]
         ], name
-        # 判"超出"的方面：一个字都不出现（原句、括号内容、剪过的文字都不行）
         beyond_pruned = writer_mod._strip_declaration_brackets(shape["facets"][0])
         assert beyond_pruned not in report, name
         assert "（" not in report and "(" not in report, name
@@ -223,7 +208,7 @@ def test_brackets_are_pruned_chinese_english_nested_multiple(monkeypatch, list_f
         report, _ = _write(monkeypatch, researcher, _gate_reply([True, True, True]))
         lines = _declaration_lines(report)
         assert lines[0] == f"- {expected}：报告未回答", name
-        assert raw not in report, name                     # 带括号的原文不出现
+        assert raw not in report, name
         assert researcher.research_context.state.facets[0].declaration_text == expected, name
 
 
@@ -234,7 +219,6 @@ def test_unclosed_or_empty_bracket_not_printed_and_reason_kept(monkeypatch, list
     }
     researcher = _make_researcher(shape)
     report, calls = _write(monkeypatch, researcher, _gate_reply([True]))
-    # 只有一条可剪的条目进入确认调用；另外两条不送、也不印
     assert len(calls) == 1
     prompt = calls[0]["messages"][0]["content"]
     assert prompt.endswith("0. 第三个方面")
@@ -266,7 +250,6 @@ def test_gate_failures_print_only_count_line(monkeypatch, list_facets) -> None:
             assert (state.declaration_gate_source, state.declaration_gate_error) == ("fallback", error), (name, error)
             assert all(f.declaration_text == "" for f in state.facets), (name, error)
 
-    # 调用异常（含超时）走同一条兜底
     for name, shape in SHAPES.items():
         researcher = _make_researcher(shape)
         report, _ = _write(monkeypatch, researcher, RuntimeError("连接断了"))
@@ -296,10 +279,9 @@ def test_gate_switch_off_keeps_listing_with_pruned_text(monkeypatch, list_facets
     for name, shape in SHAPES.items():
         researcher = _make_researcher(shape, working_memory_declaration_gate=False)
         report, calls = _write(monkeypatch, researcher, "不该被调用")
-        assert calls == [], name                                   # 开关关闭不调模型
+        assert calls == [], name
         _assert_body_untouched(report)
         lines = _declaration_lines(report)
-        # plan/71 第 5 步起：逐条列出，但用剪过括号的文字；判"超出"的概念不参与（门关）
         pruned = [writer_mod._strip_declaration_brackets(text) for text in shape["facets"]]
         assert lines == [f"- {text}：报告未回答" for text in pruned], name
         state = researcher.research_context.state
@@ -310,7 +292,6 @@ def test_gate_switch_off_keeps_listing_with_pruned_text(monkeypatch, list_facets
 
 
 def test_default_listing_uses_pruned_text_and_ledger(monkeypatch) -> None:
-    """plan/71 默认形态：逐条列出、剪过括号、报告正文不变、账本记实际印出的文字。"""
     raw = "甲（乙）丙"
     shape = {"query": "用户问题是什么？", "facets": [raw, "第二个方面", "第三个方面"]}
     researcher = _make_researcher(shape, working_memory_declaration_gate=False)
@@ -324,11 +305,9 @@ def test_default_listing_uses_pruned_text_and_ledger(monkeypatch) -> None:
     assert state.facets[0].declaration_in_query is None
 
 
-# ---------------------------------------------------------------- 产品默认：只印数量
 
 
 def test_count_only_mode_never_calls_model(monkeypatch) -> None:
-    """回滚形态（常量 False 排在最前）：声明门开关开或关都不调模型，只印一行数量。"""
     monkeypatch.setattr(research_context_mod, "_DECLARATION_LIST_FACETS", False)
     for gate in (True, False):
         for name, shape in SHAPES.items():
@@ -355,7 +334,6 @@ def test_default_count_only_no_section_when_nothing_to_declare(monkeypatch) -> N
     assert calls == [] and HEADING not in report
 
 
-# ---------------------------------------------------------------- 确认函数（模块级）
 
 def test_confirm_prompt_and_parse_roundtrip() -> None:
     captured: dict = {}
@@ -401,7 +379,6 @@ def test_confirm_failures_return_none() -> None:
         assert (meta["source"], meta["error"]) == ("fallback", error)
 
 
-# ---------------------------------------------------------------- 剪括号行为与判分器一致
 
 
 def test_strip_brackets_matches_scorer():

@@ -1,4 +1,3 @@
-"""回归测试：ContextCompressor 的快速路径必须把 url 映射到 metadata.source。"""
 
 import os
 from unittest.mock import MagicMock

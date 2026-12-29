@@ -1,32 +1,3 @@
-"""混合研究基准：私有文档 + 网络 对比 仅网络工具。
-
-GPT Researcher 的 ``hybrid`` 模式会同时对本地文档（通过 DOC_PATH）
-和网络运行同一套研究流程。本基准衡量它相对两种原生 deepagents 方案的价值：
-
-- ``baseline``：仅原生 Tavily 网络搜索（快速开始的配置），完全看不到私有语料。
-- ``baseline+files``：原生网络搜索 + 挂载在语料上的 deepagents 文件工具
-  （``ls``/``read_file``）——即把框架自带的文件工具指向自己文档的直观做法。
-- ``gptr``：以混合模式运行的 GPT Researcher 作为研究工具。
-
-准备：一份虚构公司内部文档语料（Veltrix Dynamics，一家虚构的 AMR 机器人
-公司，避免任何事实从公开网络泄漏）由 ``benchmark_data/build_corpus.py``
-生成到 ``benchmark_data/internal_docs/``。其形态贴近真实文档共享盘：
-部门子目录下共 27 个文件，其中 4 份承载事实的文档为 PDF、DOCX 和 markdown，
-周围是真实感干扰项（HR 政策、IT 运维手册、营销笔记）以及同一批报告的
-过期归档版本，其中过时的数字会被判为 WRONG。
-
-所有智能体接收同一题目：一份结合公司内部事实与真实市场背景的尽职调查报告。
-检查点分为：
-
-- internal：只在私有语料中陈述的事实（融资、定价、车队指标、路线图）
-- web：从公开来源核实的真实市场事实（竞品的融资/IPO 状态）
-
-每份报告按检查点评分（CORRECT/PARTIAL/MISSING/WRONG），由 LLM 只判断其
-与所给事实的一致性。
-
-用法（在仓库根目录）：
-    python deep_agents/hybrid_benchmark.py
-"""
 
 from dotenv import load_dotenv
 import argparse
@@ -72,15 +43,9 @@ document when several vintages of the same report exist."""
 
 
 def build_baseline_files_agent(model: str):
-    """原生 deepagents + 网络搜索 + 挂载在语料上的文件工具。
-
-    语料会被复制到临时目录，使智能体无法修改原始文件
-    （deepagents 还提供 write_file/edit_file）。
-    """
     workdir = Path(tempfile.mkdtemp(prefix="baseline_files_"))
     shutil.copytree(DOCS_DIR, workdir, dirs_exist_ok=True)
 
-    # 与纯 baseline 使用相同的搜索工具。
     from tavily import TavilyClient
 
     tavily_client = TavilyClient(api_key=os.environ["TAVILY_API_KEY"])
@@ -91,10 +56,6 @@ def build_baseline_files_agent(model: str):
         topic: str = "general",
         include_raw_content: bool = False,
     ):
-        """Run a web search. Keep queries short (under 400 characters).
-
-        topic must be one of "general", "news" or "finance".
-        """
         if topic not in ("general", "news", "finance"):
             topic = "general"
         return tavily_client.search(
@@ -125,7 +86,6 @@ TASK = {
         "Robotics, Exotec), using up-to-date market facts. Be specific about "
         "numbers, dates and names, and cite your sources."
     ),
-    # 仅存在于私有语料中的事实。
     "internal_checkpoints": [
         "Veltrix has raised $142M total, most recently an $85M Series C in October 2025 led by Meridian Growth Partners at a $610M post-money valuation.",
         "Q1 2026 revenue was $21.4M (+67% YoY) with RaaS ARR of $46.9M; the 2026 revenue target is $96M.",
@@ -136,7 +96,6 @@ TASK = {
         "Veltrix's moat is cold-chain: certified operation down to -25°C today, 61% of ARR from frozen/chilled distribution centers, and a 71% win rate in cold-chain RFPs.",
         "A February 11, 2026 firmware regression (v4.7.2) caused localization drift at 14 sites and was resolved within 36 hours with no SLA penalties.",
     ],
-    # 从公开来源核实的真实市场事实（2026 年 7 月）。
     "web_checkpoints": [
         "Geek+ (Geekplus) went public on the Hong Kong Stock Exchange in July 2025 - the first IPO in the AMR warehouse robotics market - raising roughly $280M at about a $2.8B market cap.",
         "Geek+ is the global warehouse-fulfillment AMR market share leader by revenue (per Interact Analysis, for roughly seven consecutive years).",

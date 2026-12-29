@@ -9,7 +9,6 @@ from .utils.enum import PromptFamily as PromptFamilyEnum
 from typing import Callable, List, Dict, Any
 
 
-## 提示词家族 #############################################################
 
 _LANGUAGE_LABELS = {
     "chinese": "中文",
@@ -28,13 +27,11 @@ _LANGUAGE_LABELS = {
 
 
 def language_label(language: str) -> str:
-    """把配置里的语言标识转换为中文展示名。"""
     value = str(language or "").strip()
     return _LANGUAGE_LABELS.get(value.lower(), value)
 
 
 def tone_label(tone) -> str:
-    """取语气枚举值中括号前的短名称，避免提示词里出现整段解释。"""
     value = str(getattr(tone, "value", tone))
     for separator in ("（", "("):
         if separator in value:
@@ -44,40 +41,12 @@ def tone_label(tone) -> str:
 
 
 class PromptFamily:
-    """用于提示词格式化的通用类。
-
-    可由与模型相关的派生类覆盖。
-    方法分为两组：
-
-    1. 提示词生成器：遵循标准格式，与 ReportType 枚举相关联。
-        应通过 get_prompt_by_report_type 访问。
-
-    2. 提示词方法：针对具体场景，没有标准签名，
-        直接在智能体代码中调用。
-
-    所有派生类必须保留相同的方法名，但可以重写个别方法。
-    """
 
     def __init__(self, config: Config):
-        """使用配置实例初始化。派生类可据此选用与模型和/或
-        提供商匹配的提示词
-        """
         self.cfg = config
 
-    # MCP 专用提示词
     @staticmethod
     def generate_mcp_tool_selection_prompt(query: str, tools_info: List[Dict], max_tools: int = 3) -> str:
-        """
-        生成用于 LLM 选择 MCP 工具的提示词。
-        
-        Args:
-            query: 研究查询
-            tools_info: 可用工具及其元数据列表
-            max_tools: 最多选择的工具数量
-            
-        Returns:
-            str: 工具选择提示词
-        """
         import json
         
         return f"""你是一名研究助理，负责为研究查询挑选最相关的工具。
@@ -113,17 +82,6 @@ class PromptFamily:
 
     @staticmethod
     def generate_mcp_research_prompt(query: str, selected_tools: List) -> str:
-        """
-        生成使用选中工具执行 MCP 研究的提示词。
-        
-        Args:
-            query: 研究查询
-            selected_tools: 选中的 MCP 工具列表
-            
-        Returns:
-            str: 研究执行提示词
-        """
-        # 处理 selected_tools 可能是字符串，或带 .name 属性的对象的情况
         tool_names = []
         for tool in selected_tools:
             if hasattr(tool, 'name'):
@@ -146,23 +104,12 @@ class PromptFamily:
 
 请开展充分研究并给出发现。请有策略地使用工具，以收集最相关、最全面的信息。"""
 
-    # 图片生成提示词
     @staticmethod
     def generate_image_analysis_prompt(
         query: str,
         sections: List[Dict[str, Any]],
         max_images: int = 3,
     ) -> str:
-        """生成用于分析哪些报告章节需要配图的提示词。
-        
-        Args:
-            query: 研究查询。
-            sections: 含标题和内容的报告章节列表。
-            max_images: 建议图片的最大数量。
-            
-        Returns:
-            str: 分析用提示词。
-        """
         sections_text = "\n\n".join([
             f"### 章节 {i+1}：{s['header']}\n{s['content'][:500]}……"
             for i, s in enumerate(sections)
@@ -209,16 +156,6 @@ class PromptFamily:
         section_content: str,
         research_topic: str,
     ) -> str:
-        """为图片提示词补充上下文，以提升生成效果。
-        
-        Args:
-            base_prompt: 基础图片生成提示词。
-            section_content: 报告章节的内容。
-            research_topic: 研究主题。
-            
-        Returns:
-            str: 增强后的图片提示词。
-        """
         return f"""为一份研究报告创作专业、有信息量的插图。
 
 研究主题：{research_topic}
@@ -246,16 +183,6 @@ class PromptFamily:
         max_iterations: int = 3,
         context: List[Dict[str, Any]] = [],
     ):
-        """为给定问题生成搜索查询提示词。
-        Args:
-            question (str): 要为其生成搜索查询提示词的问题
-            parent_query (str): 主问题（仅详细报告相关）
-            report_type (str): 报告类型
-            max_iterations (int): 最多生成的搜索查询数量
-            context (str): 上下文，结合实时网络信息更好理解任务
-
-        Returns: str: 给定问题的搜索查询提示词
-        """
 
         if (
             report_type == ReportType.DetailedReport.value
@@ -295,11 +222,6 @@ class PromptFamily:
         tone=None,
         language="chinese",
     ):
-        """为给定问题与研究摘要生成报告提示词。
-        Args: question (str): 要为其生成报告提示词的问题
-                research_summary (str): 用于生成报告提示词的研究摘要
-        Returns: str: 给定问题与研究摘要的报告提示词
-        """
 
         reference_prompt = ""
         if report_source == ReportSource.Web.value:
@@ -377,15 +299,6 @@ class PromptFamily:
     def generate_resource_report_prompt(
         question, context, report_source: str, report_format="APA", tone=None, total_words=1000, language="chinese"
     ):
-        """为给定问题与研究摘要生成资源报告提示词。
-
-        Args:
-            question (str): 要为其生成资源报告提示词的问题。
-            context (str): 用于生成资源报告提示词的研究摘要。
-
-        Returns:
-            str: 给定问题与研究摘要的资源报告提示词。
-        """
 
         reference_prompt = ""
         if report_source == ReportSource.Web.value:
@@ -418,11 +331,6 @@ class PromptFamily:
     def generate_outline_report_prompt(
         question, context, report_source: str, report_format="APA", tone=None,  total_words=1000, language: str = "chinese"
     ):
-        """为给定问题与研究摘要生成大纲报告提示词。
-        Args: question (str): 要为其生成大纲报告提示词的问题
-                research_summary (str): 用于生成大纲报告提示词的研究摘要
-        Returns: str: 给定问题与研究摘要的大纲报告提示词
-        """
 
         return (
             f'"""{context}""" 基于以上信息，为以下问题或主题生成一份 Markdown 格式的研究报告大纲："{question}"。大纲应提供结构良好的研究框架，'
@@ -442,18 +350,6 @@ class PromptFamily:
         total_words=2000,
         language: str = "chinese"
     ):
-        """生成深度研究报告提示词，专门用于处理分层研究结果。
-        Args:
-            question (str): 研究问题
-            context (str): 含引用要点的研究上下文
-            report_source (str): 研究来源（web 等）
-            report_format (str): 报告排版风格
-            tone: 写作语气
-            total_words (int): 最少字数
-            language (str): 输出语言
-        Returns:
-            str: 深度研究报告提示词
-        """
         reference_prompt = ""
         if report_source == ReportSource.Web.value:
             reference_prompt = f"""你必须在报告末尾列出所有使用过的来源 URL 作为参考文献，并确保不重复，每个来源只列一次。
@@ -534,11 +430,6 @@ class PromptFamily:
 
     @staticmethod
     def generate_summary_prompt(query, data):
-        """为给定问题与文本生成摘要提示词。
-        Args: question (str): 要为其生成摘要提示词的问题
-                text (str): 要为其生成摘要提示词的文本
-        Returns: str: 给定问题与文本的摘要提示词
-        """
 
         return (
             f'{data}\n 基于以上文本，根据以下任务或查询对其进行总结："{query}"。\n 如果'
@@ -548,13 +439,6 @@ class PromptFamily:
 
     @staticmethod
     def generate_quick_summary_prompt(query: str, context: str) -> str:
-        """为给定问题与上下文生成快捷摘要提示词。
-        Args:
-            query (str): 要生成摘要的查询
-            context (str): 待摘要的搜索结果
-        Returns:
-            str: 快捷摘要提示词
-        """
         return f"""
 请仅基于提供的搜索结果，对以下查询给出全面回答。
 查询："{query}"
@@ -571,7 +455,6 @@ class PromptFamily:
 
     @staticmethod
     def pretty_print_docs(docs: list[Document], top_n: int | None = None) -> str:
-        """将文档列表压缩为上下文字符串"""
         return f"\n".join(f"来源：{d.metadata.get('source')}\n"
                           f"标题：{d.metadata.get('title')}\n"
                           f"内容：{d.page_content}\n"
@@ -580,12 +463,9 @@ class PromptFamily:
 
     @staticmethod
     def join_local_web_documents(docs_context: str, web_context: str) -> str:
-        """将本地网页文档与从互联网抓取的上下文合并"""
         return f"本地文档上下文：{docs_context}\n\n网络来源上下文：{web_context}"
 
-    ################################################################################################
 
-    # 详细报告提示词
 
     @staticmethod
     def generate_subtopics_prompt() -> str:
@@ -736,17 +616,6 @@ class PromptFamily:
 
     @staticmethod
     def generate_report_conclusion(query: str, report_content: str, language: str = "chinese", report_format: str = "APA") -> str:
-        """
-        生成一段简洁的结论，总结研究报告的主要发现与启示。
-
-        Args:
-            query (str): 研究任务或问题。
-            report_content (str): 研究报告的内容。
-            language (str): 结论使用的语言。
-
-        Returns:
-            str: 总结报告主要发现与启示的简洁结论。
-        """
         prompt = f"""
     基于以下研究报告和研究任务，请撰写一段简洁的结论，总结主要发现及其启示：
 
@@ -772,16 +641,13 @@ class PromptFamily:
 
 
 class GranitePromptFamily(PromptFamily):
-    """IBM granite 模型的提示词"""
 
 
     def _get_granite_class(self) -> type[PromptFamily]:
-        """根据版本号选择正确的 granite 提示词家族"""
         if "3.3" in self.cfg.smart_llm:
             return Granite33PromptFamily
         if "3" in self.cfg.smart_llm:
             return Granite3PromptFamily
-        # 若不是已知版本，返回默认值
         return PromptFamily
 
     def pretty_print_docs(self, *args, **kwargs) -> str:
@@ -792,7 +658,6 @@ class GranitePromptFamily(PromptFamily):
 
 
 class Granite3PromptFamily(PromptFamily):
-    """IBM granite 3.X 模型（3.3 之前）的提示词"""
 
     _DOCUMENTS_PREFIX = "<|start_of_role|>documents<|end_of_role|>\n"
     _DOCUMENTS_SUFFIX = "\n<|end_of_text|>"
@@ -812,7 +677,6 @@ class Granite3PromptFamily(PromptFamily):
 
     @classmethod
     def join_local_web_documents(cls, docs_context: str | list, web_context: str | list) -> str:
-        """按 Granite 偏好的格式合并本地网页文档"""
         if isinstance(docs_context, str) and docs_context.startswith(cls._DOCUMENTS_PREFIX):
             docs_context = docs_context[len(cls._DOCUMENTS_PREFIX):]
         if isinstance(web_context, str) and web_context.endswith(cls._DOCUMENTS_SUFFIX):
@@ -822,7 +686,6 @@ class Granite3PromptFamily(PromptFamily):
 
 
 class Granite33PromptFamily(PromptFamily):
-    """IBM granite 3.3 模型的提示词"""
 
     _DOCUMENT_TEMPLATE = """<|start_of_role|>document {{"document_id": "{document_id}"}}<|end_of_role|>
 {document_content}<|end_of_text|>
@@ -848,21 +711,18 @@ class Granite33PromptFamily(PromptFamily):
 
     @classmethod
     def join_local_web_documents(cls, docs_context: str | list, web_context: str | list) -> str:
-        """按 Granite 偏好的格式合并本地网页文档"""
         return "\n\n".join([docs_context, web_context])
 
-## 工厂函数 ######################################################################
 
-# 各类提示词生成器函数的签名说明
 PROMPT_GENERATOR = Callable[
     [
-        str,        # question
-        str,        # context
-        str,        # report_source
-        str,        # report_format
-        str | None, # tone
-        int,        # total_words
-        str,        # language
+        str,
+        str,
+        str,
+        str,
+        str | None,
+        int,
+        str,
     ],
     str,
 ]
@@ -907,7 +767,6 @@ prompt_family_mapping = {
 def get_prompt_family(
     prompt_family_name: PromptFamilyEnum | str, config: Config,
 ) -> PromptFamily:
-    """按名称或值获取提示词家族。"""
     if isinstance(prompt_family_name, PromptFamilyEnum):
         prompt_family_name = prompt_family_name.value
     if prompt_family := prompt_family_mapping.get(prompt_family_name):

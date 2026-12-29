@@ -1,4 +1,3 @@
-"""计划 115 任务 1：抽出拆方面规则并钉住原提示词。"""
 
 from __future__ import annotations
 

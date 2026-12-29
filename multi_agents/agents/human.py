@@ -21,7 +21,6 @@ class HumanAgent:
         print(f"人工反馈 stream_output：{self.stream_output}")
         task = research_state.get("task")
         layout = research_state.get("sections")
-        # 章节逐行以 "- " 开头，前端据此渲染成可点选的章节按钮
         prompt_text = (
             "对这份研究主题计划有什么反馈吗？如果没有，请回复“无”。\n"
             f"计划章节：\n{chr(10).join(f'- {s}' for s in (layout or []))}"
@@ -30,7 +29,6 @@ class HumanAgent:
         user_feedback = None
 
         if task.get("include_human_feedback"):
-            # 若提供了 websocket（例如来自 Web 应用），则把响应流式发送给用户
             if self.websocket and self.stream_output:
                 try:
                     await self.stream_output(
@@ -39,7 +37,6 @@ class HumanAgent:
                         prompt_text,
                         self.websocket,
                     )
-                    # 因为 websocket 在 websocket_manager 中被包裹在 CustomLogsHandler 内
                     response = await self.websocket.websocket.receive_text()
                     print(f"收到回复：{response}", flush=True)
                     response_data = json.loads(response)
@@ -52,7 +49,6 @@ class HumanAgent:
                         )
                 except Exception as e:
                     print(f"接收人工反馈时出错：{e}", flush=True)
-            # 否则在控制台提示用户输入反馈
             else:
                 user_feedback = input(f"{prompt_text}\n>> ")
 
@@ -67,7 +63,6 @@ class HumanAgent:
 
         return {
             "human_feedback": user_feedback,
-            # 本轮反馈追加进历史，由 operator.add 跨轮累积
             "human_feedback_history": [user_feedback] if user_feedback else [],
             "plan_revision_count": plan_revision_count,
         }

@@ -1,4 +1,3 @@
-"""计划 111 任务 3：抓取结果给所有搜到它的子查询共用（主流程）。"""
 
 from __future__ import annotations
 
@@ -96,7 +95,6 @@ async def test_disjoint_links_match_legacy_behavior(monkeypatch):
     )
     off_snap = _snapshot(off_researcher)
     assert on_snap == off_snap
-    # FETCH_SHARING=off 仍走原来的一次批量 browse_urls
     assert any(len(batch) > 1 for batch in off_calls)
     assert set(on_researcher.visited_urls) == {
         "https://docs.example.com/golden-1",

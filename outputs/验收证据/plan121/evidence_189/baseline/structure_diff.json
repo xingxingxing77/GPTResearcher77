@@ -1,0 +1,10 @@
+{
+ "structure_changed": [
+  "scripts/check_file_placement.py"
+ ],
+ "new_files": [
+  "scripts/check_comment_sync.py",
+  "tests/tools/test_comment_sync.py"
+ ],
+ "note": "scripts/check_file_placement.py 的改动是白名单删除 .cursorrules/CURSOR_RULES.md 两行（第 3 步允许的规则文件改动）；其余 438 个 .py 结构逐字节一致；精简后 55 个产品/脚本文件去文档字符串 AST 与基线逐文件一致"
+}

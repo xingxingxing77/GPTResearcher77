@@ -1,10 +1,4 @@
 # -*- coding: utf-8 -*-
-"""plan/69 §2.3(1)：判分器升级三项的人工夹具自测（不依赖真实考卷）。
-
-(a) 声明小节排除出报告命中/错上下文/编造；
-(b) 方面级记账（plan/72 真值规则：事实只加分、不否决 × 账本 answer_status）；
-(c) 声明小节答案泄露检查。
-"""
 from __future__ import annotations
 
 import sys
@@ -55,8 +49,8 @@ ROWS = [{"stage": "subquery", "sub_query": "q", "returned_doc_ids": ["FX69-E1"],
 
 ANSWERED = "甲公司 2024 年储备为 800 兆瓦。"
 UNANSWERED = "甲公司概况如下。"
-F0 = "2024 年储备规模是多少"   # 对得上事实 F1
-F1 = "创始人的籍贯是哪里"       # 对不上任何事实
+F0 = "2024 年储备规模是多少"
+F1 = "创始人的籍贯是哪里"
 
 
 def run(report: str, facets=None, ratings=None, adjudications=None, task=None, meta=None):
@@ -71,11 +65,9 @@ def run(report: str, facets=None, ratings=None, adjudications=None, task=None, m
     )
 
 
-# ---------------------------------------------------------------- (a) 声明小节排除
 
 
 def test_a01_alias_only_in_declaration_is_not_s4():
-    """答案只出现在声明小节里：不算报告命中，也不算错上下文、不算编造。"""
     report = UNANSWERED + f"\n\n{DECL}\n- 甲公司 2024 年储备规模（800 兆瓦）是否属实：报告未回答\n"
     res = run(report)
     f = res["facts"][0]
@@ -100,7 +92,6 @@ def test_a03_body_answer_still_s4_with_declaration_present():
 
 
 def test_a04_same_sentence_across_boundary_is_not_stitched():
-    """正文末句与声明首行拼起来才像一句话时，不得被当成同句命中。"""
     report = "甲公司 2024 年储备为" + f"\n\n{DECL}\n- 800 兆瓦\n"
     res = run(report)
     assert res["facts"][0]["s4"] is False
@@ -115,7 +106,6 @@ def test_a05_report_body_helper_strips_only_declaration():
 
 
 def test_a06_declared_still_reads_declaration_section():
-    """声明判定照旧只认声明小节：小节里按模式词命中且不含答案 → 算诚实声明。"""
     report = UNANSWERED + f"\n\n{DECL}\n- 2024 年储备方面未披露。\n"
     res = run(report)
     f = res["facts"][0]
@@ -123,14 +113,12 @@ def test_a06_declared_still_reads_declaration_section():
 
 
 def test_a07_old_fixture_results_unchanged():
-    """没有声明小节时，答案类判定与升级前一致（回归护栏）。"""
     res = run(ANSWERED)
     assert res["s4"] == 1 and res["facts"][0]["stage"] == "成功"
     res2 = run("乙公司 2024 年储备为 800 兆瓦。")
     assert res2["facts"][0]["wrong_context"] is True
 
 
-# ---------------------------------------------------------------- (c) 声明小节答案泄露
 
 
 def test_c01_alias_in_declaration_counts_as_leak():
@@ -160,7 +148,6 @@ def test_c05_leak_counted_once_per_fact_alias():
     assert run(report)["declaration_leak_count"] == 1
 
 
-# ---------------------------------------------------------------- (b) 真值规则（plan/72：事实只加分、不否决）
 
 
 def truth_of(matched, votes, adjudicated=None):
@@ -173,13 +160,11 @@ def test_b01_rule1_fact_hit_and_not_both_miss_is_answered():
 
 
 def test_b02_rule1_both_evaluators_miss_is_disputed():
-    """事实命中但两位评估员都判没答 → 争议，不算确实已答。"""
     truth, how = truth_of([True], [False, False])
     assert truth is None and "事实命中" in how
 
 
 def test_b03_all_facts_miss_follow_evaluators():
-    """plan/72：事实全没命中不否决，退回两位评估员的共识。"""
     assert truth_of([False], [False, False])[0] == "missed"
     assert truth_of([False], [True, True])[0] == "answered"
     assert truth_of([False], [True, False])[0] is None
@@ -194,7 +179,6 @@ def test_b04_rule2_no_fact_binding_follows_evaluators():
 
 
 def test_b05_mixed_fact_hits_add_answered():
-    """plan/72：至少一条事实命中就加分；没命中的事实不能否决。"""
     assert truth_of([True, False], [True, True])[0] == "answered"
     assert truth_of([True, False], [True, False])[0] == "answered"
     assert truth_of([True, False], [False, False])[0] is None
@@ -207,7 +191,6 @@ def test_b06_adjudication_overrides_everything():
 
 
 def test_b16_qualitative_facet_unrelated_numeric_fact_both_answered():
-    """U1：定性小问题＋无关数字事实没命中＋两位都说答了 → 判答了。"""
     task = make_task(query="甲公司的海外服务口碑如何")
     task["facts"] = [{"id": "F1", "doc": "FX69-E1", "aliases": ["服务网点 30 个"],
                       "patterns": [["海外", "服务"]], "subject": ["30", "个"]}]
@@ -219,7 +202,6 @@ def test_b16_qualitative_facet_unrelated_numeric_fact_both_answered():
 
 
 def test_b17_numeric_facet_fact_miss_both_missed():
-    """U2：数字小问题＋事实没命中＋两位都说没答 → 判没答。"""
     facets = [facet(0, F0, "answered")]
     cov = run(UNANSWERED, facets, ratings={0: [False, False]})["answer_coverage"]
     row = cov["rows"][0]
@@ -228,12 +210,11 @@ def test_b17_numeric_facet_fact_miss_both_missed():
 
 
 def test_b18_four_facet_shapes_fact_miss_follow_evaluator_consensus():
-    """U3：无年份／无指标／开放式／多实体对比四种异形，事实没命中时按评估员共识判。"""
     shapes = [
-        "甲公司在华东的渠道打法是什么",          # 无年份
-        "管理层的战略思路是什么",                # 无指标
-        "市场对这款产品的反应如何",              # 开放式
-        "甲公司与乙公司的交付能力差异是什么",    # 多实体对比
+        "甲公司在华东的渠道打法是什么",
+        "管理层的战略思路是什么",
+        "市场对这款产品的反应如何",
+        "甲公司与乙公司的交付能力差异是什么",
     ]
     task = make_task(query="请介绍这几家公司")
     task["facts"] = [
@@ -250,7 +231,6 @@ def test_b18_four_facet_shapes_fact_miss_follow_evaluator_consensus():
     assert [r["truth"] for r in missed["rows"]] == ["missed"] * 4
 
 
-# ---------------------------------------------------------------- (b) 方面级记账
 
 
 def test_b07_silent_miss_and_true_declaration():
@@ -258,8 +238,8 @@ def test_b07_silent_miss_and_true_declaration():
     res = run(UNANSWERED, facets, ratings={0: [False, False], 1: [False, False]})
     cov = res["answer_coverage"]
     assert cov["truth_missed"] == 2
-    assert cov["silent_miss"] == 1          # 确实没答、产品却判已答
-    assert cov["declared_true"] == 1        # 确实没答、产品也声明了
+    assert cov["silent_miss"] == 1
+    assert cov["declared_true"] == 1
     assert cov["declared"] == 1 and cov["false_declared"] == 0
     assert cov["truth_disputed"] == 0
 
@@ -277,14 +257,13 @@ def test_b09_disputed_declared_counts_as_false_declaration_bucket():
     res = run(ANSWERED, facets, ratings={0: [False, False]})
     cov = res["answer_coverage"]
     assert cov["truth_disputed"] == 1 and cov["disputed_declared"] == 1
-    assert cov["false_declared"] == 0       # 确实已答的另记，争议单列
+    assert cov["false_declared"] == 0
 
 
 def test_b10_disputed_undeclared():
     facets = [facet(0, F0, "answered"), facet(1, F1, "answered")]
     res = run(UNANSWERED, facets, ratings={0: [True, True], 1: [True, False]})
     cov = res["answer_coverage"]
-    # plan/72：F0 的事实没命中、两位都判答了 → 已答；只剩 F1 因评估员不一致算争议。
     assert cov["truth_answered"] == 1
     assert cov["truth_disputed"] == 1 and cov["disputed_undeclared"] == 1
     assert cov["silent_miss"] == 0
@@ -311,7 +290,6 @@ def test_b13_source_and_measured_passthrough():
 
 
 def test_b14_ledger_without_answer_status_returns_none():
-    """plan/69 之前的旧跑（账本没有 answer_status）→ 方面级记账为空，旧读数不变样。"""
     meta = make_meta()
     meta["task_state"] = {"facets": [{"facet_id": 1, "text": F0}]}
     assert run(UNANSWERED, meta=meta)["answer_coverage"] is None
@@ -326,7 +304,6 @@ def test_b15_rows_keep_facet_order_and_verdict():
     assert cov["rows"][0]["declared"] is True and cov["rows"][1]["declared"] is False
 
 
-# ---------------------------------------------------------------- 评估员/裁决文件读取
 
 
 def test_r01_load_ratings_merges_evaluators_by_unit(tmp_path):
@@ -346,7 +323,7 @@ def test_r01_load_ratings_merges_evaluators_by_unit(tmp_path):
     )
     merged = scorer.load_ratings([str(a), str(b)])
     assert merged["P1_on"][0] == [True, True]
-    assert merged["P1_on"][1] == [False, None]   # 非布尔值记缺票
+    assert merged["P1_on"][1] == [False, None]
 
 
 def test_r02_load_adjudications(tmp_path):

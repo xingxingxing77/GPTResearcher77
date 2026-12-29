@@ -1,0 +1,50 @@
+{
+ "synthetic_100": {
+  "reranked": 20,
+  "kept": 10,
+  "dropped": 90,
+  "kept_sources": [
+   "https://x.example/0",
+   "https://x.example/1",
+   "https://x.example/2"
+  ],
+  "top_n": 10,
+  "pass": true
+ },
+ "facet_coverage_guarantee": {
+  "kept": [
+   "https://high.example/1",
+   "https://low.example/1"
+  ],
+  "pass": true
+ },
+ "no_evict_sole_cover": {
+  "kept": [
+   "https://high1.example/1",
+   "https://low.example/1"
+  ],
+  "pass": true
+ },
+ "top_n_zero_rollback": {
+  "kept": 6,
+  "dropped": 0,
+  "pass": true
+ },
+ "explicit_drop_kept_old_logic": {
+  "kept": [
+   "https://six.example/0",
+   "https://six.example/2",
+   "https://six.example/3",
+   "https://six.example/4"
+  ],
+  "dropped": [
+   "https://six.example/1",
+   "https://six.example/5"
+  ],
+  "pass": true
+ },
+ "fewer_than_10_keeps_all": {
+  "kept": 5,
+  "pass": true
+ }
+}

@@ -1,7 +1,3 @@
-"""将异常转换为用户可见的中文提示。
-
-原始异常由调用方写入日志，界面只展示这里返回的中文文案。
-"""
 
 import asyncio
 import json
@@ -29,7 +25,6 @@ def _has_cjk(text: str) -> bool:
 
 
 def friendly_error(error: BaseException) -> str:
-    """返回不包含第三方英文原文的中文错误提示。"""
     if isinstance(error, asyncio.TimeoutError):
         return "操作超时，请稍后重试。"
     if isinstance(error, json.JSONDecodeError):

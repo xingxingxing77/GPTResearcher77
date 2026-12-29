@@ -1,4 +1,3 @@
-# multi_agents/__init__.py
 
 from .agents import (
     ResearchAgent,

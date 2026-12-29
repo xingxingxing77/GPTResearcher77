@@ -82,13 +82,10 @@ class OnlineDocumentLoader:
             print(f"加载文档失败：{file_path}")
             print(e)
         finally:
-            os.remove(file_path)  # 删除临时文件
+            os.remove(file_path)
 
         return ret_data
 
     @staticmethod
     def _get_extension(url: str) -> str:
-        # 将扩展名统一转为小写，使小写的 loader 键（如 "pdf"/"docx"）
-        # 能匹配使用大写扩展名的 URL（如 "report.PDF"）。
-        # 先按 "?" 截断可去掉 CDN/S3 签名 URL 上的查询串，再提取后缀。
         return os.path.splitext(url.split("?")[0])[1].lower()

@@ -1,4 +1,3 @@
-"""计划 108 任务 6：报告正文两次生成都失败时返回固定说明，不返回空报告。"""
 
 from __future__ import annotations
 
@@ -98,7 +97,7 @@ async def test_double_failure_returns_notice_without_citations(monkeypatch):
     finally:
         reset_event_bus(token)
 
-    assert provider.calls == 20  # 正文两次尝试，每次最多 10 次
+    assert provider.calls == 20
     assert report == _generation_failure_notice("Q", 1)
     assert not re.search(r"\[\d+\]", report)
     assert "References" not in report

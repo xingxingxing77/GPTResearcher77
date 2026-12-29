@@ -1,4 +1,3 @@
-"""计划 107：检索器注册表（名称、导入路径、类名、能力说明的唯一来源）。"""
 
 from __future__ import annotations
 
@@ -16,9 +15,9 @@ _DEFAULT_CAPS = Caps(reports_outcome=True)
 
 @dataclass(frozen=True)
 class RetrieverSpec:
-    name: str            # "tavily"
-    import_path: str     # "gpt_researcher.retrievers.tavily.tavily_search"
-    class_name: str      # "TavilySearch"
+    name: str
+    import_path: str
+    class_name: str
     caps: Caps = Caps()
 
 
@@ -61,7 +60,6 @@ _CAPS_BY_CLASS: dict[type, Caps] = {}
 
 
 def retriever_class(spec: RetrieverSpec | str) -> type | None:
-    """惰性导入并缓存检索器类；名称未知返回 None。"""
     if isinstance(spec, RetrieverSpec):
         name = spec.name
         item = spec
@@ -77,7 +75,7 @@ def retriever_class(spec: RetrieverSpec | str) -> type | None:
     try:
         module = importlib.import_module(item.import_path)
         cls = getattr(module, item.class_name)
-    except Exception:  # noqa: BLE001 —— 导入失败（缺依赖等）按未知处理
+    except Exception:  # noqa: BLE001
         cls = None
     _CLASS_CACHE[cache_key] = cls
     if cls is not None:
@@ -98,13 +96,11 @@ def _spec_for(cls_or_name: Any) -> RetrieverSpec | None:
 
 
 def retriever_caps(cls_or_name: Any) -> Caps:
-    """按类、类名或规格取能力说明；未知返回默认值。"""
     spec = _spec_for(cls_or_name)
     return spec.caps if spec is not None else Caps()
 
 
 def retriever_name(cls: Any) -> str:
-    """按类身份反查名称；查不到返回类名小写。"""
     spec = _spec_for(cls)
     if spec is not None:
         return spec.name
@@ -112,7 +108,6 @@ def retriever_name(cls: Any) -> str:
 
 
 def is_mcp_retriever(cls_or_name: Any) -> bool:
-    """是否 MCP 检索器：按类身份或注册名判断，不看类名里是否含某个词。"""
     if isinstance(cls_or_name, str):
         return cls_or_name == "mcp"
     if isinstance(cls_or_name, type):

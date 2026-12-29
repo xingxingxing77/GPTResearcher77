@@ -1,4 +1,3 @@
-"""计划 114 任务 5：预热搜索结果复用（SearchCache）。"""
 
 from __future__ import annotations
 

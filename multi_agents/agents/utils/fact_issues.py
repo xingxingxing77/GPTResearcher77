@@ -1,7 +1,3 @@
-"""plan/101：多智能体事实核查问题结构、解析与跨轮比对（纯函数，零 I/O）。
-
-输入只有报告草稿的核查结果文本与问题清单；不含年份、指标、实体或题型词表。
-"""
 
 from __future__ import annotations
 
@@ -32,17 +28,14 @@ def _env_enabled(name: str) -> bool:
 
 
 def structured_fact_check_enabled() -> bool:
-    """回滚开关：结构化事实核查默认开启；设 false 退回旧文本核查/写作路径。"""
     return _env_enabled(STRUCTURED_FACT_CHECK_ENV)
 
 
 def section_revisions_enabled() -> bool:
-    """回滚开关：章节补丁修订默认开启；设 false 退回旧写作输出。"""
     return _env_enabled(SECTION_REVISIONS_ENV)
 
 
 def normalize_severity(value: Any) -> str:
-    """把模型给的严重度归一为 critical/minor/noise；未知值按 critical 保守处理。"""
     text = str(value or "").strip().lower()
     if text in {"critical", "high", "blocker", "severe", "high_severity"}:
         return SEVERITY_CRITICAL
@@ -77,7 +70,6 @@ def normalize_claim(claim: Any) -> str:
 
 
 def issue_key(issue: dict[str, Any]) -> str:
-    """问题指纹：位置规范 + 主张规范（去标点、数字占位、截断 80 字符）。"""
     if not isinstance(issue, dict):
         return "|"
     location = re.sub(r"\s+", "", str(issue.get("location") or "").strip().lower())
@@ -96,11 +88,6 @@ def _load_json_payload(text: str) -> Any:
 
 
 def parse_fact_check_response(response: Any) -> tuple[list[dict[str, Any]], str, bool]:
-    """解析结构化事实核查输出。
-
-    返回 (issues, summary, parsed_ok)。parsed_ok=False 表示无法按结构解析，
-    调用方应回退旧文本逻辑并打标记。接受哨兵 ``None`` 视为没有问题。
-    """
     if response is None:
         return [], "", False
     if isinstance(response, str):
@@ -182,7 +169,6 @@ def parse_fact_check_response(response: Any) -> tuple[list[dict[str, Any]], str,
 def format_issue_notes(
     issues: list[dict[str, Any]], summary: str = ""
 ) -> str | None:
-    """把问题清单整理成可打印文本；没有问题时返回 None。"""
     lines: list[str] = []
     if summary:
         lines.append(summary)
@@ -206,13 +192,6 @@ def classify_fact_issues(
     previous_issues: list[dict[str, Any]] | None = None,
     unresolved_issues: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
-    """按跨轮问题指纹区分仍需修订的问题与结构性未解决问题。
-
-    返回 (active_critical, new_unresolved, merged_unresolved)：
-    - 当前 critical 与上一轮 critical 同指纹，或已记为未解决 → 未解决（不再算活跃）；
-    - 剩余 critical → 仍需修订；
-    - 连续两轮同一问题由调用方通过 previous_issues 提供上一轮清单实现。
-    """
     previous = [item for item in (previous_issues or []) if isinstance(item, dict)]
     unresolved = [item for item in (unresolved_issues or []) if isinstance(item, dict)]
     unresolved_keys = {issue_key(item) for item in unresolved if issue_key(item)}

@@ -1,4 +1,3 @@
-"""plan/62：检索失败信号透出与 zero_reason 判定单测。"""
 
 from __future__ import annotations
 

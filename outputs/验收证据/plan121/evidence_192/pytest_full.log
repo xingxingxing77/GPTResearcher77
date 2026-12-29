@@ -1,0 +1,220 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\GPT Researcher
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.7, asyncio-1.4.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 1435 items / 11 deselected / 1 skipped / 1424 selected
+
+tests\actions\test_add_references_order.py ..                            [  0%]
+tests\actions\test_agent_creator_json_string.py ........................ [  1%]
+.                                                                        [  1%]
+tests\actions\test_extract_json_with_regex.py ....                       [  2%]
+tests\actions\test_get_retrievers_whitespace.py ....                     [  2%]
+tests\actions\test_sub_query_normalization.py ........                   [  3%]
+tests\agent\test_quick_search.py .....                                   [  3%]
+tests\agent\test_quick_search_summary_context.py .                       [  3%]
+tests\backend\test_agent_discovery.py ...                                [  3%]
+tests\backend\test_chat_single_search.py ...                             [  3%]
+tests\backend\test_custom_logs_handler.py ....                           [  4%]
+tests\backend\test_detailed_report_references.py ......                  [  4%]
+tests\backend\test_logging.py ..                                         [  4%]
+tests\backend\test_logs.py .                                             [  4%]
+tests\backend\test_short_term_memory.py ...............                  [  5%]
+tests\backend\test_trace_task_isolation.py ..                            [  5%]
+tests\backend\test_websocket_manager.py ...                              [  6%]
+tests\backend\test_write_md_to_pdf_filename.py ..                        [  6%]
+tests\config\test_convert_env_value_optional.py .......                  [  6%]
+tests\context\selectors\test_selectors.py ..........                     [  7%]
+tests\context\test_compat.py ....                                        [  7%]
+tests\context\test_context_compressor_source_url.py ..                   [  7%]
+tests\context\test_event_wiring.py ..........                            [  8%]
+tests\context\test_evidence_relevance.py .................               [  9%]
+tests\context\test_generate_report_rendering.py .....                    [ 10%]
+tests\context\test_golden_parity.py .....                                [ 10%]
+tests\context\test_injection.py .....................                    [ 12%]
+tests\context\test_loop_parity.py ......s......                          [ 12%]
+tests\context\test_packer.py ............                                [ 13%]
+tests\context\test_renderer.py ......................                    [ 15%]
+tests\context\test_research_context.py .............                     [ 16%]
+tests\context\test_searchapi_retriever_none.py ...                       [ 16%]
+tests\context\test_trace.py ....                                         [ 16%]
+tests\document\test_azure_document_loader.py ..                          [ 16%]
+tests\document\test_online_document_extension.py ...                     [ 17%]
+tests\eval_scorers\test_plan67_scorer.py .....................           [ 18%]
+tests\eval_scorers\test_plan69_acceptance.py ....................        [ 19%]
+tests\eval_scorers\test_plan69_scorer.py ............................... [ 22%]
+.                                                                        [ 22%]
+tests\eval_scorers\test_plan69_tooling.py ..F...................         [ 23%]
+tests\eval_scorers\test_plan70_scorer.py ....................            [ 25%]
+tests\eval_scorers\test_plan70_tooling.py ......................         [ 26%]
+tests\eval_scorers\test_score_notation.py ......                         [ 27%]
+tests\events\test_bus.py ......                                          [ 27%]
+tests\events\test_sinks.py ...........                                   [ 28%]
+tests\llm_provider\test_llm_usage_tracking.py .                          [ 28%]
+tests\llm_provider\test_nebius_provider.py .....                         [ 28%]
+tests\mcp\test_mcp_client_config.py ...                                  [ 28%]
+tests\mcp\test_stream_messages_zh.py ..                                  [ 29%]
+tests\memory\test_coverage_guard.py ......                               [ 29%]
+tests\memory\test_deep_research_memory.py .....                          [ 29%]
+tests\memory\test_episodic_manager.py ................................   [ 32%]
+tests\memory\test_episodic_store.py ...........                          [ 32%]
+tests\memory\test_gate_llm_quota.py ........                             [ 33%]
+tests\memory\test_gate_single_mode.py ....                               [ 33%]
+tests\memory\test_memory_gates.py ...............                        [ 34%]
+tests\memory\test_memory_hybrid.py .............                         [ 35%]
+tests\memory\test_memory_integration.py ..................               [ 36%]
+tests\memory\test_memory_judge_passes.py ...                             [ 37%]
+tests\memory\test_memory_selector.py ...........                         [ 37%]
+tests\memory\test_memory_timeouts.py ...                                 [ 38%]
+tests\memory\test_pair_judge.py ..                                       [ 38%]
+tests\memory\test_partial_fallback_single.py ....                        [ 38%]
+tests\memory\test_qdrant_store.py ....................                   [ 39%]
+tests\memory\test_subq_gaps.py .....                                     [ 40%]
+tests\memory\test_year_gate_multi_fact.py .....                          [ 40%]
+tests\multi_agents\test_ma_concurrency.py ...                            [ 40%]
+tests\multi_agents\test_ma_failures.py ...........                       [ 41%]
+tests\multi_agents\test_ma_gateway.py ..                                 [ 41%]
+tests\multi_agents\test_ma_parity.py ...                                 [ 41%]
+tests\multi_agents\test_multi_agent_fact_loop.py ............            [ 42%]
+tests\multi_agents\test_multi_agents_draft_revisions.py ....             [ 43%]
+tests\multi_agents\test_multi_agents_fact_revisions.py ...               [ 43%]
+tests\multi_agents\test_multi_agents_feedback_history.py ....            [ 43%]
+tests\multi_agents\test_multi_agents_partial_replan.py ...               [ 43%]
+tests\multi_agents\test_multi_agents_plan_revisions.py ......            [ 44%]
+tests\multi_agents\test_multi_agents_workflow_smoke.py .                 [ 44%]
+tests\multi_agents\test_new_agents.py .                                  [ 44%]
+tests\multi_agents\test_none_accept_sentinels.py ......                  [ 44%]
+tests\retrievers\test_bing_retriever_malformed.py ..                     [ 44%]
+tests\retrievers\test_bocha_error_handling.py ...                        [ 45%]
+tests\retrievers\test_brave_retriever.py ..                              [ 45%]
+tests\retrievers\test_crw_retriever.py ......                            [ 45%]
+tests\retrievers\test_crw_retriever_malformed.py .                       [ 45%]
+tests\retrievers\test_custom_retriever_guard.py ....                     [ 46%]
+tests\retrievers\test_duckduckgo_normalize.py ..                         [ 46%]
+tests\retrievers\test_exa_null_attrs.py ...                              [ 46%]
+tests\retrievers\test_google_malformed.py ..                             [ 46%]
+tests\retrievers\test_google_search_url_encoding.py ...                  [ 46%]
+tests\retrievers\test_groundroute_malformed_results.py ..                [ 46%]
+tests\retrievers\test_openalex_malformed_results.py ..                   [ 47%]
+tests\retrievers\test_pubmed_central_returns_list.py ..                  [ 47%]
+tests\retrievers\test_retrieval_error_signal.py .....                    [ 47%]
+tests\retrievers\test_retriever_contract.py .......s.................... [ 49%]
+s....................s....................s....................s........ [ 54%]
+.........s..........                                                     [ 55%]
+tests\retrievers\test_searx_malformed_results.py ..                      [ 56%]
+tests\retrievers\test_semantic_scholar_retriever.py ...                  [ 56%]
+tests\retrievers\test_semantic_scholar_sort.py ....                      [ 56%]
+tests\retrievers\test_serpapi_retriever_malformed.py ..                  [ 56%]
+tests\retrievers\test_serper_retriever.py ..                             [ 56%]
+tests\retrievers\test_serper_returns_list.py ...                         [ 57%]
+tests\retrievers\test_tavily_malformed.py .                              [ 57%]
+tests\retrievers\test_xquik_null_fields.py ...                           [ 57%]
+tests\scraper\test_arxiv_scraper.py ..                                   [ 57%]
+tests\scraper\test_browser_pdf_detection.py .......                      [ 58%]
+tests\scraper\test_parse_dimension.py ......                             [ 58%]
+tests\scraper\test_pymupdf_tempfile_cleanup.py .                         [ 58%]
+tests\scraper\test_scraper_auto_install.py ....                          [ 58%]
+tests\scraper\test_scraper_extract_title.py .....                        [ 59%]
+tests\scraper\test_scraper_get_scraper.py ......                         [ 59%]
+tests\stages\test_answer_gap_closure.py ..............                   [ 60%]
+tests\stages\test_answer_gap_closure_flow.py ...........                 [ 61%]
+tests\stages\test_deep_research_empty_results.py .                       [ 61%]
+tests\stages\test_deep_research_parsing.py .......................       [ 62%]
+tests\stages\test_fetch_coordinator.py ....                              [ 63%]
+tests\stages\test_memory_recall_overlap.py ..                            [ 63%]
+tests\stages\test_parallel_mcp_plan.py .                                 [ 63%]
+tests\stages\test_parallel_start.py ....                                 [ 63%]
+tests\stages\test_plan_merged.py ................                        [ 64%]
+tests\stages\test_plan_merged_prompt.py ...                              [ 65%]
+tests\stages\test_recovery_loop.py ....                                  [ 65%]
+tests\stages\test_recovery_settings.py ...                               [ 65%]
+tests\stages\test_render_once.py ..                                      [ 65%]
+tests\stages\test_report_generation_failure_notice.py ...                [ 65%]
+tests\stages\test_research_conductor_retrieval.py ..                     [ 66%]
+tests\stages\test_role_selection_switch.py .........                     [ 66%]
+tests\stages\test_shared_fetch_flow.py ..                                [ 66%]
+tests\stages\test_sub_query_concurrency.py ....                          [ 67%]
+tests\stages\test_tavily_mcp_dedupe.py ..                                [ 67%]
+tests\stages\test_warmup_search_reuse.py ...                             [ 67%]
+tests\stages\test_zero_reason_not_configured.py .....                    [ 67%]
+tests\tools\test_adapters.py .......                                     [ 68%]
+tests\tools\test_comment_sync.py ............                            [ 69%]
+tests\tools\test_contract.py .....                                       [ 69%]
+tests\tools\test_error_signal.py ...........                             [ 70%]
+tests\tools\test_executor.py .........                                   [ 70%]
+tests\tools\test_mcp_loop_flow.py ......                                 [ 71%]
+tests\tools\test_model_gateway.py ............                           [ 72%]
+tests\tools\test_output_quota.py ......                                  [ 72%]
+tests\tools\test_purpose_labels.py ................                      [ 73%]
+tests\tools\test_registry.py ...........................                 [ 75%]
+tests\tools\test_search_outcome.py .........                             [ 76%]
+tests\tools\test_tool_loop.py .......                                    [ 76%]
+tests\utils\test_construct_subtopics_error_log.py .                      [ 76%]
+tests\utils\test_costs.py .......                                        [ 77%]
+tests\utils\test_gather_limited.py ...                                   [ 77%]
+tests\utils\test_llm_max_tokens.py ..                                    [ 77%]
+tests\utils\test_localization_zh.py .....                                [ 78%]
+tests\utils\test_report_type_enum.py ..                                  [ 78%]
+tests\working_memory\test_working_memory_answer_coverage.py ............ [ 79%]
+........................................................................ [ 84%]
+..................................................................       [ 88%]
+tests\working_memory\test_working_memory_declaration_gate.py ........... [ 89%]
+...                                                                      [ 89%]
+tests\working_memory\test_working_memory_multi_agent_task_memory.py .... [ 89%]
+...............                                                          [ 91%]
+tests\working_memory\test_working_memory_plan_coverage.py .............. [ 91%]
+.........                                                                [ 92%]
+tests\working_memory\test_working_memory_query_variants.py ......        [ 93%]
+tests\working_memory\test_working_memory_retry.py ....                   [ 93%]
+tests\working_memory\test_working_memory_semantic_reuse.py ............. [ 94%]
+                                                                         [ 94%]
+tests\working_memory\test_working_memory_session_reuse.py .............. [ 95%]
+..........                                                               [ 95%]
+tests\working_memory\test_working_memory_stability.py .............      [ 96%]
+tests\working_memory\test_working_memory_state.py .....                  [ 97%]
+tests\working_memory\test_working_memory_task_memory.py ................ [ 98%]
+....                                                                     [ 98%]
+tests\working_memory\test_working_memory_weak_evidence.py .............. [ 99%]
+......                                                                   [100%]
+
+================================== FAILURES ===================================
+_________________ test_v3_frozen_volume_loads_with_pinned_sha _________________
+
+    def test_v3_frozen_volume_loads_with_pinned_sha() -> None:
+        tasks_bytes = (V3_FROZEN / "tasks.json").read_bytes()
+>       assert hashlib.sha256(tasks_bytes).hexdigest() == V3_SHA
+E       AssertionError: assert '3a949ac6a4a0...605a3ac285d56' == '9cc7aff10059...46688e3d8e69c'
+E         
+E         - 9cc7aff100598dc836b548d71bf63cfb814936cddd6da5218cf46688e3d8e69c
+E         + 3a949ac6a4a0632c424ecab891c76c262e39ef776103bdccc27605a3ac285d56
+
+tests\eval_scorers\test_plan69_tooling.py:50: AssertionError
+============================== warnings summary ===============================
+gpt_researcher\scraper\pymupdf\pymupdf.py:5
+  E:\GPT Researcher\gpt_researcher\scraper\pymupdf\pymupdf.py:5: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.document_loaders import PyMuPDFLoader
+
+tests\backend\test_logging_output.py:12
+  E:\GPT Researcher\tests\backend\test_logging_output.py:12: PytestCollectionWarning: cannot collect test class 'TestWebSocket' because it has a __init__ constructor (from: tests/backend/test_logging_output.py)
+    class TestWebSocket(WebSocket):
+
+tests/context/test_compat.py: 2 warnings
+tests/context/test_event_wiring.py: 1 warning
+tests/context/test_golden_parity.py: 4 warnings
+tests/eval_scorers/test_plan69_tooling.py: 1 warning
+tests/multi_agents/test_ma_concurrency.py: 1 warning
+tests/multi_agents/test_ma_failures.py: 1 warning
+tests/multi_agents/test_ma_parity.py: 1 warning
+tests/utils/test_localization_zh.py: 1 warning
+  E:\GPT Researcher\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:295: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
+    show_warning(
+
+tests/memory/test_episodic_manager.py::test_recall_rerank_scores_decide_order
+  E:\GPT Researcher\gpt_researcher\memory\qdrant_store.py:109: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.
+    self._client.create_payload_index(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/eval_scorers/test_plan69_tooling.py::test_v3_frozen_volume_loads_with_pinned_sha
+=== 1 failed, 1416 passed, 8 skipped, 11 deselected, 15 warnings in 38.14s ====

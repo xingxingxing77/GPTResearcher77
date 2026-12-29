@@ -9,7 +9,6 @@ class AzureDocumentLoader:
         self.container = self.client.get_container_client(container_name)
 
     async def load(self):
-        """将所有 blob 下载为临时文件并返回其路径。"""
         temp_dir = Path(tempfile.mkdtemp()).resolve()
         blobs = self.container.list_blobs()
         file_paths = []
@@ -21,11 +20,10 @@ class AzureDocumentLoader:
                 blob_data = blob_client.download_blob()
                 f.write(blob_data.readall())
             file_paths.append(str(local_path))
-        return file_paths  # 交给现有的 DocumentLoader 处理
+        return file_paths
 
     @staticmethod
     def _get_blob_path(temp_dir: Path, blob_name: str) -> Path:
-        """为 Azure blob 名称返回安全的本地路径。"""
         blob_path = PurePosixPath(blob_name.replace("\\", "/"))
         if blob_path.is_absolute() or ".." in blob_path.parts:
             raise ValueError(f"不安全的 blob 名称：{blob_name}")

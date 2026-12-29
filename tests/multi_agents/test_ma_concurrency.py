@@ -1,4 +1,3 @@
-"""计划 118 任务 4：章节并行并发上限与消息顺序。"""
 
 from __future__ import annotations
 

@@ -1,4 +1,3 @@
-"""计划 108：模型调用统一入口（额度、重试、计费、结构化解析、事件都在这里做一次）。"""
 
 from __future__ import annotations
 
@@ -27,7 +26,6 @@ _TIER_DEFAULT = object()
 
 
 async def _sleep(seconds: float) -> None:
-    """重试等待（单独留一个函数，测试可替换成空操作）。"""
     await asyncio.sleep(seconds)
 
 
@@ -41,9 +39,9 @@ class ModelTier(str, Enum):
 class ModelOutcome:
     text: str = ""
     ok: bool = False
-    reason: str = ""            # "" | "empty" | "timeout" | "error" | "invalid"
+    reason: str = ""
     error_type: str = ""
-    data: Any = None            # json() 用：校验后的对象；失败为 None
+    data: Any = None
     seconds: float = 0.0
     cost_usd: float = 0.0
     prompt_tokens: int = 0
@@ -57,7 +55,6 @@ class ModelOutcome:
 
 
 def get_llm(llm_provider: str, **kwargs):
-    """取提供商实例（转发到 utils.llm.get_llm，保持旧测试的替换点有效）。"""
     from ..utils import llm as llm_module
 
     return llm_module.get_llm(llm_provider, **kwargs)
@@ -89,7 +86,6 @@ def _usage_tokens(provider: Any) -> tuple[int, int]:
 
 
 def _to_langchain_messages(messages: list) -> list:
-    """把对话字典转成 LangChain 消息（工具循环第二轮需要 assistant 的 tool_calls 与 tool 消息）。"""
     from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 
     converted = []
@@ -385,7 +381,6 @@ class ModelGateway:
         attempt: int | None = None,
         **kwargs,
     ) -> ModelOutcome:
-        """带工具的模型调用：返回正文与工具调用列表；永不抛异常，计费与事件同 text()。"""
         tier = tier if isinstance(tier, ModelTier) else ModelTier(str(tier))
         cfg_model, cfg_provider, cfg_limit = _tier_config(self.cfg, tier)
         if max_tokens is _TIER_DEFAULT:

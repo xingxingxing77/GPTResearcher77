@@ -1,9 +1,4 @@
 # -*- coding: utf-8 -*-
-"""云端 Qdrant 保活：发一次只读请求，避免免费档闲置 7 天被清空集合。
-
-用法：python scripts/qdrant_keepalive.py
-结果追加到 outputs/备份保活/qdrant_backup/keepalive.log（只记时间/集合数/主库点数，不记密钥）。
-"""
 import os
 import sys
 import time

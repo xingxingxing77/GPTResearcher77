@@ -7,9 +7,6 @@ from .utils.views import emit_progress
 logger = logging.getLogger(__name__)
 
 
-# browser 节点执行 run_initial_research：它只读参数 + 播报，
-# 然后 await research()；由 research() 新建 GPTResearcher（类型走默认值 research_report）、
-# 跑完「定角色→预热搜索→出子查询→并发搜索抓取→压缩→写稿」，把返回的报告文本存进 state["initial_research"]，交给 planner。
 class ResearchAgent:
     def __init__(self, websocket=None, stream_output=None, tone=None, headers=None):
         self.websocket = websocket
@@ -19,7 +16,6 @@ class ResearchAgent:
 
     @staticmethod
     def _task_identity(task: dict | None) -> dict:
-        """plan/99：从任务配置取出会话身份与上一轮复用载荷（缺省为空）。"""
         task = task if isinstance(task, dict) else {}
         reuse = task.get("session_reuse")
         return {
@@ -40,11 +36,7 @@ class ResearchAgent:
         headers=None,
         identity: dict | None = None,
     ) -> tuple[str, dict | None]:
-        """plan/99：创建 GPTResearcher 并返回报告与本次任务记忆快照（只读导出）。"""
         identity = identity if isinstance(identity, dict) else {}
-        # 初始化研究者
-        # 每次研究都创建一个全新的实例，每个实例对应一个子主题，通过实例将子主题的状态隔离，防止子主题之间的内容相互污染
-        # 每个子主题中会拆多个子查询进行并发查询，最后会全部回写
         researcher = GPTResearcher(query=query,
                                    report_type=research_report,
                                    parent_query=parent_query,
@@ -54,9 +46,7 @@ class ResearchAgent:
                                    websocket=self.websocket,
                                    headers=self.headers,
                                    session_reuse=identity.get("session_reuse"))
-        # 针对给定查询执行研究
         await researcher.conduct_research()
-        # 撰写报告
         report = await researcher.write_report()
 
         snapshot = None
@@ -123,7 +113,6 @@ class ResearchAgent:
         )
         return research_draft
 
-    # 从状态中取出query，跑一遍检索加初稿的完成研究，把结果返回状态字典交给下一个节点
     async def run_initial_research(self, research_state: dict):
         task = research_state.get("task")
         query = task.get("query")

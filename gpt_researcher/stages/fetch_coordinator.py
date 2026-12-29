@@ -1,4 +1,3 @@
-"""计划 111：一次研究内同一链接只抓一次，所有要它的子查询共用结果。"""
 
 from __future__ import annotations
 
@@ -10,7 +9,6 @@ from ..events import EventBus
 
 
 def fetch_sharing_enabled(cfg: Any = None) -> bool:
-    """抓取共用开关：默认开启；环境变量 FETCH_SHARING=off 回滚到“谁先搜到归谁”。"""
     env_value = os.getenv("FETCH_SHARING")
     if env_value is not None and env_value.strip():
         return env_value.strip().lower() not in ("off", "false", "0", "no")
@@ -19,7 +17,6 @@ def fetch_sharing_enabled(cfg: Any = None) -> bool:
 
 
 class FetchCoordinator:
-    """一次研究内：同一个链接只抓一次，所有要它的子查询共用结果。"""
 
     def __init__(
         self,
@@ -39,7 +36,6 @@ class FetchCoordinator:
         self._failed = 0
 
     async def fetch(self, url: str) -> dict | None:
-        """取一个链接的抓取结果；首个调用者发起抓取，其余等同一次结果。"""
         if not self._enabled:
             self._fetched += 1
             item = await self._browse_one(url)
@@ -84,7 +80,7 @@ class FetchCoordinator:
     async def _browse_one(self, url: str) -> dict | None:
         try:
             items = await self._browse([url])
-        except Exception:  # noqa: BLE001 —— 抓取失败记为没抓到，不传给等待者
+        except Exception:  # noqa: BLE001
             return None
         if not items:
             return None

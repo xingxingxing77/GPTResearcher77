@@ -1,4 +1,3 @@
-"""plan/94：跨轮研究会话复用的单测。"""
 
 from __future__ import annotations
 
@@ -44,7 +43,6 @@ def _evidence_row(citation_id: int, title: str, text: str, url: str | None = Non
     }
 
 
-# ------------------------------------------------------------------ 匹配与冲突
 
 
 def test_select_reuse_candidates_matches_and_caps() -> None:
@@ -131,7 +129,6 @@ def test_session_reuse_expiry() -> None:
     assert is_session_reuse_expired("", 30, now=now) is False
 
 
-# ------------------------------------------------------------------ 快照导出扩展
 
 
 def test_export_snapshot_has_session_and_reuse_evidence() -> None:
@@ -216,7 +213,6 @@ def test_export_snapshot_caps_reuse_evidence() -> None:
     assert snapshot["truncated"] is True
 
 
-# ------------------------------------------------------------------ 存储、会话查找与复用载荷
 
 
 def _reset_store(monkeypatch, tmp_path) -> None:
@@ -393,7 +389,6 @@ def test_save_task_memory_passes_session_fields(tmp_path, monkeypatch) -> None:
     asyncio.run(run())
 
 
-# ------------------------------------------------------------------ 研究流程：跳过检索、冲突、失效
 
 
 class _FakeResearcher:
@@ -496,13 +491,12 @@ def test_conductor_conflict_uses_new_retrieval_and_records(monkeypatch) -> None:
     conductor, researcher, calls = _make_conductor(payload, monkeypatch)
 
     async def run() -> list[str]:
-        # 第一条子查询匹配旧证据；第二条不匹配先触发新检索，新检索返回同 URL 不同内容 → 冲突
         return await conductor._collect_sub_query_contexts(
             ["alpha beta capacity", "zzzz unrelated topic"], [], [], ledger_enabled=True
         )
 
     results = asyncio.run(run())
-    assert len(calls) == 2  # 先检索不匹配的，再因冲突改检索匹配的
+    assert len(calls) == 2
     assert any("new retrieved content" in text for text in results)
     assert all("alpha beta old capacity" not in text for text in results)
     meta = researcher.research_context.reuse_meta
@@ -537,7 +531,6 @@ def test_conductor_expired_or_disabled_payload_runs_plain_retrieval(monkeypatch)
     assert meta["reused"] == []
 
 
-# ------------------------------------------------------------------ plan/100 去重与来源上限
 
 
 def test_select_reuse_candidates_dedupes_identical_source_identity() -> None:

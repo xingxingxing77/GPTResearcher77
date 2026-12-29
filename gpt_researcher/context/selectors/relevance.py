@@ -1,12 +1,3 @@
-"""相关性选择器（M3）：收编原 context/compression.py 的 ContextCompressor 行为。
-
-两条路径与旧实现逐分支对齐（契约 C17，等价性推理见计划决策 D5）：
-    快路径：总字数 < compression_threshold 且条目数 ≤ max_results → 全部保留
-    慢路径：切块（1000/100）→ EmbeddingsFilter 阈值过滤 → 幸存片段作为条目
-            （片段回链父来源 citation_id，多片段共享同一编号）
-
-阈值来源（契约 C18）：cfg 为唯一权威；env 仅作未配置回退并告警一次。
-"""
 
 from __future__ import annotations
 
@@ -32,14 +23,12 @@ logger = logging.getLogger("research")
 
 __all__ = ["RelevanceSelector", "DEFAULT_WEB_MAX_RESULTS", "resolve_similarity_threshold"]
 
-# web 路径的装配上限（原 context_manager.get_similar_content_by_query 的 max_results=10）
 DEFAULT_WEB_MAX_RESULTS = 10
 
 _env_warned = False
 
 
 def resolve_similarity_threshold(configured: float | None) -> float:
-    """解析相似度阈值：cfg 值优先；未配置时回退 env 并告警一次（契约 C18）。"""
     global _env_warned
     if configured is not None:
         return float(configured)
@@ -53,11 +42,6 @@ def resolve_similarity_threshold(configured: float | None) -> float:
 
 
 class _ScoredRetriever(BaseRetriever):
-    """把装配条目喂给压缩流水线的薄检索器（替代 SearchAPIRetriever）。
-
-    与 SearchAPIRetriever 的差异：条目已是 SourceDocument，且 metadata
-    携带 citation_id 以便片段回链父来源（契约 C15）。
-    """
 
     items: list[ScoredDocument] = []
     max_content_chars: int = _MAX_CONTENT_CHARS
@@ -80,7 +64,6 @@ class _ScoredRetriever(BaseRetriever):
 
 
 class RelevanceSelector:
-    """嵌入相似度过滤（快/慢双路径）。"""
 
     name = "relevance"
 
@@ -106,12 +89,10 @@ class RelevanceSelector:
     async def select(
         self, items: Sequence[ScoredDocument], *, query: str, purpose: Purpose
     ) -> SelectionResult:
-        # 快路径：内容少且条目数不超上限 → 全部保留（与旧实现一致，D5：无需截断）
         total_chars = sum(len(scored.document.content) for scored in items)
         if total_chars < self.compression_threshold and len(items) <= self.max_results:
             return SelectionResult(items=list(items))
 
-        # 慢路径：与旧 ContextCompressor.async_get_context 对齐
         if self.cost_callback is not None:
             from ...utils.costs import estimate_embedding_cost
             from ...memory.embedding_providers import OPENAI_EMBEDDING_MODEL
