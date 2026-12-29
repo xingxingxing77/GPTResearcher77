@@ -8,16 +8,8 @@ from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
 
 
 class BoChaSearch(ErrorSignalMixin):
-    """
-    BoCha 搜索检索器
-    """
 
     def __init__(self, query, query_domains=None):
-        """
-        初始化 BoChaSearch 对象
-        Args:
-            query:
-        """
         self.query = query
         self.query_domains = query_domains or None
         api_key = os.environ.get("BOCHA_API_KEY")
@@ -27,21 +19,16 @@ class BoChaSearch(ErrorSignalMixin):
         self._reset_outcome()
 
     def search(self, max_results=7) -> list[dict[str]]:
-        """
-        搜索查询
-        Returns:
-
-        """
         self._reset_outcome()
         url = 'https://api.bochaai.com/v1/web-search'
         headers = {
-            'Authorization': f'Bearer {self.api_key}',  # 请替换为你的API密钥
+            'Authorization': f'Bearer {self.api_key}',
             'Content-Type': 'application/json'
         }
         data = {
             "query": self.query,
-            "freshness": "noLimit",  # 搜索的时间范围，
-            "summary": True,  # 是否返回长文本摘要
+            "freshness": "noLimit",
+            "summary": True,
             "count": max_results
         }
 
@@ -55,8 +42,6 @@ class BoChaSearch(ErrorSignalMixin):
             )
             return self._fail(e)
 
-        # BoCha 响应结构为 data.webPages.value；出错或返回空载荷时其中任一层
-        # 都可能缺失，因此逐层防御性取值，避免整轮研究因 KeyError 中断。
         results = (
             ((json_response or {}).get("data") or {}).get("webPages") or {}
         ).get("value") or []
@@ -64,7 +49,6 @@ class BoChaSearch(ErrorSignalMixin):
             return self._empty()
         search_results = []
 
-        # 将结果归一化为与其他搜索 API 一致的格式
         for result in results:
             search_results.append(
                 {

@@ -1,8 +1,3 @@
-"""plan/94：跨轮研究会话复用的纯函数（匹配、冲突、复用来源构造与过期判断）。
-
-输入只有用户查询、上一轮任务记忆/证据文本和本轮检索结果；不含年份、实体、
-指标或题型词表，不调用模型。
-"""
 
 from __future__ import annotations
 
@@ -23,7 +18,6 @@ _REUSE_TITLE_PREFIX_RE = re.compile(r"^\s*\[复用[^\]]*\]\s*")
 
 
 def match_tokens(text: str) -> set[str]:
-    """通用切词：英文数字按词，中文按相邻两字（单字段落保留单字）。"""
     lowered = (text or "").lower()
     tokens = set(re.findall(r"[a-z0-9]+", lowered))
     for segment in re.findall(r"[\u4e00-\u9fff]+", lowered):
@@ -49,7 +43,6 @@ def _content_fingerprint(text: Any) -> str:
 
 
 def reuse_source_key(item: dict) -> tuple[str, str]:
-    """同一来源的身份：归一化链接 + 内容指纹（plan/100）。"""
     return (
         _normalize_url(item.get("url")),
         _content_fingerprint(item.get("text") or item.get("excerpt") or ""),
@@ -61,13 +54,6 @@ def select_reuse_candidates(
     reuse_evidence: Iterable[dict],
     previous_sub_queries: Iterable[dict] | None = None,
 ) -> list[dict]:
-    """跨子查询统一匹配上一轮证据；返回与子查询等长的分配结果。
-
-    先按既有词面重合规则为每个子查询算候选，再汇总所有候选的唯一来源（归一化
-    链接 + 内容指纹），按跨子查询最高重合分取前 SESSION_REUSE_MAX_CANDIDATES 份
-    （同分按上一轮顺序）；每个子查询只保留属于这些来源的候选，因唯一来源上限
-    落选的子查询返回空候选以回退正常检索。
-    """
     queries = [str(query or "") for query in (sub_queries or [])]
     evidence = [item for item in (reuse_evidence or []) if isinstance(item, dict)]
     linked: dict[int, list[str]] = {}
@@ -146,7 +132,6 @@ def select_reuse_candidates(
 
 
 def find_conflict(evidence_item: dict, new_documents: Iterable[SourceDocument]) -> dict | None:
-    """本轮新检索来源是否与某条上一轮证据冲突；冲突时返回新来源信息。"""
     old_url = _normalize_url(evidence_item.get("url"))
     old_title = _normalize_title(evidence_item.get("title"))
     old_fp = _content_fingerprint(evidence_item.get("text") or evidence_item.get("excerpt") or "")
@@ -212,7 +197,6 @@ def build_reused_source(
     source_research_id: str = "",
     source_saved_at: str = "",
 ) -> SourceDocument | None:
-    """把上一轮证据构造成带来源/日期标注的预取来源。"""
     url = str(evidence_item.get("url") or "").strip()
     title = str(evidence_item.get("title") or "").strip()
     text = str(evidence_item.get("text") or evidence_item.get("excerpt") or "").strip()

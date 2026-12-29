@@ -4,7 +4,7 @@ DEFAULT_MAX_FACT_CHECK_REVISIONS = 3
 
 
 class MaxFactCheckRevisionsExceededError(RuntimeError):
-    """写作/事实核查轮数超过配置上限时抛出。"""
+    pass
 
 
 def _route_by_count(
@@ -25,7 +25,6 @@ def _route_by_count(
 def decide_fact_route(
     state, max_fact_check_revisions=DEFAULT_MAX_FACT_CHECK_REVISIONS
 ):
-    """纯函数事实核查路由：structured / legacy / legacy_fallback 三态。"""
     if state.get("fact_check_mode") == "structured":
         issues = [
             item

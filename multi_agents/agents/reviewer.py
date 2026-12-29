@@ -13,11 +13,6 @@ class ReviewerAgent:
         self.headers = headers or {}
 
     async def review_draft(self, draft_state: dict):
-        """
-        审阅草稿
-        :param draft_state:
-        :return:
-        """
         task = draft_state.get("task")
         guidelines = "- ".join(guideline for guideline in task.get("guidelines"))
         revision_notes = draft_state.get("revision_notes")

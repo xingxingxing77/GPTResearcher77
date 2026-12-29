@@ -1,4 +1,3 @@
-"""plan/23：判定 N 遍并发多数票测试（judge_passes>1）。"""
 
 from __future__ import annotations
 
@@ -20,7 +19,6 @@ CFG = __import__("types").SimpleNamespace(
 
 
 class SeqFakeGateCall:
-    """判定调用按序消费预置响应；None 表示抛异常（模拟接口失败）。"""
 
     def __init__(self, judge_returns: list):
         self.judge_returns = list(judge_returns)
@@ -44,7 +42,6 @@ def store() -> QdrantEpisodicStore:
 
 
 def make_manager(store, vector, *, gate_call, judge_passes):
-    # 产品默认交付形态（多记忆返回开：top_k=3 / 2000 词元）
     return EpisodicMemoryManager(
         store=store,
         embeddings=FakeEmbeddings(vector),
@@ -74,7 +71,6 @@ def _seed_three(store):
 
 @pytest.mark.asyncio
 async def test_judge_majority_of_three_approves_only_consensus(store):
-    """三遍判定 [0]/[0]/[] → 多数票只放行 m1，交付 1 条。"""
     _seed_three(store)
     gate = SeqFakeGateCall(["[0]", "[0]", "[]"])
 
@@ -86,7 +82,6 @@ async def test_judge_majority_of_three_approves_only_consensus(store):
 
 @pytest.mark.asyncio
 async def test_judge_majority_failopen_when_half_passes_fail(store):
-    """三遍中两遍接口失败 → 过半失败 → fail-open 整池放行（交付 top_k=3）。"""
     _seed_three(store)
     gate = SeqFakeGateCall([None, None, "[0]"])
 
@@ -97,7 +92,6 @@ async def test_judge_majority_failopen_when_half_passes_fail(store):
 
 @pytest.mark.asyncio
 async def test_judge_single_pass_unchanged(store):
-    """judge_passes=1（默认）：单次判定行为不变，只调用一次。"""
     _seed_three(store)
     gate = SeqFakeGateCall(["[0]"])
 

@@ -1,4 +1,3 @@
-"""计划 107：记忆召回与写入工具适配器。"""
 
 from __future__ import annotations
 

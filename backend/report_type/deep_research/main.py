@@ -11,10 +11,9 @@ async def main(task: str):
         if progress.current_query:
             print(f"当前查询：{progress.current_query}")
     
-    # 以深度研究类型初始化研究者
     researcher = GPTResearcher(
         query=task,
-        report_type="deep",  # This will trigger deep research
+        report_type="deep",
     )
     
     print("开始深度研究……")

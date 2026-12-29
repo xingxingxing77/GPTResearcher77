@@ -1,4 +1,3 @@
-"""计划 118 任务 1：整图对拍（三份任务）。"""
 
 from __future__ import annotations
 

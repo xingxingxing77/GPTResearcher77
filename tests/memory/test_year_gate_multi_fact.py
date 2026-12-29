@@ -1,4 +1,3 @@
-"""plan/57：年门对复合题放宽——多事实查询不再用整查询年份集合丢卡，交给判定层。"""
 
 from __future__ import annotations
 
@@ -67,7 +66,6 @@ def make_manager(store, release: bool) -> EpisodicMemoryManager:
     )
 
 
-# 双事实查询：两个子问题各带不同年份（2026 属子问题一、2005 属子问题二）
 MULTI_FACT_QUERY = "2026年FDA批准的首个Menkes病治疗药物是什么？2005年诺贝尔物理学奖得主是谁？"
 SINGLE_FACT_QUERY = "2026年FDA批准的首个Menkes病治疗药物是什么？"
 
@@ -85,7 +83,6 @@ def seed_two_cards(store) -> None:
 
 @pytest.mark.asyncio
 async def test_release_multi_fact_keeps_both_cards(store):
-    """放宽开启：双事实题两个年份互不相交的子问题卡都保留（年份交给判定层）。"""
     seed_two_cards(store)
     result = await make_manager(store, release=True).recall(MULTI_FACT_QUERY)
     assert set(result.memory_ids) == {"m1", "m2"}
@@ -94,7 +91,6 @@ async def test_release_multi_fact_keeps_both_cards(store):
 
 @pytest.mark.asyncio
 async def test_release_off_keeps_old_drop(store):
-    """放宽关闭（旧行为）：m1 被子问题二的 2005 年份误杀。"""
     seed_two_cards(store)
     result = await make_manager(store, release=False).recall(MULTI_FACT_QUERY)
     assert result.memory_ids == ["m2"]
@@ -103,7 +99,6 @@ async def test_release_off_keeps_old_drop(store):
 
 @pytest.mark.asyncio
 async def test_single_fact_still_dropped_with_release_on(store):
-    """单事实查询不受放宽影响：年门照常拦截年份不交集的卡。"""
     store.upsert(
         make_record("m1", "Menkes病药物", "2025年底报道：FDA批准首个Menkes病治疗药物组氨酸铜"),
         build_lexical_data("Menkes病药物", "2025年底报道：FDA批准首个Menkes病治疗药物组氨酸铜"),
@@ -115,7 +110,6 @@ async def test_single_fact_still_dropped_with_release_on(store):
 
 @pytest.mark.asyncio
 async def test_release_on_matching_year_still_delivered(store):
-    """放宽开启不改变年份匹配卡的交付。"""
     store.upsert(
         make_record("m1", "2025年诺奖", "2025年诺奖授予宏观量子隧穿研究"),
         build_lexical_data("2025年诺奖", "2025年诺奖授予宏观量子隧穿研究"),
@@ -125,7 +119,6 @@ async def test_release_on_matching_year_still_delivered(store):
 
 
 def test_default_follows_module_constant(monkeypatch):
-    """默认开关取模块常量（验收期关，判据全过后落默认开）；env 显式值优先。"""
     from gpt_researcher.memory.episodic_memory import YEAR_GATE_MULTI_FACT_RELEASE
 
     monkeypatch.delenv("MEMORY_YEAR_GATE_RELEASE", raising=False)

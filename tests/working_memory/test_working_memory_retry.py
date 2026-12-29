@@ -1,4 +1,3 @@
-"""plan/63：P1 补查选择与开关单测。"""
 
 from __future__ import annotations
 
@@ -25,7 +24,7 @@ def test_only_retrieval_error_is_retried() -> None:
 def test_attempt_limit_and_task_cap() -> None:
     sub_queries = ["a", "b", "c", "d", "e"]
     states = {
-        "a": state("retrieval_error", attempts=2),  # 已补过，不再补
+        "a": state("retrieval_error", attempts=2),
         "b": state("retrieval_error"),
         "c": state("retrieval_error"),
         "d": state("retrieval_error"),
@@ -45,5 +44,4 @@ def test_missing_state_is_skipped() -> None:
 
 
 def test_retry_default_on() -> None:
-    """验收有效即默认开启；开关只作回滚。"""
     assert DEFAULT_CONFIG["WORKING_MEMORY_RETRY"] is True

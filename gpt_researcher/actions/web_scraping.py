@@ -14,16 +14,6 @@ logger = get_formatted_logger()
 async def scrape_urls(
     urls, cfg: Config, worker_pool: WorkerPool
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """
-    抓取 URL 列表
-    Args:
-        urls: URL 列表
-        cfg: 配置（可选）
-
-    Returns:
-        tuple[list[dict[str, Any]], list[dict[str, Any]]]: 包含抓取内容与图片的元组
-
-    """
     scraped_data = []
     images = []
     user_agent = (
@@ -49,7 +39,6 @@ async def scrape_urls(
     except Exception as e:
         logger.error("scrape_urls 出错：%s", e)
     finally:
-        # 关闭 requests.Session，释放其底层连接池（以及保持活连接的 socket）
         if scraper is not None and getattr(scraper, "session", None) is not None:
             scraper.session.close()
 
@@ -57,50 +46,16 @@ async def scrape_urls(
 
 
 async def filter_urls(urls: list[str], config: Config) -> list[str]:
-    """
-    根据配置过滤 URL。
-
-    Args:
-        urls (list[str]): 待过滤的 URL 列表。
-        config (Config): 配置对象。
-
-    Returns:
-        list[str]: 过滤后的 URL 列表。
-    """
     filtered_urls = []
     for url in urls:
-        # 在此实现过滤逻辑
-        # 例如可以排除特定域名或 URL 模式
         if not any(excluded in url for excluded in config.excluded_domains):
             filtered_urls.append(url)
     return filtered_urls
 
 async def extract_main_content(html_content: str) -> str:
-    """
-    从 HTML 中提取正文内容。
-
-    Args:
-        html_content (str): 原始 HTML 内容。
-
-    Returns:
-        str: 提取出的正文内容。
-    """
-    # 在此实现正文提取逻辑
-    # 可以使用 BeautifulSoup 等库，或自定义解析逻辑
-    # 目前仅原样返回 HTML 作为占位
     return html_content
 
 async def process_scraped_data(scraped_data: list[dict[str, Any]], config: Config) -> list[dict[str, Any]]:
-    """
-    处理抓取到的数据，提取并清洗正文内容。
-
-    Args:
-        scraped_data (list[dict[str, Any]]): 包含抓取数据的字典列表。
-        config (Config): 配置对象。
-
-    Returns:
-        list[dict[str, Any]]: 处理后的抓取数据。
-    """
     processed_data = []
     for item in scraped_data:
         if item['status'] == 'success':

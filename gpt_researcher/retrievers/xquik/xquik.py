@@ -1,8 +1,3 @@
-# Xquik X/Twitter 检索器
-#
-# 在 X（Twitter）上搜索实时观点、开发讨论、
-# 产品反馈、突发新闻和专家意见。
-# 每条推文 $0.00015 —— 比官方 X API 便宜 33 倍。
 
 import json
 import logging
@@ -16,14 +11,6 @@ logger = logging.getLogger(__name__)
 
 
 class XquikSearch(ErrorSignalMixin):
-    """
-    Xquik X/Twitter 搜索检索器。
-
-    通过 Xquik REST API 搜索推文，并以所有 GPT Researcher 检索器
-    通用的 {title, href, body} 格式返回结果。
-
-    请在环境变量中设置 XQUIK_API_KEY。可在 https://xquik.com 获取。
-    """
 
     def __init__(self, query, query_domains=None, **kwargs):
         self.query = query
@@ -38,12 +25,6 @@ class XquikSearch(ErrorSignalMixin):
         return api_key
 
     def search(self, max_results=10):
-        """
-        通过 Xquik API 搜索 X/Twitter。
-
-        Returns:
-            list: 搜索结果，格式为 [{title, href, body}, ...]
-        """
         self._reset_outcome()
         print(f"正在用查询搜索 X/Twitter：{self.query}……")
 
@@ -71,10 +52,6 @@ class XquikSearch(ErrorSignalMixin):
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
 
-        # 使用 `or` 兼容声明为 JSON null 的字段（"tweets": null、
-        # "author": null、"text": null），避免 None 绕过 `.get()` 的默认值，
-        # 在下方切片/属性访问时崩溃——这种异常会被 search() 的宽泛 except
-        # 吞掉，导致所有结果被静默丢弃。与同类的 GetXAPI 检索器保持一致。
         tweets = data.get("tweets") or []
         search_results = []
 

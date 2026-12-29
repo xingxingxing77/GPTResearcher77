@@ -1,4 +1,3 @@
-"""计划 106：事件总线与任务级绑定。"""
 
 from __future__ import annotations
 
@@ -60,7 +59,6 @@ class EventBus:
         elif isinstance(data, dict):
             payload = dict(data)
         else:
-            # 旧 stream_output 的 metadata 可能是列表或字符串，前端原样收下。
             payload = data
         event = Event(
             kind=kind,
@@ -75,7 +73,7 @@ class EventBus:
         for sink in list(self._sinks):
             try:
                 sink.emit(event)
-            except Exception as exc:  # noqa: BLE001 —— 订阅者失败不能打断研究
+            except Exception as exc:  # noqa: BLE001
                 logger.warning(
                     "事件订阅者 %s 出错（已忽略）：%s: %s",
                     getattr(sink, "name", type(sink).__name__),
@@ -130,7 +128,6 @@ def new_event_bus(*, task_id: str = "") -> EventBus:
 
 
 def set_process_bus(bus: EventBus) -> EventBus:
-    """替换进程级总线（setup_research_logging 用）；返回新的进程级总线。"""
     global _PROCESS_BUS
     _PROCESS_BUS = bus
     return _PROCESS_BUS
@@ -152,7 +149,6 @@ def get_event_bus() -> EventBus:
 
 
 def get_event_bus_for(owner: Any = None) -> EventBus:
-    """取 owner.events；没有就取当前任务总线（兼容测试里的轻量替身）。"""
     bus = getattr(owner, "events", None)
     return bus if isinstance(bus, EventBus) else get_event_bus()
 

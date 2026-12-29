@@ -7,7 +7,7 @@ from urllib.parse import urljoin
 
 try:
     from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
-except ImportError:  # 直接按文件路径加载时（既有回归测试）的最小兜底
+except ImportError:
     class RetrieverNotConfigured(Exception):
         def __init__(self, retriever="", hint=""):
             self.retriever, self.hint = retriever, hint
@@ -44,26 +44,13 @@ logger = logging.getLogger(__name__)
 
 
 class SearxSearch(ErrorSignalMixin):
-    """
-    SearxNG API 检索器
-    """
     def __init__(self, query: str, query_domains=None):
-        """
-        初始化 SearxSearch 对象
-        Args:
-            query: 搜索查询字符串
-        """
         self.query = query
         self.query_domains = query_domains or None
         self.base_url = self.get_searxng_url()
         self._reset_outcome()
 
     def get_searxng_url(self) -> str:
-        """
-        从环境变量中获取 SearxNG 实例 URL
-        Returns:
-            str: SearxNG 实例的基础 URL
-        """
         base_url = os.environ.get("SEARX_URL")
         if not base_url:
             raise RetrieverNotConfigured("searx", "SEARX_URL")
@@ -72,20 +59,10 @@ class SearxSearch(ErrorSignalMixin):
         return base_url
 
     def search(self, max_results: int = 10) -> List[Dict[str, str]]:
-        """
-        使用 SearxNG API 搜索查询
-        Args:
-            max_results: 返回结果的最大数量
-        Returns:
-            包含搜索结果的字典列表
-        """
         self._reset_outcome()
         search_url = urljoin(self.base_url, "search")
-        # TODO: 增加对查询域名的支持
         params = {
-            # 搜索查询。
             'q': self.query,
-            # 结果输出格式。需要在 searxng 配置中启用。
             'format': 'json'
         }
 

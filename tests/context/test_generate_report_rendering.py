@@ -1,4 +1,3 @@
-"""M4 集成：generate_report 的 prompt 消费渲染后的证据区（隔离标签 + 声明）。"""
 
 import sys
 from pathlib import Path
@@ -56,9 +55,7 @@ async def test_generate_report_prompt_contains_isolation_and_declaration(monkeyp
     messages = captured["messages"]
     system_content = messages[0]["content"]
     user_content = messages[1]["content"]
-    # 声明进 system（契约 C23）
     assert CONTEXT_DATA_DECLARATION in system_content
-    # 证据区带隔离标签与引用编号
     assert "<retrieved_context" in user_content
     assert "</retrieved_context>" in user_content
     assert "[1]" in user_content
@@ -67,7 +64,6 @@ async def test_generate_report_prompt_contains_isolation_and_declaration(monkeyp
 
 @pytest.mark.asyncio
 async def test_generate_report_fallback_retry_keeps_declaration(monkeypatch):
-    """首次调用失败后的重试分支同样携带声明。"""
     calls = []
 
     async def _no_sleep(*args, **kwargs):
@@ -178,7 +174,6 @@ async def test_generate_report_appends_numbered_references(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_generate_report_does_not_list_memory_background_in_references(monkeypatch):
-    """背景区（长期记忆旧摘要）不进 References，也不占 [n] 编号（2026-12-27）。"""
     captured = {}
 
     class _Provider:
@@ -214,6 +209,5 @@ async def test_generate_report_does_not_list_memory_background_in_references(mon
     assert "example.invalid/old-summary" not in report
     user_content = captured["messages"][1]["content"]
     assert "<background_context" in user_content
-    # 证据区从 1 开始编号，旧摘要不进编号
     assert "[1] 来源：http://127.0.0.1:8790/doc/E1" in user_content
     assert "[1] 来源：https://example.invalid/old-summary" not in user_content

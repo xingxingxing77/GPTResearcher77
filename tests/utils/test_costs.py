@@ -82,9 +82,6 @@ class TestEmbeddingCost(unittest.TestCase):
         self.assertGreater(cost, 0.0)
 
     def test_estimate_embedding_cost_non_openai_model_does_not_raise(self):
-        # 非 OpenAI 的嵌入模型（Ollama、Cohere、Nomic、HuggingFace 等）
-        # 不被 tiktoken 识别，过去会抛 KeyError 并中断研究过程中的
-        # 成本统计。估算器必须能优雅降级。
         cost = estimate_embedding_cost(
             model="nomic-embed-text",
             docs=["hello world", "another document"],

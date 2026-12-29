@@ -1,13 +1,3 @@
-"""为 DeepResearch Bench（官方 harness）生成两个智能体的报告。
-
-从官方查询集中抽样英文任务（按主题分层、固定随机种子），
-在两个 deep agent 上运行原始任务提示词，并按基准要求的 raw_data JSONL 格式
-保存输出：
-    {"id": ..., "prompt": ..., "article": ...}
-
-用法（在仓库根目录）：
-    python deep_agents/drb_generate.py --bench-dir /tmp/deep_research_bench --num-tasks 10
-"""
 
 from dotenv import load_dotenv
 import argparse
@@ -28,9 +18,6 @@ from datetime import datetime
 
 from deep_agents.benchmark import build_baseline_agent, build_gptr_agent
 
-# 两个智能体共用的报告写作提示词。DeepResearch Bench 评测
-# 长文研究报告，其 FACT 流程只能核实那些来源以 URL 形式出现在
-# 报告正文中的论断——因此行内引用是硬性要求，与 DRB 榜单上的产品一致。
 REPORT_SYSTEM_PROMPT = f"""You are an expert research analyst. Today's date \
 is {datetime.now().strftime('%B %d, %Y')}. Use your tools to research the \
 user's request thoroughly, then write a comprehensive, in-depth research \
@@ -60,7 +47,6 @@ SYSTEMS = {
 def sample_tasks(query_file: Path, num_tasks: int, seed: int) -> list[dict]:
     rows = [json.loads(line) for line in open(query_file, encoding="utf-8")]
     en = [r for r in rows if r["language"] == "en"]
-    # 分层抽样：按主题频率按比例分配名额，然后再填充
     rng = random.Random(seed)
     by_topic: dict[str, list] = {}
     for r in en:

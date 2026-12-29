@@ -10,36 +10,18 @@ logger = logging.getLogger(__name__)
 
 
 class SearchApiSearch(ErrorSignalMixin):
-    """
-    SearchApi 检索器
-    """
     def __init__(self, query, query_domains=None):
-        """
-        初始化 SearchApiSearch 对象
-        Args:
-            query:
-        """
         self.query = query
         self.api_key = self.get_api_key()
         self._reset_outcome()
 
     def get_api_key(self):
-        """
-        获取 SearchApi 的 API key
-        Returns:
-
-        """
         api_key = os.environ.get("SEARCHAPI_API_KEY")
         if not api_key:
             raise RetrieverNotConfigured("searchapi", "SEARCHAPI_API_KEY")
         return api_key
 
     def search(self, max_results=7):
-        """
-        搜索查询
-        Returns:
-
-        """
         self._reset_outcome()
         print("SearchApiSearch: 正在用查询 {0} 搜索……".format(self.query))
         """适用于使用 SearchApi 的通用互联网搜索查询。"""

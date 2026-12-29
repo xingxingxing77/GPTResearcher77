@@ -1,6 +1,5 @@
 from langchain_community.document_loaders import PyMuPDFLoader, UnstructuredCSVLoader
 
-# # 测试 PyMuPDFLoader
 pdf_loader = PyMuPDFLoader("my-docs/Elisha - Coding Career.pdf")
 try:
     pdf_data = pdf_loader.load()
@@ -8,7 +7,6 @@ try:
 except Exception as e:
     print("Failed to load PDF:", e)
 
-# 测试 UnstructuredCSVLoader
 csv_loader = UnstructuredCSVLoader("my-docs/active_braze_protocols_from_bq.csv", mode="elements")
 try:
     csv_data = csv_loader.load()

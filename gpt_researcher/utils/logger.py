@@ -9,40 +9,27 @@ TRACE_LOG_LEVEL = 5
 
 
 def get_formatted_logger():
-    """返回一个已配置格式的 logger。"""
     logger = logging.getLogger("scraper")
     logger.setLevel(logging.INFO)
 
-    # 检查是否已有 handler，避免重复添加
     if not logger.handlers:
         handler = logging.StreamHandler()
 
-        # 使用 DefaultFormatter 创建格式化器
         formatter = DefaultFormatter(
             "%(levelprefix)s [%(asctime)s] %(message)s",
             datefmt="%H:%M:%S"
         )
 
-        # 为 handler 设置格式化器
         handler.setFormatter(formatter)
 
-        # 将 handler 添加到 logger
         logger.addHandler(handler)
 
-    # 关闭向上传播，避免父 logger 重复输出日志
     logger.propagate = False
 
     return logger
 
 
 class ColourizedFormatter(logging.Formatter):
-    """
-    自定义日志格式化器：
-
-    * 按级别输出带颜色的 LOG_LEVEL。
-    * 若日志调用带有 `extras={"color_message": ...}`，将用它来格式化输出，
-      而不是纯文本消息。
-    """
 
     level_name_colors = {
         TRACE_LOG_LEVEL: lambda level_name: click.style(str(level_name), fg="blue"),

@@ -1,4 +1,3 @@
-"""计划 118 任务 3：七个角色模型调用失败时的行为。"""
 
 from __future__ import annotations
 

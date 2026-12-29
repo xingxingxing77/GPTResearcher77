@@ -1,4 +1,3 @@
-"""GPT Researcher 的 GetXAPI X/Twitter 检索器。"""
 
 import json
 import logging
@@ -12,14 +11,6 @@ logger = logging.getLogger(__name__)
 
 
 class GetXAPISearch(ErrorSignalMixin):
-    """
-    GetXAPI X/Twitter 搜索检索器。
-
-    通过 GetXAPI REST API 搜索推文，并以所有 GPT Researcher 检索器
-    通用的 {title, href, body} 格式返回结果。
-
-    请在环境变量中设置 GETXAPI_API_KEY。可在 https://getxapi.com 获取。
-    """
 
     def __init__(self, query, query_domains=None, **kwargs):
         self.query = query
@@ -34,12 +25,6 @@ class GetXAPISearch(ErrorSignalMixin):
         return api_key
 
     def search(self, max_results=10):
-        """
-        通过 GetXAPI 高级搜索查询 X/Twitter。
-
-        Returns:
-            list: 搜索结果，格式为 [{title, href, body}, ...]
-        """
         self._reset_outcome()
         print(f"正在用查询搜索 X/Twitter：{self.query}……")
 

@@ -27,15 +27,12 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
     handlers=[
-        logging.StreamHandler()  # Only log to console
+        logging.StreamHandler()
     ]
 )
 
-# 注意：LLM 客户端现由 GPT Researcher 的统一 LLM 系统接管
-# 支持所有已配置的提供商（OpenAI、Google Gemini、Anthropic 等）
 
 def get_tools():
-    """定义供 LLM 函数调用的工具（主要面向 OpenAI 兼容提供商）"""
     tools = [
         {
             "type": "function",
@@ -58,7 +55,6 @@ def get_tools():
     return tools
 
 
-# plan/93：任务记忆与证据摘句注入聊天提示词的通用工具（不含考点词表或题型分支）。
 
 TASK_MEMORY_RULES = """
 【追问规则（本次研究任务记忆和证据摘句）】
@@ -78,7 +74,6 @@ TASK_MEMORY_NO_SEARCH_NOTE = """
 
 
 def _match_tokens(text: str) -> set[str]:
-    """通用切词：英文数字按词，中文按相邻两字（单字自成一段时保留）。"""
     lowered = (text or "").lower()
     tokens = set(re.findall(r"[a-z0-9]+", lowered))
     for segment in re.findall(r"[\u4e00-\u9fff]+", lowered):
@@ -94,7 +89,6 @@ def select_relevant_evidence(
     question: str,
     max_items: int = 8,
 ) -> List[Dict[str, Any]]:
-    """plan/93：按通用词面重合从快照里挑与当前追问相关的证据，不调模型。"""
     if not isinstance(snapshot, dict):
         return []
     evidence = [item for item in (snapshot.get("evidence") or []) if isinstance(item, dict)]
@@ -155,7 +149,6 @@ def build_task_memory_block(
     question: str = "",
     max_evidence: int = 8,
 ) -> str:
-    """plan/93：把快照整理成聊天提示词里的任务记忆块。"""
     if not isinstance(snapshot, dict):
         return ""
     lines: List[str] = ["", "【本次研究任务记忆】"]
@@ -245,7 +238,6 @@ def build_chat_system_prompt(
     search_available: bool = True,
     short_term_state: Dict[str, Any] | None = None,
 ) -> str:
-    """构建聊天系统提示词；没有任务记忆/短期状态时与改造前逐字一致。"""
     current_time = now or datetime.now()
     system_prompt = f"""
             你是 GPT Researcher，一个由 xingxingxing 维护的自主研究智能体，项目地址：https://github.com/xingxingxing77/GPTResearcher77。
@@ -294,7 +286,6 @@ class ChatAgentWithMemory:
         self.retriever = None
         self.search_metadata = None
         
-        # 初始化 Tavily 客户端（可选——仅当存在 API key 时）
         tavily_api_key = os.environ.get("TAVILY_API_KEY")
         if tavily_api_key:
             self.tavily_client = TavilyClient(api_key=tavily_api_key)
@@ -302,19 +293,14 @@ class ChatAgentWithMemory:
             self.tavily_client = None
             logger.warning("未设置 TAVILY_API_KEY，聊天中的网络搜索将被禁用")
         
-        # 若未提供则处理文档并创建向量库
         if not self.vector_store and False:
             self._setup_vector_store()
     
     def _setup_vector_store(self):
-        """为文档检索配置向量库"""
-        # 将文档切分为片段
         documents = self._process_document(self.report)
         
-        # 创建唯一的 thread ID
         self.thread_id = str(uuid.uuid4())
         
-        # 配置嵌入与向量库
         cfg = Config()
         self.embedding = Memory(
             cfg.embedding_provider,
@@ -322,13 +308,11 @@ class ChatAgentWithMemory:
             **cfg.embedding_kwargs
         ).get_embeddings()
         
-        # 创建向量库与检索器
         self.vector_store = InMemoryVectorStore(self.embedding)
         self.vector_store.add_texts(documents)
         self.retriever = self.vector_store.as_retriever(k=4)
         
     def _process_document(self, report):
-        """将报告切分为片段"""
         text_splitter = RecursiveCharacterTextSplitter(
             chunk_size=1024,
             chunk_overlap=20,
@@ -339,7 +323,6 @@ class ChatAgentWithMemory:
         return documents
 
     def quick_search(self, query):
-        """使用 Tavily 执行网络搜索以获取最新信息"""
         try:
             if self.tavily_client is None:
                 logger.warning(f"Tavily 客户端不可用，跳过网络搜索：{query}")
@@ -356,7 +339,6 @@ class ChatAgentWithMemory:
             logger.info(f"正在执行网络搜索：{query}")
             results = self.tavily_client.search(query=query, max_results=5)
             
-            # 保存搜索元数据供前端使用
             self.search_metadata = {
                 "query": query,
                 "sources": [
@@ -377,7 +359,6 @@ class ChatAgentWithMemory:
 
 
     def _capture_search_result(self, tool_name: str, args: Dict[str, Any], raw: Any) -> None:
-        """统一工具循环执行完 quick_search 后回调，保存原始返回供前端元数据使用。"""
         if tool_name != "search_tool":
             return
         query = (args or {}).get("query", "") if isinstance(args, dict) else ""
@@ -386,7 +367,6 @@ class ChatAgentWithMemory:
         self._captured_search_results.append((query, raw))
 
     def _search_metadata_from_result(self, query: str, raw: Any) -> Dict[str, Any]:
-        """按 quick_search 现有写法，从原始返回构造前端要的 search_metadata。"""
         if isinstance(raw, dict) and raw.get("error"):
             error = str(raw.get("error"))
             if "未配置" in error:
@@ -417,11 +397,9 @@ class ChatAgentWithMemory:
     不再为补元数据重复调用 quick_search。
     """
     async def process_chat_completion(self, messages: List[Dict[str, str]]):
-        """执行一轮工具调用并把结果回填给 LLM，从工具结果直接生成前端元数据。"""
         token_limit = getattr(self.config, "smart_token_limit", 65536)
         gateway = ModelGateway(self.config, events=None)
         if getattr(self, "tavily_client", None) is None:
-            # plan/103：未配置搜索密钥时不把搜索工具交给模型，直接普通补全。
             outcome = await gateway.text(
                 ModelTier.SMART,
                 messages,
@@ -436,7 +414,6 @@ class ChatAgentWithMemory:
                 raise RuntimeError(outcome.error_type or outcome.reason or "llm_error")
             response = outcome.text
             if not (response or "").strip():
-                # 思考模型可能空正文；有界重试一次普通补全。
                 logger.warning("普通补全返回空响应，重试一次")
                 try:
                     outcome = await gateway.text(
@@ -459,7 +436,6 @@ class ChatAgentWithMemory:
         search_tool = create_search_tool(self.quick_search)
         self._captured_search_results = []
         
-        # 使用支持工具调用的聊天补全工具
         response, tool_calls_metadata = await create_chat_completion_with_tools(
             messages=messages,
             tools=[search_tool],
@@ -470,12 +446,10 @@ class ChatAgentWithMemory:
             on_tool_result=self._capture_search_result,
         )
         
-        # 处理元数据，使其匹配聊天系统预期格式
         processed_metadata = []
         captured = list(getattr(self, "_captured_search_results", []) or [])
         for metadata in tool_calls_metadata:
             if metadata.get("tool") == "search_tool":
-                # 从 args 中提取查询
                 query = metadata.get("args", {}).get("query", "")
                 raw = None
                 for index, (captured_query, captured_raw) in enumerate(captured):
@@ -500,7 +474,6 @@ class ChatAgentWithMemory:
             })
 
         if not (response or "").strip():
-            # 思考模型在工具轮之后可能只返回工具调用或空正文；有界重试一次普通补全。
             logger.warning("工具调用聊天返回空响应，改用不带工具的普通补全重试一次")
             try:
                 outcome = await gateway.text(
@@ -523,15 +496,6 @@ class ChatAgentWithMemory:
 
 
     async def chat(self, messages, websocket=None):
-        """与已配置的 LLM 提供商聊天（支持 OpenAI、Google Gemini、Anthropic 等）
-        
-        Args:
-            messages: 含 role 与 content 的聊天消息列表
-            websocket: 可选，用于流式返回的 websocket
-        
-        Returns:
-            tuple: (str: AI 回复文本, dict: 工具使用元数据)
-        """
         try:
             last_user_question = ""
             for msg in reversed(messages):
@@ -558,7 +522,6 @@ class ChatAgentWithMemory:
             self.short_term_state = short_term_state
             self.short_term_memory_status = short_term_status
 
-            # 用报告上下文（以及传入的任务记忆、短期会话状态）填充系统提示词
             system_prompt = build_chat_system_prompt(
                 self.report,
                 question=last_user_question,
@@ -567,16 +530,13 @@ class ChatAgentWithMemory:
                 short_term_state=short_term_state,
             )
             
-            # 将消息历史整理为 OpenAI 输入格式
             formatted_messages = []
             
-            # 先加入系统消息
             formatted_messages.append({
                 "role": "system", 
                 "content": system_prompt
             })
             
-            # 加入用户/助手历史消息——过滤掉非必要字段
             for msg in messages:
                 if 'role' in msg and 'content' in msg:
                     formatted_messages.append({
@@ -586,17 +546,14 @@ class ChatAgentWithMemory:
                 else:
                     logger.warning(f"跳过缺少 role 或 content 的消息：{msg}")
             
-            # 使用已配置的 LLM 提供商处理聊天
             ai_message, tool_calls_metadata = await self.process_chat_completion(formatted_messages)
             
-            # 若消息为空，提供兜底回复
             if not ai_message:
                 logger.warning("响应中没有 AI 消息内容，使用兜底回复")
                 ai_message = "抱歉，我无法生成有效的回复。请重新提问。"
             
             logger.info(f"已生成响应：{ai_message[:100]}……" if len(ai_message) > 100 else f"已生成响应：{ai_message}")
             
-            # 同时返回消息与工具使用元数据
             return ai_message, tool_calls_metadata
             
         except Exception as e:
@@ -604,5 +561,4 @@ class ChatAgentWithMemory:
             raise
 
     def get_context(self):
-        """返回当前聊天上下文"""
         return self.report

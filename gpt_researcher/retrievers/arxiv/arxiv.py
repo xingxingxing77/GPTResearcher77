@@ -8,9 +8,6 @@ logger = logging.getLogger(__name__)
 
 
 class ArxivSearch(ErrorSignalMixin):
-    """
-    Arxiv API 检索器
-    """
     def __init__(self, query, sort='Relevance', query_domains=None):
         self.arxiv = arxiv
         self.query = query
@@ -20,18 +17,12 @@ class ArxivSearch(ErrorSignalMixin):
         
 
     def search(self, max_results=5):
-        """
-        执行搜索
-        :param query:
-        :param max_results:
-        :return:
-        """
 
         self._reset_outcome()
         try:
             arxiv_gen = list(arxiv.Client().results(
                 self.arxiv.Search(
-                    query=self.query,  # +
+                    query=self.query,
                     max_results=max_results,
                     sort_by=self.sort,
                 )))

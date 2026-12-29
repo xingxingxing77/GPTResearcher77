@@ -9,7 +9,7 @@ import requests
 
 try:
     from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
-except ImportError:  # 直接按文件路径加载时（既有回归测试）的最小兜底
+except ImportError:
     class RetrieverNotConfigured(Exception):
         def __init__(self, retriever="", hint=""):
             self.retriever, self.hint = retriever, hint
@@ -46,52 +46,28 @@ logger = logging.getLogger(__name__)
 
 
 class GoogleSearch(ErrorSignalMixin):
-    """
-    Google API 检索器
-    """
     def __init__(self, query, headers=None, query_domains=None):
-        """
-        初始化 GoogleSearch 对象
-        Args:
-            query:
-        """
         self.query = query
         self.headers = headers or {}
         self.query_domains = query_domains or None
-        self.api_key = self.headers.get("google_api_key") or self.get_api_key()  # 使用传入的 api_key，否则回退到环境变量
-        self.cx_key = self.headers.get("google_cx_key") or self.get_cx_key()  # 使用传入的 cx_key，否则回退到环境变量
+        self.api_key = self.headers.get("google_api_key") or self.get_api_key()
+        self.cx_key = self.headers.get("google_cx_key") or self.get_cx_key()
         self._reset_outcome()
 
     def get_api_key(self):
-        """
-        获取 Google API key
-        Returns:
-
-        """
         api_key = os.environ.get("GOOGLE_API_KEY")
         if not api_key:
             raise RetrieverNotConfigured("google", "GOOGLE_API_KEY")
         return api_key
 
     def get_cx_key(self):
-        """
-        获取 Google CX key
-        Returns:
-
-        """
         api_key = os.environ.get("GOOGLE_CX_KEY")
         if not api_key:
             raise RetrieverNotConfigured("google", "GOOGLE_CX_KEY")
         return api_key
 
     def search(self, max_results=7):
-        """
-        使用 Google Custom Search API 搜索查询，可选限定到指定域名
-        Returns:
-            list: 含 title、href 和 body 的搜索结果列表
-        """
         self._reset_outcome()
-        # 如指定了域名限制，则构建带限制的查询
         search_query = self.query
         if self.query_domains and len(self.query_domains) > 0:
             domain_query = " OR ".join([f"site:{domain}" for domain in self.query_domains])
@@ -99,8 +75,6 @@ class GoogleSearch(ErrorSignalMixin):
 
         print("Searching with query {0}...".format(search_query))
 
-        # 对每个参数做 URL 编码。直接拼接原始查询会让含保留字符的搜索出错
-        # （例如 "AT&T" 中的 "&" 会多出一个参数，"#" 会截断查询）。
         query_string = urlencode(
             {
                 "key": self.api_key,
@@ -134,9 +108,6 @@ class GoogleSearch(ErrorSignalMixin):
             return self._empty()
         search_response = []
 
-        # 将结果归一化为与其他搜索 API 一致的格式。
-        # 使用 .get，避免缺失 title/snippet 时丢掉有效链接；
-        # 非字典行和空链接直接跳过。
         for result in results:
             if not isinstance(result, dict):
                 continue

@@ -1,4 +1,3 @@
-"""计划 107：运行上下文、工具执行器与预算记录（只记录，不设上限）。"""
 
 from __future__ import annotations
 
@@ -18,7 +17,6 @@ if TYPE_CHECKING:
 
 @dataclass
 class SearchCache:
-    """一次研究内的搜索缓存：只有预热搜索写入，后续同键查询直接复用结果。"""
 
     entries: dict[tuple, ToolResult] = field(default_factory=dict)
 
@@ -45,7 +43,6 @@ class SearchCache:
 
 
 class BudgetRecorder:
-    """按“种类 → 工具名”累计调用次数、耗时与成功次数；只记录，不限制。"""
 
     def __init__(self) -> None:
         self._data: dict[str, dict[str, dict[str, Any]]] = {}
@@ -78,10 +75,10 @@ class RunContext:
     mcp_configs: list[dict] = field(default_factory=list)
     max_search_results_per_query: int = 5
     max_sub_query_concurrency: int = 8
-    owner: Any = None          # 过渡字段：拥有它的研究者实例，仅 needs_run_context 的工具可用
+    owner: Any = None
     budget: BudgetRecorder = field(default_factory=BudgetRecorder)
     wm: "WorkingMemorySettings | None" = None
-    fetch: Any = None  # 计划 111：抓取协调器（同一链接一次研究只抓一次）
+    fetch: Any = None
     rendered_chunks: set[tuple[int | None, str]] = field(default_factory=set)
     search_cache: SearchCache = field(default_factory=SearchCache)
 
@@ -118,11 +115,6 @@ class RunContext:
 
 
 def _json_safe(value: Any, *, max_str: int = 200, depth: int = 4) -> Any:
-    """把工具调用参数转成可 JSON 序列化的小摘要，供事件与任务日志落盘。
-
-    memory.write 等工具的参数是 RunSnapshot 等对象；直接放进事件会让日志
-    json.dump 抛 TypeError，中断整次研究。只保留可读摘要，长文本截断。
-    """
     if value is None or isinstance(value, (bool, int, float)):
         return value
     if isinstance(value, str):
@@ -153,7 +145,6 @@ def _json_safe(value: Any, *, max_str: int = 200, depth: int = 4) -> Any:
 
 
 class ToolExecutor:
-    """所有工具调用的统一出口：发 tool.call / tool.result 事件，永不抛出。"""
 
     def __init__(self, events: EventBus | None = None) -> None:
         self.events = events
@@ -179,7 +170,7 @@ class ToolExecutor:
             result = await tool.run(call, ctx)
             if not isinstance(result, ToolResult):
                 result = ToolResult(status=ToolStatus.OK, raw=result)
-        except Exception as exc:  # noqa: BLE001 —— 执行器永不抛出
+        except Exception as exc:  # noqa: BLE001
             result = ToolResult(
                 status=ToolStatus.FAILED,
                 error=str(exc),
@@ -213,7 +204,6 @@ class ToolExecutor:
         *,
         concurrency: int | None = None,
     ) -> list[ToolResult]:
-        """同时执行，返回顺序与输入一致；concurrency 给了就用信号量限制。"""
         if not jobs:
             return []
 

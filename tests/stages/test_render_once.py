@@ -1,4 +1,3 @@
-"""计划 111 任务 4：拼接上下文时同一来源的同一片段只出现一次。"""
 
 from __future__ import annotations
 

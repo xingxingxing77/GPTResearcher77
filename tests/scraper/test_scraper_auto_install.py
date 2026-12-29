@@ -1,4 +1,3 @@
-"""计划 107 任务 6：抓取器缺依赖不再自动安装（默认）。"""
 
 from __future__ import annotations
 

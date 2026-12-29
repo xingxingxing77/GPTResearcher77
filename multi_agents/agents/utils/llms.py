@@ -1,4 +1,3 @@
-"""计划 108/118：多智能体通道的模型调用统一入口。"""
 
 from __future__ import annotations
 
@@ -15,7 +14,6 @@ _GATEWAY: ModelGateway | None = None
 
 
 def _gateway() -> ModelGateway:
-    """进程内只建一次；events=None 让每次调用按当前任务总线发事件。"""
     global _GATEWAY
     if _GATEWAY is None:
         _GATEWAY = ModelGateway(
@@ -36,7 +34,6 @@ async def call_model(
     *,
     purpose: str = "ma.model",
 ) -> ModelOutcome:
-    """经统一入口调用模型；失败体现在返回值 outcome.ok / outcome.reason。"""
     gateway = _gateway()
     cfg = getattr(gateway, "cfg", None) or Config()
     max_tokens = int(getattr(cfg, "smart_token_limit", 0) or 0) or 65536

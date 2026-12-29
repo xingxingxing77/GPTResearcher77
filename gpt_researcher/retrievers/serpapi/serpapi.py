@@ -8,7 +8,7 @@ import requests
 
 try:
     from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
-except ImportError:  # 直接按文件路径加载时（既有回归测试）的最小兜底
+except ImportError:
     class RetrieverNotConfigured(Exception):
         def __init__(self, retriever="", hint=""):
             self.retriever, self.hint = retriever, hint
@@ -45,37 +45,19 @@ logger = logging.getLogger(__name__)
 
 
 class SerpApiSearch(ErrorSignalMixin):
-    """
-    SerpApi 检索器
-    """
     def __init__(self, query, query_domains=None):
-        """
-        初始化 SerpApiSearch 对象
-        Args:
-            query:
-        """
         self.query = query
         self.query_domains = query_domains or None
         self.api_key = self.get_api_key()
         self._reset_outcome()
 
     def get_api_key(self):
-        """
-        获取 SerpApi 的 API key
-        Returns:
-
-        """
         api_key = os.environ.get("SERPAPI_API_KEY")
         if not api_key:
             raise RetrieverNotConfigured("serpapi", "SERPAPI_API_KEY")
         return api_key
 
     def search(self, max_results=7):
-        """
-        搜索查询
-        Returns:
-
-        """
         self._reset_outcome()
         print("SerpApiSearch: 正在用查询 {0} 搜索……".format(self.query))
         """适用于使用 SerpApi 的通用互联网搜索查询。"""
@@ -84,7 +66,6 @@ class SerpApiSearch(ErrorSignalMixin):
 
         search_query = self.query
         if self.query_domains:
-            # 在搜索查询中追加 site:domain1 OR site:domain2 OR ...
             search_query += " site:" + " OR site:".join(self.query_domains)
 
         params = {
@@ -101,9 +82,6 @@ class SerpApiSearch(ErrorSignalMixin):
             search_results = response.json()
             if not search_results:
                 return self._empty()
-            # 若响应中没有 organic 结果（例如错误载荷，
-            # 或查询无匹配），会没有 "organic_results" 键；
-            # 此时默认取 []，而不是抛 KeyError。
             results = search_results.get("organic_results") or []
             if not results:
                 return self._empty()
@@ -112,8 +90,6 @@ class SerpApiSearch(ErrorSignalMixin):
                 if results_processed >= max_results:
                     break
                 link = result.get("link")
-                # 没有链接的结果无法使用，直接跳过，
-                # 而不是输出 href=None 的条目。
                 if not link:
                     continue
                 if "youtube.com" in link:

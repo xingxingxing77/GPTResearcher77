@@ -1,24 +1,3 @@
-"""时效性基准：deep agent + GPT Researcher 对比 deep agent + 原生搜索。
-
-衡量真实研究中最关键的一点：智能体针对快速变化主题的报告是否
-最新且正确。任务覆盖模型训练截止之后事实已发生变化的多个领域——
-软件版本、AI 模型定价、进行中的体育赛事、颁奖季、航天——
-每个任务都配有写作基准时（2026 年 7 月）从官方来源核实的检查点。
-
-每份报告由 LLM 按检查点评分，只判断报告与给定事实之间是否一致
-（因此评分器自身的训练截止时间不影响结果）：
-
-- CORRECT：报告陈述了该检查点事实（或一致的细节）
-- PARTIAL：有涉及但不完整或含糊
-- MISSING：未涉及
-- WRONG：报告与检查点矛盾（过时或编造）
-
-各系统的核心指标：检查点覆盖率、过时/错误数量（最关键指标），
-以及引用指向官方文档域名的比例。
-
-用法（在仓库根目录）：
-    python deep_agents/recency_benchmark.py --concurrency 2
-"""
 
 from dotenv import load_dotenv
 import argparse
@@ -42,8 +21,6 @@ from deep_agents.report_benchmark import URL_PATTERN, write_report
 
 RESULTS_DIR = Path(__file__).parent.parent / "outputs" / "基准测试" / "深度智能体" / "benchmark_results"
 
-# 事实于 2026-07-04 从官方来源核实。每个检查点都是报告
-# 应陈述的事实；WRONG 表示报告与其矛盾。
 TASKS = [
     {
         "id": "deepagents",
@@ -222,7 +199,6 @@ def grade_report(grader, task: dict, report: str) -> list[dict]:
     prompt = GRADER_TEMPLATE.format(checkpoints=checkpoints_text, report=report or "(empty report)")
     for _ in range(3):
         response = grader.invoke([{"role": "user", "content": prompt}]).content.strip()
-        # 即使模型把 JSON 数组包在说明文字或代码块中，也要提取出来
         start, end = response.find("["), response.rfind("]")
         if start != -1 and end > start:
             try:

@@ -11,8 +11,6 @@ MODULE_PATH = ROOT / "gpt_researcher" / "retrievers" / "duckduckgo" / "duckduckg
 
 
 def _load_duckduckgo_module():
-    # 直接加载模块文件，避免引入 gpt_researcher 包
-    # （拉起 json_repair 等重量级依赖与本单测无关）。
     utils_mod = types.ModuleType("gpt_researcher.retrievers.utils")
     utils_mod.check_pkg = lambda *a, **k: None
     pkg = types.ModuleType("gpt_researcher")
@@ -32,8 +30,6 @@ def _load_duckduckgo_module():
 
 class DuckduckgoNormalizeTests(unittest.TestCase):
     def setUp(self):
-        # _load_duckduckgo_module() 会向 sys.modules 写入假包与假 utils；
-        # 测试结束后恢复快照，避免污染后续需要真实 gpt_researcher.retrievers 的测试。
         self._saved = {k: v for k, v in sys.modules.items() if k.startswith("gpt_researcher")}
 
     def tearDown(self):

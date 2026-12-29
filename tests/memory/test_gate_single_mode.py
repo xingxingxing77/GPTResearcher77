@@ -1,4 +1,3 @@
-"""plan/45：逐卡判定（gate_mode=single）单测。"""
 
 from __future__ import annotations
 
@@ -93,13 +92,12 @@ async def test_single_judge_parses_true_false_and_garbage():
 
 @pytest.mark.asyncio
 async def test_single_mode_recheck_rescues_rejected_high_cards(store):
-    """逐卡全拒，但小批量补判放行一张 → 该卡被救回交付。"""
 
     async def gate(**kwargs):
         text = kwargs["messages"][1]["content"]
         if '"answerable"' in text:
             return '{"answerable": false}'
-        if "只输出 JSON 数组" in text:  # 高分被拒卡补判
+        if "只输出 JSON 数组" in text:
             return "[0]"
         return "[]"
 
@@ -122,7 +120,6 @@ async def test_single_mode_all_verdicts_fail_is_judge_failure(store):
 
 @pytest.mark.asyncio
 async def test_single_judge_multi_fact_rule_injected():
-    """plan/56：双事实题的单卡判定 prompt 必须包含"覆盖任意一个即可"的例外规则。"""
     captured = {}
 
     async def call(**kwargs):

@@ -44,10 +44,8 @@ class DetailedReport:
         self.complement_source_urls = complement_source_urls
         self.max_search_results = max_search_results
         
-        # 为本次报告生成唯一的研究 ID
         self.research_id = self._generate_research_id(query)
         
-        # 初始化研究者，可选传入 MCP 参数
         gpt_researcher_params = {
             "query": self.query,
             "query_domains": self.query_domains,
@@ -62,7 +60,6 @@ class DetailedReport:
             "complement_source_urls": self.complement_source_urls,
         }
 
-        # 若提供了 MCP 参数则加入
         if mcp_configs is not None:
             gpt_researcher_params["mcp_configs"] = mcp_configs
         if mcp_strategy is not None:
@@ -72,7 +69,6 @@ class DetailedReport:
 
         self.gpt_researcher = GPTResearcher(**gpt_researcher_params)
 
-        # 若用户指定，则覆盖 max_search_results_per_query
         if max_search_results is not None:
             self.gpt_researcher.cfg.max_search_results_per_query = int(max_search_results)
         self.existing_headers: List[Dict] = []
@@ -82,18 +78,15 @@ class DetailedReport:
             self.source_urls) if self.source_urls else set()
 
     def _generate_research_id(self, query: str) -> str:
-        """根据查询与时间戳生成唯一的研究 ID。"""
         timestamp = str(int(time.time()))
         query_hash = hashlib.md5(query.encode()).hexdigest()[:8]
         return f"detailed_{timestamp}_{query_hash}"
 
     def _render_sources(self, context, cfg) -> List[tuple[str, str]]:
-        """按生成报告时的同一渲染口径重算证据来源。"""
         return prepare_report_context(context, cfg).sources
 
     @staticmethod
     def _remap_citations(report: str, mapping: Dict[int, int]) -> str:
-        """把章节内的局部 [n] 映射为全局编号；markdown 链接不处理。"""
         if not report or not mapping:
             return report
         return re.sub(
@@ -106,7 +99,6 @@ class DetailedReport:
     def _build_global_sources(
         source_groups: List[List[tuple[str, str]]],
     ) -> tuple[List[tuple[str, str]], List[Dict[int, int]]]:
-        """按首次出现顺序去重并分配全局编号，返回全局来源与每段局部映射。"""
         global_sources: List[tuple[str, str]] = []
         seen: Dict[str, int] = {}
         mappings: List[Dict[int, int]] = []
@@ -130,7 +122,6 @@ class DetailedReport:
 
     @staticmethod
     def _strip_trailing_references(report: str) -> str:
-        """去掉章节自身追加的 References，避免拼装后被误当成全篇末尾。"""
         if not report:
             return report
         return re.sub(
@@ -187,12 +178,10 @@ class DetailedReport:
         return subtopic_reports
 
     def _hashable_context(self, input_context: List[str] | List[dict]):
-        # 将上下文转为字符串，确保可哈希（兼容来自 MCP 的字符串与字典）
         context_items = []
         
         for item in input_context:
             if isinstance(item, dict):
-                # 将字典上下文转为字符串格式
                 title = item.get("title", "No title")
                 content = item.get("body", item.get("content", ""))
                 context_str = f"Title: {title}\nContent: {content}"
@@ -228,12 +217,10 @@ class DetailedReport:
             tone=self.tone,
             complement_source_urls=self.complement_source_urls,
             source_urls=self.source_urls,
-            # 传递 MCP 配置，使后续研究者也能使用 MCP
             mcp_configs=self.gpt_researcher.mcp_configs,
             mcp_strategy=self.gpt_researcher.mcp_strategy
         )
 
-        # 将 max_search_results 覆盖传递到子主题研究者
         if self.max_search_results is not None:
             subtopic_assistant.cfg.max_search_results_per_query = int(self.max_search_results)
 
@@ -253,7 +240,6 @@ class DetailedReport:
             current_subtopic_task, parse_draft_section_titles_text, self.global_written_sections
         )
 
-        # 撰写子主题报告（图片已在主研究阶段预生成）
         subtopic_report = await subtopic_assistant.write_report(
             existing_headers=self.existing_headers,
             relevant_written_contents=relevant_contents,
@@ -301,7 +287,6 @@ class DetailedReport:
         cited = {int(number) for number in re.findall(r"\[(\d+)\](?!\()", report)}
         if any(1 <= number <= len(global_sources) for number in cited):
             return append_numbered_references(report, global_sources)
-        # 正文没有有效 [n] 时保留旧的 URL 列表，避免 detailed 完全失去来源清单
         return self.gpt_researcher.add_references(
             report, self.gpt_researcher.visited_urls
         )

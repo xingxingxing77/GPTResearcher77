@@ -1,8 +1,3 @@
-"""
-GPT Researcher 的工具调用 LLM 工具
-
-本模块基于统一的工具循环（计划 112），提供与提供商无关的工具调用能力。
-"""
 
 import inspect
 import logging
@@ -33,7 +28,6 @@ class _SearchToolArgs(BaseModel):
 
 
 def _format_search_result(raw: Any, query: str = "") -> str:
-    """把 quick_search 的原始返回整理成给模型看的文字（与原 search_tool 一致）。"""
     if raw and isinstance(raw, dict) and "results" in raw:
         lines = [f"搜索查询 '{query}' 的结果：\n\n"]
         for result in (raw.get("results") or [])[:5]:
@@ -72,7 +66,6 @@ def _args_model_from_schema(name: str, parameter_schema: Optional[Dict] = None):
 
 
 def _as_loop_tool(tool: Any) -> Any:
-    """兼容旧调用方传入的 LangChain 工具；已是循环工具（异步 run）则原样返回。"""
     if inspect.iscoroutinefunction(getattr(tool, "run", None)) and hasattr(tool, "args_schema"):
         return tool
     name = getattr(tool, "name", "tool")
@@ -118,25 +111,6 @@ async def create_chat_completion_with_tools(
     on_tool_result: Callable[[str, dict, Any], None] | None = None,
     **kwargs
 ) -> Tuple[str, List[Dict[str, Any]]]:
-    """
-    创建支持跨所有 LLM 提供商的工具调用聊天补全（一轮工具调用 + 一次最终补全）。
-
-    Args:
-        messages: 包含 role 和 content 的聊天消息列表
-        tools: 工具列表（循环工具或旧的 LangChain 工具）
-        model: 要使用的模型（来自配置）
-        temperature: 生成温度
-        max_tokens: 生成的最大 token 数
-        llm_provider: LLM 提供商名称（来自配置）
-        llm_kwargs: 其他 LLM 关键字参数
-        cost_callback: 成本统计回调函数
-        websocket: 可选的流式输出 websocket
-        on_tool_result: 每执行完一个工具调用时的回调 (工具名, 参数, 原始返回)
-        **kwargs: 其他参数
-
-    Returns:
-        (response_content, tool_calls_metadata) 元组
-    """
     loop_tools = []
     for tool in tools or []:
         try:
@@ -218,15 +192,6 @@ async def create_chat_completion_with_tools(
 
 
 def create_search_tool(search_function: Callable[[str], Dict]) -> Callable:
-    """
-    创建一个标准化的搜索工具，供开启工具调用的聊天补全使用。
-
-    Args:
-        search_function: 接收查询字符串并返回搜索结果的函数
-
-    Returns:
-        FunctionLoopTool：名称为 search_tool，说明与参数结构保持原样
-    """
     state = {"query": ""}
 
     def _search(args: dict):
@@ -259,18 +224,6 @@ def create_custom_tool(
     function: Callable,
     parameter_schema: Optional[Dict] = None
 ) -> Callable:
-    """
-    创建一个自定义工具，供开启工具调用的聊天补全使用。
-
-    Args:
-        name: 工具名称
-        description: 工具功能描述
-        function: 实际执行的函数
-        parameter_schema: 可选的函数参数 schema
-
-    Returns:
-        FunctionLoopTool：带名称、说明、参数结构与执行函数
-    """
     args_schema = _args_model_from_schema(name, parameter_schema)
 
     def _call(args: dict):
@@ -298,12 +251,6 @@ def create_custom_tool(
 
 
 def get_available_providers_with_tools() -> List[str]:
-    """
-    获取支持工具调用的 LLM 提供商列表。
-
-    Returns:
-        支持函数调用的提供商名称列表
-    """
     return [
         "openai",
         "anthropic",
@@ -315,13 +262,4 @@ def get_available_providers_with_tools() -> List[str]:
 
 
 def supports_tools(provider: str) -> bool:
-    """
-    检查给定提供商是否支持工具调用。
-
-    Args:
-        provider: LLM 提供商名称
-
-    Returns:
-        提供商支持工具调用时返回 True，否则返回 False
-    """
     return provider in get_available_providers_with_tools()

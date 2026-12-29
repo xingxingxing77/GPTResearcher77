@@ -1,10 +1,3 @@
-"""plan/99：多智能体图的任务记忆快照汇总。
-
-输入只有图内各 GPTResearcher 实例通过 ``export_task_memory`` 导出的快照字典；
-本模块只做纯数据合并（去重、重排引用编号、沿用现有上限），不读取账本、
-不调用模型、不修改入参。输出字段与 ``ResearchContext.export_task_memory``
-保持一致，供后端 ``task_memory_store`` 保存以及报告后追问、跨轮复用读取。
-"""
 
 from __future__ import annotations
 
@@ -47,7 +40,6 @@ def _content_fingerprint(text: Any) -> str:
 
 
 def _evidence_key(item: dict[str, Any]) -> tuple[str, str]:
-    """证据去重键：链接 + 内容指纹（摘句为空时退回标题）。"""
     text = item.get("excerpt")
     if not str(text or "").strip():
         text = item.get("title")
@@ -192,7 +184,6 @@ def merge_task_memory_snapshots(
     role: str = "",
     saved_at: str | None = None,
 ) -> dict[str, Any]:
-    """把初始研究与各章节研究的快照合并为一份现有格式快照。"""
     items = [snap for snap in (snapshots or []) if isinstance(snap, dict)]
     truncated = any(bool(snap.get("truncated")) for snap in items)
 

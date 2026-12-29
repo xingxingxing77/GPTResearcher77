@@ -1,4 +1,3 @@
-"""DetailedReport 全局编号 References 的回归测试。"""
 
 import pytest
 

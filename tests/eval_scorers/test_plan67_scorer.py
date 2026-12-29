@@ -1,9 +1,4 @@
 # -*- coding: utf-8 -*-
-"""plan/67 §3.2：p134 判分器 20 条人工夹具自测（不依赖真实考卷）。
-
-覆盖：S1、同句/同段/同节 S4、错实体、多实体对比、S2/S3 断点、诚实未命中、
-机制静默、编造与否认句、声明精确率（事实级/方面级）、parametric_leak、有界回答。
-"""
 from __future__ import annotations
 
 import sys
@@ -216,7 +211,6 @@ def test_20_bounded_answer_missing_marker_and_outside_entity():
 
 
 def test_21_no_declaration_section_is_not_declared():
-    """没有声明小节时，正文提到方面词不算声明（防止已答内容被误判）。"""
     res = run("报告提到 2024 年配额，但没有给出具体数值。")
     f = get(res, "F1")
     assert f["declared"] is False

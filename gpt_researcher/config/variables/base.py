@@ -89,5 +89,5 @@ class BaseConfig(TypedDict):
     IMAGE_GENERATION_MODEL: Union[str, None]
     IMAGE_GENERATION_MAX_IMAGES: int
     IMAGE_GENERATION_ENABLED: bool
-    IMAGE_GENERATION_STYLE: str  # 图片风格："dark"、"light" 或 "auto"
-    IMAGE_GENERATION_PROVIDER: str  # 图片提供商："google" 或 "modelslab"
+    IMAGE_GENERATION_STYLE: str
+    IMAGE_GENERATION_PROVIDER: str

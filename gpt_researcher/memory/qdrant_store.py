@@ -1,16 +1,4 @@
 # -*- coding: utf-8 -*-
-"""Qdrant 情景记忆存储适配器（plan/17 D3）。
-
-契约对齐 SQLite 版 EpisodicMemoryStore（plan/17 §6.2 必须显式补齐）：
-1. 同作用域同 run_id 更新：保留原逻辑编号、创建时间、最近使用时间与使用计数；
-2. 同作用域其他 run_id 但摘要指纹相同：返回 "duplicate"，不新增点；
-3. 来源去重最多十条、无有效来源不写；
-4. 使用计数、作用域删除与普通写入共用同一进程内写入锁；
-5. 向量为空/零/非有限/错维拒绝；写入结果不明按确定性编号核对，不盲重试。
-
-物理点编号由 (scope, run_id) 确定性生成；载荷保留原逻辑编号。
-首版一个后端进程一个写入者；不宣称多进程强一致性。
-"""
 
 from __future__ import annotations
 
@@ -52,24 +40,21 @@ PAYLOAD_INDEX_FIELDS = (
 
 _NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "gptr-episodic-v1")
 
-# 进程级单写入者锁：所有实例共享，覆盖写入/使用计数/删除短临界区
 _WRITE_LOCK = threading.RLock()
 
 
 class AmbiguousWriteError(RuntimeError):
-    """写入结果无法确认（核对失败）；调用方应跳过本次记忆写入。"""
+    pass
 
 
 @dataclass
 class MemoryHit:
-    """一条记忆与其词项数据。"""
 
     record: EpisodicMemoryRecord
     lexical: LexicalData | None
 
 
 def deterministic_point_id(scope: str, run_id: str) -> str:
-    """由 (scope, run_id) 生成确定性物理点编号（同一研究重试落在同一点）。"""
     return str(uuid.uuid5(_NAMESPACE, f"{scope}\x1f{run_id}"))
 
 
@@ -88,7 +73,6 @@ def _one_line(value: str) -> str:
 
 
 class QdrantEpisodicStore:
-    """Qdrant 情景记忆存储：一条记忆一个点，1024 维余弦稠密向量。"""
 
     def __init__(
         self,
@@ -100,9 +84,6 @@ class QdrantEpisodicStore:
         client: QdrantClient | None = None,
         api_key: str | None = None,
     ) -> None:
-        # 2026-11-22 plan/39：url/api_key 支持 env 默认——不传参时读
-        # MEMORY_QDRANT_URL（缺省本机 6333）与 QDRANT_API_KEY（云端集群用，
-        # 本机留空即 None），同一份代码兼容本机与云端两种后端。
         resolved_url = url or os.environ.get("MEMORY_QDRANT_URL", "http://127.0.0.1:6333")
         resolved_key = api_key if api_key is not None else (os.environ.get("QDRANT_API_KEY") or None)
         self._client = client if client is not None else QdrantClient(
@@ -114,9 +95,6 @@ class QdrantEpisodicStore:
 
 
     def _ensure_collection(self) -> None:
-        """懒建集合：初始化不联网（记忆依赖失败不影响后端存活），
-        首次使用时才建集合与索引；重复调用幂等。
-        """
         if self._ready:
             return
         if not self._client.collection_exists(self._collection):
@@ -188,7 +166,6 @@ class QdrantEpisodicStore:
     def _find_duplicate(
         self, record: EpisodicMemoryRecord
     ) -> bool:
-        """同作用域、同摘要指纹、但 run_id 不同的记录视为重复。"""
         points, _ = self._client.scroll(
             collection_name=self._collection,
             scroll_filter=rest.Filter(
@@ -213,15 +190,6 @@ class QdrantEpisodicStore:
     def upsert(
         self, record: EpisodicMemoryRecord, lexical: LexicalData | None = None
     ) -> str:
-        """写入一条记忆；同 run_id 更新，同摘要哈希跨研究跳过。
-
-        Returns:
-            "written" 或 "duplicate"。
-
-        Raises:
-            ValueError: 向量或来源校验失败。
-            AmbiguousWriteError: 写入异常且按确定性编号核对仍无法确认。
-        """
         self._validate_vector(record)
         self._ensure_collection()
         point_id = deterministic_point_id(record.scope, record.run_id)
@@ -232,7 +200,6 @@ class QdrantEpisodicStore:
             existing = self._get_point(point_id)
             if existing is not None:
                 payload = self._payload_from_record(record, lexical)
-                # 同研究更新：保留旧逻辑编号、创建时间、使用计数与最近使用时间
                 payload["memory_id"] = existing.payload["memory_id"]
                 payload["created_at"] = existing.payload["created_at"]
                 payload["use_count"] = existing.payload.get("use_count", 0)
@@ -316,7 +283,6 @@ class QdrantEpisodicStore:
     def search_candidates(
         self, *, scope: str, embedding_model: str, limit: int | None = None
     ) -> list[MemoryHit]:
-        """返回同 scope、同模型、active 的全部候选，按创建时间稳定排序。"""
         self._ensure_collection()
         hits = self._scroll_candidates(scope, embedding_model)
         return hits if limit is None else hits[:limit]
@@ -324,7 +290,6 @@ class QdrantEpisodicStore:
     def get_by_memory_id(
         self, memory_id: str, *, scope: str | None = None
     ) -> MemoryHit | None:
-        """按逻辑编号取单条（写入核对与使用计数使用）。"""
         self._ensure_collection()
         must: list[Any] = [
             rest.FieldCondition(key="memory_id", match=rest.MatchValue(value=memory_id))
@@ -343,9 +308,6 @@ class QdrantEpisodicStore:
     def find_kept_memory(
         self, *, scope: str, run_id: str, summary_hash: str
     ) -> MemoryHit | None:
-        """写入后取"实际保留或写入"的记忆：
-        先按确定性点编号（同 run 更新）取；无则按跨研究同摘要指纹取（duplicate 场景）。
-        """
         self._ensure_collection()
         hit = self._hit_from_point_or_none(deterministic_point_id(scope, run_id))
         if hit is not None:
@@ -377,9 +339,8 @@ class QdrantEpisodicStore:
 
     @dataclass
     class RecallSnapshot:
-        """一次召回的读取段快照：稠密预候选 + 词项候选（同一状态）。"""
 
-        dense: list[tuple[EpisodicMemoryRecord, float]]  # (record, 余弦得分)
+        dense: list[tuple[EpisodicMemoryRecord, float]]
         candidates: list[MemoryHit]
 
     def snapshot_for_recall(
@@ -390,7 +351,6 @@ class QdrantEpisodicStore:
         query_vector: list[float],
         dense_limit: int = 50,
     ) -> "QdrantEpisodicStore.RecallSnapshot":
-        """短读段：在同一把写入锁内取得稠密预候选与词项候选快照。"""
         self._ensure_collection()
         scope_filter = rest.Filter(
             must=[
@@ -404,7 +364,6 @@ class QdrantEpisodicStore:
         with _WRITE_LOCK:
             dense: list[tuple[EpisodicMemoryRecord, float]] = []
             if query_vector:
-                # 嵌入失败（空向量）时跳过稠密查询，关键词路继续（降级语义）
                 try:
                     response = self._client.query_points(
                         collection_name=self._collection,
@@ -461,7 +420,6 @@ class QdrantEpisodicStore:
 
 
     def mark_used(self, ids: list[str]) -> None:
-        """命中后更新最近使用时间与次数；以明确目标值幂等写入。"""
         if not ids:
             return
         self._ensure_collection()
@@ -506,7 +464,6 @@ class QdrantEpisodicStore:
         return int(result.count)
 
     def delete_scope(self, scope: str) -> int:
-        """删除指定 scope 的全部记忆，返回删除条数。"""
         self._ensure_collection()
         with _WRITE_LOCK:
             total = self.count(scope=scope)

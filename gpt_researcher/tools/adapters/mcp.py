@@ -1,4 +1,3 @@
-"""计划 112：把 MCP 服务器返回的工具包成循环工具。"""
 
 from __future__ import annotations
 

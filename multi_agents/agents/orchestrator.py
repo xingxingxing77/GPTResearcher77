@@ -2,7 +2,6 @@ import os
 import time
 import datetime
 from langgraph.graph import StateGraph, END
-# from langgraph.checkpoint.memory import MemorySaver
 from .utils.views import emit_progress
 from gpt_researcher.events import (
     EventKind,
@@ -49,7 +48,6 @@ from . import \
 
 
 class ChiefEditorAgent:
-    """负责管理与协调编辑任务的智能体。"""
 
     def __init__(self, task: dict, websocket=None, stream_output=None, tone=None, headers=None):
         self.task = task
@@ -61,7 +59,6 @@ class ChiefEditorAgent:
         self.output_dir = self._create_output_directory()
 
     def _generate_task_id(self):
-        # 目前基于时间，但可以是任意唯一标识
         return int(time.time())
 
     def _create_output_directory(self):
@@ -86,10 +83,8 @@ class ChiefEditorAgent:
     def _create_workflow(self, agents):
         workflow = StateGraph(ResearchState)
 
-        # 为每个智能体添加节点
         workflow.add_node("browser", agents["research"].run_initial_research)
         workflow.add_node("planner", agents["editor"].plan_research)
-        # 并行研究
         workflow.add_node("researcher", agents["editor"].run_parallel_research)
         workflow.add_node("writer", agents["writer"].run)
         workflow.add_node("fact_checker", agents["fact_checker"].run)
@@ -110,14 +105,12 @@ class ChiefEditorAgent:
         workflow.set_entry_point("browser")
         workflow.add_edge('publisher', END)
 
-        # 人工审核环节：接受则继续研究，否则退回重规划；轮数上限由 max_plan_revisions 控制（null = 不限制）
         workflow.add_conditional_edges(
             'human',
             self._route_human_feedback,
             {"accept": "researcher", "revise": "planner"}
         )
 
-        # 事实核查循环——由 task.max_fact_check_revisions 限制轮数
         workflow.add_conditional_edges(
             'fact_checker',
             self._route_fact_check,
@@ -130,13 +123,11 @@ class ChiefEditorAgent:
         return route_human_feedback(review, max_plan_revisions)
 
     def _route_fact_check(self, state):
-        """事实核查循环的分流裁判：通过则进可视化，否则退回写作。"""
         max_fact_check_revisions = self.task.get(
             "max_fact_check_revisions", DEFAULT_MAX_FACT_CHECK_REVISIONS)
         return route_fact_check(state, max_fact_check_revisions)
 
     def init_research_team(self):
-        """初始化并创建研究团队的工作流。"""
         agents = self._initialize_agents()
         return self._create_workflow(agents)
 
@@ -151,15 +142,6 @@ class ChiefEditorAgent:
     注意它不做单任务去重或幂等。
     """
     async def run_research_task(self, task_id=None):
-        """
-        编译并执行多智能体图，返回最终状态 dict（报告在 report 字段）。
-
-        Args:
-            task_id（可选）：要运行的任务 ID。
-
-        Returns:
-            Dict: 最终图状态，报告文本在 "report" 字段。
-        """
         research_team = self.init_research_team()
         chain = research_team.compile()
 

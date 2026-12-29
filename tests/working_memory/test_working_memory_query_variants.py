@@ -1,4 +1,3 @@
-"""plan/64：no_evidence 规则型查询变体单测。"""
 
 from __future__ import annotations
 

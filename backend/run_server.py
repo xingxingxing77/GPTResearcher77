@@ -1,15 +1,9 @@
 #!/usr/bin/env python3
-"""
-GPT-Researcher 后端服务启动脚本
-
-运行本脚本即可启动研究 API 服务。
-"""
 
 import uvicorn
 import os
 import sys
 
-# 将 backend 目录加入 Python 路径
 backend_dir = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, backend_dir)
 

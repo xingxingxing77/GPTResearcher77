@@ -1,4 +1,3 @@
-"""E4：情景记忆接线、注入与边界测试。"""
 
 from __future__ import annotations
 
@@ -137,7 +136,6 @@ def test_prefix_memory_string_and_list():
     prefixed = conductor._prefix_memory(text)
     list_prefixed = conductor._prefix_memory(["a", "b"])
 
-    # 2026-12-27：记忆块包进背景区（<background_context>），不占编号、不进 References
     assert prefixed.startswith("<background_context>")
     assert "<background_context>\n来源：https://memory.example/1" in prefixed
     assert "[记忆]" in prefixed
@@ -219,7 +217,6 @@ def test_agent_disabled_does_not_create_db(monkeypatch, tmp_path):
 
 
 def test_agent_enabled_creates_manager_without_sqlite(monkeypatch, tmp_path):
-    """D4：存储迁移到 Qdrant——启用记忆时创建管理器，不再创建 SQLite 文件。"""
     from gpt_researcher import GPTResearcher
 
     monkeypatch.setenv("MEMORY_ENABLED", "true")
@@ -235,7 +232,6 @@ def test_agent_enabled_creates_manager_without_sqlite(monkeypatch, tmp_path):
 
 
 def test_agent_survives_unreachable_memory_dependencies(monkeypatch):
-    """记忆依赖不可达不影响后端初始化（懒接线，故障在首次使用时降级）。"""
     from gpt_researcher import GPTResearcher
 
     monkeypatch.setenv("MEMORY_ENABLED", "true")
@@ -291,7 +287,6 @@ async def test_write_episodic_memory_swallows_manager_exception_and_traces():
 
 
 def test_agent_invalid_db_path_ignored_by_qdrant_wiring(monkeypatch, tmp_path):
-    """SQLite 路径配置不再影响 Qdrant 接线：非法路径不再禁用记忆。"""
     from gpt_researcher import GPTResearcher
 
     handler = FakeJsonHandler()
@@ -335,7 +330,6 @@ def test_prefix_memory_injects_gap_note_with_docs():
 
 
 def test_prefix_memory_skips_memory_block_when_url_already_in_context():
-    """同开检查回归：记忆摘要指向的地址已在本轮上下文里时，不再重复注入同地址记忆块。"""
     conductor = ResearchConductor(FakeResearcher())
     conductor._memory_docs = [memory_doc("https://web.example/1")]
     text = "来源：https://web.example/1\n标题：网页\n内容：网页内容\n"

@@ -1,4 +1,3 @@
-"""Optional[str] 环境变量转换的回归测试（issue #1899）。"""
 from typing import Optional, Union
 
 import pytest

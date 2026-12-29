@@ -1,4 +1,3 @@
-"""E1：EpisodicMemoryStore 的 SQLite 行为测试。"""
 
 from __future__ import annotations
 

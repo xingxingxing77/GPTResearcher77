@@ -1,4 +1,3 @@
-"""计划 106 审查修复：直接传 websocket 的兼容、图片消息类型、日志落盘与时间线。"""
 
 from __future__ import annotations
 
@@ -34,7 +33,6 @@ from gpt_researcher.events.sinks import TaskJsonLogSink, frontend_payload  # noq
 
 @pytest.mark.asyncio
 async def test_direct_websocket_caller_still_gets_progress(monkeypatch, tmp_path):
-    """没有任务总线时，直接传 websocket 的调用者仍应收到进度消息。"""
     monkeypatch.setenv("MEMORY_ENABLED", "false")
     monkeypatch.setenv("TAVILY_API_KEY", "")
     monkeypatch.chdir(tmp_path)
@@ -201,13 +199,11 @@ async def test_run_agent_with_custom_logs_handler_as_websocket_does_not_double_r
         websocket=handler,
         logs_handler=handler,
     )
-    # 前端只收到一次，日志文件也只记一次
     logs = [p for p in raw.sent if p.get("content") == "starting_research"]
     assert len(logs) == 1
     data = json.loads(Path(handler.log_file).read_text(encoding="utf-8"))
     recorded = [e for e in data["events"] if e.get("data", {}).get("content") == "starting_research"]
     assert len(recorded) == 1
-    # 时间线写在与日志文件同目录
     timeline_path = Path(websocket_manager.timeline_path_for(handler.log_file))
     assert timeline_path.is_file()
 

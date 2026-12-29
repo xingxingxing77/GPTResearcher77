@@ -1,4 +1,3 @@
-"""plan/46：受控兜底单卡捷径单测。"""
 
 from __future__ import annotations
 
@@ -71,9 +70,9 @@ def make_manager(store, judge, score=5.0, partial_fallback=True):
 async def test_partial_fallback_delivers_single_card(store):
     async def gate(**kwargs):
         text = kwargs["messages"][1]["content"]
-        if '"answerable"' in text:  # 单卡捷径判定
+        if '"answerable"' in text:
             return '{"answerable": true}'
-        return "[]"  # 批量判定全拒
+        return "[]"
 
     result = await make_manager(store, gate).recall(PARTIAL_QUERY)
     assert result.memory_ids == ["m1"]
@@ -104,7 +103,7 @@ async def test_partial_fallback_skips_low_score(store):
 
     result = await make_manager(store, gate, score=3.0).recall(PARTIAL_QUERY)
     assert result.memory_ids == []
-    assert calls["answerable"] == 0  # 低分不触发单卡判定
+    assert calls["answerable"] == 0
 
 
 @pytest.mark.asyncio

@@ -6,7 +6,7 @@ import logging
 
 try:
     from ...tools.adapters.search import ErrorSignalMixin, RetrieverNotConfigured
-except ImportError:  # 直接按文件路径加载时（既有回归测试）的最小兜底
+except ImportError:
     class RetrieverNotConfigured(Exception):
         def __init__(self, retriever="", hint=""):
             self.retriever, self.hint = retriever, hint
@@ -41,16 +41,8 @@ except ImportError:  # 直接按文件路径加载时（既有回归测试）的
 
 
 class BingSearch(ErrorSignalMixin):
-    """
-    Bing 搜索检索器
-    """
 
     def __init__(self, query, query_domains=None):
-        """
-        初始化 BingSearch 对象
-        Args:
-            query:
-        """
         self.query = query
         self.query_domains = query_domains or None
         self.api_key = self.get_api_key()
@@ -58,22 +50,12 @@ class BingSearch(ErrorSignalMixin):
         self._reset_outcome()
 
     def get_api_key(self):
-        """
-        获取 Bing 的 API key
-        Returns:
-
-        """
         api_key = os.environ.get("BING_API_KEY")
         if not api_key:
             raise RetrieverNotConfigured("bing", "BING_API_KEY")
         return api_key
 
     def search(self, max_results=7) -> list[dict[str]]:
-        """
-        搜索查询
-        Returns:
-
-        """
         self._reset_outcome()
         print("正在用查询 {0} 搜索……".format(self.query))
         """适用于使用 Bing API 的通用互联网搜索查询。"""
@@ -84,7 +66,6 @@ class BingSearch(ErrorSignalMixin):
             'Ocp-Apim-Subscription-Key': self.api_key,
             'Content-Type': 'application/json'
         }
-        # TODO: 增加对查询域名的支持
         params = {
             "responseFilter": "Webpages",
             "q": self.query,
@@ -112,7 +93,6 @@ class BingSearch(ErrorSignalMixin):
             self.logger.warning(f"查询 {self.query} 未找到任何搜索结果")
             return self._empty()
 
-        # 将结果归一化为与其他搜索 API 一致的格式
         search_response = []
         for result in results:
             url = result.get("url", "")

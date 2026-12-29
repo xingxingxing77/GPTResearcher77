@@ -15,7 +15,6 @@ NO_FEEDBACK_TOKENS = frozenset({
 
 
 def is_no_feedback(text) -> bool:
-    """判断人工反馈是否明确表示“无反馈”，只做整句精确匹配。"""
     if not isinstance(text, str):
         return False
     normalized = text.strip().lower().strip("。.!！?？ ")
@@ -23,7 +22,7 @@ def is_no_feedback(text) -> bool:
 
 
 class MaxPlanRevisionsExceededError(RuntimeError):
-    """人工反馈次数超过配置的规划上限时抛出。"""
+    pass
 
 
 def route_human_feedback(review, max_plan_revisions=DEFAULT_MAX_PLAN_REVISIONS):

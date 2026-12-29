@@ -1,4 +1,3 @@
-"""D6 补强：门控级年份规则与 LLM 可答性判定测试。"""
 
 from __future__ import annotations
 
@@ -110,7 +109,6 @@ async def test_year_gate_keeps_matching_and_unyeared_queries(store):
     result = await make_manager(store, year_gate=True).recall("2025年诺奖成果是什么")
     assert result.memory_ids == ["m1"]
 
-    # 查询无年份 → 不启用年份门控
     result = await make_manager(store, year_gate=True).recall("量子隧穿研究是什么")
     assert result.memory_ids == ["m1"]
 
@@ -162,7 +160,6 @@ async def test_llm_gate_drops_rejected_candidates(store):
     )
 
     async def judge(**kwargs):
-        # 按内容判定：拒绝含"储能"的候选（与送入顺序无关）
         import re
 
         text = kwargs["messages"][1]["content"]
@@ -199,7 +196,6 @@ async def test_llm_gate_fail_open_on_error_and_bad_json(store):
 
 @pytest.mark.asyncio
 async def test_llm_gate_fail_closed_on_timeout(store, monkeypatch):
-    """plan/31：判定超时（非解析失败）→ fail-closed 空返回。"""
     import asyncio
 
     from gpt_researcher.memory import episodic_memory as episodic
@@ -219,7 +215,6 @@ async def test_llm_gate_fail_closed_on_timeout(store, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_llm_gate_fail_closed_on_exception_keeps_parse_fail_open(store):
-    """plan/31：接口异常/超时 → 空返回；解析失败仍 fail-open。"""
     seed(store, make_record("m1", "储能", "新型储能装机规模"))
 
     async def boom(**kwargs):
@@ -262,7 +257,6 @@ async def test_gates_run_before_top_k(store):
         seed(store, make_record(f"m{i}", f"储能{i}", f"新型储能装机规模{i}"))
 
     async def judge(**kwargs):
-        # 全部通过（按送入数量原样批准）
         import re
 
         text = kwargs["messages"][1]["content"]
@@ -297,7 +291,6 @@ async def test_multifact_coverage_adds_second_evidence(store):
 
 @pytest.mark.asyncio
 async def test_multifact_coverage_cannot_override_judge_rejection(store):
-    """plan/42：判定明确拒绝的卡不许被覆盖加回（80 无关题误召回根因）。"""
     seed(
         store,
         make_record("m1", "日本核电占比", "2040 年核电占比约两成"),
@@ -315,7 +308,7 @@ async def test_multifact_coverage_cannot_override_judge_rejection(store):
             m = re.match(r"\[(\d+)\] (.*)", line)
             if m and "2040 年核电占比" in m.group(2):
                 idx = int(m.group(1))
-        return f"[{idx}]"  # 只放行 m1；m2 被判定拒绝
+        return f"[{idx}]"
 
     result = await make_manager(
         store, llm_gate=True, judge=gate, multifact_coverage=True
