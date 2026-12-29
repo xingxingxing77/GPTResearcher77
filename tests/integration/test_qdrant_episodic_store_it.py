@@ -1,9 +1,3 @@
-"""主链路集成测试：真实 Qdrant 容器上的情景记忆存储与混合召回。
-
-用 Testcontainers 临时拉起 qdrant/qdrant:v1.19.0（与 docker-compose 固定版本一致），
-验证：建集合与载荷索引（含 memory_id）、写入/去重/检索/按编号取回/使用计数/作用域删除，
-以及 EpisodicMemoryManager 在真实 Qdrant 上完成混合召回并交付记忆。
-"""
 
 from __future__ import annotations
 
@@ -45,12 +39,10 @@ def _record(memory_id: str, *, scope: str = "it-scope", vector=None, **overrides
 
 @pytest.fixture(scope="module")
 def qdrant_container():
-    """启动一次性 Qdrant 容器；中件层不可用时直接显式失败（不静默跳过）。"""
     from testcontainers.core.container import DockerContainer
     from testcontainers.core.wait_strategies import LogMessageWaitStrategy
 
     container = DockerContainer("qdrant/qdrant:v1.19.0").with_exposed_ports(6333, 6334)
-    # 必须先设等待策略再 start()：容器启动后端口映射才可查（CI 与环境一致用日志就绪）
     container.waiting_for(
         LogMessageWaitStrategy(
             ".*Actix runtime found; starting in Actix runtime.*"
@@ -88,7 +80,6 @@ def test_store_creates_payload_indexes_including_memory_id(store):
 def test_upsert_search_get_mark_used_and_delete_scope(store):
     assert store.upsert(_record("m1"), build_lexical_data("查询-m1", "摘要-m1")) == "written"
     assert store.upsert(_record("m2"), build_lexical_data("查询-m2", "摘要-m2")) == "written"
-    # 同摘要哈希的另一次研究应被判重跳过
     assert (
         store.upsert(
             _record("m3", run_id="run-other", summary_hash="hash-m1"),

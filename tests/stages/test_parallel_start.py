@@ -1,4 +1,3 @@
-"""计划 114 任务 2：选角色与研究同时进行。"""
 
 from __future__ import annotations
 
@@ -18,7 +17,6 @@ from golden_harness import build_web_researcher  # noqa: E402
 def _make_researcher(monkeypatch):
     monkeypatch.setenv("MEMORY_ENABLED", "false")
     monkeypatch.setenv("TAVILY_API_KEY", "")
-    # 计划 116 阶段二 A 后默认不再选角色；这些用例量的是计划 114 的并行/取消行为，显式开回选角色。
     monkeypatch.setenv("ROLE_SELECTION", "on")
     return build_web_researcher(monkeypatch, agent=None, role=None)
 

@@ -1,4 +1,3 @@
-"""plan/95：缺口语义复用单测。"""
 
 from __future__ import annotations
 
@@ -27,7 +26,6 @@ def _doc(url: str, title: str, content: str) -> SourceDocument:
     return SourceDocument(url=url, title=title, content=content, origin=Origin.WEB)
 
 
-# ------------------------------------------------------------------ 纯函数
 
 
 def test_chunk_evidence_text_limits() -> None:
@@ -92,7 +90,6 @@ def test_semantic_switch_default_on() -> None:
     assert SEMANTIC_REUSE_MAX_EVIDENCE == 20
 
 
-# ------------------------------------------------------------------ 研究流程语义复用
 
 
 class _FakeEmbeddings:
@@ -303,7 +300,6 @@ def test_conductor_semantic_reuse_gap_cap() -> None:
 
 
 def test_chunk_evidence_text_keeps_single_line_markdown_heading_body() -> None:
-    """同开检查回归：单行 "# 标题 正文" 不能整行被删，否则正文全丢、被误判弱证据。"""
     text = "（复用自上一轮研究 r1，抓取日期 2026-12-25）\n# 某记录 正文事实：不采用化学漂白。"
     chunks = chunk_evidence_text(text)
     assert any("正文事实：不采用化学漂白" in c for c in chunks)

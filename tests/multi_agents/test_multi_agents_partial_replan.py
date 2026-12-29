@@ -1,4 +1,3 @@
-"""局部重规划：已研究章节跳过、渲染按章节顺序、提示词保留未点名章节。"""
 import asyncio
 import os
 import sys
@@ -16,7 +15,6 @@ def test_existing_sections_are_skipped():
         "research_data": {"A": "draft-a", "B": "draft-b"},
         "task": {"query": "q"},
     }
-    # 全部章节已有草稿 → 不触发任何章节子图，返回空更新
     assert asyncio.run(EditorAgent().run_parallel_research(state)) == {"research_data": {}}
 
 

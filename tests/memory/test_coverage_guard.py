@@ -1,4 +1,3 @@
-"""plan/42：多事实覆盖补卡守卫与关系型词表单测。"""
 
 from __future__ import annotations
 

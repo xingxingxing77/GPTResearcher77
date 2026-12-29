@@ -1,4 +1,3 @@
-"""报告 PDF 导出的文件名/目录卫生测试（#1718）。"""
 
 import sys
 import types
@@ -10,7 +9,6 @@ from backend import utils as backend_utils
 
 
 def _install_fake_md2pdf(monkeypatch, fake_md2pdf):
-    """把 md2pdf / md2pdf.core 换成假模块，退出测试时由 monkeypatch 还原。"""
     mono = types.ModuleType("md2pdf")
     core = types.ModuleType("md2pdf.core")
     core.md2pdf = fake_md2pdf

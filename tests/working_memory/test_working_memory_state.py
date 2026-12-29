@@ -1,4 +1,3 @@
-"""plan/61 P0：工作记忆状态机与证据台账单测。"""
 
 from __future__ import annotations
 
@@ -44,7 +43,7 @@ def test_link_evidence_dedup_and_ledger() -> None:
     )
     entry = rc.begin_sub_query("子查询 C")
     rc.link_evidence(entry.query_id, docs)
-    rc.link_evidence(entry.query_id, docs)  # 重复挂载不重复计数
+    rc.link_evidence(entry.query_id, docs)
 
     assert entry.evidence_refs == [d.citation_id for d in docs]
     assert len(rc.state.evidence) == 2
@@ -69,7 +68,6 @@ def test_evidence_linked_to_explicit_query_only() -> None:
 
 
 def test_default_record_sub_query_stays_pending() -> None:
-    """开关关闭时旧路径仍只登记 pending，不产生证据台账。"""
     rc = ResearchContext(core_query="q")
     entry = rc.record_sub_query("子查询 E")
     assert entry.status == "pending"

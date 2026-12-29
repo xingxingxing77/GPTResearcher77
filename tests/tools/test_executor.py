@@ -1,4 +1,3 @@
-"""计划 107 任务 3：运行上下文、执行器与预算记录。"""
 
 from __future__ import annotations
 
@@ -174,7 +173,6 @@ async def test_run_many_honors_concurrency_limit_and_keeps_order():
 
 @pytest.mark.asyncio
 async def test_executor_event_args_are_json_serializable_for_object_args():
-    """同开检查回归：memory.write 的参数是 RunSnapshot 等对象，事件数据必须可 JSON 序列化。"""
     import json
 
     from gpt_researcher.memory.memory_models import RunSnapshot

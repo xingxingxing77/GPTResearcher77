@@ -90,6 +90,8 @@ jobs:
           python -m compileall -q \
             gpt_researcher backend multi_agents deep_agents evals scripts tests \
             main.py cli.py setup.py
+      - name: 注释门禁（禁止新增文档字符串与普通注释）
+        run: python scripts/check_comment_sync.py
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}

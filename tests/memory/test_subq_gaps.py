@@ -1,4 +1,3 @@
-"""plan/47：复合题分解与缺口表达单测。"""
 
 from __future__ import annotations
 
@@ -77,7 +76,7 @@ class Routing:
         if "覆盖核对员" in system:
             self.coverage_calls += 1
             return self.coverage
-        return "[0, 1]"  # 判定：全放行
+        return "[0, 1]"
 
 
 def make_manager(store, gate, subq_gaps=True, gate_complement_mode="current"):
@@ -137,7 +136,6 @@ async def test_recall_reports_gaps_for_uncovered_subquestion(store):
 
 @pytest.mark.asyncio
 async def test_recall_no_gaps_when_switch_off(store):
-    """缺口开关关闭且复查为旧行为时，不做任何拆分。"""
     gate = Routing()
     result = await make_manager(store, gate, subq_gaps=False).recall(QUERY)
     assert result.gaps == []
@@ -146,7 +144,6 @@ async def test_recall_no_gaps_when_switch_off(store):
 
 @pytest.mark.asyncio
 async def test_cplus_mode_decomposes_for_gate(store):
-    """plan/52：c_plus 模式在判定期拆分一次（缺口开关关闭也拆分，供复查用）。"""
     gate = Routing()
     result = await make_manager(
         store, gate, subq_gaps=False, gate_complement_mode="c_plus"

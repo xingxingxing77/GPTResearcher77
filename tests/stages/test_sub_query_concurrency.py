@@ -1,4 +1,3 @@
-"""计划 113 任务 3：子查询并发上限与 RunContext 配置读取。"""
 
 from __future__ import annotations
 

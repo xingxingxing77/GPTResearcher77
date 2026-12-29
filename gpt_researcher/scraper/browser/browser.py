@@ -19,12 +19,6 @@ from urllib.parse import urljoin, urlparse
 
 
 def _is_pdf_url(url: str) -> bool:
-    """当 ``url`` 指向 PDF 时返回 True。
-
-    只检查路径部分，避免查询串/锚点掩盖扩展名（形如
-    ``https://host/doc.pdf?sig=...`` 的签名 CDN/S3 链接非常常见），
-    并采用不区分大小写的判断，因为 ``.PDF`` 同样是合法后缀。
-    """
     if not url:
         return False
     return urlparse(url).path.lower().endswith(".pdf")
@@ -44,7 +38,7 @@ class BrowserScraper:
                            "Chrome/128.0.0.0 Safari/537.36")
         self.driver = None
         self.use_browser_cookies = False
-        self._import_selenium()  # 仅在用到时导入，避免不必要的依赖
+        self._import_selenium()
         self.cookie_filename = f"{self._generate_random_string(8)}.pkl"
 
     def scrape(self) -> tuple:
@@ -64,7 +58,6 @@ class BrowserScraper:
             print(f"抓取过程中出错：{str(e)}")
             print("完整堆栈：")
             print(traceback.format_exc())
-            # 返回空内容，使失败被丢弃，而不是把错误文本当成页面正文传给下游。
             return "", [], ""
         finally:
             if self.driver:
@@ -94,7 +87,6 @@ class BrowserScraper:
                 "需要 Selenium 但尚未安装。安装说明见上方错误信息。") from e
 
     def setup_driver(self) -> None:
-        # print(f"正在初始化 {self.selenium_web_browser} 驱动……")
 
         options_available = {
             "chrome": ChromeOptions,
@@ -113,7 +105,7 @@ class BrowserScraper:
                 self.driver = webdriver.Firefox(options=options)
             elif self.selenium_web_browser == "safari":
                 self.driver = webdriver.Safari(options=options)
-            else:  # chrome
+            else:
                 if platform == "linux" or platform == "linux2":
                     options.add_argument("--disable-dev-shm-usage")
                     options.add_argument("--remote-debugging-port=9222")
@@ -124,7 +116,6 @@ class BrowserScraper:
             if self.use_browser_cookies:
                 self._load_browser_cookies()
 
-            # print(f"{self.selenium_web_browser.capitalize()} 驱动初始化成功。")
         except Exception as e:
             print(f"初始化 {self.selenium_web_browser} 驱动失败：{str(e)}")
             print("完整堆栈：")
@@ -132,7 +123,6 @@ class BrowserScraper:
             raise
 
     def _load_saved_cookies(self):
-        """在访问目标 URL 前加载已保存的 cookie"""
         cookie_file = Path(self.cookie_filename)
         if cookie_file.exists():
             cookies = pickle.load(open(self.cookie_filename, "rb"))
@@ -142,7 +132,6 @@ class BrowserScraper:
             print("未找到已保存的 cookie。")
 
     def _load_browser_cookies(self):
-        """直接从浏览器加载 cookie"""
         try:
             import browser_cookie3
         except ImportError:
@@ -163,7 +152,6 @@ class BrowserScraper:
             self.driver.add_cookie({'name': cookie.name, 'value': cookie.value, 'domain': cookie.domain})
 
     def _cleanup_cookie_file(self):
-        """删除 cookie 文件"""
         cookie_file = Path(self.cookie_filename)
         if cookie_file.exists():
             try:
@@ -174,11 +162,9 @@ class BrowserScraper:
             print("没有可删除的 cookie 文件。")
 
     def _generate_random_string(self, length):
-        """生成指定长度的随机字符串"""
         return "".join(random.choices(string.ascii_letters + string.digits, k=length))
 
     def _get_domain(self):
-        """从 URL 中提取域名"""
         from urllib.parse import urlparse
 
         """从 URL 获取域名，并去除开头的 'www'"""
@@ -186,16 +172,13 @@ class BrowserScraper:
         return domain[4:] if domain.startswith("www.") else domain
 
     def _visit_google_and_save_cookies(self):
-        """在访问目标 URL 前先访问 Google 并保存 cookie"""
         try:
             self.driver.get("https://www.google.com")
-            time.sleep(2)  # 等待 cookie 写入
+            time.sleep(2)
 
-            # 将 cookie 保存到文件
             cookies = self.driver.get_cookies()
             pickle.dump(cookies, open(self.cookie_filename, "wb"))
 
-            # print("Google cookie 保存成功。")
         except Exception as e:
             print(f"访问 Google 并保存 cookie 失败：{str(e)}")
             print("完整堆栈：")
@@ -237,22 +220,19 @@ class BrowserScraper:
         return text, image_urls, title
 
     def _scroll_to_bottom(self):
-        """滚动到页面底部以加载全部内容"""
         last_height = self.driver.execute_script("return document.body.scrollHeight")
         while True:
             self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-            time.sleep(2)  # 等待内容加载
+            time.sleep(2)
             new_height = self.driver.execute_script("return document.body.scrollHeight")
             if new_height == last_height:
                 break
             last_height = new_height
 
     def _scroll_to_percentage(self, ratio: float) -> None:
-        """滚动到页面的指定百分比位置"""
         if ratio < 0 or ratio > 1:
             raise ValueError("百分比应在 0 到 1 之间")
         self.driver.execute_script(f"window.scrollTo(0, document.body.scrollHeight * {ratio});")
 
     def _add_header(self) -> None:
-        """向网页注入一个悬浮层"""
         self.driver.execute_script(open(f"{FILE_DIR}/browser/js/overlay.js", "r").read())

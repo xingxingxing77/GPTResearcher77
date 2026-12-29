@@ -1,8 +1,3 @@
-"""plan/103：工作记忆稳定性与退化边界单测。
-
-覆盖：任务记忆块节选/截断说明、三档缺失说法、无密钥不提供工具、回退补全额度、
-任务记忆存储损坏先备份、task_memory_status 五种取值、四组形状无关夹具。
-"""
 
 from __future__ import annotations
 
@@ -282,7 +277,6 @@ def test_corrupt_task_memory_store_is_backed_up_and_rebuilt(tmp_path) -> None:
 
 def test_unreadable_store_path_is_not_treated_as_corruption(tmp_path) -> None:
     store_mod = _backend_module("server.task_memory_store")
-    # 路径是目录：读不出，但不是 JSON 损坏，不应触发改名备份
     store = store_mod.TaskMemoryStore(tmp_path)
 
     async def run() -> None:

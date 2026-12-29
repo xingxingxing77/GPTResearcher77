@@ -1,7 +1,3 @@
-"""GPT Researcher 的 LLM 工具。
-
-本模块提供通过统一接口与各类 LLM 提供商交互的工具函数。
-"""
 from __future__ import annotations
 
 import logging
@@ -26,15 +22,6 @@ from .validators import Subtopics
 
 
 def get_llm(llm_provider: str, **kwargs):
-    """获取一个 LLM 提供商实例。
-
-    Args:
-        llm_provider: LLM 提供商名称（如 'openai'、'anthropic'）。
-        **kwargs: 传给提供商的其他关键字参数。
-
-    Returns:
-        为指定提供商配置好的 GenericLLMProvider 实例。
-    """
     from gpt_researcher.llm_provider import GenericLLMProvider
     return GenericLLMProvider.from_provider(llm_provider, **kwargs)
 
@@ -105,20 +92,6 @@ async def construct_subtopics(
     prompt_family: type[PromptFamily] | PromptFamily = PromptFamily,
     **kwargs
 ) -> list:
-    """
-    让 LLM 生成并结构化校验子主题，返回 Subtopics 对象；失败时原样退回传入的 subtopics。
-
-    Args:
-        task (str): 主任务或主题。
-        data (str): 用于提供上下文的附加数据。
-        config: 配置设置。
-        subtopics (list, optional): 已有的子主题，默认为 []。
-        prompt_family (PromptFamily): 提示词家族
-        **kwargs: 其他关键字参数。
-
-    Returns:
-        Subtopics: 解析后的子主题模型；异常时原样返回传入的 subtopics。
-    """
     try:
         from ..tools.model_gateway import ModelGateway, ModelTier
 

@@ -1,26 +1,4 @@
 #!/usr/bin/env python3
-"""
-Test script for MCP integration in GPT Researcher
-
-This script tests two MCP integration scenarios:
-1. Web Search MCP (Tavily) - News and general web search queries
-2. GitHub MCP - Code repository and technical documentation queries
-
-Both tests verify:
-- MCP server connection and tool usage
-- Research execution with default optimal settings
-- Report generation with MCP data
-
-Prerequisites:
-1. Install GPT Researcher: pip install gpt-researcher
-2. Install MCP servers:
-   - Web Search: npm install -g tavily-mcp
-   - GitHub: npm install -g @modelcontextprotocol/server-github
-3. Set up environment variables:
-   - GITHUB_PERSONAL_ACCESS_TOKEN: Your GitHub Personal Access Token
-   - OPENAI_API_KEY: Your OpenAI API key
-   - TAVILY_API_KEY: Your Tavily API key
-"""
 
 import asyncio
 import logging
@@ -29,18 +7,14 @@ from typing import Dict, List, Any
 
 import pytest
 
-# Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Get API keys from environment variables
 GITHUB_TOKEN = os.environ.get("GITHUB_PERSONAL_ACCESS_TOKEN")
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY")
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY")
 
-# Test configuration using environment variables
 def get_mcp_config():
-    """Get MCP configuration with environment variables."""
     return [
         {
             "name": "tavily",
@@ -53,7 +27,6 @@ def get_mcp_config():
     ]
 
 def get_github_mcp_config():
-    """Get GitHub MCP configuration with environment variables."""
     return [
         {
             "name": "github",
@@ -66,7 +39,6 @@ def get_github_mcp_config():
     ]
 
 def setup_environment():
-    """Validate required environment variables."""
     required_vars = {
         "GITHUB_PERSONAL_ACCESS_TOKEN": GITHUB_TOKEN,
         "OPENAI_API_KEY": OPENAI_API_KEY,
@@ -95,17 +67,14 @@ def setup_environment():
 @pytest.mark.live
 @pytest.mark.asyncio
 async def test_web_search_mcp():
-    """Test MCP integration with web search (Tavily) for news and general topics."""
     print("\n🌐 Testing Web Search MCP Integration")
     print("=" * 50)
     
     try:
         from gpt_researcher import GPTResearcher
         
-        # Create web search MCP configuration
         mcp_configs = get_mcp_config()
         
-        # Create researcher with web search query
         query = "What is the latest updates in the NBA playoffs?"
         researcher = GPTResearcher(
             query=query,
@@ -116,21 +85,18 @@ async def test_web_search_mcp():
         print(f"🔧 MCP servers configured: {len(mcp_configs)} (Tavily)")
         print(f"📝 Query: {query}")
         
-        # Conduct research - should use fast strategy by default
         print("🚀 Starting web search research...")
         context = await researcher.conduct_research()
         
         print(f"📊 Web search research completed!")
         print(f"📈 Context collected: {len(str(context)) if context else 0} chars")
         
-        # Generate a brief report
         print("📝 Generating report...")
         report = await researcher.write_report()
         
         print(f"✅ Report generated successfully!")
         print(f"📄 Report length: {len(report)} characters")
         
-        # Save test report
         filename = "../test_web_search_mcp_report.md"
         with open(filename, "w", encoding="utf-8") as f:
             f.write(f"# Test Report: Web Search MCP Integration\n\n")
@@ -141,7 +107,6 @@ async def test_web_search_mcp():
         
         print(f"💾 Test report saved to: {filename}")
         
-        # Print summary
         print(f"\n📋 Web Search MCP Test Summary:")
         print(f"   • News query processed successfully")
         print(f"   • Context gathered: {len(str(context)):,} chars")
@@ -159,17 +124,14 @@ async def test_web_search_mcp():
 @pytest.mark.live
 @pytest.mark.asyncio
 async def test_github_mcp():
-    """Test MCP integration with GitHub for code-related queries."""
     print("\n🐙 Testing GitHub MCP Integration")
     print("=" * 50)
     
     try:
         from gpt_researcher import GPTResearcher
         
-        # Create GitHub MCP configuration
         mcp_configs = get_github_mcp_config()
         
-        # Create researcher with code-related query
         query = "What are the key features and implementation of React's useState hook? How has it evolved in recent versions?"
         researcher = GPTResearcher(
             query=query,
@@ -180,21 +142,18 @@ async def test_github_mcp():
         print(f"🔧 MCP servers configured: {len(mcp_configs)} (GitHub)")
         print(f"📝 Query: {query}")
         
-        # Conduct research - should use fast strategy by default
         print("🚀 Starting GitHub code research...")
         context = await researcher.conduct_research()
         
         print(f"📊 GitHub research completed!")
         print(f"📈 Context collected: {len(str(context)) if context else 0} chars")
         
-        # Generate a brief report
         print("📝 Generating report...")
         report = await researcher.write_report()
         
         print(f"✅ Report generated successfully!")
         print(f"📄 Report length: {len(report)} characters")
         
-        # Save test report
         filename = "../test_github_mcp_report.md"
         with open(filename, "w", encoding="utf-8") as f:
             f.write(f"# Test Report: GitHub MCP Integration\n\n")
@@ -205,7 +164,6 @@ async def test_github_mcp():
         
         print(f"💾 Test report saved to: {filename}")
         
-        # Print summary
         print(f"\n📋 GitHub MCP Test Summary:")
         print(f"   • Code query processed successfully")
         print(f"   • Context gathered: {len(str(context)):,} chars")
@@ -221,31 +179,25 @@ async def test_github_mcp():
         return False
 
 async def main():
-    """Main test function."""
     print("🚀 Testing MCP Integration with GPT Researcher")
     print("=" * 50)
     
-    # Check environment setup
     if not setup_environment():
         print("\n❌ Environment setup failed. Please check your configuration.")
         return
     
     print("✅ Environment setup complete")
     
-    # Track test results
     test_results = []
     
-    # Run Web Search MCP test
     print("\n🌐 Running Web Search MCP Test (Tavily)")
     result1 = await test_web_search_mcp()
     test_results.append(("Web Search MCP", result1))
     
-    # Run GitHub MCP test
     print("\n🐙 Running GitHub MCP Test")
     result2 = await test_github_mcp()
     test_results.append(("GitHub MCP", result2))
     
-    # Summary
     print("\n📊 Test Results Summary")
     print("=" * 30)
     

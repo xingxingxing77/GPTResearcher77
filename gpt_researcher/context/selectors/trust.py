@@ -1,10 +1,3 @@
-"""可信度选择器（M3）：收编原 stages/curator.py 的 SourceCurator。
-
-语义与旧实现逐字对齐（契约 C14/C16）：
-- LLM 对来源整体重排，输入是拼接后的上下文文本（不是结构化条目——
-  LLM 重写的条目没有可靠的账本映射，结构化推迟到 M4 渲染层，决策 D11）；
-- 任何失败（LLM 异常 / JSON 解析失败）→ 返回原始输入（fail-open）。
-"""
 
 from __future__ import annotations
 
@@ -20,7 +13,6 @@ __all__ = ["TrustSelector"]
 
 
 class TrustSelector:
-    """LLM 来源重排（原 SourceCurator.curate_sources 的等价迁移）。"""
 
     name = "trust"
 
@@ -46,16 +38,6 @@ class TrustSelector:
         self.events = events
 
     async def curate(self, query: str, source_data: Any, max_results: int = 10) -> Any:
-        """LLM 重排来源；失败退回原始 source_data（fail-open，契约 C14）。
-
-        Args:
-            query: 研究查询。
-            source_data: 拼接后的来源上下文（str）或来源列表，原样进入提示词。
-            max_results: 保留的优质来源上限。
-
-        Returns:
-            LLM 解析出的来源列表（预期含 Title/Content/Source 键）；失败时为原 source_data。
-        """
         events = self.events or get_event_bus()
         events.progress(
             "research_plan",

@@ -1,4 +1,3 @@
-"""上下文管理包：数据模型、账本、选择链、打包器、压缩实现。"""
 
 from .compression import ContextCompressor
 from .context_model import Assembly, Origin, Purpose, SourceDocument, TaskState

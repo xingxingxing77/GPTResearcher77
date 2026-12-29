@@ -258,7 +258,6 @@ def test_route_structured_boundaries_and_repeat():
             {"location": "section:章节A", "claim": "不同措辞 999", "severity": "critical"}
         ],
     }
-    # 同一 location 但 claim 归一化不同，不按重复问题处理
     assert decide_fact_route(repeated_different_claim, 3) == "revise"
     same = {
         **base,

@@ -10,10 +10,8 @@ from fastapi.responses import JSONResponse, FileResponse
 from gpt_researcher.document.document import DocumentLoader
 from gpt_researcher import GPTResearcher
 try:
-    # 从仓库根目录导入时（如 pytest）走 backend 包路径
     from backend.utils import write_md_to_pdf, write_md_to_word, write_text_to_md
 except ImportError:
-    # 以 backend/ 为工作目录启动 uvicorn 时走顶层路径
     from utils import write_md_to_pdf, write_md_to_word, write_text_to_md
 from pathlib import Path
 from datetime import datetime
@@ -32,7 +30,6 @@ from .task_memory_store import (
     save_task_memory_snapshot,
 )
 
-# 导入聊天智能体
 try:
     import sys
     backend_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,10 +45,6 @@ _LOG_WRITE_INTERVAL_S = 0.5
 
 
 class CustomLogsHandler:
-    """自定义处理器，用于捕获研究过程中的流式日志。
-
-    日志状态常驻内存，写盘按 0.5 秒节流；flush() 强制写出完整文件。
-    """
     def __init__(self, websocket, task: str):
         self.logs = []
         self.websocket = websocket
@@ -74,7 +67,6 @@ class CustomLogsHandler:
         self._pending_drain = None
         os.makedirs("outputs", exist_ok=True)
         self._write()
-        # 第一条事件立即落盘（兼容旧行为），之后在窗口内合并
         self._last_write = 0.0
 
     def _write(self) -> None:
@@ -100,8 +92,6 @@ class CustomLogsHandler:
     它不是普通连接对象，人类反馈等需要收消息的路径不能直接拿它当 socket 用。
     """
     async def send_json(self, data: Dict[str, Any]) -> None:
-        """把流式事件写入 JSON 日志文件，并在有真实连接时转发给前端。"""
-        # 报告正文分块直发时，先把事件总线队列里待发的进度发完，保证顺序与旧行为一致。
         pending = getattr(self, "_pending_drain", None)
         if pending is not None and data.get("type") == "report":
             try:
@@ -113,7 +103,6 @@ class CustomLogsHandler:
         self.record(data)
 
     def record(self, data: Dict[str, Any]) -> None:
-        """只落盘、不转发（供事件总线订阅者调用）。"""
         if data.get('type') == 'logs':
             self._data['events'].append({
                 "timestamp": datetime.now().isoformat(),
@@ -126,7 +115,6 @@ class CustomLogsHandler:
         self._maybe_write()
 
     def log_event(self, event_type: str, data: Dict[str, Any]) -> None:
-        """把结构化 trace 事件写入本任务 JSON（同步，供任务级 ContextVar 使用）。"""
         self._data['events'].append({
             "timestamp": datetime.now().isoformat(),
             "type": event_type,
@@ -136,7 +124,6 @@ class CustomLogsHandler:
         self._maybe_write()
 
     def update_content(self, key: str, value: Any) -> None:
-        """更新本任务 JSON 的 content 区（同步，立即写盘）。"""
         self._data['content'][key] = value
         self._dirty = True
         self._write()
@@ -146,9 +133,7 @@ class Researcher:
     def __init__(self, query: str, report_type: str = "research_report"):
         self.query = query
         self.report_type = report_type
-        # 为本次研究任务生成唯一 ID
         self.research_id = f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{hash(query)}"
-        # 使用研究 ID 初始化日志处理器
         self.logs_handler = CustomLogsHandler(None, self.research_id)
         self.researcher = GPTResearcher(
             query=query,
@@ -157,31 +142,26 @@ class Researcher:
         )
 
     async def research(self) -> dict:
-        """执行研究并返回生成文件的路径"""
         await self.researcher.conduct_research()
         report = await self.researcher.write_report()
         
-        # 生成文件
         sanitized_filename = sanitize_filename(f"task_{int(time.time())}_{self.query}")
         file_paths = await generate_report_files(report, sanitized_filename)
         
-        # 获取 CustomLogsHandler 创建的 JSON 日志路径
         json_relative_path = os.path.relpath(self.logs_handler.log_file)
         
         return {
             "output": {
-                **file_paths,  # Include PDF, DOCX, and MD paths
+                **file_paths,
                 "json": json_relative_path
             }
         }
 
 def sanitize_filename(filename: str) -> str:
-    # 拆分为各部分
     prefix, timestamp, *task_parts = filename.split('_')
     task = '_'.join(task_parts)
     task_hash = hashlib.md5(task.encode('utf-8', errors='ignore')).hexdigest()[:10]
             
-    # 重新拼接并清理文件名
     sanitized = f"{prefix}_{timestamp}_{task_hash}"
     return re.sub(r"[^\w\s-]", "", sanitized).strip()
 
@@ -207,10 +187,8 @@ async def handle_start_command(websocket, data: str, manager):
         print("错误：缺少 task 或 report_type")
         return
 
-    # 创建带 websocket 与 task 的日志处理器
     logs_handler = CustomLogsHandler(websocket, task)
     try:
-        # 用查询初始化日志内容
         await logs_handler.send_json({
             "query": task,
             "sources": [],
@@ -273,7 +251,6 @@ async def handle_start_command(websocket, data: str, manager):
                 logger.warning("保存任务记忆快照 %s 失败（不影响报告）：%s", memory_id, exc)
         report = str(report)
         file_paths = await generate_report_files(report, sanitized_filename)
-        # 将 JSON 日志路径加入 file_paths
         file_paths["json"] = os.path.relpath(logs_handler.log_file)
         await send_file_paths(websocket, file_paths)
     finally:
@@ -281,16 +258,13 @@ async def handle_start_command(websocket, data: str, manager):
 
 
 async def handle_human_feedback(data: str):
-    feedback_data = json.loads(data[14:])  # Remove "human_feedback" prefix
+    feedback_data = json.loads(data[14:])
     print(f"收到人工反馈：{feedback_data}")
-    # TODO: 增加将反馈转发给相应智能体或更新研究状态的逻辑
 
 
 async def handle_chat_command(websocket, data: str):
-    """处理来自 WebSocket 的聊天指令。"""
     try:
-        # 解析聊天数据——格式为 "chat {json_data}"
-        json_str = data[5:].strip()  # Remove "chat " prefix
+        json_str = data[5:].strip()
         chat_data = json.loads(json_str)
         
         message = chat_data.get("message", "")
@@ -300,7 +274,6 @@ async def handle_chat_command(websocket, data: str):
         session_id = chat_data.get("session_id")
         conversation_id = chat_data.get("conversation_id")
         
-        # 若只提供了 message，则转换为 messages 格式
         if message and not messages:
             messages = [{"role": "user", "content": message}]
         
@@ -312,7 +285,6 @@ async def handle_chat_command(websocket, data: str):
             })
             return
         
-        # 检查 ChatAgentWithMemory 是否可用
         if ChatAgentWithMemory is None:
             await websocket.send_json({
                 "type": "chat",
@@ -329,7 +301,6 @@ async def handle_chat_command(websocket, data: str):
             research_id, session_id
         )
 
-        # 基于报告上下文（以及本次研究的任务记忆）创建聊天智能体
         chat_agent = ChatAgentWithMemory(
             report=report,
             config_path="default",
@@ -338,7 +309,6 @@ async def handle_chat_command(websocket, data: str):
         )
         chat_agent.conversation_id = conversation_id
         
-        # 处理聊天
         response_content, tool_calls_metadata = await chat_agent.chat(messages, websocket)
         
         metadata = {}
@@ -350,7 +320,6 @@ async def handle_chat_command(websocket, data: str):
         if short_term_status:
             metadata["short_term_memory_status"] = short_term_status
 
-        # 通过 WebSocket 回传响应
         await websocket.send_json({
             "type": "chat",
             "content": response_content,
@@ -415,7 +384,6 @@ def update_environment_variables(config: Dict[str, str]):
 
 
 def normalize_upload_filename(filename: str) -> str:
-    """将 multipart 头里按 latin-1 解码的 UTF-8 文件名还原。"""
     try:
         return filename.encode("latin-1").decode("utf-8")
     except (UnicodeEncodeError, UnicodeDecodeError):
@@ -497,7 +465,6 @@ async def handle_websocket_communication(websocket, manager):
                 if data == "ping":
                     await websocket.send_text("pong")
                 elif running_task and not running_task.done():
-                    # 若已有任务在运行，则丢弃新请求
                     logger.warning(
                         f"任务运行期间收到新请求。请求预览：{data[: min(20, len(data))]}……"
                     )
@@ -508,7 +475,6 @@ async def handle_websocket_communication(websocket, manager):
                             "output": "已有任务正在运行，请稍候。",
                         }
                     )
-                # 先去空白再判断前缀，使指令识别更统一
                 elif data.strip().startswith("start"):
                     logger.info(f"正在处理 start 命令")
                     running_task = run_long_running_task(

@@ -1,4 +1,3 @@
-"""计划 108 任务 1：模型调用统一入口与旧入口封装。"""
 
 from __future__ import annotations
 

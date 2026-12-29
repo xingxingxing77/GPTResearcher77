@@ -1,4 +1,3 @@
-"""计划 114 任务 4：MCP 预热与规划同时进行。"""
 
 from __future__ import annotations
 

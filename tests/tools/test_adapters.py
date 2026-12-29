@@ -1,4 +1,3 @@
-"""计划 107 任务 4：搜索、抓取、记忆三类适配器。"""
 
 from __future__ import annotations
 

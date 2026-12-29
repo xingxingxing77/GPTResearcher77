@@ -1,4 +1,3 @@
-"""人工反馈记忆：human 节点写历史、planner 拼进提示词、null 上限不报错。"""
 import asyncio
 import os
 import sys
@@ -32,7 +31,6 @@ def test_null_limit_never_raises():
 
 
 class _FakeSocket:
-    """模拟 CustomLogsHandler：外层负责发，内层 websocket 负责收。"""
 
     class websocket:
         @staticmethod
@@ -57,7 +55,7 @@ async def _collect_prompt_and_review():
 def test_prompt_lists_sections_as_chips():
     prompt, out = asyncio.run(_collect_prompt_and_review())
     assert "- 章节A" in prompt and "- 章节B" in prompt
-    assert out["human_feedback"] is None  # “无”被归一为接受
+    assert out["human_feedback"] is None
     assert out["human_feedback_history"] == []
 
 

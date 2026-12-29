@@ -1,8 +1,3 @@
-"""GPT Researcher 的研究执行工序。
-
-本模块提供 ResearchConductor 类，负责管理与协调研究流程，
-包括查询规划、网络搜索与上下文汇聚。
-"""
 
 import asyncio
 import hashlib
@@ -82,7 +77,6 @@ from .recovery import WorkingMemorySettings
 
 
 def _wm_settings(researcher) -> WorkingMemorySettings:
-    """取研究者已建好的开关对象；测试里的假研究者没有 run_ctx 时按 cfg 现算。"""
     run_ctx = getattr(researcher, "run_ctx", None)
     wm = getattr(run_ctx, "wm", None)
     if isinstance(wm, WorkingMemorySettings):
@@ -91,7 +85,6 @@ def _wm_settings(researcher) -> WorkingMemorySettings:
 
 
 def _max_sub_query_concurrency(researcher) -> int:
-    """取子查询并发上限；优先用 RunContext 上已读好的值，测试替身按 cfg 兜底。"""
     run_ctx = getattr(researcher, "run_ctx", None)
     value = getattr(run_ctx, "max_sub_query_concurrency", None)
     if value is None:
@@ -102,7 +95,6 @@ def _max_sub_query_concurrency(researcher) -> int:
 
 
 def research_parallel_enabled(cfg) -> bool:
-    """计划 114 整包开关：RESEARCH_PARALLEL=off 时回到五项依次执行。"""
     value = getattr(cfg, "research_parallel", None)
     if value is None:
         value = os.getenv("RESEARCH_PARALLEL", "on")
@@ -110,25 +102,21 @@ def research_parallel_enabled(cfg) -> bool:
 
 
 def _chunk_key(doc: SourceDocument) -> tuple[int | None, str]:
-    """渲染去重键：(来源编号, 片段文字的 md5)；与标题、地址等无关字段无关。"""
     content = getattr(doc, "content", "") or ""
     citation_id = getattr(doc, "citation_id", None)
     return (citation_id, hashlib.md5(content.encode("utf-8")).hexdigest())
 
 
-# plan/62：按 asyncio 子任务隔离的检索错误桶（None = 未开启工作记忆）
 _RETRIEVAL_ERRORS: ContextVar[list[dict] | None] = ContextVar(
     "gptr_retrieval_errors", default=None
 )
 
-# plan110：按子查询隔离的检索结局（(检索器名, ToolResult) 列表）
 _SEARCH_OUTCOMES: ContextVar[list | None] = ContextVar(
     "gptr_search_outcomes", default=None
 )
 
 
 def _legacy_retriever_signal(retriever_cls) -> bool:
-    """plan/110 回滚口径：只有升级前声明 error_signal 的检索器算“能报失败”。"""
     if hasattr(retriever_cls, "legacy_error_signal"):
         return bool(retriever_cls.legacy_error_signal)
     return bool(getattr(retriever_cls, "error_signal", False))
@@ -142,7 +130,6 @@ def _summarize_retrieval_error(err: dict) -> str:
 
 
 def _summarize_retriever_result(result) -> str:
-    """把一次检索工具结果的硬失败归纳成短串（用于 retrieval_errors）。"""
     meta = getattr(result, "meta", None) or {}
     last_error = meta.get("last_error")
     if isinstance(last_error, dict) and last_error:
@@ -243,7 +230,6 @@ facet_index 从 0 开始；covered_by 是子查询编号（从 1 开始）；cov
 def build_plan_merged_prompt(
     max_queries: int, today: str, search_results, query: str = ""
 ) -> str:
-    """按计划 115 第 8.2 节拼合并规划提示词。"""
     reference_section = ""
     reference_usage = ""
     if search_results:
@@ -269,21 +255,15 @@ _FACET_MAX_CHARS = 120
 _FACET_MAX_COUNT = 12
 _KEYWORD_MAX_COUNT = 8
 _SUPPLEMENT_MAX = 2
-# plan/68：覆盖检查等待上限。报告 99 实测成功跑 15.2–41.5s，60s 在 16 个 on 跑里
-# 掐掉 4 个（思考模型尾部延迟，非并发问题）；120s ≈ 已见成功最大值的 3 倍，
-# 超时样本的真实耗时未知，赌输了由 plan/68 主判据拦截回滚。回滚：改回 60。
 _PLAN_COVERAGE_TIMEOUT_S = 120
-# plan/71：计划覆盖调用与核对调用共用 65536 输出上限（思考模型 8192 会被思考吃满、正文为空）。
 _PLAN_COVERAGE_MAX_TOKENS = 65536
 
 
 def _normalize_query_text(text: str) -> str:
-    """查询归一化：去空白与常见标点，用于"方面原文是否已是现有查询"的判等。"""
     return re.sub(r"[\s，。、；;：:？?！!（）()《》\"'“”‘’\-—_.·]+", "", text or "")
 
 
 def _sanitize_facet_text(text: str) -> tuple[str, str]:
-    """源头把关：方面过长先按问句取首段，仍超长截到上限；返回 (文本, 原因)。"""
     text = (text or "").strip()
     if len(text) <= _FACET_MAX_CHARS:
         return text, ""
@@ -294,7 +274,6 @@ def _sanitize_facet_text(text: str) -> tuple[str, str]:
 
 
 def _is_usable_facet_text(text: str) -> bool:
-    """方面原文能否当查询：非空且不只剩标点（不做任何词表/指代预判）。"""
     return bool(_normalize_query_text(text))
 
 
@@ -318,7 +297,6 @@ def _is_duplicate_query(candidate: str, existing: list[str], threshold: float = 
 
 
 def _fallback_facets(query: str) -> list[FacetStatus]:
-    """LLM 覆盖检查失败时的规则降级：按问句切分方面（补充由兜底层统一生成）。"""
     parts = [p.strip() for p in re.split(r"[？?；;]", query or "") if p.strip()]
     if not parts:
         parts = [(query or "").strip()]
@@ -338,11 +316,6 @@ def _backfill_supplements(
     planned_sub_queries: list[str],
     supplements: list[str],
 ) -> list[str]:
-    """plan/65 r2 通用兜底：未覆盖方面直接用**方面原文**当补充查询。
-
-    不识别年份/指标/实体，不设任何词表；补不齐的交给账本与报告声明。
-    返回兜底原因列表。
-    """
     reasons: list[str] = []
     planned_norm = {_normalize_query_text(q) for q in planned_sub_queries}
     supplement_norm = {_normalize_query_text(q) for q in supplements}
@@ -356,7 +329,6 @@ def _backfill_supplements(
             continue
         norm = _normalize_query_text(candidate)
         if norm in planned_norm:
-            # 方面原文与某条计划查询等价：链接过去，不新增查询。
             for index, query in enumerate(planned_sub_queries):
                 if _normalize_query_text(query) == norm:
                     facet.covered_by = [index + 1]
@@ -384,10 +356,6 @@ def _backfill_supplements(
 def _parse_plan_coverage(
     raw: str, planned_sub_queries: list[str]
 ) -> tuple[list[FacetStatus], list[str], list[str], int] | None:
-    """解析覆盖检查 JSON；结构不合法时返回 None（由调用方降级）。
-
-    返回 (facets, supplements, backfill_reasons, dropped_facets)。
-    """
     try:
         parsed = json_repair.loads(raw)
     except Exception:
@@ -488,35 +456,17 @@ def _parse_plan_coverage(
 
 
 class ResearchConductor:
-    """管理与协调研究流程。
-
-    该类负责主要研究工作流，包括规划研究查询、执行网络搜索、
-    管理 MCP 检索器，以及从各类来源汇聚上下文。
-
-    Attributes:
-        researcher: 所属的 GPTResearcher 实例。
-        logger: 用于记录研究事件的 logger。
-        json_handler: JSON 日志处理器。
-    """
 
     def __init__(self, researcher):
-        """初始化 ResearchConductor。
-
-        Args:
-            researcher: 拥有该执行器的 GPTResearcher 实例。
-        """
         self.researcher = researcher
         self.logger = logging.getLogger('research')
         self.json_handler = get_task_json_handler()
         self._run_id = ""
         self._memory_docs: list = []
-        # plan/49：复合题缺口（来自 RecallResult.gaps）注入研究上下文，避免编造。
         self._memory_gaps: list = []
         self._not_configured_warned: set[str] = set()
         self._last_plan_merged_reason = ""
         self._last_warmup_search_results = []
-        # 多源（MCP）检索编排：策略/缓存/冗余判定自 M5 起剥离到 retrieval 层，
-        # 权威实例挂在 researcher 上（GPTResearcher.multi_source），此处不另建
 
     def _is_top_level(self) -> bool:
         if getattr(self.researcher, "_memory_is_sub_research", False):
@@ -548,7 +498,6 @@ class ResearchConductor:
         return getattr(self.researcher, "fetch_coordinator", None)
 
     def _warn_retriever_not_configured(self, outcomes: list) -> None:
-        """全部检索器未配置时发警告；同一检索器一次任务只发一条。"""
         events = self._events()
         warned = getattr(self, "_not_configured_warned", None)
         if warned is None:
@@ -583,7 +532,6 @@ class ResearchConductor:
         return result
 
     async def _recall_memory(self) -> None:
-        """顶层研究开始时召回一次情景记忆，并入账为 Origin.MEMORY。"""
         self._run_id = uuid4().hex
         self._memory_docs = []
         self._memory_gaps = []
@@ -612,15 +560,6 @@ class ResearchConductor:
         self._memory_docs = added or documents
 
     def _prefix_memory(self, data):
-        """把历史背景资料放到最终上下文之前的背景区（不编号、不进 References）。
-
-        2026-12-27：长期记忆摘要与资料缺口说明统一包进 <background_context> 背景区，
-        渲染层把它们单独渲染、不占 [n] 编号、不进 sources/References；正文只能把它
-        当作背景线索提及。措辞改为中性的“历史背景资料”，不把内部说法写进报告。
-
-        同 URL 去重：记忆摘要所依据的来源地址已经出现在本次上下文里时，不再重复
-        注入该记忆块（来源正文已在场，避免同一地址在上下文出现两次）。
-        """
         gap_note = ""
         if self._memory_gaps:
             items = "；".join(str(g)[:120] for g in self._memory_gaps[:5])
@@ -652,7 +591,6 @@ class ResearchConductor:
         memory_inner = "\n\n".join(parts)
         if not memory_inner:
             return data
-        # 2026-12-27：背景区包标记；渲染层据此把它移出证据区、不编号、不进 References。
         memory_text = (
             f"{BACKGROUND_OPEN}\n{memory_inner}\n{BACKGROUND_CLOSE}"
         )
@@ -663,13 +601,6 @@ class ResearchConductor:
         return data
 
     async def _rank_evidence_relevance(self, context_text: str) -> str:
-        """2026-12-27：本轮网页/文档证据做一次相关度排行（重排分高到低 + 最低纳入标准）。
-
-        只作用于证据区：背景区（<background_context>）保留在最前、不参与排行；
-        排序/剔除台账写进任务日志 context.evidence_relevance；耗时走 span 只记录。
-        开关 EVIDENCE_RELEVANCE=off 回滚；无重排客户端或解析不干净时原样返回。
-        失败回退原序、不剔除，保证不误删证据。
-        """
         if not evidence_relevance_enabled(getattr(self.researcher, "cfg", None)):
             return context_text
         rerank = getattr(self.researcher, "evidence_rerank", None)
@@ -686,7 +617,7 @@ class ResearchConductor:
                 new_text, outcome = await rank_context_text(
                     context_text, self.researcher.query, rerank
                 )
-        except Exception as exc:  # noqa: BLE001 —— 排行失败不得影响研究交付
+        except Exception as exc:  # noqa: BLE001
             self.logger.warning("证据相关度排行异常，保持原序：%s", exc)
             return context_text
         payload = {
@@ -708,7 +639,6 @@ class ResearchConductor:
     async def _write_episodic_memory(
         self, context_text: str, source_urls: list[str] | None = None
     ) -> None:
-        """顶层研究收尾写一条情景记忆；无来源或非顶层时跳过。"""
         manager = getattr(self.researcher, "episodic_memory", None)
         if manager is None or not self._is_top_level():
             return
@@ -774,7 +704,6 @@ class ResearchConductor:
     async def _check_plan_coverage(
         self, query: str, planned_sub_queries: list[str]
     ) -> tuple[list[FacetStatus], list[str], dict]:
-        """plan/65 r2：一次 FAST_LLM 覆盖检查；失败也走方面原文兜底并记三态账。"""
         cfg = self.researcher.cfg
         prompt = (
             f"{_PLAN_COVERAGE_PROMPT}\n\n原始任务：{query}\n"
@@ -880,7 +809,6 @@ class ResearchConductor:
         return facets, supplements, meta
 
     async def _warmup_search(self, query, query_domains=None):
-        """预热搜索一次（首检索器），供规划作参考并写入搜索缓存。"""
         events = self._events()
         events.emit(
             EventKind.PROGRESS,
@@ -943,29 +871,20 @@ class ResearchConductor:
                 cfg=self.researcher.cfg,
                 parent_query=self.researcher.parent_query,
                 report_type=self.researcher.report_type,
-                # 调用花费记账
                 cost_callback=self.researcher.add_costs,
-                # 检索器类名列表
-                retriever_names=retriever_names,  # Pass retriever names for MCP optimization
+                retriever_names=retriever_names,
                 **self.researcher.kwargs
             )
         self.logger.info(f"研究大纲已规划：{outline}")
         return outline
 
     async def plan_research(self, query, query_domains=None):
-        """做一次首检索器预热搜索，并返回后续逐个检索用的子查询列表。
-        Args:
-            query: 原始查询
-        Returns:
-            查询列表
-        """
         search_results = await self._warmup_search(query, query_domains)
         self.logger.info(f"已获得初始搜索结果：{len(search_results)} 条")
         self._emit_planning_progress()
         return await self._plan_outline_from_results(query, search_results, query_domains)
 
     async def _plan_merged(self, query, search_results, max_queries: int):
-        """计划 115：一次调用产出方面、子查询与覆盖关系；失败返回 None 并记原因。"""
         cfg = self.researcher.cfg
         today = datetime.now(timezone.utc).strftime("%Y年%m月%d日")
         prompt = build_plan_merged_prompt(
@@ -1048,14 +967,12 @@ class ResearchConductor:
         }
 
     def start_memory_recall(self) -> asyncio.Task | None:
-        """起后台召回；非顶层或没开记忆时返回 None。"""
         manager = getattr(self.researcher, "episodic_memory", None)
         if manager is None or not self._is_top_level():
             return None
         return asyncio.create_task(self._recall_memory())
 
     async def research_facet_texts(self, texts: list[str], query_domains) -> dict[str, str]:
-        """plan/117：按方面原文补查一次（复用子查询流程，并发上限沿用子查询配置）。"""
         if not texts:
             return {}
         ctx = self.researcher.research_context
@@ -1066,7 +983,7 @@ class ResearchConductor:
             try:
                 content = await self._process_sub_query(text, [], query_domains or [])
                 return content or ""
-            except Exception as exc:  # noqa: BLE001 —— 单个方面失败不拖累其它方面
+            except Exception as exc:  # noqa: BLE001
                 self.logger.warning("方面补查失败（%s）：%s", text[:40], exc)
                 return ""
 
@@ -1087,15 +1004,11 @@ class ResearchConductor:
         if getattr(self.researcher, "agent", None):
             events.progress("agent_generated", self.researcher.agent)
 
-        # 智能体/角色选择只由 GPTResearcher.conduct_research 负责（含 _log_event 埋点），
-        # 本方法经其调用，进入时必然已就绪——不再重复 choose_agent 分支（M5 清理）
 
-        # 检查是否配置了 MCP 检索器
         has_mcp_retriever = any(is_mcp_retriever(r) for r in self.researcher.retrievers)
         if has_mcp_retriever:
             self.logger.info("已配置 MCP 检索器，将用于标准研究流程")
 
-        # 根据来源类型执行研究
         if self.researcher.source_urls:
             self.logger.info("使用提供的来源 URL")
             research_data = await self._get_context_by_urls(self.researcher.source_urls)
@@ -1119,7 +1032,6 @@ class ResearchConductor:
                 self.researcher.vector_store.load(document_data)
 
             research_data = await self._get_context_by_web_search(self.researcher.query, document_data, self.researcher.query_domains)
-        # 混合搜索：同时包含本地文档与网络来源
         elif self.researcher.report_source == ReportSource.Hybrid.value:
             if self.researcher.document_urls:
                 document_data = await OnlineDocumentLoader(self.researcher.document_urls).load()
@@ -1127,8 +1039,6 @@ class ResearchConductor:
                 document_data = await DocumentLoader(self.researcher.cfg.doc_path).load()
             if self.researcher.vector_store:
                 self.researcher.vector_store.load(document_data)
-            # 本地文档与网络两条链路互相独立，因此并发执行；
-            # visited_urls 仍会在两者间去重。
             docs_context, web_context = await asyncio.gather(
                 self._get_context_by_web_search(self.researcher.query, document_data, self.researcher.query_domains),
                 self._get_context_by_web_search(self.researcher.query, [], self.researcher.query_domains),
@@ -1141,7 +1051,7 @@ class ResearchConductor:
                 connection_string=os.getenv("AZURE_CONNECTION_STRING")
             )
             azure_files = await azure_loader.load()
-            document_data = await DocumentLoader(azure_files).load()  # Reuse existing loader
+            document_data = await DocumentLoader(azure_files).load()
             research_data = await self._get_context_by_web_search(self.researcher.query, document_data)
             
         elif self.researcher.report_source == ReportSource.LangChainDocuments.value:
@@ -1156,16 +1066,12 @@ class ResearchConductor:
         elif self.researcher.report_source == ReportSource.LangChainVectorStore.value:
             research_data = await self._get_context_by_vectorstore(self.researcher.query, self.researcher.vector_store_filter)
 
-        # 对来源进行排序与筛选
         self.researcher.research_context.set_result(research_data)
         if self.researcher.cfg.curate_sources:
             self.logger.info("正在筛选来源")
             curated = await self.researcher.research_context.trust_curate(
                 self.researcher.query, research_data
             )
-            # curate_sources() 返回带 Title/Content/Source 键的 List[dict]。
-            # 统一转为 str，避免下游代码（如 "\n".join、.split()、len()）
-            # 因 researcher.context 不是字符串而报错。
             if isinstance(curated, list):
                 self.researcher.research_context.set_result("\n\n".join(
                     "Title: {title}\nContent: {content}\nSource: {source}".format(
@@ -1183,8 +1089,6 @@ class ResearchConductor:
             recall_task = None
         memory_free = self.researcher.research_context.text_view()
         final_context = self._prefix_memory(memory_free)
-        # 2026-12-27：本轮检索到的网页/文档做一次相关度排行（重排分高到低 + 最低纳入
-        # 标准），只影响证据区，背景区保留在最前；失败回退原序不剔除。
         final_context = await self._rank_evidence_relevance(final_context)
         if final_context != memory_free:
             self.researcher.research_context.set_result(final_context)
@@ -1202,13 +1106,11 @@ class ResearchConductor:
         return self.researcher.context
 
     async def conduct_research(self):
-        """运行 GPT Researcher 执行研究"""
         if self.json_handler:
             self.json_handler.update_content("query", self.researcher.query)
 
         self.logger.info(f"开始研究查询：{self.researcher.query}")
 
-        # 在研究开始时记录当前启用的检索器
         retriever_names = [retriever_name(r) for r in self.researcher.retrievers]
         self.logger.info(f"启用的检索器：{retriever_names}")
 
@@ -1225,7 +1127,6 @@ class ResearchConductor:
                 await asyncio.gather(recall_task, return_exceptions=True)
 
     async def _get_context_by_urls(self, urls):
-        """抓取并压缩给定 URL 的上下文"""
         self.logger.info(f"正在从 URL 获取上下文：{urls}")
         
         new_search_urls = await self._get_new_urls(urls)
@@ -1243,7 +1144,6 @@ class ResearchConductor:
         )
         return format_context_items(assembly.items, top_n=DEFAULT_WEB_MAX_RESULTS)
 
-    # 其他方法可参照此方式补充日志……
 
     """
     面向用户自带向量库的来源路径：先调用 plan_research 生成子查询，并（非子主题报告时）
@@ -1254,16 +1154,9 @@ class ResearchConductor:
     未拼接的列表，而不是单个上下文字符串。
     """
     async def _get_context_by_vectorstore(self, query, filter: dict | None = None):
-        """
-        用向量库为每个子查询取上下文并返回列表；子查询生成阶段会先做一次真实检索。
-        Returns:
-            context: 上下文列表
-        """
         self.logger.info(f"开始向量库搜索，查询：{query}")
         context = []
-        # 生成子查询（包含原始查询）
         sub_queries = await self.plan_research(query)
-        # 若非子研究者，则把原始查询也加入研究，以获得更好结果
         if self.researcher.report_type != "subtopic_report":
             sub_queries.append(query)
 
@@ -1277,7 +1170,6 @@ class ResearchConductor:
             data=sub_queries,
         )
 
-        # 使用带并发上限的 gather 处理各子查询
         context = await gather_limited(
             [
                 (lambda sub_query=sub_query: self._process_sub_query_with_vectorstore(sub_query, filter))
@@ -1288,12 +1180,6 @@ class ResearchConductor:
         return context
 
     async def _get_context_by_web_search(self, query, scraped_data: list | None = None, query_domains: list | None = None):
-        """
-        通过搜索查询并抓取结果来生成研究任务的上下文
-        scraped_data：已经拿到手的语料列表
-        Returns:
-            context: 上下文列表
-        """
         self.logger.info(f"开始网络搜索，查询：{query}")
         
         if scraped_data is None:
@@ -1301,7 +1187,6 @@ class ResearchConductor:
         if query_domains is None:
             query_domains = []
 
-        # MCP 缓存填充与规划同时进行（加锁，并发轮次只填充一次）
         async def _warmup_mcp() -> None:
             async with self._events().span("mcp.warmup", parent=self._span_parent()):
                 await self.researcher.multi_source.ensure_cache(query)
@@ -1410,7 +1295,6 @@ class ResearchConductor:
                     mcp_task.cancel()
                 await asyncio.gather(mcp_task, return_exceptions=True)
 
-        # 若非子研究者，则把原始查询也加入研究，以获得更好结果
         if self.researcher.report_type != "subtopic_report":
             sub_queries.append(query)
 
@@ -1424,7 +1308,6 @@ class ResearchConductor:
             data=sub_queries,
         )
 
-        # 使用 asyncio.gather 异步处理各子查询（plan/94：先按会话复用上一轮证据）
         try:
             context = await self._collect_sub_query_contexts(
                 sub_queries, scraped_data, query_domains, ledger_enabled
@@ -1445,7 +1328,6 @@ class ResearchConductor:
             if ledger_enabled and plan_coverage_enabled:
                 self.researcher.research_context.derive_facet_evidence()
             self.logger.info(f"已从 {len(context)} 个子查询收集上下文")
-            # 过滤空结果并拼接上下文
             context = [c for c in context if c]
             if context:
                 combined_context = " ".join(context)
@@ -1463,7 +1345,6 @@ class ResearchConductor:
         scraped_data: list | None = None,
         query_domains: list | None = None,
     ) -> list[str]:
-        """plan/97：弱证据检出 → 零模型语义复用 → 有界模型改写。"""
         context = await self._apply_weak_evidence_detection(sub_queries, context)
         context = await self._apply_semantic_gap_reuse(sub_queries, context)
         context = await self._apply_bounded_llm_rewrite(
@@ -1571,7 +1452,6 @@ class ResearchConductor:
         query_domains: list | None,
         ledger_enabled: bool,
     ) -> list[str]:
-        """plan/94：逐子查询收集上下文；有上一轮会话证据时先匹配、能覆盖就跳过检索。"""
         reuse_state = getattr(self.researcher, "session_reuse", None)
         if not isinstance(reuse_state, dict):
             return list(
@@ -1658,8 +1538,6 @@ class ResearchConductor:
             ]
             await _run_retrieval(initial)
 
-            # 冲突检测：本轮新检索来源与已选上一轮证据同链接/同标题但内容不同 →
-            # 以新检索为准，移除旧证据；子查询若因此没有可用证据，改为普通检索。
             while True:
                 new_docs = [
                     doc
@@ -1776,11 +1654,6 @@ class ResearchConductor:
         rendered_keys: set[tuple[str, str]] | None = None,
         unique_sources: dict[tuple[str, str], dict] | None = None,
     ) -> tuple[str, list[dict]]:
-        """plan/94/100：用上一轮证据直接装配一个子查询的上下文（不调用检索器）。
-
-        同一来源（归一化链接 + 内容指纹）一轮只渲染一次：后续覆盖它的子查询仍
-        挂回证据引用并跳过检索，但返回空文本、不重复拼接来源内容。
-        """
         rc = self.researcher.research_context
         ledger_entry = rc.begin_sub_query(sub_query)
         source_research_id = str(reuse_state.get("source_research_id") or "")
@@ -1884,11 +1757,6 @@ class ResearchConductor:
         state_text: str | None = None,
         search_query: str | None = None,
     ):
-        """接收一个子查询，据此抓取 URL 并汇总上下文。
-
-        plan/64：state_text 用于状态归属（变体补查仍挂回原子查询），
-        search_query 用于实际检索/装配（规则变体）。
-        """
         state_key = state_text or sub_query
         query_for_search = search_query or sub_query
         if self.json_handler:
@@ -1902,7 +1770,6 @@ class ResearchConductor:
             f"\n🔍 正在研究：“{sub_query}”……",
         )
 
-        # plan/61 P0：工作记忆状态机 + 证据台账（默认关闭，只记账不改答案）
         settings = _wm_settings(self.researcher)
         ledger_enabled = bool(settings.ledger)
         ledger_entry = (
@@ -1922,7 +1789,6 @@ class ResearchConductor:
         )
 
         try:
-            # 识别 MCP 检索器并做双 Tavily 冗余判定（编排已剥离到 retrieval 层）
             mcp_retrievers, non_mcp_retrievers = MultiSourceOrchestrator.split_retrievers(
                 self.researcher.retrievers
             )
@@ -1938,7 +1804,6 @@ class ResearchConductor:
                 )
                 mcp_retrievers = []
 
-            # MCP 条目（结构化 dict）与抓取数据一起入账，统一走选择链装配（契约 C25）
             mcp_context = await self.researcher.multi_source.for_sub_query(sub_query, mcp_retrievers)
 
             if not scraped_data:
@@ -1951,8 +1816,6 @@ class ResearchConductor:
                 fetch_sharing_enabled(getattr(self.researcher, "cfg", None))
                 and len(scoped) < len(raw_sources)
             ):
-                # 同一批里既有新来源又有别的子查询抓过的共同链接时，整批入账只回新增；
-                # 逐条再取一次，把已有账本对象也纳入本子查询的装配与证据。
                 scoped = []
                 for source in raw_sources:
                     for doc in self.researcher.research_context.observe_scoped([source]):
@@ -1977,10 +1840,8 @@ class ResearchConductor:
             else:
                 items = list(assembly.items)
             filtered_rendered = bool(assembly.items) and not items
-            # 旧 _combine_mcp_and_web_context 对 web_context 做过 strip()，保留该语义
             combined_context = format_context_items(items, top_n=DEFAULT_WEB_MAX_RESULTS).strip()
 
-            # 记录上下文合并结果
             if combined_context:
                 context_length = len(str(combined_context))
                 self.logger.info(f"“{sub_query}”的合并上下文：{context_length} 字符")
@@ -2075,14 +1936,6 @@ class ResearchConductor:
                 _SEARCH_OUTCOMES.reset(outcomes_token)
 
     async def _process_sub_query_with_vectorstore(self, sub_query: str, filter: dict | None = None):
-        """接收一个子查询，并从用户提供的向量库中汇总上下文
-
-        Args:
-            sub_query (str): 从原始查询生成的子查询
-
-        Returns:
-            str: 从搜索中得到的上下文
-        """
         self._events().progress(
             "running_subquery_with_vectorstore_research",
             f"\n🔍 正在研究：“{sub_query}”……",
@@ -2096,10 +1949,6 @@ class ResearchConductor:
         return context
 
     async def _get_new_urls(self, url_set_input):
-        """从给定 URL 集合中获取新 URL。
-        Args: url_set_input (set[str]): 要从中获取新 URL 的集合
-        Returns: list[str]: 该集合中新增的 URL
-        """
 
         new_urls = []
         for url in url_set_input:
@@ -2115,9 +1964,7 @@ class ResearchConductor:
         return new_urls
 
 
-    # 遍历所有检索器，把搜索结果分流成"已预取内容的 URL"和"待抓取的 URL"两类，最终返回去重、打乱后的待抓取 URL 列表和预取内容列表。
     async def _search_relevant_source_urls(self, query, query_domains: list | None = None):
-        """遍历非 MCP 检索器，经工具执行器执行搜索并分流全文与待抓取链接。"""
         new_search_urls = []
         prefetched_content = []
         if query_domains is None:
@@ -2127,7 +1974,6 @@ class ResearchConductor:
         executor = self._tool_executor()
         jobs = []
         for retriever_cls in self.researcher.retrievers:
-            # 跳过 MCP 检索器，因为它们不提供可供抓取的 URL
             if is_mcp_retriever(retriever_cls):
                 continue
             spec = RetrieverSpec(
@@ -2182,7 +2028,6 @@ class ResearchConductor:
             prefetched_content.extend(meta.get("prefetched") or [])
             new_search_urls.extend(meta.get("urls") or [])
 
-        # 获取去重后的 URL；共享开关打开时另记下本子查询搜到的全部链接
         raw_urls = list(new_search_urls)
         owned_urls = await self._get_new_urls(raw_urls)
         if fetch_sharing_enabled(getattr(self.researcher, "cfg", None)):
@@ -2194,17 +2039,6 @@ class ResearchConductor:
         return owned_urls, prefetched_content, surfaced_urls
 
     async def _scrape_data_by_urls(self, sub_query, query_domains: list | None = None):
-        """
-        对子查询并发调用多个检索器，并抓取结果中的 URL。
-        已直接提供全文的检索器（如 PubMed Central）内容会直接透传，
-        不再重复抓取。
-
-        Args:
-            sub_query (str): 要搜索的子查询。
-
-        Returns:
-            list: 抓取内容结果列表。
-        """
         if query_domains is None:
             query_domains = []
 
@@ -2214,13 +2048,11 @@ class ResearchConductor:
             surfaced_urls,
         ) = await self._search_relevant_source_urls(sub_query, query_domains)
 
-        # 记录研究过程
         self._events().progress(
             "researching",
             "🤔 正在多个来源中检索相关信息……\n",
         )
 
-        # 抓取需要拉取的 URL（跳过检索器已提供的内容）
         if fetch_sharing_enabled(getattr(self.researcher, "cfg", None)):
             coordinator = self._fetch_coordinator()
             urls_to_fetch = list(new_search_urls)
@@ -2242,7 +2074,6 @@ class ResearchConductor:
                 new_search_urls
             )
 
-        # 合并已提供全文的检索器内容
         scraped_content.extend(prefetched_content)
 
         if self.researcher.vector_store:

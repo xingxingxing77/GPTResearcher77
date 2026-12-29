@@ -20,7 +20,6 @@ def _max_parallel_sections() -> int:
 
 
 class PlanningFailed(RuntimeError):
-    """规划章节的模型调用失败。"""
 
     def __init__(self, reason: str):
         self.reason = str(reason or "model_failed")
@@ -31,7 +30,6 @@ from . import ResearchAgent, ReviewerAgent, ReviserAgent
 
 
 class EditorAgent:
-    """负责编辑与管理代码的智能体。"""
 
     def __init__(self, websocket=None, stream_output=None, tone=None, headers=None):
         self.websocket = websocket
@@ -40,13 +38,6 @@ class EditorAgent:
         self.headers = headers or {}
 
     async def plan_research(self, research_state: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        根据初步研究与任务参数规划研究大纲。
-
-        :param research_state: 包含研究状态信息的字典
-        :return: 包含标题、日期与规划章节的字典
-        """
-        # 获取初次研究的长文本
         initial_research = research_state.get("initial_research")
         task = research_state.get("task")
         include_human_feedback = task.get("include_human_feedback")
@@ -84,14 +75,6 @@ class EditorAgent:
     它并发调用的是图而不是单次搜索，章节数就是并发数。
     """
     async def run_parallel_research(self, research_state: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        为每个章节并行跑「研究→审阅→修订」子图，返回各章节草稿。
-
-        已存在于 research_data 的章节（标题不变）直接跳过，只重跑新增或改名的章节。
-
-        :param research_state: 包含研究状态信息的字典
-        :return: 包含研究结果的字典
-        """
         workflow = self._create_workflow()
         chain = workflow.compile()
 
@@ -125,10 +108,8 @@ class EditorAgent:
             update["task_memory_snapshots"] = snapshots
         return update
 
-    # 构建含人工反馈的提示词
     def _create_planning_prompt(self, initial_research: str, include_human_feedback: bool,
                                 human_feedback_history: List[str], max_sections: int) -> List[Dict[str, str]]:
-        """创建用于研究规划的提示词。"""
         return [
             {
                 "role": "system",
@@ -144,7 +125,6 @@ class EditorAgent:
 
     def _format_planning_instructions(self, initial_research: str, include_human_feedback: bool,
                                       human_feedback_history: List[str], max_sections: int) -> str:
-        """格式化研究规划的说明文本。"""
         today = datetime.now().strftime('%Y年%m月%d日')
         history = [fb for fb in (human_feedback_history or []) if fb]
         feedback_instruction = (
@@ -169,7 +149,6 @@ class EditorAgent:
 
 
     def _initialize_agents(self) -> Dict[str, Any]:
-        """初始化研究、审阅与修订技能。"""
         return {
             "research": ResearchAgent(self.websocket, self.stream_output, self.tone, self.headers),
             "reviewer": ReviewerAgent(self.websocket, self.stream_output, self.headers),
@@ -177,11 +156,9 @@ class EditorAgent:
         }
 
     def _route_draft_review(self, draft):
-        """章节子图的分流裁判：通过则结束该章节，否则退回修订。"""
         return route_draft_review(draft)
 
     def _create_workflow(self) -> StateGraph:
-        """创建工作流。"""
         agents = self._initialize_agents()
         workflow = StateGraph(DraftState)
 
@@ -201,7 +178,6 @@ class EditorAgent:
         return workflow
 
     def _log_parallel_research(self, queries: List[str]) -> None:
-        """记录并行研究任务的开始。"""
         emit_progress(
             "parallel_research",
             f"正在对以下查询并行开展研究：{queries}",
@@ -209,7 +185,6 @@ class EditorAgent:
         )
 
     def _create_task_input(self, research_state: Dict[str, Any], query: str, title: str) -> Dict[str, Any]:
-        """构造单个研究任务的输入。"""
         return {
             "task": research_state.get("task"),
             "topic": query,

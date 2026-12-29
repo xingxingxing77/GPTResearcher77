@@ -1,4 +1,3 @@
-"""plan/41/43：gate_llm 额度治理、内层超时与空文本重试单测（不联网）。"""
 
 from __future__ import annotations
 
@@ -140,7 +139,6 @@ async def test_cost_callback_counts_retried_empty_call():
     assert costs == [15.0, 17.0]
 
 
-# ---------- 判定层改用 OpenCode Go 订阅（2026-12-25） ----------
 
 
 class FakeChatResponse:

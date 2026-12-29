@@ -1,8 +1,3 @@
-"""GPT Researcher 的图片生成工序。
-
-本模块提供 ImageGenerator 类，负责为研究报告
-使用 AI 图片生成模型制作与上下文相关的图片。
-"""
 
 import asyncio
 import json
@@ -18,34 +13,17 @@ logger = logging.getLogger(__name__)
 
 
 class ImageGenerator:
-    """为研究报告生成与上下文相关的图片。
-    
-    该类分析报告内容，找出那些通过配图能更好表达的章节，
-    并使用 AI 图片生成模型完成绘制。
-    
-    Attributes:
-        researcher: 所属的 GPTResearcher 实例。
-        image_provider: 图片生成提供商。
-        max_images: 每份报告最多生成的图片数量。
-    """
     
     def __init__(self, researcher):
-        """初始化 ImageGenerator。
-        
-        Args:
-            researcher: 拥有该生成器的 GPTResearcher 实例。
-        """
         self.researcher = researcher
         self.cfg = researcher.cfg
         self.image_provider = None
         self.max_images = getattr(self.cfg, 'image_generation_max_images', 3)
         self.generated_images: List[Dict[str, Any]] = []
         
-        # 若已配置则初始化图片提供商
         self._init_provider()
     
     def _init_provider(self):
-        """从配置初始化图片生成提供商。"""
         try:
             enabled = getattr(self.cfg, 'IMAGE_GENERATION_ENABLED', False)
             if not enabled:
@@ -66,11 +44,6 @@ class ImageGenerator:
             self.image_provider = None
 
     def is_enabled(self) -> bool:
-        """检查图片生成是否已启用且可用。
-        
-        Returns:
-            True 表示可以使用图片生成。
-        """
         return self.image_provider is not None and self.image_provider.is_available()
 
     async def plan_and_generate_images(
@@ -79,19 +52,6 @@ class ImageGenerator:
         query: str,
         research_id: str = "",
     ) -> List[Dict[str, Any]]:
-        """基于研究上下文规划并预生成图片。
-        
-        该方法分析研究上下文，找出 2-3 个值得配图的概念，
-        然后在写报告之前并行生成这些图片。
-        
-        Args:
-            context: 累计的研究上下文。
-            query: 主要研究查询。
-            research_id: 可选，用于组织文件的研究 ID。
-            
-        Returns:
-            生成的图片信息字典列表，URL 可直接嵌入报告。
-        """
         if not self.is_enabled():
             logger.info("图片生成未启用，跳过预生成")
             return []
@@ -101,7 +61,6 @@ class ImageGenerator:
             "image_planning", "🎨 正在分析研究上下文，寻找可视化机会……"
         )
 
-        # 步骤 1：用 LLM 识别最适合配图的切入角度
         image_concepts = await self._plan_image_concepts(context, query)
         
         if not image_concepts:
@@ -113,11 +72,9 @@ class ImageGenerator:
             f"🖼️ 已识别 {len(image_concepts)} 个可视化概念，正在生成图片……",
         )
         
-        # 步骤 2：并行生成所有图片
         image_style = getattr(self.cfg, 'image_generation_style', 'dark')
         
         async def generate_single_image(concept: Dict[str, Any], index: int) -> Optional[Dict[str, Any]]:
-            """基于一个概念生成单张图片。"""
             try:
                 events.progress(
                     "image_generating",
@@ -142,11 +99,9 @@ class ImageGenerator:
                 logger.error(f"为“{concept['title']}”生成图片失败：{e}")
             return None
         
-        # 并行生成所有图片
         tasks = [generate_single_image(concept, i) for i, concept in enumerate(image_concepts)]
         results = await asyncio.gather(*tasks)
         
-        # 过滤掉生成失败的图片
         generated_images = [img for img in results if img is not None]
         self.generated_images = generated_images
         
@@ -165,16 +120,6 @@ class ImageGenerator:
         context: str,
         query: str,
     ) -> List[Dict[str, Any]]:
-        """用 LLM 从研究上下文中识别最适合配图的切入角度。
-        
-        Args:
-            context: 待分析的研究上下文。
-            query: 主要研究查询。
-            
-        Returns:
-            包含 title、prompt 和 section_hint 的图片概念字典列表。
-        """
-        # 上下文过长时进行截断
         max_context_length = 6000
         truncated_context = context[:max_context_length] if len(context) > max_context_length else context
         
@@ -231,16 +176,13 @@ class ImageGenerator:
                 )
                 return []
 
-            # 解析 JSON 响应
             response = outcome.text.strip()
-            # 若存在 markdown 代码块则去掉
             if response.startswith("```"):
                 response = re.sub(r'^```(?:json)?\n?', '', response)
                 response = re.sub(r'\n?```$', '', response)
             
             concepts = json.loads(response)
             
-            # 校验并限制为 max_images 个
             valid_concepts = []
             for concept in concepts[:self.max_images]:
                 if isinstance(concept, dict) and 'title' in concept and 'prompt' in concept:
@@ -261,28 +203,15 @@ class ImageGenerator:
         report: str,
         query: str,
     ) -> List[Dict[str, Any]]:
-        """分析报告，找出适合配图的章节。
-        
-        使用 LLM 找出 2-3 个可通过配图增强的关键概念或章节。
-        
-        Args:
-            report: markdown 报告文本。
-            query: 原始研究查询。
-            
-        Returns:
-            包含章节信息与建议图片提示词的字典列表。
-        """
         if not self.is_enabled():
             return []
         
-        # 从报告中提取章节
         sections = self._extract_sections(report)
         
         if not sections:
             logger.warning("报告中没有可供图片分析的章节")
             return []
         
-        # 用 LLM 选出最适合配图的章节
         try:
             analysis_prompt = self._build_analysis_prompt(query, sections)
             
@@ -308,7 +237,6 @@ class ImageGenerator:
                 return []
             response = outcome.text
 
-            # 解析响应
             image_suggestions = self._parse_analysis_response(response, sections)
             return image_suggestions[:self.max_images]
             
@@ -317,14 +245,6 @@ class ImageGenerator:
             return []
     
     def _extract_sections(self, report: str) -> List[Dict[str, Any]]:
-        """从 markdown 报告中提取章节。
-        
-        Args:
-            report: markdown 报告文本。
-            
-        Returns:
-            含 header、content 和 position 的章节字典列表。
-        """
         sections = []
         lines = report.split('\n')
         current_section = None
@@ -332,11 +252,9 @@ class ImageGenerator:
         section_start = 0
         
         for i, line in enumerate(lines):
-            # 检查标题（## 或 ###）
             header_match = re.match(r'^(#{2,3})\s+(.+)$', line)
             
             if header_match:
-                # 保存上一章节
                 if current_section:
                     sections.append({
                         "header": current_section,
@@ -345,14 +263,12 @@ class ImageGenerator:
                         "end_line": i - 1,
                     })
                 
-                # 开始新章节
                 current_section = header_match.group(2)
                 current_content = []
                 section_start = i
             elif current_section:
                 current_content.append(line)
         
-        # 不要忘记最后一个章节
         if current_section:
             sections.append({
                 "header": current_section,
@@ -368,15 +284,6 @@ class ImageGenerator:
         query: str,
         sections: List[Dict[str, Any]],
     ) -> str:
-        """构造提示词，让 LLM 判断哪些章节需要配图。
-        
-        Args:
-            query: 研究查询。
-            sections: 提取出的章节列表。
-            
-        Returns:
-            分析用的提示词字符串。
-        """
         sections_text = "\n\n".join([
             f"### 章节 {i+1}：{s['header']}\n{s['content'][:500]}……"
             for i, s in enumerate(sections)
@@ -420,17 +327,7 @@ class ImageGenerator:
         response: str,
         sections: List[Dict[str, Any]],
     ) -> List[Dict[str, Any]]:
-        """解析 LLM 的分析响应。
-        
-        Args:
-            response: LLM 响应文本。
-            sections: 原始章节列表。
-            
-        Returns:
-            图片建议字典列表。
-        """
         try:
-            # 尝试从响应中提取 JSON
             json_match = re.search(r'\{[\s\S]*\}', response)
             if not json_match:
                 logger.warning("分析响应中未找到 JSON")
@@ -439,10 +336,9 @@ class ImageGenerator:
             data = json.loads(json_match.group())
             suggestions = data.get("suggestions", [])
             
-            # 用章节数据补充信息
             enriched = []
             for s in suggestions:
-                section_num = s.get("section_number", 0) - 1  # Convert to 0-indexed
+                section_num = s.get("section_number", 0) - 1
                 if 0 <= section_num < len(sections):
                     section = sections[section_num]
                     enriched.append({
@@ -465,29 +361,15 @@ class ImageGenerator:
         query: str,
         research_id: str = "",
     ) -> Tuple[str, List[Dict[str, Any]]]:
-        """生成图片并嵌入报告。
-        
-        该方法编排研究报告的完整图片生成流程。
-        
-        Args:
-            report: markdown 报告文本。
-            query: 原始研究查询。
-            research_id: 可选，用于组织文件的研究 ID。
-            
-        Returns:
-            (嵌入图片后的报告, 生成的图片列表) 元组。
-        """
         if not self.is_enabled():
             logger.info("图片生成未启用，跳过")
             return report, []
 
         events = get_event_bus_for(self.researcher)
-        # 通知即将开始图片生成
         events.progress(
             "image_generation_start", "🎨 正在分析报告，寻找图片生成机会……"
         )
 
-        # 分析报告中的配图机会
         suggestions = await self.analyze_report_for_images(report, query)
         
         if not suggestions:
@@ -500,7 +382,6 @@ class ImageGenerator:
             f"🔍 发现 {len(suggestions)} 个适合配图的章节",
         )
 
-        # 为每条建议生成图片
         generated_images = []
         for i, suggestion in enumerate(suggestions):
             events.progress(
@@ -532,7 +413,6 @@ class ImageGenerator:
                     f"⚠️ 生成图片失败：{str(e)[:100]}",
                 )
 
-        # 将图片嵌入报告
         if generated_images:
             report = self._embed_images_in_report(report, generated_images, suggestions)
             self.generated_images = generated_images
@@ -542,7 +422,6 @@ class ImageGenerator:
                 f"🎉 已成功生成并嵌入 {len(generated_images)} 张图片",
             )
 
-            # 通过 WebSocket 发送生成的图片
             events.emit(
                 EventKind.IMAGES,
                 "inline_images",
@@ -560,37 +439,23 @@ class ImageGenerator:
         images: List[Dict[str, Any]],
         suggestions: List[Dict[str, Any]],
     ) -> str:
-        """将生成的图片嵌入报告 markdown。
-        
-        Args:
-            report: 原始报告 markdown。
-            images: 生成的图片信息列表。
-            suggestions: 带章节信息的原始建议。
-            
-        Returns:
-            嵌入图片后的报告。
-        """
         lines = report.split('\n')
         
-        # 建立章节标题到图片的映射
         section_to_image = {}
         for img, sug in zip(images, suggestions):
             section_to_image[sug["section_header"]] = img
         
-        # 查找章节标题并在其后插入图片
         modified_lines = []
         i = 0
         while i < len(lines):
             line = lines[i]
             modified_lines.append(line)
             
-            # 判断是否为需要配图的标题
             header_match = re.match(r'^(#{2,3})\s+(.+)$', line)
             if header_match:
                 header_text = header_match.group(2)
                 if header_text in section_to_image:
                     img = section_to_image[header_text]
-                    # 在标题后（空一行）插入图片
                     image_markdown = f"\n![{img['alt_text']}]({img['url']})\n"
                     modified_lines.append(image_markdown)
             
@@ -599,11 +464,6 @@ class ImageGenerator:
         return '\n'.join(modified_lines)
     
     def get_generated_images(self) -> List[Dict[str, Any]]:
-        """获取已生成图片的列表。
-        
-        Returns:
-            生成的图片信息字典列表。
-        """
         return self.generated_images
 
     async def process_image_placeholders(
@@ -612,24 +472,10 @@ class ImageGenerator:
         query: str,
         research_id: str = "",
     ) -> Tuple[str, List[Dict[str, Any]]]:
-        """处理报告中的 [IMAGE: description] 占位符并生成图片。
-        
-        该方法找出报告中所有图片占位符，为每个占位符生成图片，
-        
-        Args:
-            report: 含 [IMAGE: ...] 占位符的 markdown 报告文本。
-            query: 原始研究查询（用于提供上下文）。
-            research_id: 可选，用于组织文件的研究 ID。
-            
-        Returns:
-            (嵌入图片后的报告, 生成的图片列表) 元组。
-        """
         if not self.is_enabled():
-            # 若未启用图片生成，则仅移除占位符
             report = re.sub(r'\[IMAGE:\s*[^\]]+\]', '', report)
             return report, []
         
-        # 查找所有图片占位符
         placeholder_pattern = r'\[IMAGE:\s*([^\]]+)\]'
         placeholders = list(re.finditer(placeholder_pattern, report))
         
@@ -637,7 +483,6 @@ class ImageGenerator:
             logger.info("报告中未找到图片占位符")
             return report, []
         
-        # 限制为 max_images 个
         placeholders = placeholders[:self.max_images]
         
         events = get_event_bus_for(self.researcher)
@@ -647,7 +492,7 @@ class ImageGenerator:
         )
 
         generated_images = []
-        replacements = []  # List of (original_text, replacement_text) tuples
+        replacements = []
         
         for i, match in enumerate(placeholders):
             image_description = match.group(1).strip()
@@ -659,14 +504,12 @@ class ImageGenerator:
             )
             
             try:
-                # 从配置获取图片风格（默认 "dark"，匹配应用主题）
                 image_style = getattr(self.cfg, 'image_generation_style', 'dark')
                 logger.info(f"使用图片风格：{image_style}")
                 
-                # 以深色风格生成图片
                 images = await self.image_provider.generate_image(
                     prompt=image_description,
-                    context=query,  # Use query as context
+                    context=query,
                     research_id=research_id,
                     num_images=1,
                     style=image_style,
@@ -677,8 +520,6 @@ class ImageGenerator:
                     image_info["description"] = image_description
                     generated_images.append(image_info)
                     
-                    # 构造 markdown 替换文本，使用绝对路径以兼容 PDF
-                    # 使用绝对 URL 以在 PDF/DOCX 中正确渲染
                     markdown_image = f"\n\n![{image_info['alt_text']}]({image_info['url']})\n\n"
                     replacements.append((original_text, markdown_image))
                     
@@ -687,13 +528,11 @@ class ImageGenerator:
                         f"✅ 已生成：{image_description[:40]}……",
                     )
                 else:
-                    # 若图片生成失败则移除占位符
                     replacements.append((original_text, ""))
                     logger.warning(f"未能为以下内容生成图片：{image_description[:50]}")
                     
             except Exception as e:
                 logger.error(f"为“{image_description[:50]}”生成图片失败：{e}")
-                # 移除失败的占位符
                 replacements.append((original_text, ""))
 
                 events.progress(
@@ -701,7 +540,6 @@ class ImageGenerator:
                     f"⚠️ 生成失败：{str(e)[:80]}",
                 )
 
-        # 应用所有替换
         modified_report = report
         for original, replacement in replacements:
             modified_report = modified_report.replace(original, replacement, 1)
@@ -714,7 +552,6 @@ class ImageGenerator:
                 f"🎉 已成功生成 {len(generated_images)} 张内嵌图片",
             )
 
-            # 通过 WebSocket 发送生成的图片
             events.emit(
                 EventKind.IMAGES,
                 "inline_images",

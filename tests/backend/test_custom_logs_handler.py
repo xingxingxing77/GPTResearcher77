@@ -1,4 +1,3 @@
-"""计划 106 任务 5：任务日志处理器内存化与节流写盘。"""
 
 from __future__ import annotations
 
@@ -14,14 +13,14 @@ from gpt_researcher.utils.logging_config import JSONResearchHandler
 
 def test_custom_logs_handler_throttles_writes_and_flushes_complete_file(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    handler = CustomLogsHandler(None, "t")  # 真实连接为空
+    handler = CustomLogsHandler(None, "t")
     for i in range(50):
         asyncio.run(handler.send_json({"type": "logs", "content": "c", "output": str(i)}))
     before = json.loads(Path(handler.log_file).read_text(encoding="utf-8"))
     handler.flush()
     after = json.loads(Path(handler.log_file).read_text(encoding="utf-8"))
-    assert len(after["events"]) == 50  # flush 之后一条不少
-    assert len(before["events"]) <= 50  # 节流期间允许落后
+    assert len(after["events"]) == 50
+    assert len(before["events"]) <= 50
 
 
 def test_custom_logs_handler_merges_writes_within_window(tmp_path, monkeypatch):
@@ -37,7 +36,7 @@ def test_custom_logs_handler_merges_writes_within_window(tmp_path, monkeypatch):
     monkeypatch.setattr(handler, "_write", counting)
     for i in range(50):
         handler.record({"type": "logs", "content": "c", "output": str(i)})
-    assert writes["n"] < 50  # 节流把多条事件合并成少量写盘
+    assert writes["n"] < 50
     handler.flush()
     data = json.loads(Path(handler.log_file).read_text(encoding="utf-8"))
     assert len(data["events"]) == 50

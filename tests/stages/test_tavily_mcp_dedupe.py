@@ -1,8 +1,3 @@
-"""直接使用 Tavily 检索器时，跳过冗余的 Tavily MCP（#1875）。
-
-M5 起 MCP 编排剥离到 retrieval/multi_source.py：冗余判定走真实编排器逻辑，
-仅 mock 逐查询执行入口 for_sub_query。
-"""
 
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -17,7 +12,7 @@ class TavilySearch:
     pass
 
 
-class MCPRetriever:  # name contains mcpretriever
+class MCPRetriever:
     pass
 
 
@@ -52,10 +47,9 @@ async def test_redundant_tavily_mcp_is_skipped():
 
     out = await conductor._process_sub_query("topic")
 
-    # 冗余判定生效：for_sub_query 收到空的 MCP 检索器列表，不执行任何 MCP 研究
     args, _ = conductor.researcher.multi_source.for_sub_query.await_args
     assert args[1] == []
-    assert out == ""  # 无网页内容且 MCP 被跳过 → 空上下文
+    assert out == ""
 
 
 @pytest.mark.asyncio

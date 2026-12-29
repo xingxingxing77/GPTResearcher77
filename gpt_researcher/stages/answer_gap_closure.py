@@ -1,4 +1,3 @@
-"""计划 117：答案缺口闭环（分类、补查、补写与交付规则）。"""
 
 from __future__ import annotations
 
@@ -35,7 +34,6 @@ class ClosureDecision:
 
 
 def plan_closure(ctx: Any, *, report: str, enabled: bool) -> ClosureDecision:
-    """按账本状态把漏答方面分成三类；纯函数，不调模型、不检索。"""
     if not enabled:
         return ClosureDecision(False, "off", {KIND_REWRITE_ONLY: [], KIND_RESEARCH_THEN_REWRITE: [], KIND_SKIP: []})
 
@@ -113,7 +111,6 @@ async def close_answer_gaps(
     recheck: Callable[[str], Any],
     query_domains: list | None = None,
 ) -> ClosureOutcome:
-    """plan/117：按分类补查、补写一稿并按已答方面数决定交付哪一稿。"""
     started = time.monotonic()
     researcher = getattr(reporter, "researcher", None)
     ctx = researcher.research_context
@@ -167,7 +164,7 @@ async def close_answer_gaps(
                     conductor.research_facet_texts(texts, query_domains or []),
                     timeout=_CLOSURE_RESEARCH_TIMEOUT_S,
                 )
-        except Exception as exc:  # noqa: BLE001 —— 补查失败按没拿到证据处理
+        except Exception as exc:  # noqa: BLE001
             error = type(exc).__name__
             fragments = {}
         for fid in research_ids:
@@ -211,7 +208,7 @@ async def close_answer_gaps(
         try:
             async with events.span("closure.rewrite", parent=parent):
                 second_report = await regenerate(instruction)
-        except Exception as exc:  # noqa: BLE001 —— 不补写不阻断
+        except Exception as exc:  # noqa: BLE001
             error = error or type(exc).__name__
             second_report = ""
         if isinstance(second_report, str) and second_report.strip():

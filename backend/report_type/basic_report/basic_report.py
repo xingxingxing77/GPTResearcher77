@@ -35,10 +35,8 @@ class BasicReport:
         self.websocket = websocket
         self.headers = headers or {}
         
-        # 为本次报告生成唯一的研究 ID
         self.research_id = self._generate_research_id(query)
 
-        # 初始化研究者，可选传入 MCP 参数
         gpt_researcher_params = {
             "query": self.query,
             "query_domains": self.query_domains,
@@ -52,7 +50,6 @@ class BasicReport:
             "headers": self.headers,
         }
 
-        # 若提供了 MCP 参数则加入
         if mcp_configs is not None:
             gpt_researcher_params["mcp_configs"] = mcp_configs
         if mcp_strategy is not None:
@@ -62,12 +59,10 @@ class BasicReport:
 
         self.gpt_researcher = GPTResearcher(**gpt_researcher_params)
 
-        # 若用户指定，则覆盖 max_search_results_per_query
         if max_search_results is not None:
             self.gpt_researcher.cfg.max_search_results_per_query = int(max_search_results)
 
     def _generate_research_id(self, query: str) -> str:
-        """根据查询与时间戳生成唯一的研究 ID。"""
         timestamp = str(int(time.time()))
         query_hash = hashlib.md5(query.encode()).hexdigest()[:8]
         return f"research_{timestamp}_{query_hash}"

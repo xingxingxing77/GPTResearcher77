@@ -1,0 +1,93 @@
+from .base import BaseConfig
+
+DEFAULT_CONFIG: BaseConfig = {
+    "RETRIEVER": "tavily",
+    "SEARCH_OUTCOME_SIGNAL": "outcome",
+    "FETCH_SHARING": "on",
+    "EMBEDDING": "openai:text-embedding-3-small",
+    "SIMILARITY_THRESHOLD": 0.42,
+    "MAX_CONTEXT_TOKENS": 1000000,
+    "DEEP_RESEARCH_MAX_CONTEXT_TOKENS": 1000000,
+    "COMPRESSION_THRESHOLD": 8000,
+    "WRITTEN_CONTENT_SIMILARITY": 0.5,
+    "FAST_LLM": "openai:gpt-5.4-mini",
+    "SMART_LLM": "openai:gpt-5.4",  # 支持长回复（2000+ 字）。
+    "STRATEGIC_LLM": "openai:gpt-5.4",  # 用于规划的推理模型；可通过 REASONING_EFFORT 权衡速度与深度。
+    "FAST_TOKEN_LIMIT": 65536,
+    "SMART_TOKEN_LIMIT": 65536,
+    "STRATEGIC_TOKEN_LIMIT": 65536,
+    "BROWSE_CHUNK_MAX_LENGTH": 8192,
+    "CURATE_SOURCES": False,
+    "SUMMARY_TOKEN_LIMIT": 700,
+    "TEMPERATURE": 0.4,
+    "USER_AGENT": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.0.0",
+    "MAX_SEARCH_RESULTS_PER_QUERY": 5,
+    "MEMORY_BACKEND": "local",
+    "MEMORY_ENABLED": True,
+    "WORKING_MEMORY_LEDGER": True,
+    "WORKING_MEMORY_RETRY": True,
+    "WORKING_MEMORY_QUERY_VARIANTS": True,
+    "WORKING_MEMORY_PLAN_COVERAGE": True,
+    "WORKING_MEMORY_ANSWER_COVERAGE": True,
+    "WORKING_MEMORY_DECLARATION_GATE": False,
+    "WORKING_MEMORY_LEDGER_SEMANTIC": True,
+    "WORKING_MEMORY_WEAK_EVIDENCE": True,
+    "WORKING_MEMORY_LLM_REWRITE": True,
+    "MEMORY_DB_PATH": "~/.gpt_researcher/episodic.sqlite3",
+    "MEMORY_SCOPE": "default",
+    "MEMORY_QDRANT_URL": "http://127.0.0.1:6333",
+    "MEMORY_COLLECTION": "gptr_episodic_v1",
+    "MEMORY_VECTOR_SIZE": 1024,
+    "MEMORY_RERANK_URL": "http://127.0.0.1:8081",
+    "MEMORY_RERANK_MIN_SCORE": 2.8,
+    "MEMORY_YEAR_GATE": True,
+    "MEMORY_LLM_GATE": True,
+    "MEMORY_LLM_GATE_PROVIDER": "opencode",
+    "MEMORY_LLM_GATE_MODEL": "",
+    "MEMORY_MULTI_RETURN": True,
+    "MEMORY_MULTI_RETURN_TOP_K": 3,
+    "MEMORY_MULTI_RETURN_TOKEN_BUDGET": 2000,
+    "MEMORY_SELECTOR_ENABLED": False,
+    "MEMORY_PARTIAL_FALLBACK": False,
+    "MEMORY_JUDGE_FAIL_CLOSED": True,
+    "MEMORY_JUDGE_PASSES": 1,
+    "MEMORY_MULTIFACT_COVERAGE": True,
+    "MEMORY_COMBINATION_CHECK": True,
+    "TOTAL_WORDS": 1200,
+    "REPORT_FORMAT": "APA",
+    "MAX_ITERATIONS": 3,
+    "AGENT_ROLE": None,
+    "ROLE_SELECTION": "off",
+    "SCRAPER": "bs",
+    "SCRAPER_AUTO_INSTALL": False,
+    "MAX_SCRAPER_WORKERS": 15,
+    "SCRAPER_RATE_LIMIT_DELAY": 0.0,  # 抓取请求之间的最小间隔秒数（0 = 不限流，适用于 API 限流场景）
+    "MAX_SUBTOPICS": 3,
+    "LANGUAGE": "chinese",
+    "REPORT_SOURCE": "web",
+    "DOC_PATH": "./my-docs",
+    "PROMPT_FAMILY": "default",
+    "LLM_KWARGS": {},
+    "EMBEDDING_KWARGS": {},
+    "VERBOSE": False,
+    "DEEP_RESEARCH_BREADTH": 3,
+    "DEEP_RESEARCH_DEPTH": 2,
+    "DEEP_RESEARCH_CONCURRENCY": 4,
+    "MAX_SUB_QUERY_CONCURRENCY": 8,
+    "MAX_PARALLEL_SECTIONS": 4,
+    "RESEARCH_PARALLEL": "on",
+    "PLAN_MERGED_CALL": True,
+    "ANSWER_GAP_CLOSURE": True,
+    
+    "MCP_SERVERS": [],  # 预定义的 MCP 服务器配置列表
+    "MCP_AUTO_TOOL_SELECTION": True,  # 是否为查询自动选择最合适的工具
+    "MCP_ALLOWED_ROOT_PATHS": [],  # 本地文件访问允许的根路径列表
+    "MCP_STRATEGY": "fast",  # MCP 执行策略："fast"、"deep"、"disabled"
+    "REASONING_EFFORT": "medium",
+    
+    "IMAGE_GENERATION_MODEL": "models/gemini-2.5-flash-image",
+    "IMAGE_GENERATION_MAX_IMAGES": 3,  # 每份报告最多生成的图片数量
+    "IMAGE_GENERATION_ENABLED": False,  # 内联图片生成的总开关
+    "IMAGE_GENERATION_STYLE": "dark",  # 图片风格："dark"（匹配应用主题）、"light" 或 "auto"
+    "IMAGE_GENERATION_PROVIDER": "google",  # 图片提供商："google" 或 "modelslab"
+}

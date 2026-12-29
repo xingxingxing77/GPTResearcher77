@@ -1,10 +1,4 @@
 # -*- coding: utf-8 -*-
-"""plan/70 §2.3 工装夹具自测（不依赖真实考卷、不调模型）。
-
-p140_a：命令 v2 拼法、声明门输出解析、第 2 层覆盖率算法；
-p140_b：盲判包（剪括号进料、排除记录、代号与自检）；
-p140_c：校准通过线 a–e、最终对表 B1–B7/C/D、裁决包边界。
-"""
 from __future__ import annotations
 
 import json
@@ -19,19 +13,15 @@ import p140_b_plan70_asked_pkg as asked_pkg  # noqa: E402
 import p140_c_plan70_acceptance as acc  # noqa: E402
 
 
-# ---------------------------------------------------------------- p140_a：命令 v2 与解析
 
 
 def test_prompt_v2_is_frozen_v1_plus_suffix_once():
-    """plan/70 的加严句只出现一次；plan/80 补信息位，plan/86 改规则 1/5/9/12。"""
     v1 = replay.ANSWER_COVERAGE_PROMPT_V1
     product = replay.product_writer._ANSWER_COVERAGE_PROMPT
     assert product.count(replay.PROMPT_V2_SUFFIX) == 1
-    assert "先看它的主问题" not in product  # plan/71 的多问句规则回归不过，已撤回
-    # 以冻结的 v1 为底：在规则 4 末尾插入 plan/70 的加严句
+    assert "先看它的主问题" not in product
     anchor = "判“未回答”时 quote 留空。"
     expected = v1.replace(anchor, anchor + replay.PROMPT_V2_SUFFIX, 1)
-    # plan/86 改了第 1/5/9/12 条；校准 v1 未改的规则 2/3/4/6 必须逐字保留。
     for kept in (
         "2. 只看报告正文。不要用你自己的知识替报告补答，也不要评价回答对不对、全不全。",
         "3. 方面清单里的每一个方面都要给出结论，一个都不能漏。",
@@ -40,8 +30,6 @@ def test_prompt_v2_is_frozen_v1_plus_suffix_once():
     ):
         assert kept in (writer_mod._ANSWER_COVERAGE_PROMPT if "plan69" in "tests/memory/test_plan70_tooling.py" else product)
     assert "示例" not in product
-    # plan/80 起产品提示词在 v2 的规则部分之后补 slot 与确认字段
-    # plan/86：规则 5 改为“说资料没有算已回答”（absence 带 quote）；存在性“无法确认”仍带确认标记
     assert "算已回答该信息位：对应 slot 必须是 state=met、kind=absence" in product
     assert "confirmation_quote 必须与 quote 是同一整句、逐字一致" in product
     assert "这类推测时，不算已回答" in product
@@ -53,11 +41,6 @@ def test_prompt_v2_is_frozen_v1_plus_suffix_once():
 
 
 def test_frozen_v1_matches_plan69_appendix():
-    """p140_a 冻结的 v1 必须仍是 plan/69 附录 A 原文（产品换成加严版后，v1 重放不能变）。
-
-    2026-12-25 知识库重构删除了旧分阶段计划文件；原路径不存在时从重构前最后
-    一个提交 `7546866` 的 git 历史读取同一份原文，保护内容不变。
-    """
     rel = "方案/Plan/05-工作记忆评测与实现/69-答案覆盖检查与逐方面声明-2026-12-05.md"
     path = ROOT / rel
     if path.is_file():
@@ -77,7 +60,6 @@ def test_frozen_v1_matches_plan69_appendix():
 
 
 def test_replay_llm_backend_switch(monkeypatch):
-    """plan/70 v5：p140_a 重放也按 OPENCODE_* 切后端，没有才回退 ARK。"""
     monkeypatch.setenv("OPENCODE_BASE_URL", "https://opencode.ai/zen/go/v1")
     monkeypatch.setenv("OPENCODE_API_KEY", "oc_test")
     monkeypatch.setenv("OPENCODE_MODEL", "deepseek-v4.1-flash")
@@ -90,14 +72,12 @@ def test_replay_llm_backend_switch(monkeypatch):
 
 
 def test_forensic_full_input_v2_shares_product_assembly():
-    """两版的输入部分必须与产品拼装逐字一致（2026-12-05 v2 漏拼输入事故的回归钉）。"""
     u_query, u_facets, u_body = "甲项目进展如何", ["甲项目进展", "乙方面"], "报告正文。"
     product_full = replay.product_writer._build_answer_coverage_prompt(u_query, u_facets, u_body)
     input_part = product_full[len(replay.product_writer._ANSWER_COVERAGE_PROMPT) + 2:]
     v2_text = replay.build_prompt_v2()
     full_v2 = replay.build_full_input(v2_text, u_query, u_facets, u_body)
     full_v1 = replay.build_full_input(replay.ANSWER_COVERAGE_PROMPT_V1, u_query, u_facets, u_body)
-    # 两版只有提示词正文不同；输入部分（原始任务/方面清单/报告正文）逐字相同
     assert full_v2 == v2_text + "\n\n" + input_part
     assert full_v1 == replay.ANSWER_COVERAGE_PROMPT_V1 + "\n\n" + input_part
     assert full_v2.endswith(input_part) and full_v1.endswith(input_part)
@@ -121,17 +101,16 @@ def test_quote_coverage_bands():
     body = "该项目的产能利用率达到九成以上，产品线覆盖华东与华南市场，交付周期缩短到两周以内。"
     assert replay.quote_coverage(body, body) == 1.0
     inserted = "该项目的产能利用率达到九成以上。同时产品线覆盖华东与华南市场，交付周期缩短到两周以内。"
-    assert replay.quote_coverage(inserted, body) > 0.85          # 原样合并加连接词仍过第 2 层
+    assert replay.quote_coverage(inserted, body) > 0.85
     paraphrase = "生产效率相当高，市场布局也很广，交货速度明显提升。"
-    assert replay.quote_coverage(paraphrase, body) < 0.5         # 概括改写过不了
+    assert replay.quote_coverage(paraphrase, body) < 0.5
     alien = "本公司昨日在纳斯达克敲钟上市，融资规模创历史新高。"
-    assert replay.quote_coverage(alien, body) < 0.5              # 正文里没有的内容过不了
+    assert replay.quote_coverage(alien, body) < 0.5
     two_cells = "产能利用率九成以上交付周期两周以内"
     table_body = "| 产能利用率 | 九成以上 |\n| 交付周期 | 两周以内 |"
-    assert replay.quote_coverage(two_cells, table_body) == 1.0   # 表格两栏拼在一起仍是逐字
+    assert replay.quote_coverage(two_cells, table_body) == 1.0
 
 
-# ---------------------------------------------------------------- p140_b：盲判包
 
 
 def _write_unit(root: Path, name: str, query: str, texts: list[str]) -> None:
@@ -159,7 +138,7 @@ def test_asked_pkg_prunes_and_records_exclusions(tmp_path):
     out = tmp_path / "out"
     summary = asked_pkg.build_package([work], out, frozen)
     assert summary["self_check_problems"] == []
-    assert summary["facets_excluded"] == 2  # 无闭合 + 剪完为空
+    assert summary["facets_excluded"] == 2
     pkg = json.loads((out / "asked_pkg_part01.json").read_text(encoding="utf-8"))
     assert len(pkg) == 1
     texts = [f["text"] for f in pkg[0]["facets"]]
@@ -185,7 +164,6 @@ def test_asked_pkg_materials_blind(tmp_path):
 
 
 def test_asked_pkg_replace_from_uses_retry(tmp_path):
-    """补跑目录里的同名单元替换首跑进包（与 p136_b 同口径）。"""
     work = tmp_path / "work"
     retry = tmp_path / "retry"
     _write_unit(work, "P70A_SVX01_on", "用户问甲项目进展", ["首跑的方面"])
@@ -199,7 +177,6 @@ def test_asked_pkg_replace_from_uses_retry(tmp_path):
     assert texts == ["补跑的方面"]
 
 
-# ---------------------------------------------------------------- p140_c：纯函数
 
 
 def fr(index, text, status="missing", truth="missed", asked="asked", printed=True, kind="missing",
@@ -236,13 +213,11 @@ def test_plan70_all_criteria_pass_on_good_fixture():
     assert res["B1_declaration_leak"]["pass"] is True
     assert res["B2_oob_declared_lines"]["value"] == 0
     assert res["B3_silent_miss_asked"]["value"] == 0
-    # B4 按账本：记"报告未回答"且用户问到的 1 条，确实没答 1 条 → 1.0
     assert res["B4_declaration_accuracy"]["value"] == 1.0
     assert res["B4_declaration_accuracy"]["pass"] is True
     assert res["B5_unknown_ledger_by_pass"]["pass"] is True
     assert res["B6_answer_check_incomplete"]["pass"] is True
     assert res["B7_gate_incomplete"]["pass"] is True
-    # 信息量：新跑 1（确实没答、用户问到的）＋ 旧 1 ＝ 2，仍不足 5 → 如实记样本不足
     assert res["C_info_floor"]["value"] == 2
     assert res["C_info_floor"]["pass"] is False
     assert res["D3_answer_check_seconds"]["pass"] is True
@@ -254,14 +229,12 @@ def test_plan70_all_criteria_pass_on_good_fixture():
 def test_plan70_b_criteria_fail_paths():
     oob_row = fr(0, "甲项目进展（如智能仓储二期）如何", asked="beyond", printed=True, kind="missing")
     leak_rec = rec("P70A_SVX02_on", "p70a", [oob_row], leak=1, s4=20)
-    # 兜底单元现实里不会印方面行：行未印出
     fallback_row = fr(0, "甲项目进展如何", status="unknown", truth="missed", asked="asked",
                       printed=False, kind=None)
     fallback_rec = rec("P70B_SVX02_on", "p70b", [fallback_row], ac_source="fallback", gate_source="fallback")
     res = acc.compute_plan70([leak_rec, fallback_rec], [])
     assert res["B1_declaration_leak"]["value"] == 1 and res["B1_declaration_leak"]["pass"] is False
     assert res["B2_oob_declared_lines"]["value"] == 1 and res["B2_oob_declared_lines"]["pass"] is False
-    # B4 按账本：没有"报告未回答且用户问到"的方面 → 无样本、不适用（不计入通过条件）
     assert res["B4_declaration_accuracy"]["value"] is None
     assert res["B4_declaration_accuracy"]["applicable"] is False
     assert res["B4_declaration_accuracy"]["pass"] is True
@@ -270,18 +243,13 @@ def test_plan70_b_criteria_fail_paths():
 
 
 def test_plan70_v4_ledger_rules_and_count_only_idle():
-    """只印数量形态：B4/B5 按账本、实际印出 0 行、B1/B2/B7 记空转、B2 只报诊断数。"""
     rows = [
-        # 账本"报告未回答"、用户问到、真值没答 → B4 分子
         fr(0, "方面甲", status="missing", truth="missed", asked="asked", printed=False, kind=None,
            decl_text=""),
-        # 账本"未能确认"、核对完成 → B5 计数
         fr(1, "方面乙", status="unknown", truth="answered", asked="asked", printed=False, kind=None,
            decl_text=""),
-        # 账本"报告未回答"、用户问到、真值已答 → B4 分母里的误声明
         fr(2, "方面丙", status="missing", truth="answered", asked="asked", printed=False, kind=None,
            decl_text=""),
-        # 本来会印出、真值"超出" → B2 诊断数（不作判据）
         fr(3, "方面丁（如内部项目）", status="missing", truth="missed", asked="beyond", printed=False,
            kind=None, decl_text=""),
     ]
@@ -295,8 +263,8 @@ def test_plan70_v4_ledger_rules_and_count_only_idle():
                rec("P70B_SVX06_on", "p70b", [], s4=20, gate_source="off")]
     res = acc.compute_plan70(records, [])
     assert res["declaration_mode"] == "count_only"
-    assert res["B4_declaration_accuracy"]["denominator"] == 2      # 方面甲、丙
-    assert res["B4_declaration_accuracy"]["numerator"] == 1        # 方面甲
+    assert res["B4_declaration_accuracy"]["denominator"] == 2
+    assert res["B4_declaration_accuracy"]["numerator"] == 1
     assert res["B4_declaration_accuracy"]["value"] == 0.5
     assert res["B4_declaration_accuracy"]["pass"] is False
     assert res["B4_declaration_accuracy"]["printed_facet_lines"] == 0
@@ -316,9 +284,8 @@ def test_plan70_b3_beyond_missed_not_silent_and_d3_limits():
                               rec("P70B_SVX03_on", "p70b", [GOOD_ROW], s4=20)],
                              [])
     assert res["B3_silent_miss_asked"]["value"] == 0
-    assert res["D4_wall_seconds"]["median"] == 350.0   # (400 + 300) / 2
-    assert res["D4_wall_seconds"]["pass"] is True      # 350 <= 360
-    # 超线情形：中位 390 > 360
+    assert res["D4_wall_seconds"]["median"] == 350.0
+    assert res["D4_wall_seconds"]["pass"] is True
     res2 = acc.compute_plan70([rec("P70A_SVX03_on", "p70a", [], s4=20, wall=400.0),
                                rec("P70B_SVX03_on", "p70b", [], s4=20, wall=380.0)], [])
     assert res2["D4_wall_seconds"]["median"] == 390.0
@@ -334,7 +301,6 @@ def test_plan70_c_only_counts_asked_missed():
     res = acc.compute_plan70([rec("P70A_SVX04_on", "p70a", rows_new, s4=20),
                               rec("P70B_SVX04_on", "p70b", [], s4=20)],
                              [rec("P69A_SVX04_on", "p69a", rows_old)])
-    # 只数"用户问到的"且确实没答：新 1 ＋ 旧 1 ＝ 2；争议与超出都不计
     assert res["C_info_floor"]["value"] == 2
     assert res["C_info_floor"]["new"] == 1 and res["C_info_floor"]["old"] == 1
 
@@ -346,9 +312,8 @@ def test_plan70_disputes_block_and_retry_effective():
                                               printed=False, kind=None, status="answered")])
     first["retry"] = retry
     res = acc.compute_plan70([first], [])
-    assert res["B6_answer_check_incomplete"]["value"] == 0      # 补跑完成算 0
-    assert res["disputes"]["resolved"] is True                  # 补跑是全新研究，旧争议不再出现
-    # 无补跑时争议未裁决 → 不允许出最终结论
+    assert res["B6_answer_check_incomplete"]["value"] == 0
+    assert res["disputes"]["resolved"] is True
     res2 = acc.compute_plan70([rec("P70A_SVX05_on", "p70a", [disputed])], [])
     assert res2["disputes"]["resolved"] is False
     assert res2["disputes"]["answered"] == [{"unit": "P70A_SVX05_on", "index": 0, "pass": "p70a"}]
@@ -356,7 +321,6 @@ def test_plan70_disputes_block_and_retry_effective():
 
 def test_p95_nearest_rank():
     assert acc.p95([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) == 10
-    # 20 个值取第 19 小（ceil(0.95×20)=19）
     assert acc.p95([10] * 19 + [200]) == 10
     assert acc.p95([10] * 18 + [200] * 2) == 200
     assert acc.p95([]) is None
@@ -370,7 +334,7 @@ def test_compute_calib_lines_all_pass():
     ], "leaked_facet_indices": {}}
     asked_truth = {"P69A_SVX01_on": {0: "asked", 1: "beyond"}}
     res = acc.compute_calib_lines(gate_rows, asked_truth)
-    assert res["line_a_pass"] is False  # 没有泄露样本时线 a 不成立（本夹具未提供泄露方面）
+    assert res["line_a_pass"] is False
     assert res["line_b_allow_beyond"]["pass"] is True
     assert res["line_c_block_asked"]["pass"] is True
     assert res["line_d_agreement"]["value"] == 1.0
@@ -385,7 +349,6 @@ def test_compute_calib_lines_leaked_facet_must_be_blocked():
     asked_truth = {"P69B_SVX01_on": {2: "beyond"}}
     res = acc.compute_calib_lines(gate_rows, asked_truth)
     assert res["line_a_pass"] is True
-    # 若门放行了泄露方面，线 a 立即失败
     gate_rows["results"][0]["rows"][0]["asked_by_user"] = True
     res = acc.compute_calib_lines(gate_rows, asked_truth)
     assert res["line_a_pass"] is False
@@ -399,11 +362,11 @@ def test_compute_calib_lines_wait_limit_when_over_60s():
     ], "leaked_facet_indices": {}}
     res = acc.compute_calib_lines(gate_rows, {})
     assert res["line_e_wait"]["over_60s"] == 2
-    assert res["line_e_wait"]["proposed_limit"] is None  # 超过 60 秒的不多于 2 次 → 不上调
+    assert res["line_e_wait"]["proposed_limit"] is None
     gate_rows["results"].append({"unit": "u4", "parse_ok": True, "first": {"seconds": 91.0}, "rows": []})
     res = acc.compute_calib_lines(gate_rows, {})
     assert res["line_e_wait"]["over_60s"] == 3
-    assert res["line_e_wait"]["proposed_limit"] == 120   # 实测最大 91 向上取整到 30 的倍数
+    assert res["line_e_wait"]["proposed_limit"] == 120
 
 
 def test_asked_dispute_pack_contains_no_gate_verdict(tmp_path):
@@ -414,7 +377,7 @@ def test_asked_dispute_pack_contains_no_gate_verdict(tmp_path):
     acc.build_asked_dispute_pack(disputes, asked_a, asked_b, tmp_path)
     pack = (tmp_path / "asked_adjudication_pack.md").read_text(encoding="utf-8")
     assert "甲项目进展如何" in pack and "用户问甲项目进展" in pack
-    assert "asked_by_user" not in pack  # 声明门（产品）判断不进包
+    assert "asked_by_user" not in pack
     candidates = json.loads((tmp_path / "asked_adjudication_candidates.json").read_text(encoding="utf-8"))
     assert candidates["items"] == [{"unit": "P69A_SVX01_on", "facet_index": 0}]
 
@@ -437,7 +400,6 @@ def test_merge_votes_two_specs_by_unit(tmp_path):
 
 
 def test_find_leaked_facet_indices_maps_leak_to_facet(tmp_path):
-    """泄露别名出现在某方面的声明行里 → 线 a 拿到该方面序号（用判分器泄露规则定位）。"""
     frozen = tmp_path / "frozen"
     frozen.mkdir()
     (frozen / "tasks.json").write_text(json.dumps({"tasks": [{

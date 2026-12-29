@@ -59,7 +59,6 @@ class NoDriverScraper:
         async def scroll_page_to_bottom(self, page: "zendriver.Tab"):
             total_scroll_percent = 0
             while True:
-                # 在标签页模式下，需先切到前台，才能正确滚动以加载页面内容
                 if self.tab_mode:
                     await page.bring_to_front()
                 scroll_percent = random.randrange(46, 97)
@@ -122,7 +121,6 @@ class NoDriverScraper:
                     yield
 
             except Exception as e:
-                # 记录错误，但不阻断请求
                 NoDriverScraper.logger.warning(
                     f"{url} 限流处理出错：{str(e)}"
                 )
@@ -156,13 +154,10 @@ class NoDriverScraper:
 
         async with cls.browsers_lock:
             if len(cls.browsers) == 0:
-                # 当前没有可用浏览器，创建一个新的
                 return await create_browser()
 
-            # 负载均衡：选择标签页数量最少的浏览器
             browser = min(cls.browsers, key=lambda b: b.processing_count)
 
-            # 若所有浏览器负载都很高，且还能继续创建
             if (
                 browser.processing_count >= cls.browser_load_threshold
                 and len(cls.browsers) < cls.max_browsers
@@ -188,7 +183,6 @@ class NoDriverScraper:
         self.debug = False
 
     async def scrape_async(self) -> Tuple[str, list[dict], str]:
-        """返回 (text, image_urls, title) 元组"""
         if not self.url:
             return (
                 "未指定 URL，已取消浏览网站的请求。",
@@ -207,13 +201,9 @@ class NoDriverScraper:
 
             page = await browser.get(self.url)
             if page is None:
-                # browser.get() 在返回前会自增 processing_count；
-                # 返回 None 表示连接超时，需要回退计数，
-                # 否则会泄漏槽位并造成浏览器池死锁。
                 browser.processing_count -= 1
                 return "浏览器打开页面失败（返回 None）", [], ""
             await browser.wait_or_timeout(page, "complete", 2)
-            # 等待可能发生的重定向
             await page.sleep(random.uniform(0.3, 0.7))
             await browser.wait_or_timeout(page, "idle", 2)
 

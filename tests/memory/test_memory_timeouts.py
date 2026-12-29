@@ -1,4 +1,3 @@
-"""E7.1：摘要/嵌入超时保护测试（D4 混合语义：嵌入超时走关键词降级）。"""
 
 from __future__ import annotations
 
@@ -107,7 +106,6 @@ async def test_summarize_run_timeout_falls_back(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_recall_embedding_timeout_degrades_to_keyword(store, monkeypatch):
-    """嵌入超时 → 稠密路缺席，关键词候选经重排交付（研究继续）。"""
     monkeypatch.setattr(episodic, "EMBEDDING_TIMEOUT_SECONDS", 0.01)
     _seed(store)
     events = []

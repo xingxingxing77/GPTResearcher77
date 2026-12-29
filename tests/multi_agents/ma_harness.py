@@ -1,4 +1,3 @@
-"""计划 118 任务 1：多智能体整图对拍夹具（假模型、假研究、假网页套接字）。"""
 
 from __future__ import annotations
 

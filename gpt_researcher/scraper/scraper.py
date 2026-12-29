@@ -1,8 +1,3 @@
-"""GPT Researcher 的网页抓取模块。
-
-本模块提供 Scraper 类，使用多种抓取后端（BeautifulSoup、PyMuPDF、Browser 等）
-从 URL 中提取内容。
-"""
 
 import asyncio
 import importlib
@@ -35,7 +30,6 @@ def _auto_install_enabled() -> bool:
 
 
 class ScraperDependencyMissing(ImportError):
-    """抓取器缺依赖且未开启自动安装时抛出（消息里带包名）。"""
 
     def __init__(self, scraper_name: str, pip_name: str, import_name: str):
         self.scraper_name = scraper_name
@@ -48,18 +42,9 @@ class ScraperDependencyMissing(ImportError):
 
 
 class Scraper:
-    """
-    用于从链接中提取内容的抓取器类
-    """
 
     def __init__(self, urls, user_agent, scraper, worker_pool: WorkerPool):
-        """
-        初始化 Scraper 类。
-        Args:
-            urls: 待抓取的 URL 列表（重复项会被去除）
-        """
-        # 优化：去除重复 URL，避免重复抓取
-        unique_urls = list(dict.fromkeys(urls))  # 去重的同时保持顺序
+        unique_urls = list(dict.fromkeys(urls))
         duplicates_removed = len(urls) - len(unique_urls)
 
         self.urls = unique_urls
@@ -73,7 +58,6 @@ class Scraper:
         self.logger = logging.getLogger(__name__)
         self.worker_pool = worker_pool
 
-        # 若存在重复 URL，记录去重结果
         if duplicates_removed > 0:
             self.logger.info(
                 f"已移除 {duplicates_removed} 个重复 URL。"
@@ -81,9 +65,6 @@ class Scraper:
             )
 
     async def run(self):
-        """
-        从链接中提取内容
-        """
         contents = await asyncio.gather(
             *(self.extract_data_from_url(url, self.session) for url in self.urls)
         )
@@ -92,10 +73,6 @@ class Scraper:
         return res
 
     def _check_pkg(self, scrapper_name: str) -> None:
-        """
-        检查并确保需要额外依赖的抓取器可用。新增抓取器时，需在 `pkg_map`
-        中补充其所需信息，并在初始化时调用 check_pkg()。
-        """
         pkg_map = {
             "tavily_extract": {
                 "package_installation_name": "tavily-python",
@@ -129,19 +106,14 @@ class Scraper:
                 )
 
     async def extract_data_from_url(self, link, session):
-        """
-        从链接中提取数据并记录日志
-        """
         async with self.worker_pool.throttle():
             try:
                 Scraper = self.get_scraper(link)
                 scraper = Scraper(link, session)
 
-                # 获取抓取器名称
                 scraper_name = scraper.__class__.__name__
                 self.logger.info(f"\n=== Using {scraper_name} ===")
 
-                # 获取内容
                 if hasattr(scraper, "scrape_async"):
                     content, image_urls, title = await scraper.scrape_async()
                 else:
@@ -162,7 +134,6 @@ class Scraper:
                         "title": title,
                     }
 
-                # 记录结果
                 self.logger.info(f"\n标题：{title}")
                 self.logger.info(
                     f"内容长度：{len(content) if content else 0} 字符"
@@ -192,18 +163,6 @@ class Scraper:
                 return {"url": link, "raw_content": None, "image_urls": [], "title": ""}
 
     def get_scraper(self, link):
-        """
-        `get_scraper` 会根据传入的链接选择合适的抓取器类，若无匹配则使用默认抓取器。
-
-        Args:
-          link: `get_scraper` 的 `link` 参数是网页或 PDF 文件的 URL。
-        方法会根据链接指向的内容类型，决定使用哪个抓取器类来提取数据。
-
-        Returns:
-          `get_scraper` 返回基于传入链接选出的抓取器类。方法会检查链接，
-        依据 `SCRAPER_CLASSES` 中预定义的映射决定合适的抓取器类。若链接以 ".pdf" 结尾，
-        则选择 `PyMuPDFScraper`；若链接包含 "arxiv.org"，则选择 `ArxivScraper`。
-        """
 
         SCRAPER_CLASSES = {
             "pdf": PyMuPDFScraper,
@@ -218,9 +177,6 @@ class Scraper:
 
         scraper_key = None
 
-        # 只检查路径部分，避免查询串/锚点掩盖扩展名
-        # （如签名 CDN/S3 链接 "…/doc.pdf?sig=…"）。
-        # 使用不区分大小写的判断，因为 ".PDF" 同样是合法后缀。
         path = urlparse(link).path
         if path.lower().endswith(".pdf"):
             scraper_key = "pdf"

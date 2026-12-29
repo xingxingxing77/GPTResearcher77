@@ -1,4 +1,3 @@
-"""计划 106：四种事件订阅者（日志对象、任务日志文件、网页套接字、耗时时间线）。"""
 
 from __future__ import annotations
 
@@ -27,7 +26,6 @@ _NEW_KINDS = (
 
 
 def frontend_payload(event: Event) -> dict[str, Any] | None:
-    """把事件拼成前端认的消息；不是前端消息的事件返回 None。"""
     if event.kind == EventKind.PROGRESS:
         return {
             "type": "logs",
@@ -84,7 +82,6 @@ class LoggingSink:
 
 
 class TaskJsonLogSink:
-    """兼容现有任务日志文件：CustomLogsHandler / JSONResearchHandler。"""
 
     name = "task_json"
 
@@ -127,7 +124,6 @@ class TaskJsonLogSink:
 
 
 class WebSocketSink:
-    """前端消息订阅者：emit 同步入队，发送协程按序发出。"""
 
     name = "websocket"
 
@@ -204,7 +200,6 @@ class WebSocketSink:
 
 
 class TimelineSink:
-    """耗时时间线：起止标记、模型调用与工具调用的聚合。"""
 
     name = "timeline"
 

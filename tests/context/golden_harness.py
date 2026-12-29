@@ -1,14 +1,3 @@
-"""对拍夹具装置（P0）：以确定性 mock 驱动真实上下文代码路径，录制/比对 golden 输出。
-
-用法：
-    录制：GPT_RECORD_GOLDEN=1 python -m pytest tests/context/test_golden_parity.py
-    比对：python -m pytest tests/context/test_golden_parity.py   （常态）
-
-确定性保证：
-- 所有 LLM 调用（子查询规划 / curator）patch 为固定返回；
-- 检索器 / 抓取器 / 向量库 / 嵌入均为确定性假实现；
-- random.seed 固定（researcher._search_relevant_source_urls 会 shuffle URL）。
-"""
 
 from __future__ import annotations
 
@@ -30,10 +19,8 @@ RANDOM_SEED = 20261101
 
 ORIGINAL_QUERY = "上下文管理重构的验收方法有哪些？"
 SUB_QUERIES = ["子查询A：对拍夹具设计", "子查询B：契约测试实践"]
-# 计划 111：两个子查询搜到同一个链接（shared_url 场景）
 SHARED_URL = "https://docs.example.com/shared-1"
 
-# 与 FakeRetriever.results_per_query 键保持一致
 RETRIEVER_RESULTS_PER_QUERY: dict[str, list[dict[str, str]]] = {
     SUB_QUERIES[0]: [
         {"href": "https://docs.example.com/golden-1", "title": "对拍夹具设计指南"},
@@ -47,7 +34,6 @@ RETRIEVER_RESULTS_PER_QUERY: dict[str, list[dict[str, str]]] = {
     ],
 }
 
-# 每个 URL 对应的确定性正文（慢路径总长 > 8000 字符以触发嵌入过滤）
 _CHINESE_SENTENCE = "上下文装配的每一步都必须可回放、可对账、可回滚，这是重构期间的唯一纪律。"
 _ENGLISH_SENTENCE = "Context assembly must be replayable, auditable and reversible at every step."
 
@@ -114,11 +100,6 @@ from langchain_core.embeddings import Embeddings as _LangChainEmbeddings
 
 
 class FakeEmbeddings(_LangChainEmbeddings):
-    """确定性假嵌入：偶数哈希 → 基向量 e1（与查询同向，必过阈值），奇数 → e2（必被过滤）。
-
-    继承 LangChain Embeddings 基类以满足 EmbeddingsFilter 的 pydantic 实例校验。
-    loop 场景可用类属性 overrides 按文本片段指定向量（默认空，不影响旧对拍）。
-    """
 
     _DIM = 8
     overrides: dict[str, list[float]] = {}
@@ -128,7 +109,7 @@ class FakeEmbeddings(_LangChainEmbeddings):
             if key and key in text:
                 return list(vec)
         digest = hashlib.md5(text.encode("utf-8")).digest()
-        base = digest[0] % 2  # 0 → 与查询同向；1 → 正交
+        base = digest[0] % 2
         v = [0.0] * self._DIM
         v[base * 3] = 1.0
         norm = math.sqrt(sum(x * x for x in v)) or 1.0
@@ -156,11 +137,6 @@ class FakeMemory:
 
 
 class FakeRetriever:
-    """确定性检索器：按查询返回固定结果（仅 href/title，强制走 browse_urls 抓取分支）。
-
-    loop 场景可设置 outcome_for_query：值为 ok / empty / failed，或按调用次序的列表；
-    failed 时设置 last_error（并带 error_signal=True，模拟能报失败的自定义检索器）。
-    """
 
     results_per_query: dict[str, list[dict[str, str]]] = RETRIEVER_RESULTS_PER_QUERY
     scraped: dict[str, dict[str, str]] = SCRAPED_CONTENT_PER_URL
@@ -190,9 +166,6 @@ class FakeRetriever:
             self.last_outcome = "empty"
             return []
         hits = [dict(item) for item in cls.results_per_query.get(self.query, [])]
-        # 旧 context_golden 的 FakeRetriever 不声明结局信号；对夹具外查询显式给
-        # not_configured，保持旧 golden（不触发补查）。loop 场景的 LoopFakeRetriever
-        # error_signal=True，按“确实没有”给 empty。
         if hits:
             self.last_outcome = "ok"
         else:
@@ -202,7 +175,6 @@ class FakeRetriever:
 
 
 class LoopFakeRetriever(FakeRetriever):
-    """loop 场景用：声明能报失败信号（error_signal=True），不改变旧对拍里 FakeRetriever 的行为。"""
 
     error_signal = True
 
@@ -237,7 +209,6 @@ def build_web_researcher(
     agent: str | None = "研究员",
     role: str | None = "上下文重构评审员",
 ):
-    """构造走完整 web 研究路径的 GPTResearcher，所有外部交互均为确定性假实现。"""
     from gpt_researcher import GPTResearcher
 
     scraped = SHORT_SCRAPED_CONTENT_PER_URL if short_content else SCRAPED_CONTENT_PER_URL
@@ -264,8 +235,6 @@ def build_web_researcher(
     )
     researcher.retrievers = [FakeRetriever]
     monkeypatch.setattr(researcher.scraper_manager, "browse_urls", fake_browse_urls)
-    # 2026-12-27：对拍夹具不连本机重排服务；证据相关度排行回退原序（不改变上下文）。
-    # 重排排序与剔除行为由 tests/context/test_evidence_relevance.py 单独测试。
     monkeypatch.setenv("EVIDENCE_RELEVANCE", "off")
     return researcher
 
@@ -303,10 +272,6 @@ def record_or_compare(
     mode: str = "parity",
     fixtures_dir: Path = FIXTURE_DIR,
 ) -> None:
-    """录制或比对 golden。mode="doc" 的夹具仅作旧行为存档（见计划 §0/M2）。
-
-    loop 场景传 fixtures_dir=LOOP_FIXTURE_DIR，避免覆盖已有 context_golden。
-    """
     fixtures_dir.mkdir(parents=True, exist_ok=True)
     path = fixtures_dir / f"{name}.json"
     payload = json.dumps(value, ensure_ascii=False, indent=2, sort_keys=False)
@@ -323,13 +288,9 @@ def record_or_compare(
     assert payload + "\n" == expected, f"golden 不一致：{name}"
 
 
-# ============================================================================
-# 计划 106：循环对拍（loop_golden）用的夹具与快照
-# ============================================================================
 
 LOOP_FIXTURE_DIR = Path(__file__).resolve().parent.parent / "fixtures" / "loop_golden"
 
-# 假模型返回的固定方面与固定报告（与真实考卷无关，只用于让流程走通、可逐字节比对）
 LOOP_FACETS = ["对拍夹具设计", "契约测试实践"]
 LOOP_REPORT_QUOTE = "对拍夹具设计与契约测试实践都已在固定报告正文中说明。"
 LOOP_REPORT_TEXT = LOOP_REPORT_QUOTE + "\n\n补充说明：无。"
@@ -339,7 +300,6 @@ LOOP_ANSWER_CHECK_CALLS: dict[str, int] = {}
 
 
 class FakeWebSocket:
-    """捕获前端消息的假套接字。"""
 
     def __init__(self) -> None:
         self.payloads: list[dict] = []
@@ -349,7 +309,6 @@ class FakeWebSocket:
 
 
 class FakeEpisodicMemoryManager:
-    """情景记忆管理器替身：recall 返回固定文档，write_run 记录入参。"""
 
     def __init__(self, documents: list[Any] | None = None, gaps: list[str] | None = None) -> None:
         self.documents = list(documents or [])
@@ -366,7 +325,6 @@ class FakeEpisodicMemoryManager:
 
 
 def _extract_facets_from_prompt(text: str) -> list[str]:
-    """从答案覆盖 / 资料缺口提示词里取出方面清单。"""
     marker = "方面清单（编号从 0 开始）："
     if marker not in text:
         return []
@@ -386,11 +344,6 @@ def _extract_facets_from_prompt(text: str) -> list[str]:
 
 
 async def fake_get_chat_response(self, messages, stream, websocket=None, **kwargs):
-    """替换 GenericLLMProvider.get_chat_response：按提示词开头返回固定文本。
-
-    所有模型调用（规划覆盖、写报告、答案覆盖、资料缺口、信息位补齐、改写、选角色、
-    子查询生成）都经过这里，不访问网络、不依赖密钥。
-    """
     text = "\n".join(str(m.get("content", "")) for m in (messages or []))
     if "你是研究计划的覆盖检查器" in text:
         return json.dumps(
@@ -472,7 +425,6 @@ async def fake_get_chat_response(self, messages, stream, websocket=None, **kwarg
 
 
 def install_fake_llm(monkeypatch: pytest.MonkeyPatch) -> None:
-    """把模型提供商层换成确定性假实现（所有模型调用都经过 get_chat_response）。"""
     from gpt_researcher.llm_provider.generic.base import GenericLLMProvider
 
     monkeypatch.setattr(GenericLLMProvider, "get_chat_response", fake_get_chat_response)
@@ -484,7 +436,6 @@ def install_fake_llm(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def reset_loop_fakes() -> None:
-    """每个 loop 场景开始前把假实现的类级状态清干净。"""
     global LOOP_ACTIVE_SCENARIO
     LOOP_ACTIVE_SCENARIO = ""
     LOOP_ANSWER_CHECK_CALLS.clear()
@@ -590,7 +541,6 @@ _NEW_EVENT_KINDS = {
 
 
 def normalize_snapshot(value: Any) -> Any:
-    """剔除比对前不该影响结果的字段：时间戳、耗时、随机标识符、新增种类的事件。"""
     if isinstance(value, dict):
         out: dict[str, Any] = {}
         for key, item in value.items():

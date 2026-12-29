@@ -1,4 +1,3 @@
-"""计划 110 任务 5：all_not_configured 缺口原因与未配置警告。"""
 
 from __future__ import annotations
 

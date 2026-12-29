@@ -1,4 +1,3 @@
-"""计划 107 任务 1：工具契约与命中归一化。"""
 
 from __future__ import annotations
 

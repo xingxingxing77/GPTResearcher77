@@ -1,4 +1,3 @@
-"""计划 112 任务 3：追问不再为补元数据重复搜索。"""
 
 from __future__ import annotations
 
@@ -76,7 +75,6 @@ async def test_chat_search_metadata_comes_from_single_search(monkeypatch):
 
     async def _fake_tools(**kwargs):
         captured_kwargs.update(kwargs)
-        # 模拟统一循环真实执行一次 search_tool：调用 quick_search，再把原始返回交给回调。
         agent.quick_search("问题")
         on_tool_result = kwargs.get("on_tool_result")
         if on_tool_result is not None:

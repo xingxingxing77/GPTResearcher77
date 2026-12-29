@@ -1,4 +1,3 @@
-"""计划 113 任务 1：带并发上限的通用函数。"""
 
 from __future__ import annotations
 

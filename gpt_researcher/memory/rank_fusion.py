@@ -1,11 +1,4 @@
 # -*- coding: utf-8 -*-
-"""RRF 倒数排名融合（plan/17 §3.2 冻结口径）。
-
-- k=20、两路等权；名次从 1 开始；缺席一路贡献为零；
-- 融合分 = Σ 1/(k + 名次)，不使用原始稠密分与 BM25 分相加；
-- 并集按编号去重；两路各取 per_path 条；
-- 稳定并列规则：稠密名次 → 关键词名次 → 创建时间 → 编号。
-"""
 
 from __future__ import annotations
 
@@ -20,7 +13,7 @@ RRF_K = 20
 class FusedCandidate:
     memory_id: str
     rrf_score: float
-    dense_rank: int | None  # 1-based；缺席为 None
+    dense_rank: int | None
     keyword_rank: int | None
 
 
@@ -31,7 +24,6 @@ def rrf_fuse(
     created_at_ts: dict[str, float] | None = None,
     k: int = RRF_K,
 ) -> list[FusedCandidate]:
-    """融合两路排名表；返回按融合分降序、并列按冻结规则的候选列表。"""
     created = created_at_ts or {}
     scores: dict[str, float] = {}
     dense_pos: dict[str, int] = {}

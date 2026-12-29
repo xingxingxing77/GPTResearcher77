@@ -1,4 +1,3 @@
-"""计划 116 任务 6：选角色开关（默认 off = 不再调用模型，直接用默认角色文字）。"""
 
 from __future__ import annotations
 

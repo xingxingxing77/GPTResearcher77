@@ -1,17 +1,3 @@
-"""基准测试：deep agent + GPT Researcher 对比 deep agent + 原生搜索。
-
-定义两个仅在研究工具上不同的 deep agent：
-
-- baseline：deepagents 快速开始的配置——直接的 Tavily `internet_search`
-  工具（https://docs.langchain.com/oss/python/deepagents/quickstart）。
-- gptr：本示例的配置——GPT Researcher 以 `quick_search` 和
-  `deep_research` 工具的形式暴露。
-
-两者使用相同模型、相同系统提示词和相同框架，因此输出质量的差异只可能
-来自研究引擎。由 `drb_generate.py` 调用，为 DeepResearch Bench 生成报告
-（https://github.com/Ayanami0730/deep_research_bench）。结果与复现步骤见
-BENCHMARK.md。
-"""
 
 from dotenv import load_dotenv
 import os
@@ -27,9 +13,6 @@ from deepagents import create_deep_agent
 
 from deep_agents.tools import build_research_tools
 
-# 两个系统共用，确保唯一变量是研究工具。
-# 每个系统还会额外获得其工具的使用说明，这一点与 deepagents
-# 快速开始中介绍 `internet_search` 的提示词思路一致。
 SYSTEM_PROMPT = f"""You are an expert researcher. Today's date is \
 {datetime.now().strftime('%B %d, %Y')}. Use your tools to research the user's \
 question and answer it accurately. Always ground your answer in researched \
@@ -80,7 +63,6 @@ def message_text(message) -> str:
 
 
 def build_baseline_agent(model: str, system_prompt: str | None = None):
-    """deepagents 快速开始的 research agent：仅一个原生 Tavily 搜索工具。"""
     tavily_client = TavilyClient(api_key=os.environ["TAVILY_API_KEY"])
 
     def internet_search(
@@ -89,14 +71,10 @@ def build_baseline_agent(model: str, system_prompt: str | None = None):
         topic: str = "general",
         include_raw_content: bool = False,
     ):
-        """Run a web search. Keep queries short (under 400 characters).
-
-        topic must be one of "general", "news" or "finance".
-        """
         if topic not in ("general", "news", "finance"):
             topic = "general"
         return tavily_client.search(
-            query[:400],  # Tavily rejects queries longer than 400 chars
+            query[:400],
             max_results=max_results,
             include_raw_content=include_raw_content,
             topic=topic,
@@ -111,7 +89,6 @@ def build_baseline_agent(model: str, system_prompt: str | None = None):
 
 
 def build_gptr_agent(model: str, source: str = "web", system_prompt: str | None = None):
-    """本示例的 research agent：以 GPT Researcher 作为研究引擎。"""
     cost_tracker = {"total": 0.0}
     quick_search, deep_research = build_research_tools({"source": source}, cost_tracker)
     agent = create_deep_agent(

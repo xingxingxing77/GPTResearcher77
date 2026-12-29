@@ -1,4 +1,3 @@
-"""计划 117 任务 2：答案缺口分类函数。"""
 
 from __future__ import annotations
 

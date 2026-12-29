@@ -13,7 +13,6 @@ from gpt_researcher.tools.model_gateway import ModelOutcome
 
 
 class _FakeGateway:
-    """把旧的假模型函数适配成网关替身（保留入参）。"""
 
     def __init__(self, fake_llm):
         self._fake_llm = fake_llm
@@ -314,5 +313,3 @@ def test_parse_research_results_response_extracts_inline_legacy_url():
 
     assert result["learnings"] == ["stuff happened at"]
     assert result["citations"]["stuff happened at"] == "https://example.com/api/v1?key=value"
-    # 旧 trim_context_to_word_limit 兼容别名已在 M5 删除（契约 C13 终点），
-    # 其语义由 tests/context/test_packer.py 以 token 精确断言覆盖。

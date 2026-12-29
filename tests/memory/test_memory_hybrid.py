@@ -1,4 +1,3 @@
-"""D4：BM25 手算、RRF 融合与重排客户端契约测试。"""
 
 from __future__ import annotations
 
@@ -14,7 +13,6 @@ from gpt_researcher.memory.lexical_profile import LexicalData
 from gpt_researcher.memory.rerank_client import RerankClient, RerankInvalidError
 
 
-# ---------- BM25 手算（冻结公式） ----------
 
 
 def _lex(freqs: dict[str, int], length: int) -> LexicalData:
@@ -24,7 +22,6 @@ def _lex(freqs: dict[str, int], length: int) -> LexicalData:
 
 
 def test_bm25_hand_computed_scores():
-    """两文档小库手算：N=2、avgdl=2.5、k1=1.2、b=0.75、正值 IDF。"""
     docs = {
         "A": _lex({"电动车": 2, "销量": 1}, 3),
         "B": _lex({"电动车": 1, "天气": 1}, 2),
@@ -32,8 +29,8 @@ def test_bm25_hand_computed_scores():
     index = BM25Index(docs)
     scores = index.scores("电动车 销量")
 
-    idf_ev = math.log(1.0 + (2 - 2 + 0.5) / (2 + 0.5))  # ln(1.2)
-    idf_sales = math.log(1.0 + (2 - 1 + 0.5) / (1 + 0.5))  # ln(2)
+    idf_ev = math.log(1.0 + (2 - 2 + 0.5) / (2 + 0.5))
+    idf_sales = math.log(1.0 + (2 - 1 + 0.5) / (1 + 0.5))
     expected_a = (
         idf_ev * 2 * 2.2 / (2 + 1.2 * (1 - 0.75 + 0.75 * 3 / 2.5))
         + idf_sales * 1 * 2.2 / (1 + 1.2 * (1 - 0.75 + 0.75 * 3 / 2.5))
@@ -49,7 +46,6 @@ def test_bm25_zero_match_and_empty_vocab():
     index = BM25Index({"A": _lex({"电动车": 1}, 1)})
     assert index.scores("天气 预报") == {}
     assert BM25Index({}).scores("电动车") == {}
-    # 空词项文档不参与统计
     empty_only = BM25Index({"A": _lex({}, 0)})
     assert empty_only.scores("电动车") == {}
     assert empty_only.doc_count == 0
@@ -59,16 +55,14 @@ def test_bm25_query_terms_dedupe():
     assert bm25_query_terms("电动车 电动车 销量") == ["电动车", "销量"]
 
 
-# ---------- RRF ----------
 
 
 def test_rrf_overlap_counts_both_paths():
     fused = rrf_fuse(["a", "b"], ["a", "c"], k=20)
     scores = {item.memory_id: item.rrf_score for item in fused}
-    assert scores["a"] == pytest.approx(2.0 / 21)  # 两路各第 1 名
-    assert scores["b"] == pytest.approx(1.0 / 22)  # 稠密第 2 名
-    assert scores["c"] == pytest.approx(1.0 / 22)  # 关键词第 2 名
-    # b 与 c 同分：稠密名次（2）优先于缺席（视为无穷大）
+    assert scores["a"] == pytest.approx(2.0 / 21)
+    assert scores["b"] == pytest.approx(1.0 / 22)
+    assert scores["c"] == pytest.approx(1.0 / 22)
     assert [item.memory_id for item in fused] == ["a", "b", "c"]
 
 
@@ -80,20 +74,16 @@ def test_rrf_absent_path_contributes_zero():
 
 
 def test_rrf_stable_tie_breaking():
-    # 对称构成导致分数相同：稠密名次优先破并列
     fused = rrf_fuse(["a", "b"], ["b", "a"], k=20)
     assert [item.memory_id for item in fused] == ["a", "b"]
 
-    # 稠密缺席者排在有稠密名次者之后
     fused = rrf_fuse(["a"], ["b"], k=20)
     assert [item.memory_id for item in fused] == ["a", "b"]
 
-    # 同分且两路名次一致：稠密名次优先（规则第一位），创建时间与编号是后续兜底
     fused = rrf_fuse(["y", "x"], ["x", "y"], k=20)
     assert [item.memory_id for item in fused] == ["y", "x"]
 
 
-# ---------- 重排客户端契约 ----------
 
 
 def _client(handler) -> RerankClient:

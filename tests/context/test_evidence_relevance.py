@@ -1,4 +1,3 @@
-"""证据相关度排行与最低纳入标准（2026-12-27）单测。"""
 
 from __future__ import annotations
 
@@ -31,7 +30,6 @@ ENTRIES = [
 
 
 class FakeRerank:
-    """按 id → 分数返回；可注入异常或延迟。"""
 
     def __init__(self, scores: dict[str, float], *, error: Exception | None = None, delay: float = 0.0):
         self.scores = scores
@@ -49,7 +47,6 @@ class FakeRerank:
         )
 
 
-# ------------------------------------------------------------------ 排行与剔除
 
 
 @pytest.mark.asyncio
@@ -142,7 +139,6 @@ async def test_rank_candidates_capped_and_rest_appended():
             )
 
     outcome = await rank_evidence_entries(entries, "查询", CountingRerank())
-    # 只排前 10 条；低于门槛的 9 条剔除，最高分 1 条保留，后 2 条原样接在后面
     assert seen["count"] == 10
     assert len(outcome.kept) == 3
     assert [src for src, _, _ in outcome.kept[1:]] == [
@@ -151,7 +147,6 @@ async def test_rank_candidates_capped_and_rest_appended():
     ]
 
 
-# ------------------------------------------------------------------ 文本层排行
 
 
 @pytest.mark.asyncio
@@ -161,7 +156,6 @@ async def test_rank_context_text_reorders_and_drops_in_text():
 
     assert outcome.source == "rerank"
     assert new_text.index("https://b.example/2") < new_text.index("https://c.example/3")
-    # 低于最低纳入标准的条目从证据文本里剔除
     assert "https://a.example/1" not in new_text
     assert "https://b.example/2" in new_text
     assert "https://c.example/3" in new_text
@@ -179,13 +173,11 @@ async def test_rank_context_text_keeps_background_block_first():
     assert outcome.source == "rerank"
     assert new_text.startswith("<background_context>")
     assert "旧摘要" in new_text
-    # 背景区不在证据排行里
     assert "https://old.example/" not in new_text.split("</background_context>")[1]
 
 
 @pytest.mark.asyncio
 async def test_rank_context_text_unparseable_returns_original():
-    """只有一段无块格式的文本：没有可排行条目，原样返回不剔除。"""
     text = "任意外部文本，不是来源块格式"
     rerank = FakeRerank({"0": -5.0})
     new_text, outcome = await rank_context_text(text, "查询", rerank)
@@ -196,7 +188,6 @@ async def test_rank_context_text_unparseable_returns_original():
 
 @pytest.mark.asyncio
 async def test_rank_context_text_handles_space_joined_blocks():
-    """研究主流程把子查询上下文用空格拼成一行时也要能排行。"""
     text = CTX.replace("\n\n", " ")
     rerank = FakeRerank({"0": 3.0, "1": 2.0, "2": 1.0})
     new_text, outcome = await rank_context_text(text, "查询", rerank)
@@ -206,7 +197,6 @@ async def test_rank_context_text_handles_space_joined_blocks():
     assert new_text.startswith("来源：https://a.example/1")
 
 
-# ------------------------------------------------------------------ 开关
 
 
 def test_evidence_relevance_enabled_defaults_on_and_env_off(monkeypatch):
@@ -218,5 +208,4 @@ def test_evidence_relevance_enabled_defaults_on_and_env_off(monkeypatch):
 
 
 def test_min_score_constant_is_locked():
-    """最低纳入标准依据固定资料袋校准（evidence -0.28 最低、distractor -0.83 最低）。"""
     assert EVIDENCE_RELEVANCE_MIN_SCORE == -0.5

@@ -1,12 +1,4 @@
 # -*- coding: utf-8 -*-
-"""bge-reranker-v2-m3 重排客户端（plan/17 §5.2 客户端契约）。
-
-- 输入：查询 + 最多 20 个带唯一编号的记忆文本；
-- 输出：同一组编号 + 有限原始分数 + 模型修订标识；
-- 编号缺失、重复、越界或分数非有限 → 整个响应视为无效（RerankInvalidError）；
-- 请求 20 秒超时；有界排队（信号量），饱和即失败；
-- 失败由调用方降级为空记忆，不抛穿研究流程。
-"""
 
 from __future__ import annotations
 
@@ -18,16 +10,13 @@ import httpx
 
 __all__ = ["RERANK_TIMEOUT_SECONDS", "RERANK_MAX_CANDIDATES", "RerankClient", "RerankInvalidError"]
 
-# 重排客户端超时：20 秒是单记忆时代定的；20 条候选 × 800 字在 CPU 重排上尾部可超 20 秒
-# （评测管线用 60 秒，2026-11-15 产品对账实测对齐）。
 RERANK_TIMEOUT_SECONDS = 60.0
 RERANK_MAX_CANDIDATES = 20
-# 客户端有界排队：并发请求超过该数立即失败（调用方按重排失败处理）
 RERANK_MAX_INFLIGHT = 4
 
 
 class RerankInvalidError(RuntimeError):
-    """重排响应无效（编号错位/重复/缺失或分数非有限）。"""
+    pass
 
 
 @dataclass
@@ -37,7 +26,6 @@ class RerankOutcome:
 
 
 class RerankClient:
-    """HTTP 重排客户端；单实例共享一个信号量做有界排队。"""
 
     def __init__(
         self,
@@ -55,7 +43,6 @@ class RerankClient:
         self._inflight = asyncio.Semaphore(max_inflight)
 
     async def rerank(self, query: str, candidates: list[tuple[str, str]]) -> RerankOutcome:
-        """调用 /rerank；响应校验失败或超时抛异常，由调用方降级。"""
         if not candidates:
             raise RerankInvalidError("候选为空")
         if len(candidates) > self._max_candidates:
@@ -108,7 +95,6 @@ class RerankClient:
         return RerankOutcome(scores=score_map, model_revision=revision)
 
     async def healthz(self) -> bool:
-        """重排服务健康探测（可选使用）。"""
         try:
             async with httpx.AsyncClient(timeout=5.0) as client:
                 response = await client.get(f"{self._base_url}/healthz")
