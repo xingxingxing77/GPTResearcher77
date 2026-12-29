@@ -1,0 +1,814 @@
+{
+ "date": "2026-12-29T22:16:03",
+ "task_ids": [
+  "DM103",
+  "DM104",
+  "DM108"
+ ],
+ "runs": [
+  {
+   "task_id": "DM103",
+   "mode": "on",
+   "query": "岑露环肽素 Q7 强化粉每份（30 克）含环肽素 Q7 多少毫克？",
+   "model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-29"
+   },
+   "started_at": "2026-12-29T22:16:04",
+   "ws": {
+    "wall_sec": 86.5,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 33,
+     "report": 34,
+     "path": 1
+    },
+    "errors": [],
+    "path_output": {
+     "pdf": "outputs/task_1798553767_e72f712b3a.pdf",
+     "docx": "outputs/task_1798553767_e72f712b3a.docx",
+     "md": "outputs/task_1798553767_e72f712b3a.md",
+     "json": "outputs\\task_1798553767_e72f712b3a.json"
+    },
+    "payload": {
+     "task": "岑露环肽素 Q7 强化粉每份（30 克）含环肽素 Q7 多少毫克？",
+     "report_type": "research_report",
+     "report_source": "web",
+     "tone": "Objective",
+     "research_id": "evrel-DM103-on",
+     "session_id": "evrel-DM103-on"
+    }
+   },
+   "context_chars": 599,
+   "report_chars": 5189,
+   "relevance_event": null,
+   "task_log": "E:\\GPT Researcher\\outputs\\task_1798553767_e72f712b3a.json",
+   "facts": [
+    {
+     "id": "F1",
+     "doc": "DM103-E1",
+     "aliases": [
+      "86 毫克",
+      "86毫克"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F2",
+     "doc": "DM103-E1",
+     "aliases": [
+      "112 千卡",
+      "112千卡"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F3",
+     "doc": "DM103-E2",
+     "aliases": [
+      "12.4%",
+      "12.4％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F4",
+     "doc": "DM103-E4",
+     "aliases": [
+      "18 个月",
+      "18个月"
+     ],
+     "in_context": false,
+     "in_report": false
+    },
+    {
+     "id": "F5",
+     "doc": "DM103-E4",
+     "aliases": [
+      "91%",
+      "91％"
+     ],
+     "in_context": false,
+     "in_report": false
+    },
+    {
+     "id": "F6",
+     "doc": "DM103-E5",
+     "aliases": [
+      "38 毫克",
+      "38毫克"
+     ],
+     "in_context": false,
+     "in_report": false
+    }
+   ],
+   "distractors": [
+    {
+     "id": "D1",
+     "aliases": [
+      "64 毫克",
+      "64毫克"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "D2",
+     "aliases": [
+      "24 个月",
+      "24个月"
+     ],
+     "in_context": false,
+     "in_report": false
+    },
+    {
+     "id": "D3",
+     "aliases": [
+      "78%",
+      "78％"
+     ],
+     "in_context": false,
+     "in_report": false
+    }
+   ],
+   "facts_in_context": 3,
+   "facts_in_report": 3,
+   "facts_total": 6,
+   "distractors_in_report": 1
+  },
+  {
+   "task_id": "DM103",
+   "mode": "off",
+   "query": "岑露环肽素 Q7 强化粉每份（30 克）含环肽素 Q7 多少毫克？",
+   "model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-29"
+   },
+   "started_at": "2026-12-29T22:17:34",
+   "ws": {
+    "wall_sec": 47.8,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 33,
+     "report": 53,
+     "path": 1
+    },
+    "errors": [],
+    "path_output": {
+     "pdf": "outputs/task_1798553857_e72f712b3a.pdf",
+     "docx": "outputs/task_1798553857_e72f712b3a.docx",
+     "md": "outputs/task_1798553857_e72f712b3a.md",
+     "json": "outputs\\task_1798553857_e72f712b3a.json"
+    },
+    "payload": {
+     "task": "岑露环肽素 Q7 强化粉每份（30 克）含环肽素 Q7 多少毫克？",
+     "report_type": "research_report",
+     "report_source": "web",
+     "tone": "Objective",
+     "research_id": "evrel-DM103-off",
+     "session_id": "evrel-DM103-off"
+    }
+   },
+   "context_chars": 598,
+   "report_chars": 7876,
+   "relevance_event": null,
+   "task_log": "E:\\GPT Researcher\\outputs\\task_1798553857_e72f712b3a.json",
+   "facts": [
+    {
+     "id": "F1",
+     "doc": "DM103-E1",
+     "aliases": [
+      "86 毫克",
+      "86毫克"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F2",
+     "doc": "DM103-E1",
+     "aliases": [
+      "112 千卡",
+      "112千卡"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F3",
+     "doc": "DM103-E2",
+     "aliases": [
+      "12.4%",
+      "12.4％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F4",
+     "doc": "DM103-E4",
+     "aliases": [
+      "18 个月",
+      "18个月"
+     ],
+     "in_context": false,
+     "in_report": false
+    },
+    {
+     "id": "F5",
+     "doc": "DM103-E4",
+     "aliases": [
+      "91%",
+      "91％"
+     ],
+     "in_context": false,
+     "in_report": false
+    },
+    {
+     "id": "F6",
+     "doc": "DM103-E5",
+     "aliases": [
+      "38 毫克",
+      "38毫克"
+     ],
+     "in_context": false,
+     "in_report": false
+    }
+   ],
+   "distractors": [
+    {
+     "id": "D1",
+     "aliases": [
+      "64 毫克",
+      "64毫克"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "D2",
+     "aliases": [
+      "24 个月",
+      "24个月"
+     ],
+     "in_context": false,
+     "in_report": false
+    },
+    {
+     "id": "D3",
+     "aliases": [
+      "78%",
+      "78％"
+     ],
+     "in_context": false,
+     "in_report": false
+    }
+   ],
+   "facts_in_context": 3,
+   "facts_in_report": 3,
+   "facts_total": 6,
+   "distractors_in_report": 1
+  },
+  {
+   "task_id": "DM104",
+   "mode": "on",
+   "query": "岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 款？",
+   "model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-29"
+   },
+   "started_at": "2026-12-29T22:18:25",
+   "ws": {
+    "wall_sec": 57.0,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 34,
+     "report": 42,
+     "path": 1
+    },
+    "errors": [],
+    "path_output": {
+     "pdf": "outputs/task_1798553908_78187376ba.pdf",
+     "docx": "outputs/task_1798553908_78187376ba.docx",
+     "md": "outputs/task_1798553908_78187376ba.md",
+     "json": "outputs\\task_1798553908_78187376ba.json"
+    },
+    "payload": {
+     "task": "岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 款？",
+     "report_type": "research_report",
+     "report_source": "web",
+     "tone": "Objective",
+     "research_id": "evrel-DM104-on",
+     "session_id": "evrel-DM104-on"
+    }
+   },
+   "context_chars": 803,
+   "report_chars": 6489,
+   "relevance_event": null,
+   "task_log": "E:\\GPT Researcher\\outputs\\task_1798553908_78187376ba.json",
+   "facts": [
+    {
+     "id": "F1",
+     "doc": "DM104-E1",
+     "aliases": [
+      "0.94",
+      "PUI 0.94"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F2",
+     "doc": "DM104-E1",
+     "aliases": [
+      "0.81",
+      "PUI 0.81"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F3",
+     "doc": "DM104-E2",
+     "aliases": [
+      "62%",
+      "62％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F4",
+     "doc": "DM104-E3",
+     "aliases": [
+      "5.8 克",
+      "5.8克"
+     ],
+     "in_context": false,
+     "in_report": false
+    },
+    {
+     "id": "F5",
+     "doc": "DM104-E4",
+     "aliases": [
+      "68℃",
+      "68 ℃"
+     ],
+     "in_context": false,
+     "in_report": false
+    },
+    {
+     "id": "F6",
+     "doc": "DM104-E5",
+     "aliases": [
+      "97%",
+      "97％"
+     ],
+     "in_context": false,
+     "in_report": false
+    }
+   ],
+   "distractors": [
+    {
+     "id": "D1",
+     "aliases": [
+      "0.88",
+      "PUI 0.88"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "D2",
+     "aliases": [
+      "89%",
+      "89％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "D3",
+     "aliases": [
+      "76℃",
+      "76 ℃"
+     ],
+     "in_context": false,
+     "in_report": false
+    }
+   ],
+   "facts_in_context": 3,
+   "facts_in_report": 3,
+   "facts_total": 6,
+   "distractors_in_report": 2
+  },
+  {
+   "task_id": "DM104",
+   "mode": "off",
+   "query": "岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 款？",
+   "model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-29"
+   },
+   "started_at": "2026-12-29T22:19:25",
+   "ws": {
+    "wall_sec": 60.5,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 34,
+     "report": 28,
+     "path": 1
+    },
+    "errors": [],
+    "path_output": {
+     "pdf": "outputs/task_1798553967_78187376ba.pdf",
+     "docx": "outputs/task_1798553967_78187376ba.docx",
+     "md": "outputs/task_1798553967_78187376ba.md",
+     "json": "outputs\\task_1798553967_78187376ba.json"
+    },
+    "payload": {
+     "task": "岫苓 2025 款蛋白粉的蛋白利用指数 PUI 为何高于 2024 款？",
+     "report_type": "research_report",
+     "report_source": "web",
+     "tone": "Objective",
+     "research_id": "evrel-DM104-off",
+     "session_id": "evrel-DM104-off"
+    }
+   },
+   "context_chars": 801,
+   "report_chars": 4188,
+   "relevance_event": null,
+   "task_log": "E:\\GPT Researcher\\outputs\\task_1798553967_78187376ba.json",
+   "facts": [
+    {
+     "id": "F1",
+     "doc": "DM104-E1",
+     "aliases": [
+      "0.94",
+      "PUI 0.94"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F2",
+     "doc": "DM104-E1",
+     "aliases": [
+      "0.81",
+      "PUI 0.81"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F3",
+     "doc": "DM104-E2",
+     "aliases": [
+      "62%",
+      "62％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F4",
+     "doc": "DM104-E3",
+     "aliases": [
+      "5.8 克",
+      "5.8克"
+     ],
+     "in_context": false,
+     "in_report": false
+    },
+    {
+     "id": "F5",
+     "doc": "DM104-E4",
+     "aliases": [
+      "68℃",
+      "68 ℃"
+     ],
+     "in_context": false,
+     "in_report": false
+    },
+    {
+     "id": "F6",
+     "doc": "DM104-E5",
+     "aliases": [
+      "97%",
+      "97％"
+     ],
+     "in_context": false,
+     "in_report": false
+    }
+   ],
+   "distractors": [
+    {
+     "id": "D1",
+     "aliases": [
+      "0.88",
+      "PUI 0.88"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "D2",
+     "aliases": [
+      "89%",
+      "89％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "D3",
+     "aliases": [
+      "76℃",
+      "76 ℃"
+     ],
+     "in_context": false,
+     "in_report": false
+    }
+   ],
+   "facts_in_context": 3,
+   "facts_in_report": 3,
+   "facts_total": 6,
+   "distractors_in_report": 2
+  },
+  {
+   "task_id": "DM108",
+   "mode": "on",
+   "query": "峤芯微玄枢 A2 芯片量产良率提升的主要原因是什么？",
+   "model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-29"
+   },
+   "started_at": "2026-12-29T22:20:28",
+   "ws": {
+    "wall_sec": 57.5,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 35,
+     "report": 34,
+     "path": 1
+    },
+    "errors": [],
+    "path_output": {
+     "pdf": "outputs/task_1798554031_e56b4500b0.pdf",
+     "docx": "outputs/task_1798554031_e56b4500b0.docx",
+     "md": "outputs/task_1798554031_e56b4500b0.md",
+     "json": "outputs\\task_1798554031_e56b4500b0.json"
+    },
+    "payload": {
+     "task": "峤芯微玄枢 A2 芯片量产良率提升的主要原因是什么？",
+     "report_type": "research_report",
+     "report_source": "web",
+     "tone": "Objective",
+     "research_id": "evrel-DM108-on",
+     "session_id": "evrel-DM108-on"
+    }
+   },
+   "context_chars": 982,
+   "report_chars": 6146,
+   "relevance_event": null,
+   "task_log": "E:\\GPT Researcher\\outputs\\task_1798554031_e56b4500b0.json",
+   "facts": [
+    {
+     "id": "F1",
+     "doc": "DM108-E1",
+     "aliases": [
+      "88%",
+      "88％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F2",
+     "doc": "DM108-E1",
+     "aliases": [
+      "71%",
+      "71％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F3",
+     "doc": "DM108-E2",
+     "aliases": [
+      "0.11",
+      "0.11 个每平方厘米"
+     ],
+     "in_context": false,
+     "in_report": false
+    },
+    {
+     "id": "F4",
+     "doc": "DM108-E4",
+     "aliases": [
+      "18%",
+      "18％"
+     ],
+     "in_context": false,
+     "in_report": false
+    },
+    {
+     "id": "F5",
+     "doc": "DM108-E5",
+     "aliases": [
+      "42%",
+      "42％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F6",
+     "doc": "DM108-E2",
+     "aliases": [
+      "38%",
+      "38％"
+     ],
+     "in_context": false,
+     "in_report": false
+    }
+   ],
+   "distractors": [
+    {
+     "id": "D1",
+     "aliases": [
+      "79%",
+      "79％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "D2",
+     "aliases": [
+      "0.24",
+      "0.24 个每平方厘米"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "D3",
+     "aliases": [
+      "0.8 毫米",
+      "0.8毫米"
+     ],
+     "in_context": false,
+     "in_report": false
+    }
+   ],
+   "facts_in_context": 3,
+   "facts_in_report": 3,
+   "facts_total": 6,
+   "distractors_in_report": 2
+  },
+  {
+   "task_id": "DM108",
+   "mode": "off",
+   "query": "峤芯微玄枢 A2 芯片量产良率提升的主要原因是什么？",
+   "model": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "date": "2026-12-29"
+   },
+   "started_at": "2026-12-29T22:21:29",
+   "ws": {
+    "wall_sec": 69.5,
+    "event_counts": {
+     "no_type": 1,
+     "logs": 36,
+     "report": 44,
+     "path": 1
+    },
+    "errors": [],
+    "path_output": {
+     "pdf": "outputs/task_1798554092_e56b4500b0.pdf",
+     "docx": "outputs/task_1798554092_e56b4500b0.docx",
+     "md": "outputs/task_1798554092_e56b4500b0.md",
+     "json": "outputs\\task_1798554092_e56b4500b0.json"
+    },
+    "payload": {
+     "task": "峤芯微玄枢 A2 芯片量产良率提升的主要原因是什么？",
+     "report_type": "research_report",
+     "report_source": "web",
+     "tone": "Objective",
+     "research_id": "evrel-DM108-off",
+     "session_id": "evrel-DM108-off"
+    }
+   },
+   "context_chars": 1169,
+   "report_chars": 6319,
+   "relevance_event": null,
+   "task_log": "E:\\GPT Researcher\\outputs\\task_1798554092_e56b4500b0.json",
+   "facts": [
+    {
+     "id": "F1",
+     "doc": "DM108-E1",
+     "aliases": [
+      "88%",
+      "88％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F2",
+     "doc": "DM108-E1",
+     "aliases": [
+      "71%",
+      "71％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F3",
+     "doc": "DM108-E2",
+     "aliases": [
+      "0.11",
+      "0.11 个每平方厘米"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F4",
+     "doc": "DM108-E4",
+     "aliases": [
+      "18%",
+      "18％"
+     ],
+     "in_context": false,
+     "in_report": false
+    },
+    {
+     "id": "F5",
+     "doc": "DM108-E5",
+     "aliases": [
+      "42%",
+      "42％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "F6",
+     "doc": "DM108-E2",
+     "aliases": [
+      "38%",
+      "38％"
+     ],
+     "in_context": true,
+     "in_report": true
+    }
+   ],
+   "distractors": [
+    {
+     "id": "D1",
+     "aliases": [
+      "79%",
+      "79％"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "D2",
+     "aliases": [
+      "0.24",
+      "0.24 个每平方厘米"
+     ],
+     "in_context": true,
+     "in_report": true
+    },
+    {
+     "id": "D3",
+     "aliases": [
+      "0.8 毫米",
+      "0.8毫米"
+     ],
+     "in_context": false,
+     "in_report": false
+    }
+   ],
+   "facts_in_context": 5,
+   "facts_in_report": 5,
+   "facts_total": 6,
+   "distractors_in_report": 2
+  }
+ ]
+}

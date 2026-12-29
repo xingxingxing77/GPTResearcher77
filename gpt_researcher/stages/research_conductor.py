@@ -22,6 +22,8 @@ from ..context.context_model import FacetStatus, Origin, Purpose, SourceDocument
 from ..context.evidence_relevance import (
     evidence_relevance_drop_enabled,
     evidence_relevance_enabled,
+    evidence_relevance_rank_limit,
+    evidence_relevance_top_n,
     rank_context_text,
 )
 from ..context.renderer import BACKGROUND_CLOSE, BACKGROUND_OPEN
@@ -601,8 +603,30 @@ class ResearchConductor:
             return f"{memory_text}\n\n{data}" if data else memory_text
         return data
 
+    def _facet_evidence_sources(self) -> list[set[str]]:
+        ledger = getattr(self.researcher, "research_context", None)
+        if ledger is None:
+            return []
+        by_citation: dict[int, str] = {}
+        for doc in getattr(ledger, "sources", []) or []:
+            citation_id = getattr(doc, "citation_id", None)
+            url = str(getattr(doc, "url", "") or "")
+            if citation_id is not None and url:
+                by_citation[citation_id] = url
+        groups: list[set[str]] = []
+        for facet in getattr(getattr(ledger, "state", None), "facets", []) or []:
+            urls = {
+                by_citation[cid]
+                for cid in (getattr(facet, "evidence_refs", None) or [])
+                if cid in by_citation
+            }
+            if urls:
+                groups.append(urls)
+        return groups
+
     async def _rank_evidence_relevance(self, context_text: str) -> str:
-        if not evidence_relevance_enabled(getattr(self.researcher, "cfg", None)):
+        cfg = getattr(self.researcher, "cfg", None)
+        if not evidence_relevance_enabled(cfg):
             return context_text
         rerank = getattr(self.researcher, "evidence_rerank", None)
         if rerank is None:
@@ -619,9 +643,10 @@ class ResearchConductor:
                     context_text,
                     self.researcher.query,
                     rerank,
-                    drop_below_min_score=evidence_relevance_drop_enabled(
-                        getattr(self.researcher, "cfg", None)
-                    ),
+                    rank_limit=evidence_relevance_rank_limit(cfg),
+                    top_n=evidence_relevance_top_n(cfg),
+                    drop_below_min_score=evidence_relevance_drop_enabled(cfg),
+                    facet_sources=self._facet_evidence_sources(),
                 )
         except Exception as exc:  # noqa: BLE001
             self.logger.warning("证据相关度排行异常，保持原序：%s", exc)
@@ -633,6 +658,8 @@ class ResearchConductor:
             "dropped": outcome.dropped,
             "scores": outcome.scores,
             "error": outcome.error,
+            "top_n": outcome.top_n,
+            "protected": outcome.protected,
         }
         handler = self.json_handler
         if handler is not None:
