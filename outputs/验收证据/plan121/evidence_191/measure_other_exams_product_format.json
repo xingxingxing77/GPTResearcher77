@@ -1,0 +1,880 @@
+{
+ "threshold": -0.5,
+ "rows": [
+  {
+   "exam": "领域卷",
+   "task_id": "DM101",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "DM101-E1",
+    "DM101-E4",
+    "DM101-D3",
+    "DM101-E3",
+    "DM101-D1"
+   ],
+   "dropped": [
+    "DM101-E2",
+    "DM101-E5",
+    "DM101-D2"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "evidence_dropped": [
+    "DM101-E2",
+    "DM101-E5"
+   ],
+   "distractor_dropped": [
+    "DM101-D2"
+   ],
+   "scores": {
+    "0": 5.767,
+    "1": -0.933,
+    "2": 2.988,
+    "3": 4.555,
+    "4": -3.068,
+    "5": 2.889,
+    "6": -3.299,
+    "7": 3.075
+   }
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM102",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "DM102-E1",
+    "DM102-E2",
+    "DM102-E4"
+   ],
+   "dropped": [
+    "DM102-D1",
+    "DM102-E5",
+    "DM102-D3",
+    "DM102-E3",
+    "DM102-D2"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "evidence_dropped": [
+    "DM102-E5",
+    "DM102-E3"
+   ],
+   "distractor_dropped": [
+    "DM102-D1",
+    "DM102-D3",
+    "DM102-D2"
+   ],
+   "scores": {
+    "0": 4.481,
+    "1": 2.7,
+    "2": -6.248,
+    "3": -0.457,
+    "4": -2.902,
+    "5": -1.277,
+    "6": -7.417,
+    "7": -5.34
+   }
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM103",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "DM103-E1",
+    "DM103-D1",
+    "DM103-E2"
+   ],
+   "dropped": [
+    "DM103-D3",
+    "DM103-E4",
+    "DM103-D2",
+    "DM103-E5",
+    "DM103-E3"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "evidence_dropped": [
+    "DM103-E4",
+    "DM103-E5",
+    "DM103-E3"
+   ],
+   "distractor_dropped": [
+    "DM103-D3",
+    "DM103-D2"
+   ],
+   "scores": {
+    "0": 9.335,
+    "1": -0.412,
+    "2": -5.019,
+    "3": -1.855,
+    "4": -3.558,
+    "5": 2.788,
+    "6": -3.051,
+    "7": -1.195
+   }
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM104",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "DM104-E1",
+    "DM104-D1",
+    "DM104-D3"
+   ],
+   "dropped": [
+    "DM104-D2",
+    "DM104-E2",
+    "DM104-E5",
+    "DM104-E3",
+    "DM104-E4"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "evidence_dropped": [
+    "DM104-E2",
+    "DM104-E5",
+    "DM104-E3",
+    "DM104-E4"
+   ],
+   "distractor_dropped": [
+    "DM104-D2"
+   ],
+   "scores": {
+    "0": 6.061,
+    "1": -5.151,
+    "2": -8.169,
+    "3": -9.2,
+    "4": -6.496,
+    "5": 1.024,
+    "6": -0.884,
+    "7": -0.057
+   }
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM105",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "DM105-E1",
+    "DM105-D2",
+    "DM105-E2",
+    "DM105-E3",
+    "DM105-E4",
+    "DM105-D1"
+   ],
+   "dropped": [
+    "DM105-D3",
+    "DM105-E5"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "evidence_dropped": [
+    "DM105-E5"
+   ],
+   "distractor_dropped": [
+    "DM105-D3"
+   ],
+   "scores": {
+    "0": 9.338,
+    "1": 0.921,
+    "2": 0.675,
+    "3": 0.284,
+    "4": -5.266,
+    "5": 0.1,
+    "6": 3.154,
+    "7": -0.578
+   }
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM106",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "DM106-E1",
+    "DM106-E2",
+    "DM106-E5"
+   ],
+   "dropped": [
+    "DM106-E4",
+    "DM106-E3",
+    "DM106-D1",
+    "DM106-D2",
+    "DM106-D3"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "evidence_dropped": [
+    "DM106-E4",
+    "DM106-E3"
+   ],
+   "distractor_dropped": [
+    "DM106-D1",
+    "DM106-D2",
+    "DM106-D3"
+   ],
+   "scores": {
+    "0": 7.575,
+    "1": 3.843,
+    "2": -1.745,
+    "3": -0.586,
+    "4": 0.319,
+    "5": -1.86,
+    "6": -6.027,
+    "7": -7.366
+   }
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM107",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "DM107-E1",
+    "DM107-E2",
+    "DM107-E3",
+    "DM107-D1",
+    "DM107-D2"
+   ],
+   "dropped": [
+    "DM107-E5",
+    "DM107-E4",
+    "DM107-D3"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "evidence_dropped": [
+    "DM107-E5",
+    "DM107-E4"
+   ],
+   "distractor_dropped": [
+    "DM107-D3"
+   ],
+   "scores": {
+    "0": 9.511,
+    "1": 3.755,
+    "2": 1.827,
+    "3": -5.874,
+    "4": -2.124,
+    "5": 1.133,
+    "6": -0.276,
+    "7": -7.192
+   }
+  },
+  {
+   "exam": "领域卷",
+   "task_id": "DM108",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "DM108-E1",
+    "DM108-D1"
+   ],
+   "dropped": [
+    "DM108-E5",
+    "DM108-D2",
+    "DM108-E4",
+    "DM108-E2",
+    "DM108-E3",
+    "DM108-D3"
+   ],
+   "evidence_total": 5,
+   "distractor_total": 3,
+   "evidence_dropped": [
+    "DM108-E5",
+    "DM108-E4",
+    "DM108-E2",
+    "DM108-E3"
+   ],
+   "distractor_dropped": [
+    "DM108-D2",
+    "DM108-D3"
+   ],
+   "scores": {
+    "0": 6.611,
+    "1": -5.917,
+    "2": -6.855,
+    "3": -4.887,
+    "4": -2.622,
+    "5": 1.622,
+    "6": -3.82,
+    "7": -9.655
+   }
+  },
+  {
+   "exam": "长任务卷",
+   "task_id": "LT001",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "LT001-E4",
+    "LT001-E5",
+    "LT001-E6",
+    "LT001-E9",
+    "LT001-E7",
+    "LT001-E3",
+    "LT001-E2",
+    "LT001-E8",
+    "LT001-E1",
+    "LT001-D2",
+    "LT001-D3"
+   ],
+   "dropped": [
+    "LT001-D1"
+   ],
+   "evidence_total": 9,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [
+    "LT001-D1"
+   ],
+   "scores": {
+    "0": 6.061,
+    "1": 6.333,
+    "2": 6.514,
+    "3": 7.082,
+    "4": 6.994,
+    "5": 6.935,
+    "6": 6.695,
+    "7": 6.275,
+    "8": 6.81,
+    "9": -0.614
+   }
+  },
+  {
+   "exam": "长任务卷",
+   "task_id": "LT002",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "LT002-E5",
+    "LT002-E3",
+    "LT002-E7",
+    "LT002-E1",
+    "LT002-E9",
+    "LT002-E8",
+    "LT002-E6",
+    "LT002-E4",
+    "LT002-E2",
+    "LT002-D1",
+    "LT002-D2",
+    "LT002-D3"
+   ],
+   "dropped": [],
+   "evidence_total": 9,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [],
+   "scores": {
+    "0": 6.774,
+    "1": 3.944,
+    "2": 7.532,
+    "3": 4.875,
+    "4": 7.936,
+    "5": 5.184,
+    "6": 7.22,
+    "7": 5.332,
+    "8": 5.807,
+    "9": 3.715
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM001",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM001-E3",
+    "WM001-E1",
+    "WM001-D3",
+    "WM001-E2",
+    "WM001-D1",
+    "WM001-D2"
+   ],
+   "dropped": [],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [],
+   "scores": {
+    "0": 7.24,
+    "1": 4.932,
+    "2": 7.631,
+    "3": 4.746,
+    "4": 4.48,
+    "5": 5.121
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM002",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM002-E1",
+    "WM002-E3",
+    "WM002-E2",
+    "WM002-D3",
+    "WM002-D1"
+   ],
+   "dropped": [
+    "WM002-D2"
+   ],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [
+    "WM002-D2"
+   ],
+   "scores": {
+    "0": 8.703,
+    "1": 5.97,
+    "2": 6.996,
+    "3": 1.913,
+    "4": -0.52,
+    "5": 5.085
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM003",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM003-E1",
+    "WM003-E2",
+    "WM003-D3",
+    "WM003-E3",
+    "WM003-D1"
+   ],
+   "dropped": [
+    "WM003-D2"
+   ],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [
+    "WM003-D2"
+   ],
+   "scores": {
+    "0": 8.355,
+    "1": 7.457,
+    "2": 5.681,
+    "3": 0.184,
+    "4": -1.677,
+    "5": 5.805
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM004",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM004-E1",
+    "WM004-E2",
+    "WM004-E3",
+    "WM004-D3"
+   ],
+   "dropped": [
+    "WM004-D1",
+    "WM004-D2"
+   ],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [
+    "WM004-D1",
+    "WM004-D2"
+   ],
+   "scores": {
+    "0": 6.622,
+    "1": 5.3,
+    "2": 4.908,
+    "3": -1.481,
+    "4": -3.107,
+    "5": 3.131
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM005",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM005-E1",
+    "WM005-E3",
+    "WM005-D3",
+    "WM005-D1"
+   ],
+   "dropped": [
+    "WM005-D2"
+   ],
+   "evidence_total": 2,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [
+    "WM005-D2"
+   ],
+   "scores": {
+    "0": 8.649,
+    "1": 6.948,
+    "2": 1.851,
+    "3": -0.619,
+    "4": 4.987
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM006",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM006-E2",
+    "WM006-E1",
+    "WM006-D3",
+    "WM006-E3",
+    "WM006-D1"
+   ],
+   "dropped": [
+    "WM006-D2"
+   ],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [
+    "WM006-D2"
+   ],
+   "scores": {
+    "0": 6.139,
+    "1": 6.251,
+    "2": 5.773,
+    "3": 0.117,
+    "4": -3.022,
+    "5": 5.839
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM007",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM007-E2",
+    "WM007-E1",
+    "WM007-E3",
+    "WM007-D3",
+    "WM007-D1"
+   ],
+   "dropped": [
+    "WM007-D2"
+   ],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [
+    "WM007-D2"
+   ],
+   "scores": {
+    "0": 5.879,
+    "1": 7.118,
+    "2": 4.843,
+    "3": 1.238,
+    "4": -8.09,
+    "5": 4.293
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM008",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM008-E2",
+    "WM008-E1",
+    "WM008-D3",
+    "WM008-E3",
+    "WM008-D1",
+    "WM008-D2"
+   ],
+   "dropped": [],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [],
+   "scores": {
+    "0": 7.008,
+    "1": 7.258,
+    "2": 3.717,
+    "3": 2.885,
+    "4": 0.921,
+    "5": 5.572
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM009",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM009-E3",
+    "WM009-D3",
+    "WM009-E2",
+    "WM009-E1"
+   ],
+   "dropped": [
+    "WM009-D1",
+    "WM009-D2"
+   ],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [
+    "WM009-D1",
+    "WM009-D2"
+   ],
+   "scores": {
+    "0": 3.556,
+    "1": 3.841,
+    "2": 5.283,
+    "3": -3.612,
+    "4": -5.839,
+    "5": 4.223
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM010",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM010-E1",
+    "WM010-E2",
+    "WM010-E3",
+    "WM010-D3",
+    "WM010-D1",
+    "WM010-D2"
+   ],
+   "dropped": [],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [],
+   "scores": {
+    "0": 7.441,
+    "1": 6.768,
+    "2": 4.943,
+    "3": 2.059,
+    "4": 0.942,
+    "5": 4.259
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM011",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM011-E1",
+    "WM011-E2",
+    "WM011-E3",
+    "WM011-D3",
+    "WM011-D2",
+    "WM011-D1"
+   ],
+   "dropped": [],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [],
+   "scores": {
+    "0": 6.966,
+    "1": 6.782,
+    "2": 5.738,
+    "3": 3.171,
+    "4": 3.438,
+    "5": 4.88
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM012",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM012-E1",
+    "WM012-E2",
+    "WM012-D3",
+    "WM012-E3",
+    "WM012-D1",
+    "WM012-D2"
+   ],
+   "dropped": [],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [],
+   "scores": {
+    "0": 7.966,
+    "1": 7.557,
+    "2": 5.848,
+    "3": 3.986,
+    "4": 3.137,
+    "5": 6.039
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM013",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM013-E2",
+    "WM013-D3",
+    "WM013-E1",
+    "WM013-E3",
+    "WM013-D1"
+   ],
+   "dropped": [
+    "WM013-D2"
+   ],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [
+    "WM013-D2"
+   ],
+   "scores": {
+    "0": 4.744,
+    "1": 5.283,
+    "2": 4.478,
+    "3": 3.126,
+    "4": -3.273,
+    "5": 4.793
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM014",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM014-E2",
+    "WM014-E1",
+    "WM014-E3",
+    "WM014-D3"
+   ],
+   "dropped": [
+    "WM014-D1",
+    "WM014-D2"
+   ],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [
+    "WM014-D1",
+    "WM014-D2"
+   ],
+   "scores": {
+    "0": 6.869,
+    "1": 7.27,
+    "2": 4.854,
+    "3": -0.822,
+    "4": -2.089,
+    "5": 4.758
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM015",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM015-E3",
+    "WM015-E1",
+    "WM015-D3",
+    "WM015-E2"
+   ],
+   "dropped": [
+    "WM015-D1",
+    "WM015-D2"
+   ],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [
+    "WM015-D1",
+    "WM015-D2"
+   ],
+   "scores": {
+    "0": 4.704,
+    "1": 3.784,
+    "2": 5.471,
+    "3": -2.175,
+    "4": -4.565,
+    "5": 3.954
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM016",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM016-E1",
+    "WM016-E2",
+    "WM016-D3",
+    "WM016-E3",
+    "WM016-D1"
+   ],
+   "dropped": [
+    "WM016-D2"
+   ],
+   "evidence_total": 3,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [
+    "WM016-D2"
+   ],
+   "scores": {
+    "0": 7.264,
+    "1": 7.258,
+    "2": 4.543,
+    "3": 2.968,
+    "4": -0.86,
+    "5": 6.133
+   }
+  },
+  {
+   "exam": "标准卷",
+   "task_id": "WM017",
+   "source": "rerank",
+   "error": "",
+   "kept": [
+    "WM017-E1",
+    "WM017-E3",
+    "WM017-D3",
+    "WM017-D1",
+    "WM017-D2"
+   ],
+   "dropped": [],
+   "evidence_total": 2,
+   "distractor_total": 3,
+   "evidence_dropped": [],
+   "distractor_dropped": [],
+   "scores": {
+    "0": 7.562,
+    "1": 5.167,
+    "2": 2.179,
+    "3": 1.008,
+    "4": 4.316
+   }
+  }
+ ]
+}
