@@ -34,6 +34,24 @@ def test_verify_frozen_accepts_both_manifest_key_names(tmp_path) -> None:
         assert runner.verify_frozen(tmp_path) == tasks, key
 
 
+def test_verify_frozen_accepts_crlf_checkout_of_lf_manifest(tmp_path) -> None:
+    tasks = {"tasks": [{"task_id": "T1"}, {"task_id": "T2"}]}
+    lf_bytes = (json.dumps(tasks, indent=1) + "\n").encode("utf-8")
+    (tmp_path / "tasks.json").write_bytes(lf_bytes.replace(b"\n", b"\r\n"))
+    sha = hashlib.sha256(lf_bytes).hexdigest()
+    (tmp_path / "manifest.json").write_text(json.dumps({"tasks_json_sha256": sha}), encoding="utf-8")
+    assert runner.verify_frozen(tmp_path) == tasks
+
+
+def test_verify_frozen_accepts_crlf_manifest_on_lf_checkout(tmp_path) -> None:
+    tasks = {"tasks": [{"task_id": "T1"}, {"task_id": "T2"}]}
+    crlf_bytes = (json.dumps(tasks, indent=1) + "\n").encode("utf-8").replace(b"\n", b"\r\n")
+    (tmp_path / "tasks.json").write_bytes(crlf_bytes.replace(b"\r\n", b"\n"))
+    sha = hashlib.sha256(crlf_bytes).hexdigest()
+    (tmp_path / "manifest.json").write_text(json.dumps({"tasks_json_sha256": sha}), encoding="utf-8")
+    assert runner.verify_frozen(tmp_path) == tasks
+
+
 def test_verify_frozen_rejects_missing_or_wrong_sha(tmp_path) -> None:
     (tmp_path / "tasks.json").write_text('{"tasks": []}', encoding="utf-8")
     manifest = tmp_path / "manifest.json"
@@ -46,7 +64,7 @@ def test_verify_frozen_rejects_missing_or_wrong_sha(tmp_path) -> None:
 
 
 def test_v3_frozen_volume_loads_with_pinned_sha() -> None:
-    tasks_bytes = (V3_FROZEN / "tasks.json").read_bytes()
+    tasks_bytes = (V3_FROZEN / "tasks.json").read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(tasks_bytes).hexdigest() == V3_SHA
     data = runner.verify_frozen(V3_FROZEN)
     assert [t["task_id"] for t in data["tasks"]] == [f"SV{301 + i}" for i in range(12)]

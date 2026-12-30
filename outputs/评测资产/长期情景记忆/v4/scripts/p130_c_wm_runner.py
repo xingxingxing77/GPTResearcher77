@@ -126,11 +126,16 @@ def verify_frozen(frozen_dir: Path | None = None) -> dict:
     root = frozen_dir or FROZEN
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     tasks_bytes = (root / "tasks.json").read_bytes()
-    sha = hashlib.sha256(tasks_bytes).hexdigest()
     # 卷 v3（p138_e 冻结）的清单把指纹记作 tasks_json_sha256，旧卷记作 tasks_sha256；两种都认。
     expected = manifest.get("tasks_sha256") or manifest.get("tasks_json_sha256")
     assert expected, f"{root}/manifest.json 里没有 tasks.json 的指纹"
-    assert sha == expected, "tasks.json 与 manifest SHA 不一致"
+    lf_bytes = tasks_bytes.replace(b"\r\n", b"\n")
+    candidates = {
+        hashlib.sha256(tasks_bytes).hexdigest(),
+        hashlib.sha256(lf_bytes).hexdigest(),
+        hashlib.sha256(lf_bytes.replace(b"\n", b"\r\n")).hexdigest(),
+    }
+    assert expected in candidates, "tasks.json 与 manifest SHA 不一致"
     return json.loads(tasks_bytes.decode("utf-8"))
 
 
