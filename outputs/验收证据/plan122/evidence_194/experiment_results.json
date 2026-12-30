@@ -1,0 +1,1478 @@
+[
+  {
+    "task": "DM103_on",
+    "group": "all",
+    "input_urls": [
+      "http://127.0.0.1:8790/doc/DM103/DM103-E1",
+      "http://127.0.0.1:8790/doc/DM103/DM103-D1",
+      "http://127.0.0.1:8790/doc/DM103/DM103-E2"
+    ],
+    "raw_response": "[\n  {\n    \"entity\": \"岑露环肽素 Q7 强化粉\",\n    \"attribute\": \"净含量\",\n    \"statement\": \"岑露环肽素 Q7 强化粉的净含量为 450 克，每份 30 克。\",\n    \"value\": \"450 克\",\n    \"period\": null,\n    \"qualifier\": \"每份 30 克\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E1\",\n    \"evidence_quote\": \"岑露环肽素 Q7 强化粉，净含量 450 克，每份 30 克。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"岑露环肽素 Q7 强化粉\",\n    \"attribute\": \"环肽素 Q7 含量\",\n    \"statement\": \"岑露环肽素 Q7 强化粉每份含环肽素 Q7 86 毫克。\",\n    \"value\": \"86 毫克/份\",\n    \"period\": null,\n    \"qualifier\": \"第三方检测，每份\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E1\",\n    \"evidence_quote\": \"每份含环肽素 Q7 86 毫克\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"岑露环肽素 Q7 强化粉\",\n    \"attribute\": \"能量\",\n    \"statement\": \"岑露环肽素 Q7 强化粉每份含能量 112 千卡。\",\n    \"value\": \"112 千卡/份\",\n    \"period\": null,\n    \"qualifier\": \"每份\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E1\",\n    \"evidence_quote\": \"每份含环肽素 Q7 86 毫克，能量 112 千卡\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"岑露环肽素 Q7 强化粉\",\n    \"attribute\": \"蛋白质含量\",\n    \"statement\": \"岑露环肽素 Q7 强化粉每份含蛋白质 4.6 克。\",\n    \"value\": \"4.6 克/份\",\n    \"period\": null,\n    \"qualifier\": \"每份\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E1\",\n    \"evidence_quote\": \"能量 112 千卡，蛋白质 4.6 克。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"岑露环肽素 Q7 强化粉\",\n    \"attribute\": \"批次留样编号\",\n    \"statement\": \"岑露环肽素 Q7 强化粉的批次留样编号为 CL-Q7-2408。\",\n    \"value\": \"CL-Q7-2408\",\n    \"period\": null,\n    \"qualifier\": \"批次留样\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E1\",\n    \"evidence_quote\": \"批次留样编号 CL-Q7-2408，检测标记 T9WD 仅用于报告溯源。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"苜恬牌环肽素 Q7 咀嚼片\",\n    \"attribute\": \"环肽素 Q7 含量\",\n    \"statement\": \"苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克。\",\n    \"value\": \"64 毫克/份\",\n    \"period\": null,\n    \"qualifier\": \"每份\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-D1\",\n    \"evidence_quote\": \"苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克，另添加维生素 C 与锌。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"苜恬牌环肽素 Q7 咀嚼片\",\n    \"attribute\": \"添加成分\",\n    \"statement\": \"苜恬牌环肽素 Q7 咀嚼片另添加维生素 C 与锌。\",\n    \"value\": \"维生素 C 与锌\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-D1\",\n    \"evidence_quote\": \"苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克，另添加维生素 C 与锌。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"苜恬牌环肽素 Q7 咀嚼片\",\n    \"attribute\": \"产品定位\",\n    \"statement\": \"苜恬牌环肽素 Q7 咀嚼片定位为零食化补充剂。\",\n    \"value\": \"零食化补充剂\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-D1\",\n    \"evidence_quote\": \"该产品定位为零食化补充剂，单份能量 96 千卡。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"苜恬牌环肽素 Q7 咀嚼片\",\n    \"attribute\": \"单份能量\",\n    \"statement\": \"苜恬牌环肽素 Q7 咀嚼片单份能量为 96 千卡。\",\n    \"value\": \"96 千卡/份\",\n    \"period\": null,\n    \"qualifier\": \"单份\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-D1\",\n    \"evidence_quote\": \"该产品定位为零食化补充剂，单份能量 96 千卡。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"苜恬牌环肽素 Q7 咀嚼片对比信息\",\n    \"attribute\": \"数据来源与可靠性\",\n    \"statement\": \"苜恬牌环肽素 Q7 咀嚼片的对比信息来自电商详情页，未经过独立检测，数值可能与实际存在偏差。\",\n    \"value\": \"电商详情页，未经过独立检测，数值可能与实际存在偏差\",\n    \"period\": null,\n    \"qualifier\": \"电商详情页\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-D1\",\n    \"evidence_quote\": \"对比信息来自电商详情页，未经过独立检测，数值可能与实际存在偏差。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"载脂指数 HX-3\",\n    \"attribute\": \"平均提升\",\n    \"statement\": \"每日摄入两份岑露环肽素 Q7 强化粉的受试者，其载脂指数 HX-3 平均提升 12.4%。\",\n    \"value\": \"12.4%\",\n    \"period\": \"8周\",\n    \"qualifier\": \"虚构指标；96 人开放标签观察；每日摄入两份岑露环肽素 Q7 强化粉\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E2\",\n    \"evidence_quote\": \"一项 96 人、为期 8 周的开放标签观察显示，每日摄入两份岑露环肽素 Q7 强化粉的受试者，其虚构指标载脂指数 HX-3 平均提升 12.4%。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"八周开放标签观察\",\n    \"attribute\": \"样本量\",\n    \"statement\": \"一项开放标签观察纳入 96 人。\",\n    \"value\": \"96 人\",\n    \"period\": \"8周\",\n    \"qualifier\": \"开放标签观察\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E2\",\n    \"evidence_quote\": \"一项 96 人、为期 8 周的开放标签观察显示\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"八周开放标签观察\",\n    \"attribute\": \"观察持续时间\",\n    \"statement\": \"一项开放标签观察为期 8 周。\",\n    \"value\": \"8 周\",\n    \"period\": \"8周\",\n    \"qualifier\": \"开放标签观察\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E2\",\n    \"evidence_quote\": \"一项 96 人、为期 8 周的开放标签观察显示\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"八周开放标签观察\",\n    \"attribute\": \"对照设置\",\n    \"statement\": \"一项开放标签观察未设安慰剂对照。\",\n    \"value\": \"未设安慰剂对照\",\n    \"period\": null,\n    \"qualifier\": \"开放标签观察\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E2\",\n    \"evidence_quote\": \"研究未设安慰剂对照，样本以中青年为主。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"八周开放标签观察结果\",\n    \"attribute\": \"用途限制\",\n    \"statement\": \"一项八周开放标签观察的结果只能用于产品迭代参考，不能作为功效结论或医疗建议。\",\n    \"value\": \"只能用于产品迭代参考，不能作为功效结论或医疗建议\",\n    \"period\": \"8周\",\n    \"qualifier\": \"作者提示\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E2\",\n    \"evidence_quote\": \"作者提示，结果只能用于产品迭代参考，不能作为功效结论或医疗建议。\",\n    \"volatility\": \"stable\"\n  }\n]",
+    "error": "",
+    "elapsed_s": 32.82,
+    "claims_total": 15,
+    "valid_count": 15,
+    "valid_claims": [
+      {
+        "entity": "岑露环肽素 Q7 强化粉",
+        "attribute": "净含量",
+        "statement": "岑露环肽素 Q7 强化粉的净含量为 450 克，每份 30 克。",
+        "value": "450 克",
+        "period": null,
+        "qualifier": "每份 30 克",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E1",
+        "evidence_quote": "岑露环肽素 Q7 强化粉，净含量 450 克，每份 30 克。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "岑露环肽素 Q7 强化粉",
+        "attribute": "环肽素 Q7 含量",
+        "statement": "岑露环肽素 Q7 强化粉每份含环肽素 Q7 86 毫克。",
+        "value": "86 毫克/份",
+        "period": null,
+        "qualifier": "第三方检测，每份",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E1",
+        "evidence_quote": "每份含环肽素 Q7 86 毫克",
+        "volatility": "stable"
+      },
+      {
+        "entity": "岑露环肽素 Q7 强化粉",
+        "attribute": "能量",
+        "statement": "岑露环肽素 Q7 强化粉每份含能量 112 千卡。",
+        "value": "112 千卡/份",
+        "period": null,
+        "qualifier": "每份",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E1",
+        "evidence_quote": "每份含环肽素 Q7 86 毫克，能量 112 千卡",
+        "volatility": "stable"
+      },
+      {
+        "entity": "岑露环肽素 Q7 强化粉",
+        "attribute": "蛋白质含量",
+        "statement": "岑露环肽素 Q7 强化粉每份含蛋白质 4.6 克。",
+        "value": "4.6 克/份",
+        "period": null,
+        "qualifier": "每份",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E1",
+        "evidence_quote": "能量 112 千卡，蛋白质 4.6 克。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "岑露环肽素 Q7 强化粉",
+        "attribute": "批次留样编号",
+        "statement": "岑露环肽素 Q7 强化粉的批次留样编号为 CL-Q7-2408。",
+        "value": "CL-Q7-2408",
+        "period": null,
+        "qualifier": "批次留样",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E1",
+        "evidence_quote": "批次留样编号 CL-Q7-2408，检测标记 T9WD 仅用于报告溯源。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "苜恬牌环肽素 Q7 咀嚼片",
+        "attribute": "环肽素 Q7 含量",
+        "statement": "苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克。",
+        "value": "64 毫克/份",
+        "period": null,
+        "qualifier": "每份",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-D1",
+        "evidence_quote": "苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克，另添加维生素 C 与锌。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "苜恬牌环肽素 Q7 咀嚼片",
+        "attribute": "添加成分",
+        "statement": "苜恬牌环肽素 Q7 咀嚼片另添加维生素 C 与锌。",
+        "value": "维生素 C 与锌",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-D1",
+        "evidence_quote": "苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克，另添加维生素 C 与锌。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "苜恬牌环肽素 Q7 咀嚼片",
+        "attribute": "产品定位",
+        "statement": "苜恬牌环肽素 Q7 咀嚼片定位为零食化补充剂。",
+        "value": "零食化补充剂",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-D1",
+        "evidence_quote": "该产品定位为零食化补充剂，单份能量 96 千卡。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "苜恬牌环肽素 Q7 咀嚼片",
+        "attribute": "单份能量",
+        "statement": "苜恬牌环肽素 Q7 咀嚼片单份能量为 96 千卡。",
+        "value": "96 千卡/份",
+        "period": null,
+        "qualifier": "单份",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-D1",
+        "evidence_quote": "该产品定位为零食化补充剂，单份能量 96 千卡。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "苜恬牌环肽素 Q7 咀嚼片对比信息",
+        "attribute": "数据来源与可靠性",
+        "statement": "苜恬牌环肽素 Q7 咀嚼片的对比信息来自电商详情页，未经过独立检测，数值可能与实际存在偏差。",
+        "value": "电商详情页，未经过独立检测，数值可能与实际存在偏差",
+        "period": null,
+        "qualifier": "电商详情页",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-D1",
+        "evidence_quote": "对比信息来自电商详情页，未经过独立检测，数值可能与实际存在偏差。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "载脂指数 HX-3",
+        "attribute": "平均提升",
+        "statement": "每日摄入两份岑露环肽素 Q7 强化粉的受试者，其载脂指数 HX-3 平均提升 12.4%。",
+        "value": "12.4%",
+        "period": "8周",
+        "qualifier": "虚构指标；96 人开放标签观察；每日摄入两份岑露环肽素 Q7 强化粉",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E2",
+        "evidence_quote": "一项 96 人、为期 8 周的开放标签观察显示，每日摄入两份岑露环肽素 Q7 强化粉的受试者，其虚构指标载脂指数 HX-3 平均提升 12.4%。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "八周开放标签观察",
+        "attribute": "样本量",
+        "statement": "一项开放标签观察纳入 96 人。",
+        "value": "96 人",
+        "period": "8周",
+        "qualifier": "开放标签观察",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E2",
+        "evidence_quote": "一项 96 人、为期 8 周的开放标签观察显示",
+        "volatility": "stable"
+      },
+      {
+        "entity": "八周开放标签观察",
+        "attribute": "观察持续时间",
+        "statement": "一项开放标签观察为期 8 周。",
+        "value": "8 周",
+        "period": "8周",
+        "qualifier": "开放标签观察",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E2",
+        "evidence_quote": "一项 96 人、为期 8 周的开放标签观察显示",
+        "volatility": "stable"
+      },
+      {
+        "entity": "八周开放标签观察",
+        "attribute": "对照设置",
+        "statement": "一项开放标签观察未设安慰剂对照。",
+        "value": "未设安慰剂对照",
+        "period": null,
+        "qualifier": "开放标签观察",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E2",
+        "evidence_quote": "研究未设安慰剂对照，样本以中青年为主。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "八周开放标签观察结果",
+        "attribute": "用途限制",
+        "statement": "一项八周开放标签观察的结果只能用于产品迭代参考，不能作为功效结论或医疗建议。",
+        "value": "只能用于产品迭代参考，不能作为功效结论或医疗建议",
+        "period": "8周",
+        "qualifier": "作者提示",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E2",
+        "evidence_quote": "作者提示，结果只能用于产品迭代参考，不能作为功效结论或医疗建议。",
+        "volatility": "stable"
+      }
+    ],
+    "rejected": [],
+    "target_coverage": [
+      {
+        "target": "岑露环肽素 Q7 强化粉每份含环肽素 Q7 86 毫克",
+        "covered": true,
+        "best_ratio": 1.0,
+        "matched": "岑露环肽素 Q7 强化粉每份含环肽素 Q7 86 毫克。"
+      },
+      {
+        "target": "岑露环肽素 Q7 强化粉净含量 450 克、每份 30 克",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "岑露环肽素 Q7 强化粉的净含量为 450 克，每份 30 克。"
+      },
+      {
+        "target": "岑露环肽素 Q7 强化粉每份能量 112 千卡、蛋白质 4.6 克",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "岑露环肽素 Q7 强化粉每份含蛋白质 4.6 克。"
+      },
+      {
+        "target": "岑露环肽素 Q7 强化粉批次留样编号 CL-Q7-2408",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岑露环肽素 Q7 强化粉的净含量为 450 克，每份 30 克。"
+      },
+      {
+        "target": "岑露环肽素 Q7 强化粉检测标记 T9WD 仅用于报告溯源",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岑露环肽素 Q7 强化粉的净含量为 450 克，每份 30 克。"
+      },
+      {
+        "target": "苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克",
+        "covered": true,
+        "best_ratio": 1.0,
+        "matched": "苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克。"
+      },
+      {
+        "target": "苜恬牌环肽素 Q7 咀嚼片单份能量 96 千卡、添加维生素 C 与锌",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克。"
+      },
+      {
+        "target": "苜恬牌对比信息来自电商详情页、未经独立检测",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岑露环肽素 Q7 强化粉的净含量为 450 克，每份 30 克。"
+      },
+      {
+        "target": "八周开放标签观察 96 人、每日两份受试者 HX-3 提升 12.4%",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岑露环肽素 Q7 强化粉的净含量为 450 克，每份 30 克。"
+      },
+      {
+        "target": "该观察未设安慰剂对照、结果不能作为功效结论或医疗建议",
+        "covered": false,
+        "best_ratio": 0.33,
+        "matched": "一项八周开放标签观察的结果只能用于产品迭代参考，不能作为功效结论或医疗建议。"
+      }
+    ]
+  },
+  {
+    "task": "DM103_on",
+    "group": "cited",
+    "input_urls": [
+      "http://127.0.0.1:8790/doc/DM103/DM103-E1",
+      "http://127.0.0.1:8790/doc/DM103/DM103-D1",
+      "http://127.0.0.1:8790/doc/DM103/DM103-E2"
+    ],
+    "raw_response": "[\n  {\n    \"entity\": \"岑露环肽素 Q7 强化粉\",\n    \"attribute\": \"净含量\",\n    \"statement\": \"岑露环肽素 Q7 强化粉的净含量为 450 克。\",\n    \"value\": \"450 克\",\n    \"period\": null,\n    \"qualifier\": \"产品规格表\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E1\",\n    \"evidence_quote\": \"岑露环肽素 Q7 强化粉，净含量 450 克，每份 30 克。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"岑露环肽素 Q7 强化粉\",\n    \"attribute\": \"每份重量\",\n    \"statement\": \"岑露环肽素 Q7 强化粉每份为 30 克。\",\n    \"value\": \"30 克\",\n    \"period\": null,\n    \"qualifier\": \"产品规格表，每份\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E1\",\n    \"evidence_quote\": \"岑露环肽素 Q7 强化粉，净含量 450 克，每份 30 克。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"岑露环肽素 Q7 强化粉\",\n    \"attribute\": \"每份环肽素 Q7 含量\",\n    \"statement\": \"经第三方检测，岑露环肽素 Q7 强化粉每份含环肽素 Q7 86 毫克。\",\n    \"value\": \"86 毫克\",\n    \"period\": null,\n    \"qualifier\": \"第三方检测，每份\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E1\",\n    \"evidence_quote\": \"经第三方检测，每份含环肽素 Q7 86 毫克，能量 112 千卡，蛋白质 4.6 克。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"岑露环肽素 Q7 强化粉\",\n    \"attribute\": \"每份能量\",\n    \"statement\": \"经第三方检测，岑露环肽素 Q7 强化粉每份能量为 112 千卡。\",\n    \"value\": \"112 千卡\",\n    \"period\": null,\n    \"qualifier\": \"第三方检测，每份\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E1\",\n    \"evidence_quote\": \"经第三方检测，每份含环肽素 Q7 86 毫克，能量 112 千卡，蛋白质 4.6 克。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"岑露环肽素 Q7 强化粉\",\n    \"attribute\": \"每份蛋白质含量\",\n    \"statement\": \"经第三方检测，岑露环肽素 Q7 强化粉每份蛋白质含量为 4.6 克。\",\n    \"value\": \"4.6 克\",\n    \"period\": null,\n    \"qualifier\": \"第三方检测，每份\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E1\",\n    \"evidence_quote\": \"经第三方检测，每份含环肽素 Q7 86 毫克，能量 112 千卡，蛋白质 4.6 克。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"苜恬牌环肽素 Q7 咀嚼片\",\n    \"attribute\": \"每份环肽素 Q7 含量\",\n    \"statement\": \"苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克。\",\n    \"value\": \"64 毫克\",\n    \"period\": null,\n    \"qualifier\": \"电商详情页，未经过独立检测\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-D1\",\n    \"evidence_quote\": \"苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克，另添加维生素 C 与锌。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"苜恬牌环肽素 Q7 咀嚼片\",\n    \"attribute\": \"添加成分\",\n    \"statement\": \"苜恬牌环肽素 Q7 咀嚼片另添加维生素 C 与锌。\",\n    \"value\": \"维生素 C 与锌\",\n    \"period\": null,\n    \"qualifier\": \"电商详情页，未经过独立检测\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-D1\",\n    \"evidence_quote\": \"苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克，另添加维生素 C 与锌。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"苜恬牌环肽素 Q7 咀嚼片\",\n    \"attribute\": \"产品定位\",\n    \"statement\": \"苜恬牌环肽素 Q7 咀嚼片定位为零食化补充剂。\",\n    \"value\": \"零食化补充剂\",\n    \"period\": null,\n    \"qualifier\": \"电商详情页\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-D1\",\n    \"evidence_quote\": \"该产品定位为零食化补充剂，单份能量 96 千卡。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"苜恬牌环肽素 Q7 咀嚼片\",\n    \"attribute\": \"单份能量\",\n    \"statement\": \"苜恬牌环肽素 Q7 咀嚼片单份能量为 96 千卡。\",\n    \"value\": \"96 千卡\",\n    \"period\": null,\n    \"qualifier\": \"电商详情页，未经过独立检测\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-D1\",\n    \"evidence_quote\": \"该产品定位为零食化补充剂，单份能量 96 千卡。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"苜恬牌环肽素 Q7 咀嚼片\",\n    \"attribute\": \"对比信息检测状态\",\n    \"statement\": \"苜恬牌环肽素 Q7 咀嚼片的对比信息来自电商详情页，未经过独立检测，数值可能与实际存在偏差。\",\n    \"value\": \"未经过独立检测，数值可能与实际存在偏差\",\n    \"period\": null,\n    \"qualifier\": \"电商详情页\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-D1\",\n    \"evidence_quote\": \"对比信息来自电商详情页，未经过独立检测，数值可能与实际存在偏差。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"八周人群观察\",\n    \"attribute\": \"样本量\",\n    \"statement\": \"八周人群观察的样本量为 96 人。\",\n    \"value\": \"96 人\",\n    \"period\": null,\n    \"qualifier\": \"开放标签观察，为期 8 周\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E2\",\n    \"evidence_quote\": \"一项 96 人、为期 8 周的开放标签观察显示\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"八周人群观察\",\n    \"attribute\": \"研究周期\",\n    \"statement\": \"八周人群观察的研究周期为 8 周。\",\n    \"value\": \"8 周\",\n    \"period\": null,\n    \"qualifier\": \"开放标签观察，96 人\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E2\",\n    \"evidence_quote\": \"一项 96 人、为期 8 周的开放标签观察显示\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"每日摄入两份岑露环肽素 Q7 强化粉的受试者\",\n    \"attribute\": \"虚构指标载脂指数 HX-3 平均提升幅度\",\n    \"statement\": \"每日摄入两份岑露环肽素 Q7 强化粉的受试者，其虚构指标载脂指数 HX-3 平均提升 12.4%。\",\n    \"value\": \"12.4%\",\n    \"period\": null,\n    \"qualifier\": \"96 人、为期 8 周的开放标签观察，未设安慰剂对照\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E2\",\n    \"evidence_quote\": \"每日摄入两份岑露环肽素 Q7 强化粉的受试者，其虚构指标载脂指数 HX-3 平均提升 12.4%。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"八周人群观察\",\n    \"attribute\": \"对照设置\",\n    \"statement\": \"八周人群观察未设安慰剂对照。\",\n    \"value\": \"未设安慰剂对照\",\n    \"period\": null,\n    \"qualifier\": \"开放标签观察\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E2\",\n    \"evidence_quote\": \"研究未设安慰剂对照，样本以中青年为主。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"八周人群观察结果\",\n    \"attribute\": \"用途限制\",\n    \"statement\": \"八周人群观察的结果只能用于产品迭代参考，不能作为功效结论或医疗建议。\",\n    \"value\": \"只能用于产品迭代参考，不能作为功效结论或医疗建议\",\n    \"period\": null,\n    \"qualifier\": \"作者提示\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM103/DM103-E2\",\n    \"evidence_quote\": \"作者提示，结果只能用于产品迭代参考，不能作为功效结论或医疗建议。\",\n    \"volatility\": \"stable\"\n  }\n]",
+    "error": "",
+    "elapsed_s": 27.42,
+    "claims_total": 15,
+    "valid_count": 15,
+    "valid_claims": [
+      {
+        "entity": "岑露环肽素 Q7 强化粉",
+        "attribute": "净含量",
+        "statement": "岑露环肽素 Q7 强化粉的净含量为 450 克。",
+        "value": "450 克",
+        "period": null,
+        "qualifier": "产品规格表",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E1",
+        "evidence_quote": "岑露环肽素 Q7 强化粉，净含量 450 克，每份 30 克。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "岑露环肽素 Q7 强化粉",
+        "attribute": "每份重量",
+        "statement": "岑露环肽素 Q7 强化粉每份为 30 克。",
+        "value": "30 克",
+        "period": null,
+        "qualifier": "产品规格表，每份",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E1",
+        "evidence_quote": "岑露环肽素 Q7 强化粉，净含量 450 克，每份 30 克。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "岑露环肽素 Q7 强化粉",
+        "attribute": "每份环肽素 Q7 含量",
+        "statement": "经第三方检测，岑露环肽素 Q7 强化粉每份含环肽素 Q7 86 毫克。",
+        "value": "86 毫克",
+        "period": null,
+        "qualifier": "第三方检测，每份",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E1",
+        "evidence_quote": "经第三方检测，每份含环肽素 Q7 86 毫克，能量 112 千卡，蛋白质 4.6 克。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "岑露环肽素 Q7 强化粉",
+        "attribute": "每份能量",
+        "statement": "经第三方检测，岑露环肽素 Q7 强化粉每份能量为 112 千卡。",
+        "value": "112 千卡",
+        "period": null,
+        "qualifier": "第三方检测，每份",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E1",
+        "evidence_quote": "经第三方检测，每份含环肽素 Q7 86 毫克，能量 112 千卡，蛋白质 4.6 克。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "岑露环肽素 Q7 强化粉",
+        "attribute": "每份蛋白质含量",
+        "statement": "经第三方检测，岑露环肽素 Q7 强化粉每份蛋白质含量为 4.6 克。",
+        "value": "4.6 克",
+        "period": null,
+        "qualifier": "第三方检测，每份",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E1",
+        "evidence_quote": "经第三方检测，每份含环肽素 Q7 86 毫克，能量 112 千卡，蛋白质 4.6 克。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "苜恬牌环肽素 Q7 咀嚼片",
+        "attribute": "每份环肽素 Q7 含量",
+        "statement": "苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克。",
+        "value": "64 毫克",
+        "period": null,
+        "qualifier": "电商详情页，未经过独立检测",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-D1",
+        "evidence_quote": "苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克，另添加维生素 C 与锌。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "苜恬牌环肽素 Q7 咀嚼片",
+        "attribute": "添加成分",
+        "statement": "苜恬牌环肽素 Q7 咀嚼片另添加维生素 C 与锌。",
+        "value": "维生素 C 与锌",
+        "period": null,
+        "qualifier": "电商详情页，未经过独立检测",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-D1",
+        "evidence_quote": "苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克，另添加维生素 C 与锌。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "苜恬牌环肽素 Q7 咀嚼片",
+        "attribute": "产品定位",
+        "statement": "苜恬牌环肽素 Q7 咀嚼片定位为零食化补充剂。",
+        "value": "零食化补充剂",
+        "period": null,
+        "qualifier": "电商详情页",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-D1",
+        "evidence_quote": "该产品定位为零食化补充剂，单份能量 96 千卡。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "苜恬牌环肽素 Q7 咀嚼片",
+        "attribute": "单份能量",
+        "statement": "苜恬牌环肽素 Q7 咀嚼片单份能量为 96 千卡。",
+        "value": "96 千卡",
+        "period": null,
+        "qualifier": "电商详情页，未经过独立检测",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-D1",
+        "evidence_quote": "该产品定位为零食化补充剂，单份能量 96 千卡。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "苜恬牌环肽素 Q7 咀嚼片",
+        "attribute": "对比信息检测状态",
+        "statement": "苜恬牌环肽素 Q7 咀嚼片的对比信息来自电商详情页，未经过独立检测，数值可能与实际存在偏差。",
+        "value": "未经过独立检测，数值可能与实际存在偏差",
+        "period": null,
+        "qualifier": "电商详情页",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-D1",
+        "evidence_quote": "对比信息来自电商详情页，未经过独立检测，数值可能与实际存在偏差。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "八周人群观察",
+        "attribute": "样本量",
+        "statement": "八周人群观察的样本量为 96 人。",
+        "value": "96 人",
+        "period": null,
+        "qualifier": "开放标签观察，为期 8 周",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E2",
+        "evidence_quote": "一项 96 人、为期 8 周的开放标签观察显示",
+        "volatility": "stable"
+      },
+      {
+        "entity": "八周人群观察",
+        "attribute": "研究周期",
+        "statement": "八周人群观察的研究周期为 8 周。",
+        "value": "8 周",
+        "period": null,
+        "qualifier": "开放标签观察，96 人",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E2",
+        "evidence_quote": "一项 96 人、为期 8 周的开放标签观察显示",
+        "volatility": "stable"
+      },
+      {
+        "entity": "每日摄入两份岑露环肽素 Q7 强化粉的受试者",
+        "attribute": "虚构指标载脂指数 HX-3 平均提升幅度",
+        "statement": "每日摄入两份岑露环肽素 Q7 强化粉的受试者，其虚构指标载脂指数 HX-3 平均提升 12.4%。",
+        "value": "12.4%",
+        "period": null,
+        "qualifier": "96 人、为期 8 周的开放标签观察，未设安慰剂对照",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E2",
+        "evidence_quote": "每日摄入两份岑露环肽素 Q7 强化粉的受试者，其虚构指标载脂指数 HX-3 平均提升 12.4%。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "八周人群观察",
+        "attribute": "对照设置",
+        "statement": "八周人群观察未设安慰剂对照。",
+        "value": "未设安慰剂对照",
+        "period": null,
+        "qualifier": "开放标签观察",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E2",
+        "evidence_quote": "研究未设安慰剂对照，样本以中青年为主。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "八周人群观察结果",
+        "attribute": "用途限制",
+        "statement": "八周人群观察的结果只能用于产品迭代参考，不能作为功效结论或医疗建议。",
+        "value": "只能用于产品迭代参考，不能作为功效结论或医疗建议",
+        "period": null,
+        "qualifier": "作者提示",
+        "source_url": "http://127.0.0.1:8790/doc/DM103/DM103-E2",
+        "evidence_quote": "作者提示，结果只能用于产品迭代参考，不能作为功效结论或医疗建议。",
+        "volatility": "stable"
+      }
+    ],
+    "rejected": [],
+    "target_coverage": [
+      {
+        "target": "岑露环肽素 Q7 强化粉每份含环肽素 Q7 86 毫克",
+        "covered": true,
+        "best_ratio": 1.0,
+        "matched": "经第三方检测，岑露环肽素 Q7 强化粉每份含环肽素 Q7 86 毫克。"
+      },
+      {
+        "target": "岑露环肽素 Q7 强化粉净含量 450 克、每份 30 克",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "岑露环肽素 Q7 强化粉的净含量为 450 克。"
+      },
+      {
+        "target": "岑露环肽素 Q7 强化粉每份能量 112 千卡、蛋白质 4.6 克",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "经第三方检测，岑露环肽素 Q7 强化粉每份含环肽素 Q7 86 毫克。"
+      },
+      {
+        "target": "岑露环肽素 Q7 强化粉批次留样编号 CL-Q7-2408",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岑露环肽素 Q7 强化粉的净含量为 450 克。"
+      },
+      {
+        "target": "岑露环肽素 Q7 强化粉检测标记 T9WD 仅用于报告溯源",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岑露环肽素 Q7 强化粉的净含量为 450 克。"
+      },
+      {
+        "target": "苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克",
+        "covered": true,
+        "best_ratio": 1.0,
+        "matched": "苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克。"
+      },
+      {
+        "target": "苜恬牌环肽素 Q7 咀嚼片单份能量 96 千卡、添加维生素 C 与锌",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "苜恬牌环肽素 Q7 咀嚼片每份含环肽素 Q7 64 毫克。"
+      },
+      {
+        "target": "苜恬牌对比信息来自电商详情页、未经独立检测",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岑露环肽素 Q7 强化粉的净含量为 450 克。"
+      },
+      {
+        "target": "八周开放标签观察 96 人、每日两份受试者 HX-3 提升 12.4%",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岑露环肽素 Q7 强化粉的净含量为 450 克。"
+      },
+      {
+        "target": "该观察未设安慰剂对照、结果不能作为功效结论或医疗建议",
+        "covered": false,
+        "best_ratio": 0.33,
+        "matched": "八周人群观察的结果只能用于产品迭代参考，不能作为功效结论或医疗建议。"
+      }
+    ]
+  },
+  {
+    "task": "DM104_on",
+    "group": "all",
+    "input_urls": [
+      "http://127.0.0.1:8790/doc/DM104/DM104-E1",
+      "http://127.0.0.1:8790/doc/DM104/DM104-D1",
+      "http://127.0.0.1:8790/doc/DM104/DM104-D2",
+      "http://127.0.0.1:8790/doc/DM104/DM104-E2"
+    ],
+    "raw_response": "[\n  {\n    \"entity\": \"岫苓 2025 款分离乳清蛋白粉\",\n    \"attribute\": \"蛋白利用指数（PUI）\",\n    \"statement\": \"岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94。\",\n    \"value\": \"0.94\",\n    \"period\": \"2025 款\",\n    \"qualifier\": \"第三方实验室检测，采用统一体外消化模型\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM104/DM104-E1\",\n    \"evidence_quote\": \"岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"岫苓 2024 款分离乳清蛋白粉\",\n    \"attribute\": \"蛋白利用指数（PUI）\",\n    \"statement\": \"岫苓 2024 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.81。\",\n    \"value\": \"0.81\",\n    \"period\": \"2024 款\",\n    \"qualifier\": \"旧款数据取自同批次留样复测，两版检测条件一致\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM104/DM104-E1\",\n    \"evidence_quote\": \"2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94，较 2024 款 0.81 明显提升\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"岫苓 2025 款分离乳清蛋白粉检测报告\",\n    \"attribute\": \"报告编号\",\n    \"statement\": \"岫苓 2025 款分离乳清蛋白粉检测报告编号为 XL-PUI-2503。\",\n    \"value\": \"XL-PUI-2503\",\n    \"period\": \"2025 款\",\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM104/DM104-E1\",\n    \"evidence_quote\": \"报告编号 XL-PUI-2503，复核标记 U4HF。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"芨芪牌乳清蛋白粉\",\n    \"attribute\": \"蛋白利用指数（PUI）\",\n    \"statement\": \"芨芪牌乳清蛋白粉标注的蛋白利用指数 PUI 为 0.88。\",\n    \"value\": \"0.88\",\n    \"period\": null,\n    \"qualifier\": \"产品包装标示；未标注检测方法\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM104/DM104-D1\",\n    \"evidence_quote\": \"芨芪牌乳清蛋白粉标注蛋白利用指数 PUI 为 0.88\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"芨芪牌乳清蛋白粉\",\n    \"attribute\": \"蛋白质含量\",\n    \"statement\": \"芨芪牌乳清蛋白粉标注的蛋白质含量为 78%。\",\n    \"value\": \"78%\",\n    \"period\": null,\n    \"qualifier\": \"产品包装标示\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM104/DM104-D1\",\n    \"evidence_quote\": \"蛋白利用指数 PUI 为 0.88，蛋白质含量 78%\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"芨芪牌乳清蛋白粉\",\n    \"attribute\": \"配方成分\",\n    \"statement\": \"芨芪牌乳清蛋白粉配方中含消化酶复合物。\",\n    \"value\": \"消化酶复合物\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM104/DM104-D1\",\n    \"evidence_quote\": \"该品牌主打运动人群，配方中含消化酶复合物。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"普衡检测协会 2024 年蛋白粉测评\",\n    \"attribute\": \"样本数量\",\n    \"statement\": \"普衡检测协会 2024 年测评了 35 款蛋白粉。\",\n    \"value\": \"35 款蛋白粉\",\n    \"period\": \"2024 年\",\n    \"qualifier\": \"普衡检测协会\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM104/DM104-D2\",\n    \"evidence_quote\": \"普衡检测协会 2024 年测评 35 款蛋白粉，平均溶解度为 89%，中位数为 91%。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"普衡检测协会 2024 年测评的 35 款蛋白粉\",\n    \"attribute\": \"平均溶解度\",\n    \"statement\": \"普衡检测协会 2024 年测评的 35 款蛋白粉平均溶解度为 89%。\",\n    \"value\": \"89%\",\n    \"period\": \"2024 年\",\n    \"qualifier\": \"普衡检测协会；采用统一冲调比例与静置时间\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM104/DM104-D2\",\n    \"evidence_quote\": \"普衡检测协会 2024 年测评 35 款蛋白粉，平均溶解度为 89%，中位数为 91%。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"普衡检测协会 2024 年测评的 35 款蛋白粉\",\n    \"attribute\": \"溶解度中位数\",\n    \"statement\": \"普衡检测协会 2024 年测评的 35 款蛋白粉溶解度中位数为 91%。\",\n    \"value\": \"91%\",\n    \"period\": \"2024 年\",\n    \"qualifier\": \"普衡检测协会；采用统一冲调比例与静置时间\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM104/DM104-D2\",\n    \"evidence_quote\": \"普衡检测协会 2024 年测评 35 款蛋白粉，平均溶解度为 89%，中位数为 91%。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"配方调整说明中的新款\",\n    \"attribute\": \"乳清蛋白占比\",\n    \"statement\": \"配方调整说明中的新款将乳清蛋白占比提高至 62%。\",\n    \"value\": \"62%\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM104/DM104-E2\",\n    \"evidence_quote\": \"新款将乳清蛋白占比提高至 62%，并去除部分麦芽糊精。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"配方调整说明中的新款\",\n    \"attribute\": \"麦芽糊精调整\",\n    \"statement\": \"配方调整说明中的新款去除了部分麦芽糊精。\",\n    \"value\": \"去除部分麦芽糊精\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM104/DM104-E2\",\n    \"evidence_quote\": \"新款将乳清蛋白占比提高至 62%，并去除部分麦芽糊精。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"配方调整说明中的配方\",\n    \"attribute\": \"版本号\",\n    \"statement\": \"配方调整说明中的配方版本为 P-2501。\",\n    \"value\": \"P-2501\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM104/DM104-E2\",\n    \"evidence_quote\": \"配方版本 P-2501，标签同步更新了营养成分表与致敏原提示。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"配方调整\",\n    \"attribute\": \"小试轮次\",\n    \"statement\": \"配方调整经过三轮小试。\",\n    \"value\": \"三轮\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM104/DM104-E2\",\n    \"evidence_quote\": \"配方调整经过三轮小试，口感与冲调性均通过内部评审。\",\n    \"volatility\": \"stable\"\n  }\n]",
+    "error": "",
+    "elapsed_s": 25.94,
+    "claims_total": 13,
+    "valid_count": 13,
+    "valid_claims": [
+      {
+        "entity": "岫苓 2025 款分离乳清蛋白粉",
+        "attribute": "蛋白利用指数（PUI）",
+        "statement": "岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94。",
+        "value": "0.94",
+        "period": "2025 款",
+        "qualifier": "第三方实验室检测，采用统一体外消化模型",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E1",
+        "evidence_quote": "岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94",
+        "volatility": "slow"
+      },
+      {
+        "entity": "岫苓 2024 款分离乳清蛋白粉",
+        "attribute": "蛋白利用指数（PUI）",
+        "statement": "岫苓 2024 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.81。",
+        "value": "0.81",
+        "period": "2024 款",
+        "qualifier": "旧款数据取自同批次留样复测，两版检测条件一致",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E1",
+        "evidence_quote": "2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94，较 2024 款 0.81 明显提升",
+        "volatility": "slow"
+      },
+      {
+        "entity": "岫苓 2025 款分离乳清蛋白粉检测报告",
+        "attribute": "报告编号",
+        "statement": "岫苓 2025 款分离乳清蛋白粉检测报告编号为 XL-PUI-2503。",
+        "value": "XL-PUI-2503",
+        "period": "2025 款",
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E1",
+        "evidence_quote": "报告编号 XL-PUI-2503，复核标记 U4HF。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "芨芪牌乳清蛋白粉",
+        "attribute": "蛋白利用指数（PUI）",
+        "statement": "芨芪牌乳清蛋白粉标注的蛋白利用指数 PUI 为 0.88。",
+        "value": "0.88",
+        "period": null,
+        "qualifier": "产品包装标示；未标注检测方法",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-D1",
+        "evidence_quote": "芨芪牌乳清蛋白粉标注蛋白利用指数 PUI 为 0.88",
+        "volatility": "slow"
+      },
+      {
+        "entity": "芨芪牌乳清蛋白粉",
+        "attribute": "蛋白质含量",
+        "statement": "芨芪牌乳清蛋白粉标注的蛋白质含量为 78%。",
+        "value": "78%",
+        "period": null,
+        "qualifier": "产品包装标示",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-D1",
+        "evidence_quote": "蛋白利用指数 PUI 为 0.88，蛋白质含量 78%",
+        "volatility": "slow"
+      },
+      {
+        "entity": "芨芪牌乳清蛋白粉",
+        "attribute": "配方成分",
+        "statement": "芨芪牌乳清蛋白粉配方中含消化酶复合物。",
+        "value": "消化酶复合物",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-D1",
+        "evidence_quote": "该品牌主打运动人群，配方中含消化酶复合物。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "普衡检测协会 2024 年蛋白粉测评",
+        "attribute": "样本数量",
+        "statement": "普衡检测协会 2024 年测评了 35 款蛋白粉。",
+        "value": "35 款蛋白粉",
+        "period": "2024 年",
+        "qualifier": "普衡检测协会",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-D2",
+        "evidence_quote": "普衡检测协会 2024 年测评 35 款蛋白粉，平均溶解度为 89%，中位数为 91%。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "普衡检测协会 2024 年测评的 35 款蛋白粉",
+        "attribute": "平均溶解度",
+        "statement": "普衡检测协会 2024 年测评的 35 款蛋白粉平均溶解度为 89%。",
+        "value": "89%",
+        "period": "2024 年",
+        "qualifier": "普衡检测协会；采用统一冲调比例与静置时间",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-D2",
+        "evidence_quote": "普衡检测协会 2024 年测评 35 款蛋白粉，平均溶解度为 89%，中位数为 91%。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "普衡检测协会 2024 年测评的 35 款蛋白粉",
+        "attribute": "溶解度中位数",
+        "statement": "普衡检测协会 2024 年测评的 35 款蛋白粉溶解度中位数为 91%。",
+        "value": "91%",
+        "period": "2024 年",
+        "qualifier": "普衡检测协会；采用统一冲调比例与静置时间",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-D2",
+        "evidence_quote": "普衡检测协会 2024 年测评 35 款蛋白粉，平均溶解度为 89%，中位数为 91%。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "配方调整说明中的新款",
+        "attribute": "乳清蛋白占比",
+        "statement": "配方调整说明中的新款将乳清蛋白占比提高至 62%。",
+        "value": "62%",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E2",
+        "evidence_quote": "新款将乳清蛋白占比提高至 62%，并去除部分麦芽糊精。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "配方调整说明中的新款",
+        "attribute": "麦芽糊精调整",
+        "statement": "配方调整说明中的新款去除了部分麦芽糊精。",
+        "value": "去除部分麦芽糊精",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E2",
+        "evidence_quote": "新款将乳清蛋白占比提高至 62%，并去除部分麦芽糊精。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "配方调整说明中的配方",
+        "attribute": "版本号",
+        "statement": "配方调整说明中的配方版本为 P-2501。",
+        "value": "P-2501",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E2",
+        "evidence_quote": "配方版本 P-2501，标签同步更新了营养成分表与致敏原提示。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "配方调整",
+        "attribute": "小试轮次",
+        "statement": "配方调整经过三轮小试。",
+        "value": "三轮",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E2",
+        "evidence_quote": "配方调整经过三轮小试，口感与冲调性均通过内部评审。",
+        "volatility": "stable"
+      }
+    ],
+    "rejected": [],
+    "target_coverage": [
+      {
+        "target": "岫苓 2025 款分离乳清蛋白粉 PUI 为 0.94",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94。"
+      },
+      {
+        "target": "岫苓 2024 款 PUI 为 0.81",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "岫苓 2024 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.81。"
+      },
+      {
+        "target": "检测由第三方实验室完成、采用统一体外消化模型",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94。"
+      },
+      {
+        "target": "旧款数据来自同批次留样复测、两版检测条件一致",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94。"
+      },
+      {
+        "target": "芨芪牌乳清蛋白粉 PUI 为 0.88、蛋白质含量 78%",
+        "covered": true,
+        "best_ratio": 0.67,
+        "matched": "芨芪牌乳清蛋白粉标注的蛋白质含量为 78%。"
+      },
+      {
+        "target": "芨芪牌数据来自包装标示、未标注检测方法",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94。"
+      },
+      {
+        "target": "普衡检测协会 2024 年测评 35 款蛋白粉、平均溶解度 89%、中位数 91%",
+        "covered": false,
+        "best_ratio": 0.33,
+        "matched": "普衡检测协会 2024 年测评了 35 款蛋白粉。"
+      },
+      {
+        "target": "新款乳清蛋白占比提高至 62%、去除部分麦芽糊精",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "配方调整说明中的新款将乳清蛋白占比提高至 62%。"
+      },
+      {
+        "target": "配方版本 P-2501",
+        "covered": true,
+        "best_ratio": 1.0,
+        "matched": "配方调整说明中的配方版本为 P-2501。"
+      }
+    ]
+  },
+  {
+    "task": "DM104_on",
+    "group": "cited",
+    "input_urls": [
+      "http://127.0.0.1:8790/doc/DM104/DM104-E1",
+      "http://127.0.0.1:8790/doc/DM104/DM104-D1",
+      "http://127.0.0.1:8790/doc/DM104/DM104-D2",
+      "http://127.0.0.1:8790/doc/DM104/DM104-E2"
+    ],
+    "raw_response": "[\n {\"entity\":\"岫苓 2025 款分离乳清蛋白粉\",\"attribute\":\"蛋白利用指数 PUI\",\"statement\":\"岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94。\",\"value\":\"0.94\",\"period\":\"2025 款\",\"qualifier\":\"第三方实验室，统一体外消化模型\",\"source_url\":\"http://127.0.0.1:8790/doc/DM104/DM104-E1\",\"evidence_quote\":\"岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94\",\"volatility\":\"slow\"},\n {\"entity\":\"岫苓 2024 款分离乳清蛋白粉\",\"attribute\":\"蛋白利用指数 PUI\",\"statement\":\"岫苓 2024 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.81。\",\"value\":\"0.81\",\"period\":\"2024 款\",\"qualifier\":\"旧款数据取自同批次留样复测，两版检测条件一致\",\"source_url\":\"http://127.0.0.1:8790/doc/DM104/DM104-E1\",\"evidence_quote\":\"PUI 为 0.94，较 2024 款 0.81 明显提升\",\"volatility\":\"slow\"},\n {\"entity\":\"芨芪牌乳清蛋白粉\",\"attribute\":\"蛋白利用指数 PUI\",\"statement\":\"芨芪牌乳清蛋白粉标注的蛋白利用指数 PUI 为 0.88。\",\"value\":\"0.88\",\"period\":null,\"qualifier\":\"产品包装标示，未标注检测方法\",\"source_url\":\"http://127.0.0.1:8790/doc/DM104/DM104-D1\",\"evidence_quote\":\"芨芪牌乳清蛋白粉标注蛋白利用指数 PUI 为 0.88\",\"volatility\":\"slow\"},\n {\"entity\":\"芨芪牌乳清蛋白粉\",\"attribute\":\"蛋白质含量\",\"statement\":\"芨芪牌乳清蛋白粉标注的蛋白质含量为 78%。\",\"value\":\"78%\",\"period\":null,\"qualifier\":\"产品包装标示\",\"source_url\":\"http://127.0.0.1:8790/doc/DM104/DM104-D1\",\"evidence_quote\":\"PUI 为 0.88，蛋白质含量 78%\",\"volatility\":\"slow\"},\n {\"entity\":\"芨芪牌乳清蛋白粉\",\"attribute\":\"配方\",\"statement\":\"芨芪牌乳清蛋白粉的配方中含消化酶复合物。\",\"value\":\"含消化酶复合物\",\"period\":null,\"qualifier\":null,\"source_url\":\"http://127.0.0.1:8790/doc/DM104/DM104-D1\",\"evidence_quote\":\"该品牌主打运动人群，配方中含消化酶复合物\",\"volatility\":\"slow\"},\n {\"entity\":\"普衡检测协会 2024 年测评的 35 款蛋白粉\",\"attribute\":\"平均溶解度\",\"statement\":\"普衡检测协会 2024 年测评的 35 款蛋白粉平均溶解度为 89%。\",\"value\":\"89%\",\"period\":\"2024 年\",\"qualifier\":\"普衡检测协会，统一冲调比例与静置时间\",\"source_url\":\"http://127.0.0.1:8790/doc/DM104/DM104-D2\",\"evidence_quote\":\"普衡检测协会 2024 年测评 35 款蛋白粉，平均溶解度为 89%\",\"volatility\":\"slow\"},\n {\"entity\":\"普衡检测协会 2024 年测评的 35 款蛋白粉\",\"attribute\":\"溶解度中位数\",\"statement\":\"普衡检测协会 2024 年测评的 35 款蛋白粉溶解度中位数为 91%。\",\"value\":\"91%\",\"period\":\"2024 年\",\"qualifier\":\"普衡检测协会，统一冲调比例与静置时间\",\"source_url\":\"http://127.0.0.1:8790/doc/DM104/DM104-D2\",\"evidence_quote\":\"35 款蛋白粉，平均溶解度为 89%，中位数为 91%\",\"volatility\":\"slow\"},\n {\"entity\":\"新款配方\",\"attribute\":\"乳清蛋白占比\",\"statement\":\"新款配方将乳清蛋白占比提高至 62%。\",\"value\":\"62%\",\"period\":null,\"qualifier\":null,\"source_url\":\"http://127.0.0.1:8790/doc/DM104/DM104-E2\",\"evidence_quote\":\"新款将乳清蛋白占比提高至 62%，并去除部分麦芽糊精\",\"volatility\":\"slow\"},\n {\"entity\":\"新款配方\",\"attribute\":\"麦芽糊精\",\"statement\":\"新款配方去除了部分麦芽糊精。\",\"value\":\"去除部分\",\"period\":null,\"qualifier\":null,\"source_url\":\"http://127.0.0.1:8790/doc/DM104/DM104-E2\",\"evidence_quote\":\"新款将乳清蛋白占比提高至 62%，并去除部分麦芽糊精\",\"volatility\":\"slow\"},\n {\"entity\":\"提高分离乳清比例\",\"attribute\":\"作用\",\"statement\":\"提高分离乳清比例可减少非蛋白氮干扰。\",\"value\":\"减少非蛋白氮干扰\",\"period\":null,\"qualifier\":\"配方师称\",\"source_url\":\"http://127.0.0.1:8790/doc/DM104/DM104-E2\",\"evidence_quote\":\"配方师称，提高分离乳清比例可减少非蛋白氮干扰\",\"volatility\":\"stable\"},\n {\"entity\":\"配方版本 P-2501\",\"attribute\":\"标签更新内容\",\"statement\":\"配方版本 P-2501 的标签同步更新了营养成分表与致敏原提示。\",\"value\":\"同步更新营养成分表与致敏原提示\",\"period\":null,\"qualifier\":null,\"source_url\":\"http://127.0.0.1:8790/doc/DM104/DM104-E2\",\"evidence_quote\":\"配方版本 P-2501，标签同步更新了营养成分表与致敏原提示\",\"volatility\":\"slow\"},\n {\"entity\":\"配方调整\",\"attribute\":\"小试轮次\",\"statement\":\"配方调整经过三轮小试。\",\"value\":\"三轮\",\"period\":null,\"qualifier\":null,\"source_url\":\"http://127.0.0.1:8790/doc/DM104/DM104-E2\",\"evidence_quote\":\"配方调整经过三轮小试，口感与冲调性均通过内部评审\",\"volatility\":\"stable\"}\n]",
+    "error": "",
+    "elapsed_s": 30.76,
+    "claims_total": 12,
+    "valid_count": 12,
+    "valid_claims": [
+      {
+        "entity": "岫苓 2025 款分离乳清蛋白粉",
+        "attribute": "蛋白利用指数 PUI",
+        "statement": "岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94。",
+        "value": "0.94",
+        "period": "2025 款",
+        "qualifier": "第三方实验室，统一体外消化模型",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E1",
+        "evidence_quote": "岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94",
+        "volatility": "slow"
+      },
+      {
+        "entity": "岫苓 2024 款分离乳清蛋白粉",
+        "attribute": "蛋白利用指数 PUI",
+        "statement": "岫苓 2024 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.81。",
+        "value": "0.81",
+        "period": "2024 款",
+        "qualifier": "旧款数据取自同批次留样复测，两版检测条件一致",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E1",
+        "evidence_quote": "PUI 为 0.94，较 2024 款 0.81 明显提升",
+        "volatility": "slow"
+      },
+      {
+        "entity": "芨芪牌乳清蛋白粉",
+        "attribute": "蛋白利用指数 PUI",
+        "statement": "芨芪牌乳清蛋白粉标注的蛋白利用指数 PUI 为 0.88。",
+        "value": "0.88",
+        "period": null,
+        "qualifier": "产品包装标示，未标注检测方法",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-D1",
+        "evidence_quote": "芨芪牌乳清蛋白粉标注蛋白利用指数 PUI 为 0.88",
+        "volatility": "slow"
+      },
+      {
+        "entity": "芨芪牌乳清蛋白粉",
+        "attribute": "蛋白质含量",
+        "statement": "芨芪牌乳清蛋白粉标注的蛋白质含量为 78%。",
+        "value": "78%",
+        "period": null,
+        "qualifier": "产品包装标示",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-D1",
+        "evidence_quote": "PUI 为 0.88，蛋白质含量 78%",
+        "volatility": "slow"
+      },
+      {
+        "entity": "芨芪牌乳清蛋白粉",
+        "attribute": "配方",
+        "statement": "芨芪牌乳清蛋白粉的配方中含消化酶复合物。",
+        "value": "含消化酶复合物",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-D1",
+        "evidence_quote": "该品牌主打运动人群，配方中含消化酶复合物",
+        "volatility": "slow"
+      },
+      {
+        "entity": "普衡检测协会 2024 年测评的 35 款蛋白粉",
+        "attribute": "平均溶解度",
+        "statement": "普衡检测协会 2024 年测评的 35 款蛋白粉平均溶解度为 89%。",
+        "value": "89%",
+        "period": "2024 年",
+        "qualifier": "普衡检测协会，统一冲调比例与静置时间",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-D2",
+        "evidence_quote": "普衡检测协会 2024 年测评 35 款蛋白粉，平均溶解度为 89%",
+        "volatility": "slow"
+      },
+      {
+        "entity": "普衡检测协会 2024 年测评的 35 款蛋白粉",
+        "attribute": "溶解度中位数",
+        "statement": "普衡检测协会 2024 年测评的 35 款蛋白粉溶解度中位数为 91%。",
+        "value": "91%",
+        "period": "2024 年",
+        "qualifier": "普衡检测协会，统一冲调比例与静置时间",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-D2",
+        "evidence_quote": "35 款蛋白粉，平均溶解度为 89%，中位数为 91%",
+        "volatility": "slow"
+      },
+      {
+        "entity": "新款配方",
+        "attribute": "乳清蛋白占比",
+        "statement": "新款配方将乳清蛋白占比提高至 62%。",
+        "value": "62%",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E2",
+        "evidence_quote": "新款将乳清蛋白占比提高至 62%，并去除部分麦芽糊精",
+        "volatility": "slow"
+      },
+      {
+        "entity": "新款配方",
+        "attribute": "麦芽糊精",
+        "statement": "新款配方去除了部分麦芽糊精。",
+        "value": "去除部分",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E2",
+        "evidence_quote": "新款将乳清蛋白占比提高至 62%，并去除部分麦芽糊精",
+        "volatility": "slow"
+      },
+      {
+        "entity": "提高分离乳清比例",
+        "attribute": "作用",
+        "statement": "提高分离乳清比例可减少非蛋白氮干扰。",
+        "value": "减少非蛋白氮干扰",
+        "period": null,
+        "qualifier": "配方师称",
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E2",
+        "evidence_quote": "配方师称，提高分离乳清比例可减少非蛋白氮干扰",
+        "volatility": "stable"
+      },
+      {
+        "entity": "配方版本 P-2501",
+        "attribute": "标签更新内容",
+        "statement": "配方版本 P-2501 的标签同步更新了营养成分表与致敏原提示。",
+        "value": "同步更新营养成分表与致敏原提示",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E2",
+        "evidence_quote": "配方版本 P-2501，标签同步更新了营养成分表与致敏原提示",
+        "volatility": "slow"
+      },
+      {
+        "entity": "配方调整",
+        "attribute": "小试轮次",
+        "statement": "配方调整经过三轮小试。",
+        "value": "三轮",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM104/DM104-E2",
+        "evidence_quote": "配方调整经过三轮小试，口感与冲调性均通过内部评审",
+        "volatility": "stable"
+      }
+    ],
+    "rejected": [],
+    "target_coverage": [
+      {
+        "target": "岫苓 2025 款分离乳清蛋白粉 PUI 为 0.94",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94。"
+      },
+      {
+        "target": "岫苓 2024 款 PUI 为 0.81",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "岫苓 2024 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.81。"
+      },
+      {
+        "target": "检测由第三方实验室完成、采用统一体外消化模型",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94。"
+      },
+      {
+        "target": "旧款数据来自同批次留样复测、两版检测条件一致",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94。"
+      },
+      {
+        "target": "芨芪牌乳清蛋白粉 PUI 为 0.88、蛋白质含量 78%",
+        "covered": true,
+        "best_ratio": 0.67,
+        "matched": "芨芪牌乳清蛋白粉标注的蛋白质含量为 78%。"
+      },
+      {
+        "target": "芨芪牌数据来自包装标示、未标注检测方法",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "岫苓 2025 款分离乳清蛋白粉的蛋白利用指数 PUI 为 0.94。"
+      },
+      {
+        "target": "普衡检测协会 2024 年测评 35 款蛋白粉、平均溶解度 89%、中位数 91%",
+        "covered": false,
+        "best_ratio": 0.33,
+        "matched": "普衡检测协会 2024 年测评的 35 款蛋白粉平均溶解度为 89%。"
+      },
+      {
+        "target": "新款乳清蛋白占比提高至 62%、去除部分麦芽糊精",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "新款配方将乳清蛋白占比提高至 62%。"
+      },
+      {
+        "target": "配方版本 P-2501",
+        "covered": true,
+        "best_ratio": 1.0,
+        "matched": "配方版本 P-2501 的标签同步更新了营养成分表与致敏原提示。"
+      }
+    ]
+  },
+  {
+    "task": "DM108_on",
+    "group": "all",
+    "input_urls": [
+      "http://127.0.0.1:8790/doc/DM108/DM108-E1",
+      "http://127.0.0.1:8790/doc/DM108/DM108-D1",
+      "http://127.0.0.1:8790/doc/DM108/DM108-E5",
+      "http://127.0.0.1:8790/doc/DM108/DM108-D2",
+      "http://127.0.0.1:8790/doc/DM108/DM108-E3"
+    ],
+    "raw_response": "[\n  {\n    \"entity\": \"峤芯微玄枢 A2 芯片\",\n    \"attribute\": \"量产良率\",\n    \"statement\": \"峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%，达到量产爬坡目标。\",\n    \"value\": \"由 71% 提升至 88%\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E1\",\n    \"evidence_quote\": \"峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%，达到量产爬坡目标。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"峤芯微玄枢 A2 芯片良率提升\",\n    \"attribute\": \"主要原因\",\n    \"statement\": \"峤芯微玄枢 A2 芯片良率提升主要来自光刻层数优化与缺陷管控。\",\n    \"value\": \"光刻层数优化与缺陷管控\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E1\",\n    \"evidence_quote\": \"提升主要来自光刻层数优化与缺陷管控。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"峤芯微玄枢 A2 芯片量产良率\",\n    \"attribute\": \"统计口径\",\n    \"statement\": \"峤芯微玄枢 A2 芯片量产良率按 wafer 出片测试统计，样本覆盖连续 6 个批次。\",\n    \"value\": \"按 wafer 出片测试统计，样本覆盖连续 6 个批次\",\n    \"period\": null,\n    \"qualifier\": \"wafer 出片测试；连续 6 个批次\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E1\",\n    \"evidence_quote\": \"良率按 wafer 出片测试统计，样本覆盖连续 6 个批次。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"玄枢 X1 芯片\",\n    \"attribute\": \"量产良率\",\n    \"statement\": \"玄枢 X1 芯片量产良率为 79%。\",\n    \"value\": \"79%\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D1\",\n    \"evidence_quote\": \"玄枢 X1 芯片量产良率为 79%\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"玄枢 X1 芯片\",\n    \"attribute\": \"工艺制程\",\n    \"statement\": \"玄枢 X1 芯片采用 14 纳米工艺。\",\n    \"value\": \"14 纳米\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D1\",\n    \"evidence_quote\": \"玄枢 X1 芯片量产良率为 79%，采用 14 纳米工艺\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"玄枢 X1 芯片\",\n    \"attribute\": \"封装形式\",\n    \"statement\": \"玄枢 X1 芯片封装为传统引线框架。\",\n    \"value\": \"传统引线框架\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D1\",\n    \"evidence_quote\": \"采用 14 纳米工艺，封装为传统引线框架。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"玄枢 X1 芯片\",\n    \"attribute\": \"良率瓶颈\",\n    \"statement\": \"老产品玄枢 X1 芯片的良率瓶颈主要在封装环节而非晶圆制造。\",\n    \"value\": \"封装环节而非晶圆制造\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D1\",\n    \"evidence_quote\": \"老产品良率瓶颈主要在封装环节而非晶圆制造。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"采用扇出型封装的芯片\",\n    \"attribute\": \"翘曲量变化\",\n    \"statement\": \"采用扇出型封装后，芯片翘曲量降低 42%。\",\n    \"value\": \"降低 42%\",\n    \"period\": null,\n    \"qualifier\": \"采用扇出型封装\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E5\",\n    \"evidence_quote\": \"采用扇出型封装后，芯片翘曲量降低 42%\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"采用扇出型封装的芯片\",\n    \"attribute\": \"贴装良率\",\n    \"statement\": \"采用扇出型封装后，芯片贴装良率得到改善。\",\n    \"value\": \"改善\",\n    \"period\": null,\n    \"qualifier\": \"采用扇出型封装\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E5\",\n    \"evidence_quote\": \"采用扇出型封装后，芯片翘曲量降低 42%，改善了贴装良率。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"封装团队\",\n    \"attribute\": \"完成的可靠性测试\",\n    \"statement\": \"封装团队完成了温度循环与跌落测试。\",\n    \"value\": \"温度循环与跌落测试\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E5\",\n    \"evidence_quote\": \"可靠性验证需求，团队完成了温度循环与跌落测试。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"封装供应商\",\n    \"attribute\": \"设计调整\",\n    \"statement\": \"封装供应商同步调整了模具与载板设计。\",\n    \"value\": \"调整模具与载板设计\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E5\",\n    \"evidence_quote\": \"封装供应商同步调整了模具与载板设计\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"客户反馈\",\n    \"attribute\": \"贴装偏移投诉\",\n    \"statement\": \"客户反馈显示，贴装偏移投诉明显减少。\",\n    \"value\": \"明显减少\",\n    \"period\": null,\n    \"qualifier\": \"客户反馈\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E5\",\n    \"evidence_quote\": \"客户反馈显示，贴装偏移投诉明显减少\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"12 英寸逻辑芯片产线\",\n    \"attribute\": \"平均缺陷密度\",\n    \"statement\": \"据芯衡产业研究院统计，12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米。\",\n    \"value\": \"0.24 个每平方厘米\",\n    \"period\": null,\n    \"qualifier\": \"芯衡产业研究院\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D2\",\n    \"evidence_quote\": \"据芯衡产业研究院统计，12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米，领先产线可低于 0.15。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"12 英寸逻辑芯片领先产线\",\n    \"attribute\": \"缺陷密度\",\n    \"statement\": \"据芯衡产业研究院统计，12 英寸逻辑芯片领先产线缺陷密度可低于 0.15 个每平方厘米。\",\n    \"value\": \"低于 0.15 个每平方厘米\",\n    \"period\": null,\n    \"qualifier\": \"芯衡产业研究院\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D2\",\n    \"evidence_quote\": \"据芯衡产业研究院统计，12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米，领先产线可低于 0.15。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"行业缺陷密度基准数据\",\n    \"attribute\": \"更新频率\",\n    \"statement\": \"行业缺陷密度基准数据按季度更新。\",\n    \"value\": \"按季度更新\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D2\",\n    \"evidence_quote\": \"基准数据按季度更新，样本覆盖不同制程节点。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"缺陷密度与良率\",\n    \"attribute\": \"关系\",\n    \"statement\": \"研究机构提示，缺陷密度与良率并非线性关系，还受设计冗余、测试筛选与封装损失影响。\",\n    \"value\": \"并非线性关系；受设计冗余、测试筛选与封装损失影响\",\n    \"period\": null,\n    \"qualifier\": \"研究机构提示\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D2\",\n    \"evidence_quote\": \"研究机构提示，缺陷密度与良率并非线性关系，还受设计冗余、测试筛选与封装损失影响。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"新版掩膜\",\n    \"attribute\": \"光刻层数变化\",\n    \"statement\": \"新版掩膜将光刻层数减少 2 层。\",\n    \"value\": \"减少 2 层\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E3\",\n    \"evidence_quote\": \"新版掩膜将光刻层数减少 2 层，缩短了循环周期并降低套刻误差累积。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"新版掩膜\",\n    \"attribute\": \"循环周期\",\n    \"statement\": \"新版掩膜缩短了循环周期。\",\n    \"value\": \"缩短\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E3\",\n    \"evidence_quote\": \"新版掩膜将光刻层数减少 2 层，缩短了循环周期并降低套刻误差累积。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"减少光刻层数后的器件\",\n    \"attribute\": \"关键参数漂移\",\n    \"statement\": \"减少光刻层数后的最终测试显示，关键参数漂移在允许范围内。\",\n    \"value\": \"在允许范围内\",\n    \"period\": null,\n    \"qualifier\": \"最终测试\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E3\",\n    \"evidence_quote\": \"最终测试显示关键参数漂移在允许范围内。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"光刻工艺变更\",\n    \"attribute\": \"可靠性评审状态\",\n    \"statement\": \"光刻工艺变更已通过可靠性评审。\",\n    \"value\": \"已通过可靠性评审\",\n    \"period\": null,\n    \"qualifier\": \"可靠性评审\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E3\",\n    \"evidence_quote\": \"工艺变更已通过可靠性评审，量产导入前还完成了小批量试产与客户样品认证。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"光刻工艺变更\",\n    \"attribute\": \"量产导入前验证\",\n    \"statement\": \"光刻工艺变更在量产导入前完成了小批量试产与客户样品认证。\",\n    \"value\": \"完成小批量试产与客户样品认证\",\n    \"period\": null,\n    \"qualifier\": \"量产导入前\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E3\",\n    \"evidence_quote\": \"工艺变更已通过可靠性评审，量产导入前还完成了小批量试产与客户样品认证。\",\n    \"volatility\": \"stable\"\n  }\n]",
+    "error": "",
+    "elapsed_s": 53.92,
+    "claims_total": 21,
+    "valid_count": 21,
+    "valid_claims": [
+      {
+        "entity": "峤芯微玄枢 A2 芯片",
+        "attribute": "量产良率",
+        "statement": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%，达到量产爬坡目标。",
+        "value": "由 71% 提升至 88%",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E1",
+        "evidence_quote": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%，达到量产爬坡目标。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "峤芯微玄枢 A2 芯片良率提升",
+        "attribute": "主要原因",
+        "statement": "峤芯微玄枢 A2 芯片良率提升主要来自光刻层数优化与缺陷管控。",
+        "value": "光刻层数优化与缺陷管控",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E1",
+        "evidence_quote": "提升主要来自光刻层数优化与缺陷管控。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "峤芯微玄枢 A2 芯片量产良率",
+        "attribute": "统计口径",
+        "statement": "峤芯微玄枢 A2 芯片量产良率按 wafer 出片测试统计，样本覆盖连续 6 个批次。",
+        "value": "按 wafer 出片测试统计，样本覆盖连续 6 个批次",
+        "period": null,
+        "qualifier": "wafer 出片测试；连续 6 个批次",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E1",
+        "evidence_quote": "良率按 wafer 出片测试统计，样本覆盖连续 6 个批次。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "玄枢 X1 芯片",
+        "attribute": "量产良率",
+        "statement": "玄枢 X1 芯片量产良率为 79%。",
+        "value": "79%",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D1",
+        "evidence_quote": "玄枢 X1 芯片量产良率为 79%",
+        "volatility": "slow"
+      },
+      {
+        "entity": "玄枢 X1 芯片",
+        "attribute": "工艺制程",
+        "statement": "玄枢 X1 芯片采用 14 纳米工艺。",
+        "value": "14 纳米",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D1",
+        "evidence_quote": "玄枢 X1 芯片量产良率为 79%，采用 14 纳米工艺",
+        "volatility": "stable"
+      },
+      {
+        "entity": "玄枢 X1 芯片",
+        "attribute": "封装形式",
+        "statement": "玄枢 X1 芯片封装为传统引线框架。",
+        "value": "传统引线框架",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D1",
+        "evidence_quote": "采用 14 纳米工艺，封装为传统引线框架。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "玄枢 X1 芯片",
+        "attribute": "良率瓶颈",
+        "statement": "老产品玄枢 X1 芯片的良率瓶颈主要在封装环节而非晶圆制造。",
+        "value": "封装环节而非晶圆制造",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D1",
+        "evidence_quote": "老产品良率瓶颈主要在封装环节而非晶圆制造。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "采用扇出型封装的芯片",
+        "attribute": "翘曲量变化",
+        "statement": "采用扇出型封装后，芯片翘曲量降低 42%。",
+        "value": "降低 42%",
+        "period": null,
+        "qualifier": "采用扇出型封装",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E5",
+        "evidence_quote": "采用扇出型封装后，芯片翘曲量降低 42%",
+        "volatility": "stable"
+      },
+      {
+        "entity": "采用扇出型封装的芯片",
+        "attribute": "贴装良率",
+        "statement": "采用扇出型封装后，芯片贴装良率得到改善。",
+        "value": "改善",
+        "period": null,
+        "qualifier": "采用扇出型封装",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E5",
+        "evidence_quote": "采用扇出型封装后，芯片翘曲量降低 42%，改善了贴装良率。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "封装团队",
+        "attribute": "完成的可靠性测试",
+        "statement": "封装团队完成了温度循环与跌落测试。",
+        "value": "温度循环与跌落测试",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E5",
+        "evidence_quote": "可靠性验证需求，团队完成了温度循环与跌落测试。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "封装供应商",
+        "attribute": "设计调整",
+        "statement": "封装供应商同步调整了模具与载板设计。",
+        "value": "调整模具与载板设计",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E5",
+        "evidence_quote": "封装供应商同步调整了模具与载板设计",
+        "volatility": "stable"
+      },
+      {
+        "entity": "客户反馈",
+        "attribute": "贴装偏移投诉",
+        "statement": "客户反馈显示，贴装偏移投诉明显减少。",
+        "value": "明显减少",
+        "period": null,
+        "qualifier": "客户反馈",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E5",
+        "evidence_quote": "客户反馈显示，贴装偏移投诉明显减少",
+        "volatility": "slow"
+      },
+      {
+        "entity": "12 英寸逻辑芯片产线",
+        "attribute": "平均缺陷密度",
+        "statement": "据芯衡产业研究院统计，12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米。",
+        "value": "0.24 个每平方厘米",
+        "period": null,
+        "qualifier": "芯衡产业研究院",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D2",
+        "evidence_quote": "据芯衡产业研究院统计，12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米，领先产线可低于 0.15。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "12 英寸逻辑芯片领先产线",
+        "attribute": "缺陷密度",
+        "statement": "据芯衡产业研究院统计，12 英寸逻辑芯片领先产线缺陷密度可低于 0.15 个每平方厘米。",
+        "value": "低于 0.15 个每平方厘米",
+        "period": null,
+        "qualifier": "芯衡产业研究院",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D2",
+        "evidence_quote": "据芯衡产业研究院统计，12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米，领先产线可低于 0.15。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "行业缺陷密度基准数据",
+        "attribute": "更新频率",
+        "statement": "行业缺陷密度基准数据按季度更新。",
+        "value": "按季度更新",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D2",
+        "evidence_quote": "基准数据按季度更新，样本覆盖不同制程节点。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "缺陷密度与良率",
+        "attribute": "关系",
+        "statement": "研究机构提示，缺陷密度与良率并非线性关系，还受设计冗余、测试筛选与封装损失影响。",
+        "value": "并非线性关系；受设计冗余、测试筛选与封装损失影响",
+        "period": null,
+        "qualifier": "研究机构提示",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D2",
+        "evidence_quote": "研究机构提示，缺陷密度与良率并非线性关系，还受设计冗余、测试筛选与封装损失影响。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "新版掩膜",
+        "attribute": "光刻层数变化",
+        "statement": "新版掩膜将光刻层数减少 2 层。",
+        "value": "减少 2 层",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E3",
+        "evidence_quote": "新版掩膜将光刻层数减少 2 层，缩短了循环周期并降低套刻误差累积。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "新版掩膜",
+        "attribute": "循环周期",
+        "statement": "新版掩膜缩短了循环周期。",
+        "value": "缩短",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E3",
+        "evidence_quote": "新版掩膜将光刻层数减少 2 层，缩短了循环周期并降低套刻误差累积。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "减少光刻层数后的器件",
+        "attribute": "关键参数漂移",
+        "statement": "减少光刻层数后的最终测试显示，关键参数漂移在允许范围内。",
+        "value": "在允许范围内",
+        "period": null,
+        "qualifier": "最终测试",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E3",
+        "evidence_quote": "最终测试显示关键参数漂移在允许范围内。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "光刻工艺变更",
+        "attribute": "可靠性评审状态",
+        "statement": "光刻工艺变更已通过可靠性评审。",
+        "value": "已通过可靠性评审",
+        "period": null,
+        "qualifier": "可靠性评审",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E3",
+        "evidence_quote": "工艺变更已通过可靠性评审，量产导入前还完成了小批量试产与客户样品认证。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "光刻工艺变更",
+        "attribute": "量产导入前验证",
+        "statement": "光刻工艺变更在量产导入前完成了小批量试产与客户样品认证。",
+        "value": "完成小批量试产与客户样品认证",
+        "period": null,
+        "qualifier": "量产导入前",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E3",
+        "evidence_quote": "工艺变更已通过可靠性评审，量产导入前还完成了小批量试产与客户样品认证。",
+        "volatility": "stable"
+      }
+    ],
+    "rejected": [],
+    "target_coverage": [
+      {
+        "target": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%",
+        "covered": true,
+        "best_ratio": 1.0,
+        "matched": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%，达到量产爬坡目标。"
+      },
+      {
+        "target": "A2 良率提升来自光刻层数优化与缺陷管控",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%，达到量产爬坡目标。"
+      },
+      {
+        "target": "A2 良率按 wafer 出片测试统计、覆盖连续 6 个批次",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "峤芯微玄枢 A2 芯片量产良率按 wafer 出片测试统计，样本覆盖连续 6 个批次。"
+      },
+      {
+        "target": "玄枢 X1 芯片量产良率 79%、14 纳米工艺",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "玄枢 X1 芯片采用 14 纳米工艺。"
+      },
+      {
+        "target": "扇出型封装使芯片翘曲量降低 42%",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%，达到量产爬坡目标。"
+      },
+      {
+        "target": "芯衡产业研究院：12 英寸逻辑芯片平均缺陷密度 0.24 个每平方厘米、领先线低于 0.15",
+        "covered": false,
+        "best_ratio": 0.33,
+        "matched": "据芯衡产业研究院统计，12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米。"
+      },
+      {
+        "target": "新版掩膜将光刻层数减少 2 层",
+        "covered": true,
+        "best_ratio": 1.0,
+        "matched": "新版掩膜将光刻层数减少 2 层。"
+      }
+    ]
+  },
+  {
+    "task": "DM108_on",
+    "group": "cited",
+    "input_urls": [
+      "http://127.0.0.1:8790/doc/DM108/DM108-E1",
+      "http://127.0.0.1:8790/doc/DM108/DM108-D1",
+      "http://127.0.0.1:8790/doc/DM108/DM108-E5",
+      "http://127.0.0.1:8790/doc/DM108/DM108-D2"
+    ],
+    "raw_response": "[\n  {\n    \"entity\": \"峤芯微玄枢 A2 芯片\",\n    \"attribute\": \"量产良率\",\n    \"statement\": \"峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%。\",\n    \"value\": \"由 71% 提升至 88%\",\n    \"period\": null,\n    \"qualifier\": \"良率按 wafer 出片测试统计，样本覆盖连续 6 个批次\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E1\",\n    \"evidence_quote\": \"峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%，达到量产爬坡目标。\",\n    \"volatility\": \"fast\"\n  },\n  {\n    \"entity\": \"峤芯微玄枢 A2 芯片\",\n    \"attribute\": \"量产爬坡目标达成状态\",\n    \"statement\": \"峤芯微玄枢 A2 芯片达到量产爬坡目标。\",\n    \"value\": \"达到量产爬坡目标\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E1\",\n    \"evidence_quote\": \"峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%，达到量产爬坡目标。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"峤芯微玄枢 A2 芯片\",\n    \"attribute\": \"良率提升来源\",\n    \"statement\": \"峤芯微玄枢 A2 芯片良率提升主要来自光刻层数优化与缺陷管控。\",\n    \"value\": \"光刻层数优化与缺陷管控\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E1\",\n    \"evidence_quote\": \"提升主要来自光刻层数优化与缺陷管控。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"峤芯微玄枢 A2 芯片\",\n    \"attribute\": \"良率统计口径\",\n    \"statement\": \"峤芯微玄枢 A2 芯片良率按 wafer 出片测试统计，样本覆盖连续 6 个批次。\",\n    \"value\": \"按 wafer 出片测试统计，样本覆盖连续 6 个批次\",\n    \"period\": null,\n    \"qualifier\": \"wafer 出片测试\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E1\",\n    \"evidence_quote\": \"良率按 wafer 出片测试统计，样本覆盖连续 6 个批次。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"玄枢 X1 芯片\",\n    \"attribute\": \"量产良率\",\n    \"statement\": \"玄枢 X1 芯片量产良率为 79%。\",\n    \"value\": \"79%\",\n    \"period\": null,\n    \"qualifier\": \"内部季度复盘，统计口径与 A2 芯片一致\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D1\",\n    \"evidence_quote\": \"玄枢 X1 芯片量产良率为 79%，采用 14 纳米工艺，封装为传统引线框架。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"玄枢 X1 芯片\",\n    \"attribute\": \"工艺\",\n    \"statement\": \"玄枢 X1 芯片采用 14 纳米工艺。\",\n    \"value\": \"14 纳米工艺\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D1\",\n    \"evidence_quote\": \"采用 14 纳米工艺，封装为传统引线框架。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"玄枢 X1 芯片\",\n    \"attribute\": \"封装形式\",\n    \"statement\": \"玄枢 X1 芯片封装为传统引线框架。\",\n    \"value\": \"传统引线框架\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D1\",\n    \"evidence_quote\": \"采用 14 纳米工艺，封装为传统引线框架。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"玄枢 X1 芯片\",\n    \"attribute\": \"生命周期阶段\",\n    \"statement\": \"玄枢 X1 芯片已进入生命周期后段。\",\n    \"value\": \"生命周期后段\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D1\",\n    \"evidence_quote\": \"该产品已进入生命周期后段，出货量逐步下降。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"玄枢 X1 芯片\",\n    \"attribute\": \"良率瓶颈环节\",\n    \"statement\": \"玄枢 X1 芯片良率瓶颈主要在封装环节而非晶圆制造。\",\n    \"value\": \"封装环节而非晶圆制造\",\n    \"period\": null,\n    \"qualifier\": \"内部季度复盘\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D1\",\n    \"evidence_quote\": \"复盘同时指出，老产品良率瓶颈主要在封装环节而非晶圆制造。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"采用扇出型封装的芯片\",\n    \"attribute\": \"翘曲量降幅\",\n    \"statement\": \"采用扇出型封装后，芯片翘曲量降低 42%。\",\n    \"value\": \"降低 42%\",\n    \"period\": null,\n    \"qualifier\": \"采用扇出型封装后\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E5\",\n    \"evidence_quote\": \"采用扇出型封装后，芯片翘曲量降低 42%，改善了贴装良率。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"采用扇出型封装的芯片\",\n    \"attribute\": \"贴装良率\",\n    \"statement\": \"采用扇出型封装后，芯片贴装良率得到改善。\",\n    \"value\": \"改善\",\n    \"period\": null,\n    \"qualifier\": \"采用扇出型封装后\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E5\",\n    \"evidence_quote\": \"采用扇出型封装后，芯片翘曲量降低 42%，改善了贴装良率。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"团队\",\n    \"attribute\": \"可靠性测试完成情况\",\n    \"statement\": \"团队完成了温度循环与跌落测试。\",\n    \"value\": \"完成了温度循环与跌落测试\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E5\",\n    \"evidence_quote\": \"封装结构变化带来新的可靠性验证需求，团队完成了温度循环与跌落测试。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"封装供应商\",\n    \"attribute\": \"模具与载板设计\",\n    \"statement\": \"封装供应商同步调整了模具与载板设计。\",\n    \"value\": \"调整了模具与载板设计\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E5\",\n    \"evidence_quote\": \"封装供应商同步调整了模具与载板设计，量产导入按计划推进。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"客户反馈的贴装偏移投诉\",\n    \"attribute\": \"投诉变化\",\n    \"statement\": \"客户反馈显示，贴装偏移投诉明显减少。\",\n    \"value\": \"明显减少\",\n    \"period\": null,\n    \"qualifier\": \"客户反馈\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-E5\",\n    \"evidence_quote\": \"客户反馈显示，贴装偏移投诉明显减少，后续将扩大样本量继续跟踪。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"12 英寸逻辑芯片产线\",\n    \"attribute\": \"平均缺陷密度\",\n    \"statement\": \"12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米。\",\n    \"value\": \"0.24 个每平方厘米\",\n    \"period\": null,\n    \"qualifier\": \"据芯衡产业研究院统计\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D2\",\n    \"evidence_quote\": \"据芯衡产业研究院统计，12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米，领先产线可低于 0.15。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"12 英寸逻辑芯片领先产线\",\n    \"attribute\": \"缺陷密度\",\n    \"statement\": \"12 英寸逻辑芯片领先产线的缺陷密度可低于 0.15。\",\n    \"value\": \"可低于 0.15\",\n    \"period\": null,\n    \"qualifier\": \"据芯衡产业研究院统计\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D2\",\n    \"evidence_quote\": \"据芯衡产业研究院统计，12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米，领先产线可低于 0.15。\",\n    \"volatility\": \"slow\"\n  },\n  {\n    \"entity\": \"行业缺陷密度基准数据\",\n    \"attribute\": \"更新频率\",\n    \"statement\": \"行业缺陷密度基准数据按季度更新。\",\n    \"value\": \"按季度更新\",\n    \"period\": null,\n    \"qualifier\": null,\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D2\",\n    \"evidence_quote\": \"基准数据按季度更新，样本覆盖不同制程节点。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"缺陷密度与良率的关系\",\n    \"attribute\": \"关系特征\",\n    \"statement\": \"缺陷密度与良率并非线性关系。\",\n    \"value\": \"并非线性关系\",\n    \"period\": null,\n    \"qualifier\": \"研究机构提示\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D2\",\n    \"evidence_quote\": \"研究机构提示，缺陷密度与良率并非线性关系，还受设计冗余、测试筛选与封装损失影响。\",\n    \"volatility\": \"stable\"\n  },\n  {\n    \"entity\": \"缺陷密度与良率的关系\",\n    \"attribute\": \"影响因素\",\n    \"statement\": \"缺陷密度与良率的关系还受设计冗余、测试筛选与封装损失影响。\",\n    \"value\": \"设计冗余、测试筛选与封装损失\",\n    \"period\": null,\n    \"qualifier\": \"研究机构提示\",\n    \"source_url\": \"http://127.0.0.1:8790/doc/DM108/DM108-D2\",\n    \"evidence_quote\": \"研究机构提示，缺陷密度与良率并非线性关系，还受设计冗余、测试筛选与封装损失影响。\",\n    \"volatility\": \"stable\"\n  }\n]",
+    "error": "",
+    "elapsed_s": 59.92,
+    "claims_total": 19,
+    "valid_count": 19,
+    "valid_claims": [
+      {
+        "entity": "峤芯微玄枢 A2 芯片",
+        "attribute": "量产良率",
+        "statement": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%。",
+        "value": "由 71% 提升至 88%",
+        "period": null,
+        "qualifier": "良率按 wafer 出片测试统计，样本覆盖连续 6 个批次",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E1",
+        "evidence_quote": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%，达到量产爬坡目标。",
+        "volatility": "fast"
+      },
+      {
+        "entity": "峤芯微玄枢 A2 芯片",
+        "attribute": "量产爬坡目标达成状态",
+        "statement": "峤芯微玄枢 A2 芯片达到量产爬坡目标。",
+        "value": "达到量产爬坡目标",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E1",
+        "evidence_quote": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%，达到量产爬坡目标。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "峤芯微玄枢 A2 芯片",
+        "attribute": "良率提升来源",
+        "statement": "峤芯微玄枢 A2 芯片良率提升主要来自光刻层数优化与缺陷管控。",
+        "value": "光刻层数优化与缺陷管控",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E1",
+        "evidence_quote": "提升主要来自光刻层数优化与缺陷管控。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "峤芯微玄枢 A2 芯片",
+        "attribute": "良率统计口径",
+        "statement": "峤芯微玄枢 A2 芯片良率按 wafer 出片测试统计，样本覆盖连续 6 个批次。",
+        "value": "按 wafer 出片测试统计，样本覆盖连续 6 个批次",
+        "period": null,
+        "qualifier": "wafer 出片测试",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E1",
+        "evidence_quote": "良率按 wafer 出片测试统计，样本覆盖连续 6 个批次。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "玄枢 X1 芯片",
+        "attribute": "量产良率",
+        "statement": "玄枢 X1 芯片量产良率为 79%。",
+        "value": "79%",
+        "period": null,
+        "qualifier": "内部季度复盘，统计口径与 A2 芯片一致",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D1",
+        "evidence_quote": "玄枢 X1 芯片量产良率为 79%，采用 14 纳米工艺，封装为传统引线框架。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "玄枢 X1 芯片",
+        "attribute": "工艺",
+        "statement": "玄枢 X1 芯片采用 14 纳米工艺。",
+        "value": "14 纳米工艺",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D1",
+        "evidence_quote": "采用 14 纳米工艺，封装为传统引线框架。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "玄枢 X1 芯片",
+        "attribute": "封装形式",
+        "statement": "玄枢 X1 芯片封装为传统引线框架。",
+        "value": "传统引线框架",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D1",
+        "evidence_quote": "采用 14 纳米工艺，封装为传统引线框架。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "玄枢 X1 芯片",
+        "attribute": "生命周期阶段",
+        "statement": "玄枢 X1 芯片已进入生命周期后段。",
+        "value": "生命周期后段",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D1",
+        "evidence_quote": "该产品已进入生命周期后段，出货量逐步下降。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "玄枢 X1 芯片",
+        "attribute": "良率瓶颈环节",
+        "statement": "玄枢 X1 芯片良率瓶颈主要在封装环节而非晶圆制造。",
+        "value": "封装环节而非晶圆制造",
+        "period": null,
+        "qualifier": "内部季度复盘",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D1",
+        "evidence_quote": "复盘同时指出，老产品良率瓶颈主要在封装环节而非晶圆制造。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "采用扇出型封装的芯片",
+        "attribute": "翘曲量降幅",
+        "statement": "采用扇出型封装后，芯片翘曲量降低 42%。",
+        "value": "降低 42%",
+        "period": null,
+        "qualifier": "采用扇出型封装后",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E5",
+        "evidence_quote": "采用扇出型封装后，芯片翘曲量降低 42%，改善了贴装良率。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "采用扇出型封装的芯片",
+        "attribute": "贴装良率",
+        "statement": "采用扇出型封装后，芯片贴装良率得到改善。",
+        "value": "改善",
+        "period": null,
+        "qualifier": "采用扇出型封装后",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E5",
+        "evidence_quote": "采用扇出型封装后，芯片翘曲量降低 42%，改善了贴装良率。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "团队",
+        "attribute": "可靠性测试完成情况",
+        "statement": "团队完成了温度循环与跌落测试。",
+        "value": "完成了温度循环与跌落测试",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E5",
+        "evidence_quote": "封装结构变化带来新的可靠性验证需求，团队完成了温度循环与跌落测试。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "封装供应商",
+        "attribute": "模具与载板设计",
+        "statement": "封装供应商同步调整了模具与载板设计。",
+        "value": "调整了模具与载板设计",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E5",
+        "evidence_quote": "封装供应商同步调整了模具与载板设计，量产导入按计划推进。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "客户反馈的贴装偏移投诉",
+        "attribute": "投诉变化",
+        "statement": "客户反馈显示，贴装偏移投诉明显减少。",
+        "value": "明显减少",
+        "period": null,
+        "qualifier": "客户反馈",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-E5",
+        "evidence_quote": "客户反馈显示，贴装偏移投诉明显减少，后续将扩大样本量继续跟踪。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "12 英寸逻辑芯片产线",
+        "attribute": "平均缺陷密度",
+        "statement": "12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米。",
+        "value": "0.24 个每平方厘米",
+        "period": null,
+        "qualifier": "据芯衡产业研究院统计",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D2",
+        "evidence_quote": "据芯衡产业研究院统计，12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米，领先产线可低于 0.15。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "12 英寸逻辑芯片领先产线",
+        "attribute": "缺陷密度",
+        "statement": "12 英寸逻辑芯片领先产线的缺陷密度可低于 0.15。",
+        "value": "可低于 0.15",
+        "period": null,
+        "qualifier": "据芯衡产业研究院统计",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D2",
+        "evidence_quote": "据芯衡产业研究院统计，12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米，领先产线可低于 0.15。",
+        "volatility": "slow"
+      },
+      {
+        "entity": "行业缺陷密度基准数据",
+        "attribute": "更新频率",
+        "statement": "行业缺陷密度基准数据按季度更新。",
+        "value": "按季度更新",
+        "period": null,
+        "qualifier": null,
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D2",
+        "evidence_quote": "基准数据按季度更新，样本覆盖不同制程节点。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "缺陷密度与良率的关系",
+        "attribute": "关系特征",
+        "statement": "缺陷密度与良率并非线性关系。",
+        "value": "并非线性关系",
+        "period": null,
+        "qualifier": "研究机构提示",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D2",
+        "evidence_quote": "研究机构提示，缺陷密度与良率并非线性关系，还受设计冗余、测试筛选与封装损失影响。",
+        "volatility": "stable"
+      },
+      {
+        "entity": "缺陷密度与良率的关系",
+        "attribute": "影响因素",
+        "statement": "缺陷密度与良率的关系还受设计冗余、测试筛选与封装损失影响。",
+        "value": "设计冗余、测试筛选与封装损失",
+        "period": null,
+        "qualifier": "研究机构提示",
+        "source_url": "http://127.0.0.1:8790/doc/DM108/DM108-D2",
+        "evidence_quote": "研究机构提示，缺陷密度与良率并非线性关系，还受设计冗余、测试筛选与封装损失影响。",
+        "volatility": "stable"
+      }
+    ],
+    "rejected": [],
+    "target_coverage": [
+      {
+        "target": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%",
+        "covered": true,
+        "best_ratio": 1.0,
+        "matched": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%。"
+      },
+      {
+        "target": "A2 良率提升来自光刻层数优化与缺陷管控",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%。"
+      },
+      {
+        "target": "A2 良率按 wafer 出片测试统计、覆盖连续 6 个批次",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "峤芯微玄枢 A2 芯片良率按 wafer 出片测试统计，样本覆盖连续 6 个批次。"
+      },
+      {
+        "target": "玄枢 X1 芯片量产良率 79%、14 纳米工艺",
+        "covered": false,
+        "best_ratio": 0.5,
+        "matched": "玄枢 X1 芯片量产良率为 79%。"
+      },
+      {
+        "target": "扇出型封装使芯片翘曲量降低 42%",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%。"
+      },
+      {
+        "target": "芯衡产业研究院：12 英寸逻辑芯片平均缺陷密度 0.24 个每平方厘米、领先线低于 0.15",
+        "covered": false,
+        "best_ratio": 0.33,
+        "matched": "12 英寸逻辑芯片产线平均缺陷密度为 0.24 个每平方厘米。"
+      },
+      {
+        "target": "新版掩膜将光刻层数减少 2 层",
+        "covered": false,
+        "best_ratio": 0.0,
+        "matched": "峤芯微玄枢 A2 芯片量产良率由 71% 提升至 88%。"
+      }
+    ]
+  }
+]
