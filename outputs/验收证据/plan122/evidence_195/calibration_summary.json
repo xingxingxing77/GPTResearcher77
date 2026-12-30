@@ -1,0 +1,45 @@
+{
+ "embedding_model": "ollama:bge-m3",
+ "sample": "3 queries (DM103/DM104/DM108) x 46 cited-group claims = 138 pairs",
+ "same_task": {
+  "n": 46,
+  "min": 0.2743,
+  "p10": 0.3262,
+  "median": 0.5317,
+  "max": 0.8569
+ },
+ "cross_task": {
+  "n": 92,
+  "p90": 0.4442,
+  "p95": 0.4665,
+  "max": 0.5223
+ },
+ "threshold_scan": {
+  "0.45": {
+   "same_kept": 32,
+   "cross_kept": 8
+  },
+  "0.5": {
+   "same_kept": 28,
+   "cross_kept": 1
+  },
+  "0.55": {
+   "same_kept": 21,
+   "cross_kept": 0
+  },
+  "0.6": {
+   "same_kept": 20,
+   "cross_kept": 0
+  },
+  "0.65": {
+   "same_kept": 14,
+   "cross_kept": 0
+  },
+  "0.7": {
+   "same_kept": 13,
+   "cross_kept": 0
+  }
+ },
+ "chosen_threshold": 0.55,
+ "note": "0.55 is the smallest scanned value where cross-task kept = 0 on this sample; same-task kept 21/46 (single-query recall drops for DM104 to 4/6 candidates). Re-calibrate on more tasks after storage is built."
+}
