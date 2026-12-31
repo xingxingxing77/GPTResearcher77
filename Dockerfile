@@ -1,6 +1,6 @@
 # Stage 1: Browser and build tools installation
 # Python 3.12+ required for LangChain v1
-FROM python:3.12-slim-bookworm AS install-browser
+FROM python:3.15-slim-bookworm AS install-browser
 
 # geckodriver 下载源：默认官方 GitHub；构建时可注入镜像源（容器网络受限环境）
 ARG GECKODRIVER_BASE_URL=https://github.com/mozilla/geckodriver/releases/download
